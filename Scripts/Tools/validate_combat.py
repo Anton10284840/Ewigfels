@@ -289,6 +289,7 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     vfx = s.get("vfx") or {}
     if vfx:
         num(rep, where + " vfx", vfx, "duration", 0, 30)
+        num(rep, where + " vfx", vfx, "impact_duration", 0, 30)
     for k in ("color", "glow_color", "spark_color"):
         check_color(rep, f"{where} vfx.{k}", vfx.get(k))
     if vfx.get("beam_style") and vfx["beam_style"] not in BEAM_STYLES:

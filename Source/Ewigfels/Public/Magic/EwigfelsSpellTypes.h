@@ -91,6 +91,10 @@ struct EWIGFELS_API FEwigfelsSpellEffect
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Duration = 0.f;
 
+	/** > 0: Einschlag-Effekt (vfx.impact_niagara) nach so vielen s ausblenden (z. B. NS_Fire läuft sonst endlos). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float ImpactDuration = 0.f;
+
 	/** Zusätzlicher Schwung nach oben (Knockback). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Up = 0.f;
