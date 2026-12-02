@@ -1,14 +1,18 @@
 ---
-description: Änderungen des lokalen Modells per git diff gegen PLAN.md prüfen (spart Tokens)
+description: Änderungen der lokalen KI per git diff knapp auf Bugs und UE-5.8-Probleme prüfen
 argument-hint: [Basis, Standard origin/main]
 ---
 Prüfe die Umsetzung von `PLAN.md`. Basis: `$ARGUMENTS` (leer = `origin/main`).
 
-1. Lies `PLAN.md`. Dann nur: `git diff --stat <Basis>...HEAD`, danach `git diff <Basis>...HEAD -- <Dateien>` (plus ungesicherte Änderungen per `git diff`). Keine anderen Dateien öffnen, außer eine Stelle ist ohne Umfeld nicht beurteilbar – dann nur den Zeilenbereich.
-2. Prüfe gegen `CLAUDE.md`: Plan erfüllt? Fremde Dateien geändert? UE-Fehler (fehlende Includes/`GENERATED_BODY`, falsche Specifier, Build.cs-Module, Nullzeiger, `HasAuthority()`/Replikation), Datenformat (danach passenden Validator laufen lassen), HP-Begriffe, Lizenz/CREDITS.
+1. Lies `PLAN.md` und nur die letzten ~40 Zeilen von `.lokal/letzter-lauf.txt` und `.lokal/build-fehler.txt` (falls vorhanden). Dann `git diff --stat <Basis>`, danach `git diff <Basis> -- <geänderte Dateien>`. Andere Dateien nur, wenn eine Stelle ohne Umfeld nicht beurteilbar ist – dann nur den Zeilenbereich.
+2. Prüfen:
+   - Plan erfüllt? Fremde Dateien geändert? Falsch abgehakt?
+   - Build: grün? Bei offenem Editor kein Build gelaufen → am PC nachholen, bevor „passt“.
+   - UE 5.8: `GENERATED_BODY`, Includes/IWYU, `.generated.h` zuletzt, Specifier, Module in `Build.cs`, `TObjectPtr`/`UPROPERTY` für UObject-Zeiger (sonst GC-Absturz), kein `new`/`delete` für UObjects, `IsValid` vor Nutzung, Timer/Delegates in `EndPlay` lösen, Tick nur wenn nötig, `HasAuthority()`/Replikation/RPC-Validierung, `const`-Korrektheit, Nullzeiger, Endlosschleifen, Frame-Kosten.
+   - Daten: passenden Validator laufen lassen. Keine fremden Marken/HP-Begriffe. Lizenz/CREDITS bei Externem.
 3. Ausgabe, knapp:
    - **Urteil:** ✅ passt / ⚠️ kleine Fixes / ❌ zurück an lokal
-   - **Funde:** `Datei:Zeile` – Problem – Fix (max. 1 Zeile je Fund, wichtigste zuerst)
-   - Kleine Fixes (unter ~10 Zeilen) direkt selbst machen und sagen, welche. Größere als neue `- [ ]`-Schritte unten in `PLAN.md` anhängen.
-   - Erledigte, korrekte Schritte in `PLAN.md` auf `[x]` lassen; falsch abgehakte zurück auf `[ ]`.
-Kein Lob, keine Zusammenfassung des Diffs.
+   - **Funde:** `Datei:Zeile` – Problem – Fix (eine Zeile je Fund, wichtigste zuerst)
+   - Kleine Fixes (unter ~10 Zeilen) selbst machen und nennen. Größere als neue `- [ ]`-Schritte unten in `PLAN.md` anhängen und die lokale KI erneut starten.
+   - Bei ✅: committen (Deutsch, ein Feature) und `PROGRESS.md` kurz ergänzen.
+Kein Lob, keine Nacherzählung des Diffs.
