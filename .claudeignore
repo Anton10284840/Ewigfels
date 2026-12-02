@@ -1,0 +1,68 @@
+# .claudeignore – HINWEIS: Claude Code liest diese Datei (Stand 12/2026) NICHT aus.
+# Sie ist nur die lesbare Liste. Wirksam sind die gleichen Regeln in
+# .claude/settings.json unter "permissions" -> "deny" (Read(...)).
+# Wer hier etwas ändert, ändert es bitte auch dort.
+
+# UE-Build und Caches
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+Build/
+Platforms/
+.vs/
+.vscode/
+.idea/
+# Plugin-Quellcode (Source/) bleibt lesbar, wichtig bei Build-Fehlern
+Plugins/ThirdParty/**/Content/
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# Binär-Assets (Content/ außer Content/Data/)
+*.uasset
+*.umap
+*.ubulk
+*.uexp
+*.upk
+*.pak
+*.utoc
+*.ucas
+
+# Kompilate und Projektdateien
+*.dll
+*.exe
+*.pdb
+*.lib
+*.obj
+*.pch
+*.ilk
+*.exp
+*.sln
+*.VC.db
+
+# Medien, Modelle, Rohdaten
+*.fbx
+*.blend
+*.wav
+*.ogg
+*.mp4
+Content/**/*.png
+art/**/*.png
+Content/**/*.jpg
+art/**/*.jpg
+Content/**/*.exr
+art/**/*.exr
+Content/**/*.tga
+art/**/*.tga
+Content/**/*.psd
+art/**/*.psd
+*.safetensors
+*.gguf
+raw/
+models/
+
+# Logs
+*.log
+
+# Erzeugt, nie von Hand lesen
+docs/WEISEN_KATALOG.md

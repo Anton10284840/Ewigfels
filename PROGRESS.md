@@ -22,8 +22,8 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Aufgabe | Status | Notiz |
 |---|---|---|
 | Hardware erfasst | ✅ | Ryzen 7 9700X, RTX 5070 12 GB, 32 GB DDR5, Win 11 |
-| Freier Speicher | ⬜ | Nachfrage offen |
-| Webcam / Android-Modell | ⬜ | Nachfrage offen (für FreeMoCap, MetaHuman Animator) |
+| Freier Speicher | ✅ | 2 TB SSD |
+| Webcam / Android-Modell | 🟨 | Pixel 10 Pro (kein Echtzeit-Tracking in Live Link Face, Nutzung als USB-Webcam für Mono-Video, siehe SETUP 8a). Webcam-Modell offen |
 | Lizenzprüfung KI-Tools | ✅ | Hunyuan3D raus (EU-Ausschluss), TRELLIS raus (VRAM + nvdiffrast), Cascadeur Free nicht kommerziell → TripoSG, Control Rig |
 | Installationsanleitung | ✅ | docs/SETUP_WINDOWS.md |
 | .gitignore / .gitattributes | ✅ | Content-Binärdateien nicht in Git, Backup per OneDrive |
@@ -48,7 +48,7 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Nutzer-Wünsche 26.11. | ✅ | Ton verspielt + gruselige Gegner, Magie aus den Fingern (kein Stab), Personalisierung über Läden (GDD §13), 6 eigene Reittiere, fröhliche/gruselige Dörfer + Missklinger. Weltgröße: Option A, ca. 64 km² mit dichten Kernen (GDD E9) |
 | E10 Hunderte Weisen (Option C) + Akt-1-Schulvibe | ✅ | 430 Weisen (60 Kern, 358 Alltag, 12 Koop) in `Content/Data/Spells/Katalog/`, docs/WEISEN.md, docs/WEISEN_KATALOG.md, docs/AKT1_SCHULLEBEN.md (Tagesablauf, lebendige Akademie, 15 Geheimgänge, Feste, Glockenball, 18 Schulleben-Quests S101–S118), Akt-1-Missionen in STORY_BIBLE §8.1 überarbeitet, Prüfskript validate_spells.py. Offen Phase 5: M101/M110-JSON an die neue Beschreibung anpassen, S101–S118 als JSON |
 | Bilder generiert | ⬜ | beim Nutzer (ca. 40–60 min), danach Key-Frames wählen |
-| Missionsdesign-Dokumente | ⬜ | pro Akt in der Umsetzungsphase (Akt 1: Phase 5) |
+| Missionsdesign-Dokumente | ✅ | alle 50 Missionen + 5 Story-Bosse in docs/missions/ (27.11.2026); Akt 1 komplett als JSON + SUDS, Stimmen-Leitfaden docs/DIALOG_STIMMEN.md |
 
 ## Systeme
 
@@ -75,12 +75,73 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Questlog/HUD/Lademenü-UI | ⬜ Phase 5 | | |
 | Format-Doku | ✅ docs/QUEST_FORMAT.md | | |
 
-## Quests (geschätzte Spielzeit gesamt: 0 / ~100 Std. umgesetzt · geplant: 50 Hauptmissionen ≈ 45–50 Std., Liste in STORY_BIBLE §8.1)
+## Quests (geschätzte Spielzeit geschrieben: 53,4 Std. · Ziel ~100 Std. · Missionsdesign aller 50 Hauptmissionen: docs/missions/)
 
 | ID | Name | Typ | Dauer | Geschrieben | Umgesetzt | Getestet |
 |---|---|---|---|---|---|---|
-| M101 | Das Boot über den Ilsensee | Main | 45 min | ✅ JSON + Dialog D_M101_Lio (Beispiel) | ⬜ Level fehlt | ⬜ |
-| M110 | Die Doppelnacht ⚖ E1 | Main | 55 min | ✅ JSON + Dialog D_M110_Edda (Beispiel) | ⬜ Level fehlt | ⬜ |
+| M101 | Das Boot über den Ilsensee | Main | 45 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| M102 | Die Turmwahl | Main | 50 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| M103 | Der erste Ton | Main | 50 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| M104 | Deine ersten Ringe | Main | 50 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| M105 | Das Flüstern im Raunwald | Main | 55 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| M106 | Ilsenlicht | Main | 55 min | ✅ JSON + 4 Dialoge | ⬜ Level fehlt | ⬜ |
+| M107 | Die Stumme Kammer | Main | 50 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| M108 | Erwachen | Main | 60 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| M109 | Was hast du getan? | Main | 50 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| M110 | Die Doppelnacht ⚖ E1 | Main | 55 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| S101 | Der erste Brief | Neben | 20 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S102 | Kessel Klaus ist beleidigt | Neben | 25 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S103 | Ottilie | Neben | 25 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S104 | Die verlorenen Bücher | Neben | 25 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S105 | Speisefluss in Not | Neben | 20 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S106 | Schiefe Töne | Neben | 35 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S107 | Barnabas | Neben | 30 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S108 | Herr Quaak | Neben | 30 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S109 | Die fliegende Badewanne | Neben | 35 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S110 | Glockenball: Turmrunde | Neben | 40 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S111 | Nachklänge | Neben | 35 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S112 | Die Pfannkuchen-Meisterschaft | Neben | 25 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S113 | Firnnacht | Neben | 30 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S114 | Jupps Melodie | Neben | 30 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S115 | Wachsfest | Neben | 30 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S116 | Turmmelodien | Neben | 35 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S117 | Die Stimmprobe | Neben | 60 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| S118 | Das Gründerzimmer | Neben | 25 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| N101 | Das Boot, das allein fährt (Ilsensee) | Neben | 30 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N102 | Die Mutprobe der Kaimöwen | Neben | 25 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| N103 | Der Glockenwels | Neben | 30 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N104 | Das Flüsterdorf (Stillwasser befreien, Senta Grau) | Neben | 50 min | ✅ JSON + 4 Dialoge | ⬜ Level fehlt | ⬜ |
+| N105 | Die Seeglocke (Seegrotte, Regionsboss) | Neben | 45 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| N106 | Die Robbe im Netz (Akt 2, Reittier Gischtrobbe) | Neben | 35 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N111 | Der Fuchs, der im Kreis läuft (Raunwald) | Neben | 25 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N112 | Der Mottenreigen | Neben | 25 min | ✅ JSON + 1 Dialog | ⬜ Level fehlt | ⬜ |
+| N113 | Die Spiegelhexe (Laden Gesicht ändern) | Neben | 30 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N114 | Krähenhain (Mauritz Knochenfeld) | Neben | 50 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| N115 | Der Wurzelvater (Regionsboss, nach M108) | Neben | 45 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N116 | Der Bock mit dem Garten (Reittier Moosbock) | Neben | 35 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N121 | Das Dach vom Warmen Ofen (Kesselbrunn) | Neben | 30 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N122 | Die kalten Quellen | Neben | 30 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N123 | Heddas Geheimrezept | Neben | 25 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| N124 | Die Rauchgesichter (Russgrube, Egon Ruß) | Neben | 50 min | ✅ JSON + 5 Dialoge | ⬜ Level fehlt | ⬜ |
+| N125 | Der Schmelzer (Alte Mine, Regionsboss) | Neben | 45 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| N126 | Der summende Quarz (Ambros) | Neben | 25 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N211 | Der Freund im Schacht (Glastiefen) | Neben | 25 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N212 | Großmutter Prismas Augen (Glastiefen) | Neben | 25 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N213 | Die Laterne, die nie ausgeht (Glastiefen) | Neben | 35 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N214 | Hohlstollen (Glastiefen) | Neben | 50 min | ✅ JSON + 3 Dialoge | ⬜ Level fehlt | ⬜ |
+| N215 | Der Kristallwal (Glastiefen) | Neben | 45 min | ✅ JSON + 1 Dialog | ⬜ Level fehlt | ⬜ |
+| N216 | Der Glutdachs (Glastiefen) | Neben | 35 min | ✅ JSON | ⬜ Level fehlt | ⬜ |
+| N201 | Das große Froschrennen (Graumoor) | Neben | 25 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N202 | Die Wilderer am Birkenhain (Graumoor) | Neben | 35 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N203 | Bruder Ilmos Bad (Graumoor) | Neben | 25 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| N204 | Moorwinkel (Graumoor) | Neben | 50 min | ✅ JSON + 4 Dialoge | ⬜ Level fehlt | ⬜ |
+| N205 | Die Moorkönigin (Graumoor) | Neben | 45 min | ✅ JSON + 1 Dialog | ⬜ Level fehlt | ⬜ |
+| N206 | Die Nebelnacht (Graumoor) | Neben | 30 min | ✅ JSON + 2 Dialoge | ⬜ Level fehlt | ⬜ |
+| M201–M210 | Akt 2 (Neue Gesichter bis Masken) | Main | je 45–60 min | ✅ JSON + 29 Dialoge (`Content/Data/Quests/Akt2/`) | ⬜ Level fehlt | ⬜ |
+| M301–M310 | Akt 3 (Brandheim bis Mara, Entscheidung 3) | Main | je 45–60 min | ✅ JSON + 26 Dialoge (`Content/Data/Quests/Akt3/`, `Content/Data/Dialogues/Akt3/`) | ⬜ Level fehlt | ⬜ |
+| M401–M510 | Akte 4–5 | Main | je 40–70 min | 🟨 Missionsdesign (docs/missions/AKT4–5.md), JSON folgt pro Akt | ⬜ | ⬜ |
+| D_Schule_* | 12 freie Gespräche (Lio, Aurelia, Lehrkräfte, Mitschüler, Ottilie) | – | – | ✅ | ⬜ | ⬜ |
+| D_Dorf_* | 5 freie Gespräche (Wenke, Lotte, Agnes, Morchel, Hanne), Regionen: docs/regionen/ | – | – | ✅ | ⬜ | ⬜ |
 
 ## Charaktere
 
