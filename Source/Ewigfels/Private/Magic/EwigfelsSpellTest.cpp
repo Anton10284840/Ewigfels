@@ -1,7 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 // Test-Befehl "Ewigfels.Test.Weisen [id ...] [quit]": legt jede Weise auf Platz 1, wirkt sie und macht zwei Screenshots
-// (Saved/Screenshots/Weisen/<id>_a/_b). Ohne ids: alle Weisen aus Kampfweisen2.json. Atem wird vorher aufgefüllt.
+// (Saved/Screenshots/Weisen/<id>_a/_b). Ohne ids: alle Weisen aus Kampfweisen3.json. Atem wird vorher aufgefüllt.
 // Ohne Maus/Tastatur, damit er per -ExecCmds im Hintergrund laufen kann. Nur Entwicklungs-Builds.
 
 #include "Character/EwigfelsCharacter.h"
@@ -134,8 +134,9 @@ namespace EwigfelsSpellTest
 			}
 			if (Ids.Num() == 0)
 			{
-				for (const TCHAR* Id : { TEXT("splitterchor"), TEXT("bassbrecher"), TEXT("wirbelschlag"), TEXT("wiegenlied"), TEXT("atemwende"),
-					TEXT("windstoss"), TEXT("flutweise"), TEXT("hagelchor"), TEXT("donnerkeil"), TEXT("wirbelflut"), TEXT("felsfaust"), TEXT("glutpeitsche") })
+				// Neueste Gruppe (Kampfweisen3.json); ältere Gruppen per Namen angeben
+				for (const TCHAR* Id : { TEXT("prellschlag"), TEXT("pfeilnote"), TEXT("trommelfeuer"), TEXT("stosskadenz"), TEXT("spiegelklang"),
+					TEXT("gegenklang"), TEXT("stillpunkt"), TEXT("reifpfad"), TEXT("funkenregen"), TEXT("erdweise") })
 				{
 					Ids.Add(FName(Id));
 				}
