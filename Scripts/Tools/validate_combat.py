@@ -41,7 +41,7 @@ FORBIDDEN_WORDS = {"accio", "incendio", "glacius", "levioso", "leviosa", "depuls
 BEHAVIORS = {"melee", "ranged", "dummy"}
 SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "chord", "unlock", "cost", "cooldown",
                 "cast_time", "recovery", "hands", "delivery", "effects", "on_parry", "counter_spell", "vfx", "anim", "sfx",
-                "incantation", "recast", "on_land", "land_radius"}
+                "incantation", "recast", "on_land", "land_radius", "unblockable"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
 CATALOG_EXTRA = {"learn", "combo", "koop", "heft", "grundton", "wirkart", "wirkung", "act", "legacy_name", "delivery_hint"}
 COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -252,6 +252,8 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     check_effects(rep, where, s.get("on_parry"), statuses, "on_parry")
     check_effects(rep, where, s.get("on_land"), statuses, "on_land")
     num(rep, where, s, "land_radius", 0, 2000)
+    if "unblockable" in s and not isinstance(s["unblockable"], bool):
+        rep.error(where, "unblockable muss true oder false sein")
     recast = s.get("recast")
     if recast is not None:
         if not isinstance(recast, dict):

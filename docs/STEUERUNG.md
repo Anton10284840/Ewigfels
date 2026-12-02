@@ -17,6 +17,13 @@ Die Anzeige wechselt die Tasten-Symbole automatisch auf das zuletzt benutzte Ger
 | Sprechen / Dialog weiter | X | E |
 | Hilfe | View | F1 |
 
+## Warnsymbol
+Holt ein Gegner gegen dich aus, erscheint über deinem Kopf ein Symbol mit Ring, der sich bis zum Schlag füllt.
+- **Orange „!“** = blockbar → Schild (darunter die passende Taste).
+- **Rot „!!“** = nicht blockbar → ausweichen.
+- Mehrere Angriffe gleichzeitig: „x2“ daneben und kurze Zeitlupe (nur Einzelspiel).
+Schild und Ausweichen gehen immer, auch mitten im Zaubern (die Weise wird abgebrochen).
+
 ## Zauberbuch
 Oben die 6 Rad-Plätze, darunter alle gelernten Weisen als große Karten (Karussell).
 Platz wählen (A / Klick), dann Karte wählen (A / Klick) = Weise liegt auf dem Platz; liegt sie schon woanders,

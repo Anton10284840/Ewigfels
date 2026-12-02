@@ -21,6 +21,8 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "TimerManager.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsHUD"
 
@@ -368,6 +370,7 @@ void AEwigfelsHUD::DrawHUD()
 	}
 
 	DrawEnemies(Player);
+	DrawThreatWarning(Player);
 	if (WheelBlend < 0.99f)
 	{
 		DrawCrosshair(Player);
@@ -790,10 +793,100 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 		if (Enemy->IsTelegraphing())
 		{
 			const FVector2D P(Screen.X, Screen.Y - S(bIsLocked ? 44.f : 30.f));
-			Glow(P, 0.f, S(22.f), FLinearColor(1.f, 0.6f, 0.2f), 0.6f + 0.4f * FMath::Sin(Now() * 14.f));
-			TextC(TEXT("!"), P.X, P.Y, FLinearColor(1.f, 0.85f, 0.4f), Large(), 1.2f);
+			const bool bRed = Enemy->IsThreatUnblockable();
+			Glow(P, 0.f, S(22.f), bRed ? FLinearColor(1.f, 0.15f, 0.12f) : FLinearColor(1.f, 0.6f, 0.2f), 0.6f + 0.4f * FMath::Sin(Now() * 14.f));
+			TextC(TEXT("!"), P.X, P.Y, bRed ? FLinearColor(1.f, 0.6f, 0.55f) : FLinearColor(1.f, 0.85f, 0.4f), Large(), 1.2f);
 		}
 	}
+}
+
+void AEwigfelsHUD::DrawThreatWarning(AEwigfelsCharacter* Player)
+{
+	int32 Count = 0;
+	bool bUnblockable = false;
+	float Soonest = BIG_NUMBER;
+	float Progress = 0.f;
+	const FVector PlayerLoc = Player->GetActorLocation();
+	for (TActorIterator<AEwigfelsEnemy> It(GetWorld()); It; ++It)
+	{
+		const AEwigfelsEnemy* Enemy = *It;
+		const UEwigfelsCombatComponent* Combat = Enemy->GetCombat();
+		if (!Enemy->IsTelegraphing() || !Combat || Combat->IsDead())
+		{
+			continue;
+		}
+		// Angriff gilt mir: direkt auf mich gezielt oder ohne Ziel und nah genug
+		const AActor* Target = Enemy->GetThreatTarget();
+		if (Target ? Target != Player : FVector::DistSquared(Enemy->GetActorLocation(), PlayerLoc) > FMath::Square(1500.f))
+		{
+			continue;
+		}
+		++Count;
+		bUnblockable |= Enemy->IsThreatUnblockable();
+		const float Remaining = Enemy->GetTelegraphRemaining();
+		if (Remaining < Soonest)
+		{
+			Soonest = Remaining;
+			const float Duration = Enemy->GetTelegraphDuration();
+			Progress = Duration > KINDA_SMALL_NUMBER ? FMath::Clamp(1.f - Remaining / Duration, 0.f, 1.f) : 1.f;
+		}
+	}
+	UpdateThreatSlowMotion(Count);
+	if (Count == 0)
+	{
+		return;
+	}
+	const FVector Screen = Project(PlayerLoc + FVector(0.f, 0.f, 120.f));
+	if (Screen.Z <= 0.f)
+	{
+		return;
+	}
+	const FVector2D C(Screen.X, Screen.Y);
+	const FLinearColor Col = bUnblockable ? FLinearColor(1.f, 0.15f, 0.12f) : FLinearColor(1.f, 0.62f, 0.12f);
+	// Pulsiert schneller, je näher der Schlag; Ring füllt sich bis zum Einschlag
+	const float Pulse = 0.5f + 0.5f * FMath::Sin(Now() * (10.f + 14.f * Progress));
+	const float R = S(20.f + 6.f * Progress);
+	Glow(C, 0.f, R * 1.6f, Col, 0.45f + 0.35f * Pulse);
+	Disc(C, R, FLinearColor(0.05f, 0.02f, 0.04f, 0.75f));
+	Ring(C, R, R + S(3.5f), 0.f, Progress, Col, Col);
+	TextC(bUnblockable ? TEXT("!!") : TEXT("!"), C.X, C.Y, FLinearColor(1.f, 0.95f, 0.85f), Large(), 1.15f);
+	// Tasten-Tipp: orange = Schild, rot = Ausweichen
+	const bool bPad = Player->IsUsingGamepad();
+	const EAction Hint = bUnblockable ? EAction::Dodge : EAction::Shield;
+	const float GH = S(26.f);
+	Glyph(Hint, bPad, C.X - GlyphWidth(Hint, bPad, GH) * 0.5f, C.Y + R + S(20.f), GH);
+	if (Count > 1)
+	{
+		TextC(FString::Printf(TEXT("x%d"), Count), C.X + R + S(16.f), C.Y - R, Col, Small(), 1.f);
+	}
+}
+
+void AEwigfelsHUD::UpdateThreatSlowMotion(int32 ThreatCount)
+{
+	const bool bNewCluster = ThreatCount >= 2 && LastThreatCount < 2;
+	LastThreatCount = ThreatCount;
+	UWorld* World = GetWorld();
+	if (!bNewCluster || !bThreatSlowMotion || !World || World->GetNetMode() != NM_Standalone)
+	{
+		return;
+	}
+	if (Now() - LastThreatSlowMo < 3.f || !FMath::IsNearlyEqual(UGameplayStatics::GetGlobalTimeDilation(World), 1.f))
+	{
+		return; // nicht zu oft, und nicht über die Reinklang-Zeitlupe
+	}
+	LastThreatSlowMo = Now();
+	constexpr float Dilation = 0.5f;
+	UGameplayStatics::SetGlobalTimeDilation(World, Dilation);
+	FTimerHandle Restore;
+	TWeakObjectPtr<UWorld> WeakWorld = World;
+	// 0,25 s echte Zeit
+	World->GetTimerManager().SetTimer(Restore, FTimerDelegate::CreateLambda([WeakWorld]()
+	{
+		if (UWorld* W = WeakWorld.Get())
+		{
+			UGameplayStatics::SetGlobalTimeDilation(W, 1.f);
+		}
+	}), 0.25f * Dilation, false);
 }
 
 void AEwigfelsHUD::DrawFloatingNumbers()

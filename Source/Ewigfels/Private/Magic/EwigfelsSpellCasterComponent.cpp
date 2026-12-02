@@ -1018,8 +1018,13 @@ void UEwigfelsSpellCasterComponent::SetShieldServer(bool bUp)
 {
 	if (bUp)
 	{
+		// Schild geht immer: laufende Weise bzw. Erholung wird abgebrochen
+		if (Now() < CastState.BusyUntil)
+		{
+			CancelForDefense();
+		}
 		const UEwigfelsCombatComponent* Combat = GetCombat();
-		if ((Combat && !Combat->CanAct()) || Now() < CastState.BusyUntil || !FindSpellDef(ShieldSpell))
+		if ((Combat && !Combat->CanAct()) || !FindSpellDef(ShieldSpell))
 		{
 			bUp = false;
 		}
@@ -1114,5 +1119,22 @@ void UEwigfelsSpellCasterComponent::Multicast_Parried_Implementation(AActor* Att
 				UGameplayStatics::SetGlobalTimeDilation(W, 1.f);
 			}
 		}), 0.3f * 0.25f, false);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::CancelForDefense()
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority())
+	{
+		return;
+	}
+	InterruptCast();
+	if (Now() < CastState.BusyUntil)
+	{
+		// SpellId leer, damit OnRep_CastState keine Animation neu startet
+		CastState.BusyUntil = Now();
+		CastState.SpellId = NAME_None;
+		CastState.Serial++;
+		PendingSpell = NAME_None;
 	}
 }
