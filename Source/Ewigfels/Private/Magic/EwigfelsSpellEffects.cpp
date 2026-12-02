@@ -190,6 +190,20 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 		{
 			continue;
 		}
+		if (Effect.bToCaster)
+		{
+			// Wirkt auf die Zaubernde (z. B. Atem zurück beim Treffer)
+			if (Hit.Caster && Hit.Caster != Target)
+			{
+				FEwigfelsSpellEffect Own = Effect;
+				Own.bToCaster = false;
+				FEwigfelsSpellHit Self = Hit;
+				Self.Target = Hit.Caster;
+				Self.Location = Hit.Caster->GetActorLocation();
+				ApplyEffects(Spell, TArray<FEwigfelsSpellEffect>{ Own }, Self, Attacker);
+			}
+			continue;
+		}
 		switch (Effect.Type)
 		{
 		case EEwigfelsSpellEffectType::Damage:
@@ -197,7 +211,7 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 			{
 				bool bConsume = false;
 				FEwigfelsDamageInfo Info;
-				Info.Amount = ComputeDamage(Effect, Combat, bConsume);
+				Info.Amount = ComputeDamage(Effect, Combat, bConsume) * Hit.DamageScale;
 				Info.Element = Effect.Element;
 				Info.Instigator = Hit.Caster;
 				Info.Source = Spell.Id;
@@ -274,6 +288,27 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 			if (Combat)
 			{
 				Combat->Heal(Effect.Amount);
+			}
+			break;
+
+		case EEwigfelsSpellEffectType::Interrupt:
+			if (Combat && !Combat->IsDead())
+			{
+				UEwigfelsSpellCasterComponent* TargetCaster = Target->FindComponentByClass<UEwigfelsSpellCasterComponent>();
+				const bool bWasWindingUp = TargetCaster && TargetCaster->IsWindingUp();
+				if (bWasWindingUp)
+				{
+					TargetCaster->InterruptCast();
+				}
+				if (Effect.Amount > 0.f)
+				{
+					Combat->Stagger(Effect.Amount);
+				}
+				// Strafe nur, wenn wirklich eine Weise abgebrochen wurde
+				if (bWasWindingUp && !Effect.Status.IsNone())
+				{
+					Combat->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+				}
 			}
 			break;
 

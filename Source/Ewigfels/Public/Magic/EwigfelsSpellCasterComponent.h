@@ -189,6 +189,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	bool IsCasting() const;
 
+	/** true = eine Weise wird gerade aufgebaut (Ausholen läuft, noch nicht ausgelöst). Gegenklang unterbricht genau dann. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
+	bool IsWindingUp() const;
+
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	FEwigfelsCastState GetCastState() const { return CastState; }
 
@@ -287,6 +291,10 @@ protected:
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_ImpactFx(FName SpellId, FVector_NetQuantize Location, FVector_NetQuantizeNormal Normal, bool bBig);
 
+	/** Boden-Weise: Tick = -1 beim Wirken (Vorwarnung + Hauptefekt), danach 0..Ticks-1 bei jeder Wirkung. */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_GroundFx(FName SpellId, FVector_NetQuantize Location, int8 Tick);
+
 	UFUNCTION(NetMulticast, Reliable)
 	void Multicast_Parried(AActor* Attacker, FVector_NetQuantize Location);
 
@@ -306,7 +314,14 @@ private:
 
 	EEwigfelsCastFailReason CastSpellInternal(FName SpellId, FVector AimPoint, AActor* Target, bool bSkipLoadoutCheck);
 	void ReleaseSpell(FName SpellId, uint8 ChainIndex);
-	void ExecuteDelivery(const FEwigfelsSpellDef& Spell, uint8 ChainIndex, const FVector& Origin, const FVector& Direction);
+	void ExecuteDelivery(const FEwigfelsSpellDef& Spell, uint8 ChainIndex, const FVector& Origin, const FVector& Direction, const FVector& AimPoint);
+	void SpawnSpellProjectile(const FEwigfelsSpellDef& Spell, bool bChainEnd, const FVector& Origin, const FVector& Direction);
+	/** Salve (delivery.burst): Schuss ShotIndex abfeuern und den nächsten planen. */
+	void FireBurstShot(FName SpellId, bool bChainEnd, int32 ShotIndex);
+	/** Boden-Weise: eine Wirkung am Punkt, plant die nächste. */
+	void GroundTick(FName SpellId, FVector Point, int32 TickIndex);
+	/** Zielpunkt einer Boden-Weise: auf Reichweite begrenzt und auf den Boden gelegt. */
+	FVector ResolveGroundPoint(const FEwigfelsSpellDef& Spell, const FVector& AimPoint) const;
 	void SpendAtem(float Amount);
 	void SetShieldServer(bool bUp);
 	EEwigfelsHitResult InterceptDamage(FEwigfelsDamageInfo& Info);

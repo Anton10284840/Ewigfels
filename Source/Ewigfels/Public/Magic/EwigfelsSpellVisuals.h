@@ -244,6 +244,9 @@ namespace EwigfelsSpellVisuals
 	/** Schwerer Aufprall am Boden (Schmettern, Wurf): Druckring, Staub-/Funkenregen, Licht. Lokal. */
 	EWIGFELS_API void PlayLandImpact(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, bool bBig);
 
+	/** Boden-Weise am Punkt: Tick -1 = Vorwarnung (vfx.niagara bzw. leuchtender Kreis), sonst eine Wirkung (impact_niagara bzw. Blitz + Funken). Lokal. */
+	EWIGFELS_API void PlayGround(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, int32 Tick);
+
 	/** Auslösen (Kegel-Welle, Area-Ring, Mündungsblitz an den Fingern). Lokal. */
 	EWIGFELS_API void PlayRelease(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Origin, const FVector& Direction, const AActor* Caster);
 }
