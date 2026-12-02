@@ -2,7 +2,7 @@
 rem ==================================================================
 rem  Laesst die LOKALE KI (Ollama) die PLAN.md OHNE Fenster abarbeiten.
 rem  Gedacht fuer Claude per Remote Control (oder Doppelklick).
-rem  Aufruf: Lokal-Plan-Abarbeiten.cmd [modell]   (Standard gemma4:12b)
+rem  Aufruf: Lokal-Plan-Abarbeiten.cmd [modell]   (Standard qwen3.5:9b)
 rem  Ergebnis/Protokoll: .lokal\letzter-lauf.txt   Auftrag: Scripts\Tools\lokal-auftrag.md
 rem  Darf nur: Dateien lesen/aendern, Validatoren und git diff/status.
 rem  Kein Commit, kein Push, keine anderen Befehle.

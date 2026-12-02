@@ -1,8 +1,7 @@
 @echo off
 rem ==================================================================
 rem  Claude Code mit LOKALEM Modell (Ollama) im Fenster starten - 0 Cloud-Tokens.
-rem  Doppelklick genuegt. Ohne Angabe: gemma4:12b.
-rem  Editor offen (wenig VRAM frei)? Stattdessen "Claude-Lokal-Klein.cmd".
+rem  Doppelklick genuegt. Ohne Angabe: qwen3.5:9b (im Test 02.12. das einzige Modell, das Dateien wirklich aendert).
 rem ==================================================================
 setlocal
 call "%~dp0LokalKI-Umgebung.cmd" %1
