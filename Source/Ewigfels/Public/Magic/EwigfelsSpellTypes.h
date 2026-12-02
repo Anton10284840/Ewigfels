@@ -236,6 +236,10 @@ struct EWIGFELS_API FEwigfelsSpellVisual
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Scale = 1.f;
 
+	/** > 0: Effekt (vfx.niagara) bei Selbst-, Kreis- und Boden-Weisen nach so vielen s ausblenden – nötig für Endlos-Effekte (z. B. NS_Player_Buff_Looping). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float Duration = 0.f;
+
 	/** "orb" (Kugel) oder "lance" (gestreckte Lanze) – nur für den Platzhalter-Look. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FName Shape = TEXT("orb");

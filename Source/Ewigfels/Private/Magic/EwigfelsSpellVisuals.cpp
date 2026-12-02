@@ -12,6 +12,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
 #include "NiagaraComponent.h"
+#include "TimerManager.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 
@@ -309,6 +310,28 @@ void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Sp
 		Spell.Delivery.ExplodeRadius > 0.f ? 20000.f : 4000.f, FMath::Max(400.f, Spell.Delivery.ExplodeRadius * 3.f));
 }
 
+namespace
+{
+	/** Endlos-Effekte nach Seconds sanft ausblenden (Deactivate lässt Partikel auslaufen, AutoDestroy räumt auf). */
+	void LimitLifetime(UNiagaraComponent* Comp, float Seconds)
+	{
+		UWorld* World = Comp ? Comp->GetWorld() : nullptr;
+		if (!World || Seconds <= 0.f)
+		{
+			return;
+		}
+		TWeakObjectPtr<UNiagaraComponent> Weak(Comp);
+		FTimerHandle Handle;
+		World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([Weak]()
+		{
+			if (UNiagaraComponent* C = Weak.Get())
+			{
+				C->Deactivate();
+			}
+		}), Seconds, false);
+	}
+}
+
 void EwigfelsSpellVisuals::PlayGround(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, int32 Tick)
 {
 	if (!World || World->GetNetMode() == NM_DedicatedServer)
@@ -319,8 +342,12 @@ void EwigfelsSpellVisuals::PlayGround(UWorld* World, const FEwigfelsSpellDef& Sp
 	if (Tick < 0)
 	{
 		// Vorwarnung: Gegner (und Mitspieler) sehen, wo es gleich einschlägt
-		if (!SpawnNiagaraAt(World, Spell.Visual.Niagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
+		if (UNiagaraComponent* Warn = SpawnNiagaraAt(World, Spell.Visual.Niagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
 			Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		{
+			LimitLifetime(Warn, Spell.Visual.Duration);
+		}
+		else
 		{
 			const float Life = FMath::Max(0.3f, Spell.Delivery.Delay + Spell.Delivery.Ticks * Spell.Delivery.TickInterval);
 			SpawnFlash(World, TEXT("cylinder"), Location + FVector(0.f, 0.f, 3.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
@@ -440,7 +467,11 @@ void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& S
 	case EEwigfelsSpellDelivery::Area:
 	{
 		const FVector Base = Caster ? Caster->GetActorLocation() - FVector(0.f, 0.f, 80.f) : Origin;
-		if (!SpawnNiagaraAt(World, Spell.Visual.Niagara, Base, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.Niagara, Base, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		{
+			LimitLifetime(Comp, Spell.Visual.Duration);
+		}
+		else
 		{
 			SpawnFlash(World, TEXT("cylinder"), Base, FRotator::ZeroRotator, Spell.Visual.Color, FVector(0.2f, 0.2f, 0.04f),
 				FVector(Spell.Delivery.Radius / 50.f, Spell.Delivery.Radius / 50.f, 0.06f), 0.4f, 4000.f, Spell.Delivery.Radius * 1.1f);
@@ -448,9 +479,19 @@ void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& S
 		break;
 	}
 	case EEwigfelsSpellDelivery::Self:
-		// Sanfter Lichtring um den Wirker (Atemwende), ohne grelles Licht
-		if (Caster && !SpawnNiagaraAt(World, Spell.Visual.Niagara, Caster->GetActorLocation(), FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		// Selbst-Weisen: Effekt hängt an der Figur (läuft mit, z. B. Reifpfad), Endlos-Effekte enden nach vfx.duration
+		if (!Caster)
 		{
+			break;
+		}
+		if (UNiagaraComponent* Comp = SpawnNiagaraAttached(Caster->GetRootComponent(), Spell.Visual.Niagara, Spell.Visual.Color, Spell.Visual.Scale,
+			Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		{
+			LimitLifetime(Comp, Spell.Visual.Duration);
+		}
+		else
+		{
+			// Sanfter Lichtring um den Wirker (Atemwende), ohne grelles Licht
 			SpawnFlash(World, TEXT("cylinder"), Caster->GetActorLocation() - FVector(0.f, 0.f, 85.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
 				FVector(0.3f, 0.3f, 0.02f), FVector(2.2f, 2.2f, 0.03f), 0.6f, 1200.f, 300.f);
 		}

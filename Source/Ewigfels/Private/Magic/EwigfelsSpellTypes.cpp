@@ -311,6 +311,7 @@ namespace
 				Out.Visual.BeamStyle = BeamStyle;
 			}
 			Out.Visual.Scale = ReadFloat(V, TEXT("scale"), 1.f);
+			Out.Visual.Duration = FMath::Clamp(ReadFloat(V, TEXT("duration"), 0.f), 0.f, 30.f);
 			const FName Shape = ReadSpellName(V, TEXT("shape"));
 			if (!Shape.IsNone())
 			{
