@@ -2,7 +2,9 @@
 
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
+#include "Combat/EwigfelsForcedMotionComponent.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
+#include "Magic/EwigfelsStatusLookComponent.h"
 #include "Ewigfels.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -31,6 +33,13 @@ void UEwigfelsCombatComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProper
 void UEwigfelsCombatComponent::BeginPlay()
 {
 	Super::BeginPlay();
+	// Status-Look (Eisblock, Noten, Flammen …) nur dort, wo jemand hinschaut
+	AActor* LookOwner = GetOwner();
+	if (LookOwner && GetNetMode() != NM_DedicatedServer && !LookOwner->FindComponentByClass<UEwigfelsStatusLookComponent>())
+	{
+		UEwigfelsStatusLookComponent* Look = NewObject<UEwigfelsStatusLookComponent>(LookOwner, TEXT("EwigfelsStatusLook"));
+		Look->RegisterComponent();
+	}
 	if (GetOwner() && GetOwner()->HasAuthority())
 	{
 		MaxHealth = DefaultMaxHealth;
@@ -117,6 +126,23 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 	{
 		Result = EEwigfelsHitResult::Killed;
 	}
+	else if (Info.Amount > 0.f)
+	{
+		// Schlaf u. ä. endet beim ersten Schaden
+		TArray<FName> Broken;
+		for (const FEwigfelsActiveStatus& Active : ActiveStatuses)
+		{
+			const FEwigfelsStatusDef* ActiveDef = StatusDef(Active.Id);
+			if (ActiveDef && ActiveDef->bBreaksOnDamage)
+			{
+				Broken.Add(Active.Id);
+			}
+		}
+		for (const FName Id : Broken)
+		{
+			RemoveStatus(Id);
+		}
+	}
 
 	if (!Info.bSilent || Result == EEwigfelsHitResult::Killed)
 	{
@@ -178,6 +204,10 @@ void UEwigfelsCombatComponent::ResetCombatState()
 	}
 	bDead = false;
 	ActiveStatuses.Reset();
+	if (UEwigfelsForcedMotionComponent* Motion = GetOwner()->FindComponentByClass<UEwigfelsForcedMotionComponent>())
+	{
+		Motion->Release();
+	}
 	StaggerEndTime = 0.f;
 	InvulnerableEndTime = 0.f;
 	SetHealth(MaxHealth);

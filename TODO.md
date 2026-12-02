@@ -1,12 +1,10 @@
 # TO-DO – Nocturna (die Reihenfolge bis zum fertigen Spiel)
 
-Stand: 27.11.2026, 23:40 Uhr
+Stand: 02.12.2026, 15:20 Uhr
 
 ## 👉 Dein nächster Schritt
 
-> **Gerade nichts zu tun.** Lass den PC an und den Unreal-Editor in Ruhe: Claude arbeitet dort gerade am neuen Look.
->
-> Sobald Claude „fertig“ sagt, übernimmst du PR #15 (Schritt 14).
+> **PR #26 übernehmen** (Schritt 14): Auf GitHub den grünen Knopf „Merge pull request“ drücken. PR #26 enthält alles aus PR #15, nur ohne Konflikte.
 
 Sobald du dran bist, sagt Claude dir Bescheid, immer nur ein Schritt pro Nachricht.
 
@@ -41,10 +39,10 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 11a. 🤖 Zauberworte für die ersten Weisen (Scintivox, Campanimur …)
 - [x] 12. 👤 Pixel 10 Pro eingerichtet (statt Webcam): Live Link Face, gleiches WLAN, Kamera 4K/60 FPS
 - [ ] 12a. 🤝 Handy per Live Link mit Unreal verbinden + Probeaufnahme, sobald der PC frei ist
-- [ ] 13. 🟨 🤝 Blitz aus den Fingern, Zauber mit eigener Wirkung, magische Landung, Foto-Look (PR #15, Claude arbeitet gerade am PC)
+- [ ] 13. 🟨 🤝 Blitz aus den Fingern, Zauber mit eigener Wirkung, magische Landung, Foto-Look (PR #15, am PC grün gebaut)
   - [x] 🤖 Fingergesten aus Gideon (9 Gesten), Zauberrad mit 6 Plätzen, Zauberbuch zum Wählen, bunte Kampf-Anzeige (Controller + Maus)
   - [ ] 🤝 Am PC bauen und Zauberrad/Zauberbuch anschauen
-- [ ] 14. 👤 PR #15 übernehmen, wenn Claude „fertig“ sagt ← **jetzt dran**
+- [ ] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte) ← **jetzt dran**
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
 - [ ] 17. 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430)
