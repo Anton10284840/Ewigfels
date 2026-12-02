@@ -3,10 +3,10 @@ Ziel: Einschläge, Strahlen und Flächen von 17 Weisen nutzen fertige Effekte au
 
 ## Schritte
 - [x] 1. 🧠 Claude – Farb-Brücke (Color Secondary, Flame/Burst/Jet/Flash Base Color, Spark Color Gain), `User.PositionTarget` = Strahl-Ende, `vfx.impact_duration`, Strahl-Effekte enden nach `vfx.duration`, Körper-Effekte hängen am Skelett-Mesh (Spiegelklang/Reifpfad waren deshalb unsichtbar).
-- [ ] 2. `Content/Data/Spells/Grundweisen.json` – im `vfx`-Objekt dieser Weisen die Felder aus der Tabelle unten ergänzen: `funkenstoss`, `reinklang_konter`, `hammerton`, `glutweise`. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-- [ ] 3. `Content/Data/Spells/Kampfweisen.json` – genauso für `paukenschlag`, `sturmweise`. – Prüfung: Validator 0 Fehler.
+- [x] 2. `Content/Data/Spells/Grundweisen.json` – im `vfx`-Objekt dieser Weisen die Felder aus der Tabelle unten ergänzen: `funkenstoss`, `reinklang_konter`, `hammerton`, `glutweise`. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 3. `Content/Data/Spells/Kampfweisen.json` – genauso für `paukenschlag`, `sturmweise`. – Prüfung: Validator 0 Fehler.
 - [ ] 4. `Content/Data/Spells/Kampfweisen2.json` – genauso für `bassbrecher`, `donnerkeil`, `felsfaust`, `glutpeitsche`. – Prüfung: Validator 0 Fehler.
-- [ ] 5. `Content/Data/Spells/Kampfweisen3.json` – genauso für `prellschlag`, `pfeilnote`, `trommelfeuer`, `gegenklang`, `funkenregen`, `erdweise`. – Prüfung: Validator 0 Fehler.
+- [x] 5. `Content/Data/Spells/Kampfweisen3.json` – genauso für `prellschlag`, `pfeilnote`, `trommelfeuer`, `gegenklang`, `funkenregen`, `erdweise`. – Prüfung: Validator 0 Fehler.
 - [ ] 6. 🧠 Claude – Am PC bauen, Weisen-Test mit Bildern, nachbessern.
 
 ## Tabelle (Schritte 2–5): Felder, die ins `vfx`-Objekt kommen

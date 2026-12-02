@@ -44,7 +44,8 @@
         }
       ],
       "vfx": {
-        "scale": 1.0
+        "scale": 1.0,
+        "niagara": "/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst"
       },
       "anim": {
         "gesture": "clap"
@@ -229,7 +230,9 @@
       ],
       "vfx": {
         "scale": 0.8,
-        "glow_color": "#BFD8FF"
+        "niagara": "/Game/NiagaraExamples/FX_Ribbons/NS_TeslaCoil.NS_TeslaCoil",
+        "duration": 0.4,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
       },
       "anim": {
         "gesture": "twitch"

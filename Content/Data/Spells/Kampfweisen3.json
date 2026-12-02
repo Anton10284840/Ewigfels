@@ -44,7 +44,8 @@
       ],
       "vfx": {
         "color": "#FFD36B",
-        "scale": 0.8
+        "scale": 0.8,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
       },
       "anim": {
         "gesture": "flick"
@@ -96,7 +97,8 @@
       ],
       "vfx": {
         "color": "#A8E6FF",
-        "scale": 0.7
+        "scale": 0.7,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Weapons/MuzzleFlashes/NS_MuzzleFlash.NS_MuzzleFlash"
       },
       "anim": {
         "gesture": "stiff"
@@ -150,7 +152,8 @@
       ],
       "vfx": {
         "color": "#FF9A4D",
-        "scale": 0.5
+        "scale": 0.5,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Explosion_Small.NS_Explosion_Small"
       },
       "anim": {
         "gesture": "twitch"
@@ -306,7 +309,8 @@
       ],
       "vfx": {
         "color": "#D9E8FF",
-        "scale": 0.6
+        "scale": 0.6,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst"
       },
       "anim": {
         "gesture": "flick"
@@ -450,7 +454,10 @@
       ],
       "vfx": {
         "color": "#FF7A2E",
-        "scale": 1.1
+        "scale": 1.1,
+        "niagara": "/Game/NiagaraExamples/FX_Misc/NS_Fire.NS_Fire",
+        "duration": 2.6,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
       },
       "anim": {
         "gesture": "lift"
@@ -503,7 +510,8 @@
       ],
       "vfx": {
         "color": "#B08A5A",
-        "scale": 1.0
+        "scale": 1.0,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small"
       },
       "anim": {
         "gesture": "lift"

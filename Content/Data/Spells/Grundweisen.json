@@ -54,7 +54,8 @@
       ],
       "vfx": {
         "color": "#FFE7A0",
-        "scale": 0.55
+        "scale": 0.55,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Funkenstoss",
@@ -158,7 +159,8 @@
       ],
       "vfx": {
         "color": "#F4F7FF",
-        "scale": 0.8
+        "scale": 0.8,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst"
       },
       "description": {
         "de": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise.",
@@ -214,7 +216,8 @@
       ],
       "vfx": {
         "color": "#D9A25C",
-        "scale": 1.0
+        "scale": 1.0,
+        "niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Hammerton",
@@ -274,7 +277,8 @@
       ],
       "vfx": {
         "color": "#FF8A2A",
-        "scale": 0.9
+        "scale": 0.9,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Explosion_Small.NS_Explosion_Small"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Glutweise",
