@@ -3,14 +3,16 @@ Open-World-Zauberer-RPG, eigenständig (keine fremden Marken). Budget 0 €, nur
 Antworten auf Deutsch, kurz, einfach (Nutzer ist Laie). Keine PowerShell-Befehle an den Nutzer: Bauen/Testen läuft per Remote Control.
 
 ## Rollen (verbindlich, spart Cloud-Tokens)
-- **Claude (Cloud) = Architekt + Prüfer:** Analyse, Architektur, schwierige Fehlersuche, `PLAN.md`, Review. Schreibt selbst nur 🧠-Schritte und kleine Review-Fixes.
-- **Lokale KI (Ollama, PC) = Code-Arbeiter:** arbeitet `PLAN.md` ab, hakt `[x]` ab, kleine Anpassungen, Datei-Suche. Modell wählt Claude (Standard `qwen3.5:9b`, muss Werkzeuge können und mit Editor in 12 GB VRAM passen).
-- 🧠 bleibt bei Claude: neue `UCLASS`/`USTRUCT`/Interfaces, UPROPERTY/UFUNCTION-Specifier, Replikation/RPCs, `Build.cs`/neue Module, Speicher/GC/Lebensdauer, Engine-APIs, Änderungen über 3+ Dateien.
+- **Claude (Haupt-Instanz) = Architekt + Prüfer:** Analyse, Architektur, schwierige Fehlersuche, `PLAN.md`, finales Review. Schreibt selbst nur 🧠-Schritte, kleine Review-Fixes und übernimmt, wenn die lokale KI 2× am selben Fehler scheitert.
+- **Suchen:** größere Datei-/Code-Suchen an den Sub-Agenten `ue5-explorer` (nur lesen, günstiges Modell, kurze Antwort mit `Datei:Zeile`). Kleine gezielte `grep` darf Claude selbst.
+- **Lokale KI (Ollama, PC) = Code-Arbeiter:** arbeitet `PLAN.md` ab, hakt `[x]` ab, Routine-Code, Refactorings, kleine Fixes. Kein Cloud-Sub-Agent für Umsetzung oder Review (kosten Cloud-Tokens).
+- **Modelle:** nicht starr. Claude wählt: stark fürs Planen/Prüfen, günstig für Suche, lokal fürs Umsetzen (Standard `qwen3.5:9b`, muss Werkzeuge können, mit Editor in 12 GB VRAM).
+- 🧠 bleibt bei Claude: neue `UCLASS`/`USTRUCT`/Interfaces, Specifier-Entscheidungen, Replikation/RPCs, `Build.cs`/Module, Speicher/GC/Lebensdauer, unbekannte Engine-APIs, 3+ verzahnte Dateien.
 
 ## Ablauf
-1. `/plan <Aufgabe>` → `PLAN.md` im Root: je Schritt eine Datei, exakte Pfade, Klassen, Signaturen, Header-Änderung, Prüfung, `- [ ]`.
-2. Claude startet die lokale KI selbst per Remote Control: `Scripts\Tools\Lokal-Plan-Abarbeiten.cmd` (Nutzer muss nichts tun). Nach jedem C++-Schritt baut sie mit `Scripts\Tools\Build-Kurz.cmd` (nur Fehlerzeilen) und repariert höchstens 2×.
-3. `/review` → nur `git diff` + `PLAN.md` + Build-Ergebnis prüfen, Fixes, dann committen.
+1. `/plan <Aufgabe>` → `PLAN.md` im Root: je Schritt eine Datei, exakte Pfade, Signaturen, Prüfung, `- [ ]`. Erster C++-Schritt enthält ein kurzes Musterbeispiel.
+2. Claude startet die lokale KI per Remote Control: `Scripts\Tools\Lokal-Plan-Abarbeiten.cmd`. Nach jedem C++-Schritt `Scripts\Tools\Build-Kurz.cmd` (nur Fehlerzeilen), max. 2 Reparaturen.
+3. `/review` → `git diff` + `PLAN.md` + Build-Ergebnis, Fixes, committen. `/handoff` vor Sitzungsende.
 
 ## Lesen sparsam
 - Erst `grep -n`/`rg`, dann gezielt Zeilenbereiche. Nie komplett: `GAME_PROMPT.md`, `docs/*_BIBLE.md`, `docs/GDD.md`, `docs/missions/`, `docs/regionen/`, `PROGRESS.md`, `TODO.md`.
@@ -18,7 +20,8 @@ Antworten auf Deutsch, kurz, einfach (Nutzer ist Laie). Keine PowerShell-Befehle
 - Wo was liegt, Kernbegriffe, Befehle: `docs/PROJEKT_KARTE.md` (abschnittsweise).
 
 ## Code-Regeln
-- Komponenten + Interfaces, keine Monster-Klassen. Präfix `Ewigfels`. Kommentare Deutsch, knapp.
+- Komponenten + Interfaces, keine Monster-Klassen. Präfix `Ewigfels`. Kommentare Deutsch, knapp. Stil knapp, keine Füllwörter.
+- UE5: UObject-Zeiger immer `UPROPERTY()`/`TObjectPtr` (GC), Forward Declarations im Header + IWYU, `PrimaryActorTick.bCanEverTick = false` als Standard. Bekannte Fallen: `docs/PITFALLS.md`, Entscheidungen: `docs/DECISIONS.md`.
 - Datengetrieben: JSON in `Content/Data/**`, Texte über String Tables (DE + EN). Zaubersystem eigen (kein GAS), Dialoge SUDS.
 - Koop-fähig: Werte nur mit `HasAuthority()`, Server-RPCs, `DOREPLIFETIME`/OnRep, Optik per Multicast, nie „Spieler 0“.
 - Binär-Assets (`*.uasset`, `*.umap`, `art/`) nie in Git.
