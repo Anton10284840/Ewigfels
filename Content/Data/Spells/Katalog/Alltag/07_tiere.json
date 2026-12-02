@@ -1,0 +1,425 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'tiere' (20 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A206",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Krähenruf",
+    "en": "Crow Call"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Eine Laternenkrähe bringt dir einen Gegenstand oder eine Nachricht."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A207",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Mooslingschnurren",
+    "en": "Mossling Purr"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Moosling rollt sich bei dir zusammen und frisst Nachhall-Reste (senkt Nachhall leicht)."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A208",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Nebelfuchsspur",
+    "en": "Mist Fox Trail"
+   },
+   "grundton": "Firn",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Nebelfuchs führt dich zu einem Geheimnis (oder im Kreis, wenn er Lust hat)."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A209",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Reihergesang",
+    "en": "Heron Song"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Der zweistimmige Ruf des Stelzreihers öffnet Klangschreine."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A210",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Robbenwelle",
+    "en": "Seal Wave"
+   },
+   "grundton": "Quell",
+   "wirkart": "kreisen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Eine Gischtrobbe schiebt dich auf einer Welle über das Wasser."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A211",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Mottenmuster",
+    "en": "Moth Pattern"
+   },
+   "grundton": "Hall",
+   "wirkart": "schnippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Glimmermotten zeigen auf ihren Flügeln das Muster einer Melodie (Rätselhinweis)."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A212",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Bärenbrummen",
+    "en": "Bear Hum"
+   },
+   "grundton": "Grund",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein tiefes Brummen, das Borkenbären friedlich macht."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A213",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Schildkrötenschrift",
+    "en": "Tortoise Script"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Liest die Kael-Inschriften auf dem Panzer einer Runenschildkröte."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A214",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Wolfsheulen",
+    "en": "Wolf Howl"
+   },
+   "grundton": "Firn",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 3,
+   "cost": 5,
+   "description": {
+    "de": "Firnwolf-Welpen antworten und folgen dir."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A215",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Rochengleiten",
+    "en": "Ray Glide"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Ein Wolkenrochen trägt dich ein Stück durch die Luft."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A216",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Kristallwalgesang",
+    "en": "Crystal Whale Song"
+   },
+   "grundton": "Hall",
+   "wirkart": "singen",
+   "wirkung": "licht",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "Die Höhle leuchtet, wenn du mit dem Kristallwal singst."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A217",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Unkenstille",
+    "en": "Toad Hush"
+   },
+   "grundton": "Quell",
+   "wirkart": "kreisen",
+   "wirkung": "ki",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Moorlicht-Unken bleiben ruhig und springen dich nicht an."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A218",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Katzengruß",
+    "en": "Cat Greeting"
+   },
+   "grundton": "Wachs",
+   "wirkart": "schnippen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Jede Katze kommt zum Streicheln."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "hedda"
+   }
+  },
+  {
+   "id": "A219",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Hühnerruf",
+    "en": "Chicken Call"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Entlaufene Hühner laufen zurück in den Stall (Kesselbrunn-Sidequest)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "hedda"
+   }
+  },
+  {
+   "id": "A220",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Pferdeflüstern",
+    "en": "Horse Whisper"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein scheues Pferd oder Reittier lässt sich anfassen."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A221",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Bienentanz",
+    "en": "Bee Dance"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tanzen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Bienen zeigen dir, wo Honig oder seltene Blumen sind."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A222",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Froschkuss",
+    "en": "Frog Kiss"
+   },
+   "grundton": "Quell",
+   "wirkart": "tippen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Frosch quakt dir ein Geheimnis. Herr Quaak bleibt leider ein Frosch."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "tilda"
+   }
+  },
+  {
+   "id": "A223",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Fischschwarm",
+    "en": "Fish School"
+   },
+   "grundton": "Quell",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Fische versammeln sich im Wasser vor dir (Angeln)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "wenke"
+   }
+  },
+  {
+   "id": "A224",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Adlerpfiff",
+    "en": "Eagle Whistle"
+   },
+   "grundton": "Strom",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 3,
+   "cost": 5,
+   "description": {
+    "de": "Ein Zinnadler fordert dich zum Flugrennen heraus."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  },
+  {
+   "id": "A225",
+   "kind": "alltag",
+   "heft": "tiere",
+   "name": {
+    "de": "Echohundbellen",
+    "en": "Echo Hound Bark"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Dein geretteter Echohund findet Dinge, die in den Nachhall gefallen sind."
+   },
+   "learn": {
+    "how": "kreatur",
+    "who": "kreatur"
+   }
+  }
+ ]
+}

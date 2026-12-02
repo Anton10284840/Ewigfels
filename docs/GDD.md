@@ -133,7 +133,7 @@ Lore-Regeln stehen in [STORY_BIBLE §3](STORY_BIBLE.md#3-magiesystem-resonanz). 
 
 ### 4.2 Weisen (Zauber): 430 – Kern, Alltag, Koop (E10)
 
-**Vollständiges System:** [WEISEN.md](WEISEN.md) · **alle Weisen mit Akkord, Effekt, Combo und Lehrer:** [WEISEN_KATALOG.md](WEISEN_KATALOG.md) (automatisch aus `Content/Data/Spells/Katalog/*.json`).
+**Vollständiges System:** [WEISEN.md](WEISEN.md) · **alle Weisen mit Akkord, Effekt, Combo und Lehrer:** [WEISEN_KATALOG.md](WEISEN_KATALOG.md) (automatisch aus `Content/Data/Spells/Katalog/**/*.json`).
 
 Steuerung: 4 aktive Kernweisen auf dem Schnellwahl-Ring, bis zu 4 Ringe (16 Slots), Wahlrad für Ringe. Basisangriff (Funkenstoß) immer verfügbar. Alltagsweisen über das **Alltagsrad** (8 Favoriten) und den **Kontext-Vorschlag** am Objekt (WEISEN §5).
 
