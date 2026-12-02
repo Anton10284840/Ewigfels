@@ -14,7 +14,7 @@ Antworten auf Deutsch, kurz, einfach (Nutzer ist Laie). Keine PowerShell-Befehle
 
 ## Lesen sparsam
 - Erst `grep -n`/`rg`, dann gezielt Zeilenbereiche. Nie komplett: `GAME_PROMPT.md`, `docs/*_BIBLE.md`, `docs/GDD.md`, `docs/missions/`, `docs/regionen/`, `PROGRESS.md`, `TODO.md`.
-- `docs/WEISEN_KATALOG.md` nie (erzeugt); `Content/Data/Spells/Katalog/*.json` nur per `grep`/Python.
+- `docs/WEISEN_KATALOG.md` nie (erzeugt); Katalog: `Kernweisen.json` nur per `grep`/Python, Alltagsweisen je Heft in `Katalog/Alltag/NN_<heft>.json` (nur das nötige Heft öffnen).
 - Wo was liegt, Kernbegriffe, Befehle: `docs/PROJEKT_KARTE.md` (abschnittsweise).
 
 ## Code-Regeln

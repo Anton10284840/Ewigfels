@@ -1,0 +1,530 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'stil' (25 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A161",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Haarschimmer",
+    "en": "Hair Shimmer"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Deine Haare leuchten leicht in deiner Magiefarbe."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A162",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Strähnenzauber",
+    "en": "Streak Charm"
+   },
+   "grundton": "Wachs",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Farbige Strähnen, frei wählbar, bis du sie wegwischst."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "barbier"
+   }
+  },
+  {
+   "id": "A163",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Lockenwirbel",
+    "en": "Curl Whirl"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Glatte Haare werden lockig."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "barbier"
+   }
+  },
+  {
+   "id": "A164",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Glatthaar",
+    "en": "Sleek Hair"
+   },
+   "grundton": "Quell",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Lockige Haare werden glatt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "barbier"
+   }
+  },
+  {
+   "id": "A165",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Augenfunkeln",
+    "en": "Eye Sparkle"
+   },
+   "grundton": "Hall",
+   "wirkart": "schnippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "In deinen Augen funkeln kleine Lichter."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A166",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Sternensprossen",
+    "en": "Star Freckles"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Deine Sommersprossen werden zu kleinen Sternchen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A167",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Wangenrot",
+    "en": "Rosy Cheeks"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Frische, rote Wangen wie nach einem Winterspaziergang."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A168",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Nagelglanz",
+    "en": "Nail Gloss"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Fingernägel glänzen wie Perlmutt oder in Turmfarbe."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "barbier"
+   }
+  },
+  {
+   "id": "A169",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Umhangwehen",
+    "en": "Dramatic Cape"
+   },
+   "grundton": "Strom",
+   "wirkart": "summen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Dein Umhang weht dramatisch, auch ohne Wind."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "aurelia"
+   }
+  },
+  {
+   "id": "A170",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Saumglitzer",
+    "en": "Hem Glitter"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Der Saum deiner Kleidung glitzert."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "schneiderin"
+   }
+  },
+  {
+   "id": "A171",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Blütenschritte",
+    "en": "Blossom Steps"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Bei jedem Schritt fallen kleine Blüten."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A172",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Schattenkleid",
+    "en": "Shadow Dress"
+   },
+   "grundton": "Hall",
+   "wirkart": "kreisen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Deine Kleidung wird für eine Stunde tiefschwarz mit Sternen."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "aurelia"
+   }
+  },
+  {
+   "id": "A173",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Funkenfarbe",
+    "en": "Spark Colour"
+   },
+   "grundton": "Glut",
+   "wirkart": "schnippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Deine Funken bekommen eine andere Farbe als die deiner Ringe."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ambros"
+   }
+  },
+  {
+   "id": "A174",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Seifenkrone",
+    "en": "Bubble Crown"
+   },
+   "grundton": "Quell",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Eine Krone aus Seifenblasen schwebt über deinem Kopf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A175",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Nebelschleppe",
+    "en": "Mist Train"
+   },
+   "grundton": "Firn",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Eine Schleppe aus Nebel folgt dir."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "aurelia"
+   }
+  },
+  {
+   "id": "A176",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Herbstlaub",
+    "en": "Autumn Leaves"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein paar bunte Blätter kreisen langsam um dich."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A177",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Schneehaar",
+    "en": "Snow Hair"
+   },
+   "grundton": "Firn",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Schneeflocken glitzern in deinen Haaren."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "barbier"
+   }
+  },
+  {
+   "id": "A178",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Leuchtzeichen",
+    "en": "Glow Mark"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein leuchtendes Zeichen auf Haut oder Kleidung (verblasst nach einem Tag)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A179",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Glöckchenschritte",
+    "en": "Bell Steps"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Deine Schritte klingen wie kleine Glöckchen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "schneiderin"
+   }
+  },
+  {
+   "id": "A180",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Stiefelglanz",
+    "en": "Boot Shine"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Stiefel spiegeln wie frisch poliert."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "schneiderin"
+   }
+  },
+  {
+   "id": "A181",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Federwechsel",
+    "en": "Feather Swap"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Die Feder an deinem Hut wechselt Farbe und Form."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "schneiderin"
+   }
+  },
+  {
+   "id": "A182",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Musterwechsel",
+    "en": "Pattern Swap"
+   },
+   "grundton": "Wachs",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Das Muster eines Kleidungsstücks wechselt (Karo, Streifen, Sterne)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "schneiderin"
+   }
+  },
+  {
+   "id": "A183",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Kragenstand",
+    "en": "Collar Up"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Der Kragen stellt sich auf, der Schal bindet sich schick."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "aurelia"
+   }
+  },
+  {
+   "id": "A184",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Duellgruß",
+    "en": "Duel Salute"
+   },
+   "grundton": "Glut",
+   "wirkart": "klatschen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Funkenregen beim Verbeugen vor dem Duell."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "aurelia"
+   }
+  },
+  {
+   "id": "A185",
+   "kind": "alltag",
+   "heft": "stil",
+   "name": {
+    "de": "Ringklang",
+    "en": "Ring Chime"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Deine Stimmringe klingen beim Gestikulieren leise wie Glas."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ambros"
+   }
+  }
+ ]
+}

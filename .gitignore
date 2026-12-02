@@ -85,3 +85,6 @@ desktop.ini
 
 # --- Lokale KI: Protokolle (Scripts/Tools/Lokal-Plan-Abarbeiten.cmd) ---
 .lokal/
+
+# --- Graphify: erzeugter Wissensgraph (lokal neu bauen) ---
+graphify-out/

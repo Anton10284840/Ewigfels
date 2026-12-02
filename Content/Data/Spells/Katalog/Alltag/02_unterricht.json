@@ -1,0 +1,1181 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'unterricht' (56 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A050",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Stimmgabel",
+    "en": "Tuning Fork"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Summen zeigt den Grundton eines Dings, und damit, welche Weise darauf wirkt. Der Schlüssel zum Probieren."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A051",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Hörrohr",
+    "en": "Ear Trumpet"
+   },
+   "grundton": "Hall",
+   "wirkart": "kreisen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Hört Gespräche hinter Türen und Wänden bis 10 m (Gerüchte)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A052",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Notenschrift",
+    "en": "Note Script"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Leuchtende Noten in die Luft schreiben, die sich selbst abspielen. Eigene Melodien speichern."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A053",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Klangfarbe",
+    "en": "Tone Colour"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Gegenstand klingt anders: Glas wie Holz, Holz wie Glocke."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A054",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Taktgefühl",
+    "en": "Sense of Beat"
+   },
+   "grundton": "Grund",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Rhythmen von Pendeln, Fallen und Maschinen werden als Lichtpuls sichtbar."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A055",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Dämpfer",
+    "en": "Damper"
+   },
+   "grundton": "Firn",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Macht einen Gegenstand stumm: Glocke, Wecker, quietschende Tür."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A056",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Stimmprobe",
+    "en": "Voice Check"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt, welche Freunde in der Nähe sind."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "edda"
+   }
+  },
+  {
+   "id": "A057",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Zielfunke",
+    "en": "Mark Spark"
+   },
+   "grundton": "Glut",
+   "wirkart": "schnippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Funke markiert ein Ziel für Begleiter und Mitspieler."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A058",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Kegelstoß",
+    "en": "Skittle Shove"
+   },
+   "grundton": "Grund",
+   "wirkart": "schnippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein leichter Gegenstand wird kräftig weggestoßen (Kegelbahn-Minispiel)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A059",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Türklopfer",
+    "en": "Door Knocker"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Klopft laut an eine Tür in bis zu 30 m Entfernung."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A060",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Prellball",
+    "en": "Bounce Ball"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Lichtball hüpft durch den Raum, Tiere und Kinder jagen ihn."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A061",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Trefferglocke",
+    "en": "Target Bell"
+   },
+   "grundton": "Hall",
+   "wirkart": "schnippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Lässt eine Zielglocke aus 30 m klingen (Übungsstand, Rätsel)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A062",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Funkenkette",
+    "en": "Spark Chain"
+   },
+   "grundton": "Glut",
+   "wirkart": "streichen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Funken springen von Laterne zu Laterne und zünden alle an."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A063",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Nagelklopf",
+    "en": "Nail Tap"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Schlägt Nägel ein und repariert Bretter (Turmzimmer)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  },
+  {
+   "id": "A064",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Regenhaut",
+    "en": "Rain Skin"
+   },
+   "grundton": "Quell",
+   "wirkart": "summen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Kleidung bleibt eine Stunde trocken."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A065",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Polsterklang",
+    "en": "Cushion Tone"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Ding wird weich wie ein Kissen, Stürze darauf tun nicht weh."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A066",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Warnglocke",
+    "en": "Alarm Bell"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Gegenstand klingelt, wenn ihn jemand berührt (Zimmer schützen, Fallen)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A067",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Funkenzaun",
+    "en": "Spark Fence"
+   },
+   "grundton": "Glut",
+   "wirkart": "streichen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Glimmende Linie am Boden, Tiere bleiben dahinter."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A068",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Schienenklang",
+    "en": "Splint Tone"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Stützt ein verletztes Bein bei Mensch oder Tier (Erste Hilfe)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A069",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Windschutz",
+    "en": "Draft Guard"
+   },
+   "grundton": "Firn",
+   "wirkart": "kreisen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Kerzen und Lagerfeuer gehen bei Wind nicht aus."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A070",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Mutmacher",
+    "en": "Courage Hum"
+   },
+   "grundton": "Glut",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Beruhigt einen ängstlichen NPC oder Begleiter (neue Gesprächsoption)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A071",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Wetterfühler",
+    "en": "Weather Sense"
+   },
+   "grundton": "Strom",
+   "wirkart": "pfeifen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt das Wetter der nächsten Stunden."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A072",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Eiswürfel",
+    "en": "Ice Cube"
+   },
+   "grundton": "Firn",
+   "wirkart": "schnippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Eiswürfel ins Glas (kleine Geschenke für NPCs im Sommer)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A073",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Glutstein",
+    "en": "Hearth Stone"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Stein glüht stundenlang (Wärmflasche, Lager)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A074",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Wolkenschäfchen",
+    "en": "Cloudlet"
+   },
+   "grundton": "Quell",
+   "wirkart": "pusten",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Eine kleine Regenwolke über einem Ziel (gießen oder ärgern)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A075",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Blitzfänger",
+    "en": "Lightning Catcher"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Gegenstand zieht Blitze an (Gewitter-Rätsel)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A076",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Glasperle",
+    "en": "Glass Bead"
+   },
+   "grundton": "Glut",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Schmilzt Sand zu einer Glasperle (Handwerk)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A077",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Windfahne",
+    "en": "Wind Vane"
+   },
+   "grundton": "Strom",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt die Windrichtung (Gleiten, Segeln)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A078",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Farbtausch",
+    "en": "Colour Swap"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ändert die Farbe eines Gegenstands: Kerze, Teller, Hut."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A079",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Knopfmaus",
+    "en": "Button Mouse"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Knopf wird zur Maus und wieder zurück (erste Prüfungsaufgabe)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A080",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Tassenkröte",
+    "en": "Teacup Toad"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Eine Teetasse wird kurz zur Kröte und hüpft davon."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A081",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Stuhltanz",
+    "en": "Chair Dance"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Alle Möbel im Raum tanzen einen Ringelreihen."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A082",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Federleicht",
+    "en": "Featherweight"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Gegenstand wird federleicht (schwere Kisten tragen)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A083",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Knotenlied",
+    "en": "Knot Song"
+   },
+   "grundton": "Quell",
+   "wirkart": "streichen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Knoten und Schnürsenkel lösen oder binden sich."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A084",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Notenfalter",
+    "en": "Note Moth"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Papier faltet sich zu einem summenden Papierfalter, der einen Brief zustellt."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "ollendorf"
+   }
+  },
+  {
+   "id": "A085",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Rührlied",
+    "en": "Stirring Song"
+   },
+   "grundton": "Quell",
+   "wirkart": "summen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Der Kessel rührt sich selbst im Takt (Tränke-Minispiel)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A086",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Flammenregler",
+    "en": "Flame Tuner"
+   },
+   "grundton": "Glut",
+   "wirkart": "kreisen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Herdflamme heller oder dunkler drehen."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A087",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Duftfaden",
+    "en": "Scent Thread"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Riecht Zutaten: Kräuter in der Nähe zeigen sich als Duftfäden."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A088",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Siedepunkt",
+    "en": "Boiling Point"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Eine Flüssigkeit kocht sofort."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A089",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Kühlklang",
+    "en": "Cooling Tone"
+   },
+   "grundton": "Firn",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Trank kühlt sofort ab."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A090",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Tropfenzähler",
+    "en": "Drop Counter"
+   },
+   "grundton": "Quell",
+   "wirkart": "schnippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Genau ein Tropfen, nicht mehr (Präzision im Tränkebrauen)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A091",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Blubberprobe",
+    "en": "Bubble Test"
+   },
+   "grundton": "Quell",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Der Kessel blubbert bunte Blasen: die Farbe verrät, ob der Trank gelingt."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "kesselmayr"
+   }
+  },
+  {
+   "id": "A092",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Tierflüstern",
+    "en": "Beast Whisper"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Die Stimmung eines Tiers erscheint als Symbol über dem Kopf."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A093",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Futterruf",
+    "en": "Feeding Call"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Alle Tiere im Gehege kommen zum Fressen."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A094",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Fellbürste",
+    "en": "Fur Brush"
+   },
+   "grundton": "Wachs",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Bürstet Fell und Gefieder, das Tier glänzt und mag dich mehr."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A095",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Schnurrklang",
+    "en": "Purr Tone"
+   },
+   "grundton": "Grund",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ahmt Schnurren nach und beruhigt katzenartige Tiere."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A096",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Spurenlesen",
+    "en": "Track Reading"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt Tierspuren in der Umgebung."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A097",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Nestwärme",
+    "en": "Nest Warmth"
+   },
+   "grundton": "Glut",
+   "wirkart": "summen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Wärmt Eier und Nester (Brut-Quests)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A098",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Mottenlicht",
+    "en": "Moth Light"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Lockt Glimmermotten an, die dir als Licht folgen."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "saphira"
+   }
+  },
+  {
+   "id": "A099",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Sternenpunkt",
+    "en": "Star Point"
+   },
+   "grundton": "Hall",
+   "wirkart": "schnippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Markiert einen Stern und zeigt Namen und Sternbild."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  },
+  {
+   "id": "A100",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Mondmesser",
+    "en": "Moon Gauge"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt die Phasen beider Monde und wann die nächste Doppelnacht ist."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  },
+  {
+   "id": "A101",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Himmelskarte",
+    "en": "Sky Map"
+   },
+   "grundton": "Hall",
+   "wirkart": "kreisen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Projiziert eine Sternkarte an die Decke (Turmzimmer-Deko)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  },
+  {
+   "id": "A102",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Nordfaden",
+    "en": "North Thread"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein leuchtender Faden zeigt die Richtung zu deiner Markierung."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  },
+  {
+   "id": "A103",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Nachtaugen",
+    "en": "Night Eyes"
+   },
+   "grundton": "Firn",
+   "wirkart": "summen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "2 Minuten besser sehen im Dunkeln."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  },
+  {
+   "id": "A104",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Sternstaub",
+    "en": "Stardust"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Glitzer um dich herum (Fotomodus, Wünsche)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  },
+  {
+   "id": "A105",
+   "kind": "alltag",
+   "heft": "unterricht",
+   "name": {
+    "de": "Kometenschweif",
+    "en": "Comet Tail"
+   },
+   "grundton": "Glut",
+   "wirkart": "streichen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Deine Sprünge ziehen einen Funkenschweif hinter sich her."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "morgenroth"
+   }
+  }
+ ]
+}

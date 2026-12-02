@@ -2,7 +2,8 @@
 """
 Prüfskript für den Weisen-Katalog (Nocturna / Ewigfels).
 
-Liest Content/Data/Spells/Katalog/{Kernweisen,Alltagsweisen,Koopweisen,Lehrer}.json und prüft:
+Liest Content/Data/Spells/Katalog/{Kernweisen,Koopweisen,Lehrer}.json und Katalog/Alltag/*.json
+(ein Heft pro Datei, Reihenfolge nach Dateiname) und prüft:
   - doppelte IDs und Namen, Pflichtfelder, Name in "de" und "en"
   - erlaubte Werte (Schule, Grundton, Wirkart, Wirkung, Lernweg)
   - learn.who zeigt auf einen Eintrag in Lehrer.json, und der ist im Akt der Weise schon erreichbar
@@ -54,6 +55,18 @@ class Report:
 
     def warn(self, where, msg):
         self.warnings.append(f"WARNUNG {where}: {msg}")
+
+
+def load_dir(sub, key, rep):
+    """Alle *.json eines Unterordners, nach Dateiname sortiert, zu einer Liste zusammenfügen."""
+    d = KAT / sub
+    files = sorted(d.glob("*.json")) if d.is_dir() else []
+    if not files:
+        rep.error(f"{sub}/", "keine Dateien gefunden")
+    out = []
+    for p in files:
+        out += load(f"{sub}/{p.name}", key, rep)
+    return out
 
 
 def load(name, key, rep):
@@ -109,7 +122,7 @@ def main() -> int:
     if len(teachers) != len(teachers_list):
         rep.error("Lehrer.json", "doppelte Lehrer-ID")
     kern = load("Kernweisen.json", "spells", rep)
-    alltag = load("Alltagsweisen.json", "spells", rep)
+    alltag = load_dir("Alltag", "spells", rep)
     koop = load("Koopweisen.json", "spells", rep)
 
     ids: set[str] = set()

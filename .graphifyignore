@@ -1,0 +1,56 @@
+# .graphifyignore – was Graphify NICHT in den Wissensgraphen aufnimmt (gitignore-Syntax).
+# Ziel: nur Source/, docs/ und Content/Data/ abbilden, damit der Graph klein und nützlich bleibt.
+
+# UE-Build, Caches, IDE
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+Build/
+Platforms/
+.vs/
+.vscode/
+.idea/
+.git/
+.lokal/
+graphify-out/
+
+# Drittanbieter und Werkzeuge (kein eigener Spielcode)
+Plugins/
+Scripts/
+.claude/
+Config/
+
+# Content: nur Content/Data/ ist Text; alles andere sind Binär-Assets
+Content/Animations/
+Content/Audio/
+Content/Characters/
+Content/Cinematics/
+Content/Environment/
+Content/Maps/
+Content/UI/
+Content/VFX/
+*.uasset
+*.umap
+*.ubulk
+*.uexp
+
+# Bilder, Medien, Rohdaten
+art/
+raw/
+models/
+*.png
+*.jpg
+*.exr
+*.tga
+*.psd
+*.fbx
+*.blend
+*.wav
+*.ogg
+*.mp4
+
+# Erzeugt oder riesig, bringt dem Graphen nichts
+docs/WEISEN_KATALOG.md
+GAME_PROMPT.md
+*.log

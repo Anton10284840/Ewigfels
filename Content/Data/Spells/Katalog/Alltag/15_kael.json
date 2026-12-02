@@ -1,0 +1,320 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'kael' (15 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A344",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Vor anu",
+    "en": "Vor anu"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "„Der Ton ist Leben“: Ein Pflänzchen wächst aus nacktem Stein."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A345",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Ilm kor",
+    "en": "Ilm kor"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "„Licht-Tor“: Ein Torbogen aus Licht zeigt, wo früher eine Tür war."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A346",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Seth myr",
+    "en": "Seth myr"
+   },
+   "grundton": "Grund",
+   "wirkart": "pfeifen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "„Stein-Himmel“: Ein Stein schwebt zum Himmel und bleibt dort hängen."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A347",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Nym vor",
+    "en": "Nym vor"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "„Echo-Ton“: Du hörst, was an diesem Ort zuletzt gesagt wurde."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A348",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Thas ilm",
+    "en": "Thas ilm"
+   },
+   "grundton": "Firn",
+   "wirkart": "kreisen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "„Stilles Licht“: Ein Licht, das keinen Schatten wirft."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A349",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Kael ir",
+    "en": "Kael ir"
+   },
+   "grundton": "Hall",
+   "wirkart": "singen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "„Die Gesänge“: Alte Inschriften singen, wenn du sie berührst."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A350",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Anu seth",
+    "en": "Anu seth"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 2,
+   "cost": 4,
+   "description": {
+    "de": "„Lebender Stein“: Eine Steinfigur dreht kurz den Kopf nach dir."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A351",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Myr vor",
+    "en": "Myr vor"
+   },
+   "grundton": "Strom",
+   "wirkart": "pfeifen",
+   "wirkung": "welt",
+   "unlock": 2,
+   "cost": 6,
+   "description": {
+    "de": "„Himmelston“: Die Wolken über dir öffnen sich für einen Sonnenstrahl."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  },
+  {
+   "id": "A352",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Rael ilm",
+    "en": "Rael ilm"
+   },
+   "grundton": "Glut",
+   "wirkart": "schnippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "„Herrinnen-Licht“: Ein violetter Funke, den nur Nym erkennt."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "nym"
+   }
+  },
+  {
+   "id": "A353",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Kor thas",
+    "en": "Kor thas"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "„Tor der Stille“: Zeigt dünne Orte zum Nachhall."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "nym"
+   }
+  },
+  {
+   "id": "A354",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Vor kael",
+    "en": "Vor kael"
+   },
+   "grundton": "Hall",
+   "wirkart": "singen",
+   "wirkung": "welt",
+   "unlock": 2,
+   "cost": 6,
+   "description": {
+    "de": "„Ton des Volkes“: Ein Kael-Echo singt mit dir und zeigt dir eine verlorene Erinnerung."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "echos"
+   }
+  },
+  {
+   "id": "A355",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Ilm nym",
+    "en": "Ilm nym"
+   },
+   "grundton": "Quell",
+   "wirkart": "pusten",
+   "wirkung": "licht",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "„Licht-Echo“: Eine Lichtgestalt wiederholt deine Bewegungen."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "echos"
+   }
+  },
+  {
+   "id": "A356",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Seth anu",
+    "en": "Seth anu"
+   },
+   "grundton": "Grund",
+   "wirkart": "stampfen",
+   "wirkung": "welt",
+   "unlock": 3,
+   "cost": 6,
+   "description": {
+    "de": "„Stein-Leben“: Moos und Blumen überwachsen eine Ruine für eine Nacht."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "echos"
+   }
+  },
+  {
+   "id": "A357",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Thas vor",
+    "en": "Thas vor"
+   },
+   "grundton": "Firn",
+   "wirkart": "summen",
+   "wirkung": "ton",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "„Stille-Ton“: Für einen Herzschlag hörst du den Urton, ohne ihn zu spielen. Nachhall +1."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "echos"
+   }
+  },
+  {
+   "id": "A358",
+   "kind": "alltag",
+   "heft": "kael",
+   "name": {
+    "de": "Myr kor",
+    "en": "Myr kor"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "„Himmelstor“: Ein Windstrom trägt dich zu einer Treibenden Insel hinauf."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "schrein"
+   }
+  }
+ ]
+}

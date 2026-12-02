@@ -1,0 +1,425 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'fest' (20 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A186",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Laternensegen",
+    "en": "Lantern Blessing"
+   },
+   "grundton": "Glut",
+   "wirkart": "pusten",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Deine Laterne steigt sanft auf und schwebt über den See."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "ilsenlicht"
+   }
+  },
+  {
+   "id": "A187",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Lichterboot",
+    "en": "Light Boat"
+   },
+   "grundton": "Quell",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Papierboot leuchtet und fährt allein über das Wasser."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "ilsenlicht"
+   }
+  },
+  {
+   "id": "A188",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Wunschfunke",
+    "en": "Wish Spark"
+   },
+   "grundton": "Glut",
+   "wirkart": "schnippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Funke steigt hoch und zerplatzt in deiner Turmfarbe."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "ilsenlicht"
+   }
+  },
+  {
+   "id": "A189",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Feuerblume",
+    "en": "Fire Flower"
+   },
+   "grundton": "Glut",
+   "wirkart": "klatschen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Kleines Feuerwerk in Blumenform."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "ilsenlicht"
+   }
+  },
+  {
+   "id": "A190",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Kürbisgrinsen",
+    "en": "Pumpkin Grin"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Kürbis bekommt ein leuchtendes Gesicht, das dir nachschaut."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "ilsenlicht"
+   }
+  },
+  {
+   "id": "A191",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Schneeballformer",
+    "en": "Snowball Maker"
+   },
+   "grundton": "Firn",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Schneebälle formen sich von selbst und stapeln sich."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "firnnacht"
+   }
+  },
+  {
+   "id": "A192",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Eisfigur",
+    "en": "Ice Sculpture"
+   },
+   "grundton": "Firn",
+   "wirkart": "streichen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Aus einem Eisblock wird eine Figur (Wettbewerb an der Firnnacht)."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "firnnacht"
+   }
+  },
+  {
+   "id": "A193",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Schneeengel",
+    "en": "Snow Angel"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Dein Schneeengel leuchtet die ganze Nacht."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "firnnacht"
+   }
+  },
+  {
+   "id": "A194",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Frostschmuck",
+    "en": "Frost Ornament"
+   },
+   "grundton": "Firn",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Baum funkelt mit Eiskristallen."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "firnnacht"
+   }
+  },
+  {
+   "id": "A195",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Blütenregen",
+    "en": "Blossom Rain"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Blüten regnen über einen Platz."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "wachsfest"
+   }
+  },
+  {
+   "id": "A196",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Kranzflechten",
+    "en": "Wreath Weave"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Blumen flechten sich zu einem Kranz."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "wachsfest"
+   }
+  },
+  {
+   "id": "A197",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Schmetterlingswolke",
+    "en": "Butterfly Cloud"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Hunderte Schmetterlinge steigen auf."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "wachsfest"
+   }
+  },
+  {
+   "id": "A198",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Bändertanz",
+    "en": "Ribbon Dance"
+   },
+   "grundton": "Strom",
+   "wirkart": "tanzen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Bänder flechten sich von selbst um den Festbaum."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "wachsfest"
+   }
+  },
+  {
+   "id": "A199",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Mondtau",
+    "en": "Moon Dew"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Silberne Tropfen fallen in der Doppelnacht."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "doppelnacht"
+   }
+  },
+  {
+   "id": "A200",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Jahresakkord",
+    "en": "Year Chord"
+   },
+   "grundton": "Hall",
+   "wirkart": "singen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Alle Schüler eines Turms singen gemeinsam, die Turmglocke antwortet."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "doppelnacht"
+   }
+  },
+  {
+   "id": "A201",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Pfannkuchenhochwurf",
+    "en": "Pancake Toss"
+   },
+   "grundton": "Strom",
+   "wirkart": "schnippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Der Pfannkuchen fliegt bis aufs Dach (Wettbewerb in Uferlicht)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ole"
+   }
+  },
+  {
+   "id": "A202",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Mottenreigen",
+    "en": "Moth Round"
+   },
+   "grundton": "Hall",
+   "wirkart": "tanzen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Glimmermotten tanzen in deinem Takt (Pilzhausen)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A203",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Froschdirigat",
+    "en": "Frog Conducting"
+   },
+   "grundton": "Wachs",
+   "wirkart": "spielen",
+   "wirkung": "ki",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Du dirigierst den Frösche-Chor von Stelzenheim."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "unkenrufer"
+   }
+  },
+  {
+   "id": "A204",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Shantytakt",
+    "en": "Shanty Beat"
+   },
+   "grundton": "Grund",
+   "wirkart": "stampfen",
+   "wirkung": "ton",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Stampfen im Takt: die ganze Kneipe stampft mit."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "lotte"
+   }
+  },
+  {
+   "id": "A205",
+   "kind": "alltag",
+   "heft": "fest",
+   "name": {
+    "de": "Gewürzwirbel",
+    "en": "Spice Swirl"
+   },
+   "grundton": "Glut",
+   "wirkart": "tanzen",
+   "wirkung": "partikel",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Ein Wirbel aus bunten Gewürzen beim Tanz in Sela."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "seraya"
+   }
+  }
+ ]
+}
