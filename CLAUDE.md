@@ -4,7 +4,7 @@ Antworten auf Deutsch, kurz, einfach (Nutzer ist Laie). Keine PowerShell-Befehle
 
 ## Arbeitsablauf (Plan-First, Token sparen)
 1. Claude (Abo) plant: `/plan <Aufgabe>` schreibt `PLAN.md` mit kleinen, abhakbaren Schritten (Datei + was + Prüfung).
-2. Lokales Modell (Ollama, Start: `Scripts/Tools/Claude-Lokal.cmd`) arbeitet `PLAN.md` Schritt für Schritt ab, hakt `[x]` ab. Nur Dateien aus dem Plan, `🧠 Claude`-Schritte überspringen.
+2. Lokales Modell (Ollama: `Scripts/Tools/Lokal-Plan-Abarbeiten.cmd` ohne Fenster, per Remote Control; oder `Claude-Lokal.cmd`) arbeitet `PLAN.md` Schritt für Schritt ab, hakt `[x]` ab. Nur Dateien aus dem Plan, `🧠 Claude`-Schritte überspringen.
 3. Claude prüft: `/review` liest nur `git diff` + `PLAN.md`, nicht das ganze Repo.
 
 ## Lesen sparsam

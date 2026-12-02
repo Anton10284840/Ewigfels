@@ -82,3 +82,6 @@ Thumbs.db
 desktop.ini
 ~$*
 *.tmp
+
+# --- Lokale KI: Protokolle (Scripts/Tools/Lokal-Plan-Abarbeiten.cmd) ---
+.lokal/
