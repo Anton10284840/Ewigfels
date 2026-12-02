@@ -57,6 +57,9 @@ Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (l
 | `area` | `radius` | Kreis um die Figur |
 | `shield` | `parry_window` 0.2, `block_atem_per_damage` 0.5, `block_damage_mult` 0.2, `radius` | Halten = blocken (kostet Atem pro Schaden), im Fenster nach dem Hochnehmen = Parade |
 | `self` | – | Wirkt nur auf die Zaubernde (Heilung, Atem) |
+| `ground` | `radius`, `range` (max. Abstand zum Zielpunkt), `delay` (0), `ticks` (1), `tick_interval` 0.5 | Fläche am Zielpunkt auf dem Boden: Vorwarnung sofort, nach `delay` s wirken die Effekte `ticks`-mal auf alle im Kreis (Funkenregen, Erdweise). Optik: `vfx.niagara` beim Wirken am Boden, `vfx.impact_niagara` bei jeder Wirkung |
+
+Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von Wänden ab, `bounce_mult` (1) = Schadensfaktor je Abprall (Prellschlag); `burst` (1) = Salve aus so vielen Geschossen, `burst_interval` 0.08 s Abstand, `spread` (0) Grad Streuung (Trommelfeuer). Jeder Schuss einer Salve zielt neu.
 
 ### 1.2 `effects[]`
 
@@ -71,6 +74,9 @@ Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (l
 | `stagger_attacker` | `amount` (Sek.) | Angreifer taumelt (bei Parade) |
 | `lift` | `amount` (Höhe cm), `duration` | hebt das Ziel hoch und hält es in der Luft (Status `lifted`, Schweberinge) |
 | `slam` | `amount` (cm/s nach unten) | schmettert ein gehaltenes Ziel zu Boden; beim Aufprall wirkt `on_land` |
+| `interrupt` | `amount` (Taumeln in s), `status`, `duration` | bricht eine Weise ab, die das Ziel gerade aufbaut; `status` wirkt nur, wenn wirklich etwas abgebrochen wurde (Gegenklang) |
+
+Jeder Effekt kann `"to_caster": true` bekommen: Er wirkt dann bei jedem Treffer auf die Zaubernde statt aufs Ziel (z. B. `restore_atem` beim dritten Stoß der Stoßkadenz).
 
 Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag einer Kette.
 
@@ -90,6 +96,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - Erneutes Setzen verlängert und zählt Stapel hoch. Bei `escalate_at` Stapeln wird daraus `escalate_to` (3× Unterkühlt = Gefroren).
 - `cancels` hebt andere Status auf (Feuer taut Eis).
 - `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Noten über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
+- `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelklang, Status `mirrored`).
 - Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt).
 
 ## 3. Start-Ausrüstung (`loadout`)

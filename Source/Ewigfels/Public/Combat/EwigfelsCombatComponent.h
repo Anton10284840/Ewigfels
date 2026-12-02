@@ -94,6 +94,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetMoveSpeedMultiplier() const;
 
+	/** Trägt einen Status mit reflects_projectiles (Spiegelklang)? Dann prallen feindliche Geschosse zurück. */
+	bool ReflectsProjectiles() const;
+
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetActionSpeedMultiplier() const;
 

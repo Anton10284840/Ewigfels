@@ -26,7 +26,9 @@ enum class EEwigfelsSpellDelivery : uint8
 	/** Wirkt nur auf den Wirker selbst (Atemwende). */
 	Self,
 	/** Sofortiger Strahl aus den Fingern bis zum ersten Hindernis (Funkenstoß als Blitz). */
-	Beam
+	Beam,
+	/** Fläche am Zielpunkt auf dem Boden, nach Delay s, Ticks-mal im Abstand TickInterval (Funkenregen, Erdweise). */
+	Ground
 };
 
 UENUM(BlueprintType)
@@ -43,7 +45,9 @@ enum class EEwigfelsSpellEffectType : uint8
 	/** Hebt das Ziel Amount cm hoch und hält es Duration s in der Luft (Haltelied). */
 	Lift,
 	/** Schmettert das Ziel mit Amount cm/s zu Boden; beim Aufprall wirken on_land (Haltelied, zweiter Druck). */
-	Slam
+	Slam,
+	/** Unterbricht eine Weise im Aufbau (Ziel taumelt Amount s). Nur wenn wirklich unterbrochen: Status/Duration (Gegenklang). */
+	Interrupt
 };
 
 /** Bonus, wenn das Ziel einen Status trägt: "bonus": { "if_status": "frozen", "mult": 2.5, "consume": true } */
@@ -94,6 +98,10 @@ struct EWIGFELS_API FEwigfelsSpellEffect
 	/** Nur beim letzten Glied einer Kette (Funkenstoß 3. Schuss). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	bool bChainEndOnly = false;
+
+	/** Wirkt auf die Zaubernde statt auf das getroffene Ziel (z. B. Atem zurück beim Treffer). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bToCaster = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FEwigfelsSpellBonus Bonus;
@@ -166,6 +174,38 @@ struct EWIGFELS_API FEwigfelsSpellDeliveryDef
 	/** Strahl: maximale Sprungweite in cm. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float BounceRange = 900.f;
+
+	/** Geschoss: so oft prallt es von Wänden ab, bevor es zerplatzt (Prellschlag). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	int32 WallBounces = 0;
+
+	/** Geschoss: Schadens-Faktor je Abprall (1.2 = +20 % pro Abprall). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float BounceMultiplier = 1.f;
+
+	/** Geschoss: Salve mit so vielen Geschossen pro Wirken (Trommelfeuer). 1 = ein Geschoss. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	int32 Burst = 1;
+
+	/** Geschoss-Salve: Abstand zwischen zwei Geschossen in s. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float BurstInterval = 0.08f;
+
+	/** Geschoss-Salve: zufällige Streuung in Grad (halber Kegel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float Spread = 0.f;
+
+	/** Boden: Wartezeit vom Wirken bis zur ersten Wirkung in s. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float Delay = 0.f;
+
+	/** Boden: so oft wirkt die Fläche. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	int32 Ticks = 1;
+
+	/** Boden: Abstand zwischen zwei Wirkungen in s. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float TickInterval = 0.5f;
 };
 
 USTRUCT(BlueprintType)
@@ -366,6 +406,10 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	/** Endet beim ersten Schaden (Wiegenlied: ein Treffer weckt). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	bool bBreaksOnDamage = false;
+
+	/** Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück (Spiegelklang). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bReflectsProjectiles = false;
 };
 
 namespace EwigfelsSpells

@@ -45,7 +45,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [ ] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte) ← **jetzt dran**
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
-- [ ] 17. 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430)
+- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 02.12.: 32 von 60 Kernweisen spielbar (Gruppe 3 in `Kampfweisen3.json`)
 
 ## C · Charakter-Editor 🟨
 

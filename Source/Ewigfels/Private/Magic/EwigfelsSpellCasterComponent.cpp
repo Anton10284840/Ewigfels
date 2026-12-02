@@ -202,6 +202,11 @@ bool UEwigfelsSpellCasterComponent::IsCasting() const
 	return !CastState.SpellId.IsNone() && T < CastState.BusyUntil;
 }
 
+bool UEwigfelsSpellCasterComponent::IsWindingUp() const
+{
+	return !PendingSpell.IsNone() && GetWorld() && GetWorld()->GetTimerManager().IsTimerActive(ReleaseTimer);
+}
+
 uint8 UEwigfelsSpellCasterComponent::NextChainIndex(const FEwigfelsSpellDef& Spell, FName LastSpell, uint8 LastIndex, float LastReleaseTime, float NowTime)
 {
 	if (Spell.Delivery.Chain <= 1 || LastSpell != Spell.Id)
@@ -483,10 +488,118 @@ void UEwigfelsSpellCasterComponent::ReleaseSpell(FName SpellId, uint8 ChainIndex
 	{
 		Direction = GetOwner()->GetActorForwardVector();
 	}
-	ExecuteDelivery(*Spell, ChainIndex, Origin, Direction);
+	ExecuteDelivery(*Spell, ChainIndex, Origin, Direction, AimPoint);
 }
 
-void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spell, uint8 ChainIndex, const FVector& Origin, const FVector& Direction)
+void UEwigfelsSpellCasterComponent::SpawnSpellProjectile(const FEwigfelsSpellDef& Spell, bool bChainEnd, const FVector& Origin, const FVector& Direction)
+{
+	AActor* Owner = GetOwner();
+	const FTransform SpawnTM(Direction.Rotation(), Origin);
+	AEwigfelsSpellProjectile* Projectile = GetWorld()->SpawnActorDeferred<AEwigfelsSpellProjectile>(
+		AEwigfelsSpellProjectile::StaticClass(), SpawnTM, Owner, Cast<APawn>(Owner), ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (Projectile)
+	{
+		Projectile->InitSpell(Spell.Id, bChainEnd, PendingTarget.Get());
+		UGameplayStatics::FinishSpawningActor(Projectile, SpawnTM);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::FireBurstShot(FName SpellId, bool bChainEnd, int32 ShotIndex)
+{
+	const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId);
+	const UEwigfelsCombatComponent* Combat = GetCombat();
+	if (!Spell || !GetOwner() || (Combat && (Combat->IsDead() || !Combat->CanAct())))
+	{
+		return; // Salve bricht ab, wenn die Zaubernde fällt oder betäubt wird
+	}
+	// Jeder Schuss zielt neu (Lock-On-Ziel oder Blickrichtung), abwechselnd aus beiden Händen
+	const FVector Origin = GetCastOrigin(Spell->bTwoHanded);
+	FVector AimPoint = PendingTarget.IsValid() ? PendingTarget->GetActorLocation() : ComputeLocalAimPoint();
+	FVector Direction = (AimPoint - Origin).GetSafeNormal();
+	if (Direction.IsNearlyZero())
+	{
+		Direction = GetOwner()->GetActorForwardVector();
+	}
+	if (Spell->Delivery.Spread > 0.f)
+	{
+		Direction = FMath::VRandCone(Direction, FMath::DegreesToRadians(Spell->Delivery.Spread));
+	}
+	const bool bLast = ShotIndex + 1 >= Spell->Delivery.Burst;
+	SpawnSpellProjectile(*Spell, bChainEnd && bLast, Origin, Direction);
+	Multicast_SpellReleased(Spell->Id, Origin, Direction);
+	if (!bLast)
+	{
+		FTimerHandle Handle;
+		GetWorld()->GetTimerManager().SetTimer(Handle,
+			FTimerDelegate::CreateUObject(this, &UEwigfelsSpellCasterComponent::FireBurstShot, SpellId, bChainEnd, ShotIndex + 1),
+			Spell->Delivery.BurstInterval, false);
+	}
+}
+
+FVector UEwigfelsSpellCasterComponent::ResolveGroundPoint(const FEwigfelsSpellDef& Spell, const FVector& AimPoint) const
+{
+	const AActor* Owner = GetOwner();
+	const FVector From = Owner->GetActorLocation();
+	FVector Flat = AimPoint - From;
+	Flat.Z = 0.f;
+	if (Flat.Size() > Spell.Delivery.Range)
+	{
+		Flat = Flat.GetSafeNormal() * Spell.Delivery.Range;
+	}
+	FVector Point = From + Flat;
+	Point.Z = AimPoint.Z;
+	// Auf den Boden legen: von oben nach unten suchen
+	FHitResult Floor;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsGroundSpell), false, Owner);
+	const FVector Top(Point.X, Point.Y, FMath::Max(Point.Z, From.Z) + 400.f);
+	const FVector Bottom(Point.X, Point.Y, FMath::Min(Point.Z, From.Z) - 1500.f);
+	if (GetWorld()->LineTraceSingleByChannel(Floor, Top, Bottom, ECC_WorldStatic, Params))
+	{
+		return Floor.ImpactPoint;
+	}
+	return FVector(Point.X, Point.Y, From.Z - 90.f);
+}
+
+void UEwigfelsSpellCasterComponent::GroundTick(FName SpellId, FVector Point, int32 TickIndex)
+{
+	const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId);
+	AActor* Owner = GetOwner();
+	if (!Spell || !Owner)
+	{
+		return;
+	}
+	// Ziele bis Hüfthöhe über dem Boden-Kreis
+	const FVector Center = Point + FVector(0.f, 0.f, 60.f);
+	for (AActor* Target : EwigfelsSpellEffects::GatherSphere(Owner, Center, Spell->Delivery.Radius))
+	{
+		FEwigfelsSpellHit Hit;
+		Hit.Caster = Owner;
+		Hit.Target = Target;
+		Hit.Location = Target->GetActorLocation();
+		Hit.Direction = (Target->GetActorLocation() - Point).GetSafeNormal2D();
+		Hit.bChainEnd = TickIndex + 1 >= Spell->Delivery.Ticks;
+		EwigfelsSpellEffects::ApplyEffects(*Spell, Spell->Effects, Hit);
+	}
+	Multicast_GroundFx(SpellId, Point, static_cast<int8>(FMath::Min(TickIndex, 127)));
+	if (TickIndex + 1 < Spell->Delivery.Ticks)
+	{
+		FTimerHandle Handle;
+		GetWorld()->GetTimerManager().SetTimer(Handle,
+			FTimerDelegate::CreateUObject(this, &UEwigfelsSpellCasterComponent::GroundTick, SpellId, Point, TickIndex + 1),
+			Spell->Delivery.TickInterval, false);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::Multicast_GroundFx_Implementation(FName SpellId, FVector_NetQuantize Location, int8 Tick)
+{
+	if (const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId))
+	{
+		EwigfelsSpellVisuals::PlayGround(GetWorld(), *Spell, Location, Tick);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spell, uint8 ChainIndex, const FVector& Origin, const FVector& Direction,
+	const FVector& AimPoint)
 {
 	AActor* Owner = GetOwner();
 	UWorld* World = GetWorld();
@@ -495,17 +608,13 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	switch (Spell.Delivery.Type)
 	{
 	case EEwigfelsSpellDelivery::Projectile:
-	{
-		const FTransform SpawnTM(Direction.Rotation(), Origin);
-		AEwigfelsSpellProjectile* Projectile = World->SpawnActorDeferred<AEwigfelsSpellProjectile>(
-			AEwigfelsSpellProjectile::StaticClass(), SpawnTM, Owner, Cast<APawn>(Owner), ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-		if (Projectile)
+		if (Spell.Delivery.Burst > 1)
 		{
-			Projectile->InitSpell(Spell.Id, bChainEnd, PendingTarget.Get());
-			UGameplayStatics::FinishSpawningActor(Projectile, SpawnTM);
+			FireBurstShot(Spell.Id, bChainEnd, 0);
+			return; // jeder Schuss meldet sich selbst (Multicast_SpellReleased)
 		}
+		SpawnSpellProjectile(Spell, bChainEnd, Origin, Direction);
 		break;
-	}
 	case EEwigfelsSpellDelivery::Cone:
 	{
 		const FVector Flat = FVector(Direction.X, Direction.Y, 0.f).GetSafeNormal();
@@ -566,6 +675,22 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 		if (Spell.Delivery.Bounces > 0 && Targets.Num() > 0)
 		{
 			BounceBeam(Spell, Targets.Last(), Targets);
+		}
+		break;
+	}
+	case EEwigfelsSpellDelivery::Ground:
+	{
+		const FVector Point = ResolveGroundPoint(Spell, AimPoint);
+		Multicast_GroundFx(Spell.Id, Point, -1);
+		if (Spell.Delivery.Delay <= 0.f)
+		{
+			GroundTick(Spell.Id, Point, 0);
+		}
+		else
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle,
+				FTimerDelegate::CreateUObject(this, &UEwigfelsSpellCasterComponent::GroundTick, Spell.Id, Point, 0), Spell.Delivery.Delay, false);
 		}
 		break;
 	}

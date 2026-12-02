@@ -380,6 +380,21 @@ float UEwigfelsCombatComponent::GetMoveSpeedMultiplier() const
 	return Mult;
 }
 
+bool UEwigfelsCombatComponent::ReflectsProjectiles() const
+{
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		if (const FEwigfelsStatusDef* Def = StatusDef(S.Id))
+		{
+			if (Def->bReflectsProjectiles)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 float UEwigfelsCombatComponent::GetActionSpeedMultiplier() const
 {
 	float Mult = 1.f;

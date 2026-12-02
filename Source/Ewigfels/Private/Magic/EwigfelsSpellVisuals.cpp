@@ -309,6 +309,40 @@ void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Sp
 		Spell.Delivery.ExplodeRadius > 0.f ? 20000.f : 4000.f, FMath::Max(400.f, Spell.Delivery.ExplodeRadius * 3.f));
 }
 
+void EwigfelsSpellVisuals::PlayGround(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, int32 Tick)
+{
+	if (!World || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	const float Radius = Spell.Delivery.Radius;
+	if (Tick < 0)
+	{
+		// Vorwarnung: Gegner (und Mitspieler) sehen, wo es gleich einschlägt
+		if (!SpawnNiagaraAt(World, Spell.Visual.Niagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
+			Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		{
+			const float Life = FMath::Max(0.3f, Spell.Delivery.Delay + Spell.Delivery.Ticks * Spell.Delivery.TickInterval);
+			SpawnFlash(World, TEXT("cylinder"), Location + FVector(0.f, 0.f, 3.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
+				FVector(Radius / 50.f, Radius / 50.f, 0.01f), FVector(Radius / 50.f, Radius / 50.f, 0.02f), Life, 1500.f, Radius * 1.5f);
+		}
+		return;
+	}
+	if (SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
+		Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	{
+		return;
+	}
+	// Platzhalter: Lichtsäule + Funken nach oben, an einer zufälligen Stelle im Kreis (Regen wirkt so verteilt)
+	const FVector P = Location + (Spell.Delivery.Ticks > 1 ? FVector(FMath::RandPointInCircle(Radius * 0.6f), 0.f) : FVector::ZeroVector);
+	SpawnFlash(World, TEXT("cylinder"), P + FVector(0.f, 0.f, 60.f), FRotator::ZeroRotator, Spell.Visual.Color,
+		FVector(0.2f, 0.2f, 0.4f), FVector(0.6f, 0.6f, 2.4f) * Spell.Visual.Scale, 0.25f, 6000.f, Radius * 2.f);
+	if (AEwigfelsSparkBurst* Sparks = World->SpawnActor<AEwigfelsSparkBurst>(AEwigfelsSparkBurst::StaticClass(), FTransform(P)))
+	{
+		Sparks->Setup(P + FVector(0.f, 0.f, 10.f), FVector::UpVector, Spell.Visual.SparkColor, 24, 650.f);
+	}
+}
+
 void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End,
 	const FVector& Normal, bool bHitTarget, uint8 ChainIndex)
 {

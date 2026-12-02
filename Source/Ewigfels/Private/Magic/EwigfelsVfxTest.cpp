@@ -90,7 +90,8 @@ namespace EwigfelsVfxTest
 			bProjectile = Spell->Delivery.Type == EEwigfelsSpellDelivery::Projectile;
 			bCone = Spell->Delivery.Type == EEwigfelsSpellDelivery::Cone;
 			bGround = bCone || Spell->Delivery.Type == EEwigfelsSpellDelivery::Area
-				|| Spell->Delivery.Type == EEwigfelsSpellDelivery::Self || Spell->Delivery.Type == EEwigfelsSpellDelivery::Shield;
+				|| Spell->Delivery.Type == EEwigfelsSpellDelivery::Self || Spell->Delivery.Type == EEwigfelsSpellDelivery::Shield
+				|| Spell->Delivery.Type == EEwigfelsSpellDelivery::Ground;
 			Colors.Color = Spell->Visual.Color;
 			Colors.Glow = Spell->Visual.GlowColor.A > 0.f ? Spell->Visual.GlowColor : Spell->Visual.Color;
 			Colors.Spark = Spell->Visual.SparkColor.A > 0.f ? Spell->Visual.SparkColor : Spell->Visual.Color;

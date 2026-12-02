@@ -18,6 +18,8 @@ struct EWIGFELS_API FEwigfelsSpellHit
 	FVector Direction = FVector::ForwardVector;
 	/** Letztes Glied einer Kette (Funkenstoß 3. Schuss). */
 	bool bChainEnd = true;
+	/** Faktor auf Schaden (z. B. Prellschlag: +20 % je Abprall). */
+	float DamageScale = 1.f;
 };
 
 /**

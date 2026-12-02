@@ -50,7 +50,8 @@
         "gesture": "clap"
       },
       "description": {
-        "de": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Noten über dem Kopf)."
+        "de": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Noten über dem Kopf).",
+        "en": "Slap: shockwave around the caster stuns everyone every 3s (orbiting notes above their head)."
       }
     },
     {
@@ -127,7 +128,8 @@
         "gesture": "lift"
       },
       "description": {
-        "de": "Hebt das Ziel 4 s in die Luft (Schweberinge). Nochmal drücken = zu Boden schmettern: Schaden, Druckwelle, Betäubung."
+        "de": "Hebt das Ziel 4 s in die Luft (Schweberinge). Nochmal drücken = zu Boden schmettern: Schaden, Druckwelle, Betäubung.",
+        "en": "Lifts the target airborne for 4s (hover rings). Press again to slam: damage, shockwave, stun."
       }
     },
     {
@@ -176,7 +178,8 @@
         "gesture": "grab"
       },
       "description": {
-        "de": "Klangband greift das Ziel und reißt es heran. Danach Hammerton = Combo Schlagzug."
+        "de": "Klangband greift das Ziel und reißt es heran. Danach Hammerton = Combo Schlagzug.",
+        "en": "Sound band grapples and pulls the target. Follow up with Hammertone for combo strike."
       }
     },
     {
@@ -232,7 +235,8 @@
         "gesture": "twitch"
       },
       "description": {
-        "de": "Kettenblitz: springt vom ersten Ziel auf 2 weitere (bis 9 m). Nasse Ziele nehmen doppelten Schaden."
+        "de": "Kettenblitz: springt vom ersten Ziel auf 2 weitere (bis 9 m). Nasse Ziele nehmen doppelten Schaden.",
+        "en": "Chain lightning hops to two additional targets up to 9m. Wet targets take double damage."
       }
     }
   ]

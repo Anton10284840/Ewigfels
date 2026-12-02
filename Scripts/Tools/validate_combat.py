@@ -28,8 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 TONES = {"Glut", "Firn", "Strom", "Quell", "Grund", "Wachs", "Hall", "Urton"}
-DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self"}
-EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam"}
+DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground"}
+EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt"}
 GESTURES = {"flick", "punch", "stiff", "clap", "lift", "slam", "grab", "rub", "twitch"}
 BEAM_STYLES = {"bolt", "tether"}
 STATUS_LOOKS = {"ice", "notes", "flames", "rings", "tint"}
@@ -160,13 +160,21 @@ def check_effects(rep, where, effects, statuses, field):
             rep.error(w, f"unbekannter Effekt-Typ '{t}' (erlaubt: {', '.join(sorted(EFFECTS))})")
             continue
         if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam"):
-            if num(rep, w, e, "amount", 0, 8000) in (None, 0):
+            if num(rep, w, e, "amount", 0, 8000) in (None, 0) and not (t == "knockback" and e.get("up")):
                 rep.warn(w, f"{t} ohne amount wirkt nicht")
         if t == "damage" and e.get("element") and e["element"] not in TONES:
             rep.error(w, f"unbekanntes Element '{e['element']}'")
         if t == "status":
             if e.get("status") not in statuses:
                 rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
+        if t == "interrupt":
+            num(rep, w, e, "amount", 0, 5)
+            if e.get("status") and e["status"] not in statuses:
+                rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
+        if "to_caster" in e and not isinstance(e["to_caster"], bool):
+            rep.error(w, "to_caster muss true oder false sein")
+        if e.get("to_caster") and t in ("knockback", "pull", "lift", "slam", "interrupt"):
+            rep.warn(w, f"{t} mit to_caster trifft die Zaubernde selbst – wirklich gewollt?")
         bonus = e.get("bonus")
         if bonus is not None:
             if bonus.get("if_status") not in statuses:
@@ -207,6 +215,21 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
         num(rep, where, d, "range", 100, 10000)
         num(rep, where, d, "homing", 0, 1)
         num(rep, where, d, "chain", 1, 8)
+        num(rep, where, d, "wall_bounces", 0, 8)
+        num(rep, where, d, "bounce_mult", 0.1, 5)
+        num(rep, where, d, "burst", 1, 24)
+        num(rep, where, d, "burst_interval", 0.02, 1)
+        num(rep, where, d, "spread", 0, 45)
+        if d.get("burst", 1) > 1 and d.get("chain", 1) > 1:
+            rep.warn(where, "burst und chain zusammen: jede Kettenstufe feuert eine ganze Salve")
+    if dt == "ground":
+        num(rep, where, d, "radius", 20, 3000)
+        num(rep, where, d, "range", 100, 8000)
+        num(rep, where, d, "delay", 0, 5)
+        ticks = num(rep, where, d, "ticks", 1, 40, 1)
+        num(rep, where, d, "tick_interval", 0.05, 5)
+        if ticks and ticks > 1 and not cd:
+            rep.warn(where, "Boden-Weise mit mehreren Ticks ohne Abklingzeit: kann gestapelt werden")
     if dt == "beam":
         num(rep, where, d, "range", 100, 6000)
         num(rep, where, d, "radius", 1, 120)
@@ -307,6 +330,8 @@ def check_status(rep, sid, where, st, statuses):
     num(rep, where, st, "move_speed_mult", 0, 2)
     num(rep, where, st, "action_speed_mult", 0.05, 2)
     check_color(rep, where + " color", st.get("color"))
+    if "reflects_projectiles" in st and not isinstance(st["reflects_projectiles"], bool):
+        rep.error(where, "reflects_projectiles muss true oder false sein")
     if st.get("look") and st["look"] not in STATUS_LOOKS:
         rep.error(where, f"look '{st['look']}' unbekannt (erlaubt: {', '.join(sorted(STATUS_LOOKS))})")
     for c in st.get("cancels", []) or []:
