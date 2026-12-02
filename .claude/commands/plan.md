@@ -5,7 +5,7 @@ argument-hint: <Aufgabe in einem Satz>
 Aufgabe: $ARGUMENTS
 
 Du bist Architekt. Schreibe **keinen** Produktionscode, nur den Plan.
-1. Kontext sparsam: `CLAUDE.md` reicht als Basis. Dann nur `grep -n`/`rg` und die Zeilenbereiche, die der Plan wirklich ändert oder braucht (Header der betroffenen Klassen, Build.cs nur bei Modulfrage). Keine ganzen großen Dateien.
+1. Kontext sparsam: `CLAUDE.md` reicht als Basis. Breite Suchen an den Sub-Agenten `ue5-explorer` geben. Fallen aus `docs/PITFALLS.md` (per grep) in „Fallen“ übernehmen. Dann nur `grep -n`/`rg` und die Zeilenbereiche, die der Plan wirklich ändert oder braucht (Header der betroffenen Klassen, Build.cs nur bei Modulfrage). Keine ganzen großen Dateien.
 2. Echte Designentscheidung? 2–3 Optionen in je einem Satz, eine empfehlen, mit ihr weiterplanen.
 3. Schreibe `PLAN.md` im Root (alte ersetzen):
 
@@ -25,6 +25,7 @@ Ziel: <1 Satz> · Branch: <name> · Nicht anfassen: <Dateien/Systeme>
 
 Regeln für Schritte:
 - Eine Datei pro Schritt, höchstens ~80 geänderte Zeilen. Header-Schritt vor .cpp-Schritt.
+- Der erste C++-Schritt enthält ein kurzes Musterbeispiel (5–15 Zeilen echter Code im Projektstil), an dem sich die lokale KI für alle weiteren Schritte orientiert.
 - So konkret, dass ein 9B-Modell ohne Rückfragen arbeitet: Makro-Zeilen und Signaturen wörtlich vorgeben, nichts „sinngemäß“.
 - Mit 🧠 markieren (macht Claude): neue UCLASS/USTRUCT/Interfaces, Specifier-Entscheidungen, Replikation/RPCs, `Build.cs`/Module, Speicher/GC/Lebensdauer, unbekannte Engine-APIs, über 3+ Dateien verzahnte Logik.
 - Reine Daten (JSON/.sud/Doku) gern komplett an die lokale KI, Prüfung = passender Validator.

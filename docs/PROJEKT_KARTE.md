@@ -43,3 +43,4 @@ Tools zuerst mit `list_toolsets`/`describe_tools` suchen statt raten. Nur lokal,
 - Build-Check: `Scripts\Tools\Build-Kurz.cmd` baut den Editor-Target und zeigt nur Fehlerzeilen (Log `.lokal\build.txt`, Fehler `.lokal\build-fehler.txt`). Exit 3 = Editor offen, dann kein Build. Engine-Pfad über `EWIGFELS_ENGINE`.
 - Ablauf für Claude: `/plan` → PLAN.md auf den Branch → per Remote Control das Skript starten → letzte Zeilen des Protokolls lesen → `/review` → committen.
 - Mit Fenster (Nutzer tippt selbst): `Claude-Lokal.cmd [modell]`. Gemeinsame Einstellungen: `LokalKI-Umgebung.cmd`.
+- Sub-Agent `ue5-explorer` (`.claude/agents/`): nur lesende Suche, günstiges Modell, Antwort max. 15 Zeilen. `/handoff` schreibt eine Übergabe ans Ende von `PLAN.md`. Am Ende jeder Claude-Antwort am PC: kurzer Windows-Ton (Stop-Hook in `.claude/settings.json`).

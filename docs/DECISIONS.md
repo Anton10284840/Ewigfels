@@ -1,0 +1,15 @@
+# Entscheidungen (kurz, neueste oben)
+
+Format: **Datum – Thema:** Entscheidung (Grund). Ausführlich steht es meist in GDD/PROGRESS.
+
+- **02.12.2026 – Arbeitsweise:** Claude plant/prüft, lokale KI (Ollama) setzt um, Suche über Sub-Agent `ue5-explorer`; Standardmodell `qwen3.5:9b` (Cloud-Tokens sparen, Test grün).
+- **02.12.2026 – Alltagsweisen:** eine Datei pro Heft in `Katalog/Alltag/` (kleinere Lesehappen).
+- **28.11.2026 – Zauber-Optik:** Profi-Gratis-Effektpakete als Basis + eigener „Klang-Layer“ (selbst gebaute Effekte sahen nach „Schmutz“ aus).
+- **27.11.2026 – Zauber:** jede Weise eigene Wirkung, Farbe, Geste, erfundener lateinisch klingender Spruch; Loadout 6 frei wählbare Zauber.
+- **27.11.2026 – Bedienung:** Controller und Maus/Tastatur gleichwertig; einfache, farbenfrohe Oberflächen; Charakter-Editor mit fertigen Köpfen.
+- **27.11.2026 – Name:** Spiel und Akademie heißen **Nocturna** (Code/Repo bleiben `Ewigfels`).
+- **26.11.2026 – Dialoge/Quests:** SUDS für Dialoge + eigenes JSON-Questsystem; eigenes Speichern auf `USaveGame`.
+- **26.11.2026 – Zaubersystem:** eigenes, datengetriebenes Komponentensystem (kein GAS), JSON in `Content/Data/Spells`.
+- **26.11.2026 – Mehrspieler:** Koop 2–4 später, darum von Anfang an server-autoritativ.
+- **26.11.2026 – Magie:** aus den Fingern, kein Stab; Stimmringe als Ausrüstung.
+- **26.11.2026 – KI-Werkzeuge:** nur lokal + kommerziell nutzbar (TripoSG statt Hunyuan3D, Piper/Thorsten für deutsche Stimmen), Budget 0 €.

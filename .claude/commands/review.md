@@ -9,6 +9,7 @@ Prüfe die Umsetzung von `PLAN.md`. Basis: `$ARGUMENTS` (leer = `origin/main`).
    - Plan erfüllt? Fremde Dateien geändert? Falsch abgehakt?
    - Build: grün? Bei offenem Editor kein Build gelaufen → am PC nachholen, bevor „passt“.
    - UE 5.8: `GENERATED_BODY`, Includes/IWYU, `.generated.h` zuletzt, Specifier, Module in `Build.cs`, `TObjectPtr`/`UPROPERTY` für UObject-Zeiger (sonst GC-Absturz), kein `new`/`delete` für UObjects, `IsValid` vor Nutzung, Timer/Delegates in `EndPlay` lösen, Tick nur wenn nötig, `HasAuthority()`/Replikation/RPC-Validierung, `const`-Korrektheit, Nullzeiger, Endlosschleifen, Frame-Kosten.
+   - Bekannte Fallen: `docs/PITFALLS.md` (per grep zum Thema). Neue Falle gefunden → dort eine Zeile ergänzen.
    - Daten: passenden Validator laufen lassen. Keine fremden Marken/HP-Begriffe. Lizenz/CREDITS bei Externem.
 3. Ausgabe, knapp:
    - **Urteil:** ✅ passt / ⚠️ kleine Fixes / ❌ zurück an lokal
