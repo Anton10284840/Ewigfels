@@ -205,6 +205,7 @@ bool AEwigfelsEnemyController::TryCast(FName SpellId, AActor* Goal)
 		return false;
 	}
 	StopMovement();
+	Self->SetThreatTarget(Goal); // Warnsymbol beim Angegriffenen
 	return Self->GetCaster()->CastSpell(SpellId, Goal->GetActorLocation(), Goal) == EEwigfelsCastFailReason::None;
 }
 

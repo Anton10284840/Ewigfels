@@ -196,7 +196,7 @@ namespace
 			TEXT("id"), TEXT("name"), TEXT("description"), TEXT("kind"), TEXT("catalog_id"), TEXT("school"), TEXT("chord"), TEXT("unlock"), TEXT("cost"), TEXT("cooldown"),
 			TEXT("cast_time"), TEXT("recovery"), TEXT("hands"), TEXT("delivery"), TEXT("effects"), TEXT("on_parry"),
 			TEXT("counter_spell"), TEXT("vfx"), TEXT("anim"), TEXT("sfx"), TEXT("incantation"), TEXT("recast"), TEXT("on_land"),
-			TEXT("land_radius")
+			TEXT("land_radius"), TEXT("unblockable")
 		};
 		return Known;
 	}
@@ -234,6 +234,7 @@ namespace
 		FString Hands;
 		Out.bTwoHanded = S->TryGetStringField(TEXT("hands"), Hands) && Hands == TEXT("two");
 		Out.CounterSpell = ReadSpellName(S, TEXT("counter_spell"));
+		Out.bUnblockable = ReadBool(S, TEXT("unblockable"), false);
 
 		const TSharedPtr<FJsonObject> D = ReadObject(S, TEXT("delivery"));
 		if (!D)
