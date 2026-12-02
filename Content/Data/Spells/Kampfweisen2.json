@@ -236,7 +236,9 @@
       ],
       "vfx": {
         "color": "#7FE0B0",
-        "scale": 1.0
+        "scale": 1.0,
+        "niagara": "/Game/NiagaraExamples/FX_Player/NS_Player_Teleport_In.NS_Player_Teleport_In",
+        "duration": 1.5
       },
       "anim": {
         "gesture": "clap"

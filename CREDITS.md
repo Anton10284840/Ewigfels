@@ -46,6 +46,7 @@ Lizenz-Details und Bewertung der Tools: [`docs/KI_LIZENZEN.md`](docs/KI_LIZENZEN
 | Game Animation Sample (Epic Games, UE 5.8) | Fab / Epic Games Launcher | UE-Content (Fab Standard-Lizenz, nur in Unreal-Projekten) | Sandbox-Figur mit Motion Matching, ca. 2.900 Dateien: `Content/Blueprints`, `Content/Characters/{UEFN_Mannequin,UE5_Mannequins,UE4_Mannequin,Echo,Paragon}`, `Content/MetaHumans/{Common,Kellan}`, `Content/Audio/Foley`, `Content/Input`, `Content/Levels/LevelPrototyping`, `Content/Misc` |
 | ambientCG PBR-Materialien (Boden, Fels, Pflaster; Auswahl im Skript) | https://ambientcg.com (Lizenz: https://docs.ambientcg.com/license) | CC0 1.0 | Testarena-Oberflächen, lädt `Scripts/Python/create_photoreal_arena.py` auf dem PC nach `Content/Environment/Textures/ambientCG/` (nicht im Repo) |
 | Paragon: Gideon (Epic Games) | Fab (https://www.fab.com), kostenlos | UE-Content (Fab Standard-Lizenz, nur in Unreal-Projekten) | Zauber-Animationen als Vorlage für die Fingergesten `Content/Animations/Magic/Gesten/AM_Geste_*` (umgezielt auf unsere Figur); Figur/Name von Gideon werden nicht verwendet |
+| Niagara Examples Pack | Epic Games, Fab (https://www.fab.com/listings/0e188eca-4e54-4fb2-a9ed-d8b8a565e600) | Fab Standard License (nur in Unreal Engine) | Grundlage für Zauber-Effekte, liegt unter `Content/NiagaraExamples` (nicht im Git) |
 
 ## Audio & Musik
 

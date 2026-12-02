@@ -1,0 +1,23 @@
+﻿== NS_Boundary_Sphere
+  User User.Color : LinearColor
+  User User.Decal : NiagaraBool
+  User User.Mesh : NiagaraBool
+  User User.Particle Size : NiagaraFloat
+  User User.Particles : NiagaraBool
+  User User.Radius : NiagaraFloat
+-- Emitter Sparkles 
+  [None]
+  [None]
+  [None]
+-- Emitter Decal 
+  [None]
+  [None]
+  [None]
+  FEHLER Das Script „EmitterSpawnScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Sparkles) / Script(EmitterSpawnScript).
+  FEHLER Das Script „EmitterUpdateScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Sparkles) / Script(EmitterUpdateScript).
+  FEHLER Das Script „ParticleSpawnScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Sparkles) / Script(ParticleSpawnScript).
+  FEHLER Das Script „ParticleUpdateScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Sparkles) / Script(ParticleUpdateScript).
+  FEHLER Das Script „EmitterSpawnScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Decal) / Script(EmitterSpawnScript).
+  FEHLER Das Script „EmitterUpdateScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Decal) / Script(EmitterUpdateScript).
+  FEHLER Das Script „ParticleSpawnScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Decal) / Script(ParticleSpawnScript).
+  FEHLER Das Script „ParticleUpdateScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Boundary_Sphere) / Emitter(Decal) / Script(ParticleUpdateScript).
