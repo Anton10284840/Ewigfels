@@ -36,3 +36,8 @@ In der Cloud gibt es keine Engine: C++ dort nur schreiben, nicht bauen. Bei Buil
 ## Editor steuern (Unreal MCP, eingebaut ab UE 5.8, experimentell)
 Editor offen → Server läuft auf `http://127.0.0.1:8000/mcp` (`.mcp.json` im Repo). Claude Code im Projektordner starten.
 Tools zuerst mit `list_toolsets`/`describe_tools` suchen statt raten. Nur lokal, nie nach außen öffnen.
+
+## Lokale KI (Ollama) anstoßen
+- Ohne Fenster: `Scripts\Tools\Lokal-Plan-Abarbeiten.cmd [modell]` (Standard `gemma4:12b`, bei offenem Editor `qwen3.5:9b`). Liest den Auftrag `Scripts/Tools/lokal-auftrag.md`, arbeitet `PLAN.md` ab, Protokoll in `.lokal\letzter-lauf.txt` (nicht in Git). Darf nur Dateien ändern, Validatoren und `git diff/status` – kein Commit.
+- Ablauf für Claude: `/plan` → PLAN.md auf den Branch → per Remote Control das Skript starten → letzte Zeilen des Protokolls lesen → `/review` → committen.
+- Mit Fenster (Nutzer tippt selbst): `Claude-Lokal.cmd` bzw. `Claude-Lokal-Klein.cmd`. Gemeinsame Einstellungen: `LokalKI-Umgebung.cmd`.
