@@ -43,6 +43,7 @@ Technisches Format für alles, was im Kampf wirkt (Phase 3). Das **Design** der 
 
 - **Farben aus dem Akkord:** 1. Grundton = Kern (`color`), 2. = Glühen/Saum (`glow_color`), 3. = Funken/Splitter (`spark_color`). Jedes Feld in `vfx` überschreibt einzeln. Niagara bekommt `User.Color`; Gegnerweisen ohne Akkord nehmen überall `color`.
 - **Geste:** `anim.gesture` = `flick` (Schnippen), `punch` (Stoß), `stiff` (Finger spreizen), `clap` (Klatschen), `lift` (Hand hebt), `slam` (Faust runter), `grab` (Greifen + Reißen), `rub` (Finger reiben + Wurf), `twitch` (Zucken). Ohne eigene `montage` spielt das Spiel `/Game/Animations/Magic/Gesten/AM_Geste_<gesture>`; die Zweitwirkung (`recast`) spielt immer `slam`.
+- **Neuer Look (5 Phasen, docs/ZAUBER_LOOK.md):** `vfx.charge_niagara` (Laden, hängt am Finger-Socket), `vfx.release_niagara` (Mündungsblitz an der Hand), `vfx.niagara`/`impact_niagara` (Flug/Strahl, Einschlag), `vfx.decal` + `decal_size` (Brandfleck, Nachglühen). Mit `charge_niagara` hängt auch der Strahl an der Fingerspitze. `anim.release` = `notify`: Auslösen im Moment des Anim Notify „Zauber los“ der Geste (`cast_time` ist dann nur die Obergrenze).
 - **Strahl-Look:** `beam_style` `bolt` (Zickzack-Blitz mit Ästen) oder `tether` (ruhiges, pulsierendes Klangband, z. B. Ziehklang).
 
 Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (leuchtende Form in `vfx.color`, Körper-Pose). Man kann also Werte testen, bevor es Effekte gibt. `shape`: `orb` (Kugel), `lance`/`cylinder`, `cone`, `cube`.

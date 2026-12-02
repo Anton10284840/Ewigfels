@@ -12,6 +12,15 @@
  * (UEwigfelsSpellCasterComponent bzw. EwigfelsSpellEffects) ergänzen, Scripts/Tools/validate_combat.py nachziehen.
  */
 
+/** Aus welcher Hand eine Weise kommt (Fingerspitze index_03_r/_l, beide = Mitte). */
+UENUM(BlueprintType)
+enum class EEwigfelsCastHand : uint8
+{
+	Right,
+	Left,
+	Both
+};
+
 UENUM(BlueprintType)
 enum class EEwigfelsSpellDelivery : uint8
 {
@@ -254,6 +263,26 @@ struct EWIGFELS_API FEwigfelsSpellVisual
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FSoftObjectPath ImpactNiagara;
+
+	/** Ladephase: hängt am Finger-Socket, solange ausgeholt wird (vfx.charge_niagara). Leer = keine. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FSoftObjectPath ChargeNiagara;
+
+	/** Mündungsblitz beim Auslösen, am Finger-Socket (vfx.release_niagara). Leer = Platzhalter-Blitz. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FSoftObjectPath ReleaseNiagara;
+
+	/** Brand-/Einschlagfleck am Boden (Decal-Material, vfx.decal). Leer = keiner. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FSoftObjectPath Decal;
+
+	/** Decal-Durchmesser in cm (vfx.decal_size). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float DecalSize = 60.f;
+
+	/** true (anim.release = "notify"): Auslösen im Moment des Anim Notify "Zauber los" der Geste; cast_time ist dann nur die Obergrenze. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bReleaseOnNotify = false;
 
 	/** Upper-Body-Montage (ANIMATION_BIBLE §3.2). Optional. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")

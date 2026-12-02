@@ -320,6 +320,10 @@ namespace
 			}
 			Out.Visual.Niagara = ReadPath(V, TEXT("niagara"));
 			Out.Visual.ImpactNiagara = ReadPath(V, TEXT("impact_niagara"));
+			Out.Visual.ChargeNiagara = ReadPath(V, TEXT("charge_niagara"));
+			Out.Visual.ReleaseNiagara = ReadPath(V, TEXT("release_niagara"));
+			Out.Visual.Decal = ReadPath(V, TEXT("decal"));
+			Out.Visual.DecalSize = FMath::Clamp(ReadFloat(V, TEXT("decal_size"), 60.f), 5.f, 2000.f);
 		}
 		// Fester Ablageort, falls im JSON nichts steht: /Game/VFX/Spells/NS_<id> und NS_<id>_Impact.
 		// Fehlt das Asset, bleibt der Platzhalter-Look (LoadIfExists).
@@ -343,6 +347,7 @@ namespace
 		{
 			Out.Visual.Montage = ReadPath(A, TEXT("montage"));
 			Out.Visual.Gesture = ReadSpellName(A, TEXT("gesture"));
+			Out.Visual.bReleaseOnNotify = ReadSpellName(A, TEXT("release")) == TEXT("notify");
 		}
 		if (const TSharedPtr<FJsonObject> Sfx = ReadObject(S, TEXT("sfx")))
 		{

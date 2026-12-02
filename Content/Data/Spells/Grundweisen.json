@@ -53,13 +53,23 @@
         }
       ],
       "vfx": {
-        "color": "#FFE7A0",
-        "scale": 0.55,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
+        "_doc": "Neuer Look (Schaden = Rot/Orange), selbst gebaut: Ewigfels.FX.Neu funkenstoss",
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "duration": 0.2,
+        "niagara": "/Game/VFX/Neu/NS_funkenstoss.NS_funkenstoss",
+        "impact_niagara": "/Game/VFX/Neu/NS_funkenstoss_Impact.NS_funkenstoss_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_funkenstoss_Charge.NS_funkenstoss_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_funkenstoss_Release.NS_funkenstoss_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Funkenstoss",
-        "gesture": "flick"
+        "gesture": "flick",
+        "release": "notify"
       },
       "description": {
         "de": "Blitz: sofortiger Strahl aus den Fingern, 3er-Kette, der dritte Schlag knallt (mehr Schaden, Stoß, Druckring). Gefrorene Ziele zerspringen beim dritten Schlag (×2,5).",

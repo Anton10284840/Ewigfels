@@ -1,0 +1,275 @@
+// Copyright Ewigfels. Alle Rechte vorbehalten.
+
+// Neuer Zauber-Look (docs/ZAUBER_LOOK.md), komplett selbst gebaut: Systeme in /Game/VFX/Neu, Materialien M_EwFx_* ohne fremde Texturen.
+// Je Weise fünf Phasen: _Charge (Laden an der Fingerspitze), _Release (Mündungsblitz), NS_<id> (Strahl/Geschoss), _Impact (Einschlag
+// mit Rauch, Glut, Hitzeflimmern) und der Brandfleck M_EwFx_Scorch (Nachglühen, Decal aus C++).
+// Befehle:  Ewigfels.FX.Neu [id ...]            baut Materialien (falls nötig) + Systeme
+//           Ewigfels.FX.Notify <Montage> [l|b]   setzt "Zauber los" auf den schnellsten Moment der Fingerspitze
+
+#include "EwigfelsFxMaterials.h"
+#include "EwigfelsVfxBuilder.h"
+#include "AnimationBlueprintLibrary.h"
+#include "Animation/AnimMontage.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/Skeleton.h"
+#include "EditorAssetLibrary.h"
+#include "HAL/IConsoleManager.h"
+#include "Misc/PackageName.h"
+#include "Magic/EwigfelsAnimNotify_SpellRelease.h"
+#include "NiagaraLightRendererProperties.h"
+
+// Bausteine aus EwigfelsSpellVfx.cpp (dort mit Standardwerten definiert; hier ohne, damit Unity-Builds nicht doppelt definieren)
+namespace EwigfelsSpellVfx
+{
+	void StandardUser(FEwigfelsVfxBuilder& V, const FLinearColor& Color, const FLinearColor& Glow, const FLinearColor& Spark);
+	FString Hdr(const TCHAR* Param, float Mul, float Alpha);
+	FName Beam(FEwigfelsVfxBuilder& V, const TCHAR* Name, int32 Points, float Width, float Life, const FString& Color, float Jitter, float JitterDelay);
+	FName Flash(FEwigfelsVfxBuilder& V, const TCHAR* Name, float Size, float Life, const FString& Color);
+	FName Sparks(FEwigfelsVfxBuilder& V, const TCHAR* Name, int32 Count, float SpeedMin, float SpeedMax, float Size, const FString& Color);
+	FName Embers(FEwigfelsVfxBuilder& V, const TCHAR* Name, int32 Count, float Radius, const FString& Color);
+	FName Puff(FEwigfelsVfxBuilder& V, const TCHAR* Name, int32 Count, float SizeMin, float SizeMax, float LifeMin, float LifeMax, float SpeedMin, float SpeedMax,
+		float GravityZ, const FString& Color);
+	FName Stream(FEwigfelsVfxBuilder& V, const TCHAR* Name, float Rate, float SizeMin, float SizeMax, float LifeMin, float LifeMax, float SpeedMin, float SpeedMax,
+		float GravityZ, const FString& Color, float Radius);
+	FName Core(FEwigfelsVfxBuilder& V, const TCHAR* Name, float Size, const FString& Color);
+}
+
+namespace EwigfelsFxNeu
+{
+	using B = FEwigfelsVfxBuilder;
+	namespace S = EwigfelsSpellVfx;
+
+	const TCHAR* NeuFolder = TEXT("/Game/VFX/Neu");
+	const TCHAR* ScriptPS = TEXT("ParticleSpawnScript");
+	const TCHAR* ScriptPU = TEXT("ParticleUpdateScript");
+
+	/** Material M_EwFx_<Name> auf Renderer 0; Streak richtet sich an der Flugrichtung aus. */
+	FName Fx(B& V, FName E, const TCHAR* Name)
+	{
+		const FString Path = EwigfelsFxMaterials::Path(*(FString(TEXT("M_EwFx_")) + Name));
+		const bool bStretch = FCString::Strcmp(Name, TEXT("Streak")) == 0;
+		V.Renderer(E, 0, FString::Printf(TEXT("{\"Material\":{\"refPath\":\"%s\"}%s}"), *Path, bStretch ? TEXT(",\"Alignment\":\"VelocityAligned\"") : TEXT("")));
+		return E;
+	}
+
+	/** Gestreckte Funken: schmal und lang (Breite × Länge in cm), Länge zeigt in Flugrichtung. */
+	void Stretch(B& V, FName E, float Width, float Length)
+	{
+		V.SetEnum(E, ScriptPS, TEXT("InitializeParticle"), TEXT("Sprite Size Mode"), TEXT("Non-Uniform"));
+		V.Set(E, ScriptPS, TEXT("InitializeParticle"), TEXT("Sprite Size"), B::V2(FVector2f(Width, Length)));
+	}
+
+	/** Echtes Punktlicht aus den Partikeln (Niagara-Licht-Renderer): Radius = Partikelgröße × RadiusScale. */
+	void Light(B& V, FName E, float RadiusScale)
+	{
+		V.AddRenderer(E, UNiagaraLightRendererProperties::StaticClass(),
+			FString::Printf(TEXT("{\"RadiusScale\":%.2f,\"bUseInverseSquaredFalloff\":false,\"LightExponent\":2.0}"), RadiusScale));
+	}
+
+	/** Wirbel statt gerader Bahnen (Curl Noise): Glut und Funken tanzen. */
+	void Curl(B& V, FName E, float Strength, float Frequency)
+	{
+		const FName M = V.AddModule(E, ScriptPU, TEXT("/Niagara/Modules/Update/Forces/CurlNoiseForce"));
+		V.Set(E, ScriptPU, *M.ToString(), TEXT("Noise Strength"), B::F(Strength));
+		V.Set(E, ScriptPU, *M.ToString(), TEXT("Noise Frequency"), B::F(Frequency));
+	}
+
+	const FString White = B::Col(FLinearColor(1.f, 1.f, 1.f, 1.f));
+	const FString Soot = B::Col(FLinearColor(0.07f, 0.06f, 0.055f, 0.55f));
+
+	// ---------------------------------------------------------------- Funkenstoß (Scintivox): Schaden = Rot/Orange
+
+	bool Funkenstoss()
+	{
+		// Kern fast weiß (heiß), Glühen rot-orange, Funken orange-gelb
+		const FLinearColor Core(1.f, 0.82f, 0.6f), Glow(1.f, 0.26f, 0.04f), Spark(1.f, 0.55f, 0.15f);
+		bool bOk = true;
+		{
+			// Laden: Energie zieht sich an der Fingerspitze zusammen, Kern flackert, kleine Hex-Rune, echtes Licht
+			B V;
+			if (!V.Begin(TEXT("NS_funkenstoss_Charge"), NeuFolder)) { return false; }
+			S::StandardUser(V, Core, Glow, Spark);
+			const FName Sog = S::Stream(V, TEXT("Sog"), 90.f, 1.f, 2.f, 0.14f, 0.22f, -120.f, -70.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 22.f, 1.f), 16.f);
+			V.EmitterData(Sog, TEXT("{\"bLocalSpace\":true}"));
+			Fx(V, Sog, TEXT("Streak"));
+			Stretch(V, Sog, 0.8f, 5.f);
+			Fx(V, S::Core(V, TEXT("Kern"), 5.f, S::Hdr(TEXT("User.Color"), 30.f, 1.f)), TEXT("Glow"));
+			const FName Halo = Fx(V, S::Core(V, TEXT("Halo"), 20.f, S::Hdr(TEXT("User.GlowColor"), 4.f, 0.6f)), TEXT("Glow"));
+			Light(V, Halo, 6.f);
+			Fx(V, S::Core(V, TEXT("Rune"), 14.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)), TEXT("Hex"));
+			bOk &= V.Finish();
+		}
+		{
+			// Auslösen: weißer Blitz an den Fingern, Hex-Rune blitzt auf, Funken sprühen nach vorn, Luft flimmert
+			B V;
+			if (!V.Begin(TEXT("NS_funkenstoss_Release"), NeuFolder)) { return false; }
+			S::StandardUser(V, Core, Glow, Spark);
+			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 26.f, 0.06f, S::Hdr(TEXT("User.Color"), 30.f, 1.f)), TEXT("Glow"));
+			Light(V, Blitz, 10.f);
+			Fx(V, S::Flash(V, TEXT("Rune"), 34.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.9f)), TEXT("Hex"));
+			const FName Spray = Fx(V, S::Sparks(V, TEXT("Spruehen"), 14, 300.f, 750.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 25.f, 1.f)), TEXT("Streak"));
+			Stretch(V, Spray, 0.7f, 7.f);
+			Fx(V, S::Flash(V, TEXT("Flimmern"), 40.f, 0.25f, White), TEXT("Distort"));
+			bOk &= V.Finish();
+		}
+		{
+			// Strahl: dünner weißer Kern, rot-oranger Saum, zuckende Äste (End-Punkt = User.BeamEnd)
+			B V;
+			if (!V.Begin(TEXT("NS_funkenstoss"), NeuFolder)) { return false; }
+			S::StandardUser(V, Core, Glow, Spark);
+			V.UserVec3(TEXT("User.BeamEnd"), FVector3f(800.f, 0.f, 0.f));
+			Fx(V, S::Beam(V, TEXT("Saum"), 14, 16.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 14.f, 0.7f), 14.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Kern"), 20, 3.f, 0.14f, S::Hdr(TEXT("User.Color"), 80.f, 1.f), 10.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Aeste"), 12, 1.5f, 0.09f, S::Hdr(TEXT("User.SparkColor"), 40.f, 1.f), 32.f, 0.03f), TEXT("Beam"));
+			bOk &= V.Finish();
+		}
+		{
+			// Einschlag: Lichtblitz, holografischer Hex-Ring, gestreckte Funken, tanzende Glut, Rauch, Hitzeflimmern
+			B V;
+			if (!V.Begin(TEXT("NS_funkenstoss_Impact"), NeuFolder)) { return false; }
+			S::StandardUser(V, Core, Glow, Spark);
+			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 110.f, 0.08f, S::Hdr(TEXT("User.Color"), 25.f, 1.f)), TEXT("Glow"));
+			Light(V, Blitz, 6.f);
+			Fx(V, S::Flash(V, TEXT("Ring"), 70.f, 0.2f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.9f)), TEXT("Hex"));
+			const FName Funken = Fx(V, S::Sparks(V, TEXT("Funken"), 55, 400.f, 1300.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f)), TEXT("Streak"));
+			Stretch(V, Funken, 0.9f, 10.f);
+			const FName Glut = Fx(V, S::Embers(V, TEXT("Glut"), 18, 8.f, S::Hdr(TEXT("User.SparkColor"), 10.f, 1.f)), TEXT("Glow"));
+			Curl(V, Glut, 300.f, 0.02f);
+			Fx(V, S::Puff(V, TEXT("Rauch"), 6, 40.f, 90.f, 0.9f, 1.6f, 20.f, 80.f, 40.f, Soot), TEXT("Smoke"));
+			Fx(V, S::Flash(V, TEXT("Flimmern"), 90.f, 0.3f, White), TEXT("Distort"));
+			bOk &= V.Finish();
+		}
+		return bOk;
+	}
+
+	int32 Build(const TArray<FString>& Ids)
+	{
+		struct FEntry { const TCHAR* Id; bool (*Fn)(); };
+		const FEntry All[] = { { TEXT("funkenstoss"), &Funkenstoss } };
+		if (!EwigfelsFxMaterials::AllExist() || Ids.Contains(TEXT("materialien")))
+		{
+			EwigfelsFxMaterials::BuildAll();
+		}
+		int32 Built = 0;
+		for (const FEntry& Entry : All)
+		{
+			if (Ids.Num() == 0 || Ids.Contains(Entry.Id))
+			{
+				Built += Entry.Fn() ? 1 : 0;
+			}
+		}
+		UE_LOG(LogTemp, Display, TEXT("[Ewigfels FX] neuer Look: %d Weise(n) ohne Fehler"), Built);
+		return Built;
+	}
+
+	// ---------------------------------------------------------------- Anim Notify "Zauber los"
+
+	/** Setzt "Zauber los" in die Montage: auf den Moment, in dem sich die Fingerspitze am schnellsten bewegt (= Wurf). */
+	void PlaceNotify(const TArray<FString>& Args)
+	{
+		if (Args.Num() == 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[Ewigfels FX] Aufruf: Ewigfels.FX.Notify /Game/.../AM_Name [l|b]"));
+			return;
+		}
+		FString Path = Args[0];
+		if (!Path.Contains(TEXT(".")))
+		{
+			Path += TEXT(".") + FPackageName::GetShortName(Path);
+		}
+		const EEwigfelsCastHand Hand = Args.Num() > 1 && Args[1].StartsWith(TEXT("l")) ? EEwigfelsCastHand::Left
+			: (Args.Num() > 1 && Args[1].StartsWith(TEXT("b")) ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right);
+		UAnimMontage* Montage = LoadObject<UAnimMontage>(nullptr, *Path);
+		if (!Montage || Montage->SlotAnimTracks.Num() == 0 || Montage->SlotAnimTracks[0].AnimTrack.AnimSegments.Num() == 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[Ewigfels FX] Montage %s fehlt oder ist leer"), *Path);
+			return;
+		}
+		const FAnimSegment& Seg = Montage->SlotAnimTracks[0].AnimTrack.AnimSegments[0];
+		UAnimSequence* Seq = Cast<UAnimSequence>(Seg.GetAnimReference());
+		const USkeleton* Skeleton = Seq ? Seq->GetSkeleton() : nullptr;
+		if (!Skeleton)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[Ewigfels FX] %s: keine Animation mit Skelett im ersten Abschnitt"), *Path);
+			return;
+		}
+		// Knochenkette Wurzel → Fingerspitze (lokale Posen werden aufmultipliziert = Position im Mesh-Raum)
+		const FReferenceSkeleton& Ref = Skeleton->GetReferenceSkeleton();
+		const bool bLeft = Hand == EEwigfelsCastHand::Left;
+		int32 Bone = Ref.FindBoneIndex(bLeft ? TEXT("index_03_l") : TEXT("index_03_r"));
+		if (Bone == INDEX_NONE)
+		{
+			Bone = Ref.FindBoneIndex(bLeft ? TEXT("hand_l") : TEXT("hand_r"));
+		}
+		TArray<FName> Chain;
+		for (int32 I = Bone; I != INDEX_NONE; I = Ref.GetParentIndex(I))
+		{
+			Chain.Insert(Ref.GetBoneName(I), 0);
+		}
+		if (Chain.Num() == 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[Ewigfels FX] %s: Finger-Knochen nicht gefunden"), *Path);
+			return;
+		}
+		const float Step = 1.f / 60.f;
+		const float From = Seg.AnimStartTime;
+		const float To = FMath::Max(Seg.AnimEndTime, From + Step);
+		FVector Prev = FVector::ZeroVector;
+		float BestSpeed = -1.f;
+		float BestTime = From;
+		for (float T = From; T <= To; T += Step)
+		{
+			TArray<FTransform> Poses;
+			UAnimationBlueprintLibrary::GetBonePosesForTime(Seq, Chain, T, false, Poses);
+			FTransform Acc = FTransform::Identity;
+			for (const FTransform& P : Poses)
+			{
+				Acc = P * Acc;
+			}
+			const FVector Pos = Acc.GetLocation();
+			if (T > From + 0.04f)
+			{
+				const float Speed = FVector::Dist(Pos, Prev) / Step;
+				if (Speed > BestSpeed)
+				{
+					BestSpeed = Speed;
+					BestTime = T;
+				}
+			}
+			Prev = Pos;
+		}
+		const float Rate = FMath::IsNearlyZero(Seg.AnimPlayRate) ? 1.f : Seg.AnimPlayRate;
+		const float MontageTime = Seg.StartPos + (BestTime - From) / Rate;
+
+		const FName Track(TEXT("Zauber"));
+		if (UAnimationBlueprintLibrary::IsValidAnimNotifyTrackName(Montage, Track))
+		{
+			UAnimationBlueprintLibrary::RemoveAnimationNotifyEventsByTrack(Montage, Track);
+		}
+		else
+		{
+			UAnimationBlueprintLibrary::AddAnimationNotifyTrack(Montage, Track, FLinearColor(1.f, 0.4f, 0.1f));
+		}
+		UEwigfelsAnimNotify_SpellRelease* Notify = Cast<UEwigfelsAnimNotify_SpellRelease>(
+			UAnimationBlueprintLibrary::AddAnimationNotifyEvent(Montage, Track, MontageTime, UEwigfelsAnimNotify_SpellRelease::StaticClass()));
+		if (Notify)
+		{
+			Notify->Hand = Hand;
+		}
+		Montage->MarkPackageDirty();
+		UEditorAssetLibrary::SaveLoadedAsset(Montage, false);
+		UE_LOG(LogTemp, Display, TEXT("[Ewigfels FX] %s: 'Zauber los' bei %.3f s (Fingertempo %.0f cm/s)"), *Path, MontageTime, BestSpeed);
+	}
+
+	FAutoConsoleCommand GBuildNeu(TEXT("Ewigfels.FX.Neu"),
+		TEXT("Neuer Zauber-Look: Ewigfels.FX.Neu [id ...] -> /Game/VFX/Neu/NS_<id>(_Charge/_Release/_Impact)"),
+		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args) { Build(Args); }));
+
+	FAutoConsoleCommand GMatNeu(TEXT("Ewigfels.FX.Materialien"),
+		TEXT("Materialien des neuen Looks /Game/VFX/Neu/Materials/M_EwFx_* neu bauen"),
+		FConsoleCommandDelegate::CreateLambda([]() { EwigfelsFxMaterials::BuildAll(); }));
+
+	FAutoConsoleCommand GNotify(TEXT("Ewigfels.FX.Notify"),
+		TEXT("Ewigfels.FX.Notify <Montage> [l|b]: 'Zauber los' auf den schnellsten Moment der Fingerspitze setzen"),
+		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args) { PlaceNotify(Args); }));
+}

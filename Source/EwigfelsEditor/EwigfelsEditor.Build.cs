@@ -26,6 +26,7 @@ public class EwigfelsEditor : ModuleRules
 			"NiagaraEditor",   // UNiagaraExternalEditUtilities (Systeme per Code bauen, UE 5.8)
 			"Json",
 			"EditorScriptingUtilities",
+			"AnimationBlueprintLibrary", // Anim Notify "Zauber los" in Montagen setzen (Ewigfels.FX.Notify)
 			"Ewigfels"
 		});
 	}
