@@ -61,7 +61,8 @@
         "gesture": "flick"
       },
       "description": {
-        "de": "Blitz: sofortiger Strahl aus den Fingern, 3er-Kette, der dritte Schlag knallt (mehr Schaden, Stoß, Druckring). Gefrorene Ziele zerspringen beim dritten Schlag (×2,5)."
+        "de": "Blitz: sofortiger Strahl aus den Fingern, 3er-Kette, der dritte Schlag knallt (mehr Schaden, Stoß, Druckring). Gefrorene Ziele zerspringen beim dritten Schlag (×2,5).",
+        "en": "Lightning: instant finger-beam, 3-hit chain with bonus damage and shockwave on the third hit. Frozen targets explode for ×2.5."
       }
     },
     {
@@ -111,7 +112,8 @@
         "gesture": "stiff"
       },
       "description": {
-        "de": "Block. Perfektes Timing = Reinklang (Konter + Atem zurück)."
+        "de": "Block. Perfektes Timing = Reinklang (Konter + Atem zurück).",
+        "en": "Block. Perfect timing yields Pure Chime (counter restore breath)."
       }
     },
     {
@@ -159,7 +161,8 @@
         "scale": 0.8
       },
       "description": {
-        "de": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise."
+        "de": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise.",
+        "en": "Counter after successful parry with Bell Ward; not a standalone spell."
       }
     },
     {
@@ -219,7 +222,8 @@
       },
       "_doc": "Wirft Gegner um (hoch und weit); gefrorene zerbrechen (×2,5).",
       "description": {
-        "de": "Wirft Gegner um (hoch und weit); gefrorene zerbrechen (×2,5)."
+        "de": "Wirft Gegner um (hoch und weit); gefrorene zerbrechen (×2,5).",
+        "en": "Knocks foes over (high and far); frozen break for ×2.5."
       }
     },
     {
@@ -277,7 +281,8 @@
         "gesture": "rub"
       },
       "description": {
-        "de": "Feuerball, Brennen-Effekt."
+        "de": "Feuerball, Brennen-Effekt.",
+        "en": "Fireball with burning effect."
       }
     },
     {
@@ -331,7 +336,8 @@
       },
       "_doc": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerton oder Funkenstoß = Zerspringen.",
       "description": {
-        "de": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerton oder Funkenstoß = Zerspringen."
+        "de": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerton oder Funkenstoß = Zerspringen.",
+        "en": "Ice lance freezes target for 2.5 s. Afterward Hammer or Spark Blast explodes it."
       }
     }
   ],

@@ -50,7 +50,8 @@
         "gesture": "flick"
       },
       "description": {
-        "de": "Klangball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker."
+        "de": "Klangball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker.",
+        "en": "Sound orb bounces up to three times off walls. Each bounce makes it 20% stronger."
       }
     },
     {
@@ -101,7 +102,8 @@
         "gesture": "stiff"
       },
       "description": {
-        "de": "Gespannter Fernschuss, sehr schnell und präzise, durchschlägt ein Ziel und betäubt 1 s."
+        "de": "Gespannter Fernschuss, sehr schnell und präzise, durchschlägt ein Ziel und betäubt 1 s.",
+        "en": "Tense long-range shot, very fast and precise, pierces a target and stuns for 1s."
       }
     },
     {
@@ -154,7 +156,8 @@
         "gesture": "twitch"
       },
       "description": {
-        "de": "Salve aus acht kleinen Trommelschlägen, gut gegen Schwärme."
+        "de": "Salve aus acht kleinen Trommelschlägen, gut gegen Schwärme.",
+        "en": "Burst of eight small drum strikes, good against swarms."
       }
     },
     {
@@ -212,7 +215,8 @@
         "gesture": "punch"
       },
       "description": {
-        "de": "Drei Handstöße im Takt, jeder mit eigenem Ton. Der dritte schleudert weg und gibt Atem zurück."
+        "de": "Drei Handstöße im Takt, jeder mit eigenem Ton. Der dritte schleudert weg und gibt Atem zurück.",
+        "en": "Three rhythmic hand thrusts, each with its own tone. The third throws foes away and returns Breath."
       }
     },
     {
@@ -254,7 +258,8 @@
         "gesture": "rub"
       },
       "description": {
-        "de": "Deine Hand wird zum Spiegel: 2 s lang prallen alle feindlichen Geschosse zu ihrem Absender zurück."
+        "de": "Deine Hand wird zum Spiegel: 2 s lang prallen alle feindlichen Geschosse zu ihrem Absender zurück.",
+        "en": "Your hand becomes a mirror: all enemy projectiles bounce back to their caster for 2s."
       }
     },
     {
@@ -305,7 +310,8 @@
         "gesture": "flick"
       },
       "description": {
-        "de": "Scharfer Gegenton: unterbricht eine gegnerische Weise im Aufbau. Wer unterbrochen wird, ist 2 s betäubt."
+        "de": "Scharfer Gegenton: unterbricht eine gegnerische Weise im Aufbau. Wer unterbrochen wird, ist 2 s betäubt.",
+        "en": "Sharp counter-tone: interrupts an enemy spell cast. The interrupted foe is stunned for 2s."
       }
     },
     {
@@ -348,7 +354,8 @@
         "gesture": "clap"
       },
       "description": {
-        "de": "Lautlose Blase von 4 m: alles außer dir bewegt sich 3 s in Zeitlupe."
+        "de": "Lautlose Blase von 4 m: alles außer dir bewegt sich 3 s in Zeitlupe.",
+        "en": "Silent 4m bubble: everything but you moves in slow motion for 3s."
       }
     },
     {
@@ -390,7 +397,8 @@
         "gesture": "slam"
       },
       "description": {
-        "de": "Eisbahn unter deinen Füßen: 3 s schnelles Gleiten."
+        "de": "Eisbahn unter deinen Füßen: 3 s schnelles Gleiten.",
+        "en": "Ice path beneath your feet: glide quickly for 3s."
       }
     },
     {
@@ -442,7 +450,8 @@
         "gesture": "lift"
       },
       "description": {
-        "de": "Glutregen auf eine Fläche am Zielpunkt, zündet alles an, was darin steht."
+        "de": "Glutregen auf eine Fläche am Zielpunkt, zündet alles an, was darin steht.",
+        "en": "Ember rain on target-point area, ignites everything within."
       }
     },
     {
@@ -494,7 +503,8 @@
         "gesture": "lift"
       },
       "description": {
-        "de": "Felsdorn schießt am Zielpunkt aus dem Boden und schleudert Gegner hoch."
+        "de": "Felsdorn schießt am Zielpunkt aus dem Boden und schleudert Gegner hoch.",
+        "en": "Rock spurts from ground at target-point, launching foes upward."
       }
     }
   ]

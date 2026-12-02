@@ -26,10 +26,10 @@ Ziel: 10 weitere Kernweisen aus dem Katalog spielbar machen, jede mit eigener Wi
 - [ ] 10. 🧠 Claude – `Source/EwigfelsEditor/Private/EwigfelsSpellVfx.cpp`: Niagara-Rezepte für die 10 Weisen; Test-Befehl `Ewigfels.Test.Weisen` ohne Argumente auf Gruppe 3 umstellen.
 - [ ] 11. 🧠 Claude – Am PC bauen, Tests, Screenshots, `PROGRESS.md` + `TODO.md`.
 
-- [ ] 12. `Content/Data/Spells/Kampfweisen3.json` – bei jeder Weise in `description` nach `"de": "…"` ein `"en": "…"` mit der englischen Übersetzung ergänzen. Nur `description` ändern, sonst nichts. Wörterliste siehe unten. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-- [ ] 13. `Content/Data/Spells/Kampfweisen2.json` – genauso wie Schritt 12 (12 Weisen). – Prüfung: Validator 0 Fehler.
-- [ ] 14. `Content/Data/Spells/Kampfweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
-- [ ] 15. `Content/Data/Spells/Grundweisen.json` – genauso wie Schritt 12 (6 Weisen). – Prüfung: Validator 0 Fehler.
+- [x] 12. `Content/Data/Spells/Kampfweisen3.json` – bei jeder Weise in `description` nach `"de": "…"` ein `"en": "…"` mit der englischen Übersetzung ergänzen. Nur `description` ändern, sonst nichts. Wörterliste siehe unten. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 13. `Content/Data/Spells/Kampfweisen2.json` – genauso wie Schritt 12 (12 Weisen). – Prüfung: Validator 0 Fehler.
+- [x] 14. `Content/Data/Spells/Kampfweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
+- [x] 15. `Content/Data/Spells/Grundweisen.json` – genauso wie Schritt 12 (6 Weisen). – Prüfung: Validator 0 Fehler.
 - [ ] 16. `Content/Data/Spells/Gegnerweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
 
 ## Wörterliste Englisch (Schritte 12–16)

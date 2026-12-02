@@ -52,7 +52,8 @@
         "gesture": "rub"
       },
       "description": {
-        "de": "Fächer aus Quarzsplittern nach vorn: auf kurze Distanz stark, zerschneidet gefrorene Ziele (×2)."
+        "de": "Fächer aus Quarzsplittern nach vorn: auf kurze Distanz stark, zerschneidet gefrorene Ziele (×2).",
+        "en": "Fan of shards forward: strong at short range, cuts frozen targets (×2)."
       }
     },
     {
@@ -100,7 +101,8 @@
         "gesture": "slam"
       },
       "description": {
-        "de": "Stampfen: Bodenwelle rundum, wirft alle Gegner hoch in die Luft. Danach Funkenstoß in der Luft = Jonglieren."
+        "de": "Stampfen: Bodenwelle rundum, wirft alle Gegner hoch in die Luft. Danach Funkenstoß in der Luft = Jonglieren.",
+        "en": "Stomp: circular ground wave throws all foes high into the air, then sparks in mid-air like juggling."
       }
     },
     {
@@ -148,7 +150,8 @@
         "gesture": "rub"
       },
       "description": {
-        "de": "Rundumschlag: stößt alle Umzingelnden weit weg. Rettung, wenn man umstellt ist."
+        "de": "Rundumschlag: stößt alle Umzingelnden weit weg. Rettung, wenn man umstellt ist.",
+        "en": "Circumstrike: knocks all surrounding foes far away. Lifeline when surrounded."
       }
     },
     {
@@ -193,7 +196,8 @@
         "gesture": "lift"
       },
       "description": {
-        "de": "Sanfte Klangwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach."
+        "de": "Sanfte Klangwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
+        "en": "Gentle soundcloud forward: foes fall asleep for 8s. One hit wakes them, first hit counts triple."
       }
     },
     {
@@ -238,7 +242,8 @@
         "gesture": "clap"
       },
       "description": {
-        "de": "Hand auf die Brust, tief durchatmen: heilt 35 Leben und füllt 50 Atem."
+        "de": "Hand auf die Brust, tief durchatmen: heilt 35 Leben und füllt 50 Atem.",
+        "en": "Hand on chest, deep breath: heals 35 HP and fills 50 Breath."
       }
     },
     {
@@ -287,7 +292,8 @@
         "gesture": "stiff"
       },
       "description": {
-        "de": "Kräftige Böe nach vorn: schiebt Gegner weit weg, löscht Brennen, bläst Nebel fort."
+        "de": "Kräftige Böe nach vorn: schiebt Gegner weit weg, löscht Brennen, bläst Nebel fort.",
+        "en": "Strong gust forward: pushes foes away, extinguishes Burning, blows Mist away."
       }
     },
     {
@@ -342,7 +348,8 @@
         "gesture": "punch"
       },
       "description": {
-        "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmweise doppelt, Frostweise friert sofort."
+        "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmweise doppelt, Frostweise friert sofort.",
+        "en": "Wall of water: makes wet (extinguishes Burning). Wet targets: Storm Air doubles, Frost Air freezes instantly."
       }
     },
     {
@@ -394,7 +401,8 @@
         "gesture": "flick"
       },
       "description": {
-        "de": "Hagelkugel, die über dem Ziel zerplatzt: Hagel auf die Fläche, alle werden unterkühlt (3× = gefroren)."
+        "de": "Hagelkugel, die über dem Ziel zerplatzt: Hagel auf die Fläche, alle werden unterkühlt (3× = gefroren).",
+        "en": "Iceball explodes over target: hail on the area, all become chilled (3× = frozen)."
       }
     },
     {
@@ -457,7 +465,8 @@
         "gesture": "punch"
       },
       "description": {
-        "de": "Aufgeladener Blitzeinschlag: großer Schaden und Betäubung in der Fläche, nasse Ziele doppelt."
+        "de": "Aufgeladener Blitzeinschlag: großer Schaden und Betäubung in der Fläche, nasse Ziele doppelt.",
+        "en": "Charged lightning strike: heavy damage and stun in the area, wet targets double."
       }
     },
     {
@@ -505,7 +514,8 @@
         "gesture": "grab"
       },
       "description": {
-        "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Paukenschlag oder Sturmweise."
+        "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Paukenschlag oder Sturmweise.",
+        "en": "Whirlpool around you: pulls all foes to you and makes them wet. Then drumbeat or storm air."
       }
     },
     {
@@ -563,7 +573,8 @@
         "gesture": "grab"
       },
       "description": {
-        "de": "Reißt einen Felsbrocken aus dem Boden und schleudert ihn: wuchtiger Treffer, wirft um."
+        "de": "Reißt einen Felsbrocken aus dem Boden und schleudert ihn: wuchtiger Treffer, wirft um.",
+        "en": "Tears a rock from the ground and throws it: heavy hit, knocks around."
       }
     },
     {
@@ -619,7 +630,8 @@
         "gesture": "twitch"
       },
       "description": {
-        "de": "Feuerpeitsche: schnalzt nach vorn, holt das Ziel heran und setzt es in Brand."
+        "de": "Feuerpeitsche: schnalzt nach vorn, holt das Ziel heran und setzt es in Brand.",
+        "en": "Fire whip: snaps forward, pulls target closer, and sets it ablaze."
       }
     }
   ]
