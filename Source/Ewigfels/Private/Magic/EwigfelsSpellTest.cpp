@@ -75,7 +75,8 @@ namespace EwigfelsSpellTest
 				}
 				UEwigfelsSpellCasterComponent* Caster = Weak->GetCaster();
 				Caster->LearnSpell(Id);
-				Caster->RequestSetWheelSlot(1, Id);
+				Caster->RequestSelectSet(0);
+				Caster->RequestSetSlot(0, 1, Id);
 				Caster->RestoreAtem(1000.f);
 			});
 			At(T + 0.3f, [Weak, Id]()

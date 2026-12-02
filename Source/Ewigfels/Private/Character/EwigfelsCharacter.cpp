@@ -208,22 +208,23 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	Input->BindAction(S->Spell2, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell2);
 	Input->BindAction(S->Spell3, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell3);
 	Input->BindAction(S->Spell4, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell4);
-	Input->BindAction(S->Spell5, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell5);
-	Input->BindAction(S->Spell6, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell6);
-	Input->BindAction(S->Spell7, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell7);
-	Input->BindAction(S->Spell8, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell8);
+	Input->BindAction(S->Set1, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet1);
+	Input->BindAction(S->Set2, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet2);
+	Input->BindAction(S->Set3, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet3);
+	Input->BindAction(S->Set4, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet4);
+	Input->BindAction(S->SetCycle, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSetCycle);
+	Input->BindAction(S->SpellLayer, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellLayerStart);
+	Input->BindAction(S->SpellLayer, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputSpellLayerEnd);
 	Input->BindAction(S->LockOn, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputLockOn);
 	Input->BindAction(S->SwitchTarget, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSwitchTarget);
 	Input->BindAction(S->Interact, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputInteract);
 	Input->BindAction(S->ToggleHelp, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputToggleHelp);
-	Input->BindAction(S->SpellWheel, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputWheelOpen);
-	Input->BindAction(S->SpellWheel, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputWheelClose);
-	Input->BindAction(S->CastSelected, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputCastSelected);
 	Input->BindAction(S->Spellbook, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellbook);
 	Spellbook->BindInput(Input);
-	// Rad-Zeiger und Geräte-Erkennung immer, auch wenn ein Blueprint Bewegung/Kamera selbst steuert
-	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputWheelPointMouse);
-	Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputWheelPointStick);
+	// Geräte-Erkennung und Zielwechsel per Ruck immer, auch wenn ein Blueprint Bewegung/Kamera selbst steuert
+	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookMouseExtra);
+	Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookStickExtra);
+	Input->BindAction(S->LookStick, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputLookStickExtra);
 	// Jede Taste meldet das Gerät (Controller oder Maus/Tastatur), ohne sie zu verschlucken
 	// Enhanced Input sperrt BindKey (= delete), die Basisklasse UInputComponent kann es noch
 	FInputKeyBinding& AnyKey = static_cast<UInputComponent*>(Input)->BindKey(EKeys::AnyKey, IE_Pressed, this, &AEwigfelsCharacter::InputAnyKey);
@@ -241,6 +242,7 @@ void AEwigfelsCharacter::SetGameplayInputBlocked(bool bBlocked)
 		}
 		Caster->RequestShield(false);
 		LockOn->Release();
+		InputSpellLayerEnd();
 	}
 }
 
@@ -262,7 +264,7 @@ void AEwigfelsCharacter::InputMove(const FInputActionValue& Value)
 
 void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 {
-	if (bInputBlocked || bWheelOpen || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
+	if (bInputBlocked || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
 	{
 		return;
 	}
@@ -273,7 +275,7 @@ void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 
 void AEwigfelsCharacter::InputLookStick(const FInputActionValue& Value)
 {
-	if (bInputBlocked || bWheelOpen || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
+	if (bInputBlocked || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
 	{
 		return;
 	}
@@ -405,103 +407,106 @@ void AEwigfelsCharacter::CastSlot(int32 Slot)
 	}
 	Caster->SetAimTarget(Target);
 	Caster->RequestCastSlot(Slot);
-	if (Slot >= 1 && Slot <= UEwigfelsSpellCasterComponent::WheelSlotCount && !Caster->GetSlotSpell(Slot).IsNone())
-	{
-		SelectedSlot = Slot; // zuletzt direkt gewirkte Weise wird die gewählte (Y / F)
-	}
 }
 
-// --- Zauberrad -----------------------------------------------------------
+// --- Zauber-Sets ----------------------------------------------------------
 
-void AEwigfelsCharacter::InputWheelOpen()
+void AEwigfelsCharacter::SelectSet(int32 SetIndex)
 {
-	if (bInputBlocked || bWheelOpen || Combat->IsDead())
+	if (bInputBlocked || Combat->IsDead() || SetIndex == Caster->GetActiveSet())
 	{
 		return;
 	}
-	bWheelOpen = true;
-	WheelHover = 0;
-	WheelMouse = FVector2D::ZeroVector;
-	WheelPointer = FVector2D::ZeroVector;
-	// Kamera steht, solange das Rad offen ist (wirkt auch auf die Kamera des Blueprints)
-	if (APlayerController* PC = Cast<APlayerController>(Controller))
-	{
-		PC->SetIgnoreLookInput(true);
-	}
+	Caster->RequestSelectSet(SetIndex);
+	LastSetSwitchTime = GetWorld()->GetRealTimeSeconds();
 }
 
-void AEwigfelsCharacter::InputWheelClose()
+void AEwigfelsCharacter::InputSetCycle(const FInputActionValue& Value)
 {
-	if (!bWheelOpen)
+	const float Axis = Value.Get<float>();
+	if (FMath::IsNearlyZero(Axis))
 	{
 		return;
 	}
-	bWheelOpen = false;
-	if (APlayerController* PC = Cast<APlayerController>(Controller))
+	// Rad nach oben = voriges Set, nach unten = nächstes (wie Waffenwechsel üblich)
+	const int32 Count = UEwigfelsSpellCasterComponent::SetCount;
+	SelectSet((Caster->GetActiveSet() + (Axis > 0.f ? Count - 1 : 1)) % Count);
+}
+
+void AEwigfelsCharacter::InputSpellLayerStart()
+{
+	if (bSpellLayerHeld || !InputSetup || !InputSetup->LayerContext)
 	{
-		PC->SetIgnoreLookInput(false);
+		return;
 	}
-	if (WheelHover >= 1 && WheelHover <= UEwigfelsSpellCasterComponent::WheelSlotCount && !Caster->GetSlotSpell(WheelHover).IsNone())
+	const APlayerController* PC = Cast<APlayerController>(Controller);
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = PC ? ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()) : nullptr;
+	if (Subsystem)
 	{
-		SelectedSlot = WheelHover;
-		if (const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(SelectedSlot)))
-		{
-			ShowMessage(Spell->Name, Spell->Visual.GlowColor, 0.8f);
-		}
+		Subsystem->AddMappingContext(InputSetup->LayerContext, UEwigfelsInputSetup::LayerPriority);
 	}
-	WheelHover = 0;
+	bSpellLayerHeld = true;
+}
+
+void AEwigfelsCharacter::InputSpellLayerEnd()
+{
+	if (!bSpellLayerHeld)
+	{
+		return;
+	}
+	bSpellLayerHeld = false;
+	const APlayerController* PC = Cast<APlayerController>(Controller);
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = PC ? ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()) : nullptr;
+	if (Subsystem && InputSetup && InputSetup->LayerContext)
+	{
+		Subsystem->RemoveMappingContext(InputSetup->LayerContext);
+	}
 }
 
 void AEwigfelsCharacter::InputSpellbook()
 {
-	if (bWheelOpen)
-	{
-		InputWheelClose();
-	}
+	InputSpellLayerEnd();
 	Spellbook->Toggle();
 }
 
-void AEwigfelsCharacter::InputCastSelected()
-{
-	if (!bWheelOpen)
-	{
-		CastSlot(SelectedSlot);
-	}
-}
-
-void AEwigfelsCharacter::InputWheelPointMouse(const FInputActionValue& Value)
+void AEwigfelsCharacter::InputLookMouseExtra(const FInputActionValue& Value)
 {
 	const FVector2D Delta = Value.Get<FVector2D>();
 	if (Delta.SizeSquared() > 4.f)
 	{
 		SetUsingGamepad(false);
 	}
-	if (bWheelOpen && !bUsingGamepad)
+	if (!LockOn->GetTarget() || bInputBlocked)
 	{
-		WheelMouse += Delta;
-		const float Range = FMath::Max(WheelMouseRange, 1.f);
-		if (WheelMouse.Size() > Range)
-		{
-			WheelMouse = WheelMouse.GetSafeNormal() * Range;
-		}
-		WheelPointer = WheelMouse / Range;
+		TargetFlick = 0.f;
+		return;
+	}
+	// Lock-On: schneller seitlicher Ruck wechselt das Ziel; langsames Wandern klingt ab
+	const float Now = GetWorld()->GetRealTimeSeconds();
+	TargetFlick = TargetFlick * FMath::Exp(-8.f * GetWorld()->GetDeltaSeconds()) + Delta.X;
+	if (FMath::Abs(TargetFlick) > TargetFlickThreshold && Now - LastTargetFlickTime > 0.35f)
+	{
+		LockOn->Switch(TargetFlick > 0.f ? 1 : -1);
+		LastTargetFlickTime = Now;
+		TargetFlick = 0.f;
 	}
 }
 
-void AEwigfelsCharacter::InputWheelPointStick(const FInputActionValue& Value)
+void AEwigfelsCharacter::InputLookStickExtra(const FInputActionValue& Value)
 {
 	const FVector2D Stick = Value.Get<FVector2D>();
 	if (Stick.SizeSquared() > 0.09f)
 	{
 		SetUsingGamepad(true);
 	}
-	if (bWheelOpen && bUsingGamepad)
+	if (FMath::Abs(Stick.X) < 0.4f)
 	{
-		// Stick zurück in die Mitte behält die letzte Wahl (wie bei Waffenrädern üblich)
-		if (Stick.SizeSquared() > 0.25f)
-		{
-			WheelPointer = Stick.GetSafeNormal() * FMath::Min(Stick.Size(), 1.f);
-		}
+		bStickFlickArmed = true;
+	}
+	if (LockOn->GetTarget() && !bInputBlocked && bStickFlickArmed && FMath::Abs(Stick.X) > 0.8f)
+	{
+		LockOn->Switch(Stick.X > 0.f ? 1 : -1);
+		bStickFlickArmed = false;
 	}
 }
 
@@ -524,42 +529,6 @@ void AEwigfelsCharacter::SetUsingGamepad(bool bGamepad)
 		return;
 	}
 	bUsingGamepad = bGamepad;
-	if (bWheelOpen)
-	{
-		WheelMouse = FVector2D::ZeroVector; // Zeiger nicht vom anderen Gerät erben
-	}
-}
-
-void AEwigfelsCharacter::UpdateSpellWheel()
-{
-	if (!bWheelOpen)
-	{
-		return;
-	}
-	if (bInputBlocked || Combat->IsDead())
-	{
-		InputWheelClose();
-		return;
-	}
-	// 6 Felder im Uhrzeigersinn, Platz 1 oben; Y zeigt bei Stick und Maus nach oben
-	if (WheelPointer.Size() < 0.35f)
-	{
-		if (!bUsingGamepad)
-		{
-			WheelHover = 0; // Maus in der Mitte = nichts ändern
-		}
-		return;
-	}
-	float Angle = FMath::RadiansToDegrees(FMath::Atan2(WheelPointer.X, WheelPointer.Y));
-	if (Angle < 0.f)
-	{
-		Angle += 360.f;
-	}
-	const int32 Count = UEwigfelsSpellCasterComponent::WheelSlotCount;
-	const float Step = 360.f / Count;
-	const int32 Sector = FMath::RoundToInt(Angle / Step) % Count;
-	const int32 Slot = Sector + 1;
-	WheelHover = Caster->GetSlotSpell(Slot).IsNone() ? 0 : Slot;
 }
 
 void AEwigfelsCharacter::UpdateInputDevice()
@@ -680,7 +649,6 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 		UpdateCameraPunch(DeltaSeconds);
 		UpdateInteractFocus();
 		UpdateInputDevice();
-		UpdateSpellWheel();
 	}
 	// Magische Landung: Beginn erkennen (Server + eigener Client rechnen sie in der Bewegung aus)
 	if (const UEwigfelsCharacterMovementComponent* Move = GetEwigfelsMovement())

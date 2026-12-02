@@ -80,13 +80,14 @@ namespace
 			case A::Jump:         return { TEXT("A"), PadGreen, 0 };
 			case A::Dodge:        return { TEXT("B"), PadRed, 0 };
 			case A::Interact:     return { TEXT("X"), PadBlue, 0 };
-			case A::CastSelected: return { TEXT("Y"), PadYellow, 0 };
 			case A::Cast:         return { TEXT("RT"), Pill, 1 };
 			case A::Shield:       return { TEXT("LT"), Pill, 1 };
-			case A::Wheel:        return { TEXT("RB"), Pill, 1 };
-			case A::Switch:       return { TEXT("LB"), Pill, 1 };
+			case A::SpellLayer:   return { TEXT("RB"), Pill, 1 };
+			case A::Sets:         return { TEXT("Steuerkreuz"), Pill, 1 };
+			case A::Switch:       return { TEXT("LB / R-Stick"), Pill, 1 };
 			case A::LockOn:       return { TEXT("R3"), Pill, 0 };
-			case A::QuickSlots:   return { TEXT("Steuerkreuz"), Pill, 1 };
+			case A::QuickSlots:   return { TEXT("RB + Y B A X"), Pill, 1 };
+			case A::Cards:        return { TEXT("Steuerkreuz"), Pill, 1 };
 			case A::Help:         return { TEXT("View"), Pill, 1 };
 			case A::Book:         return { TEXT("Menü"), Pill, 1 };
 			case A::Confirm:      return { TEXT("A"), PadGreen, 0 };
@@ -101,18 +102,19 @@ namespace
 		case A::Jump:         return { TEXT("Leertaste"), HudSoft, 2 };
 		case A::Dodge:        return { TEXT("C"), HudSoft, 2 };
 		case A::Interact:     return { TEXT("E"), HudSoft, 2 };
-		case A::CastSelected: return { TEXT("F"), HudSoft, 2 };
 		case A::Cast:         return { TEXT("L-Maus"), HudSoft, 2 };
 		case A::Shield:       return { TEXT("R-Maus"), HudSoft, 2 };
-		case A::Wheel:        return { TEXT("Q"), HudSoft, 2 };
-		case A::Switch:       return { TEXT("Mausrad"), HudSoft, 2 };
+		case A::SpellLayer:   return { TEXT("1–4"), HudSoft, 2 };
+		case A::Sets:         return { TEXT("F1–F4 / Mausrad"), HudSoft, 2 };
+		case A::Switch:       return { TEXT("Maus ruckartig"), HudSoft, 2 };
 		case A::LockOn:       return { TEXT("Tab"), HudSoft, 2 };
-		case A::QuickSlots:   return { TEXT("1–6"), HudSoft, 2 };
-		case A::Help:         return { TEXT("F1"), HudSoft, 2 };
+		case A::QuickSlots:   return { TEXT("1–4"), HudSoft, 2 };
+		case A::Help:         return { TEXT("H"), HudSoft, 2 };
 		case A::Book:         return { TEXT("B"), HudSoft, 2 };
 		case A::Confirm:      return { TEXT("Klick"), HudSoft, 2 };
 		case A::Back:         return { TEXT("Esc"), HudSoft, 2 };
-		case A::Browse:       return { TEXT("Mausrad"), HudSoft, 2 };
+		case A::Browse:       return { TEXT("Q E / F1–F4"), HudSoft, 2 };
+		case A::Cards:        return { TEXT("Mausrad"), HudSoft, 2 };
 		}
 		return { TEXT("?"), HudSoft, 2 };
 	}
@@ -359,7 +361,7 @@ void AEwigfelsHUD::DrawHUD()
 		return;
 	}
 	const float Dt = GetWorld()->GetDeltaSeconds();
-	WheelBlend = FMath::FInterpConstantTo(WheelBlend, Player->IsSpellWheelOpen() ? 1.f : 0.f, Dt, 7.f);
+	LayerBlend = FMath::FInterpConstantTo(LayerBlend, Player->IsSpellLayerHeld() ? 1.f : 0.f, Dt, 10.f);
 	const UEwigfelsSpellbookComponent* Book = Player->GetSpellbook();
 	BookBlend = FMath::FInterpConstantTo(BookBlend, Book && Book->IsOpen() ? 1.f : 0.f, Dt, 6.f);
 	if (BookBlend > 0.99f)
@@ -371,19 +373,11 @@ void AEwigfelsHUD::DrawHUD()
 
 	DrawEnemies(Player);
 	DrawThreatWarning(Player);
-	if (WheelBlend < 0.99f)
-	{
-		DrawCrosshair(Player);
-	}
+	DrawCrosshair(Player);
 	DrawVitals(Player);
 	DrawSpellCluster(Player);
-	DrawQuickSlots(Player);
 	DrawInteractPrompt(Player);
 	DrawHelp(Player);
-	if (WheelBlend > 0.01f)
-	{
-		DrawWheel(Player);
-	}
 	if (BookBlend > 0.01f)
 	{
 		DrawSpellbook(Player);
@@ -515,8 +509,10 @@ void AEwigfelsHUD::SpellOrb(AEwigfelsCharacter* Player, const FEwigfelsSpellDef*
 	}
 	else if (Cd > 0.f && Spell->Cooldown > 0.f)
 	{
+		// Abklingzeit: Kugel abgedunkelt, leuchtender Ring am Rand füllt sich im Uhrzeigersinn bis „bereit“
 		const float Frac = FMath::Clamp(Cd / Spell->Cooldown, 0.f, 1.f);
-		Ring(C, 0.f, R, 1.f - Frac, 1.f, FLinearColor(0.02f, 0.01f, 0.06f, 0.7f), FLinearColor(0.02f, 0.01f, 0.06f, 0.7f));
+		Ring(C, 0.f, R, 0.f, 1.f, FLinearColor(0.02f, 0.01f, 0.06f, 0.6f), FLinearColor(0.02f, 0.01f, 0.06f, 0.6f));
+		Ring(C, R - S(1.f), R + S(4.f), 0.f, 1.f - Frac, WithAlpha(GlowC, 0.95f), WithAlpha(FLinearColor::White, 0.9f), true);
 		TextC(Cd >= 10.f ? FString::Printf(TEXT("%.0f"), Cd) : FString::Printf(TEXT("%.1f"), Cd), C.X, C.Y, FLinearColor::White, R > S(35.f) ? Large() : Small(), 1.f);
 	}
 	if (bShine)
@@ -530,181 +526,86 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
 	const bool bPad = Player->IsUsingGamepad();
 	const float GH = S(28.f);
+	const float T = Now();
+	const float Layer = FMath::SmoothStep(0.f, 1.f, LayerBlend);
 
-	// Gewählte Weise groß
+	// Zauber-Raute unten rechts: Platz 1 oben, 2 rechts, 3 unten, 4 links (wie Y/B/A/X und Steuerkreuz)
 	const FVector2D C(Canvas->ClipX - S(150.f), Canvas->ClipY - S(150.f));
-	const float R = S(56.f);
-	const FEwigfelsSpellDef* Selected = Caster->FindSpellDef(Caster->GetSlotSpell(Player->GetSelectedSlot()));
-	SpellOrb(Player, Selected, C, R, true);
-	Glyph(EAction::CastSelected, bPad, C.X + R * 0.55f, C.Y - R * 0.85f, GH);
-	if (Selected)
+	const float D = S(62.f) + S(6.f) * Layer;
+	const float R = S(32.f) + S(4.f) * Layer;
+	const FVector2D Dirs[] = { FVector2D(0.f, -1.f), FVector2D(1.f, 0.f), FVector2D(0.f, 1.f), FVector2D(-1.f, 0.f) };
+	const TCHAR* PadLabels[] = { TEXT("Y"), TEXT("B"), TEXT("A"), TEXT("X") };
+	const FLinearColor PadColors[] = { FLinearColor(1.f, 0.85f, 0.3f), FLinearColor(1.f, 0.35f, 0.35f), FLinearColor(0.35f, 0.9f, 0.4f), FLinearColor(0.35f, 0.6f, 1.f) };
+	static_assert(static_cast<int32>(UE_ARRAY_COUNT(Dirs)) == UEwigfelsSpellCasterComponent::SlotsPerSet, "ein Platz pro Richtung");
+
+	// Grundplatte, leuchtet beim Halten von RB und kurz nach einem Set-Wechsel
+	const float SwitchFlash = FMath::Clamp(1.f - (T - Player->GetLastSetSwitchTime()) / 0.6f, 0.f, 1.f);
+	Glow(C, D * 0.6f, S(70.f), FLinearColor(0.45f, 0.25f, 0.9f), 0.25f + 0.45f * FMath::Max(Layer, SwitchFlash));
+	Ring(C, 0.f, D + R + S(8.f), 0.f, 1.f, WithAlpha(HudNight, 0.55f), WithAlpha(HudNight, 0.15f));
+
+	for (int32 Slot = 1; Slot <= UEwigfelsSpellCasterComponent::SlotsPerSet; ++Slot)
 	{
-		TextC(Selected->Name.ToString(), C.X, C.Y + R + S(20.f), HudSoft, Medium(), 1.f);
-		if (!Selected->Incantation.IsEmpty())
+		const FVector2D P = C + Dirs[Slot - 1] * D;
+		const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(Slot));
+		SpellOrb(Player, Spell, P, R, Layer > 0.5f && Spell);
+		if (!Spell)
 		{
-			TextC(Selected->Incantation.ToString(), C.X, C.Y + R + S(44.f), Selected->Visual.GlowColor, Small(), 1.f);
+			continue;
+		}
+		// Tasten-Kappe außen an der Kugel
+		const FVector2D K = P + FVector2D(R * 0.74f, -R * 0.74f);
+		if (bPad)
+		{
+			const FLinearColor Col = WithAlpha(PadColors[Slot - 1], 0.45f + 0.55f * Layer);
+			Disc(K, S(10.f), Col);
+			Disc(K, S(8.f), FLinearColor(0.05f, 0.04f, 0.1f, 0.95f));
+			TextC(PadLabels[Slot - 1], K.X, K.Y, Col, Small(), 0.8f);
+		}
+		else
+		{
+			Disc(K, S(9.f), FLinearColor(0.95f, 0.93f, 1.f, 0.95f));
+			TextC(FString::FromInt(Slot), K.X, K.Y, FLinearColor(0.12f, 0.08f, 0.25f), Small(), 0.8f);
 		}
 	}
 
-	// Zauberrad-Hinweis oben
+	// Mitte: aktives Set als vier Perlen (im Uhrzeigersinn wie das Steuerkreuz), Nummer darunter
+	const int32 Active = Caster->GetActiveSet();
+	for (int32 Set = 0; Set < UEwigfelsSpellCasterComponent::SetCount; ++Set)
 	{
-		const FString Hint = LOCTEXT("WheelHint", "Zauberrad").ToString();
-		const float W = GlyphWidth(EAction::Wheel, bPad, GH) + S(8.f) + TextW(Hint, Small(), 0.95f);
+		const FVector2D P = C + Dirs[Set] * S(13.f);
+		const bool bOn = Set == Active;
+		if (bOn)
+		{
+			Glow(P, 0.f, S(12.f), HudGold, 0.8f + 0.2f * SwitchFlash);
+		}
+		Disc(P, bOn ? S(5.5f) : S(3.5f), bOn ? HudGold : FLinearColor(0.8f, 0.75f, 1.f, 0.5f));
+	}
+	if (SwitchFlash > 0.f)
+	{
+		const FString Label = FText::Format(LOCTEXT("SetLabel", "Set {0}"), FText::AsNumber(Active + 1)).ToString();
+		TextC(Label, C.X, C.Y - D - R - S(26.f), WithAlpha(HudGold, SwitchFlash), Medium(), 1.f + 0.2f * SwitchFlash);
+	}
+	// Hinweis über der Raute: wie man Sets wechselt bzw. (Controller) die Zauber-Ebene hält
+	{
+		const EAction HintAction = bPad ? EAction::SpellLayer : EAction::Sets;
+		const FString Hint = bPad ? LOCTEXT("LayerHint", "halten").ToString() : LOCTEXT("SetHint", "Set").ToString();
+		const float W = GlyphWidth(HintAction, bPad, GH) + S(8.f) + TextW(Hint, Small(), 0.95f);
 		const float X = C.X - W * 0.5f;
-		const float Y = C.Y - R - S(40.f);
-		const float GW = Glyph(EAction::Wheel, bPad, X, Y, GH);
+		const float Y = C.Y - D - R - S(58.f);
+		const float GW = Glyph(HintAction, bPad, X, Y, GH);
 		Text(Hint, X + GW + S(8.f), Y - S(9.f), WithAlpha(HudGold, 0.95f), Small(), 0.95f);
 	}
 
 	// Schild (oben) und Basis-Weise (unten) links daneben
 	const float SR = S(28.f);
-	const FVector2D ShieldC(C.X - S(122.f), C.Y - S(30.f));
-	const FVector2D BasicC(C.X - S(122.f), C.Y + S(42.f));
+	const FVector2D ShieldC(C.X - D - R - S(70.f), C.Y - S(30.f));
+	const FVector2D BasicC(C.X - D - R - S(70.f), C.Y + S(42.f));
 	SpellOrb(Player, Caster->FindSpellDef(Caster->ShieldSpell), ShieldC, SR, false);
 	SpellOrb(Player, Caster->FindSpellDef(Caster->BasicSpell), BasicC, SR, false);
 	const float ShieldGW = GlyphWidth(EAction::Shield, bPad, GH);
 	const float BasicGW = GlyphWidth(EAction::Cast, bPad, GH);
 	Glyph(EAction::Shield, bPad, ShieldC.X - SR - S(10.f) - ShieldGW, ShieldC.Y, GH);
 	Glyph(EAction::Cast, bPad, BasicC.X - SR - S(10.f) - BasicGW, BasicC.Y, GH);
-}
-
-void AEwigfelsHUD::DrawQuickSlots(AEwigfelsCharacter* Player)
-{
-	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
-	const bool bPad = Player->IsUsingGamepad();
-	const float R = S(21.f);
-	const int32 Selected = Player->GetSelectedSlot();
-
-	auto DrawSlot = [&](int32 Slot, const FVector2D& P)
-	{
-		const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(Slot));
-		if (!Spell)
-		{
-			return;
-		}
-		if (Slot == Selected)
-		{
-			Glow(P, R + S(2.f), S(10.f), Spell->Visual.GlowColor, 0.6f);
-		}
-		SpellOrb(Player, Spell, P, R, false);
-	};
-
-	if (bPad)
-	{
-		// Steuerkreuz: 4 Kugeln als Raute um ein kleines Kreuz
-		const FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY - S(80.f));
-		const float D = S(46.f);
-		DrawRect(FLinearColor(0.85f, 0.8f, 1.f, 0.7f), C.X - S(4.f), C.Y - S(11.f), S(8.f), S(22.f));
-		DrawRect(FLinearColor(0.85f, 0.8f, 1.f, 0.7f), C.X - S(11.f), C.Y - S(4.f), S(22.f), S(8.f));
-		DrawSlot(1, C + FVector2D(0.f, -D));
-		DrawSlot(2, C + FVector2D(D, 0.f));
-		DrawSlot(3, C + FVector2D(0.f, D));
-		DrawSlot(4, C + FVector2D(-D, 0.f));
-		return;
-	}
-	// Tastatur: Reihe 1–6
-	const int32 Count = UEwigfelsSpellCasterComponent::WheelSlotCount;
-	const float Gap = S(14.f);
-	const float Total = Count * 2.f * R + (Count - 1) * Gap;
-	float X = (Canvas->ClipX - Total) * 0.5f + R;
-	const float Y = Canvas->ClipY - S(52.f);
-	RoundRect(X - R - S(12.f), Y - R - S(10.f), Total + S(24.f), 2.f * R + S(20.f), R + S(10.f), WithAlpha(HudNight, 0.55f));
-	for (int32 Slot = 1; Slot <= Count; ++Slot)
-	{
-		const FVector2D P(X, Y);
-		DrawSlot(Slot, P);
-		if (!Caster->GetSlotSpell(Slot).IsNone())
-		{
-			// Ziffer als kleine Kappe oben rechts
-			const FVector2D K = P + FVector2D(R * 0.72f, -R * 0.72f);
-			Disc(K, S(8.f), FLinearColor(0.95f, 0.93f, 1.f, 0.95f));
-			TextC(FString::FromInt(Slot), K.X, K.Y, FLinearColor(0.12f, 0.08f, 0.25f), Small(), 0.75f);
-		}
-		X += 2.f * R + Gap;
-	}
-}
-
-void AEwigfelsHUD::DrawWheel(AEwigfelsCharacter* Player)
-{
-	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
-	const bool bPad = Player->IsUsingGamepad();
-	const float B = FMath::SmoothStep(0.f, 1.f, WheelBlend);
-	const float Dt = GetWorld()->GetDeltaSeconds();
-	const FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
-	const float RW = S(205.f) * (0.85f + 0.15f * B);
-
-	// Welt abdunkeln, violetter Schimmer in der Mitte
-	DrawRect(FLinearColor(0.03f, 0.01f, 0.08f, 0.55f * B), 0.f, 0.f, Canvas->ClipX, Canvas->ClipY);
-	Glow(C, 0.f, RW * 1.6f, FLinearColor(0.4f, 0.2f, 0.8f), 0.35f * B);
-
-	// Ringband mit goldenen Kanten
-	Ring(C, RW - S(68.f), RW + S(68.f), 0.f, 1.f, FLinearColor(0.12f, 0.05f, 0.26f, 0.8f * B), FLinearColor(0.05f, 0.02f, 0.12f, 0.85f * B));
-	Ring(C, RW + S(68.f), RW + S(70.5f), 0.f, 1.f, WithAlpha(HudGold, 0.8f * B), WithAlpha(HudGold, 0.4f * B));
-	Ring(C, RW - S(70.5f), RW - S(68.f), 0.f, 1.f, WithAlpha(HudGold, 0.4f * B), WithAlpha(HudGold, 0.8f * B));
-
-	const int32 Hover = Player->GetWheelHover();
-	const int32 Selected = Player->GetSelectedSlot();
-	const int32 Shown = Hover > 0 ? Hover : Selected;
-	const int32 Count = UEwigfelsSpellCasterComponent::WheelSlotCount;
-	const float Half = 0.5f / Count;
-	for (int32 Slot = 1; Slot <= Count; ++Slot)
-	{
-		HoverGrow[Slot] = FMath::FInterpTo(HoverGrow[Slot], Slot == Hover ? 1.f : 0.f, Dt, 14.f);
-		const float Frac = static_cast<float>(Slot - 1) / Count;
-		const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(Slot));
-		if (Slot == Hover && Spell)
-		{
-			// Leuchtendes Tortenstück hinter dem gewählten Feld
-			Ring(C, RW - S(68.f), RW + S(68.f), Frac - Half, Frac + Half,
-				WithAlpha(Spell->Visual.GlowColor, 0.15f * B), WithAlpha(Spell->Visual.GlowColor, 0.45f * B));
-		}
-		const FVector2D P = OnCircle(C, RW, Frac);
-		const float R = S(44.f) + S(12.f) * HoverGrow[Slot];
-		SpellOrb(Player, Spell, P, R, Slot == Hover);
-		if (Slot == Selected)
-		{
-			Disc(OnCircle(C, RW + S(60.f), Frac), S(4.f), HudGold);
-		}
-		if (!bPad && Spell)
-		{
-			const FVector2D K = P + FVector2D(R * 0.72f, -R * 0.72f);
-			Disc(K, S(9.f), FLinearColor(0.95f, 0.93f, 1.f, 0.95f * B));
-			TextC(FString::FromInt(Slot), K.X, K.Y, FLinearColor(0.12f, 0.08f, 0.25f), Small(), 0.8f);
-		}
-	}
-
-	// Mitte: Name und Zauberwort der Weise unter dem Zeiger
-	if (const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(Shown)))
-	{
-		Glow(C, S(40.f), S(60.f), Spell->Visual.GlowColor, 0.3f * B);
-		TextC(Spell->Name.ToString(), C.X, C.Y - S(22.f), WithAlpha(FLinearColor::White, B), Large(), 1.1f);
-		if (!Spell->Incantation.IsEmpty())
-		{
-			TextC(Spell->Incantation.ToString(), C.X, C.Y + S(10.f), WithAlpha(Spell->Visual.GlowColor, B), Medium(), 1.f);
-		}
-		if (Spell->Cost > 0.f)
-		{
-			TextC(FText::Format(LOCTEXT("Cost", "{0} Atem"), FText::AsNumber(FMath::RoundToInt(Spell->Cost))).ToString(),
-				C.X, C.Y + S(36.f), WithAlpha(HudAqua, B), Small(), 0.9f);
-		}
-	}
-	// Zeiger: Funkenpunkt in Zeigerrichtung
-	const FVector2D Ptr = Player->GetWheelPointer();
-	if (Ptr.SizeSquared() > 0.01f)
-	{
-		const FVector2D P = C + FVector2D(Ptr.X, -Ptr.Y) * (RW - S(80.f));
-		Glow(P, 0.f, S(16.f), HudGold, 0.9f * B);
-		Disc(P, S(3.5f), WithAlpha(FLinearColor::White, B));
-	}
-	// Hinweis unten
-	const FString Hint = bPad ? LOCTEXT("WheelPad", "Rechter Stick wählen · loslassen").ToString()
-		: LOCTEXT("WheelMouse", "Maus wählen · loslassen").ToString();
-	const float GH = S(28.f);
-	const float W = GlyphWidth(EAction::Wheel, bPad, GH) + S(10.f) + TextW(Hint, Small(), 1.f);
-	const float X = C.X - W * 0.5f;
-	const float Y = C.Y + RW + S(105.f);
-	const float GW = Glyph(EAction::Wheel, bPad, X, Y, GH);
-	Text(Hint, X + GW + S(10.f), Y - S(9.f), WithAlpha(HudSoft, B), Small(), 1.f);
 }
 
 // --- Zielhilfe und Gegner ------------------------------------------------
@@ -717,7 +618,7 @@ void AEwigfelsHUD::DrawCrosshair(AEwigfelsCharacter* Player)
 	}
 	const FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
 	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
-	const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(Player->GetSelectedSlot()));
+	const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->BasicSpell);
 	const FLinearColor Tint = Spell ? Spell->Visual.GlowColor : HudGold;
 	// Leuchtpunkt + vier feine Bögen
 	Glow(C, 0.f, S(8.f), Tint, 0.6f);
@@ -984,16 +885,16 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		{ EAction::Dodge,        LOCTEXT("HDodge", "Ausweichen") },
 		{ EAction::Cast,         LOCTEXT("HCast", "Funkenstoß") },
 		{ EAction::Shield,       LOCTEXT("HShield", "Schild (kurz vor Treffer = Konter)") },
-		{ EAction::Wheel,        LOCTEXT("HWheel", "Zauberrad halten") },
-		{ EAction::CastSelected, LOCTEXT("HSel", "Gewählte Weise wirken") },
-		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Weise direkt wirken") },
-		{ EAction::Book,         LOCTEXT("HBook", "Zauberbuch: 6 Weisen wählen") },
+		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Weise 1–4 wirken") },
+		{ EAction::Sets,         LOCTEXT("HSets", "Zauber-Set wechseln") },
+		{ EAction::Book,         LOCTEXT("HBook", "Zauberbuch: 4 Sets belegen") },
 		{ EAction::LockOn,       LOCTEXT("HLock", "Ziel aufschalten") },
+		{ EAction::Switch,       LOCTEXT("HSwitch", "Ziel wechseln") },
 		{ EAction::Interact,     LOCTEXT("HTalk", "Sprechen") },
 		{ EAction::Help,         LOCTEXT("HHide", "Hilfe aus") },
 	};
 	const float RowH = S(34.f);
-	const float W = S(400.f);
+	const float W = S(440.f);
 	const float H = S(58.f) + Rows.Num() * RowH + S(34.f);
 	const float X = S(18.f), Y = S(18.f);
 	RoundRect(X, Y, W, H, S(18.f), HudNight);
@@ -1001,7 +902,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 	Text(LOCTEXT("HelpTitle", "Steuerung").ToString(), X + S(20.f), Y + S(14.f), HudGold, Medium(), 1.05f);
 	float RowY = Y + S(60.f);
 	const float Col = X + S(20.f);
-	const float LabelX = X + S(150.f);
+	const float LabelX = X + S(190.f);
 	for (const FRow& Row : Rows)
 	{
 		Glyph(Row.Action, bPad, Col, RowY + RowH * 0.5f - S(4.f), GH);
@@ -1074,21 +975,47 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 
 	// Titel
 	TextC(LOCTEXT("BookTitle", "Zauberbuch").ToString(), CX, S(70.f), WithAlpha(HudGold, B), Large(), 1.6f);
-	TextC(LOCTEXT("BookSub", "Wähle 6 Weisen für dein Zauberrad").ToString(), CX, S(112.f), WithAlpha(HudSoft, 0.85f * B), Medium(), 0.9f);
+	TextC(LOCTEXT("BookSub", "Belege 4 Sets mit je 4 Weisen").ToString(), CX, S(112.f), WithAlpha(HudSoft, 0.85f * B), Medium(), 0.9f);
 
-	// Obere Reihe: die 6 Rad-Plätze
-	const int32 Count = UEwigfelsSpellCasterComponent::WheelSlotCount;
+	// Set-Reiter: Set 1–4, das bearbeitete leuchtet, das im Kampf aktive ist markiert
+	const int32 EditSet = Book->GetEditSet();
+	TArray<FBox2D> SetRects;
+	{
+		const int32 NumSets = UEwigfelsSpellCasterComponent::SetCount;
+		const float TabW = S(150.f), TabH = S(36.f), TabGap = S(14.f);
+		const float TabsW = NumSets * TabW + (NumSets - 1) * TabGap;
+		const float TabY = S(150.f);
+		for (int32 Set = 0; Set < NumSets; ++Set)
+		{
+			const float TX = CX - TabsW * 0.5f + Set * (TabW + TabGap);
+			const bool bEdit = Set == EditSet;
+			if (bEdit)
+			{
+				Glow(FVector2D(TX + TabW * 0.5f, TabY + TabH * 0.5f), TabW * 0.3f, S(24.f), HudGold, 0.5f * B);
+			}
+			RoundRect(TX, TabY, TabW, TabH, TabH * 0.5f, WithAlpha(bEdit ? HudGold : HudNight, (bEdit ? 0.95f : 0.85f) * B));
+			const FString Label = FText::Format(LOCTEXT("BookSet", "Set {0}"), FText::AsNumber(Set + 1)).ToString()
+				+ (Set == Caster->GetActiveSet() ? LOCTEXT("BookActive", " (aktiv)").ToString() : FString());
+			TextC(Label, TX + TabW * 0.5f, TabY + TabH * 0.5f, bEdit ? FLinearColor(0.15f, 0.08f, 0.02f, B) : WithAlpha(HudSoft, 0.85f * B), Small(), 1.f);
+			SetRects.Add(FBox2D(FVector2D(TX, TabY), FVector2D(TX + TabW, TabY + TabH)));
+		}
+		const float GHT = S(26.f);
+		Glyph(EAction::Browse, bPad, CX + TabsW * 0.5f + S(20.f), TabY + TabH * 0.5f, GHT);
+	}
+
+	// Darunter: die 4 Plätze des bearbeiteten Sets
+	const int32 Count = UEwigfelsSpellCasterComponent::SlotsPerSet;
 	const float SR = S(40.f);
-	const float SGap = S(36.f);
+	const float SGap = S(44.f);
 	const float RowW = Count * 2.f * SR + (Count - 1) * SGap;
-	const float SY = S(210.f);
+	const float SY = S(262.f);
 	TArray<FBox2D> SlotRects;
 	RoundRect(CX - RowW * 0.5f - S(30.f), SY - SR - S(22.f), RowW + S(60.f), 2.f * SR + S(64.f), S(30.f), WithAlpha(HudNight, 0.8f * B));
 	for (int32 Slot = 1; Slot <= Count; ++Slot)
 	{
 		const FVector2D P(CX - RowW * 0.5f + SR + (Slot - 1) * (2.f * SR + SGap), SY);
 		const bool bFocus = bOpen && Book->GetFocusedSlot() == Slot;
-		const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(Slot));
+		const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSetSpell(EditSet, Slot));
 		const float Flash = Book->GetFlashSlot() == Slot ? FMath::Clamp(1.f - (T - Book->GetFlashTime()) / 0.6f, 0.f, 1.f) : 0.f;
 		if (bFocus)
 		{
@@ -1177,10 +1104,10 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 			: FString::Printf(TEXT("%.0f Atem"), Spell->Cost);
 		TextC(Stats, X + W * 0.5f, Y + H - S(22.f) * Sc, WithAlpha(HudAqua, Fade), Small(), 0.85f * Sc);
 
-		// Abzeichen: liegt schon im Rad auf Platz n
+		// Abzeichen: liegt im bearbeiteten Set schon auf Platz n
 		for (int32 Slot = 1; Slot <= Count; ++Slot)
 		{
-			if (Caster->GetSlotSpell(Slot) == Spell->Id)
+			if (Caster->GetSetSpell(EditSet, Slot) == Spell->Id)
 			{
 				const FVector2D Badge(X + W - S(22.f), Y + S(22.f));
 				Disc(Badge, S(13.f), WithAlpha(HudGold, Fade));
@@ -1196,15 +1123,15 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 	}
 	if (bOpen)
 	{
-		Book->SetHitRects(SlotRects, CardRects);
+		Book->SetHitRects(SetRects, SlotRects, CardRects);
 	}
 
 	// Hinweisleiste unten
 	struct FHint { EAction Action; FText Label; };
 	const TArray<FHint> Hints = bCardRow
-		? TArray<FHint>{ { EAction::Browse, LOCTEXT("BBrowse", "blättern") }, { EAction::Confirm, LOCTEXT("BPut", "auf Platz legen") },
+		? TArray<FHint>{ { EAction::Cards, LOCTEXT("BBrowse", "blättern") }, { EAction::Confirm, LOCTEXT("BPut", "auf Platz legen") },
 			{ EAction::QuickSlots, LOCTEXT("BDirect", "direkt auf Platz") }, { EAction::Back, LOCTEXT("BBack", "zurück") } }
-		: TArray<FHint>{ { EAction::Confirm, LOCTEXT("BPick", "Platz wählen") }, { EAction::Back, LOCTEXT("BClose", "schließen") },
+		: TArray<FHint>{ { EAction::Browse, LOCTEXT("BSet", "Set wählen") }, { EAction::Confirm, LOCTEXT("BPick", "Platz wählen") }, { EAction::Back, LOCTEXT("BClose", "schließen") },
 			{ EAction::Book, LOCTEXT("BClose2", "Buch zu") } };
 	const float GH = S(30.f);
 	float TotalW = 0.f;

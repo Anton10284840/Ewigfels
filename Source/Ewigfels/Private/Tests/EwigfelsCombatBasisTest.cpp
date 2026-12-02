@@ -1,9 +1,11 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 //
-// Kampf-Basis: unblockbare Angriffe (rotes Warnsymbol) gehen am Schild vorbei, Daten der Gegnerangriffe.
+// Kampf-Basis: unblockbare Angriffe (rotes Warnsymbol) gehen am Schild vorbei, Daten der Gegnerangriffe,
+// Zauber-Sets (4 × 4) in fester Form.
 
 #include "Misc/AutomationTest.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "Magic/EwigfelsSpellTypes.h"
@@ -107,6 +109,49 @@ bool FEwigfelsUnblockableTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("voller Schaden"), Player->GetHealth(), 80.f);
 
 	Player->DamageInterceptor.Unbind();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsSpellSetsTest, "Ewigfels.Magic.SpellSets",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsSpellSetsTest::RunTest(const FString& Parameters)
+{
+	using UCaster = UEwigfelsSpellCasterComponent;
+	const FName Basic(TEXT("funkenstoss")), Shield(TEXT("glockenschild"));
+	const int32 Full = 2 + UCaster::SetCount * UCaster::SlotsPerSet;
+
+	// Alte 6er-Belegung (Schild mitten drin) → Basis, Schild, 6 Weisen in Set 1 und 2, Rest leer
+	const TArray<FName> Old = { Basic, TEXT("a"), Shield, TEXT("b"), TEXT("c"), TEXT("d"), TEXT("e"), TEXT("f") };
+	const TArray<FName> N = UCaster::NormalizeSetLoadout(Old, Basic, Shield);
+	TestEqual(TEXT("feste Länge"), N.Num(), Full);
+	TestEqual(TEXT("Basis vorn"), N[0], Basic);
+	TestEqual(TEXT("Schild an 2. Stelle"), N[1], Shield);
+	TestEqual(TEXT("Set 1 Platz 1"), N[2], FName(TEXT("a")));
+	TestEqual(TEXT("Set 2 Platz 1 = 5. Weise"), N[6], FName(TEXT("e")));
+	TestTrue(TEXT("Set 3 leer"), N[10].IsNone());
+
+	// Leere Plätze in der Mitte bleiben leer (Positionen stimmen), Überlänge wird abgeschnitten
+	TArray<FName> Gaps = { Basic, Shield, NAME_None, TEXT("x") };
+	for (int32 i = 0; i < 30; ++i)
+	{
+		Gaps.Add(*FString::Printf(TEXT("w%d"), i));
+	}
+	const TArray<FName> G = UCaster::NormalizeSetLoadout(Gaps, Basic, Shield);
+	TestEqual(TEXT("abgeschnitten"), G.Num(), Full);
+	TestTrue(TEXT("Lücke bleibt"), G[2].IsNone());
+	TestEqual(TEXT("danach weiter"), G[3], FName(TEXT("x")));
+
+	// Echte Startbelegung: 4 volle Sets
+	FBasisTestGame Game;
+	if (const UEwigfelsSpellSubsystem* Spells = Game.GameInstance->GetSubsystem<UEwigfelsSpellSubsystem>())
+	{
+		const TArray<FName> Start = UCaster::NormalizeSetLoadout(Spells->GetDefaultLoadout(), Basic, Shield);
+		for (int32 i = 2; i < Start.Num(); ++i)
+		{
+			TestFalse(*FString::Printf(TEXT("Startplatz %d belegt"), i - 1), Start[i].IsNone());
+		}
+	}
 	return true;
 }
 

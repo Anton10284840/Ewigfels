@@ -9,13 +9,17 @@ Die Anzeige wechselt die Tasten-Symbole automatisch auf das zuletzt benutzte Ger
 | Springen / Ausweichen | A / B | Leertaste / C (Alt) |
 | Funkenstoß (Basis, 3er-Kette) | RT | linke Maus |
 | Schild (kurz vor Treffer = Reinklang-Konter) | LT halten | rechte Maus halten |
-| **Zauberrad** (6 Weisen) | RB halten, rechter Stick wählt, loslassen | Q halten, Maus wählt, loslassen |
-| Gewählte Weise wirken | Y | F |
-| Weise direkt wirken | Steuerkreuz = Plätze 1–4 | 1–6 |
-| **Zauberbuch** (6 aus allen gelernten wählen) | Menü-Taste | B |
-| Ziel aufschalten / wechseln | R3 / LB | Tab oder Mausrad-Klick / Mausrad |
+| **Weise 1–4 des aktiven Sets** | RB halten + Y / B / A / X | 1 / 2 / 3 / 4 |
+| **Zauber-Set wechseln** (4 Sets) | Steuerkreuz oben / rechts / unten / links = Set 1–4 | F1–F4 oder Mausrad |
+| **Zauberbuch** (4 Sets aus allen gelernten belegen) | Menü-Taste | B |
+| Ziel aufschalten | R3 | Tab oder Mausrad-Klick |
+| Ziel wechseln (aufgeschaltet) | LB oder rechten Stick zur Seite schnippen | Maus ruckartig zur Seite |
 | Sprechen / Dialog weiter | X | E |
-| Hilfe | View | F1 |
+| Hilfe | View | H |
+
+Raute unten rechts: Platz 1 oben, 2 rechts, 3 unten, 4 links – genau wie Y/B/A/X und das Steuerkreuz.
+Abklingzeit = leuchtender Ring um die Kugel, der sich bis „bereit“ füllt. Die vier Perlen in der Mitte zeigen das aktive Set.
+Am Controller leuchtet die Raute, solange RB gehalten wird; dann wirken Y/B/A/X statt Springen/Ausweichen/Sprechen.
 
 ## Warnsymbol
 Holt ein Gegner gegen dich aus, erscheint über deinem Kopf ein Symbol mit Ring, der sich bis zum Schlag füllt.
@@ -25,14 +29,15 @@ Holt ein Gegner gegen dich aus, erscheint über deinem Kopf ein Symbol mit Ring,
 Schild und Ausweichen gehen immer, auch mitten im Zaubern (die Weise wird abgebrochen).
 
 ## Zauberbuch
-Oben die 6 Rad-Plätze, darunter alle gelernten Weisen als große Karten (Karussell).
-Platz wählen (A / Klick), dann Karte wählen (A / Klick) = Weise liegt auf dem Platz; liegt sie schon woanders,
-tauschen die Plätze. Tastatur: über einer Karte 1–6 drücken. Zurück: B / Esc / rechte Maus.
+Ganz oben 4 Set-Reiter (wechseln: LB/RB, Q/E, F1–F4 oder anklicken), darunter die 4 Plätze des Sets,
+unten alle gelernten Weisen als große Karten (Karussell, Mausrad blättert).
+Platz wählen (A / Klick), dann Karte wählen (A / Klick) = Weise liegt auf dem Platz; liegt sie im selben Set schon woanders,
+tauschen die Plätze. Dieselbe Weise darf in mehreren Sets liegen. Tastatur: über einer Karte 1–4 drücken. Zurück: B / Esc / rechte Maus.
 Solange das Buch offen ist, schluckt ein eigener Eingabe-Kontext (Priorität 100) alle Spieltasten.
 
 ## Code
 - Aktionen und Tasten: `Character/EwigfelsInputSetup.cpp`
-- Zauberrad, Geräte-Erkennung: `Character/EwigfelsCharacter.cpp` (`InputWheel*`, `UpdateSpellWheel`, `InputAnyKey`)
+- Sets, Zauber-Ebene (RB), Zielwechsel per Ruck, Geräte-Erkennung: `Character/EwigfelsCharacter.cpp` (`SelectSet`, `InputSpellLayer*`, `InputLook*Extra`, `InputAnyKey`)
 - Zauberbuch-Menü: `UI/EwigfelsSpellbookComponent.cpp`
-- Zeichnen (Amulett, Weisen-Kugeln, Rad, Buch, Tasten-Symbole): `UI/EwigfelsHUD.cpp`
-- Belegung ändern: `UEwigfelsSpellCasterComponent::RequestSetWheelSlot` → Server-RPC
+- Zeichnen (Amulett, Zauber-Raute, Warnsymbol, Buch, Tasten-Symbole): `UI/EwigfelsHUD.cpp`
+- Belegung ändern: `UEwigfelsSpellCasterComponent::RequestSetSlot(Set, Platz, Weise)` / `RequestSelectSet` → Server-RPC

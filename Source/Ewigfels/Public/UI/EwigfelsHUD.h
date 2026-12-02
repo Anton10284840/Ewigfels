@@ -15,10 +15,10 @@ class UFont;
 /**
  * Kampf-Anzeige, direkt auf den Canvas gezeichnet (keine UMG-Assets nötig). Einfach, bunt, rund, magisch:
  *   - unten links: Lebens-Amulett (Leben- und Atem-Ring, Status-Pillen)
- *   - unten rechts: gewählte Weise groß (leuchtet, Funken), daneben Basis-Weise und Schild
- *   - unten Mitte: Schnellplätze (Tastatur 1–6, Controller Steuerkreuz)
- *   - Zauberrad (RB / Q halten): 6 Weisen im Kreis, Stick oder Maus wählt
- *   - Zauberbuch (B / Menü): alle gelernten Weisen als große Karten, 6 davon fürs Rad wählen
+ *   - unten rechts: Zauber-Raute (4 Weisen des aktiven Sets, Abklingzeit als Ring), Set-Perlen in der Mitte,
+ *     daneben Basis-Weise und Schild. Controller: leuchtet, solange RB gehalten wird.
+ *   - über dem Spieler: Warnsymbol bei Angriffen (orange blockbar, rot ausweichen)
+ *   - Zauberbuch (B / Menü): 4 Set-Reiter, 4 Plätze, alle gelernten Weisen als große Karten
  * Tasten-Symbole wechseln automatisch zwischen Controller und Maus/Tastatur (zuletzt benutztes Gerät).
  * Das endgültige UI (CommonUI, GDD §9) kann diese Klasse später ersetzen; Aufbau und Farben bleiben die Vorlage.
  */
@@ -35,8 +35,8 @@ public:
 	/** Aktionen, für die ein Tasten-Symbol gezeichnet wird. */
 	enum class EAction : uint8
 	{
-		Move, Sprint, Jump, Dodge, Cast, Shield, Wheel, CastSelected, QuickSlots, LockOn, Switch, Interact, Help,
-		Book, Confirm, Back, Browse
+		Move, Sprint, Jump, Dodge, Cast, Shield, SpellLayer, Sets, QuickSlots, LockOn, Switch, Interact, Help,
+		Book, Confirm, Back, Browse, Cards
 	};
 
 private:
@@ -56,8 +56,6 @@ private:
 	void DrawVitals(AEwigfelsCharacter* Player);
 	void DrawStatuses(AEwigfelsCharacter* Player, float X, float Y);
 	void DrawSpellCluster(AEwigfelsCharacter* Player);
-	void DrawQuickSlots(AEwigfelsCharacter* Player);
-	void DrawWheel(AEwigfelsCharacter* Player);
 	void DrawSpellbook(AEwigfelsCharacter* Player);
 	/** Text in Zeilen umbrechen (höchstens MaxLines, sonst „…“). */
 	TArray<FString> Wrap(const FString& Str, UFont* Font, float Scale, float MaxWidth, int32 MaxLines);
@@ -101,10 +99,8 @@ private:
 	float UIScale = 1.f;
 	/** Nachlaufender Ring (zeigt kurz, wie viel gerade verloren ging). */
 	float GhostHealth = 1.f;
-	/** Rad blendet weich ein (0–1). */
-	float WheelBlend = 0.f;
-	/** Hover im Rad wächst weich (pro Platz 0–1). */
-	float HoverGrow[9] = {};
+	/** Zauber-Raute leuchtet weich auf, solange RB gehalten wird (0–1). */
+	float LayerBlend = 0.f;
 	/** Karussell im Zauberbuch gleitet weich zur gewählten Karte. */
 	float BookScroll = 0.f;
 	float BookBlend = 0.f;

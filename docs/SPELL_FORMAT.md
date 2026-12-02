@@ -102,7 +102,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 
 ## 3. Start-Ausrüstung (`loadout`)
 
-`"loadout": ["funkenstoss", "glockenschild", "hammerton", "frostweise", "haltelied", "ziehklang", "glutweise", "sturmweise"]` – Start-Belegung: Basis-Weise (linke Maus / RT), Schild (rechte Maus / LT), danach die **6 Plätze des Zauberrads** (Tasten 1–6, Controller: Rad mit RB, Plätze 1–4 auch aufs Steuerkreuz). Mehr als 6 werden ignoriert. Im Spiel wählt der Spieler im **Zauberbuch** (B / Menü-Taste) aus allen gelernten Weisen seine 6 (`UEwigfelsSpellCasterComponent::RequestSetWheelSlot`, server-autoritativ; gelernt = `KnownSpells`, in der Testarena alle Weisen ohne `"unlock": "hidden"` und ohne `"kind": "gegner"`). Steuerung: `docs/STEUERUNG.md`.
+`"loadout": ["funkenstoss", "glockenschild", "hammerton", …]` – Start-Belegung: Basis-Weise (linke Maus / RT), Schild (rechte Maus / LT), danach **16 Weisen = 4 Sets × 4 Plätze** der Reihe nach (Set 1 Platz 1–4, Set 2 …; Tasten 1–4, Controller RB + Y/B/A/X, Set wechseln F1–F4 / Mausrad / Steuerkreuz). Fehlende Plätze bleiben leer, mehr als 16 werden ignoriert. Im Spiel belegt der Spieler im **Zauberbuch** (B / Menü-Taste) alle 4 Sets aus seinen gelernten Weisen (`UEwigfelsSpellCasterComponent::RequestSetSlot`, server-autoritativ; gelernt = `KnownSpells`, in der Testarena alle Weisen ohne `"unlock": "hidden"` und ohne `"kind": "gegner"`). Steuerung: `docs/STEUERUNG.md`.
 
 ## 4. Gegner (`creatures[]` in `Content/Data/Creatures/`)
 

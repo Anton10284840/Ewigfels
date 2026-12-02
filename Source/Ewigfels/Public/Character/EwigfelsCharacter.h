@@ -72,7 +72,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsAppearanceComponent* GetAppearance() const { return Appearance; }
 
-	/** Zauberbuch (6 Weisen fürs Zauberrad wählen). */
+	/** Zauberbuch (4 Zauber-Sets belegen). */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsSpellbookComponent* GetSpellbook() const { return Spellbook; }
 
@@ -98,19 +98,13 @@ public:
 
 	bool IsHelpVisible() const { return bShowHelp; }
 
-	// --- Zauberrad und Eingabegerät (nur lokal, fürs HUD) ---
+	// --- Zauber-Sets und Eingabegerät (nur lokal, fürs HUD) ---
 
-	/** Zauberrad gerade offen (RB / Q gehalten). */
-	bool IsSpellWheelOpen() const { return bWheelOpen; }
+	/** Controller: RB gehalten, Face-Buttons wirken Platz 1–4. */
+	bool IsSpellLayerHeld() const { return bSpellLayerHeld; }
 
-	/** Platz 1–6 unter Stick/Maus, 0 = Mitte (nichts gewählt). */
-	int32 GetWheelHover() const { return WheelHover; }
-
-	/** Richtung des Rad-Zeigers (Länge 0–1), fürs Zeichnen. */
-	FVector2D GetWheelPointer() const { return WheelPointer; }
-
-	/** Gewählte Weise (Platz 1–6), wird mit Y / F gewirkt. */
-	int32 GetSelectedSlot() const { return SelectedSlot; }
+	/** Echtzeit des letzten Set-Wechsels (HUD lässt das Set kurz aufleuchten). */
+	float GetLastSetSwitchTime() const { return LastSetSwitchTime; }
 
 	/** true = zuletzt Controller benutzt, false = Maus/Tastatur. HUD zeigt passende Tasten-Symbole. */
 	bool IsUsingGamepad() const { return bUsingGamepad; }
@@ -121,15 +115,9 @@ public:
 	/** Für Test-Befehle (Ewigfels.Test.Gesten): Zauber-Platz auslösen wie per Taste (0 = linke Maus). */
 	void TestCastSlot(int32 Slot) { CastSlot(Slot); }
 
-	/** Für Test-Befehle (Ewigfels.Test.UI): Zauberrad öffnen, Zeiger setzen (Länge 0–1), Gerät wählen. */
-	void TestOpenWheel(FVector2D Pointer, bool bGamepad)
-	{
-		SetUsingGamepad(bGamepad);
-		InputWheelOpen();
-		WheelPointer = Pointer;
-		WheelMouse = Pointer * WheelMouseRange;
-	}
-	void TestCloseWheel() { InputWheelClose(); }
+	/** Für Test-Befehle (Ewigfels.Test.UI): Set wählen bzw. Zauber-Ebene halten wie per Taste. */
+	void TestSelectSet(int32 SetIndex) { SelectSet(SetIndex); }
+	void TestHoldSpellLayer(bool bHeld, bool bGamepad) { SetUsingGamepad(bGamepad); bHeld ? InputSpellLayerStart() : InputSpellLayerEnd(); }
 	void TestToggleSpellbook(bool bGamepad) { SetUsingGamepad(bGamepad); InputSpellbook(); }
 
 	/** Aktueller Hinweis, false wenn abgelaufen. Alpha blendet aus. */
@@ -163,9 +151,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
 	float GamepadLookRate = 150.f;
 
-	/** Mausweg (Look-Werte) bis zum Rand des Zauberrads. */
+	/** Lock-On: so viel seitlicher Mausweg (Look-Werte) in kurzer Zeit wechselt das Ziel. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
-	float WheelMouseRange = 90.f;
+	float TargetFlickThreshold = 45.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeDistance = 520.f;
@@ -231,21 +219,23 @@ protected:
 	void InputSpell2() { CastSlot(2); }
 	void InputSpell3() { CastSlot(3); }
 	void InputSpell4() { CastSlot(4); }
-	void InputSpell5() { CastSlot(5); }
-	void InputSpell6() { CastSlot(6); }
-	void InputSpell7() { CastSlot(7); }
-	void InputSpell8() { CastSlot(8); }
+	void InputSet1() { SelectSet(0); }
+	void InputSet2() { SelectSet(1); }
+	void InputSet3() { SelectSet(2); }
+	void InputSet4() { SelectSet(3); }
+	void InputSetCycle(const FInputActionValue& Value);
+	void InputSpellLayerStart();
+	void InputSpellLayerEnd();
+	void SelectSet(int32 SetIndex);
 	void InputLockOn();
 	void InputSwitchTarget(const FInputActionValue& Value);
 	void InputInteract();
 	void InputToggleHelp();
-	void InputWheelOpen();
-	void InputWheelClose();
-	void InputCastSelected();
 	void InputSpellbook();
 	void InputAnyKey(FKey Key);
-	void InputWheelPointMouse(const FInputActionValue& Value);
-	void InputWheelPointStick(const FInputActionValue& Value);
+	/** Maus-Look: Geräte-Erkennung und Zielwechsel per Ruck bei Lock-On. */
+	void InputLookMouseExtra(const FInputActionValue& Value);
+	void InputLookStickExtra(const FInputActionValue& Value);
 	void CastSlot(int32 Slot);
 
 	// Netzwerk
@@ -326,7 +316,6 @@ private:
 	bool bWasFallCatching = false;
 	float LastFallCatchFxTime = -10.f;
 	void UpdateInteractFocus();
-	void UpdateSpellWheel();
 	void UpdateInputDevice();
 	void SetUsingGamepad(bool bGamepad);
 	void Respawn();
@@ -346,11 +335,13 @@ private:
 	bool bStrafing = false;
 	bool bInputBlocked = false;
 	bool bShowHelp = true;
-	bool bWheelOpen = false;
-	int32 WheelHover = 0;
-	int32 SelectedSlot = 1;
-	FVector2D WheelPointer = FVector2D::ZeroVector;
-	FVector2D WheelMouse = FVector2D::ZeroVector;
+	bool bSpellLayerHeld = false;
+	float LastSetSwitchTime = -100.f;
+	/** Seitlicher Mausweg seit dem letzten Zielwechsel (klingt ab). */
+	float TargetFlick = 0.f;
+	float LastTargetFlickTime = -100.f;
+	/** Rechter Stick muss zwischen zwei Zielwechseln zur Mitte zurück. */
+	bool bStickFlickArmed = true;
 	bool bUsingGamepad = false;
 	float LastDodgeTime = -100.f;
 	float LocalCastPoseUntil = 0.f;

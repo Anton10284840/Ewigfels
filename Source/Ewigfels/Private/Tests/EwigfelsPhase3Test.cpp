@@ -127,7 +127,7 @@ bool FEwigfelsSpellDataTest::RunTest(const FString& Parameters)
 	{
 		AddError(Error);
 	}
-	TestEqual(TEXT("Startbelegung = 8 Weisen (Basis, Schild, Zauberrad 1–6)"), Spells->GetDefaultLoadout().Num(), 8);
+	TestEqual(TEXT("Startbelegung = 18 Weisen (Basis, Schild, 4 Sets × 4)"), Spells->GetDefaultLoadout().Num(), 18);
 	TestNotNull(TEXT("Status 'lifted' (Haltelied)"), Spells->FindStatus(TEXT("lifted")));
 	if (const FEwigfelsStatusDef* Asleep = Spells->FindStatus(TEXT("asleep")))
 	{

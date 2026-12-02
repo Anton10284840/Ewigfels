@@ -44,9 +44,9 @@ namespace EwigfelsInputTest
 		}
 		const UAnimInstance* Anim = Char->GetMesh() ? Char->GetMesh()->GetAnimInstance() : nullptr;
 		const UAnimMontage* Montage = Anim ? Anim->GetCurrentActiveMontage() : nullptr;
-		UE_LOG(LogTemp, Display, TEXT("[Steuerung-Test] %s: Tempo=%.0f Luft=%d Gait=%s Geduckt=%d Ragdoll=%d Rad=%d Montage=%s"),
+		UE_LOG(LogTemp, Display, TEXT("[Steuerung-Test] %s: Tempo=%.0f Luft=%d Gait=%s Geduckt=%d Ragdoll=%d Ebene=%d Montage=%s"),
 			Label, Char->GetVelocity().Size2D(), Char->GetCharacterMovement()->IsFalling(), *GaitOf(Char),
-			Char->bIsCrouched, Char->GetMesh() && Char->GetMesh()->IsSimulatingPhysics(), Char->IsSpellWheelOpen(),
+			Char->bIsCrouched, Char->GetMesh() && Char->GetMesh()->IsSimulatingPhysics(), Char->IsSpellLayerHeld(),
 			Montage ? *Montage->GetName() : TEXT("-"));
 	}
 
@@ -116,16 +116,17 @@ namespace EwigfelsInputTest
 		At(8.5f, [Press]() { Press(EKeys::SpaceBar); });
 		At(8.7f, [Log]() { Log(TEXT("Leertaste")); });
 		At(8.8f, [Release]() { Release(EKeys::SpaceBar); });
-		// RB halten: Rad offen, kein Gehen
+		// RB halten: Zauber-Ebene an, kein Gehen
 		At(10.0f, [Press]() { Press(EKeys::Gamepad_RightShoulder); });
 		At(10.6f, [Log]() { Log(TEXT("RB gehalten")); });
 		At(10.7f, [Press]() { Press(EKeys::W); });
 		At(11.5f, [Log]() { Log(TEXT("RB + W (Gait darf nicht Walk sein)")); });
 		At(11.6f, [Release]() { Release(EKeys::W); Release(EKeys::Gamepad_RightShoulder); });
-		// Y: gewählte Weise wirken
+		// RB + Y: Platz 1 des aktiven Sets wirken (ohne RB wäre Y frei)
+		At(12.9f, [Press]() { Press(EKeys::Gamepad_RightShoulder); });
 		At(13.0f, [Press]() { Press(EKeys::Gamepad_FaceButton_Top); });
-		At(13.25f, [Log]() { Log(TEXT("Y")); });
-		At(13.3f, [Release]() { Release(EKeys::Gamepad_FaceButton_Top); });
+		At(13.25f, [Log]() { Log(TEXT("RB + Y")); });
+		At(13.3f, [Release]() { Release(EKeys::Gamepad_FaceButton_Top); Release(EKeys::Gamepad_RightShoulder); });
 		// C (Sample: Ducken, bei uns Ausweichen), R (Sample: Ragdoll)
 		At(15.0f, [Press]() { Press(EKeys::C); });
 		At(15.4f, [Log]() { Log(TEXT("C")); });

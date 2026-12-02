@@ -59,12 +59,12 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->Spell2       = MakeAction(S, TEXT("IA_Spell2"), EInputActionValueType::Boolean);
 	S->Spell3       = MakeAction(S, TEXT("IA_Spell3"), EInputActionValueType::Boolean);
 	S->Spell4       = MakeAction(S, TEXT("IA_Spell4"), EInputActionValueType::Boolean);
-	S->Spell5       = MakeAction(S, TEXT("IA_Spell5"), EInputActionValueType::Boolean);
-	S->Spell6       = MakeAction(S, TEXT("IA_Spell6"), EInputActionValueType::Boolean);
-	S->Spell7       = MakeAction(S, TEXT("IA_Spell7"), EInputActionValueType::Boolean);
-	S->Spell8       = MakeAction(S, TEXT("IA_Spell8"), EInputActionValueType::Boolean);
-	S->SpellWheel   = MakeAction(S, TEXT("IA_SpellWheel"), EInputActionValueType::Boolean);
-	S->CastSelected = MakeAction(S, TEXT("IA_CastSelected"), EInputActionValueType::Boolean);
+	S->Set1         = MakeAction(S, TEXT("IA_Set1"), EInputActionValueType::Boolean);
+	S->Set2         = MakeAction(S, TEXT("IA_Set2"), EInputActionValueType::Boolean);
+	S->Set3         = MakeAction(S, TEXT("IA_Set3"), EInputActionValueType::Boolean);
+	S->Set4         = MakeAction(S, TEXT("IA_Set4"), EInputActionValueType::Boolean);
+	S->SetCycle     = MakeAction(S, TEXT("IA_SetCycle"), EInputActionValueType::Axis1D);
+	S->SpellLayer   = MakeAction(S, TEXT("IA_SpellLayer"), EInputActionValueType::Boolean);
 	S->Spellbook    = MakeAction(S, TEXT("IA_Spellbook"), EInputActionValueType::Boolean);
 	S->LockOn       = MakeAction(S, TEXT("IA_LockOn"), EInputActionValueType::Boolean);
 	S->SwitchTarget = MakeAction(S, TEXT("IA_SwitchTarget"), EInputActionValueType::Axis1D);
@@ -95,17 +95,23 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->Spell2, EKeys::Two);
 	C->MapKey(S->Spell3, EKeys::Three);
 	C->MapKey(S->Spell4, EKeys::Four);
-	// 5–6 direkt nur Tastatur; am Controller über das Zauberrad (Spell7/8 bleiben unbelegt, Zauberrad hat 6 Plätze)
-	C->MapKey(S->Spell5, EKeys::Five);
-	C->MapKey(S->Spell6, EKeys::Six);
-	C->MapKey(S->Spell1, EKeys::Gamepad_DPad_Up);
-	C->MapKey(S->Spell2, EKeys::Gamepad_DPad_Right);
-	C->MapKey(S->Spell3, EKeys::Gamepad_DPad_Down);
-	C->MapKey(S->Spell4, EKeys::Gamepad_DPad_Left);
-	C->MapKey(S->SpellWheel, EKeys::Q);
-	C->MapKey(S->SpellWheel, EKeys::Gamepad_RightShoulder);
-	C->MapKey(S->CastSelected, EKeys::F);
-	C->MapKey(S->CastSelected, EKeys::Gamepad_FaceButton_Top);
+	// Sets: F1–F4, Mausrad, Steuerkreuz im Uhrzeigersinn (oben = Set 1)
+	C->MapKey(S->Set1, EKeys::F1);
+	C->MapKey(S->Set2, EKeys::F2);
+	C->MapKey(S->Set3, EKeys::F3);
+	C->MapKey(S->Set4, EKeys::F4);
+	C->MapKey(S->Set1, EKeys::Gamepad_DPad_Up);
+	C->MapKey(S->Set2, EKeys::Gamepad_DPad_Right);
+	C->MapKey(S->Set3, EKeys::Gamepad_DPad_Down);
+	C->MapKey(S->Set4, EKeys::Gamepad_DPad_Left);
+	C->MapKey(S->SetCycle, EKeys::MouseWheelAxis);
+	C->MapKey(S->SpellLayer, EKeys::Gamepad_RightShoulder);
+	// Zauber-Ebene (RB gehalten): Face-Buttons im Uhrzeigersinn wie das Steuerkreuz, oben = Platz 1
+	S->LayerContext = NewObject<UInputMappingContext>(S, TEXT("IMC_Ewigfels_Zauberebene"));
+	S->LayerContext->MapKey(S->Spell1, EKeys::Gamepad_FaceButton_Top);
+	S->LayerContext->MapKey(S->Spell2, EKeys::Gamepad_FaceButton_Right);
+	S->LayerContext->MapKey(S->Spell3, EKeys::Gamepad_FaceButton_Bottom);
+	S->LayerContext->MapKey(S->Spell4, EKeys::Gamepad_FaceButton_Left);
 	C->MapKey(S->Spellbook, EKeys::B);
 	C->MapKey(S->Spellbook, EKeys::Gamepad_Special_Right);
 
@@ -113,11 +119,11 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->LockOn, EKeys::MiddleMouseButton);
 	C->MapKey(S->LockOn, EKeys::Tab);
 	C->MapKey(S->LockOn, EKeys::Gamepad_RightThumbstick);
-	C->MapKey(S->SwitchTarget, EKeys::MouseWheelAxis);
-	C->MapKey(S->SwitchTarget, EKeys::Gamepad_LeftShoulder); // RB gehört dem Zauberrad
+	// Maus: bei Lock-On per kurzem Ruck zur Seite (Figur), Mausrad gehört den Sets
+	C->MapKey(S->SwitchTarget, EKeys::Gamepad_LeftShoulder); // RB gehört der Zauber-Ebene
 	C->MapKey(S->Interact, EKeys::E);
 	C->MapKey(S->Interact, EKeys::Gamepad_FaceButton_Left);
-	C->MapKey(S->ToggleHelp, EKeys::F1);
+	C->MapKey(S->ToggleHelp, EKeys::H); // F1–F4 = Sets
 
 	// Zusammenspiel mit dem Game Animation Sample (IMC_Sandbox, niedrigere Priorität):
 	// Bewegung/Kamera/Springen/Sprinten durchreichen, damit dessen Blueprint die Figur weiter bewegt.
@@ -129,6 +135,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	}
 	S->Swallow = MakeAction(S, TEXT("IA_Swallow"), EInputActionValueType::Boolean);
 	C->MapKey(S->Swallow, EKeys::R); // Sample: Ragdoll
+	C->MapKey(S->Swallow, EKeys::Q); // frühere Rad-Tasten: weiter schlucken, damit das Sample dort nichts auslöst
+	C->MapKey(S->Swallow, EKeys::F);
 	C->MapKey(S->ToggleHelp, EKeys::Gamepad_Special_Left);
 
 	// Das Sample sprintet am Controller nur mit LB (bei uns: Ziel wechseln, wird geschluckt). Damit L3 dort weiter

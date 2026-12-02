@@ -13,9 +13,9 @@ class UInputMappingContext;
  * Steuerung nach GDD §8, in C++ gebaut (keine Input-Assets nötig, sofort spielbar).
  * Später durch Assets ersetzbar: In der Figur DefaultMappingContext setzen, dann wird dieses hier nicht benutzt.
  * Controller und Maus/Tastatur sind gleichwertig:
- *   Zauberrad halten (RB / Q), mit rechtem Stick bzw. Maus wählen, loslassen = Weise gewählt.
- *   Gewählte Weise wirken (Y / F). Direkt: Steuerkreuz = Plätze 1–4, Tasten 1–6 = Plätze 1–6.
- *   Zauberbuch (B / Menü): aus allen gelernten Weisen die 6 fürs Rad wählen.
+ *   4 Zauber-Sets à 4 Plätze. Tastatur: 1–4 wirken, F1–F4 bzw. Mausrad = Set wechseln.
+ *   Controller: RB halten + Y/B/A/X = Platz 1–4, Steuerkreuz oben/rechts/unten/links = Set 1–4.
+ *   Zauberbuch (B / Menü): alle 4 Sets aus allen gelernten Weisen belegen.
  */
 UCLASS()
 class EWIGFELS_API UEwigfelsInputSetup : public UObject
@@ -41,15 +41,18 @@ public:
 	UPROPERTY() TObjectPtr<UInputAction> Spell2;
 	UPROPERTY() TObjectPtr<UInputAction> Spell3;
 	UPROPERTY() TObjectPtr<UInputAction> Spell4;
-	UPROPERTY() TObjectPtr<UInputAction> Spell5;
-	UPROPERTY() TObjectPtr<UInputAction> Spell6;
-	UPROPERTY() TObjectPtr<UInputAction> Spell7;
-	UPROPERTY() TObjectPtr<UInputAction> Spell8;
-	/** Halten = Zauberrad offen. */
-	UPROPERTY() TObjectPtr<UInputAction> SpellWheel;
-	/** Im Rad gewählte Weise wirken. */
-	UPROPERTY() TObjectPtr<UInputAction> CastSelected;
-	/** Zauberbuch auf/zu (B / Menü-Taste): 6 Weisen fürs Zauberrad wählen. */
+	/** Set direkt wählen (F1–F4, Steuerkreuz). */
+	UPROPERTY() TObjectPtr<UInputAction> Set1;
+	UPROPERTY() TObjectPtr<UInputAction> Set2;
+	UPROPERTY() TObjectPtr<UInputAction> Set3;
+	UPROPERTY() TObjectPtr<UInputAction> Set4;
+	/** Mausrad: nächstes/voriges Set. */
+	UPROPERTY() TObjectPtr<UInputAction> SetCycle;
+	/** Controller: RB halten = Zauber-Ebene (Face-Buttons wirken Platz 1–4 statt Springen/Ausweichen …). */
+	UPROPERTY() TObjectPtr<UInputAction> SpellLayer;
+	/** Kontext, solange RB gehalten wird: Y/B/A/X → Spell1–4. Priorität über Context. */
+	UPROPERTY() TObjectPtr<UInputMappingContext> LayerContext;
+	/** Zauberbuch auf/zu (B / Menü-Taste): 4 Sets belegen. */
 	UPROPERTY() TObjectPtr<UInputAction> Spellbook;
 	UPROPERTY() TObjectPtr<UInputAction> LockOn;
 	UPROPERTY() TObjectPtr<UInputAction> SwitchTarget;
@@ -60,4 +63,5 @@ public:
 
 	/** Priorität unseres Kontexts: über IMC_Sandbox (0), unter Menüs wie dem Zauberbuch (100). */
 	static constexpr int32 ContextPriority = 10;
+	static constexpr int32 LayerPriority = 20;
 };

@@ -69,14 +69,13 @@ namespace EwigfelsUITest
 		At(3.0f, []() { UIShot(TEXT("1_HUD")); });
 		At(3.5f, [Weak]() { if (Weak.IsValid()) { Weak->TestCastSlot(2); } });
 		At(4.3f, []() { UIShot(TEXT("2_HUD_Abklingzeit")); });
-		// 2) Zauberrad mit Maus (Zeiger nach rechts oben), dann Controller (nach links)
-		At(6.0f, [Weak]() { if (Weak.IsValid()) { Weak->TestOpenWheel(FVector2D(0.7f, -0.7f), false); } });
-		At(6.6f, [Weak]() { UE_LOG(LogTemp, Display, TEXT("[UI-Test] Rad offen=%d Hover=%d"), Weak.IsValid() && Weak->IsSpellWheelOpen(), Weak.IsValid() ? Weak->GetWheelHover() : -1); UIShot(TEXT("3_Zauberrad_Maus")); });
-		At(7.2f, [Weak]() { if (Weak.IsValid()) { Weak->TestCloseWheel(); } });
-		At(8.0f, [Weak]() { if (Weak.IsValid()) { Weak->TestOpenWheel(FVector2D(-1.f, 0.f), true); } });
-		At(8.6f, [Weak]() { UE_LOG(LogTemp, Display, TEXT("[UI-Test] Rad offen=%d Hover=%d"), Weak.IsValid() && Weak->IsSpellWheelOpen(), Weak.IsValid() ? Weak->GetWheelHover() : -1); UIShot(TEXT("4_Zauberrad_Controller")); });
-		At(9.2f, [Weak]() { if (Weak.IsValid()) { Weak->TestCloseWheel(); UE_LOG(LogTemp, Display, TEXT("[UI-Test] gewaehlt=%d"), Weak->GetSelectedSlot()); } });
-		At(9.8f, []() { UIShot(TEXT("5_nach_Radwahl")); });
+		// 2) Set wechseln (Maus/Tastatur), dann Controller mit gehaltener Zauber-Ebene (RB)
+		At(6.0f, [Weak]() { if (Weak.IsValid()) { Weak->TestSelectSet(1); } });
+		At(6.3f, [Weak]() { UE_LOG(LogTemp, Display, TEXT("[UI-Test] Set=%d"), Weak.IsValid() ? Weak->GetCaster()->GetActiveSet() : -1); UIShot(TEXT("3_Set2_Maus")); });
+		At(8.0f, [Weak]() { if (Weak.IsValid()) { Weak->TestHoldSpellLayer(true, true); } });
+		At(8.6f, [Weak]() { UE_LOG(LogTemp, Display, TEXT("[UI-Test] Ebene=%d"), Weak.IsValid() && Weak->IsSpellLayerHeld()); UIShot(TEXT("4_Zauberebene_Controller")); });
+		At(9.2f, [Weak]() { if (Weak.IsValid()) { Weak->TestHoldSpellLayer(false, true); Weak->TestSelectSet(0); } });
+		At(9.8f, []() { UIShot(TEXT("5_zurueck_Set1")); });
 		// 3) Zauberbuch mit Maus/Tastatur, dann Controller
 		At(11.0f, [Weak]() { if (Weak.IsValid()) { Weak->TestToggleSpellbook(false); } });
 		At(11.8f, []() { UIShot(TEXT("6_Zauberbuch_Maus")); });
@@ -96,7 +95,7 @@ namespace EwigfelsUITest
 
 	FAutoConsoleCommandWithWorldAndArgs GTestUI(
 		TEXT("Ewigfels.Test.UI"),
-		TEXT("Kampf-Anzeige, Zauberrad und Zauberbuch zeigen, Screenshots nach Saved/Screenshots/UI (Argument quit = danach beenden)"),
+		TEXT("Kampf-Anzeige, Zauber-Sets und Zauberbuch zeigen, Screenshots nach Saved/Screenshots/UI (Argument quit = danach beenden)"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			RunUI(World, Args.Contains(TEXT("quit")));

@@ -67,13 +67,14 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Gegner-KI Novize (Nahkampf) + Fluchsänger (Fernkampf) + Übungspuppe (`AI/`, `Content/Data/Creatures/`) | ✅ | ⬜ Build | ⬜ |
 | Dialogkamera (Totale/Schulter/Close-up, 180°-Regel) (`Camera/`) | ✅ | ⬜ Build | ⬜ Automation-Test geschrieben |
 | HUD Phase 3 (Leisten, Zauberleiste, Trefferzahlen, F1-Hilfe) + Testarena + Test-NPC Lio (`UI/`, `World/`) | ✅ | ⬜ Build | ⬜ |
-| Zauberrad (6 Plätze, Controller + Maus/Tastatur), Zauberbuch, neues rundes HUD mit Auto-Tastensymbolen (`docs/STEUERUNG.md`) | ✅ | ✅ PC 27.11. | ✅ im Spiel geprüft |
+| ~~Zauberrad (6 Plätze)~~ → ersetzt durch 4 Sets × 4 (Kampf Teil 2); Zauberbuch, rundes HUD mit Auto-Tastensymbolen (`docs/STEUERUNG.md`) | ✅ | ✅ PC 27.11. | ✅ im Spiel geprüft |
 | Kampfweisen Gruppe 2: 12 weitere (Splitterchor … Glutpeitsche), Status Schlaf | ✅ | ⬜ Build | ⬜ |
 | Kampfweisen Gruppe 3: 10 weitere (Prellschlag … Erdweise), Bausteine Abpraller, Salve, Boden, Unterbrechen, Spiegeln; Daten von der lokalen KI | ✅ | ✅ 21/21 Tests | ⬜ Effekte |
 | Charakter-Editor + Laden-Spiegel: Aussehen-Katalog, Regeln, Vorschau-Kamera, Slate-Fenster, Spielstand v2 (`Appearance/`, `UI/EwigfelsCharacterCreator`, `World/EwigfelsMirror`, docs/CHARACTER_CREATOR.md) | ✅ | ⬜ Build · ⬜ Assets (Grundgesichter, Morphs, Kleidung) Phase 5 | ⬜ 5 Automation-Tests geschrieben · ✅ validate_appearance.py 0 Fehler (Cloud) |
 | Mehrspieler-Vorbereitung (server-autoritativ, repliziert, GDD E11) | ✅ | ⬜ | ⬜ PIE mit 2 Spielern |
 | Prüfskript Weisen/Status/Gegner (`Scripts/Tools/validate_combat.py`, Format docs/SPELL_FORMAT.md) | ✅ | ✅ | ✅ 7 Selbsttests (Cloud) |
 | Kampf-Basis Teil 1: Schild und Ausweichen brechen jede Weise ab (Animation Canceling), Warnsymbol über dem Kopf (orange blockbar / rot ausweichen), unblockbare Gegnerangriffe, Warn-Zeitlupe bei 2+ Angriffen (nur Einzelspiel) | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Combat.Unblockable` geschrieben |
+| Kampf Teil 2: 4 Zauber-Sets × 4 Plätze statt Zauberrad (1–4, F1–F4/Mausrad, Controller RB + Y/B/A/X, Steuerkreuz = Set), Raute mit Abklingring, Zauberbuch mit Set-Reitern, Zielwechsel per Maus-/Stick-Ruck, Hilfe auf H | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Magic.SpellSets` geschrieben |
 | Questlog/HUD/Lademenü-UI | ⬜ Phase 5 | | |
 | Format-Doku | ✅ docs/QUEST_FORMAT.md | | |
 
