@@ -52,6 +52,7 @@ void AEwigfelsEnemy::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION(AEwigfelsEnemy, CreatureId, COND_InitialOnly);
+	DOREPLIFETIME(AEwigfelsEnemy, ThreatTarget);
 }
 
 const FEwigfelsCreatureDef* AEwigfelsEnemy::GetCreatureDef() const
@@ -138,6 +139,11 @@ bool AEwigfelsEnemy::IsTelegraphing() const
 	return GetWorld() && GetWorld()->GetTimeSeconds() < TelegraphUntil;
 }
 
+float AEwigfelsEnemy::GetTelegraphRemaining() const
+{
+	return GetWorld() ? FMath::Max(0.f, TelegraphUntil - GetWorld()->GetTimeSeconds()) : 0.f;
+}
+
 void AEwigfelsEnemy::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -162,8 +168,11 @@ void AEwigfelsEnemy::Tick(float DeltaSeconds)
 void AEwigfelsEnemy::HandleCastStarted(FName SpellId, uint8 ChainIndex, float CastTime)
 {
 	TelegraphUntil = GetWorld()->GetTimeSeconds() + CastTime;
+	TelegraphDuration = CastTime;
+	bThreatUnblockable = false;
 	if (const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(SpellId))
 	{
+		bThreatUnblockable = Spell->bUnblockable;
 		PlaceholderBody->SetCastPose(1.f, Spell->Visual.Color, Spell->bTwoHanded);
 	}
 }
@@ -171,6 +180,10 @@ void AEwigfelsEnemy::HandleCastStarted(FName SpellId, uint8 ChainIndex, float Ca
 void AEwigfelsEnemy::HandleSpellReleased(FName SpellId, FVector Origin, FVector Direction)
 {
 	TelegraphUntil = 0.f;
+	if (HasAuthority())
+	{
+		ThreatTarget = nullptr;
+	}
 	PlaceholderBody->SetCastPose(0.f, FLinearColor::White, false);
 	if (const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(SpellId))
 	{
@@ -193,6 +206,7 @@ void AEwigfelsEnemy::HandleStaggered(float Seconds)
 	PlaceholderBody->SetCastPose(0.f, FLinearColor::White, false);
 	if (HasAuthority())
 	{
+		ThreatTarget = nullptr;
 		Caster->InterruptCast();
 	}
 }
@@ -200,6 +214,7 @@ void AEwigfelsEnemy::HandleStaggered(float Seconds)
 void AEwigfelsEnemy::HandleDied(AActor* Killer)
 {
 	TelegraphUntil = 0.f;
+	ThreatTarget = nullptr;
 	PlaceholderBody->PlayDeath();
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore);

@@ -216,6 +216,7 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 				Info.Instigator = Hit.Caster;
 				Info.Source = Spell.Id;
 				Info.HitLocation = Hit.Location;
+				Info.bCanBeBlocked = !Spell.bUnblockable;
 				if (bConsume)
 				{
 					Combat->RemoveStatus(Effect.Bonus.IfStatus);

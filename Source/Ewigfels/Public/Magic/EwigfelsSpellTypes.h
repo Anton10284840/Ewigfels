@@ -352,6 +352,10 @@ struct EWIGFELS_API FEwigfelsSpellDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	bool bTwoHanded = false;
 
+	/** Nicht blockbar (rotes Warnsymbol): Schild und Parade greifen nicht, nur Ausweichen hilft. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bUnblockable = false;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FEwigfelsSpellDeliveryDef Delivery;
 

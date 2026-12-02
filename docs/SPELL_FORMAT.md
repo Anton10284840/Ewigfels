@@ -26,6 +26,7 @@ Technisches Format für alles, was im Kampf wirkt (Phase 3). Das **Design** der 
   "cast_time": 0.3,                // Ausholen bis zum Auslösen (Sek.), wird durch Status verlangsamt
   "recovery": 0.3,                 // Nachlauf (Sek.)
   "hands": "one",                  // one | two  (zwei Hände = langsamer laufen beim Zaubern)
+  "unblockable": false,            // true = rotes Warnsymbol: Schild/Parade greifen nicht, nur Ausweichen (für Gegnerangriffe)
   "delivery": { "type": "projectile", … },   // wie die Weise ankommt, §1.1
   "effects": [ … ],                // was beim Treffer passiert, §1.2
   "recast": { "window": 4, "effects": [ … ] },   // zweiter Druck auf gehaltene Ziele (Haltelied → Schmettern), §1.3

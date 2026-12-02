@@ -132,6 +132,10 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void InterruptCast();
 
+	/** Animation Canceling: Ausholen UND Erholung sofort beenden (Ausweichen, Schild). Setzt die Grundangriff-Kette zurück. Nur Server. */
+	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
+	void CancelForDefense();
+
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void SetLoadout(const TArray<FName>& NewLoadout);
 

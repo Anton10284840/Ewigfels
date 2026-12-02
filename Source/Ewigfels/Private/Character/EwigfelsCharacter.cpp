@@ -342,7 +342,7 @@ void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal D
 	{
 		return; // der Client korrigiert sich über die normale Bewegungskorrektur
 	}
-	Caster->InterruptCast();
+	Caster->CancelForDefense();
 	Caster->RequestShield(false);
 	Combat->SetInvulnerableFor(DodgeInvulnerability);
 	StartDodge(FVector(Direction).GetSafeNormal2D());
