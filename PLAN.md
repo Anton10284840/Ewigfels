@@ -30,7 +30,7 @@ Ziel: 10 weitere Kernweisen aus dem Katalog spielbar machen, jede mit eigener Wi
 - [x] 13. `Content/Data/Spells/Kampfweisen2.json` – genauso wie Schritt 12 (12 Weisen). – Prüfung: Validator 0 Fehler.
 - [x] 14. `Content/Data/Spells/Kampfweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
 - [x] 15. `Content/Data/Spells/Grundweisen.json` – genauso wie Schritt 12 (6 Weisen). – Prüfung: Validator 0 Fehler.
-- [ ] 16. `Content/Data/Spells/Gegnerweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
+- [x] 16. ~~entfällt~~ (Gegnerweisen haben keine Beschreibung, die KI hat zu Recht nichts geändert) `Content/Data/Spells/Gegnerweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
 
 ## Wörterliste Englisch (Schritte 12–16)
 Kurz und spielerisch, wie eine Zauberbuch-Karte, ein bis zwei Sätze, Zahlen und Zeiten genau übernehmen (×2 bleibt ×2, „1 s“ wird „1 s“).
