@@ -15,14 +15,14 @@ Ziel: 10 weitere Kernweisen aus dem Katalog spielbar machen, jede mit eigener Wi
 - [x] 3. 🧠 Claude – `EwigfelsSpellCasterComponent.{h,cpp}`: Salve, `ground`, Zielpunkt an `ExecuteDelivery`, Multicast für Boden-Effekt.
 - [x] 4. 🧠 Claude – `EwigfelsSpellEffects.cpp`: `interrupt`, `to_caster`.
 - [x] 5. 🧠 Claude – `Scripts/Tools/validate_combat.py` + `docs/SPELL_FORMAT.md`: neue Felder erlauben und beschreiben.
-- [ ] 6. `Content/Data/Spells/Status.json` – drei Status ans Ende von `statuses` anhängen (Format wie die vorhandenen):
+- [x] 6. `Content/Data/Spells/Status.json` – drei Status ans Ende von `statuses` anhängen (Format wie die vorhandenen):
   - `timeslowed`: name de „Zeitlupe“ / en „Slowed Time“, duration 3.0, move_speed_mult 0.2, action_speed_mult 0.3, color `#B9A7FF`, look `tint`
   - `frostglide`: name de „Reifgleiten“ / en „Rime Glide“, duration 3.0, move_speed_mult 1.7, color `#BFF3FF`, look `tint`
   - `mirrored`: name de „Spiegelnd“ / en „Mirroring“, duration 2.0, reflects_projectiles true, color `#E8F4FF`, look `rings`
   – Prüfung: `python Scripts/Tools/validate_combat.py` endet mit „0 Fehler“.
-- [ ] 7. `Content/Data/Spells/Kampfweisen3.json` – neue Datei anlegen, Aufbau genau wie `Kampfweisen2.json` (`{"_doc": "...", "spells": [ ... ]}`), `_doc` = „Kampfweisen, Gruppe 3 (10 Weisen aus dem Kern-Katalog, neue Bausteine: Abpraller, Salve, Boden, Unterbrechen, Spiegeln). Format: docs/SPELL_FORMAT.md.“ Darin die Weisen 1–4 aus der Tabelle unten. Felder je Weise in dieser Reihenfolge: id, catalog_id, name{de,en}, incantation, school, chord, unlock „akt1“, cost, cooldown, cast_time, recovery, hands, _doc, delivery, effects, vfx{color, scale}, anim{gesture}, description{de}. `_doc` und `description.de` = Text aus Spalte „Beschreibung“. – Prüfung: Validator 0 Fehler.
-- [ ] 8. `Content/Data/Spells/Kampfweisen3.json` – Weisen 5–7 anhängen. – Prüfung: Validator 0 Fehler.
-- [ ] 9. `Content/Data/Spells/Kampfweisen3.json` – Weisen 8–10 anhängen. – Prüfung: Validator 0 Fehler, `python Scripts/Tools/validate_spells.py --write-doc` 0 Fehler.
+- [x] 7. `Content/Data/Spells/Kampfweisen3.json` – neue Datei anlegen, Aufbau genau wie `Kampfweisen2.json` (`{"_doc": "...", "spells": [ ... ]}`), `_doc` = „Kampfweisen, Gruppe 3 (10 Weisen aus dem Kern-Katalog, neue Bausteine: Abpraller, Salve, Boden, Unterbrechen, Spiegeln). Format: docs/SPELL_FORMAT.md.“ Darin die Weisen 1–4 aus der Tabelle unten. Felder je Weise in dieser Reihenfolge: id, catalog_id, name{de,en}, incantation, school, chord, unlock „akt1“, cost, cooldown, cast_time, recovery, hands, _doc, delivery, effects, vfx{color, scale}, anim{gesture}, description{de}. `_doc` und `description.de` = Text aus Spalte „Beschreibung“. – Prüfung: Validator 0 Fehler.
+- [x] 8. `Content/Data/Spells/Kampfweisen3.json` – Weisen 5–7 anhängen. – Prüfung: Validator 0 Fehler.
+- [x] 9. `Content/Data/Spells/Kampfweisen3.json` – Weisen 8–10 anhängen. – Prüfung: Validator 0 Fehler, `python Scripts/Tools/validate_spells.py --write-doc` 0 Fehler.
 - [ ] 10. 🧠 Claude – `Source/EwigfelsEditor/Private/EwigfelsSpellVfx.cpp`: Niagara-Rezepte für die 10 Weisen; Test-Befehl `Ewigfels.Test.Weisen` ohne Argumente auf Gruppe 3 umstellen.
 - [ ] 11. 🧠 Claude – Am PC bauen, Tests, Screenshots, `PROGRESS.md` + `TODO.md`.
 
