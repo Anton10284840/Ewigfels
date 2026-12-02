@@ -413,6 +413,55 @@ bool FEwigfelsSpellIndividualTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsSpellGroup3ParseTest, "Ewigfels.Magic.Group3Blocks",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsSpellGroup3ParseTest::RunTest(const FString& Parameters)
+{
+	// Bausteine der Kampfweisen Gruppe 3: Abpraller, Salve, Boden, Unterbrechen, to_caster, Spiegel-Status
+	const FString Json = TEXT(R"({
+		"spells": [
+			{ "id": "p_prell", "delivery": { "type": "projectile", "wall_bounces": 3, "bounce_mult": 1.2, "burst": 8, "burst_interval": 0.07, "spread": 7 },
+			  "effects": [ { "type": "restore_atem", "amount": 12, "to_caster": true }, { "type": "interrupt", "amount": 0.4, "status": "stunned", "duration": 2 } ] },
+			{ "id": "p_boden", "delivery": { "type": "ground", "radius": 350, "range": 2500, "delay": 0.5, "ticks": 6, "tick_interval": 0.35 },
+			  "effects": [ { "type": "damage", "amount": 6 } ] }
+		],
+		"statuses": [ { "id": "p_spiegel", "reflects_projectiles": true } ]
+	})");
+	TArray<FEwigfelsSpellDef> Spells;
+	TArray<FEwigfelsStatusDef> Statuses;
+	TArray<FName> Loadout;
+	TArray<FString> Errors;
+	EwigfelsSpells::ParseSpellFile(Json, TEXT("gruppe3.json"), Spells, Statuses, Loadout, Errors);
+	TestEqual(TEXT("keine Fehler"), Errors.Num(), 0);
+	if (Spells.Num() != 2 || Statuses.Num() != 1)
+	{
+		AddError(TEXT("Probe nicht geparst"));
+		return true;
+	}
+	const FEwigfelsSpellDeliveryDef& P = Spells[0].Delivery;
+	TestEqual(TEXT("wall_bounces"), P.WallBounces, 3);
+	TestEqual(TEXT("bounce_mult"), P.BounceMultiplier, 1.2f, 0.001f);
+	TestEqual(TEXT("burst"), P.Burst, 8);
+	TestEqual(TEXT("burst_interval"), P.BurstInterval, 0.07f, 0.001f);
+	TestEqual(TEXT("spread"), P.Spread, 7.f, 0.001f);
+	TestTrue(TEXT("to_caster"), Spells[0].Effects[0].bToCaster);
+	TestFalse(TEXT("to_caster Standard aus"), Spells[0].Effects[1].bToCaster);
+	TestEqual(TEXT("interrupt"), static_cast<int32>(Spells[0].Effects[1].Type), static_cast<int32>(EEwigfelsSpellEffectType::Interrupt));
+	TestTrue(TEXT("interrupt status"), Spells[0].Effects[1].Status == FName(TEXT("stunned")));
+
+	const FEwigfelsSpellDeliveryDef& G = Spells[1].Delivery;
+	TestEqual(TEXT("ground"), static_cast<int32>(G.Type), static_cast<int32>(EEwigfelsSpellDelivery::Ground));
+	TestEqual(TEXT("delay"), G.Delay, 0.5f, 0.001f);
+	TestEqual(TEXT("ticks"), G.Ticks, 6);
+	TestEqual(TEXT("tick_interval"), G.TickInterval, 0.35f, 0.001f);
+	TestEqual(TEXT("Salve Standard 1"), G.Burst, 1);
+	TestEqual(TEXT("Abpraller Standard 0"), G.WallBounces, 0);
+
+	TestTrue(TEXT("reflects_projectiles"), Statuses[0].bReflectsProjectiles);
+	return true;
+}
+
 // ---------------------------------------------------------------------------
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsDialogueCameraTest, "Ewigfels.Camera.DialogueShots",
