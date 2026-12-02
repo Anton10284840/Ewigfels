@@ -252,7 +252,9 @@
       ],
       "vfx": {
         "color": "#E8F4FF",
-        "scale": 1.0
+        "scale": 1.0,
+        "niagara": "/Game/NiagaraExamples/FX_Player/NS_Player_Buff_Looping.NS_Player_Buff_Looping",
+        "duration": 2.0
       },
       "anim": {
         "gesture": "rub"
@@ -348,7 +350,9 @@
       ],
       "vfx": {
         "color": "#B9A7FF",
-        "scale": 1.2
+        "scale": 1.2,
+        "niagara": "/Game/NiagaraExamples/FX_Misc/NS_Boundary_Sphere.NS_Boundary_Sphere",
+        "duration": 3.0
       },
       "anim": {
         "gesture": "clap"
@@ -391,7 +395,9 @@
       ],
       "vfx": {
         "color": "#BFF3FF",
-        "scale": 1.0
+        "scale": 1.0,
+        "niagara": "/Game/NiagaraExamples/FX_Player/NS_Player_DeBuff_Looping.NS_Player_DeBuff_Looping",
+        "duration": 3.0
       },
       "anim": {
         "gesture": "slam"
