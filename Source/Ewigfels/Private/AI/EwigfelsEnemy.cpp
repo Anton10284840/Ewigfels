@@ -127,7 +127,9 @@ void AEwigfelsEnemy::SetRunning(bool bRun)
 {
 	if (const FEwigfelsCreatureDef* Def = GetCreatureDef())
 	{
-		GetCharacterMovement()->MaxWalkSpeed = bRun ? Def->RunSpeed : Def->WalkSpeed;
+		// Status wirken auch auf Gegner (Unterkühlt, Zeitlupe aus dem Stillpunkt …)
+		const float StatusMult = Combat ? Combat->GetMoveSpeedMultiplier() : 1.f;
+		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult;
 	}
 }
 

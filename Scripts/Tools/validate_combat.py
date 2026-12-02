@@ -160,7 +160,7 @@ def check_effects(rep, where, effects, statuses, field):
             rep.error(w, f"unbekannter Effekt-Typ '{t}' (erlaubt: {', '.join(sorted(EFFECTS))})")
             continue
         if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam"):
-            if num(rep, w, e, "amount", 0, 8000) in (None, 0):
+            if num(rep, w, e, "amount", 0, 8000) in (None, 0) and not (t == "knockback" and e.get("up")):
                 rep.warn(w, f"{t} ohne amount wirkt nicht")
         if t == "damage" and e.get("element") and e["element"] not in TONES:
             rep.error(w, f"unbekanntes Element '{e['element']}'")

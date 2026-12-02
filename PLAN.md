@@ -26,6 +26,16 @@ Ziel: 10 weitere Kernweisen aus dem Katalog spielbar machen, jede mit eigener Wi
 - [ ] 10. 🧠 Claude – `Source/EwigfelsEditor/Private/EwigfelsSpellVfx.cpp`: Niagara-Rezepte für die 10 Weisen; Test-Befehl `Ewigfels.Test.Weisen` ohne Argumente auf Gruppe 3 umstellen.
 - [ ] 11. 🧠 Claude – Am PC bauen, Tests, Screenshots, `PROGRESS.md` + `TODO.md`.
 
+- [ ] 12. `Content/Data/Spells/Kampfweisen3.json` – bei jeder Weise in `description` nach `"de": "…"` ein `"en": "…"` mit der englischen Übersetzung ergänzen. Nur `description` ändern, sonst nichts. Wörterliste siehe unten. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [ ] 13. `Content/Data/Spells/Kampfweisen2.json` – genauso wie Schritt 12 (12 Weisen). – Prüfung: Validator 0 Fehler.
+- [ ] 14. `Content/Data/Spells/Kampfweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
+- [ ] 15. `Content/Data/Spells/Grundweisen.json` – genauso wie Schritt 12 (6 Weisen). – Prüfung: Validator 0 Fehler.
+- [ ] 16. `Content/Data/Spells/Gegnerweisen.json` – genauso wie Schritt 12 (4 Weisen). – Prüfung: Validator 0 Fehler.
+
+## Wörterliste Englisch (Schritte 12–16)
+Kurz und spielerisch, wie eine Zauberbuch-Karte, ein bis zwei Sätze, Zahlen und Zeiten genau übernehmen (×2 bleibt ×2, „1 s“ wird „1 s“).
+Weise = air (Mehrzahl airs) · Atem = Breath · Zaubernde/du = you · Gegner = foes · Grundton-Namen (Glut, Firn, Strom, Hall, Grund, Quell, Wachs) bleiben deutsch · Gefroren = Frozen · Unterkühlt = Chilled · Brennen = Burning · Betäubt = Stunned · Nass = Wet · Schweben = lifted · Schild = shield · Reinklang (Parade) = Pure Chord (parry) · Missklinger = Discordants.
+
 ## Tabelle der 10 Weisen (Schritte 7–9)
 Schreibweise: `delivery` und `effects` genau so als JSON übernehmen. school groß wie in Kampfweisen2.json („Schlag“, „Schutz“, „Elementar“). hands: „one“ oder „two“.
 
