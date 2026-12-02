@@ -501,29 +501,31 @@ void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& S
 		break;
 	}
 	case EEwigfelsSpellDelivery::Self:
-		// Selbst-Weisen: Effekt hängt an der Figur (läuft mit, z. B. Reifpfad), Endlos-Effekte enden nach vfx.duration
-		if (!Caster)
-		{
+	{
+			// Selbst-Weisen: Effekt hängt an der Figur (läuft mit, z. B. Reifpfad), Endlos-Effekte enden nach vfx.duration
+			if (!Caster)
+			{
+				break;
+			}
+			// An das Skelett-Mesh hängen: Körper-Effekte (NS_Player_Buff_Looping …) verteilen ihre Partikel über das Mesh ihres Elternteils
+			USceneComponent* AttachTo = Caster->GetRootComponent();
+			if (const ACharacter* Char = Cast<ACharacter>(Caster))
+			{
+				AttachTo = Char->GetMesh();
+			}
+			if (UNiagaraComponent* Comp = SpawnNiagaraAttached(AttachTo, Spell.Visual.Niagara, Spell.Visual.Color, Spell.Visual.Scale,
+				Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+			{
+				LimitLifetime(Comp, Spell.Visual.Duration);
+			}
+			else
+			{
+				// Sanfter Lichtring um den Wirker (Atemwende), ohne grelles Licht
+				SpawnFlash(World, TEXT("cylinder"), Caster->GetActorLocation() - FVector(0.f, 0.f, 85.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
+					FVector(0.3f, 0.3f, 0.02f), FVector(2.2f, 2.2f, 0.03f), 0.6f, 1200.f, 300.f);
+			}
 			break;
-		}
-		// An das Skelett-Mesh hängen: Körper-Effekte (NS_Player_Buff_Looping …) verteilen ihre Partikel über das Mesh ihres Elternteils
-		USceneComponent* AttachTo = Caster->GetRootComponent();
-		if (const ACharacter* Char = Cast<ACharacter>(Caster))
-		{
-			AttachTo = Char->GetMesh();
-		}
-		if (UNiagaraComponent* Comp = SpawnNiagaraAttached(AttachTo, Spell.Visual.Niagara, Spell.Visual.Color, Spell.Visual.Scale,
-			Spell.Visual.GlowColor, Spell.Visual.SparkColor))
-		{
-			LimitLifetime(Comp, Spell.Visual.Duration);
-		}
-		else
-		{
-			// Sanfter Lichtring um den Wirker (Atemwende), ohne grelles Licht
-			SpawnFlash(World, TEXT("cylinder"), Caster->GetActorLocation() - FVector(0.f, 0.f, 85.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
-				FVector(0.3f, 0.3f, 0.02f), FVector(2.2f, 2.2f, 0.03f), 0.6f, 1200.f, 300.f);
-		}
-		break;
+	}
 	case EEwigfelsSpellDelivery::Projectile:
 		// Mündungsblitz an den Fingerspitzen
 		SpawnFlash(World, TEXT("sphere"), Origin, FRotator::ZeroRotator, Spell.Visual.Color, FVector(0.05f), FVector(0.45f * Spell.Visual.Scale),

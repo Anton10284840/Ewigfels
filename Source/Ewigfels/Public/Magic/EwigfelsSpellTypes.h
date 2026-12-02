@@ -91,10 +91,6 @@ struct EWIGFELS_API FEwigfelsSpellEffect
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Duration = 0.f;
 
-	/** > 0: Einschlag-Effekt (vfx.impact_niagara) nach so vielen s ausblenden (z. B. NS_Fire läuft sonst endlos). */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
-	float ImpactDuration = 0.f;
-
 	/** Zusätzlicher Schwung nach oben (Knockback). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Up = 0.f;
@@ -243,6 +239,10 @@ struct EWIGFELS_API FEwigfelsSpellVisual
 	/** > 0: Effekt (vfx.niagara) bei Selbst-, Kreis- und Boden-Weisen nach so vielen s ausblenden – nötig für Endlos-Effekte (z. B. NS_Player_Buff_Looping). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Duration = 0.f;
+
+	/** > 0: Einschlag-Effekt (vfx.impact_niagara) nach so vielen s ausblenden (z. B. NS_Fire läuft sonst endlos). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float ImpactDuration = 0.f;
 
 	/** "orb" (Kugel) oder "lance" (gestreckte Lanze) – nur für den Platzhalter-Look. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
