@@ -95,7 +95,8 @@
       ],
       "vfx": {
         "color": "#C9863E",
-        "scale": 1.1
+        "scale": 1.1,
+        "niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small"
       },
       "anim": {
         "gesture": "slam"
@@ -461,7 +462,8 @@
       "vfx": {
         "color": "#FFF2A0",
         "glow_color": "#B8C8FF",
-        "scale": 1.3
+        "scale": 1.3,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
       },
       "anim": {
         "gesture": "punch"
@@ -569,7 +571,8 @@
       ],
       "vfx": {
         "color": "#A67A4F",
-        "scale": 1.4
+        "scale": 1.4,
+        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small"
       },
       "anim": {
         "gesture": "grab"
@@ -626,7 +629,9 @@
         "color": "#FF6A20",
         "glow_color": "#FFC060",
         "scale": 0.9,
-        "beam_style": "tether"
+        "beam_style": "tether",
+        "impact_niagara": "/Game/NiagaraExamples/FX_Misc/NS_Fire.NS_Fire",
+        "impact_duration": 1.2
       },
       "anim": {
         "gesture": "twitch"

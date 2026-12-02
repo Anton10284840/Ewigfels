@@ -240,6 +240,10 @@ struct EWIGFELS_API FEwigfelsSpellVisual
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Duration = 0.f;
 
+	/** > 0: Einschlag-Effekt (vfx.impact_niagara) nach so vielen s ausblenden (z. B. NS_Fire läuft sonst endlos). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float ImpactDuration = 0.f;
+
 	/** "orb" (Kugel) oder "lance" (gestreckte Lanze) – nur für den Platzhalter-Look. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FName Shape = TEXT("orb");
