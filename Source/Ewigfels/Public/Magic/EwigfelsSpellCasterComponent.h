@@ -204,6 +204,17 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	FVector GetCastOrigin(bool bTwoHanded) const;
 
+	/** Fingerspitze der gewählten Hand (Both = Mitte beider Hände). */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
+	FVector GetCastOriginForHand(EEwigfelsCastHand Hand) const;
+
+	/**
+	 * Anim Notify "Zauber los" (UEwigfelsAnimNotify_SpellRelease): löst die laufende Weise sofort aus, aus dieser Hand.
+	 * Nur Server, nur für Weisen mit anim.release = "notify"; sonst ignoriert (Gesten-Montagen teilen sich viele Weisen).
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Magic")
+	void HandleReleaseNotify(EEwigfelsCastHand Hand);
+
 	const FEwigfelsSpellDef* FindSpellDef(FName SpellId) const;
 
 	/** Kettenglied für die nächste Wirkung dieser Weise (rein rechnerisch, für Tests öffentlich). */
@@ -305,6 +316,10 @@ protected:
 	UFUNCTION()
 	void OnRep_CastState();
 
+	/** Ladephase-Optik an der Hand (läuft auf jedem Rechner, an dem OnCastStarted feuert). */
+	UFUNCTION()
+	void HandleOwnCastStarted(FName SpellId, uint8 ChainIndex, float CastTime);
+
 	UFUNCTION()
 	void OnRep_ShieldUp();
 
@@ -372,6 +387,8 @@ private:
 	FVector PendingAimPoint = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> PendingTarget;
 	FTimerHandle ReleaseTimer;
+	/** Hand, aus der die laufende Weise kommt (Notify kann sie ändern). */
+	EEwigfelsCastHand PendingHand = EEwigfelsCastHand::Right;
 	TArray<TWeakObjectPtr<AActor>> RecastTargets;
 	float LastSpendTime = -100.f;
 
@@ -380,5 +397,7 @@ private:
 	TFunction<FVector()> AimPointProvider;
 	/** Serial der letzten lokal vorhergesagten Wirkung, damit OnRep sie nicht doppelt abspielt. */
 	uint8 PredictedSerial = 0;
+	/** Serial, für das OnRep_CastState zuletzt OnCastStarted gefeuert hat. */
+	uint8 LastRepSerial = 0;
 	bool bHasPrediction = false;
 };
