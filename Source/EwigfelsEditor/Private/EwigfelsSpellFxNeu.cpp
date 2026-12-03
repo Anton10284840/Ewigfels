@@ -319,7 +319,7 @@ namespace EwigfelsFxNeu
 		case EKind::Shield:
 		{
 			// Schild vor der Hand: großes Hex-Sechseck, heller Kern in der Handfläche, kreisende Funken
-			Fx(V, S::Core(V, TEXT("Schild"), 170.f, S::Hdr(TEXT("User.GlowColor"), 4.f, 0.9f)), TEXT("Hex"));
+			Fx(V, S::Core(V, TEXT("Schild"), 120.f, S::Hdr(TEXT("User.GlowColor"), 4.f, 0.9f)), TEXT("Hex"));
 			const FName Kern = Fx(V, S::Core(V, TEXT("Kern"), 40.f, S::Hdr(TEXT("User.Color"), 6.f, 1.f)), TEXT("Glow"));
 			Light(V, Kern, 4.f);
 			const FName Funken = S::Stream(V, TEXT("Funken"), 40.f, 1.f, 2.f, 0.3f, 0.6f, 20.f, 60.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f), 70.f);
