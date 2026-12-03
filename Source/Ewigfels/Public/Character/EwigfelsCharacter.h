@@ -334,7 +334,7 @@ protected:
 
 	/** Kamerastoß beim Zaubern/Treffer (Grad Nicken). 0 = aus. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Camera")
-	float CameraPunchStrength = 1.f;
+	float CameraPunchStrength = 0.35f; // 03.12.: Nutzer fand das Wackeln viel zu stark
 
 private:
 	void ApplyDefaultLook();

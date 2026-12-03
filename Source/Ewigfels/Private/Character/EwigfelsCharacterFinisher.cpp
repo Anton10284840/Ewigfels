@@ -18,7 +18,7 @@
 
 namespace
 {
-	const FLinearColor EwigfelsFinisherColor(1.f, 0.9f, 0.6f);
+	const FLinearColor EwigfelsFinisherColor(0.7f, 0.55f, 0.35f); // gedämpft, damit man den Kampf noch sieht
 }
 
 void AEwigfelsCharacter::InputFinisher()
@@ -114,7 +114,7 @@ void AEwigfelsCharacter::Multicast_FinisherFx_Implementation(AActor* Target, FVe
 	const float K = FMath::Clamp(static_cast<float>(Segments), 1.f, 3.f);
 	// Lichtbruch: heller Kern, weite Druckwelle, Säule nach oben
 	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Location, FRotator::ZeroRotator, EwigfelsFinisherColor,
-		FVector(0.3f), FVector(2.5f * K), 0.45f, 60000.f * K, 1800.f);
+		FVector(0.3f), FVector(1.8f * K), 0.35f, 6000.f * K, 1200.f);
 	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("cylinder"), Location, FRotator::ZeroRotator, FLinearColor(0.75f, 0.55f, 1.f),
 		FVector(0.2f, 0.2f, 0.5f), FVector(0.6f * K, 0.6f * K, 8.f), 0.6f, 0.f, 0.f);
 	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Location - FVector(0.f, 0.f, 80.f), FRotator::ZeroRotator, EwigfelsFinisherColor,
@@ -122,7 +122,7 @@ void AEwigfelsCharacter::Multicast_FinisherFx_Implementation(AActor* Target, FVe
 
 	if (IsLocallyControlled())
 	{
-		AddCameraPunch(-3.5f * K, FMath::FRandRange(-1.5f, 1.5f));
+		AddCameraPunch(-1.5f * K, FMath::FRandRange(-0.5f, 0.5f));
 		ShowMessage(LOCTEXT("Finisher", "Lichtbruch!"), EwigfelsFinisherColor, 1.4f);
 		// Kurze Zeitlupe, nur im Einzelspiel (im Koop würde sie alle bremsen)
 		if (GetNetMode() == NM_Standalone)
