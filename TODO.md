@@ -127,7 +127,7 @@ Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Reg
 
 - [ ] 61. 🤖 Leistung optimieren (flüssig auf deiner RTX 5070)
 - [ ] 62. 🤖 Balancing und Schwierigkeitsstufen
-- [ ] 63. 🤖 Englische Übersetzung
+- [ ] 63. 🤖 Englische Übersetzung (Gerüst fertig, Ablauf docs/LOCALIZATION.md §5, erst nach Runen-Umbau)
 - [ ] 64. 🤖 Optionen: Grafik, Ton, Steuerung, Untertitel, Barrierefreiheit
 - [ ] 65. 🤝 Koop für 2–4 Spieler einschalten und testen
 - [ ] 66. 👤 Komplett durchspielen (ca. 100 Std.)

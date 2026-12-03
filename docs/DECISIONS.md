@@ -2,6 +2,7 @@
 
 Format: **Datum – Thema:** Entscheidung (Grund). Ausführlich steht es meist in GDD/PROGRESS.
 
+- **03.12.2026 – Sprachen:** Spiel komplett Deutsch + Englisch, ein Sprachschalter (UE-Kultur) für UI, SUDS und JSON; Zauberworte gleich; sprechende Ortsnamen englisch, Personennamen bleiben; Übersetzung erst nach dem Runen-Umbau, macht die lokale KI (docs/LOCALIZATION.md).
 - **02.12.2026 – Kampfsystem:** Belegung künftig 4 Sets × 4 Slots (ersetzt 6er-Rad); eigenes Zaubersystem bleibt (kein GAS); Kategorie-Farbe bestimmt den Look, Akkord-Farben nur noch als Funken; Schild/Ausweichen brechen jede Weise ab.
 - **02.12.2026 – Arbeitsweise:** Claude plant/prüft, lokale KI (Ollama) setzt um, Suche über Sub-Agent `ue5-explorer`; Standardmodell `qwen3.5:9b` (Cloud-Tokens sparen, Test grün).
 - **02.12.2026 – Alltagsweisen:** eine Datei pro Heft in `Katalog/Alltag/` (kleinere Lesehappen).

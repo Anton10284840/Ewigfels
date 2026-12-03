@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Appearance/EwigfelsAppearanceTypes.h"
+#include "EwigfelsLanguage.h"
 #include "Dom/JsonObject.h"
 #include "Internationalization/Culture.h"
 #include "Internationalization/Internationalization.h"
@@ -57,25 +58,9 @@ namespace
 		FName Category;
 	};
 
-	bool LookIsGerman()
-	{
-		const FString Lang = FInternationalization::Get().GetCurrentCulture()->GetTwoLetterISOLanguageName();
-		return Lang.IsEmpty() || Lang == TEXT("de");
-	}
-
 	FText LookReadName(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Field = TEXT("name"))
 	{
-		const TSharedPtr<FJsonObject>* NameObj = nullptr;
-		if (Obj->TryGetObjectField(Field, NameObj))
-		{
-			FString De, En;
-			(*NameObj)->TryGetStringField(TEXT("de"), De);
-			(*NameObj)->TryGetStringField(TEXT("en"), En);
-			return FText::FromString(LookIsGerman() || En.IsEmpty() ? De : En);
-		}
-		FString Plain;
-		Obj->TryGetStringField(Field, Plain);
-		return FText::FromString(Plain);
+		return EwigfelsLanguage::TextFromJson(Obj->TryGetField(Field));
 	}
 
 	FName LookReadFName(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Field)
