@@ -116,8 +116,13 @@
       ],
       "counter_spell": "reinklang_konter",
       "vfx": {
-        "color": "#E8EEFF",
-        "scale": 1.0
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_glockenschild.NS_glockenschild",
+        "impact_niagara": "/Game/VFX/Neu/NS_glockenschild_Impact.NS_glockenschild_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_glockenschild_Charge.NS_glockenschild_Charge"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Glockenschild",
@@ -169,9 +174,14 @@
         }
       ],
       "vfx": {
-        "color": "#F4F7FF",
-        "scale": 0.8,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst"
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_reinklang_konter.NS_reinklang_konter",
+        "impact_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Impact.NS_reinklang_konter_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Charge.NS_reinklang_konter_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Release.NS_reinklang_konter_Release"
       },
       "description": {
         "de": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise.",
@@ -226,9 +236,13 @@
         }
       ],
       "vfx": {
-        "color": "#D9A25C",
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
         "scale": 1.0,
-        "niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small"
+        "niagara": "/Game/VFX/Neu/NS_hammerton.NS_hammerton",
+        "impact_niagara": "/Game/VFX/Neu/NS_hammerton_Impact.NS_hammerton_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_hammerton_Charge.NS_hammerton_Charge"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Hammerton",
@@ -287,9 +301,16 @@
         }
       ],
       "vfx": {
-        "color": "#FF8A2A",
-        "scale": 0.9,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Explosion_Small.NS_Explosion_Small"
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_glutweise.NS_glutweise",
+        "impact_niagara": "/Game/VFX/Neu/NS_glutweise_Impact.NS_glutweise_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_glutweise_Charge.NS_glutweise_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_glutweise_Release.NS_glutweise_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Glutweise",
@@ -341,9 +362,14 @@
         }
       ],
       "vfx": {
-        "color": "#8FD4FF",
-        "scale": 0.6,
-        "shape": "lance"
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_frostweise.NS_frostweise",
+        "impact_niagara": "/Game/VFX/Neu/NS_frostweise_Impact.NS_frostweise_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_frostweise_Charge.NS_frostweise_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_frostweise_Release.NS_frostweise_Release"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Frostweise",

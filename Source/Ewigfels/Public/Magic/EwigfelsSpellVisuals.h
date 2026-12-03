@@ -247,6 +247,10 @@ namespace EwigfelsSpellVisuals
 	/** Ladephase (vfx.charge_niagara): an die Fingerspitze geheftet (Snap to Target), endet nach Seconds. Lokal. */
 	EWIGFELS_API void PlayCharge(const AActor* Caster, const FEwigfelsSpellDef& Spell, EEwigfelsCastHand Hand, float Seconds);
 
+	/** System an der Fingerspitze der Hand (Snap to Target), z. B. Schild, das die Hand hält. Lokal, nullptr auf dem Server. */
+	EWIGFELS_API UNiagaraComponent* SpawnNiagaraAtHand(const AActor* Caster, EEwigfelsCastHand Hand, const FSoftObjectPath& System,
+		const FLinearColor& Color, float Scale, const FLinearColor& Glow = FLinearColor::Transparent, const FLinearColor& Spark = FLinearColor::Transparent);
+
 	/** Leuchtkopf mit Spur fliegt von Start nach End (vfx.tracer_niagara). Lokal. */
 	EWIGFELS_API void PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale);
 

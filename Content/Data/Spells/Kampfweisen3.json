@@ -43,9 +43,14 @@
         }
       ],
       "vfx": {
-        "color": "#FFD36B",
-        "scale": 0.8,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_prellschlag.NS_prellschlag",
+        "impact_niagara": "/Game/VFX/Neu/NS_prellschlag_Impact.NS_prellschlag_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_prellschlag_Charge.NS_prellschlag_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_prellschlag_Release.NS_prellschlag_Release"
       },
       "anim": {
         "gesture": "flick"
@@ -96,9 +101,16 @@
         }
       ],
       "vfx": {
-        "color": "#A8E6FF",
-        "scale": 0.7,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Weapons/MuzzleFlashes/NS_MuzzleFlash.NS_MuzzleFlash"
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_pfeilnote.NS_pfeilnote",
+        "impact_niagara": "/Game/VFX/Neu/NS_pfeilnote_Impact.NS_pfeilnote_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_pfeilnote_Charge.NS_pfeilnote_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_pfeilnote_Release.NS_pfeilnote_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "stiff"
@@ -151,9 +163,16 @@
         }
       ],
       "vfx": {
-        "color": "#FF9A4D",
-        "scale": 0.5,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Explosion_Small.NS_Explosion_Small"
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 0.7,
+        "niagara": "/Game/VFX/Neu/NS_trommelfeuer.NS_trommelfeuer",
+        "impact_niagara": "/Game/VFX/Neu/NS_trommelfeuer_Impact.NS_trommelfeuer_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_trommelfeuer_Charge.NS_trommelfeuer_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_trommelfeuer_Release.NS_trommelfeuer_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "twitch"
@@ -211,8 +230,13 @@
         }
       ],
       "vfx": {
-        "color": "#FFB070",
-        "scale": 1.0
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_stosskadenz.NS_stosskadenz",
+        "impact_niagara": "/Game/VFX/Neu/NS_stosskadenz_Impact.NS_stosskadenz_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_stosskadenz_Charge.NS_stosskadenz_Charge"
       },
       "anim": {
         "gesture": "punch"
@@ -254,10 +278,14 @@
         }
       ],
       "vfx": {
-        "color": "#E8F4FF",
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
         "scale": 1.0,
-        "niagara": "/Game/NiagaraExamples/FX_Player/NS_Player_Buff_Looping.NS_Player_Buff_Looping",
-        "duration": 2.0
+        "duration": 2.0,
+        "niagara": "/Game/VFX/Neu/NS_spiegelklang.NS_spiegelklang",
+        "impact_niagara": "/Game/VFX/Neu/NS_spiegelklang_Impact.NS_spiegelklang_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_spiegelklang_Charge.NS_spiegelklang_Charge"
       },
       "anim": {
         "gesture": "rub"
@@ -308,9 +336,14 @@
         }
       ],
       "vfx": {
-        "color": "#D9E8FF",
-        "scale": 0.6,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst"
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_gegenklang.NS_gegenklang",
+        "impact_niagara": "/Game/VFX/Neu/NS_gegenklang_Impact.NS_gegenklang_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_gegenklang_Charge.NS_gegenklang_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_gegenklang_Release.NS_gegenklang_Release"
       },
       "anim": {
         "gesture": "flick"
@@ -353,10 +386,14 @@
         }
       ],
       "vfx": {
-        "color": "#B9A7FF",
-        "scale": 1.2,
-        "niagara": "/Game/NiagaraExamples/FX_Misc/NS_Boundary_Sphere.NS_Boundary_Sphere",
-        "duration": 3.0
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "duration": 3.0,
+        "niagara": "/Game/VFX/Neu/NS_stillpunkt.NS_stillpunkt",
+        "impact_niagara": "/Game/VFX/Neu/NS_stillpunkt_Impact.NS_stillpunkt_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_stillpunkt_Charge.NS_stillpunkt_Charge"
       },
       "anim": {
         "gesture": "clap"
@@ -398,10 +435,14 @@
         }
       ],
       "vfx": {
-        "color": "#BFF3FF",
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
         "scale": 1.0,
-        "niagara": "/Game/NiagaraExamples/FX_Player/NS_Player_DeBuff_Looping.NS_Player_DeBuff_Looping",
-        "duration": 3.0
+        "duration": 3.0,
+        "niagara": "/Game/VFX/Neu/NS_reifpfad.NS_reifpfad",
+        "impact_niagara": "/Game/VFX/Neu/NS_reifpfad_Impact.NS_reifpfad_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_reifpfad_Charge.NS_reifpfad_Charge"
       },
       "anim": {
         "gesture": "slam"
@@ -453,11 +494,14 @@
         }
       ],
       "vfx": {
-        "color": "#FF7A2E",
-        "scale": 1.1,
-        "niagara": "/Game/NiagaraExamples/FX_Misc/NS_Fire.NS_Fire",
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
         "duration": 2.6,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
+        "niagara": "/Game/VFX/Neu/NS_funkenregen.NS_funkenregen",
+        "impact_niagara": "/Game/VFX/Neu/NS_funkenregen_Impact.NS_funkenregen_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_funkenregen_Charge.NS_funkenregen_Charge"
       },
       "anim": {
         "gesture": "lift"
@@ -509,9 +553,14 @@
         }
       ],
       "vfx": {
-        "color": "#B08A5A",
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
         "scale": 1.0,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small"
+        "duration": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_erdweise.NS_erdweise",
+        "impact_niagara": "/Game/VFX/Neu/NS_erdweise_Impact.NS_erdweise_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_erdweise_Charge.NS_erdweise_Charge"
       },
       "anim": {
         "gesture": "lift"

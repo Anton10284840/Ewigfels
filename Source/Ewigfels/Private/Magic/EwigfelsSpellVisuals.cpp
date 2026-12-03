@@ -594,6 +594,28 @@ void EwigfelsSpellVisuals::PlayCharge(const AActor* Caster, const FEwigfelsSpell
 	}
 }
 
+UNiagaraComponent* EwigfelsSpellVisuals::SpawnNiagaraAtHand(const AActor* Caster, EEwigfelsCastHand Hand, const FSoftObjectPath& System,
+	const FLinearColor& Color, float Scale, const FLinearColor& Glow, const FLinearColor& Spark)
+{
+	UWorld* World = Caster ? Caster->GetWorld() : nullptr;
+	UNiagaraSystem* Asset = Cast<UNiagaraSystem>(LoadIfExists(System));
+	USceneComponent* HandComp = nullptr;
+	FName Socket;
+	FindHandSocket(Caster, Hand, HandComp, Socket);
+	if (!World || !Asset || !HandComp || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return nullptr;
+	}
+	UNiagaraComponent* Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Asset, HandComp, Socket, FVector::ZeroVector, FRotator::ZeroRotator,
+		FVector(Scale), EAttachLocation::SnapToTarget, true, ENCPoolMethod::None, false);
+	SetNiagaraColors(Comp, Color, Glow, Spark);
+	if (Comp)
+	{
+		Comp->Activate(true);
+	}
+	return Comp;
+}
+
 void EwigfelsSpellVisuals::PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale)
 {
 	UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.TracerNiagara, Start, (End - Start).Rotation(), Spell.Visual.Color, Scale,

@@ -911,18 +911,18 @@ void AEwigfelsCharacter::HandleCastFailed(FName SpellId, EEwigfelsCastFailReason
 void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 {
 	const FEwigfelsSpellDef* Shield = Caster->FindSpellDef(Caster->ShieldSpell);
-	// Schild vor der Figur, aus der linken Hand gespannt (Kategorie Schutz = blau), keine Kugel um den Körper
-	HandShield->SetShieldUp(bUp);
 	if (ShieldFx)
 	{
 		ShieldFx->Deactivate(); // Partikel klingen weich aus, Komponente räumt sich selbst weg
 		ShieldFx = nullptr;
 	}
+	// Echter Hex-Schild (NS_glockenschild) an der linken Hand; fehlt er, das Mesh-Sechseck vor der Figur (Schutz = blau)
 	if (bUp && Shield && GetNetMode() != NM_DedicatedServer)
 	{
-		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAttached(HandShield, Shield->Visual.Niagara, UEwigfelsHandShieldComponent::ProtectColor,
-			Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
+		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAtHand(this, EEwigfelsCastHand::Left, Shield->Visual.Niagara,
+			UEwigfelsHandShieldComponent::ProtectColor, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
 	}
+	HandShield->SetShieldUp(bUp && !ShieldFx);
 }
 
 void AEwigfelsCharacter::HandleParried(AActor* Attacker, FVector Location)
