@@ -240,8 +240,14 @@ bool FEwigfelsVfxBuilder::Finish()
 {
 	if (System)
 	{
-		System->RequestCompile(false);
+		// Erzwungen: ein geleertes und neu befülltes System behielt sonst alte Kompilat-Daten und startete im Spiel nie (IsReadyToRun = false)
+		System->RequestCompile(true);
 		System->WaitForCompilationComplete();
+		if (System->GetEmitterHandles().Num() != System->GetEmitterCompiledData().Num())
+		{
+			Errors.Add(FString::Printf(TEXT("%s: %d Emitter, aber %d kompiliert – System startet im Spiel nicht"), *Current,
+				System->GetEmitterHandles().Num(), System->GetEmitterCompiledData().Num()));
+		}
 		{
 			// Kompilier-Meldungen lesen; der Kontext (mit eigenem System-ViewModel) muss vor dem Speichern weg sein.
 			// Die Stapel-Prüfung (GetStackIssues) wird bewusst nicht benutzt: sie braucht die Editor-Oberfläche und

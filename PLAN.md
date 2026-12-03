@@ -3,9 +3,13 @@ Ziel: Der neue Funkenstoß ist auf den Bildern zu klein und schwach, der Strahl 
 
 ## Schritte
 - [ ] 1. 🧠 Claude (Remote Control) – Strahl unsichtbar + weiße eckige Karten an der Hand: Ursache finden. Tests im Editor: (a) `NS_funkenstoss` einmal ohne Anhängen per SpawnNiagaraAt spawnen, (b) Material der drei Beam-Emitter testweise auf `M_EwVfx_Trail` stellen, (c) Emitter `Flimmern` und `Spruehen` einzeln ausschalten, um die weißen Karten zuzuordnen. Ursache im Code beheben (`EwigfelsFxMaterials.cpp`, `EwigfelsSpellFxNeu.cpp` oder `EwigfelsSpellVisuals.cpp`), nicht nur im Asset.
-- [ ] 2. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – Werte in der Funktion `Funkenstoss()` ändern, genau nach Tabelle unten (jede Zeile: alter Text → neuer Text, nur die Zahlen ändern sich). – Prüfung: `git diff` zeigt genau 18 geänderte Zeilen.
-- [ ] 3. `Content/Data/Spells/Grundweisen.json` – bei der Weise `funkenstoss` die Zeile `"cast_time": 0.12,` ersetzen durch `"cast_time": 0.2,` (nur bei funkenstoss, Zeile 21). – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-- [ ] 4. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss`, Tests, `Ewigfels.Test.Weisen funkenstoss bilder`, dabei EIN Schuss auf den Boden (Brandfleck/Rauch prüfen). Ehrliche Bildbeschreibung.
+- [x] 2. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – Werte in der Funktion `Funkenstoss()` ändern, genau nach Tabelle unten (jede Zeile: alter Text → neuer Text, nur die Zahlen ändern sich). – Prüfung: `git diff` zeigt genau 18 geänderte Zeilen.
+- [x] 3. `Content/Data/Spells/Grundweisen.json` – bei der Weise `funkenstoss` die Zeile `"cast_time": 0.12,` ersetzen durch `"cast_time": 0.2,` (nur bei funkenstoss, Zeile 21). – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 4. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss`, Tests, `Ewigfels.Test.Weisen funkenstoss bilder`, dabei EIN Schuss auf den Boden (Brandfleck/Rauch prüfen). Ehrliche Bildbeschreibung.
+
+## Ergebnis Schritt 1 (Stand 2026-12-03)
+- Gefunden + behoben: Neu gebaute Systeme starteten im Spiel nie (IsActive = 0). `Ewigfels.FX.Neu` leert vorhandene Systeme und füllt sie neu; die alte Kompilierung blieb hängen. Jetzt `RequestCompile(true)` + Prüfung in `EwigfelsVfxBuilder.cpp`.
+- Strahl: Das Material ist in Ordnung, frei quer gespawnt ist er eine klare Zickzack-Linie (Bild `_9_frei`). Im Spiel zielt er von der Hand genau auf das Fadenkreuz, also fast in Blickrichtung. Man sieht ihn von vorn, zusammengeschoben zu weißen Zacken an der Hand: das sind die „eckigen Karten“. Offen: Darstellung dafür (z. B. weniger Zacken nahe der Kamera, Kamera seitlicher).
 
 ## Tabelle Schritt 2 (alter Text → neuer Text)
 | alt | neu |

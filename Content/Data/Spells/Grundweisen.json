@@ -18,7 +18,7 @@
       "unlock": "start",
       "cost": 0,
       "cooldown": 0.0,
-      "cast_time": 0.12,
+      "cast_time": 0.2,
       "recovery": 0.22,
       "hands": "one",
       "_doc": "Blitz: sofortiger Strahl aus den Fingern, 3er-Kette, der dritte Schlag knallt (mehr Schaden, Stoß, Druckring). Gefrorene Ziele zerspringen beim dritten Schlag (×2,5).",
