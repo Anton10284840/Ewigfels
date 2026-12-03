@@ -292,6 +292,7 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     if vfx:
         num(rep, where + " vfx", vfx, "duration", 0, 30)
         num(rep, where + " vfx", vfx, "impact_duration", 0, 30)
+        num(rep, where + " vfx", vfx, "decal_size", 5, 2000)
     for k in ("color", "glow_color", "spark_color"):
         check_color(rep, f"{where} vfx.{k}", vfx.get(k))
     if vfx.get("beam_style") and vfx["beam_style"] not in BEAM_STYLES:
@@ -299,7 +300,10 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     gesture = (s.get("anim") or {}).get("gesture")
     if gesture and gesture not in GESTURES:
         rep.error(where, f"anim.gesture '{gesture}' unbekannt (erlaubt: {', '.join(sorted(GESTURES))})")
-    for k in ("niagara", "impact_niagara"):
+    release = (s.get("anim") or {}).get("release")
+    if release and release not in ("timer", "notify"):
+        rep.error(where, f"anim.release '{release}' unbekannt (erlaubt: timer, notify)")
+    for k in ("niagara", "impact_niagara", "charge_niagara", "release_niagara", "tracer_niagara", "decal"):
         check_path(rep, f"{where} vfx.{k}", vfx.get(k))
     check_path(rep, where + " anim.montage", (s.get("anim") or {}).get("montage"))
 
