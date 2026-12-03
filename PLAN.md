@@ -91,7 +91,7 @@ endlocal
 ## Alle übrigen Weisen im neuen Look (Nutzer 03.12.: „Bearbeite jetzt die anderen Zaubersprüche auch so“)
 Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lokale KI trägt nur noch Zeilen und Daten ein.
 
-- [ ] 11. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – im Array `const FLook Looks[] = {` die eine vorhandene Zeile `{ TEXT("glutweise"), EKind::Projectile, 0, 100.f },` durch genau diese 31 Zeilen ersetzen (das Komma hinter jeder Zeile, auch der letzten, ist richtig):
+- [x] 11. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – im Array `const FLook Looks[] = {` die eine vorhandene Zeile `{ TEXT("glutweise"), EKind::Projectile, 0, 100.f },` durch genau diese 31 Zeilen ersetzen (das Komma hinter jeder Zeile, auch der letzten, ist richtig):
 ```
 		{ TEXT("glockenschild"), EKind::Shield, 3, 100.f },
 		{ TEXT("reinklang_konter"), EKind::Projectile, 3, 100.f },
@@ -127,7 +127,7 @@ Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lo
 ```
   – Prüfung: `git diff --stat` nur diese Datei; im Array stehen 31 Zeilen.
 
-- [ ] 12. `Content/Data/Spells/Grundweisen.json` – bei jeder der 5 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 12. `Content/Data/Spells/Grundweisen.json` – bei jeder der 5 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
   - **glockenschild** (Schutz):
 ```json
 "vfx": {
@@ -193,7 +193,7 @@ Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lo
     "release_niagara": "/Game/VFX/Neu/NS_frostweise_Release.NS_frostweise_Release"
   }
 ```
-- [ ] 13. `Content/Data/Spells/Kampfweisen.json` – bei jeder der 4 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 13. `Content/Data/Spells/Kampfweisen.json` – bei jeder der 4 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
   - **paukenschlag** (Kraft):
 ```json
 "vfx": {
@@ -252,7 +252,7 @@ Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lo
     "decal_size": 45
   }
 ```
-- [ ] 14. `Content/Data/Spells/Kampfweisen2.json` – bei jeder der 12 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 14. `Content/Data/Spells/Kampfweisen2.json` – bei jeder der 12 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
   - **splitterchor** (Schaden):
 ```json
 "vfx": {
@@ -413,7 +413,7 @@ Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lo
     "decal_size": 45
   }
 ```
-- [ ] 15. `Content/Data/Spells/Kampfweisen3.json` – bei jeder der 10 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
+- [x] 15. `Content/Data/Spells/Kampfweisen3.json` – bei jeder der 10 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
   - **prellschlag** (Kraft):
 ```json
 "vfx": {
@@ -547,7 +547,7 @@ Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lo
     "charge_niagara": "/Game/VFX/Neu/NS_erdweise_Charge.NS_erdweise_Charge"
   }
 ```
-- [ ] 16. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu` (ohne id = alle), Tests, Bildertest für 4 Stichproben (glutweise, hammerton, paukenschlag, atemwende), kurz beschreiben.
+- [x] 16. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu` (ohne id = alle), Tests, Bildertest für 4 Stichproben (glutweise, hammerton, paukenschlag, atemwende), kurz beschreiben.
 
 ### Fallen
 - Pfade exakt kopieren, Zahlen ohne Anführungszeichen, JSON gültig halten (Komma nach dem vfx-Objekt, wenn danach noch ein Feld kommt).
