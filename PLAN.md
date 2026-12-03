@@ -42,3 +42,19 @@ Ziel: Der neue Funkenstoß ist auf den Bildern zu klein und schwach, der Strahl 
 
 ## Runde 3 (Claude hat Code geschrieben, nur bauen + prüfen)
 - [x] 5. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss` (neu: NS_funkenstoss_Tracer), Tests, Bildertest mit Bodenschuss. Prüfen: Leuchtkopf mit Spur fliegt sichtbar von der Hand zum Ziel, keine weißen Zacken-Karten mehr an der Hand, Rauch sichtbar, kein Leuchtball mehr nach dem letzten Schlag. – Ergebnis 2026-12-03: Build grün, 22/22. Leuchtball weg; Leuchtkopf nur als kurzer Streifen direkt vor der Hand (Bild _4), kein Flug zum Ziel erkennbar; beim Bodenschuss noch große weiße Zacken an der Hand; statt Rauch ein heller Leuchtpuff über dem Brandfleck.
+
+## Spiel mit einem Klick starten
+- [ ] 6. `Scripts/Tools/Spiel-Starten.cmd` – neue Datei anlegen, Inhalt genau so (Zeilen zwischen den ``` ):
+```
+@echo off
+rem Startet Nocturna direkt als Spiel (ohne Editor-Fenster). Desktop-Verknuepfung "Nocturna spielen" zeigt hierher.
+rem Engine-Pfad aendern: Umgebungsvariable EWIGFELS_ENGINE setzen.
+setlocal
+set "ENGINE=%EWIGFELS_ENGINE%"
+if "%ENGINE%"=="" set "ENGINE=C:\Program Files\Epic Games\UE_5.8"
+cd /d "%~dp0..\.."
+start "" "%ENGINE%\Engine\Binaries\Win64\UnrealEditor.exe" "%CD%\Ewigfels.uproject" -game -windowed -ResX=1920 -ResY=1080
+endlocal
+```
+  – Prüfung: Datei existiert, `git diff --stat` zeigt nur diese neue Datei.
+- [ ] 7. 🧠 Claude (Remote Control) – Prüfen, dass `-game` in der Test-Arena startet (sonst Kartenpfad als erstes Argument nach der .uproject ergänzen). Desktop-Verknüpfung „Nocturna spielen“ auf `Scripts\Tools\Spiel-Starten.cmd` anlegen (Symbol: Ewigfels-Icon oder UnrealEditor.exe), einmal starten und wieder schließen.
