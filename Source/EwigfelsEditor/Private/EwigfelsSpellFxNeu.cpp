@@ -63,7 +63,7 @@ namespace EwigfelsFxNeu
 	void Light(B& V, FName E, float RadiusScale)
 	{
 		V.AddRenderer(E, UNiagaraLightRendererProperties::StaticClass(),
-			FString::Printf(TEXT("{\"RadiusScale\":%.2f,\"bUseInverseSquaredFalloff\":false,\"LightExponent\":2.0}"), RadiusScale));
+			FString::Printf(TEXT("{\"RadiusScale\":%.2f,\"bUseInverseSquaredFalloff\":false,\"DefaultExponent\":2.0}"), RadiusScale));
 	}
 
 	/** Wirbel statt gerader Bahnen (Curl Noise): Glut und Funken tanzen. */

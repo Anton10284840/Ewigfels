@@ -135,11 +135,11 @@ namespace EwigfelsFxMaterials
 		return M;
 	}
 
-	void AddInput(UMaterialExpressionCustom* C, const TCHAR* Name, UMaterialExpression* From)
+	void AddInput(UMaterialExpressionCustom* C, const TCHAR* Name, UMaterialExpression* From, int32 Output = 0)
 	{
 		FCustomInput In;
 		In.InputName = Name;
-		In.Input.Connect(0, From);
+		In.Input.Connect(Output, From);
 		C->Inputs.Add(In);
 	}
 
@@ -191,7 +191,7 @@ namespace EwigfelsFxMaterials
 		}
 		else
 		{
-			AddInput(C, TEXT("PC"), Node<UMaterialExpressionParticleColor>(M, -800, 100));
+			AddInput(C, TEXT("PC"), Node<UMaterialExpressionParticleColor>(M, -800, 100), 5); // Ausgang 5 = RGBA (0 ist nur RGB)
 			AddInput(C, TEXT("Age"), Node<UMaterialExpressionParticleRelativeTime>(M, -800, 200));
 			AddInput(C, TEXT("Rnd"), Node<UMaterialExpressionParticleRandom>(M, -800, 300));
 		}
