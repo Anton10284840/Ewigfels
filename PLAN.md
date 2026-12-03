@@ -41,4 +41,4 @@ Ziel: Der neue Funkenstoß ist auf den Bildern zu klein und schwach, der Strahl 
 - Build grün, Tests grün, Bilder: Laden an der Hand sichtbar, Strahl als Linie sichtbar, Einschlag mit Funken/Rauch, Brandfleck am Boden.
 
 ## Runde 3 (Claude hat Code geschrieben, nur bauen + prüfen)
-- [ ] 5. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss` (neu: NS_funkenstoss_Tracer), Tests, Bildertest mit Bodenschuss. Prüfen: Leuchtkopf mit Spur fliegt sichtbar von der Hand zum Ziel, keine weißen Zacken-Karten mehr an der Hand, Rauch sichtbar, kein Leuchtball mehr nach dem letzten Schlag.
+- [x] 5. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss` (neu: NS_funkenstoss_Tracer), Tests, Bildertest mit Bodenschuss. Prüfen: Leuchtkopf mit Spur fliegt sichtbar von der Hand zum Ziel, keine weißen Zacken-Karten mehr an der Hand, Rauch sichtbar, kein Leuchtball mehr nach dem letzten Schlag. – Ergebnis 2026-12-03: Build grün, 22/22. Leuchtball weg; Leuchtkopf nur als kurzer Streifen direkt vor der Hand (Bild _4), kein Flug zum Ziel erkennbar; beim Bodenschuss noch große weiße Zacken an der Hand; statt Rauch ein heller Leuchtpuff über dem Brandfleck.
