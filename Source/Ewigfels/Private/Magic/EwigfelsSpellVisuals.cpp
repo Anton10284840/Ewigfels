@@ -436,6 +436,7 @@ void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spel
 	if (BeamComp)
 	{
 		LimitLifetime(BeamComp, Spell.Visual.Duration);
+		PlayTracer(World, Spell, Start, End, Scale);
 	}
 	else
 	{
@@ -580,9 +581,54 @@ void EwigfelsSpellVisuals::PlayCharge(const AActor* Caster, const FEwigfelsSpell
 		Comp->SetVariableFloat(TEXT("User.ChargeTime"), FMath::Max(Seconds, 0.05f));
 		Comp->ComponentTags.Add(TEXT("EwChargeFx"));
 		Comp->Activate(true);
-		// Sicherheitsnetz, falls das Auslösen ausfällt (Unterbrechung): spätestens nach Ladezeit + 0,6 s aus
-		LimitLifetime(Comp, Seconds + 0.6f);
+		// Sicherheitsnetz, falls das Auslösen ausfällt (Unterbrechung): spätestens nach Ladezeit + 0,6 s weg
+		TWeakObjectPtr<UNiagaraComponent> Weak(Comp);
+		FTimerHandle Handle;
+		World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([Weak]()
+		{
+			if (UNiagaraComponent* N = Weak.Get())
+			{
+				N->DeactivateImmediate();
+			}
+		}), Seconds + 0.6f, false);
 	}
+}
+
+void EwigfelsSpellVisuals::PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale)
+{
+	UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.TracerNiagara, Start, (End - Start).Rotation(), Spell.Visual.Color, Scale,
+		Spell.Visual.GlowColor, Spell.Visual.SparkColor);
+	if (!Comp)
+	{
+		return;
+	}
+	// Kopf fliegt in 0,07 s zum Ziel (Spur bleibt im Weltraum liegen), danach aus
+	const float StartTime = World->GetTimeSeconds();
+	const float FlightTime = 0.07f;
+	TWeakObjectPtr<UNiagaraComponent> Weak(Comp);
+	TSharedRef<FTimerHandle> Handle = MakeShared<FTimerHandle>();
+	TWeakObjectPtr<UWorld> WeakWorld(World);
+	World->GetTimerManager().SetTimer(*Handle, FTimerDelegate::CreateLambda([Weak, WeakWorld, Handle, Start, End, StartTime, FlightTime]()
+	{
+		UWorld* W = WeakWorld.Get();
+		UNiagaraComponent* N = Weak.Get();
+		if (!W)
+		{
+			return;
+		}
+		if (!N)
+		{
+			W->GetTimerManager().ClearTimer(*Handle);
+			return;
+		}
+		const float Alpha = FMath::Clamp((W->GetTimeSeconds() - StartTime) / FlightTime, 0.f, 1.f);
+		N->SetWorldLocation(FMath::Lerp(Start, End, Alpha));
+		if (Alpha >= 1.f)
+		{
+			N->Deactivate();
+			W->GetTimerManager().ClearTimer(*Handle);
+		}
+	}), 1.f / 120.f, true);
 }
 
 void EwigfelsSpellVisuals::StopCharge(const AActor* Caster)
@@ -596,7 +642,7 @@ void EwigfelsSpellVisuals::StopCharge(const AActor* Caster)
 	{
 		UNiagaraComponent* N = CastChecked<UNiagaraComponent>(C);
 		N->ComponentTags.Remove(TEXT("EwChargeFx"));
-		N->Deactivate(); // keine neuen Partikel, vorhandene klingen aus
+		N->DeactivateImmediate(); // Kern ist ein Dauer-Partikel: Deactivate allein ließe ihn ewig an der Hand glühen
 	}
 }
 

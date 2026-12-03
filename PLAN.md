@@ -2,7 +2,7 @@
 Ziel: Der neue Funkenstoß ist auf den Bildern zu klein und schwach, der Strahl ist unsichtbar, beim Laden sieht man nichts.  ·  Nicht anfassen: alles außer den genannten Dateien/Zeilen.
 
 ## Schritte
-- [ ] 1. 🧠 Claude (Remote Control) – Strahl unsichtbar + weiße eckige Karten an der Hand: Ursache finden. Tests im Editor: (a) `NS_funkenstoss` einmal ohne Anhängen per SpawnNiagaraAt spawnen, (b) Material der drei Beam-Emitter testweise auf `M_EwVfx_Trail` stellen, (c) Emitter `Flimmern` und `Spruehen` einzeln ausschalten, um die weißen Karten zuzuordnen. Ursache im Code beheben (`EwigfelsFxMaterials.cpp`, `EwigfelsSpellFxNeu.cpp` oder `EwigfelsSpellVisuals.cpp`), nicht nur im Asset.
+- [x] 1. 🧠 Claude (Remote Control) – Strahl unsichtbar + weiße eckige Karten an der Hand: Ursache finden. Tests im Editor: (a) `NS_funkenstoss` einmal ohne Anhängen per SpawnNiagaraAt spawnen, (b) Material der drei Beam-Emitter testweise auf `M_EwVfx_Trail` stellen, (c) Emitter `Flimmern` und `Spruehen` einzeln ausschalten, um die weißen Karten zuzuordnen. Ursache im Code beheben (`EwigfelsFxMaterials.cpp`, `EwigfelsSpellFxNeu.cpp` oder `EwigfelsSpellVisuals.cpp`), nicht nur im Asset.
 - [x] 2. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – Werte in der Funktion `Funkenstoss()` ändern, genau nach Tabelle unten (jede Zeile: alter Text → neuer Text, nur die Zahlen ändern sich). – Prüfung: `git diff` zeigt genau 18 geänderte Zeilen.
 - [x] 3. `Content/Data/Spells/Grundweisen.json` – bei der Weise `funkenstoss` die Zeile `"cast_time": 0.12,` ersetzen durch `"cast_time": 0.2,` (nur bei funkenstoss, Zeile 21). – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
 - [x] 4. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss`, Tests, `Ewigfels.Test.Weisen funkenstoss bilder`, dabei EIN Schuss auf den Boden (Brandfleck/Rauch prüfen). Ehrliche Bildbeschreibung.
@@ -39,3 +39,6 @@ Ziel: Der neue Funkenstoß ist auf den Bildern zu klein und schwach, der Strahl 
 
 ## Fertig, wenn
 - Build grün, Tests grün, Bilder: Laden an der Hand sichtbar, Strahl als Linie sichtbar, Einschlag mit Funken/Rauch, Brandfleck am Boden.
+
+## Runde 3 (Claude hat Code geschrieben, nur bauen + prüfen)
+- [ ] 5. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss` (neu: NS_funkenstoss_Tracer), Tests, Bildertest mit Bodenschuss. Prüfen: Leuchtkopf mit Spur fliegt sichtbar von der Hand zum Ziel, keine weißen Zacken-Karten mehr an der Hand, Rauch sichtbar, kein Leuchtball mehr nach dem letzten Schlag.

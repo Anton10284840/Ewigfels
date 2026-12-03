@@ -63,6 +63,7 @@
         "impact_niagara": "/Game/VFX/Neu/NS_funkenstoss_Impact.NS_funkenstoss_Impact",
         "charge_niagara": "/Game/VFX/Neu/NS_funkenstoss_Charge.NS_funkenstoss_Charge",
         "release_niagara": "/Game/VFX/Neu/NS_funkenstoss_Release.NS_funkenstoss_Release",
+        "tracer_niagara": "/Game/VFX/Neu/NS_funkenstoss_Tracer.NS_funkenstoss_Tracer",
         "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
         "decal_size": 45
       },

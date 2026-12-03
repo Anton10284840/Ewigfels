@@ -32,6 +32,7 @@ namespace EwigfelsSpellVfx
 	FName Stream(FEwigfelsVfxBuilder& V, const TCHAR* Name, float Rate, float SizeMin, float SizeMax, float LifeMin, float LifeMax, float SpeedMin, float SpeedMax,
 		float GravityZ, const FString& Color, float Radius);
 	FName Core(FEwigfelsVfxBuilder& V, const TCHAR* Name, float Size, const FString& Color);
+	FName Trail(FEwigfelsVfxBuilder& V, const TCHAR* Name, float Rate, float Width, float Life, const FString& Color);
 }
 
 namespace EwigfelsFxNeu
@@ -75,7 +76,7 @@ namespace EwigfelsFxNeu
 	}
 
 	const FString White = B::Col(FLinearColor(1.f, 1.f, 1.f, 1.f));
-	const FString Soot = B::Col(FLinearColor(0.07f, 0.06f, 0.055f, 0.55f));
+	const FString Soot = B::Col(FLinearColor(0.16f, 0.14f, 0.13f, 0.85f));
 
 	// ---------------------------------------------------------------- Funkenstoß (Scintivox): Schaden = Rot/Orange
 
@@ -118,9 +119,20 @@ namespace EwigfelsFxNeu
 			if (!V.Begin(TEXT("NS_funkenstoss"), NeuFolder)) { return false; }
 			S::StandardUser(V, Core, Glow, Spark);
 			V.UserVec3(TEXT("User.BeamEnd"), FVector3f(800.f, 0.f, 0.f));
-			Fx(V, S::Beam(V, TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f), 14.f, 0.04f), TEXT("Beam"));
-			Fx(V, S::Beam(V, TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f), 10.f, 0.04f), TEXT("Beam"));
-			Fx(V, S::Beam(V, TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f), 32.f, 0.03f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f), 6.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f), 4.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f), 14.f, 0.03f), TEXT("Beam"));
+			bOk &= V.Finish();
+		}
+		{
+			// Leuchtkopf: fliegt in 0,07 s zum Ziel (C++ bewegt ihn), zieht eine Spur – so ist der Strahl auch von hinten lesbar
+			B V;
+			if (!V.Begin(TEXT("NS_funkenstoss_Tracer"), NeuFolder)) { return false; }
+			S::StandardUser(V, Core, Glow, Spark);
+			const FName Kopf = Fx(V, S::Core(V, TEXT("Kopf"), 30.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)), TEXT("Glow"));
+			Light(V, Kopf, 4.f);
+			Fx(V, S::Trail(V, TEXT("Spur"), 900.f, 14.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 20.f, 0.9f)), TEXT("Beam"));
+			Fx(V, S::Trail(V, TEXT("Spurkern"), 900.f, 4.f, 0.1f, S::Hdr(TEXT("User.Color"), 60.f, 1.f)), TEXT("Beam"));
 			bOk &= V.Finish();
 		}
 		{

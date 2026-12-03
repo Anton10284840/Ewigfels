@@ -272,6 +272,10 @@ struct EWIGFELS_API FEwigfelsSpellVisual
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FSoftObjectPath ReleaseNiagara;
 
+	/** Leuchtkopf, der beim Strahl in ~0,07 s von der Hand zum Ziel fliegt und eine Spur zieht (vfx.tracer_niagara): macht den Strahl auch von hinten lesbar. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FSoftObjectPath TracerNiagara;
+
 	/** Brand-/Einschlagfleck am Boden (Decal-Material, vfx.decal). Leer = keiner. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FSoftObjectPath Decal;

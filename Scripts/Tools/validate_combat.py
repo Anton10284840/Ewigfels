@@ -303,7 +303,7 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     release = (s.get("anim") or {}).get("release")
     if release and release not in ("timer", "notify"):
         rep.error(where, f"anim.release '{release}' unbekannt (erlaubt: timer, notify)")
-    for k in ("niagara", "impact_niagara", "charge_niagara", "release_niagara", "decal"):
+    for k in ("niagara", "impact_niagara", "charge_niagara", "release_niagara", "tracer_niagara", "decal"):
         check_path(rep, f"{where} vfx.{k}", vfx.get(k))
     check_path(rep, where + " anim.montage", (s.get("anim") or {}).get("montage"))
 

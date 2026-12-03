@@ -247,7 +247,10 @@ namespace EwigfelsSpellVisuals
 	/** Ladephase (vfx.charge_niagara): an die Fingerspitze geheftet (Snap to Target), endet nach Seconds. Lokal. */
 	EWIGFELS_API void PlayCharge(const AActor* Caster, const FEwigfelsSpellDef& Spell, EEwigfelsCastHand Hand, float Seconds);
 
-	/** Laufende Ladephase am Wirker ausblenden (Partikel klingen aus). */
+	/** Leuchtkopf mit Spur fliegt von Start nach End (vfx.tracer_niagara). Lokal. */
+	EWIGFELS_API void PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale);
+
+	/** Laufende Ladephase am Wirker sofort entfernen. */
 	EWIGFELS_API void StopCharge(const AActor* Caster);
 
 	/** Brandfleck (vfx.decal) am Boden/an der Wand, blendet nach einigen Sekunden aus. Lokal. */

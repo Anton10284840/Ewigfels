@@ -323,6 +323,7 @@ namespace
 			Out.Visual.ImpactNiagara = ReadPath(V, TEXT("impact_niagara"));
 			Out.Visual.ChargeNiagara = ReadPath(V, TEXT("charge_niagara"));
 			Out.Visual.ReleaseNiagara = ReadPath(V, TEXT("release_niagara"));
+			Out.Visual.TracerNiagara = ReadPath(V, TEXT("tracer_niagara"));
 			Out.Visual.Decal = ReadPath(V, TEXT("decal"));
 			Out.Visual.DecalSize = FMath::Clamp(ReadFloat(V, TEXT("decal_size"), 60.f), 5.f, 2000.f);
 		}
