@@ -15,6 +15,8 @@ class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
 class UEwigfelsLockOnComponent;
 class UEwigfelsPlaceholderBody;
+class UEwigfelsHandShieldComponent;
+class UEwigfelsDodgeRollComponent;
 class UEwigfelsDialogueCameraComponent;
 class UEwigfelsAppearanceComponent;
 class UEwigfelsSpellbookComponent;
@@ -156,14 +158,14 @@ public:
 	float TargetFlickThreshold = 45.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeDistance = 520.f;
+	float DodgeDistance = 500.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeDuration = 0.32f;
+	float DodgeDuration = 0.4f;
 
 	/** Unverwundbar ab Beginn des Ausweichens (i-Frames). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeInvulnerability = 0.28f;
+	float DodgeInvulnerability = 0.32f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeAtemCost = 12.f;
@@ -197,6 +199,14 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsPlaceholderBody> PlaceholderBody;
+
+	/** Leuchtender Schild vor der Figur, aus der linken Hand (nur Optik). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsHandShieldComponent> HandShield;
+
+	/** Optik der Ausweichrolle (Montage oder Selbst-Rolle). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsDodgeRollComponent> DodgeRoll;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsAppearanceComponent> Appearance;
@@ -252,6 +262,10 @@ protected:
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_FallCatchFx();
 
+	/** Ausweichrolle für alle anderen sichtbar machen (der eigene Client spielt sie schon bei der Eingabe). */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction);
+
 	// Ereignisse aus den Komponenten
 	UFUNCTION()
 	void HandleCastStarted(FName SpellId, uint8 ChainIndex, float CastTime);
@@ -297,6 +311,7 @@ protected:
 private:
 	void ApplyDefaultLook();
 	void StartDodge(const FVector& Direction);
+	void PlayDodgeFx(const FVector& Direction);
 	void UpdateRotationMode();
 	void UpdateCamera(float DeltaSeconds);
 	void DetectExternalCamera();
@@ -325,7 +340,7 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UEwigfelsInputSetup> InputSetup;
 
-	/** Schimmernde Schild-Kuppel (NS_glockenschild), solange der Schild oben ist. Nur Optik. */
+	/** Niagara-Schild (falls die Weise einen hat), hängt am Hand-Schild. Nur Optik. */
 	UPROPERTY(Transient)
 	TObjectPtr<UNiagaraComponent> ShieldFx;
 

@@ -3,6 +3,8 @@
 #include "Character/EwigfelsCharacter.h"
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Character/EwigfelsCharacterMovementComponent.h"
+#include "Character/EwigfelsDodgeRollComponent.h"
+#include "Character/EwigfelsHandShieldComponent.h"
 #include "Character/EwigfelsInputSetup.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
@@ -89,6 +91,10 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	PlaceholderBody = CreateDefaultSubobject<UEwigfelsPlaceholderBody>(TEXT("PlaceholderBody"));
 	PlaceholderBody->SetupAttachment(RootComponent);
 	PlaceholderBody->SetLook(FLinearColor(0.035f, 0.05f, 0.11f), FLinearColor(1.f, 0.78f, 0.42f), FLinearColor(0.75f, 0.9f, 1.f), 1.f, false);
+
+	HandShield = CreateDefaultSubobject<UEwigfelsHandShieldComponent>(TEXT("HandShield"));
+	HandShield->SetupAttachment(RootComponent);
+	DodgeRoll = CreateDefaultSubobject<UEwigfelsDodgeRollComponent>(TEXT("DodgeRoll"));
 }
 
 void AEwigfelsCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -333,6 +339,7 @@ void AEwigfelsCharacter::InputDodge()
 	if (!HasAuthority())
 	{
 		StartDodge(Dir); // Vorhersage
+		PlayDodgeFx(Dir);
 	}
 	Server_Dodge(Dir);
 	NoteTutorialStep(StepDodge);
@@ -348,6 +355,29 @@ void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal D
 	Caster->RequestShield(false);
 	Combat->SetInvulnerableFor(DodgeInvulnerability);
 	StartDodge(FVector(Direction).GetSafeNormal2D());
+	Multicast_DodgeFx(Direction);
+}
+
+void AEwigfelsCharacter::Multicast_DodgeFx_Implementation(FVector_NetQuantizeNormal Direction)
+{
+	// Der eigene Client hat schon bei der Eingabe gerollt
+	if (HasAuthority() || !IsLocallyControlled())
+	{
+		PlayDodgeFx(FVector(Direction).GetSafeNormal2D());
+	}
+}
+
+void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction)
+{
+	if (GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	USceneComponent* Body = (GetMesh() && GetMesh()->GetSkeletalMeshAsset()) ? static_cast<USceneComponent*>(GetMesh()) : PlaceholderBody.Get();
+	DodgeRoll->PlayRoll(Direction, DodgeDuration, Body);
+	// Kurzer Lichtschweif am Boden
+	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation() - FVector(0.f, 0.f, 70.f), Direction.Rotation(),
+		FLinearColor(0.6f, 0.75f, 1.f), FVector(0.3f, 0.3f, 0.05f), FVector(2.5f, 0.6f, 0.05f), 0.3f, 1500.f, 300.f);
 }
 
 void AEwigfelsCharacter::StartDodge(const FVector& Direction)
@@ -361,13 +391,6 @@ void AEwigfelsCharacter::StartDodge(const FVector& Direction)
 	Force->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
 	Force->FinishVelocityParams.ClampVelocity = GetCharacterMovement()->MaxWalkSpeed;
 	GetCharacterMovement()->ApplyRootMotionSource(Force);
-
-	// Kosmetik: kurzer Lichtschweif am Boden
-	if (PlaceholderBody->IsActiveBody() || GetNetMode() != NM_DedicatedServer)
-	{
-		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation() - FVector(0.f, 0.f, 70.f), Direction.Rotation(),
-			FLinearColor(0.6f, 0.75f, 1.f), FVector(0.3f, 0.3f, 0.05f), FVector(2.5f, 0.6f, 0.05f), 0.3f, 1500.f, 300.f);
-	}
 }
 
 bool AEwigfelsCharacter::IsDodging() const
@@ -883,8 +906,8 @@ void AEwigfelsCharacter::HandleCastFailed(FName SpellId, EEwigfelsCastFailReason
 void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 {
 	const FEwigfelsSpellDef* Shield = Caster->FindSpellDef(Caster->ShieldSpell);
-	const FLinearColor Color = Shield ? Shield->Visual.Color : FLinearColor::White;
-	// Echte Kuppel (Niagara), sonst Platzhalter-Blase
+	// Schild vor der Figur, aus der linken Hand gespannt (Kategorie Schutz = blau), keine Kugel um den Körper
+	HandShield->SetShieldUp(bUp);
 	if (ShieldFx)
 	{
 		ShieldFx->Deactivate(); // Partikel klingen weich aus, Komponente räumt sich selbst weg
@@ -892,25 +915,22 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 	}
 	if (bUp && Shield && GetNetMode() != NM_DedicatedServer)
 	{
-		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAttached(GetRootComponent(), Shield->Visual.Niagara, Shield->Visual.Color,
+		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAttached(HandShield, Shield->Visual.Niagara, UEwigfelsHandShieldComponent::ProtectColor,
 			Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
-	}
-	PlaceholderBody->SetShieldVisible(bUp && !ShieldFx, Color);
-	if (bUp && Shield)
-	{
-		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Caster->GetCastOrigin(true), GetActorRotation(), Color,
-			FVector(0.1f), FVector(0.9f), 0.18f, 3000.f, 400.f);
 	}
 }
 
 void AEwigfelsCharacter::HandleParried(AActor* Attacker, FVector Location)
 {
 	const FEwigfelsSpellDef* Shield = Caster->FindSpellDef(Caster->ShieldSpell);
-	const FLinearColor Color = Shield ? Shield->Visual.Color : FLinearColor::White;
-	if (!Shield || !EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ImpactNiagara, Location, GetActorRotation(), Color, 1.f))
+	const FLinearColor Color = UEwigfelsHandShieldComponent::ProtectColor;
+	HandShield->Pulse(1.f);
+	// Aufblitzen am Schild (vorne), nicht um den ganzen Körper
+	const FVector At = HandShield->GetComponentLocation();
+	if (!Shield || !EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ImpactNiagara, At, GetActorRotation(), Color, 1.f))
 	{
-		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation(), FRotator::ZeroRotator, Color,
-			FVector(0.5f), FVector(5.f), 0.45f, 30000.f, 1200.f);
+		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), At, GetActorRotation(), FLinearColor(0.85f, 0.95f, 1.f),
+			FVector(0.05f, 0.3f, 0.3f), FVector(0.1f, 1.8f, 1.8f), 0.25f, 20000.f, 900.f);
 	}
 	if (IsLocallyControlled())
 	{
@@ -927,6 +947,10 @@ void AEwigfelsCharacter::HandleHitFeedback(float Amount, FVector Location, EEwig
 	if (Result == EEwigfelsHitResult::Hit || Result == EEwigfelsHitResult::Blocked || Result == EEwigfelsHitResult::Killed)
 	{
 		PlaceholderBody->PlayHit();
+	}
+	if (Result == EEwigfelsHitResult::Blocked)
+	{
+		HandShield->Pulse(0.45f);
 	}
 	if (IsLocallyControlled() && Result == EEwigfelsHitResult::Ignored && Amount <= 0.f && IsDodging())
 	{
