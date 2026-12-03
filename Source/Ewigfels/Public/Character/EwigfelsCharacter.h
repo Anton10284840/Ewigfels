@@ -245,6 +245,8 @@ protected:
 	void InputSpell2() { CastSlot(2); }
 	void InputSpell3() { CastSlot(3); }
 	void InputSpell4() { CastSlot(4); }
+	void InputSpell5() { CastSlot(5); }
+	void InputSpell6() { CastSlot(6); }
 	void InputSet1() { SelectSet(0); }
 	void InputSet2() { SelectSet(1); }
 	void InputSet3() { SelectSet(2); }

@@ -77,6 +77,7 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Kampf Teil 2: 4 Zauber-Sets × 4 Plätze statt Zauberrad (1–4, F1–F4/Mausrad, Controller RB + Y/B/A/X, Steuerkreuz = Set), Raute mit Abklingring, Zauberbuch mit Set-Reitern, Zielwechsel per Maus-/Stick-Ruck, Hilfe auf H | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Magic.SpellSets` geschrieben |
 | Kampf-Nachbesserung: Schild als leuchtendes Sechseck vor der Figur aus der linken Hand (Schutz = blau, Lichtfaden, Punktlicht, Aufblitzen bei Block/Parade) statt Kugel; echte Ausweichrolle (Montage je Richtung, sonst Körper rollt selbst), für alle sichtbar; Testarena als Start-Karte | ✅ | ⬜ Build | ⬜ im Spiel prüfen |
 | Kombo-Zähler (rechts, springt pro Treffer, Stufen Wirbel/Sturm/Entfesselt ab 10/25/50, bricht bei eigenem Treffer oder 3 s Pause) + Finisher-Leiste (3 Segmente am Lebens-Amulett, lädt durch Treffer/Paraden), `UEwigfelsComboComponent` server-autoritativ | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Combat.Combo` geschrieben |
+| 6 Weisen pro Set (4 × 6, PC 1–6, Controller RB + Y/B/A/X/RT/LT), Luftkombo-Bonus, Finisher „Lichtbruch“ (G / Y) | ✅ | ⬜ Build | ⬜ im Spiel prüfen |
 | Questlog/HUD/Lademenü-UI | ⬜ Phase 5 | | |
 | Format-Doku | ✅ docs/QUEST_FORMAT.md | | |
 

@@ -59,6 +59,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->Spell2       = MakeAction(S, TEXT("IA_Spell2"), EInputActionValueType::Boolean);
 	S->Spell3       = MakeAction(S, TEXT("IA_Spell3"), EInputActionValueType::Boolean);
 	S->Spell4       = MakeAction(S, TEXT("IA_Spell4"), EInputActionValueType::Boolean);
+	S->Spell5       = MakeAction(S, TEXT("IA_Spell5"), EInputActionValueType::Boolean);
+	S->Spell6       = MakeAction(S, TEXT("IA_Spell6"), EInputActionValueType::Boolean);
 	S->Set1         = MakeAction(S, TEXT("IA_Set1"), EInputActionValueType::Boolean);
 	S->Set2         = MakeAction(S, TEXT("IA_Set2"), EInputActionValueType::Boolean);
 	S->Set3         = MakeAction(S, TEXT("IA_Set3"), EInputActionValueType::Boolean);
@@ -70,6 +72,7 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->SwitchTarget = MakeAction(S, TEXT("IA_SwitchTarget"), EInputActionValueType::Axis1D);
 	S->Interact     = MakeAction(S, TEXT("IA_Interact"), EInputActionValueType::Boolean);
 	S->ToggleHelp   = MakeAction(S, TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);
+	S->Finisher     = MakeAction(S, TEXT("IA_Finisher"), EInputActionValueType::Boolean);
 
 	// Bewegen / Kamera
 	MapWasd(C, S->Move);
@@ -95,6 +98,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->Spell2, EKeys::Two);
 	C->MapKey(S->Spell3, EKeys::Three);
 	C->MapKey(S->Spell4, EKeys::Four);
+	C->MapKey(S->Spell5, EKeys::Five);
+	C->MapKey(S->Spell6, EKeys::Six);
 	// Sets: F1–F4, Mausrad, Steuerkreuz im Uhrzeigersinn (oben = Set 1)
 	C->MapKey(S->Set1, EKeys::F1);
 	C->MapKey(S->Set2, EKeys::F2);
@@ -112,6 +117,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->LayerContext->MapKey(S->Spell2, EKeys::Gamepad_FaceButton_Right);
 	S->LayerContext->MapKey(S->Spell3, EKeys::Gamepad_FaceButton_Bottom);
 	S->LayerContext->MapKey(S->Spell4, EKeys::Gamepad_FaceButton_Left);
+	S->LayerContext->MapKey(S->Spell5, EKeys::Gamepad_RightTrigger);
+	S->LayerContext->MapKey(S->Spell6, EKeys::Gamepad_LeftTrigger);
 	C->MapKey(S->Spellbook, EKeys::B);
 	C->MapKey(S->Spellbook, EKeys::Gamepad_Special_Right);
 
@@ -124,6 +131,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->Interact, EKeys::E);
 	C->MapKey(S->Interact, EKeys::Gamepad_FaceButton_Left);
 	C->MapKey(S->ToggleHelp, EKeys::H); // F1–F4 = Sets
+	C->MapKey(S->Finisher, EKeys::G);
+	C->MapKey(S->Finisher, EKeys::Gamepad_FaceButton_Top); // RB+Y = Weise 1 (Ebene hat Vorrang)
 
 	// Zusammenspiel mit dem Game Animation Sample (IMC_Sandbox, niedrigere Priorität):
 	// Bewegung/Kamera/Springen/Sprinten durchreichen, damit dessen Blueprint die Figur weiter bewegt.

@@ -1,7 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 //
 // Kampf-Basis: unblockbare Angriffe (rotes Warnsymbol) gehen am Schild vorbei, Daten der Gegnerangriffe,
-// Zauber-Sets (4 × 4) in fester Form, Kombo-Zähler + Finisher-Leiste.
+// Zauber-Sets (4 × 6) in fester Form, Kombo-Zähler + Finisher-Leiste.
 
 #include "Misc/AutomationTest.h"
 #include "Combat/EwigfelsCombatComponent.h"
@@ -122,15 +122,15 @@ bool FEwigfelsSpellSetsTest::RunTest(const FString& Parameters)
 	const FName Basic(TEXT("funkenstoss")), Shield(TEXT("glockenschild"));
 	const int32 Full = 2 + UCaster::SetCount * UCaster::SlotsPerSet;
 
-	// Alte 6er-Belegung (Schild mitten drin) → Basis, Schild, 6 Weisen in Set 1 und 2, Rest leer
-	const TArray<FName> Old = { Basic, TEXT("a"), Shield, TEXT("b"), TEXT("c"), TEXT("d"), TEXT("e"), TEXT("f") };
+	// Alte Belegung mit 7 Weisen (Schild mitten drin) → Basis, Schild, 6 Weisen in Set 1, 1 in Set 2, Rest leer
+	const TArray<FName> Old = { Basic, TEXT("a"), Shield, TEXT("b"), TEXT("c"), TEXT("d"), TEXT("e"), TEXT("f"), TEXT("g") };
 	const TArray<FName> N = UCaster::NormalizeSetLoadout(Old, Basic, Shield);
 	TestEqual(TEXT("feste Länge"), N.Num(), Full);
 	TestEqual(TEXT("Basis vorn"), N[0], Basic);
 	TestEqual(TEXT("Schild an 2. Stelle"), N[1], Shield);
 	TestEqual(TEXT("Set 1 Platz 1"), N[2], FName(TEXT("a")));
-	TestEqual(TEXT("Set 2 Platz 1 = 5. Weise"), N[6], FName(TEXT("e")));
-	TestTrue(TEXT("Set 3 leer"), N[10].IsNone());
+	TestEqual(TEXT("Set 2 Platz 1 = 7. Weise"), N[8], FName(TEXT("g")));
+	TestTrue(TEXT("Set 3 leer"), N[14].IsNone());
 
 	// Leere Plätze in der Mitte bleiben leer (Positionen stimmen), Überlänge wird abgeschnitten
 	TArray<FName> Gaps = { Basic, Shield, NAME_None, TEXT("x") };

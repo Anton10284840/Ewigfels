@@ -87,9 +87,10 @@ namespace
 			case A::Sets:         return { TEXT("Steuerkreuz"), Pill, 1 };
 			case A::Switch:       return { TEXT("LB / R-Stick"), Pill, 1 };
 			case A::LockOn:       return { TEXT("R3"), Pill, 0 };
-			case A::QuickSlots:   return { TEXT("RB + Y B A X"), Pill, 1 };
+			case A::QuickSlots:   return { TEXT("RB + Y B A X RT LT"), Pill, 1 };
 			case A::Cards:        return { TEXT("Steuerkreuz"), Pill, 1 };
 			case A::Help:         return { TEXT("View"), Pill, 1 };
+			case A::Finisher:     return { TEXT("Y"), PadYellow, 0 };
 			case A::Book:         return { TEXT("Menü"), Pill, 1 };
 			case A::Confirm:      return { TEXT("A"), PadGreen, 0 };
 			case A::Back:         return { TEXT("B"), PadRed, 0 };
@@ -105,12 +106,13 @@ namespace
 		case A::Interact:     return { TEXT("E"), HudSoft, 2 };
 		case A::Cast:         return { TEXT("L-Maus"), HudSoft, 2 };
 		case A::Shield:       return { TEXT("R-Maus"), HudSoft, 2 };
-		case A::SpellLayer:   return { TEXT("1–4"), HudSoft, 2 };
+		case A::SpellLayer:   return { TEXT("1–6"), HudSoft, 2 };
 		case A::Sets:         return { TEXT("F1–F4 / Mausrad"), HudSoft, 2 };
 		case A::Switch:       return { TEXT("Maus ruckartig"), HudSoft, 2 };
 		case A::LockOn:       return { TEXT("Tab"), HudSoft, 2 };
-		case A::QuickSlots:   return { TEXT("1–4"), HudSoft, 2 };
+		case A::QuickSlots:   return { TEXT("1–6"), HudSoft, 2 };
 		case A::Help:         return { TEXT("H"), HudSoft, 2 };
+		case A::Finisher:     return { TEXT("G"), HudSoft, 2 };
 		case A::Book:         return { TEXT("B"), HudSoft, 2 };
 		case A::Confirm:      return { TEXT("Klick"), HudSoft, 2 };
 		case A::Back:         return { TEXT("Esc"), HudSoft, 2 };
@@ -980,11 +982,12 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		{ EAction::Dodge,        LOCTEXT("HDodge", "Ausweichen") },
 		{ EAction::Cast,         LOCTEXT("HCast", "Funkenstoß") },
 		{ EAction::Shield,       LOCTEXT("HShield", "Schild (kurz vor Treffer = Konter)") },
-		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Weise 1–4 wirken") },
+		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Weise 1–6 wirken") },
 		{ EAction::Sets,         LOCTEXT("HSets", "Zauber-Set wechseln") },
 		{ EAction::Book,         LOCTEXT("HBook", "Zauberbuch: 4 Sets belegen") },
 		{ EAction::LockOn,       LOCTEXT("HLock", "Ziel aufschalten") },
 		{ EAction::Switch,       LOCTEXT("HSwitch", "Ziel wechseln") },
+		{ EAction::Finisher,     LOCTEXT("HFinisher", "Finisher (Leiste voll)") },
 		{ EAction::Interact,     LOCTEXT("HTalk", "Sprechen") },
 		{ EAction::Help,         LOCTEXT("HHide", "Hilfe aus") },
 	};
@@ -1098,7 +1101,7 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 		Glyph(EAction::Browse, bPad, CX + TabsW * 0.5f + S(20.f), TabY + TabH * 0.5f, GHT);
 	}
 
-	// Darunter: die 4 Plätze des bearbeiteten Sets
+	// Darunter: die 6 Plätze des bearbeiteten Sets
 	const int32 Count = UEwigfelsSpellCasterComponent::SlotsPerSet;
 	const float SR = S(40.f);
 	const float SGap = S(44.f);

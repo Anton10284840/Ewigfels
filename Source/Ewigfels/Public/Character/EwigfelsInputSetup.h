@@ -41,6 +41,8 @@ public:
 	UPROPERTY() TObjectPtr<UInputAction> Spell2;
 	UPROPERTY() TObjectPtr<UInputAction> Spell3;
 	UPROPERTY() TObjectPtr<UInputAction> Spell4;
+	UPROPERTY() TObjectPtr<UInputAction> Spell5;
+	UPROPERTY() TObjectPtr<UInputAction> Spell6;
 	/** Set direkt wählen (F1–F4, Steuerkreuz). */
 	UPROPERTY() TObjectPtr<UInputAction> Set1;
 	UPROPERTY() TObjectPtr<UInputAction> Set2;
@@ -58,6 +60,7 @@ public:
 	UPROPERTY() TObjectPtr<UInputAction> SwitchTarget;
 	UPROPERTY() TObjectPtr<UInputAction> Interact;
 	UPROPERTY() TObjectPtr<UInputAction> ToggleHelp;
+	UPROPERTY() TObjectPtr<UInputAction> Finisher;
 	/** Ohne Bindung: schluckt Tasten, die im Game Animation Sample sonst Unsinn auslösen. */
 	UPROPERTY() TObjectPtr<UInputAction> Swallow;
 

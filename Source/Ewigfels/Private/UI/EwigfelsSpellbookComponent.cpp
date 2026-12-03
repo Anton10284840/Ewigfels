@@ -80,8 +80,8 @@ void UEwigfelsSpellbookComponent::CreateActions()
 	MapAll(C, ActSwallow, { EKeys::Gamepad_RightTrigger, EKeys::Gamepad_LeftTrigger, EKeys::Gamepad_FaceButton_Left,
 		EKeys::Gamepad_FaceButton_Top, EKeys::Gamepad_LeftThumbstick, EKeys::Gamepad_RightThumbstick, EKeys::Gamepad_Left2D,
 		EKeys::Gamepad_Right2D, EKeys::Mouse2D, EKeys::MiddleMouseButton, EKeys::MouseWheelAxis, EKeys::C,
-		EKeys::F, EKeys::Tab, EKeys::LeftShift, EKeys::LeftAlt, EKeys::H, EKeys::Five, EKeys::Six });
-	const FKey Numbers[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four };
+		EKeys::F, EKeys::Tab, EKeys::LeftShift, EKeys::LeftAlt, EKeys::H });
+	const FKey Numbers[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six };
 	static_assert(static_cast<int32>(UE_ARRAY_COUNT(Numbers)) == UEwigfelsSpellCasterComponent::SlotsPerSet, "eine Zahl pro Platz");
 	for (int32 i = 0; i < UEwigfelsSpellCasterComponent::SlotsPerSet; ++i)
 	{

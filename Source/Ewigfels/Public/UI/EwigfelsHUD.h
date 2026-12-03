@@ -35,7 +35,7 @@ public:
 	/** Aktionen, für die ein Tasten-Symbol gezeichnet wird. */
 	enum class EAction : uint8
 	{
-		Move, Sprint, Jump, Dodge, Cast, Shield, SpellLayer, Sets, QuickSlots, LockOn, Switch, Interact, Help,
+		Move, Sprint, Jump, Dodge, Cast, Shield, SpellLayer, Sets, QuickSlots, LockOn, Switch, Interact, Help, Finisher,
 		Book, Confirm, Back, Browse, Cards
 	};
 
