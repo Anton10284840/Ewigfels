@@ -58,3 +58,32 @@ endlocal
 ```
   – Prüfung: Datei existiert, `git diff --stat` zeigt nur diese neue Datei.
 - [x] 7. 🧠 Claude (Remote Control) – Prüfen, dass `-game` in der Test-Arena startet (sonst Kartenpfad als erstes Argument nach der .uproject ergänzen). Desktop-Verknüpfung „Nocturna spielen“ auf `Scripts\Tools\Spiel-Starten.cmd` anlegen (Symbol: Ewigfels-Icon oder UnrealEditor.exe), einmal starten und wieder schließen.
+
+## Runde 4: Funkenstoß weniger grell, klarer, futuristischer (Nutzer: Blitz viel zu hell, Helligkeit wie im Genre-Vorbild)
+- [ ] 8. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – in `Funkenstoss()` die 20 Textstellen nach Tabelle A ersetzen (jede kommt genau einmal vor; nur Zahlen ändern sich). – Prüfung: `git diff --stat` zeigt nur diese Datei, 20 geänderte Zeilen.
+- [ ] 9. `Source/EwigfelsEditor/Private/EwigfelsFxMaterials.cpp` – weißer Kern schwächer: `lum * core * 0.6` ersetzen durch `lum * core * 0.3` und `lum * core * 0.7` ersetzen durch `lum * core * 0.35`. – Prüfung: `git diff` zeigt genau 2 geänderte Zeilen.
+- [ ] 10. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu funkenstoss materialien`, Tests, Bildertest, kurz beschreiben (Helligkeit, Rune gut lesbar?).
+
+### Tabelle A (alter Text → neuer Text)
+| alt | neu |
+|---|---|
+| `S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f), 28.f)` | `S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f), 28.f)` |
+| `TEXT("Kern"), 12.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Kern"), 10.f, S::Hdr(TEXT("User.Color"), 18.f, 1.f)` |
+| `TEXT("Halo"), 50.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)` | `TEXT("Halo"), 40.f, S::Hdr(TEXT("User.GlowColor"), 3.f, 0.5f)` |
+| `Light(V, Halo, 6.f);` | `Light(V, Halo, 4.f);` |
+| `TEXT("Rune"), 32.f, S::Hdr(TEXT("User.GlowColor"), 10.f, 0.9f)` | `TEXT("Rune"), 40.f, S::Hdr(TEXT("User.GlowColor"), 8.f, 1.f)` |
+| `TEXT("Blitz"), 70.f, 0.08f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Blitz"), 40.f, 0.06f, S::Hdr(TEXT("User.Color"), 14.f, 1.f)` |
+| `Light(V, Blitz, 10.f);` | `Light(V, Blitz, 5.f);` |
+| `TEXT("Rune"), 70.f, 0.18f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` | `TEXT("Rune"), 80.f, 0.22f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)` |
+| `S::Hdr(TEXT("User.SparkColor"), 25.f, 1.f)), TEXT("Streak"));` | `S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)), TEXT("Streak"));` |
+| `TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f)` | `TEXT("Saum"), 14, 26.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.6f)` |
+| `TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f)` | `TEXT("Kern"), 20, 5.f, 0.16f, S::Hdr(TEXT("User.Color"), 30.f, 1.f)` |
+| `TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f)` | `TEXT("Aeste"), 12, 2.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 20.f, 1.f)` |
+| `TEXT("Kopf"), 30.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Kopf"), 20.f, S::Hdr(TEXT("User.Color"), 16.f, 1.f)` |
+| `TEXT("Spur"), 900.f, 14.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 20.f, 0.9f)` | `TEXT("Spur"), 900.f, 12.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 9.f, 0.8f)` |
+| `TEXT("Spurkern"), 900.f, 4.f, 0.1f, S::Hdr(TEXT("User.Color"), 60.f, 1.f)` | `TEXT("Spurkern"), 900.f, 3.f, 0.1f, S::Hdr(TEXT("User.Color"), 24.f, 1.f)` |
+| `TEXT("Blitz"), 240.f, 0.1f, S::Hdr(TEXT("User.Color"), 35.f, 1.f)` | `TEXT("Blitz"), 120.f, 0.08f, S::Hdr(TEXT("User.Color"), 12.f, 1.f)` |
+| `Light(V, Blitz, 6.f);` | `Light(V, Blitz, 4.f);` |
+| `TEXT("Ring"), 180.f, 0.25f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` | `TEXT("Ring"), 200.f, 0.35f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)` |
+| `S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f)), TEXT("Streak"));` | `S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f)), TEXT("Streak"));` |
+| `TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)` | `TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f)` |
