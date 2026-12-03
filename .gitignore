@@ -56,6 +56,8 @@ compile_commands.json
 !/Content/Data/**/*.csv
 !/Content/Data/**/*.sud
 !/Content/Localization/**/*.po
+!/Content/Localization/**/*.manifest
+!/Content/Localization/**/*.archive
 
 # --- Concept Art / Rohdaten: nur Doku + Workflows ins Repo ---
 /art/**

@@ -74,6 +74,7 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Mehrspieler-Vorbereitung (server-autoritativ, repliziert, GDD E11) | ✅ | ⬜ | ⬜ PIE mit 2 Spielern |
 | Prüfskript Weisen/Status/Gegner (`Scripts/Tools/validate_combat.py`, Format docs/SPELL_FORMAT.md) | ✅ | ✅ | ✅ 7 Selbsttests (Cloud) |
 | Kampf-Basis Teil 1: Schild und Ausweichen brechen jede Weise ab (Animation Canceling), Warnsymbol über dem Kopf (orange blockbar / rot ausweichen), unblockbare Gegnerangriffe, Warn-Zeitlupe bei 2+ Angriffen (nur Einzelspiel) | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Combat.Unblockable` geschrieben |
+| Sprachen DE + EN: ein Schalter für UI/SUDS/JSON, Polyglot-JSON-Texte, Lokalisierungs-Pipeline, `lokalisierung.py` (Prüfen + Übersetzen mit lokaler KI), Glossar (docs/LOCALIZATION.md) | ✅ | ⬜ Build · ⬜ Übersetzung nach Runen-Umbau | ⬜ Automation-Test geschrieben |
 | Questlog/HUD/Lademenü-UI | ⬜ Phase 5 | | |
 | Format-Doku | ✅ docs/QUEST_FORMAT.md | | |
 
