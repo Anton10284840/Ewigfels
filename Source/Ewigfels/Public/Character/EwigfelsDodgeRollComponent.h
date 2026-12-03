@@ -44,10 +44,10 @@ public:
 
 	/** Selbst-Rolle: wie tief der Körper zur Mitte der Rolle absinkt (cm), wie stark er sich zusammenzieht (0–1). */
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
-	float Sink = 32.f;
+	float Sink = 0.f; // 03.12.: 32 ließ die Figur in den Boden rutschen
 
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
-	float Tuck = 0.4f;
+	float Tuck = 0.45f;
 
 private:
 	void RestoreBody();
