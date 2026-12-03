@@ -6,6 +6,7 @@
 #include "Character/EwigfelsCharacter.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Combat/EwigfelsComboComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
@@ -375,6 +376,8 @@ void AEwigfelsHUD::DrawHUD()
 	DrawThreatWarning(Player);
 	DrawCrosshair(Player);
 	DrawVitals(Player);
+	DrawFinisherMeter(Player);
+	DrawCombo(Player);
 	DrawSpellCluster(Player);
 	DrawInteractPrompt(Player);
 	DrawHelp(Player);
@@ -698,6 +701,93 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 			Glow(P, 0.f, S(22.f), bRed ? FLinearColor(1.f, 0.15f, 0.12f) : FLinearColor(1.f, 0.6f, 0.2f), 0.6f + 0.4f * FMath::Sin(Now() * 14.f));
 			TextC(TEXT("!"), P.X, P.Y, bRed ? FLinearColor(1.f, 0.6f, 0.55f) : FLinearColor(1.f, 0.85f, 0.4f), Large(), 1.2f);
 		}
+	}
+}
+
+// --- Kombo + Finisher ----------------------------------------------------
+
+void AEwigfelsHUD::DrawCombo(AEwigfelsCharacter* Player)
+{
+	const UEwigfelsComboComponent* Combo = Player->GetCombo();
+	if (!Combo)
+	{
+		return;
+	}
+	const float T = Now();
+	const float Since = T - static_cast<float>(Combo->GetLastChangeTime());
+	const int32 Count = Combo->GetComboCount();
+	const int32 Broken = Combo->GetLastBrokenCount();
+	const FVector2D C(Canvas->ClipX - S(150.f), Canvas->ClipY * 0.4f);
+
+	// Kombo vorbei: Zahl fällt kurz grau nach unten weg
+	if (Count <= 0)
+	{
+		if (Broken > 1 && Since < 0.9f)
+		{
+			const float A = 1.f - Since / 0.9f;
+			TextC(FString::FromInt(Broken), C.X, C.Y + S(60.f) * Since, WithAlpha(HudSoft, 0.6f * A), Large(), 2.2f);
+		}
+		return;
+	}
+
+	const float Mult = UEwigfelsComboComponent::GetComboMultiplier(Count);
+	// Farbe steigt mit der Stufe: Gold → Türkis → Violett → Weißglut
+	const FLinearColor Tier = Mult >= 3.f ? FLinearColor(1.f, 0.95f, 0.85f) : Mult >= 2.f ? FLinearColor(0.75f, 0.45f, 1.f)
+		: Mult >= 1.5f ? HudAqua : HudGold;
+	const float Pop = 1.f + 0.45f * FMath::Exp(-Since * 12.f);
+	// Restzeit der Kombo als schrumpfender Bogen
+	const float Left = FMath::Clamp(1.f - Since / FMath::Max(Combo->GetComboWindow(), 0.1f), 0.f, 1.f);
+
+	Glow(C, S(30.f), S(36.f) * Pop, Tier, 0.25f + 0.4f * (Pop - 1.f));
+	Ring(C, S(46.f), S(50.f), 0.f, 1.f, WithAlpha(HudNightEdge, 0.6f), WithAlpha(HudNightEdge, 0.6f));
+	Ring(C, S(46.f), S(50.f), 0.f, Left, Tier, WithAlpha(Tier, 0.6f), true);
+	TextC(FString::FromInt(Count), C.X, C.Y - S(4.f), FLinearColor::White, Large(), 2.1f * Pop);
+	TextC(LOCTEXT("ComboHits", "Treffer").ToString(), C.X, C.Y + S(30.f), WithAlpha(Tier, 0.95f), Small(), 0.95f);
+	if (Mult > 1.f)
+	{
+		const FText Rank = Mult >= 3.f ? LOCTEXT("ComboRank3", "Entfesselt") : Mult >= 2.f ? LOCTEXT("ComboRank2", "Sturm")
+			: LOCTEXT("ComboRank1", "Wirbel");
+		TextC(FString::Printf(TEXT("%s  x%s"), *Rank.ToString(), *FText::AsNumber(Mult).ToString()), C.X, C.Y - S(66.f), Tier, Medium(), 1.05f);
+		Sparkles(C, S(58.f), Tier, Mult >= 2.f ? 7 : 4, 2.1f);
+	}
+}
+
+void AEwigfelsHUD::DrawFinisherMeter(AEwigfelsCharacter* Player)
+{
+	const UEwigfelsComboComponent* Combo = Player->GetCombo();
+	if (!Combo)
+	{
+		return;
+	}
+	// Bogen oben rechts am Lebens-Amulett (gleiche Mitte wie DrawVitals)
+	const FVector2D C(S(118.f), Canvas->ClipY - S(118.f));
+	const float T = Now();
+	const int32 N = UEwigfelsComboComponent::SegmentCount;
+	const float Energy = Combo->GetFinisherEnergy();
+	const int32 Full = Combo->GetFullSegments();
+	const float Start = 0.03f, Span = 0.29f, Gap = 0.012f;
+	const float SegLen = (Span - Gap * (N - 1)) / N;
+	const FLinearColor Charge(0.95f, 0.75f, 1.f);
+	const FLinearColor Ready(1.f, 0.92f, 0.6f);
+	for (int32 I = 0; I < N; ++I)
+	{
+		const float From = Start + I * (SegLen + Gap);
+		const float Fill = FMath::Clamp(Energy / UEwigfelsComboComponent::SegmentSize - I, 0.f, 1.f);
+		Ring(C, S(82.f), S(91.f), From, From + SegLen, WithAlpha(HudNightEdge, 0.75f), WithAlpha(HudNightEdge, 0.75f));
+		if (Fill > 0.f)
+		{
+			const bool bFull = Fill >= 1.f;
+			Ring(C, S(82.f), S(91.f), From, From + SegLen * Fill, bFull ? Ready : Charge, bFull ? HudGold : WithAlpha(Charge, 0.7f), bFull);
+			if (bFull)
+			{
+				Glow(OnCircle(C, S(86.5f), From + SegLen * 0.5f), 0.f, S(16.f), Ready, 0.45f + 0.25f * FMath::Sin(T * 5.f + I));
+			}
+		}
+	}
+	if (Full >= N)
+	{
+		const FVector2D Tag = OnCircle(C, S(112.f), Start + Span * 0.5f);
+		TextC(LOCTEXT("FinisherReady", "Finisher bereit").ToString(), Tag.X + S(40.f), Tag.Y, Ready, Small(), 0.95f + 0.05f * FMath::Sin(T * 6.f));
 	}
 }
 

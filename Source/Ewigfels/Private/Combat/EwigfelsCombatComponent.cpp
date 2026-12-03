@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Combat/EwigfelsComboComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Combat/EwigfelsForcedMotionComponent.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
@@ -116,6 +117,13 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 		if (Result == EEwigfelsHitResult::Parried || Result == EEwigfelsHitResult::Ignored)
 		{
 			Multicast_HitFeedback(0.f, Info.HitLocation, Result, Info.Instigator);
+			if (Result == EEwigfelsHitResult::Parried)
+			{
+				if (UEwigfelsComboComponent* OwnCombo = Owner->FindComponentByClass<UEwigfelsComboComponent>())
+				{
+					OwnCombo->RegisterParry();
+				}
+			}
 			return Result;
 		}
 	}
@@ -148,6 +156,22 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 	{
 		Multicast_HitFeedback(Dealt, Info.HitLocation, Result, Info.Instigator);
 	}
+	// Kombo: Angreifer zählt hoch, wer ungeblockt getroffen wird, verliert seine Kombo
+	if (Info.Instigator && Info.Instigator != Owner)
+	{
+		if (UEwigfelsComboComponent* AttackerCombo = Info.Instigator->FindComponentByClass<UEwigfelsComboComponent>())
+		{
+			AttackerCombo->RegisterHit(Result, Info.bSilent);
+		}
+	}
+	if (Result != EEwigfelsHitResult::Blocked && !Info.bSilent)
+	{
+		if (UEwigfelsComboComponent* OwnCombo = Owner->FindComponentByClass<UEwigfelsComboComponent>())
+		{
+			OwnCombo->BreakCombo();
+		}
+	}
+
 	if (Result == EEwigfelsHitResult::Killed)
 	{
 		Die(Info.Instigator);

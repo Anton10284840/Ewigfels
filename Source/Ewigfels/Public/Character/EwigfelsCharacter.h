@@ -16,6 +16,7 @@ class UEwigfelsSpellCasterComponent;
 class UEwigfelsLockOnComponent;
 class UEwigfelsPlaceholderBody;
 class UEwigfelsHandShieldComponent;
+class UEwigfelsComboComponent;
 class UEwigfelsDodgeRollComponent;
 class UEwigfelsDialogueCameraComponent;
 class UEwigfelsAppearanceComponent;
@@ -57,6 +58,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsCombatComponent* GetCombat() const { return Combat; }
+	UEwigfelsComboComponent* GetCombo() const { return Combo; }
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsSpellCasterComponent* GetCaster() const { return Caster; }
@@ -199,6 +201,10 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsPlaceholderBody> PlaceholderBody;
+
+	/** Kombo-Zähler + Finisher-Leiste. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsComboComponent> Combo;
 
 	/** Leuchtender Schild vor der Figur, aus der linken Hand (nur Optik). */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")

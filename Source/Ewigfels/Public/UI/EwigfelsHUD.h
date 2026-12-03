@@ -63,6 +63,9 @@ private:
 	void DrawEnemies(AEwigfelsCharacter* Player);
 	/** Warnsymbol über dem eigenen Kopf: orange = blockbar (Schild), rot = nicht blockbar (ausweichen). */
 	void DrawThreatWarning(AEwigfelsCharacter* Player);
+	/** Kombo-Zähler rechts (springt bei jedem Treffer), Finisher-Segmente als Bogen am Lebens-Amulett. */
+	void DrawCombo(AEwigfelsCharacter* Player);
+	void DrawFinisherMeter(AEwigfelsCharacter* Player);
 	/** Kurze Zeitlupe, sobald mehrere Angriffe gleichzeitig kommen. Nur Einzelspiel. */
 	void UpdateThreatSlowMotion(int32 ThreatCount);
 	void DrawFloatingNumbers();

@@ -30,6 +30,11 @@ Schild und Ausweichen gehen immer, auch mitten im Zaubern (die Weise wird abgebr
 Der Schild ist ein blaues Licht-Sechseck vor dir, gespannt aus der linken Hand; er blitzt bei jedem Block auf, bei der Parade hell.
 Ausweichen = Rolle in Laufrichtung (ohne Richtung: zurück). Eigene Roll-Animationen: `/Game/Animations/Combat/AM_Rolle_Vor|Zurueck|Links|Rechts` – fehlen sie, rollt der Körper selbst.
 
+## Kombo und Finisher
+Rechts zählt die Kombo jeden Treffer. Wirst du ungeblockt getroffen oder triffst 3 Sekunden nichts, endet sie.
+Ab 10 / 25 / 50 Treffern steigt die Stufe (Wirbel x1,5 / Sturm x2 / Entfesselt x3) und die Finisher-Leiste lädt schneller.
+Die Leiste sind 3 Bogen-Segmente oben am Lebens-Amulett; Treffer, Siege und perfekte Paraden laden sie.
+
 ## Zauberbuch
 Ganz oben 4 Set-Reiter (wechseln: LB/RB, Q/E, F1–F4 oder anklicken), darunter die 4 Plätze des Sets,
 unten alle gelernten Weisen als große Karten (Karussell, Mausrad blättert).

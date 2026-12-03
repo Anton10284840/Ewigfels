@@ -10,6 +10,7 @@
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Combat/EwigfelsComboComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
@@ -92,6 +93,7 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	PlaceholderBody->SetupAttachment(RootComponent);
 	PlaceholderBody->SetLook(FLinearColor(0.035f, 0.05f, 0.11f), FLinearColor(1.f, 0.78f, 0.42f), FLinearColor(0.75f, 0.9f, 1.f), 1.f, false);
 
+	Combo = CreateDefaultSubobject<UEwigfelsComboComponent>(TEXT("Combo"));
 	HandShield = CreateDefaultSubobject<UEwigfelsHandShieldComponent>(TEXT("HandShield"));
 	HandShield->SetupAttachment(RootComponent);
 	DodgeRoll = CreateDefaultSubobject<UEwigfelsDodgeRollComponent>(TEXT("DodgeRoll"));

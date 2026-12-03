@@ -1,10 +1,11 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 //
 // Kampf-Basis: unblockbare Angriffe (rotes Warnsymbol) gehen am Schild vorbei, Daten der Gegnerangriffe,
-// Zauber-Sets (4 × 4) in fester Form.
+// Zauber-Sets (4 × 4) in fester Form, Kombo-Zähler + Finisher-Leiste.
 
 #include "Misc/AutomationTest.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Combat/EwigfelsComboComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
@@ -152,6 +153,62 @@ bool FEwigfelsSpellSetsTest::RunTest(const FString& Parameters)
 			TestFalse(*FString::Printf(TEXT("Startplatz %d belegt"), i - 1), Start[i].IsNone());
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsComboTest, "Ewigfels.Combat.Combo",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsComboTest::RunTest(const FString& Parameters)
+{
+	FBasisTestGame Game;
+	UEwigfelsCombatComponent* Player = Game.SpawnFighter(EEwigfelsTeam::Player);
+	UEwigfelsCombatComponent* Enemy = Game.SpawnFighter(EEwigfelsTeam::Enemy);
+	if (!TestNotNull(TEXT("Spieler"), Player) || !TestNotNull(TEXT("Gegner"), Enemy))
+	{
+		return false;
+	}
+	Enemy->SetMaxHealth(10000.f, true);
+	UEwigfelsComboComponent* Combo = NewObject<UEwigfelsComboComponent>(Player->GetOwner(), TEXT("Combo"));
+	Combo->RegisterComponent();
+	Player->GetOwner()->AddInstanceComponent(Combo);
+
+	FEwigfelsDamageInfo Hit;
+	Hit.Amount = 5.f;
+	Hit.Instigator = Player->GetOwner();
+	for (int32 I = 0; I < 12; ++I)
+	{
+		Enemy->ApplyDamage(Hit);
+	}
+	TestEqual(TEXT("12 Treffer gezählt"), Combo->GetComboCount(), 12);
+	// 9 × 5 bei Faktor 1, ab dem 10. Treffer × 1.5
+	TestEqual(TEXT("Finisher-Ladung"), Combo->GetFinisherEnergy(), 9 * 5.f + 3 * 7.5f);
+	TestEqual(TEXT("Stufe ab 10"), UEwigfelsComboComponent::GetComboMultiplier(12), 1.5f);
+
+	// Stiller Dauerschaden zählt nicht
+	FEwigfelsDamageInfo Dot = Hit;
+	Dot.bSilent = true;
+	Enemy->ApplyDamage(Dot);
+	TestEqual(TEXT("Dauerschaden zählt nicht"), Combo->GetComboCount(), 12);
+
+	// Selbst getroffen → Kombo weg, Ladung bleibt
+	FEwigfelsDamageInfo Ouch;
+	Ouch.Amount = 1.f;
+	Ouch.Instigator = Enemy->GetOwner();
+	Player->ApplyDamage(Ouch);
+	TestEqual(TEXT("Kombo gebrochen"), Combo->GetComboCount(), 0);
+	TestEqual(TEXT("zuletzt 12"), Combo->GetLastBrokenCount(), 12);
+	TestTrue(TEXT("Ladung bleibt"), Combo->GetFinisherEnergy() > 60.f);
+
+	// Segmente: voll laden, eins verbrauchen
+	for (int32 I = 0; I < 200; ++I)
+	{
+		Enemy->ApplyDamage(Hit);
+	}
+	TestEqual(TEXT("Leiste gedeckelt"), Combo->GetFinisherEnergy(), UEwigfelsComboComponent::SegmentCount * UEwigfelsComboComponent::SegmentSize);
+	TestTrue(TEXT("Segment verbraucht"), Combo->TrySpendSegments(1));
+	TestEqual(TEXT("2 Segmente übrig"), Combo->GetFullSegments(), 2);
+	TestFalse(TEXT("nicht genug für 3"), Combo->TrySpendSegments(3));
 	return true;
 }
 
