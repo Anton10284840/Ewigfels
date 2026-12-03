@@ -239,7 +239,22 @@ namespace EwigfelsSpellVisuals
 
 	/** Strahl-Weise: Niagara (vfx.niagara mit User.BeamEnd) oder prozeduraler Blitz, dazu Mündungs- und Einschlagsblitz. Lokal. */
 	EWIGFELS_API void PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, const FVector& Normal,
-		bool bHitTarget, uint8 ChainIndex);
+		bool bHitTarget, uint8 ChainIndex, const AActor* Caster = nullptr);
+
+	/** Finger-Socket der Hand (index_03_r/_l, sonst hand_r/_l; Platzhalter: Tag CastOriginR/L). false = nur Wurzel-Komponente. */
+	EWIGFELS_API bool FindHandSocket(const AActor* Caster, EEwigfelsCastHand Hand, USceneComponent*& OutComp, FName& OutSocket);
+
+	/** Ladephase (vfx.charge_niagara): an die Fingerspitze geheftet (Snap to Target), endet nach Seconds. Lokal. */
+	EWIGFELS_API void PlayCharge(const AActor* Caster, const FEwigfelsSpellDef& Spell, EEwigfelsCastHand Hand, float Seconds);
+
+	/** Leuchtkopf mit Spur fliegt von Start nach End (vfx.tracer_niagara). Lokal. */
+	EWIGFELS_API void PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale);
+
+	/** Laufende Ladephase am Wirker sofort entfernen. */
+	EWIGFELS_API void StopCharge(const AActor* Caster);
+
+	/** Brandfleck (vfx.decal) am Boden/an der Wand, blendet nach einigen Sekunden aus. Lokal. */
+	EWIGFELS_API void SpawnScorch(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, const FVector& Normal, float SizeMul = 1.f);
 
 	/** Schwerer Aufprall am Boden (Schmettern, Wurf): Druckring, Staub-/Funkenregen, Licht. Lokal. */
 	EWIGFELS_API void PlayLandImpact(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, bool bBig);

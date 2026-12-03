@@ -91,7 +91,37 @@ void UEwigfelsSpellCasterComponent::BeginPlay()
 	{
 		Combat->DamageInterceptor.BindUObject(this, &UEwigfelsSpellCasterComponent::InterceptDamage);
 	}
+	OnCastStarted.AddDynamic(this, &UEwigfelsSpellCasterComponent::HandleOwnCastStarted);
 	OnAtemChanged.Broadcast(Atem, MaxAtem);
+}
+
+void UEwigfelsSpellCasterComponent::HandleOwnCastStarted(FName SpellId, uint8 ChainIndex, float CastTime)
+{
+	if (const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId))
+	{
+		EwigfelsSpellVisuals::PlayCharge(GetOwner(), *Spell, Spell->bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right, CastTime);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::HandleReleaseNotify(EEwigfelsCastHand Hand)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || PendingSpell.IsNone() || !GetWorld()->GetTimerManager().IsTimerActive(ReleaseTimer))
+	{
+		return;
+	}
+	const FEwigfelsSpellDef* Spell = FindSpellDef(PendingSpell);
+	if (!Spell || !Spell->Visual.bReleaseOnNotify)
+	{
+		return;
+	}
+	GetWorld()->GetTimerManager().ClearTimer(ReleaseTimer);
+	// Erholung zählt ab dem echten Auslösen (cast_time war nur die Obergrenze)
+	const float Speed = GetCombat() ? GetCombat()->GetActionSpeedMultiplier() : 1.f;
+	const float T = Now();
+	CastState.ReleaseTime = T;
+	CastState.BusyUntil = T + Spell->Recovery / Speed;
+	PendingHand = Hand;
+	ReleaseSpell(PendingSpell, CastState.ChainIndex);
 }
 
 void UEwigfelsSpellCasterComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -147,6 +177,11 @@ bool UEwigfelsSpellCasterComponent::IsLocallyControlledOwner() const
 
 FVector UEwigfelsSpellCasterComponent::GetCastOrigin(bool bTwoHanded) const
 {
+	return GetCastOriginForHand(bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right);
+}
+
+FVector UEwigfelsSpellCasterComponent::GetCastOriginForHand(EEwigfelsCastHand Hand) const
+{
 	const AActor* Owner = GetOwner();
 	if (!Owner)
 	{
@@ -159,21 +194,27 @@ FVector UEwigfelsSpellCasterComponent::GetCastOrigin(bool bTwoHanded) const
 		{
 			const FName Right = Mesh->DoesSocketExist(FingerRight) ? FingerRight : HandRight;
 			const FName Left = Mesh->DoesSocketExist(FingerLeft) ? FingerLeft : HandLeft;
-			if (Mesh->DoesSocketExist(Right))
+			const bool bR = Mesh->DoesSocketExist(Right);
+			const bool bL = Mesh->DoesSocketExist(Left);
+			if (Hand == EEwigfelsCastHand::Both && bR && bL)
 			{
-				const FVector R = Mesh->GetSocketLocation(Right);
-				if (bTwoHanded && Mesh->DoesSocketExist(Left))
-				{
-					return (R + Mesh->GetSocketLocation(Left)) * 0.5f;
-				}
-				return R;
+				return (Mesh->GetSocketLocation(Right) + Mesh->GetSocketLocation(Left)) * 0.5f;
+			}
+			if (Hand == EEwigfelsCastHand::Left && bL)
+			{
+				return Mesh->GetSocketLocation(Left);
+			}
+			if (bR)
+			{
+				return Mesh->GetSocketLocation(Right);
 			}
 		}
 	}
-	// Platzhalter-Körper: Komponenten mit Tag "CastOriginR" / "CastOriginL"
-	const FName Tag = bTwoHanded ? FName(TEXT("CastOriginBoth")) : FName(TEXT("CastOriginR"));
+	// Platzhalter-Körper: Komponenten mit Tag "CastOriginR" / "CastOriginL" / "CastOriginBoth"
+	const FName Tag = Hand == EEwigfelsCastHand::Both ? FName(TEXT("CastOriginBoth"))
+		: (Hand == EEwigfelsCastHand::Left ? FName(TEXT("CastOriginL")) : FName(TEXT("CastOriginR")));
 	TArray<UActorComponent*> Tagged = Owner->GetComponentsByTag(USceneComponent::StaticClass(), Tag);
-	if (Tagged.Num() == 0 && bTwoHanded)
+	if (Tagged.Num() == 0 && Hand != EEwigfelsCastHand::Right)
 	{
 		Tagged = Owner->GetComponentsByTag(USceneComponent::StaticClass(), TEXT("CastOriginR"));
 	}
@@ -450,6 +491,7 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName S
 		AimPoint = Origin + (AimPoint - Origin).GetSafeNormal() * MaxAimDistance;
 	}
 	PendingSpell = SpellId;
+	PendingHand = Spell->bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right;
 	PendingAimPoint = AimPoint;
 	PendingTarget = Target;
 
@@ -493,7 +535,7 @@ void UEwigfelsSpellCasterComponent::ReleaseSpell(FName SpellId, uint8 ChainIndex
 	}
 	PendingSpell = NAME_None;
 
-	const FVector Origin = GetCastOrigin(Spell->bTwoHanded);
+	const FVector Origin = GetCastOriginForHand(PendingHand);
 	// Zielt das Lock-On-Ziel noch? Dann darauf (Brusthöhe), sonst auf den Zielpunkt
 	FVector AimPoint = PendingAimPoint;
 	if (const AActor* Target = PendingTarget.Get())
@@ -870,7 +912,7 @@ void UEwigfelsSpellCasterComponent::Multicast_BeamFired_Implementation(FName Spe
 		// Start lokal an den Fingern neu bestimmen: auf Clients steht die Hand minimal anders als auf dem Server
 		const FVector LocalStart = GetOwner() ? GetCastOrigin(Spell->bTwoHanded) : FVector(Start);
 		const FVector From = FVector::DistSquared(LocalStart, Start) < FMath::Square(80.f) ? LocalStart : FVector(Start);
-		EwigfelsSpellVisuals::PlayBeam(GetWorld(), *Spell, From, End, Normal, bHitTarget, ChainIndex);
+		EwigfelsSpellVisuals::PlayBeam(GetWorld(), *Spell, From, End, Normal, bHitTarget, ChainIndex, GetOwner());
 		OnBeamFired.Broadcast(SpellId, From, End, bHitTarget, ChainIndex);
 	}
 }
@@ -882,6 +924,12 @@ void UEwigfelsSpellCasterComponent::OnRep_CastState()
 		bHasPrediction = false;
 		return;
 	}
+	// Gleiche Wirkung, nur ReleaseTime/BusyUntil geändert (Auslösen per Notify): nicht neu ausholen
+	if (CastState.Serial == LastRepSerial)
+	{
+		return;
+	}
+	LastRepSerial = CastState.Serial;
 	if (bHasPrediction && IsLocallyControlledOwner())
 	{
 		bHasPrediction = false;
