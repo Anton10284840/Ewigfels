@@ -532,19 +532,23 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 	const float T = Now();
 	const float Layer = FMath::SmoothStep(0.f, 1.f, LayerBlend);
 
-	// Zauber-Raute unten rechts: Platz 1 oben, 2 rechts, 3 unten, 4 links (wie Y/B/A/X und Steuerkreuz)
-	const FVector2D C(Canvas->ClipX - S(150.f), Canvas->ClipY - S(150.f));
-	const float D = S(62.f) + S(6.f) * Layer;
-	const float R = S(32.f) + S(4.f) * Layer;
-	const FVector2D Dirs[] = { FVector2D(0.f, -1.f), FVector2D(1.f, 0.f), FVector2D(0.f, 1.f), FVector2D(-1.f, 0.f) };
-	const TCHAR* PadLabels[] = { TEXT("Y"), TEXT("B"), TEXT("A"), TEXT("X") };
-	const FLinearColor PadColors[] = { FLinearColor(1.f, 0.85f, 0.3f), FLinearColor(1.f, 0.35f, 0.35f), FLinearColor(0.35f, 0.9f, 0.4f), FLinearColor(0.35f, 0.6f, 1.f) };
+	// Zauber-Raute unten rechts: Platz 1 oben, 2 rechts, 3 unten, 4 links (wie Y/B/A/X), 5 und 6 an den oberen Ecken
+	// (wie RT/LT, die beim Halten von RB ebenfalls zaubern)
+	const FVector2D C(Canvas->ClipX - S(160.f), Canvas->ClipY - S(150.f));
+	const float D = S(64.f) + S(6.f) * Layer;
+	const float R = S(28.f) + S(3.f) * Layer;
+	const float Diag = 1.03f; // 1.45 · cos 45°: Ecken weiter draußen, damit sich die Kugeln nicht berühren
+	const FVector2D Dirs[] = { FVector2D(0.f, -1.f), FVector2D(1.f, 0.f), FVector2D(0.f, 1.f), FVector2D(-1.f, 0.f),
+		FVector2D(Diag, -Diag), FVector2D(-Diag, -Diag) };
+	const TCHAR* PadLabels[] = { TEXT("Y"), TEXT("B"), TEXT("A"), TEXT("X"), TEXT("RT"), TEXT("LT") };
+	const FLinearColor PadColors[] = { FLinearColor(1.f, 0.85f, 0.3f), FLinearColor(1.f, 0.35f, 0.35f), FLinearColor(0.35f, 0.9f, 0.4f),
+		FLinearColor(0.35f, 0.6f, 1.f), FLinearColor(0.85f, 0.8f, 1.f), FLinearColor(0.85f, 0.8f, 1.f) };
 	static_assert(static_cast<int32>(UE_ARRAY_COUNT(Dirs)) == UEwigfelsSpellCasterComponent::SlotsPerSet, "ein Platz pro Richtung");
 
 	// Grundplatte, leuchtet beim Halten von RB und kurz nach einem Set-Wechsel
 	const float SwitchFlash = FMath::Clamp(1.f - (T - Player->GetLastSetSwitchTime()) / 0.6f, 0.f, 1.f);
 	Glow(C, D * 0.6f, S(70.f), FLinearColor(0.45f, 0.25f, 0.9f), 0.25f + 0.45f * FMath::Max(Layer, SwitchFlash));
-	Ring(C, 0.f, D + R + S(8.f), 0.f, 1.f, WithAlpha(HudNight, 0.55f), WithAlpha(HudNight, 0.15f));
+	Ring(C, 0.f, D * 1.45f + R + S(6.f), 0.f, 1.f, WithAlpha(HudNight, 0.55f), WithAlpha(HudNight, 0.15f));
 
 	for (int32 Slot = 1; Slot <= UEwigfelsSpellCasterComponent::SlotsPerSet; ++Slot)
 	{
@@ -560,9 +564,10 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 		if (bPad)
 		{
 			const FLinearColor Col = WithAlpha(PadColors[Slot - 1], 0.45f + 0.55f * Layer);
-			Disc(K, S(10.f), Col);
-			Disc(K, S(8.f), FLinearColor(0.05f, 0.04f, 0.1f, 0.95f));
-			TextC(PadLabels[Slot - 1], K.X, K.Y, Col, Small(), 0.8f);
+			const float KR = Slot > 4 ? S(12.f) : S(10.f); // RT/LT brauchen etwas mehr Platz
+			Disc(K, KR, Col);
+			Disc(K, KR - S(2.f), FLinearColor(0.05f, 0.04f, 0.1f, 0.95f));
+			TextC(PadLabels[Slot - 1], K.X, K.Y, Col, Small(), Slot > 4 ? 0.7f : 0.8f);
 		}
 		else
 		{
@@ -586,7 +591,7 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 	if (SwitchFlash > 0.f)
 	{
 		const FString Label = FText::Format(LOCTEXT("SetLabel", "Set {0}"), FText::AsNumber(Active + 1)).ToString();
-		TextC(Label, C.X, C.Y - D - R - S(26.f), WithAlpha(HudGold, SwitchFlash), Medium(), 1.f + 0.2f * SwitchFlash);
+		TextC(Label, C.X, C.Y - D * 1.45f - R - S(20.f), WithAlpha(HudGold, SwitchFlash), Medium(), 1.f + 0.2f * SwitchFlash);
 	}
 	// Hinweis über der Raute: wie man Sets wechselt bzw. (Controller) die Zauber-Ebene hält
 	{
@@ -594,7 +599,7 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 		const FString Hint = bPad ? LOCTEXT("LayerHint", "halten").ToString() : LOCTEXT("SetHint", "Set").ToString();
 		const float W = GlyphWidth(HintAction, bPad, GH) + S(8.f) + TextW(Hint, Small(), 0.95f);
 		const float X = C.X - W * 0.5f;
-		const float Y = C.Y - D - R - S(58.f);
+		const float Y = C.Y - D * 1.45f - R - S(52.f);
 		const float GW = Glyph(HintAction, bPad, X, Y, GH);
 		Text(Hint, X + GW + S(8.f), Y - S(9.f), WithAlpha(HudGold, 0.95f), Small(), 0.95f);
 	}

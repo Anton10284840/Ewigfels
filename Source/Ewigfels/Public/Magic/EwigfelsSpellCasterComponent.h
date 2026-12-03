@@ -141,7 +141,7 @@ public:
 
 	/** Zauber-Sets: 4 Sets mit je 4 Plätzen. Basis-Weise und Schild kommen dazu (immer dabei). */
 	static constexpr int32 SetCount = 4;
-	static constexpr int32 SlotsPerSet = 4;
+	static constexpr int32 SlotsPerSet = 6;
 
 	/** Zauberbuch: Weise auf Platz 1–4 von Set 0–3 legen. Liegt sie im selben Set schon woanders, tauschen die Plätze.
 	 *  Dieselbe Weise darf in mehreren Sets liegen. Lokal aufrufen, läuft auf dem Server. */

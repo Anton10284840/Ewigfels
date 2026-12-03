@@ -7,6 +7,8 @@
 #include "CollisionQueryParams.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 
 float EwigfelsSpellEffects::ComputeDamage(const FEwigfelsSpellEffect& Effect, const UEwigfelsCombatComponent* Target, bool& bOutConsume)
@@ -166,6 +168,31 @@ TArray<AActor*> EwigfelsSpellEffects::TraceBeam(AActor* Caster, const FVector& O
 	return Out;
 }
 
+float EwigfelsSpellEffects::AirComboMultiplier(const AActor* Target, const AActor* Caster, FName SpellId)
+{
+	if (!Target || Target == Caster)
+	{
+		return 1.f;
+	}
+	// Zauber-Kombo: von einer ANDEREN Weise hochgehalten → großer Bonus (erst anheben, dann Schaden hinterher)
+	if (const UEwigfelsForcedMotionComponent* Motion = Target->FindComponentByClass<UEwigfelsForcedMotionComponent>())
+	{
+		if (Motion->IsHeld())
+		{
+			return Motion->IsHeldBy(Caster, SpellId) ? 1.f : AirComboHeldBonus;
+		}
+	}
+	// In der Luft (hochgeschleudert, gestoßen): kleinerer Bonus
+	if (const ACharacter* Character = Cast<ACharacter>(Target))
+	{
+		if (Character->GetCharacterMovement() && Character->GetCharacterMovement()->IsFalling())
+		{
+			return AirComboFallingBonus;
+		}
+	}
+	return 1.f;
+}
+
 void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TArray<FEwigfelsSpellEffect>& Effects,
 	const FEwigfelsSpellHit& Hit, AActor* Attacker)
 {
@@ -211,7 +238,7 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 			{
 				bool bConsume = false;
 				FEwigfelsDamageInfo Info;
-				Info.Amount = ComputeDamage(Effect, Combat, bConsume) * Hit.DamageScale;
+				Info.Amount = ComputeDamage(Effect, Combat, bConsume) * Hit.DamageScale * EwigfelsSpellEffects::AirComboMultiplier(Target, Hit.Caster, Spell.Id);
 				Info.Element = Effect.Element;
 				Info.Instigator = Hit.Caster;
 				Info.Source = Spell.Id;
