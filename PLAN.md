@@ -60,9 +60,9 @@ endlocal
 - [x] 7. 🧠 Claude (Remote Control) – Prüfen, dass `-game` in der Test-Arena startet (sonst Kartenpfad als erstes Argument nach der .uproject ergänzen). Desktop-Verknüpfung „Nocturna spielen“ auf `Scripts\Tools\Spiel-Starten.cmd` anlegen (Symbol: Ewigfels-Icon oder UnrealEditor.exe), einmal starten und wieder schließen.
 
 ## Runde 4: Funkenstoß weniger grell, klarer, futuristischer (Nutzer: Blitz viel zu hell, Helligkeit wie im Genre-Vorbild)
-- [ ] 8. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – in `Funkenstoss()` die 20 Textstellen nach Tabelle A ersetzen (jede kommt genau einmal vor; nur Zahlen ändern sich). – Prüfung: `git diff --stat` zeigt nur diese Datei, 20 geänderte Zeilen.
-- [ ] 9. `Source/EwigfelsEditor/Private/EwigfelsFxMaterials.cpp` – weißer Kern schwächer: `lum * core * 0.6` ersetzen durch `lum * core * 0.3` und `lum * core * 0.7` ersetzen durch `lum * core * 0.35`. – Prüfung: `git diff` zeigt genau 2 geänderte Zeilen.
-- [ ] 10. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu funkenstoss materialien`, Tests, Bildertest, kurz beschreiben (Helligkeit, Rune gut lesbar?).
+- [x] 8. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – in `Funkenstoss()` die 20 Textstellen nach Tabelle A ersetzen (jede kommt genau einmal vor; nur Zahlen ändern sich). – Prüfung: `git diff --stat` zeigt nur diese Datei, 20 geänderte Zeilen.
+- [x] 9. `Source/EwigfelsEditor/Private/EwigfelsFxMaterials.cpp` – weißer Kern schwächer: `lum * core * 0.6` ersetzen durch `lum * core * 0.3` und `lum * core * 0.7` ersetzen durch `lum * core * 0.35`. – Prüfung: `git diff` zeigt genau 2 geänderte Zeilen.
+- [x] 10. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu funkenstoss materialien`, Tests, Bildertest, kurz beschreiben (Helligkeit, Rune gut lesbar?).
 
 ### Tabelle A (alter Text → neuer Text)
 | alt | neu |

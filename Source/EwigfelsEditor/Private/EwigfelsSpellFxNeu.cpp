@@ -90,14 +90,14 @@ namespace EwigfelsFxNeu
 			B V;
 			if (!V.Begin(TEXT("NS_funkenstoss_Charge"), NeuFolder)) { return false; }
 			S::StandardUser(V, Core, Glow, Spark);
-			const FName Sog = S::Stream(V, TEXT("Sog"), 180.f, 1.5f, 3.f, 0.14f, 0.22f, -180.f, -110.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f), 28.f);
+			const FName Sog = S::Stream(V, TEXT("Sog"), 180.f, 1.5f, 3.f, 0.14f, 0.22f, -180.f, -110.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f), 28.f);
 			V.EmitterData(Sog, TEXT("{\"bLocalSpace\":true}"));
 			Fx(V, Sog, TEXT("Streak"));
 			Stretch(V, Sog, 1.2f, 9.f);
-			Fx(V, S::Core(V, TEXT("Kern"), 12.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)), TEXT("Glow"));
-			const FName Halo = Fx(V, S::Core(V, TEXT("Halo"), 50.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)), TEXT("Glow"));
-			Light(V, Halo, 6.f);
-			Fx(V, S::Core(V, TEXT("Rune"), 32.f, S::Hdr(TEXT("User.GlowColor"), 10.f, 0.9f)), TEXT("Hex"));
+			Fx(V, S::Core(V, TEXT("Kern"), 10.f, S::Hdr(TEXT("User.Color"), 18.f, 1.f)), TEXT("Glow"));
+			const FName Halo = Fx(V, S::Core(V, TEXT("Halo"), 40.f, S::Hdr(TEXT("User.GlowColor"), 3.f, 0.5f)), TEXT("Glow"));
+			Light(V, Halo, 4.f);
+			Fx(V, S::Core(V, TEXT("Rune"), 40.f, S::Hdr(TEXT("User.GlowColor"), 8.f, 1.f)), TEXT("Hex"));
 			bOk &= V.Finish();
 		}
 		{
@@ -105,10 +105,10 @@ namespace EwigfelsFxNeu
 			B V;
 			if (!V.Begin(TEXT("NS_funkenstoss_Release"), NeuFolder)) { return false; }
 			S::StandardUser(V, Core, Glow, Spark);
-			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 70.f, 0.08f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)), TEXT("Glow"));
-			Light(V, Blitz, 10.f);
-			Fx(V, S::Flash(V, TEXT("Rune"), 70.f, 0.18f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)), TEXT("Hex"));
-			const FName Spray = Fx(V, S::Sparks(V, TEXT("Spruehen"), 26, 400.f, 1000.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 25.f, 1.f)), TEXT("Streak"));
+			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 40.f, 0.06f, S::Hdr(TEXT("User.Color"), 14.f, 1.f)), TEXT("Glow"));
+			Light(V, Blitz, 5.f);
+			Fx(V, S::Flash(V, TEXT("Rune"), 80.f, 0.22f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)), TEXT("Hex"));
+			const FName Spray = Fx(V, S::Sparks(V, TEXT("Spruehen"), 26, 400.f, 1000.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)), TEXT("Streak"));
 			Stretch(V, Spray, 1.2f, 12.f);
 			Fx(V, S::Flash(V, TEXT("Flimmern"), 40.f, 0.25f, White), TEXT("Distort"));
 			bOk &= V.Finish();
@@ -119,9 +119,9 @@ namespace EwigfelsFxNeu
 			if (!V.Begin(TEXT("NS_funkenstoss"), NeuFolder)) { return false; }
 			S::StandardUser(V, Core, Glow, Spark);
 			V.UserVec3(TEXT("User.BeamEnd"), FVector3f(800.f, 0.f, 0.f));
-			Fx(V, S::Beam(V, TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f), 6.f, 0.04f), TEXT("Beam"));
-			Fx(V, S::Beam(V, TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f), 4.f, 0.04f), TEXT("Beam"));
-			Fx(V, S::Beam(V, TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f), 14.f, 0.03f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Saum"), 14, 26.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.6f), 6.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Kern"), 20, 5.f, 0.16f, S::Hdr(TEXT("User.Color"), 30.f, 1.f), 4.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Aeste"), 12, 2.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 20.f, 1.f), 14.f, 0.03f), TEXT("Beam"));
 			bOk &= V.Finish();
 		}
 		{
@@ -129,10 +129,10 @@ namespace EwigfelsFxNeu
 			B V;
 			if (!V.Begin(TEXT("NS_funkenstoss_Tracer"), NeuFolder)) { return false; }
 			S::StandardUser(V, Core, Glow, Spark);
-			const FName Kopf = Fx(V, S::Core(V, TEXT("Kopf"), 30.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)), TEXT("Glow"));
+			const FName Kopf = Fx(V, S::Core(V, TEXT("Kopf"), 20.f, S::Hdr(TEXT("User.Color"), 16.f, 1.f)), TEXT("Glow"));
 			Light(V, Kopf, 4.f);
-			Fx(V, S::Trail(V, TEXT("Spur"), 900.f, 14.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 20.f, 0.9f)), TEXT("Beam"));
-			Fx(V, S::Trail(V, TEXT("Spurkern"), 900.f, 4.f, 0.1f, S::Hdr(TEXT("User.Color"), 60.f, 1.f)), TEXT("Beam"));
+			Fx(V, S::Trail(V, TEXT("Spur"), 900.f, 12.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 9.f, 0.8f)), TEXT("Beam"));
+			Fx(V, S::Trail(V, TEXT("Spurkern"), 900.f, 3.f, 0.1f, S::Hdr(TEXT("User.Color"), 24.f, 1.f)), TEXT("Beam"));
 			bOk &= V.Finish();
 		}
 		{
@@ -140,12 +140,12 @@ namespace EwigfelsFxNeu
 			B V;
 			if (!V.Begin(TEXT("NS_funkenstoss_Impact"), NeuFolder)) { return false; }
 			S::StandardUser(V, Core, Glow, Spark);
-			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 240.f, 0.1f, S::Hdr(TEXT("User.Color"), 35.f, 1.f)), TEXT("Glow"));
-			Light(V, Blitz, 6.f);
-			Fx(V, S::Flash(V, TEXT("Ring"), 180.f, 0.25f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)), TEXT("Hex"));
-			const FName Funken = Fx(V, S::Sparks(V, TEXT("Funken"), 90, 500.f, 1600.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f)), TEXT("Streak"));
+			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 120.f, 0.08f, S::Hdr(TEXT("User.Color"), 12.f, 1.f)), TEXT("Glow"));
+			Light(V, Blitz, 4.f);
+			Fx(V, S::Flash(V, TEXT("Ring"), 200.f, 0.35f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)), TEXT("Hex"));
+			const FName Funken = Fx(V, S::Sparks(V, TEXT("Funken"), 90, 500.f, 1600.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f)), TEXT("Streak"));
 			Stretch(V, Funken, 1.5f, 18.f);
-			const FName Glut = Fx(V, S::Embers(V, TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)), TEXT("Glow"));
+			const FName Glut = Fx(V, S::Embers(V, TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f)), TEXT("Glow"));
 			Curl(V, Glut, 300.f, 0.02f);
 			Fx(V, S::Puff(V, TEXT("Rauch"), 8, 70.f, 150.f, 1.0f, 1.8f, 30.f, 110.f, 40.f, Soot), TEXT("Smoke"));
 			Fx(V, S::Flash(V, TEXT("Flimmern"), 90.f, 0.3f, White), TEXT("Distort"));

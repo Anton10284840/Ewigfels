@@ -57,7 +57,7 @@ namespace EwigfelsFxMaterials
 			"float glow = g * g * g; float core = pow(g, 10.0);\n"
 			"float fl = 0.85 + 0.3 * N.n(float2(Tm * 22.0 + Rnd * 13.0, Rnd * 7.0));\n"
 			"float lum = max(PC.r, max(PC.g, PC.b));\n"
-			"return float4((PC.rgb * glow + lum * core * 0.6) * PC.a * fl, 1.0);") },
+			"return float4((PC.rgb * glow + lum * core * 0.3) * PC.a * fl, 1.0);") },
 		{ TEXT("M_EwFx_Streak"), EMode::Additive, TEXT(
 			"float ax = abs(UV.x - 0.5) * 2.0; float ay = abs(UV.y - 0.5) * 2.0;\n"
 			"float m = pow(saturate(1.0 - ax), 3.0) * pow(saturate(1.0 - ay), 1.5);\n"
@@ -69,7 +69,7 @@ namespace EwigfelsFxMaterials
 			"float glow = pow(saturate(1.0 - ac), 2.0); float core = pow(saturate(1.0 - ac), 9.0);\n"
 			"float fl = 0.6 + 0.8 * N.n(float2(UV.x * 10.0 - Tm * 45.0, Rnd * 31.0));\n"
 			"float lum = max(PC.r, max(PC.g, PC.b));\n"
-			"return float4((PC.rgb * glow * fl + lum * core * 0.7) * PC.a, 1.0);") },
+			"return float4((PC.rgb * glow * fl + lum * core * 0.35) * PC.a, 1.0);") },
 		{ TEXT("M_EwFx_Hex"), EMode::Additive, TEXT(
 			"float2 p = (UV - 0.5) * 2.0; float r = length(p); float ang = atan2(p.y, p.x);\n"
 			"float rot = Tm * 1.6 + Rnd * 6.2831853;\n"
