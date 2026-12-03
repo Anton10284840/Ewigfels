@@ -175,6 +175,16 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeCooldown = 0.45f;
 
+	/** Finisher: Schaden je verbrauchtem Segment, Reichweite (cm), Wegschleudern. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Finisher")
+	float FinisherDamagePerSegment = 70.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Finisher")
+	float FinisherRange = 1600.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Finisher")
+	float FinisherLaunch = 1300.f;
+
 	/** Wieder aufstehen nach dem Tod (Testarena). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Combat")
 	float RespawnDelay = 3.f;
@@ -271,6 +281,18 @@ protected:
 	/** Ausweichrolle für alle anderen sichtbar machen (der eigene Client spielt sie schon bei der Eingabe). */
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction);
+
+	// Finisher (EwigfelsCharacterFinisher.cpp): verbraucht alle vollen Segmente, Wucht wächst mit der Zahl
+	void InputFinisher();
+
+	UFUNCTION(Server, Reliable)
+	void Server_Finisher();
+
+	UFUNCTION(NetMulticast, Reliable)
+	void Multicast_FinisherFx(AActor* Target, FVector_NetQuantize Location, uint8 Segments);
+
+	/** Server: bester Gegner für den Finisher (vor der Figur, in Reichweite, lebendig). */
+	AActor* FindFinisherTarget() const;
 
 	// Ereignisse aus den Komponenten
 	UFUNCTION()

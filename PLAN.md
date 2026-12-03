@@ -1,47 +1,35 @@
-# PLAN: Echte Effekte aus Niagara Examples für 17 weitere Weisen
-Ziel: Einschläge, Strahlen und Flächen von 17 Weisen nutzen fertige Effekte aus `/Game/NiagaraExamples`, eingefärbt in den Zauberfarben.  ·  Nicht anfassen: C++, `Content/Data/Spells/Katalog/*`, alle Felder außer `vfx`.
+# PLAN: Finisher auf Taste legen (G / Controller Y)
+Ziel: Der Finisher (Code fertig in `Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp`, Funktion `AEwigfelsCharacter::InputFinisher`) bekommt eine Taste, steht in der Hilfe und in der Doku.  ·  Nicht anfassen: `EwigfelsCharacterFinisher.cpp`, `EwigfelsComboComponent.*`, alles unter `Magic/`.
 
 ## Schritte
-- [x] 1. 🧠 Claude – Farb-Brücke (Color Secondary, Flame/Burst/Jet/Flash Base Color, Spark Color Gain), `User.PositionTarget` = Strahl-Ende, `vfx.impact_duration`, Strahl-Effekte enden nach `vfx.duration`, Körper-Effekte hängen am Skelett-Mesh (Spiegelklang/Reifpfad waren deshalb unsichtbar).
-- [x] 2. `Content/Data/Spells/Grundweisen.json` – im `vfx`-Objekt dieser Weisen die Felder aus der Tabelle unten ergänzen: `funkenstoss`, `reinklang_konter`, `hammerton`, `glutweise`. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-- [x] 3. `Content/Data/Spells/Kampfweisen.json` – genauso für `paukenschlag`, `sturmweise`. – Prüfung: Validator 0 Fehler.
-- [ ] 4. `Content/Data/Spells/Kampfweisen2.json` – genauso für `bassbrecher`, `donnerkeil`, `felsfaust`, `glutpeitsche`. – Prüfung: Validator 0 Fehler.
-- [x] 5. `Content/Data/Spells/Kampfweisen3.json` – genauso für `prellschlag`, `pfeilnote`, `trommelfeuer`, `gegenklang`, `funkenregen`, `erdweise`. – Prüfung: Validator 0 Fehler.
-- [ ] 6. 🧠 Claude – Am PC bauen, Weisen-Test mit Bildern, nachbessern.
+- [x] 1. 🧠 Claude – Finisher-Logik (Server-RPC, Ziel, Schaden, Wegschleudern, Zeitlupe, Lichtbruch), Kombo-Leiste.
+- [ ] 2. `Source/Ewigfels/Public/Character/EwigfelsInputSetup.h` – direkt unter der Zeile `UPROPERTY() TObjectPtr<UInputAction> ToggleHelp;` einfügen:
+  `UPROPERTY() TObjectPtr<UInputAction> Finisher;` – Prüfung: `grep -n "Finisher" <Datei>` zeigt 1 Treffer.
+- [ ] 3. `Source/Ewigfels/Private/Character/EwigfelsInputSetup.cpp` – (a) unter `S->ToggleHelp   = MakeAction(S, TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);` einfügen:
+  `S->Finisher     = MakeAction(S, TEXT("IA_Finisher"), EInputActionValueType::Boolean);`
+  (b) unter `C->MapKey(S->ToggleHelp, EKeys::H); // F1–F4 = Sets` einfügen:
+  `C->MapKey(S->Finisher, EKeys::G);` und darunter `C->MapKey(S->Finisher, EKeys::Gamepad_FaceButton_Top); // RB+Y = Weise 1 (Ebene hat Vorrang)`
+  – Prüfung: `grep -n "Finisher" <Datei>` zeigt 3 Treffer.
+- [ ] 4. `Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp` – unter der Zeile `Input->BindAction(S->ToggleHelp, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputToggleHelp);` einfügen:
+  `Input->BindAction(S->Finisher, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputFinisher);` – Prüfung: 1 neuer Treffer für `InputFinisher`.
+- [ ] 5. `Source/Ewigfels/Public/UI/EwigfelsHUD.h` – im `enum class EAction` nach `Help,` den Wert `Finisher,` einfügen (gleiche Zeile). – Prüfung: `grep -n "Help, Finisher" <Datei>`.
+- [ ] 6. `Source/Ewigfels/Private/UI/EwigfelsHUD.cpp` – drei Stellen:
+  (a) in `GlyphInfo`, Controller-Block, unter `case A::Help:         return { TEXT("View"), Pill, 1 };`:
+  `case A::Finisher:     return { TEXT("Y"), PadYellow, 0 };`
+  (b) Tastatur-Block, unter `case A::Help:         return { TEXT("H"), HudSoft, 2 };`:
+  `case A::Finisher:     return { TEXT("G"), HudSoft, 2 };`
+  (c) in der Hilfe-Liste `Rows`, unter `{ EAction::Switch,       LOCTEXT("HSwitch", "Ziel wechseln") },`:
+  `{ EAction::Finisher,     LOCTEXT("HFinisher", "Finisher (Leiste voll)") },`
+  – Prüfung: `grep -n "Finisher" <Datei>` zeigt die 3 neuen Zeilen.
+- [ ] 7. `docs/STEUERUNG.md` – im Abschnitt `## Kombo und Finisher` als letzte Zeile ergänzen:
+  `Finisher: **G** / Controller **Y**, sobald mindestens ein Segment voll ist. Verbraucht alle vollen Segmente (1–3) – je mehr, desto mehr Schaden und Wucht. Trifft den Gegner vor dir, nicht blockbar.`
+- [ ] 8. `PROGRESS.md` – unter der Zeile, die mit `| Kombo-Zähler` beginnt, eine Zeile einfügen:
+  `| Finisher „Lichtbruch“ (G / Y): verbraucht volle Segmente, Schaden 70 je Segment, unblockbar, schleudert weg, Zeitlupe + Kamera-Ruck | ✅ | ⬜ Build | ⬜ im Spiel prüfen |`
+- [ ] 9. 🧠 Claude – Review, am PC bauen, Tests `Ewigfels.`
 
-## Tabelle (Schritte 2–5): Felder, die ins `vfx`-Objekt kommen
-Vorhandene Felder (`color`, `scale`, `niagara` …) bleiben, nur diese Felder ergänzen. Hat eine Weise noch kein `vfx`-Objekt, eins anlegen.
-Abkürzungen für die Pfade (immer den vollen Pfad eintragen):
-- SB = `/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst`
-- EX = `/Game/NiagaraExamples/FX_Explosions/NS_Explosion_Small.NS_Explosion_Small`
-- DE = `/Game/NiagaraExamples/FX_Explosions/NS_Dirt_Explosion_Small.NS_Dirt_Explosion_Small`
-- FI = `/Game/NiagaraExamples/FX_Misc/NS_Fire.NS_Fire`
-- FW = `/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst`
-- TC = `/Game/NiagaraExamples/FX_Ribbons/NS_TeslaCoil.NS_TeslaCoil`
-- MF = `/Game/NiagaraExamples/FX_Weapons/MuzzleFlashes/NS_MuzzleFlash.NS_MuzzleFlash`
-
-| Datei | Weise | Felder |
-|---|---|---|
-| Grundweisen | funkenstoss | `"impact_niagara": SB` |
-| Grundweisen | reinklang_konter | `"impact_niagara": FW` |
-| Grundweisen | hammerton | `"niagara": DE` |
-| Grundweisen | glutweise | `"impact_niagara": EX` |
-| Kampfweisen | paukenschlag | `"niagara": FW` |
-| Kampfweisen | sturmweise | `"niagara": TC`, `"duration": 0.4`, `"impact_niagara": SB` |
-| Kampfweisen2 | bassbrecher | `"niagara": DE` |
-| Kampfweisen2 | donnerkeil | `"impact_niagara": SB` |
-| Kampfweisen2 | felsfaust | `"impact_niagara": DE` |
-| Kampfweisen2 | glutpeitsche | `"impact_niagara": FI`, `"impact_duration": 1.2` |
-| Kampfweisen3 | prellschlag | `"impact_niagara": SB` |
-| Kampfweisen3 | pfeilnote | `"impact_niagara": MF` |
-| Kampfweisen3 | trommelfeuer | `"impact_niagara": EX` |
-| Kampfweisen3 | gegenklang | `"impact_niagara": FW` |
-| Kampfweisen3 | funkenregen | `"niagara": FI`, `"duration": 2.6`, `"impact_niagara": SB` |
-| Kampfweisen3 | erdweise | `"impact_niagara": DE` |
-
-## Fallen
-- Pfade als Text in Anführungszeichen, exakt mit `.NS_…` am Ende. Zahlen ohne Anführungszeichen.
-- Nur das `vfx`-Objekt der genannten Weisen ändern, JSON gültig halten.
-
-## Fertig, wenn
-- Validator 0 Fehler, Build grün, Bilder zeigen die neuen Effekte in den Zauberfarben.
+## Muster (Schritt 3, so sieht es danach aus)
+```cpp
+	S->ToggleHelp   = MakeAction(S, TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);
+	S->Finisher     = MakeAction(S, TEXT("IA_Finisher"), EInputActionValueType::Boolean);
+```
+Nur die genannten Zeilen einfügen, nichts anderes ändern, Tabs als Einrückung.
