@@ -58,3 +58,31 @@ endlocal
 ```
   – Prüfung: Datei existiert, `git diff --stat` zeigt nur diese neue Datei.
 - [x] 7. 🧠 Claude (Remote Control) – Prüfen, dass `-game` in der Test-Arena startet (sonst Kartenpfad als erstes Argument nach der .uproject ergänzen). Desktop-Verknüpfung „Nocturna spielen“ auf `Scripts\Tools\Spiel-Starten.cmd` anlegen (Symbol: Ewigfels-Icon oder UnrealEditor.exe), einmal starten und wieder schließen.
+
+## Runde 4: Funkenstoß dunkler, klarer, weniger Wackeln (Wunsch: Helligkeit wie Hogwarts Legacy – farbiges Leuchten statt weißer Blendung)
+- [ ] 8. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – in der Funktion `Funkenstoss()` genau die 12 Zeilen aus Tabelle 8 ändern (nur Zahlen). Zwei Zeilen `Light(V, Blitz, …)`: die mit `10.f` ist beim Auslösen, die mit `6.f` beim Einschlag. – Prüfung: `git diff --stat` zeigt nur diese Datei mit 12 geänderten Zeilen.
+- [ ] 9. `Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp` – genau die 3 Zeilen aus Tabelle 9 ändern (nur Zahlen). – Prüfung: `git diff --stat` zeigt diese Datei mit 3 geänderten Zeilen.
+- [ ] 10. 🧠 Claude (Remote Control) – Ergebnis der lokalen KI prüfen, bauen, `Ewigfels.FX.Neu funkenstoss`, Tests, Bildertest; ehrlich melden.
+
+### Tabelle 8 (EwigfelsSpellFxNeu.cpp)
+| alt | neu |
+|---|---|
+| `TEXT("Kern"), 12.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Kern"), 10.f, S::Hdr(TEXT("User.Color"), 12.f, 1.f)` |
+| `TEXT("Halo"), 50.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)` | `TEXT("Halo"), 40.f, S::Hdr(TEXT("User.GlowColor"), 3.f, 0.6f)` |
+| `TEXT("Blitz"), 70.f, 0.08f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Blitz"), 35.f, 0.06f, S::Hdr(TEXT("User.Color"), 8.f, 1.f)` |
+| `Light(V, Blitz, 10.f);` | `Light(V, Blitz, 4.f);` |
+| `TEXT("Rune"), 70.f, 0.18f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` | `TEXT("Rune"), 70.f, 0.25f, S::Hdr(TEXT("User.GlowColor"), 8.f, 1.f)` |
+| `TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f)` | `TEXT("Kern"), 20, 5.f, 0.16f, S::Hdr(TEXT("User.Color"), 25.f, 1.f)` |
+| `TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f)` | `TEXT("Saum"), 14, 26.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.8f)` |
+| `TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f)` | `TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 15.f, 1.f)` |
+| `TEXT("Kopf"), 30.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Kopf"), 20.f, S::Hdr(TEXT("User.Color"), 12.f, 1.f)` |
+| `TEXT("Spurkern"), 900.f, 4.f, 0.1f, S::Hdr(TEXT("User.Color"), 60.f, 1.f)` | `TEXT("Spurkern"), 900.f, 4.f, 0.1f, S::Hdr(TEXT("User.Color"), 18.f, 1.f)` |
+| `TEXT("Blitz"), 240.f, 0.1f, S::Hdr(TEXT("User.Color"), 35.f, 1.f)` | `TEXT("Blitz"), 110.f, 0.08f, S::Hdr(TEXT("User.Color"), 6.f, 1.f)` |
+| `Light(V, Blitz, 6.f);` | `Light(V, Blitz, 3.f);` |
+
+### Tabelle 9 (EwigfelsCharacter.cpp)
+| alt | neu |
+|---|---|
+| `AddCameraPunch((bStrong ? 1.6f : 0.7f) * (bHitTarget ? 1.25f : 1.f), Side * (bStrong ? 0.5f : 0.25f));` | `AddCameraPunch((bStrong ? 0.8f : 0.4f) * (bHitTarget ? 1.25f : 1.f), Side * (bStrong ? 0.25f : 0.12f));` |
+| `AddCameraShake(bStrong ? 0.9f : 0.25f, bStrong ? 0.35f : 0.16f);` | `AddCameraShake(bStrong ? 0.3f : 0.1f, bStrong ? 0.2f : 0.1f);` |
+| `EwigfelsSpellVisuals::FlashScreen(GetWorld(), bStrong ? 0.2f : 0.07f, bStrong ? 0.07f : 0.04f);` | `EwigfelsSpellVisuals::FlashScreen(GetWorld(), bStrong ? 0.05f : 0.02f, bStrong ? 0.05f : 0.03f);` |
