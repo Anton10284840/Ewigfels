@@ -44,8 +44,13 @@
         }
       ],
       "vfx": {
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
         "scale": 1.0,
-        "niagara": "/Game/NiagaraExamples/FX_Misc/NS_FireworkBurst.NS_FireworkBurst"
+        "niagara": "/Game/VFX/Neu/NS_paukenschlag.NS_paukenschlag",
+        "impact_niagara": "/Game/VFX/Neu/NS_paukenschlag_Impact.NS_paukenschlag_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_paukenschlag_Charge.NS_paukenschlag_Charge"
       },
       "anim": {
         "gesture": "clap"
@@ -123,7 +128,14 @@
       ],
       "land_radius": 280,
       "vfx": {
-        "scale": 0.8
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_haltelied.NS_haltelied",
+        "impact_niagara": "/Game/VFX/Neu/NS_haltelied_Impact.NS_haltelied_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_haltelied_Charge.NS_haltelied_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_haltelied_Release.NS_haltelied_Release"
       },
       "anim": {
         "gesture": "lift"
@@ -172,8 +184,17 @@
         }
       ],
       "vfx": {
-        "scale": 0.7,
-        "beam_style": "tether"
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "duration": 0.25,
+        "beam_style": "tether",
+        "niagara": "/Game/VFX/Neu/NS_ziehklang.NS_ziehklang",
+        "impact_niagara": "/Game/VFX/Neu/NS_ziehklang_Impact.NS_ziehklang_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_ziehklang_Charge.NS_ziehklang_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_ziehklang_Release.NS_ziehklang_Release",
+        "tracer_niagara": "/Game/VFX/Neu/NS_ziehklang_Tracer.NS_ziehklang_Tracer"
       },
       "anim": {
         "gesture": "grab"
@@ -229,10 +250,18 @@
         }
       ],
       "vfx": {
-        "scale": 0.8,
-        "niagara": "/Game/NiagaraExamples/FX_Ribbons/NS_TeslaCoil.NS_TeslaCoil",
-        "duration": 0.4,
-        "impact_niagara": "/Game/NiagaraExamples/FX_Sparks/NS_Spark_Burst.NS_Spark_Burst"
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "duration": 0.25,
+        "niagara": "/Game/VFX/Neu/NS_sturmweise.NS_sturmweise",
+        "impact_niagara": "/Game/VFX/Neu/NS_sturmweise_Impact.NS_sturmweise_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_sturmweise_Charge.NS_sturmweise_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_sturmweise_Release.NS_sturmweise_Release",
+        "tracer_niagara": "/Game/VFX/Neu/NS_sturmweise_Tracer.NS_sturmweise_Tracer",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "twitch"

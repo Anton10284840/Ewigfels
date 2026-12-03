@@ -154,6 +154,232 @@ namespace EwigfelsFxNeu
 		return bOk;
 	}
 
+	// ---------------------------------------------------------------- Baukasten: alle übrigen Weisen im Funkenstoß-Stil
+	// Eine Zeile in Looks[] = eine Weise. Kategorie bestimmt die Farbe, Art die Form des Haupteffekts.
+
+	enum class EKind : uint8 { Beam, Projectile, Cone, Area, Self, Ground, Shield };
+
+	/** 0 Schaden (Rot/Orange), 1 Kraft (Violett), 2 Kontrolle (Gelb), 3 Schutz (Blau), 4 dunkle Magie (Grün). */
+	struct FLook
+	{
+		const TCHAR* Id;
+		EKind Kind;
+		int32 Cat;
+		float Size; // Haupteffekt in cm (Kreis/Welle: Radius bzw. Reichweite), sonst 100
+	};
+
+	void CatColors(int32 Cat, FLinearColor& C, FLinearColor& G, FLinearColor& Sp)
+	{
+		switch (Cat)
+		{
+		case 1:  C = FLinearColor(0.92f, 0.84f, 1.f); G = FLinearColor(0.45f, 0.1f, 1.f);  Sp = FLinearColor(0.75f, 0.5f, 1.f);  break;
+		case 2:  C = FLinearColor(1.f, 0.96f, 0.78f); G = FLinearColor(1.f, 0.72f, 0.06f); Sp = FLinearColor(1.f, 0.88f, 0.4f);  break;
+		case 3:  C = FLinearColor(0.84f, 0.93f, 1.f); G = FLinearColor(0.08f, 0.42f, 1.f); Sp = FLinearColor(0.45f, 0.72f, 1.f); break;
+		case 4:  C = FLinearColor(0.82f, 1.f, 0.86f); G = FLinearColor(0.1f, 0.85f, 0.25f); Sp = FLinearColor(0.5f, 1.f, 0.55f); break;
+		default: C = FLinearColor(1.f, 0.82f, 0.6f);  G = FLinearColor(1.f, 0.26f, 0.04f); Sp = FLinearColor(1.f, 0.55f, 0.15f); break;
+		}
+	}
+
+	bool Begin(B& V, const FLook& L, const TCHAR* Suffix)
+	{
+		if (!V.Begin(FString::Printf(TEXT("NS_%s%s"), L.Id, Suffix), NeuFolder))
+		{
+			return false;
+		}
+		FLinearColor C, G, Sp;
+		CatColors(L.Cat, C, G, Sp);
+		S::StandardUser(V, C, G, Sp);
+		return true;
+	}
+
+	bool KitCharge(const FLook& L)
+	{
+		B V;
+		if (!Begin(V, L, TEXT("_Charge"))) { return false; }
+		const FName Sog = S::Stream(V, TEXT("Sog"), 180.f, 1.5f, 3.f, 0.14f, 0.22f, -180.f, -110.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f), 28.f);
+		V.EmitterData(Sog, TEXT("{\"bLocalSpace\":true}"));
+		Fx(V, Sog, TEXT("Streak"));
+		Stretch(V, Sog, 1.2f, 9.f);
+		Fx(V, S::Core(V, TEXT("Kern"), 10.f, S::Hdr(TEXT("User.Color"), 18.f, 1.f)), TEXT("Glow"));
+		const FName Halo = Fx(V, S::Core(V, TEXT("Halo"), 40.f, S::Hdr(TEXT("User.GlowColor"), 3.f, 0.5f)), TEXT("Glow"));
+		Light(V, Halo, 4.f);
+		Fx(V, S::Core(V, TEXT("Rune"), 40.f, S::Hdr(TEXT("User.GlowColor"), 8.f, 1.f)), TEXT("Hex"));
+		return V.Finish();
+	}
+
+	bool KitRelease(const FLook& L)
+	{
+		B V;
+		if (!Begin(V, L, TEXT("_Release"))) { return false; }
+		const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 40.f, 0.06f, S::Hdr(TEXT("User.Color"), 14.f, 1.f)), TEXT("Glow"));
+		Light(V, Blitz, 5.f);
+		Fx(V, S::Flash(V, TEXT("Rune"), 80.f, 0.22f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)), TEXT("Hex"));
+		const FName Spray = Fx(V, S::Sparks(V, TEXT("Spruehen"), 26, 400.f, 1000.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)), TEXT("Streak"));
+		Stretch(V, Spray, 1.2f, 12.f);
+		Fx(V, S::Flash(V, TEXT("Flimmern"), 40.f, 0.25f, White), TEXT("Distort"));
+		return V.Finish();
+	}
+
+	bool KitImpact(const FLook& L)
+	{
+		B V;
+		if (!Begin(V, L, TEXT("_Impact"))) { return false; }
+		const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 120.f, 0.08f, S::Hdr(TEXT("User.Color"), 12.f, 1.f)), TEXT("Glow"));
+		Light(V, Blitz, 4.f);
+		Fx(V, S::Flash(V, TEXT("Ring"), 200.f, 0.35f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)), TEXT("Hex"));
+		const FName Funken = Fx(V, S::Sparks(V, TEXT("Funken"), 70, 500.f, 1500.f, 1.f, S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f)), TEXT("Streak"));
+		Stretch(V, Funken, 1.5f, 18.f);
+		const FName Glut = Fx(V, S::Embers(V, TEXT("Glut"), 24, 20.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f)), TEXT("Glow"));
+		Curl(V, Glut, 300.f, 0.02f);
+		Fx(V, S::Puff(V, TEXT("Rauch"), 6, 70.f, 150.f, 1.0f, 1.8f, 30.f, 110.f, 40.f, Soot), TEXT("Smoke"));
+		return V.Finish();
+	}
+
+	bool KitTracer(const FLook& L)
+	{
+		B V;
+		if (!Begin(V, L, TEXT("_Tracer"))) { return false; }
+		const FName Kopf = Fx(V, S::Core(V, TEXT("Kopf"), 20.f, S::Hdr(TEXT("User.Color"), 16.f, 1.f)), TEXT("Glow"));
+		Light(V, Kopf, 4.f);
+		Fx(V, S::Trail(V, TEXT("Spur"), 900.f, 12.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 9.f, 0.8f)), TEXT("Beam"));
+		Fx(V, S::Trail(V, TEXT("Spurkern"), 900.f, 3.f, 0.1f, S::Hdr(TEXT("User.Color"), 24.f, 1.f)), TEXT("Beam"));
+		return V.Finish();
+	}
+
+	/** Haupteffekt je Art (NS_<id>). */
+	bool KitMain(const FLook& L)
+	{
+		B V;
+		if (!Begin(V, L, TEXT(""))) { return false; }
+		const float R = FMath::Max(L.Size, 50.f);
+		switch (L.Kind)
+		{
+		case EKind::Beam:
+			V.UserVec3(TEXT("User.BeamEnd"), FVector3f(800.f, 0.f, 0.f));
+			Fx(V, S::Beam(V, TEXT("Saum"), 14, 26.f, 0.2f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.6f), 6.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Kern"), 20, 5.f, 0.2f, S::Hdr(TEXT("User.Color"), 30.f, 1.f), 4.f, 0.04f), TEXT("Beam"));
+			Fx(V, S::Beam(V, TEXT("Aeste"), 12, 2.f, 0.12f, S::Hdr(TEXT("User.SparkColor"), 20.f, 1.f), 14.f, 0.03f), TEXT("Beam"));
+			break;
+		case EKind::Projectile:
+		{
+			// Geschoss: heller Kern, Halo mit Licht, drehende Hex-Rune, Leuchtspur, fallende Funken
+			Fx(V, S::Core(V, TEXT("Kern"), 14.f, S::Hdr(TEXT("User.Color"), 16.f, 1.f)), TEXT("Glow"));
+			const FName Halo = Fx(V, S::Core(V, TEXT("Halo"), 50.f, S::Hdr(TEXT("User.GlowColor"), 3.f, 0.5f)), TEXT("Glow"));
+			Light(V, Halo, 5.f);
+			Fx(V, S::Core(V, TEXT("Rune"), 36.f, S::Hdr(TEXT("User.GlowColor"), 7.f, 1.f)), TEXT("Hex"));
+			Fx(V, S::Trail(V, TEXT("Spur"), 120.f, 12.f, 0.25f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.8f)), TEXT("Beam"));
+			Fx(V, S::Trail(V, TEXT("Spurkern"), 120.f, 3.f, 0.15f, S::Hdr(TEXT("User.Color"), 20.f, 1.f)), TEXT("Beam"));
+			const FName Funken = Fx(V, S::Stream(V, TEXT("Funken"), 40.f, 1.f, 2.f, 0.3f, 0.5f, 20.f, 60.f, -200.f, S::Hdr(TEXT("User.SparkColor"), 10.f, 1.f), 6.f), TEXT("Streak"));
+			Stretch(V, Funken, 1.f, 8.f);
+			break;
+		}
+		case EKind::Cone:
+		{
+			// Welle nach vorn: Funkenfront, farbiger Nebel, große Hex-Rune vor der Hand
+			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), 80.f, 0.1f, S::Hdr(TEXT("User.Color"), 10.f, 1.f)), TEXT("Glow"));
+			Light(V, Blitz, 4.f);
+			Fx(V, S::Flash(V, TEXT("Rune"), 160.f, 0.3f, S::Hdr(TEXT("User.GlowColor"), 8.f, 1.f)), TEXT("Hex"));
+			const FName Welle = Fx(V, S::Sparks(V, TEXT("Welle"), 120, R * 1.2f, R * 2.5f, 1.f, S::Hdr(TEXT("User.SparkColor"), 12.f, 1.f)), TEXT("Streak"));
+			Stretch(V, Welle, 1.5f, 20.f);
+			Fx(V, S::Puff(V, TEXT("Nebel"), 14, 80.f, 160.f, 0.5f, 0.8f, R * 0.8f, R * 1.6f, 0.f, S::Hdr(TEXT("User.GlowColor"), 1.5f, 0.35f)), TEXT("Smoke"));
+			break;
+		}
+		case EKind::Area:
+		{
+			// Kreis um die Figur: großer Hex-Ring, Glut im Radius, Staub
+			const FName Blitz = Fx(V, S::Flash(V, TEXT("Blitz"), R * 0.8f, 0.12f, S::Hdr(TEXT("User.Color"), 8.f, 1.f)), TEXT("Glow"));
+			Light(V, Blitz, 3.f);
+			Fx(V, S::Flash(V, TEXT("Ring"), R * 2.f, 0.5f, S::Hdr(TEXT("User.GlowColor"), 7.f, 1.f)), TEXT("Hex"));
+			const FName Glut = Fx(V, S::Embers(V, TEXT("Glut"), 60, R * 0.6f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f)), TEXT("Glow"));
+			Curl(V, Glut, 300.f, 0.02f);
+			Fx(V, S::Puff(V, TEXT("Staub"), 12, 100.f, 200.f, 0.8f, 1.4f, 200.f, 500.f, 30.f, Soot), TEXT("Smoke"));
+			break;
+		}
+		case EKind::Self:
+		{
+			// Aura am Körper: aufsteigende Funken, Hex-Rune, weiches Licht (endet nach vfx.duration)
+			const FName Aura = S::Stream(V, TEXT("Aura"), 60.f, 1.5f, 3.f, 0.5f, 0.9f, 40.f, 120.f, 150.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f), 40.f);
+			V.EmitterData(Aura, TEXT("{\"bLocalSpace\":true}"));
+			Fx(V, Aura, TEXT("Streak"));
+			Stretch(V, Aura, 1.f, 8.f);
+			Fx(V, S::Core(V, TEXT("Rune"), 120.f, S::Hdr(TEXT("User.GlowColor"), 5.f, 0.8f)), TEXT("Hex"));
+			const FName Halo = Fx(V, S::Core(V, TEXT("Halo"), 90.f, S::Hdr(TEXT("User.GlowColor"), 2.f, 0.4f)), TEXT("Glow"));
+			Light(V, Halo, 4.f);
+			break;
+		}
+		case EKind::Ground:
+		{
+			// Vorwarnung am Boden: Hex-Kreis im Radius, aufsteigende Funken (endet nach vfx.duration)
+			const FName Warn = Fx(V, S::Core(V, TEXT("Warnung"), R * 2.f, S::Hdr(TEXT("User.GlowColor"), 4.f, 0.7f)), TEXT("Hex"));
+			Light(V, Warn, 1.f);
+			const FName Funken = Fx(V, S::Stream(V, TEXT("Funken"), 30.f, 1.f, 2.f, 0.4f, 0.8f, 60.f, 160.f, 120.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f), R * 0.6f), TEXT("Streak"));
+			Stretch(V, Funken, 1.f, 8.f);
+			break;
+		}
+		case EKind::Shield:
+		{
+			// Schild vor der Hand: großes Hex-Sechseck, heller Kern in der Handfläche, kreisende Funken
+			Fx(V, S::Core(V, TEXT("Schild"), 120.f, S::Hdr(TEXT("User.GlowColor"), 4.f, 0.9f)), TEXT("Hex"));
+			const FName Kern = Fx(V, S::Core(V, TEXT("Kern"), 40.f, S::Hdr(TEXT("User.Color"), 6.f, 1.f)), TEXT("Glow"));
+			Light(V, Kern, 4.f);
+			const FName Funken = S::Stream(V, TEXT("Funken"), 40.f, 1.f, 2.f, 0.3f, 0.6f, 20.f, 60.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f), 70.f);
+			V.EmitterData(Funken, TEXT("{\"bLocalSpace\":true}"));
+			Fx(V, Funken, TEXT("Streak"));
+			break;
+		}
+		}
+		return V.Finish();
+	}
+
+	bool KitBuild(const FLook& L)
+	{
+		bool bOk = KitCharge(L) && KitMain(L) && KitImpact(L);
+		if (L.Kind == EKind::Beam || L.Kind == EKind::Projectile)
+		{
+			bOk &= KitRelease(L);
+		}
+		if (L.Kind == EKind::Beam)
+		{
+			bOk &= KitTracer(L);
+		}
+		return bOk;
+	}
+
+	// Eine Zeile je Weise (Reihenfolge egal). Format: { TEXT("id"), EKind::Art, Kategorie, Größe },
+	const FLook Looks[] = {
+		{ TEXT("glockenschild"), EKind::Shield, 3, 100.f },
+		{ TEXT("reinklang_konter"), EKind::Projectile, 3, 100.f },
+		{ TEXT("hammerton"), EKind::Cone, 1, 650.f },
+		{ TEXT("glutweise"), EKind::Projectile, 0, 100.f },
+		{ TEXT("frostweise"), EKind::Projectile, 2, 100.f },
+		{ TEXT("paukenschlag"), EKind::Area, 1, 520.f },
+		{ TEXT("haltelied"), EKind::Projectile, 2, 100.f },
+		{ TEXT("ziehklang"), EKind::Beam, 1, 100.f },
+		{ TEXT("sturmweise"), EKind::Beam, 0, 100.f },
+		{ TEXT("splitterchor"), EKind::Cone, 0, 900.f },
+		{ TEXT("bassbrecher"), EKind::Area, 1, 480.f },
+		{ TEXT("wirbelschlag"), EKind::Area, 1, 420.f },
+		{ TEXT("wiegenlied"), EKind::Cone, 2, 1100.f },
+		{ TEXT("atemwende"), EKind::Self, 3, 100.f },
+		{ TEXT("windstoss"), EKind::Cone, 1, 1200.f },
+		{ TEXT("flutweise"), EKind::Cone, 1, 1000.f },
+		{ TEXT("hagelchor"), EKind::Projectile, 0, 100.f },
+		{ TEXT("donnerkeil"), EKind::Projectile, 0, 100.f },
+		{ TEXT("wirbelflut"), EKind::Area, 1, 800.f },
+		{ TEXT("felsfaust"), EKind::Projectile, 0, 100.f },
+		{ TEXT("glutpeitsche"), EKind::Beam, 0, 100.f },
+		{ TEXT("prellschlag"), EKind::Projectile, 1, 100.f },
+		{ TEXT("pfeilnote"), EKind::Projectile, 0, 100.f },
+		{ TEXT("trommelfeuer"), EKind::Projectile, 0, 100.f },
+		{ TEXT("stosskadenz"), EKind::Cone, 1, 260.f },
+		{ TEXT("spiegelklang"), EKind::Self, 3, 100.f },
+		{ TEXT("gegenklang"), EKind::Projectile, 2, 100.f },
+		{ TEXT("stillpunkt"), EKind::Area, 2, 400.f },
+		{ TEXT("reifpfad"), EKind::Self, 2, 100.f },
+		{ TEXT("funkenregen"), EKind::Ground, 0, 350.f },
+		{ TEXT("erdweise"), EKind::Ground, 1, 180.f },
+	};
+
 	int32 Build(const TArray<FString>& Ids)
 	{
 		struct FEntry { const TCHAR* Id; bool (*Fn)(); };
@@ -168,6 +394,13 @@ namespace EwigfelsFxNeu
 			if (Ids.Num() == 0 || Ids.Contains(Entry.Id))
 			{
 				Built += Entry.Fn() ? 1 : 0;
+			}
+		}
+		for (const FLook& L : Looks)
+		{
+			if (Ids.Num() == 0 || Ids.Contains(L.Id))
+			{
+				Built += KitBuild(L) ? 1 : 0;
 			}
 		}
 		UE_LOG(LogTemp, Display, TEXT("[Ewigfels FX] neuer Look: %d Weise(n) ohne Fehler"), Built);
