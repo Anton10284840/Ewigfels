@@ -165,6 +165,13 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeDuration = 0.4f;
 
+	/** Ausweichschritt (zur Seite/zurück): kürzer und schneller als die Rolle nach vorn. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
+	float SidestepDistance = 330.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
+	float SidestepDuration = 0.26f;
+
 	/** Unverwundbar ab Beginn des Ausweichens (i-Frames). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeInvulnerability = 0.32f;
@@ -268,7 +275,7 @@ protected:
 
 	// Netzwerk
 	UFUNCTION(Server, Reliable)
-	void Server_Dodge(FVector_NetQuantizeNormal Direction);
+	void Server_Dodge(FVector_NetQuantizeNormal Direction, bool bRoll);
 
 	UFUNCTION(Server, Reliable)
 	void Server_SetLockedOn(bool bLocked);
@@ -282,7 +289,7 @@ protected:
 
 	/** Ausweichrolle für alle anderen sichtbar machen (der eigene Client spielt sie schon bei der Eingabe). */
 	UFUNCTION(NetMulticast, Unreliable)
-	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction);
+	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction, bool bRoll);
 
 	// Finisher (EwigfelsCharacterFinisher.cpp): verbraucht alle vollen Segmente, Wucht wächst mit der Zahl
 	void InputFinisher();
@@ -340,8 +347,10 @@ protected:
 
 private:
 	void ApplyDefaultLook();
-	void StartDodge(const FVector& Direction);
-	void PlayDodgeFx(const FVector& Direction);
+	void StartDodge(const FVector& Direction, bool bRoll);
+	void PlayDodgeFx(const FVector& Direction, bool bRoll);
+	/** Nach vorn (Blickrichtung der Kamera) = Rolle, sonst Ausweichschritt. */
+	bool IsRollDirection(const FVector& Direction) const;
 	void UpdateRotationMode();
 	void UpdateCamera(float DeltaSeconds);
 	void DetectExternalCamera();
@@ -389,6 +398,8 @@ private:
 	bool bStickFlickArmed = true;
 	bool bUsingGamepad = false;
 	float LastDodgeTime = -100.f;
+	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
+	bool bDodgeIsRoll = true;
 	float LocalCastPoseUntil = 0.f;
 	float DefaultArmLength = 340.f;
 	float DefaultFov = 80.f;

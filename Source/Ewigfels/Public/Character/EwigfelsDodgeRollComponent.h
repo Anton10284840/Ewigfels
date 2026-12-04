@@ -22,14 +22,14 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	/** Rolle in Weltrichtung Direction (flach), Dauer in Sekunden. Body = sichtbarer Körper (Mesh oder Platzhalter). */
-	void PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body);
+	void PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body, bool bRoll = true);
 
 	/** Abbrechen (Treffer, Tod): Körper sofort wieder gerade. */
 	void StopRoll();
 
 	bool IsRolling() const { return Elapsed >= 0.f; }
 
-	/** Montagen je Richtung (vor, zurück, links, rechts). Fehlt eine, rollt der Körper selbst. */
+	/** Vor = Rolle (für alle Richtungen), zurück/links/rechts = Ausweichschritt. Fehlt eine, bewegt sich der Körper selbst. */
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
 	FSoftObjectPath MontageForward = FSoftObjectPath(TEXT("/Game/Animations/Combat/AM_Rolle_Vor.AM_Rolle_Vor"));
 
@@ -59,5 +59,5 @@ private:
 	FVector WorldDirection = FVector::ForwardVector;
 	float Duration = 0.4f;
 	float Elapsed = -1.f; // < 0 = keine Rolle
-	bool bProcedural = false;
+	bool bSpin = true; // false = Ausweichschritt (nur lehnen)
 };

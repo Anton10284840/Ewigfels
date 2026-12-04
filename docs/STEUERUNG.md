@@ -28,7 +28,7 @@ Holt ein Gegner gegen dich aus, erscheint über deinem Kopf ein Symbol mit Ring,
 - Mehrere Angriffe gleichzeitig: „x2“ daneben und kurze Zeitlupe (nur Einzelspiel).
 Schild und Ausweichen gehen immer, auch mitten im Zaubern (die Weise wird abgebrochen).
 Der Schild ist ein blaues Licht-Sechseck vor dir, gespannt aus der linken Hand; er blitzt bei jedem Block auf, bei der Parade hell.
-Ausweichen = Rolle in Laufrichtung (ohne Richtung: zurück). Eigene Roll-Animationen: `/Game/Animations/Combat/AM_Rolle_Vor|Zurueck|Links|Rechts` – fehlen sie, rollt der Körper selbst.
+Ausweichen: nach vorn = Rolle, zur Seite/zurück (oder ohne Richtung) = schneller Ausweichschritt, der Blick bleibt beim Gegner. Animationen: `/Game/Animations/Combat/AM_Rolle_Vor` (Rolle) und `AM_Rolle_Zurueck|Links|Rechts` (Schritte) – fehlen sie, bewegt sich der Körper selbst.
 
 ## Kombo und Finisher
 Rechts zählt die Kombo jeden Treffer. Wirst du ungeblockt getroffen oder triffst 3 Sekunden nichts, endet sie.

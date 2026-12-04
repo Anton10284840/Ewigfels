@@ -341,16 +341,17 @@ void AEwigfelsCharacter::InputDodge()
 		Dir = -GetActorForwardVector(); // ohne Richtung: Schritt zurück
 	}
 	LastDodgeTime = Now;
+	const bool bRoll = IsRollDirection(Dir);
 	if (!HasAuthority())
 	{
-		StartDodge(Dir); // Vorhersage
-		PlayDodgeFx(Dir);
+		StartDodge(Dir, bRoll); // Vorhersage
+		PlayDodgeFx(Dir, bRoll);
 	}
-	Server_Dodge(Dir);
+	Server_Dodge(Dir, bRoll);
 	NoteTutorialStep(StepDodge);
 }
 
-void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal Direction)
+void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal Direction, bool bRoll)
 {
 	if (!Combat->CanAct() || IsDodging() || !Caster->TrySpendAtem(DodgeAtemCost))
 	{
@@ -359,40 +360,49 @@ void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal D
 	Caster->CancelForDefense();
 	Caster->RequestShield(false);
 	Combat->SetInvulnerableFor(DodgeInvulnerability);
-	StartDodge(FVector(Direction).GetSafeNormal2D());
-	Multicast_DodgeFx(Direction);
+	StartDodge(FVector(Direction).GetSafeNormal2D(), bRoll);
+	Multicast_DodgeFx(Direction, bRoll);
 }
 
-void AEwigfelsCharacter::Multicast_DodgeFx_Implementation(FVector_NetQuantizeNormal Direction)
+void AEwigfelsCharacter::Multicast_DodgeFx_Implementation(FVector_NetQuantizeNormal Direction, bool bRoll)
 {
 	// Der eigene Client hat schon bei der Eingabe gerollt
 	if (HasAuthority() || !IsLocallyControlled())
 	{
-		PlayDodgeFx(FVector(Direction).GetSafeNormal2D());
+		PlayDodgeFx(FVector(Direction).GetSafeNormal2D(), bRoll);
 	}
 }
 
-void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction)
+bool AEwigfelsCharacter::IsRollDirection(const FVector& Direction) const
+{
+	const FVector Ahead = FRotator(0.f, GetControlRotation().Yaw, 0.f).Vector();
+	return FVector::DotProduct(Ahead, Direction.GetSafeNormal2D()) > 0.5f;
+}
+
+void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction, bool bRoll)
 {
 	if (GetNetMode() == NM_DedicatedServer)
 	{
 		return;
 	}
 	USceneComponent* Body = (GetMesh() && GetMesh()->GetSkeletalMeshAsset()) ? static_cast<USceneComponent*>(GetMesh()) : PlaceholderBody.Get();
-	DodgeRoll->PlayRoll(Direction, DodgeDuration, Body);
+	DodgeRoll->PlayRoll(Direction, bRoll ? DodgeDuration : SidestepDuration, Body, bRoll);
 	// Kurzer Lichtschweif am Boden
 	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation() - FVector(0.f, 0.f, 70.f), Direction.Rotation(),
 		FLinearColor(0.6f, 0.75f, 1.f), FVector(0.3f, 0.3f, 0.05f), FVector(2.5f, 0.6f, 0.05f), 0.3f, 1500.f, 300.f);
 }
 
-void AEwigfelsCharacter::StartDodge(const FVector& Direction)
+void AEwigfelsCharacter::StartDodge(const FVector& Direction, bool bRoll)
 {
 	TSharedPtr<FRootMotionSource_ConstantForce> Force = MakeShared<FRootMotionSource_ConstantForce>();
 	Force->InstanceName = DodgeSourceName;
 	Force->AccumulateMode = ERootMotionAccumulateMode::Override;
 	Force->Priority = 5;
-	Force->Force = Direction * (DodgeDistance / DodgeDuration);
-	Force->Duration = DodgeDuration;
+	bDodgeIsRoll = bRoll;
+	const float Distance = bRoll ? DodgeDistance : SidestepDistance;
+	const float Duration = bRoll ? DodgeDuration : SidestepDuration;
+	Force->Force = Direction * (Distance / Duration);
+	Force->Duration = Duration;
 	Force->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
 	Force->FinishVelocityParams.ClampVelocity = GetCharacterMovement()->MaxWalkSpeed;
 	GetCharacterMovement()->ApplyRootMotionSource(Force);
@@ -710,7 +720,8 @@ void AEwigfelsCharacter::UpdateRotationMode()
 {
 	const bool bLocked = IsLocallyControlled() ? LockOn->GetTarget() != nullptr : bLockedOnReplicated;
 	const bool bCasting = Caster->IsCasting() || GetWorld()->GetTimeSeconds() < LocalCastPoseUntil;
-	const bool bNewStrafe = (bLocked || bCasting || Caster->IsShieldUp()) && !IsDodging();
+	// Rolle: Figur dreht sich in Laufrichtung; Ausweichschritt: Blick bleibt nach vorn
+	const bool bNewStrafe = IsDodging() ? !bDodgeIsRoll : (bLocked || bCasting || Caster->IsShieldUp());
 	if (bNewStrafe != bStrafing)
 	{
 		bStrafing = bNewStrafe;

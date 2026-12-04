@@ -13,7 +13,7 @@ UEwigfelsDodgeRollComponent::UEwigfelsDodgeRollComponent()
 	SetIsReplicatedByDefault(false);
 }
 
-void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body)
+void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body, bool bRoll)
 {
 	ACharacter* Character = Cast<ACharacter>(GetOwner());
 	if (!Character || GetNetMode() == NM_DedicatedServer)
@@ -28,20 +28,25 @@ void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDur
 	}
 	Duration = FMath::Max(0.1f, InDuration);
 
-	// Richtung relativ zur Blickrichtung → passende Montage
-	const FVector Local = Character->GetActorRotation().UnrotateVector(WorldDirection);
-	const FSoftObjectPath& Path = FMath::Abs(Local.X) >= FMath::Abs(Local.Y)
-		? (Local.X >= 0.f ? MontageForward : MontageBackward)
-		: (Local.Y >= 0.f ? MontageRight : MontageLeft);
-	UAnimMontage* Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(Path));
-	if (!Montage)
+	bSpin = bRoll;
+	UAnimMontage* Montage = nullptr;
+	if (bRoll)
 	{
-		// Nur eine Vorwärtsrolle vorhanden: Figur in die Ausweichrichtung drehen und vorwärts rollen
+		// Rolle: immer die Vorwärtsrolle, Figur dreht sich dafür in die Ausweichrichtung
 		Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(MontageForward));
 		if (Montage && (Character->HasAuthority() || Character->IsLocallyControlled()))
 		{
 			Character->SetActorRotation(WorldDirection.Rotation());
 		}
+	}
+	else
+	{
+		// Ausweichschritt: Blickrichtung bleibt, Montage passend zur Seite
+		const FVector Local = Character->GetActorRotation().UnrotateVector(WorldDirection);
+		const FSoftObjectPath& Path = FMath::Abs(Local.X) >= FMath::Abs(Local.Y)
+			? MontageBackward
+			: (Local.Y >= 0.f ? MontageRight : MontageLeft);
+		Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(Path));
 	}
 	if (Montage)
 	{
@@ -101,9 +106,10 @@ void UEwigfelsDodgeRollComponent::TickComponent(float DeltaTime, ELevelTick Tick
 	// Die Figur dreht sich während der Rolle evtl. mit, darum Richtung jedes Bild neu in Figur-Koordinaten.
 	const FVector Dir = Owner->GetActorRotation().UnrotateVector(WorldDirection).GetSafeNormal2D();
 	const FVector Axis = FVector::CrossProduct(FVector::UpVector, Dir).GetSafeNormal();
-	const float Angle = TWO_PI * FMath::InterpEaseInOut(0.f, 1.f, T, 1.6f);
 	const float Arc = FMath::Sin(PI * T);
-	const float Scale = 1.f - Tuck * Arc;
+	// Rolle: eine volle Drehung; Ausweichschritt: nur kurz in die Richtung lehnen
+	const float Angle = bSpin ? TWO_PI * FMath::InterpEaseInOut(0.f, 1.f, T, 1.6f) : FMath::DegreesToRadians(14.f) * Arc;
+	const float Scale = bSpin ? 1.f - Tuck * Arc : 1.f;
 	const FVector Drop(0.f, 0.f, -Sink * Arc);
 
 	const FTransform Spin(FQuat(Axis, Angle), Drop, FVector(Scale));
