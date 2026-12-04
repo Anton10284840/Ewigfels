@@ -169,8 +169,11 @@ def do_rocks(eas, rng, groups):
         m = load(g["mesh"])
         if not m:
             continue
+        lo, hi = bounds(m)
+        base = 100.0 / max((hi - lo).z, 1.0)   # 1 m hoch
         for x, y in g["locs"]:
-            place(eas, m, x, y, rng.uniform(0, 360), rng.uniform(*g["scale"]), z=-20, label="Fels_%02d" % n)
+            s = base * rng.uniform(*g["height_m"])
+            place(eas, m, x, y, rng.uniform(0, 360), s, z=(-lo.z - 0.15 * (hi - lo).z) * s, label="Fels_%02d" % n)
             n += 1
     log("Felsen: %d" % n)
 
@@ -202,32 +205,32 @@ def do_props(eas, props):
             place(eas, m, p["loc"][0], p["loc"][1], p["yaw"], 1.0, label="Requisit_%02d" % i)
 
 
-def do_ground(eas, folder):
-    """Megascans-Pflastertexturen ins weltbezogene Triplanar-Material (keine Streckung auf der 80-m-Fläche)."""
+def surface_mi(name, folder, tile, tint):
+    """Megascans-Texturen (Farbe + Normal) ins weltbezogene Triplanar-Material: keine Streckung auf großen Flächen."""
     parent_path = MAT_DIR + "/M_EwigfelsTriplanar"
     if not eal.does_asset_exist(parent_path) or not eal.does_directory_exist(folder):
-        warn("Pflaster: Triplanar-Material oder Ordner fehlt")
-        return
+        warn("%s: Triplanar-Material oder Ordner fehlt (%s)" % (name, folder))
+        return None
     color = normal = None
     for p in eal.list_assets(folder, recursive=True, include_folder=False):
-        name = p.split(".")[-1].lower()
-        if not name.startswith("t_"):
+        n = p.split(".")[-1].lower()
+        if not n.startswith("t_"):
             continue
-        if normal is None and (name.endswith("_n") or "normal" in name):
+        if normal is None and (n.endswith("_n") or "normal" in n):
             normal = p
-        elif color is None and (name.endswith("_b") or name.endswith("_b-o") or name.endswith("_d") or "basecolor" in name or "albedo" in name):
+        elif color is None and (n.endswith("_b") or n.endswith("_b-o") or n.endswith("_d") or "basecolor" in n or "albedo" in n):
             color = p
     if not color:
-        warn("Pflaster: keine Farbtextur gefunden")
-        return
-    mi_path = MAT_DIR + "/MI_Benchmark_Pflaster"
+        warn("%s: keine Farbtextur in %s" % (name, folder))
+        return None
+    mi_path = MAT_DIR + "/MI_Benchmark_" + name
     if eal.does_asset_exist(mi_path):
         eal.delete_asset(mi_path)
-    mi = asset_tools.create_asset("MI_Benchmark_Pflaster", MAT_DIR, unreal.MaterialInstanceConstant,
+    mi = asset_tools.create_asset("MI_Benchmark_" + name, MAT_DIR, unreal.MaterialInstanceConstant,
                                   unreal.MaterialInstanceConstantFactoryNew())
     mel.set_material_instance_parent(mi, unreal.load_asset(parent_path))
     ground = MAT_DIR + "/MI_Ewigfels_Ground"
-    if eal.does_asset_exist(ground):   # Rauheit/AO vom bisherigen Pflaster übernehmen
+    if eal.does_asset_exist(ground):   # Rauheit/AO vom ambientCG-Pflaster übernehmen
         g = unreal.load_asset(ground)
         for k in ("Roughness", "AO"):
             t = mel.get_material_instance_texture_parameter_value(g, k)
@@ -236,13 +239,25 @@ def do_ground(eas, folder):
     mel.set_material_instance_texture_parameter_value(mi, "BaseColor", unreal.load_asset(color))
     if normal:
         mel.set_material_instance_texture_parameter_value(mi, "Normal", unreal.load_asset(normal))
-    mel.set_material_instance_scalar_parameter_value(mi, "TileSize", 250.0)
+    mel.set_material_instance_scalar_parameter_value(mi, "TileSize", float(tile))
+    mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(tint, tint, tint, 1.0))
     mel.update_material_instance(mi)
     eal.save_loaded_asset(mi)
-    for a in eas.get_all_level_actors():
-        if a.get_actor_label() == "Pflaster":
-            a.static_mesh_component.set_material(0, mi)
-    log("Pflaster: %s + %s" % (color.split(".")[-1], (normal or "-").split(".")[-1]))
+    log("%s: %s + %s" % (name, color.split(".")[-1], (normal or "-").split(".")[-1]))
+    return mi
+
+
+def do_surfaces(eas, surfaces):
+    for s in surfaces:
+        mi = surface_mi(s["name"], s["folder"], s["tile_cm"], s.get("tint", 1.0))
+        if not mi:
+            continue
+        n = 0
+        for a in eas.get_all_level_actors():
+            if str(a.get_folder_path()).startswith("Benchmark/Grundform") and any(a.get_actor_label().startswith(p) for p in s["labels"]):
+                a.static_mesh_component.set_material(0, mi)
+                n += 1
+        log("%s auf %d Grundform-Teile" % (s["name"], n))
 
 
 def main():
@@ -254,7 +269,7 @@ def main():
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     les.load_level("/Game/Maps/L_Benchmark_Hof")
     clear(eas)
-    do_ground(eas, cfg["ground_material"])
+    do_surfaces(eas, cfg["surfaces"])
     do_walls(eas, cfg["walls"])
     do_single(eas, cfg["arcade"], "Arkade", "height_m")
     do_single(eas, cfg["gate"], "Torbogen", "width_m")
