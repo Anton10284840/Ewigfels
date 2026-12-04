@@ -2,34 +2,227 @@
   "_info": "Licht-Presets der Grafik-Benchmark-Szene (Phase 4). Gelesen von Scripts/Python/create_benchmark_scene.py. Werte aus docs/ART_BIBLE.md §3 und §5. Einheiten: Sonne/Mond Lux, Punktlichter Lumen, Farbtemperatur Kelvin, Winkel Grad, Entfernungen cm.",
   "gold": {
     "name": "Goldene Stunde",
-    "sun":   {"enabled": true, "pitch": -6.0, "yaw": 200.0, "lux": 6.0, "kelvin": 3200, "source_angle": 1.2, "volumetric": 2.5, "contact_shadow": 0.02, "shadows": true},
-    "moon_ilse": {"enabled": false},
-    "moon_morn": {"enabled": false},
-    "sky_light": {"intensity": 1.0, "lower_hemisphere": [0.18, 0.15, 0.12]},
-    "fog": {"density": 0.018, "falloff": 0.22, "inscatter": [0.95, 0.72, 0.48], "volumetric": true, "scattering": 0.7, "albedo": [1.0, 0.92, 0.80], "extinction": 0.8, "start": 600},
-    "clouds": {"enabled": true},
-    "post": {"bloom": 0.35, "vignette": 0.30, "grain": 0.10, "chromatic": 0.05, "motion_blur": 0.30, "exp_min": -1.0, "exp_max": 2.0, "exp_bias": 0.3, "exp_up": 3.0, "exp_down": 1.0, "white_temp": 6100, "contrast": 1.05, "saturation": 1.02},
-    "windows": {"lumen": 250, "kelvin": 2200, "radius": 900},
-    "rune":    {"lumen": 400, "color": [0.50, 0.83, 0.91], "radius": 700},
-    "lanterns": {"lumen": 0, "kelvin": 1900, "radius": 700},
-    "weather": {"Wetness": 0.0, "Puddles": 0.0, "SnowCover": 0.0, "WindStrength": 0.3, "WindDirection": 200.0, "Lightning": 0.0, "NachhallBlend": 0.0},
+    "sun": {
+      "enabled": true,
+      "pitch": -6.0,
+      "yaw": 200.0,
+      "lux": 6.0,
+      "kelvin": 3200,
+      "source_angle": 1.2,
+      "volumetric": 2.5,
+      "contact_shadow": 0.02,
+      "shadows": true
+    },
+    "moon_ilse": {
+      "enabled": false
+    },
+    "moon_morn": {
+      "enabled": false
+    },
+    "sky_light": {
+      "intensity": 1.0,
+      "lower_hemisphere": [
+        0.18,
+        0.15,
+        0.12
+      ]
+    },
+    "fog": {
+      "density": 0.018,
+      "falloff": 0.22,
+      "inscatter": [
+        0.95,
+        0.72,
+        0.48
+      ],
+      "volumetric": true,
+      "scattering": 0.7,
+      "albedo": [
+        1.0,
+        0.92,
+        0.8
+      ],
+      "extinction": 0.8,
+      "start": 600
+    },
+    "clouds": {
+      "enabled": true
+    },
+    "post": {
+      "bloom": 0.35,
+      "vignette": 0.3,
+      "grain": 0.1,
+      "chromatic": 0.05,
+      "motion_blur": 0.3,
+      "exp_min": -1.0,
+      "exp_max": 3.0,
+      "exp_bias": 0.0,
+      "exp_up": 3.0,
+      "exp_down": 1.0,
+      "white_temp": 6100,
+      "contrast": 1.05,
+      "saturation": 1.02
+    },
+    "windows": {
+      "lumen": 250,
+      "kelvin": 2200,
+      "radius": 900
+    },
+    "rune": {
+      "lumen": 400,
+      "color": [
+        0.5,
+        0.83,
+        0.91
+      ],
+      "radius": 700
+    },
+    "lanterns": {
+      "lumen": 0,
+      "kelvin": 1900,
+      "radius": 700
+    },
+    "weather": {
+      "Wetness": 0.0,
+      "Puddles": 0.0,
+      "SnowCover": 0.0,
+      "WindStrength": 0.3,
+      "WindDirection": 200.0,
+      "Lightning": 0.0,
+      "NachhallBlend": 0.0
+    },
     "rain": false,
-    "camera": {"loc": [-3400, -2500, 260], "rot": [-4.0, 18.0, 0.0], "focal": 35.0, "fstop": 2.8}
+    "camera": {
+      "loc": [
+        -3000,
+        -2400,
+        700
+      ],
+      "rot": [
+        -7.0,
+        18.0,
+        0.0
+      ],
+      "focal": 24.0,
+      "fstop": 4.0
+    }
   },
   "regen": {
     "name": "Regennacht",
-    "sun":   {"enabled": false},
-    "moon_ilse": {"enabled": true, "pitch": -38.0, "yaw": 150.0, "lux": 0.35, "kelvin": 8000, "source_angle": 0.6, "volumetric": 1.5, "contact_shadow": 0.02, "shadows": true},
-    "moon_morn": {"enabled": true, "pitch": -24.0, "yaw": 175.0, "lux": 0.05, "color": [0.85, 0.45, 0.32], "source_angle": 0.3, "volumetric": 0.5, "shadows": false},
-    "sky_light": {"intensity": 0.5, "lower_hemisphere": [0.02, 0.025, 0.035]},
-    "fog": {"density": 0.045, "falloff": 0.35, "inscatter": [0.10, 0.14, 0.22], "volumetric": true, "scattering": 0.4, "albedo": [0.80, 0.86, 1.0], "extinction": 1.6, "start": 0},
-    "clouds": {"enabled": true},
-    "post": {"bloom": 0.45, "vignette": 0.40, "grain": 0.12, "chromatic": 0.05, "motion_blur": 0.30, "exp_min": -4.0, "exp_max": 0.5, "exp_bias": -0.5, "exp_up": 3.0, "exp_down": 1.0, "white_temp": 7000, "contrast": 1.08, "saturation": 0.92},
-    "windows": {"lumen": 1400, "kelvin": 1900, "radius": 1400},
-    "rune":    {"lumen": 2500, "color": [0.50, 0.83, 0.91], "radius": 1600},
-    "lanterns": {"lumen": 900, "kelvin": 1900, "radius": 1100},
-    "weather": {"Wetness": 1.0, "Puddles": 0.7, "SnowCover": 0.0, "WindStrength": 0.6, "WindDirection": 160.0, "Lightning": 0.0, "NachhallBlend": 0.0},
+    "sun": {
+      "enabled": false
+    },
+    "moon_ilse": {
+      "enabled": true,
+      "pitch": -38.0,
+      "yaw": 150.0,
+      "lux": 0.25,
+      "kelvin": 8000,
+      "source_angle": 0.6,
+      "volumetric": 1.5,
+      "contact_shadow": 0.02,
+      "shadows": true
+    },
+    "moon_morn": {
+      "enabled": true,
+      "pitch": -24.0,
+      "yaw": 175.0,
+      "lux": 0.05,
+      "color": [
+        0.85,
+        0.45,
+        0.32
+      ],
+      "source_angle": 0.3,
+      "volumetric": 0.5,
+      "shadows": false
+    },
+    "sky_light": {
+      "intensity": 0.25,
+      "lower_hemisphere": [
+        0.02,
+        0.025,
+        0.035
+      ]
+    },
+    "fog": {
+      "density": 0.045,
+      "falloff": 0.35,
+      "inscatter": [
+        0.1,
+        0.14,
+        0.22
+      ],
+      "volumetric": true,
+      "scattering": 0.4,
+      "albedo": [
+        0.8,
+        0.86,
+        1.0
+      ],
+      "extinction": 1.6,
+      "start": 0
+    },
+    "clouds": {
+      "enabled": true
+    },
+    "post": {
+      "bloom": 0.45,
+      "vignette": 0.4,
+      "grain": 0.12,
+      "chromatic": 0.05,
+      "motion_blur": 0.3,
+      "exp_min": -1.5,
+      "exp_max": -1.5,
+      "exp_bias": 0.0,
+      "exp_up": 3.0,
+      "exp_down": 1.0,
+      "white_temp": 7500,
+      "contrast": 1.08,
+      "saturation": 0.85
+    },
+    "windows": {
+      "lumen": 450,
+      "kelvin": 1900,
+      "radius": 900
+    },
+    "rune": {
+      "lumen": 1800,
+      "color": [
+        0.5,
+        0.83,
+        0.91
+      ],
+      "radius": 1400
+    },
+    "lanterns": {
+      "lumen": 250,
+      "kelvin": 1900,
+      "radius": 700
+    },
+    "weather": {
+      "Wetness": 1.0,
+      "Puddles": 0.7,
+      "SnowCover": 0.0,
+      "WindStrength": 0.6,
+      "WindDirection": 160.0,
+      "Lightning": 0.0,
+      "NachhallBlend": 0.0
+    },
     "rain": true,
-    "camera": {"loc": [-3400, -2500, 180], "rot": [-3.0, 18.0, 0.0], "focal": 35.0, "fstop": 2.0}
+    "camera": {
+      "loc": [
+        -3000,
+        -2400,
+        650
+      ],
+      "rot": [
+        -7.0,
+        18.0,
+        0.0
+      ],
+      "focal": 24.0,
+      "fstop": 2.8
+    }
   }
 }
