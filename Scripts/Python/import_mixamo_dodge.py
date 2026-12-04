@@ -8,7 +8,8 @@ Macht:
   1. FBX importieren nach /Game/Animations/Combat/Mixamo (erste Datei mit Figur legt Mixamo-Skelett an)
   2. IK Rig Mixamo + Retargeter Mixamo -> UEFN, Animationen umzielen
   3. Montagen im DefaultSlot (ganzer Körper): AM_Rolle_Vor (Rolle), AM_Rolle_Links/Rechts/Zurueck (Ausweichschritt)
-Zuordnung nach Dateiname: "roll" -> Vor, "left" -> Links, "right" -> Rechts, "back" -> Zurueck. Pro Richtung zählt die neueste Datei.
+Zuordnung nach Dateiname: "roll" -> Vor, "left" -> Links, "right" -> Rechts, "back" -> Zurueck. Pro Richtung zählt
+"Standing Dodge *" vor "Dodging *", sonst die neueste Datei.
 """
 import glob
 import os
@@ -43,7 +44,10 @@ def make_or_load(path, cls, factory):
 
 
 def pick_files():
-    files = sorted(glob.glob(os.path.join(SRC_DIR, "*.fbx")), key=os.path.getmtime, reverse=True)
+    # "Standing Dodge *" zuerst: kurze Schritte aus dem Stand, passen zum Lock-on (Blick bleibt beim Gegner);
+    # die größeren "Dodging *"-Sprünge nur als Ersatz. Sonst die neueste Datei.
+    files = sorted(glob.glob(os.path.join(SRC_DIR, "*.fbx")),
+                   key=lambda f: ("standing" in os.path.basename(f).lower(), os.path.getmtime(f)), reverse=True)
     chosen = {}
     for direction, keys in DIRECTIONS:
         for f in files:
