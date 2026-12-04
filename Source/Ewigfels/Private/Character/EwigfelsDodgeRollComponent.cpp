@@ -33,7 +33,17 @@ void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDur
 	const FSoftObjectPath& Path = FMath::Abs(Local.X) >= FMath::Abs(Local.Y)
 		? (Local.X >= 0.f ? MontageForward : MontageBackward)
 		: (Local.Y >= 0.f ? MontageRight : MontageLeft);
-	if (UAnimMontage* Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(Path)))
+	UAnimMontage* Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(Path));
+	if (!Montage)
+	{
+		// Nur eine Vorwärtsrolle vorhanden: Figur in die Ausweichrichtung drehen und vorwärts rollen
+		Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(MontageForward));
+		if (Montage && (Character->HasAuthority() || Character->IsLocallyControlled()))
+		{
+			Character->SetActorRotation(WorldDirection.Rotation());
+		}
+	}
+	if (Montage)
 	{
 		// Montage auf die Rollzeit strecken
 		Character->PlayAnimMontage(Montage, Montage->GetPlayLength() / Duration);
