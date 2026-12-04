@@ -75,8 +75,8 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 
 ## F · Grafik-Maßstab: eine wunderschöne Szene
 
-- [ ] 33. 🤖 Plan und Liste der Gratis-Assets (Fab, Megascans, Poly Haven)
-- [ ] 34. 👤 Gratis-Assets in Fab zur Bibliothek hinzufügen (Claude schickt dir die Links einzeln)
+- [x] 33. 🤖 Plan und Liste der Gratis-Assets (Fab, Megascans, Poly Haven) → `docs/BENCHMARK_SZENE.md`, Licht-Presets + Aufbau-Skript
+- [ ] 34. 👤 ← jetzt dran (vorgezogen) Gratis-Assets in Fab zur Bibliothek hinzufügen (Claude schickt dir die Links einzeln)
 - [ ] 35. 🤝 Akademie-Innenhof und Waldrand bauen, goldene Stunde und Regennacht
 - [ ] 36. 🤖 Baukasten für Architektur (Wände, Bögen, Fenster, Dächer)
 - [ ] 37. 👤 Anschauen: Ist das der Maßstab? Sonst sagen, was fehlt
