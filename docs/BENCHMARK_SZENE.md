@@ -81,3 +81,10 @@ Ablauf rendern
 3. Movie Render Queue: S1, S2, S3 rendern (1440p, 30 fps, Anti-Aliasing 8 Samples).  
 4. `py ".../create_benchmark_scene.py" regen licht` ausführen, dann S4 und S5 rendern.  
 5. Die fünf Clips zusammenschneiden (Überblendung bei 32 s von Gold zu Regen), Texte einblenden.
+
+## 8. Echte Teile (Megascans/Fab)
+Importiert am 04.12.2026 über das Fab-Fenster im Editor (Asset-Pfade: `docs/benchmark_assets.txt`). Die Megaplants-Bäume brauchen das Plugin **Procedural Vegetation Editor** (in `Ewigfels.uproject` aktiv).
+
+`Scripts/Python/dress_benchmark_scene.py` setzt die Teile nach `Content/Data/World/Benchmark_Ausstattung.json` in die Map: Mauern entlang der Fassaden, Arkadenbögen, Torbogen, Buchen und Hainbuchen mit Setzlingen und Farn am Waldrand, Felsen, Steinpfad durchs Tor, zwei Bänke, Pflaster-Texturen im weltbezogenen Material. Ersetzte Grundform-Teile werden entfernt. Reihenfolge: erst `create_benchmark_scene.py gold`, dann `dress_benchmark_scene.py`.
+
+Noch offen: Village-Paket und drei Megascans-Downloads sind beim Import gescheitert (erneut holen). Vier Community-Assets brauchen vor einer Veröffentlichung eine Lizenzprüfung (CREDITS ⚠️).
