@@ -45,6 +45,7 @@
 		{ "Name": "HairStrands", "Enabled": true },
 		{ "Name": "LiveLink", "Enabled": true },
 		{ "Name": "LiveLinkControlRig", "Enabled": true },
+		{ "Name": "MetaHumanLiveLink", "Enabled": true },
 		{ "Name": "Mover", "Enabled": true },
 		{ "Name": "NetworkPrediction", "Enabled": true },
 		{ "Name": "ChaosMover", "Enabled": true },
