@@ -64,3 +64,20 @@ Regeln: Nur Megascans-/CC0-Bausteine, **keine fertigen Umgebungen anderer Spiele
 ## 6. Leistung (RTX 5070, 1440p, High)
 
 Ziel ≥ 60 FPS im Gameplay mit TSR. Nanite für alle statischen Meshes inkl. Megaplants, VSM, Lumen HW-RT. Schattenwerfende Punktlichter begrenzen (Skript: jedes dritte Fenster).
+
+## 7. Trailer (60 s)
+
+| Shot | Zeit | Stimmung | Bild |
+|---|---|---|---|
+| S1 | 0–12 s | Goldene Stunde | Langsamer Flug am Glockenturm vorbei, Sonne sinkt hinter den Wald |
+| S2 | 12–24 s | Goldene Stunde | Hinab in den Hof durch die Lichtstrahlen, Staub glitzert |
+| S3 | 24–32 s | Goldene Stunde | Nah an die Brunnenrune, sie leuchtet auf |
+| S4 | 32–48 s | Regennacht | Regennacht: Tropfen in Pfützen, Kerzenfenster spiegeln sich, Monde über dem Wald |
+| S5 | 48–60 s | Regennacht | Durchs Waldtor in den Nebel, ein Blitz, Titel |
+
+Ablauf rendern  
+1. Im Editor `py ".../create_benchmark_scene.py" gold` ausführen.  
+2. `py ".../create_trailer_sequence.py"` ausführen (legt `LS_Trailer_S1` bis `S5` an).  
+3. Movie Render Queue: S1, S2, S3 rendern (1440p, 30 fps, Anti-Aliasing 8 Samples).  
+4. `py ".../create_benchmark_scene.py" regen licht` ausführen, dann S4 und S5 rendern.  
+5. Die fünf Clips zusammenschneiden (Überblendung bei 32 s von Gold zu Regen), Texte einblenden.

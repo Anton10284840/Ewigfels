@@ -275,7 +275,7 @@ def build_light(eas, pr):
     setp(fc, "fog_height_falloff", f["falloff"])
     setp(fc, ["fog_inscattering_luminance", "fog_inscattering_color"], col(f["inscatter"]))
     setp(fc, "start_distance", float(f["start"]))
-    setp(fc, "volumetric_fog", f["volumetric"])
+    setp(fc, ["enable_volumetric_fog", "volumetric_fog"], f["volumetric"])
     setp(fc, "volumetric_fog_scattering_distribution", f["scattering"])
     setp(fc, "volumetric_fog_albedo", unreal.Color(r=int(f["albedo"][0] * 255), g=int(f["albedo"][1] * 255), b=int(f["albedo"][2] * 255), a=255))
     setp(fc, "volumetric_fog_extinction_scale", f["extinction"])
@@ -323,8 +323,8 @@ def find_rain_system():
     flt = unreal.ARFilter(class_paths=[unreal.TopLevelAssetPath("/Script/Niagara", "NiagaraSystem")],
                           package_paths=["/Game"], recursive_paths=True)
     for d in reg.get_assets(flt):
-        name = str(d.asset_name).lower()
-        if "rain" in name or "regen" in name:
+        parts = str(d.asset_name).lower().split("_")  # ganze Namensteile, sonst trifft "funkenregen"
+        if "rain" in parts or "regen" in parts:
             return d.get_asset()
     return None
 
