@@ -38,6 +38,11 @@ namespace EwigfelsSpellEffects
 	 */
 	EWIGFELS_API float ComputeDamage(const FEwigfelsSpellEffect& Effect, const UEwigfelsCombatComponent* Target, bool& bOutConsume);
 
+	/** Zauber-Kombo-Bonus: Ziel von einer anderen Weise hochgehalten (×1,5) oder in der Luft (×1,25). */
+	constexpr float AirComboHeldBonus = 1.5f;
+	constexpr float AirComboFallingBonus = 1.25f;
+	EWIGFELS_API float AirComboMultiplier(const AActor* Target, const AActor* Caster, FName SpellId);
+
 	/** Liegt Point im Kegel (Origin, Forward, Range, voller Winkel in Grad)? Höhe zählt nur halb (flacher Kegel). */
 	EWIGFELS_API bool IsInCone(const FVector& Origin, const FVector& Forward, float Range, float AngleDeg, const FVector& Point);
 

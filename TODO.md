@@ -4,7 +4,7 @@ Stand: 02.12.2026, 15:20 Uhr
 
 ## 👉 Dein nächster Schritt
 
-> **PR #26 übernehmen** (Schritt 14): Auf GitHub den grünen Knopf „Merge pull request“ drücken. PR #26 enthält alles aus PR #15, nur ohne Konflikte.
+> **Spieler-MetaHuman und Lippen-Test** (Schritt 22): Zusammen mit Claude die Spielfigur als MetaHuman einsetzen und prüfen, ob die Lippen zur Sprache passen.
 
 Sobald du dran bist, sagt Claude dir Bescheid, immer nur ein Schritt pro Nachricht.
 
@@ -38,11 +38,11 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 11. 👤 „Paragon: Gideon“ aus Fab hinzugefügt (Fingergesten, Gegnerkörper)
 - [x] 11a. 🤖 Zauberworte für die ersten Weisen (Scintivox, Campanimur …)
 - [x] 12. 👤 Pixel 10 Pro eingerichtet (statt Webcam): Live Link Face, gleiches WLAN, Kamera 4K/60 FPS
-- [ ] 12a. 🤝 Handy per Live Link mit Unreal verbinden + Probeaufnahme, sobald der PC frei ist
+- [x] 12a. 🤝 Handy per Live Link mit Unreal verbinden: Gesicht kommt live an (Pixel per USB als Webcam + Live-Link-Quelle „MetaHuman (Video)“)
 - [ ] 13. 🟨 🤝 Blitz aus den Fingern, Zauber mit eigener Wirkung, magische Landung, Foto-Look (PR #15, am PC grün gebaut)
   - [x] 🤖 Fingergesten aus Gideon (9 Gesten), Zauberrad mit 6 Plätzen, Zauberbuch zum Wählen, bunte Kampf-Anzeige (Controller + Maus)
   - [ ] 🤝 Am PC bauen und Zauberrad/Zauberbuch anschauen
-- [ ] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte) ← **jetzt dran**
+- [ ] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte)
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
 - [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 02.12.: 32 von 60 Kernweisen spielbar (Gruppe 3 in `Kampfweisen3.json`)
@@ -55,7 +55,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [ ] 20. 🤝 PR #19 am PC bauen und testen, Köpfe einbauen (wartet, bis Schritt 13 am PC fertig ist)
 - [ ] 20a. 👤 PR #19 übernehmen, wenn Claude „fertig“ sagt
 - [ ] 21. 👤 Eigene Figur im Editor zusammenstellen und sagen, ob es gefällt
-- [ ] 22. 🤝 Spieler-MetaHuman und Lippen-Test
+- [ ] 22. 🤝 Spieler-MetaHuman und Lippen-Test ← **jetzt dran**
 
 ## D · Story, Dialoge, Regionen für Akt 1 (Text und Daten) 🟨
 

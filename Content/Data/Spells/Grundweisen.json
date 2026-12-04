@@ -385,11 +385,9 @@
   "loadout": [
     "funkenstoss",
     "glockenschild",
-    "hammerton",
-    "frostweise",
-    "haltelied",
-    "ziehklang",
-    "glutweise",
-    "sturmweise"
+    "haltelied", "ziehklang", "hammerton", "glutweise", "frostweise", "donnerkeil",
+    "glutpeitsche", "wiegenlied", "paukenschlag", "sturmweise", "felsfaust", "splitterchor",
+    "wirbelflut", "windstoss", "bassbrecher", "hagelchor", "trommelfeuer", "prellschlag",
+    "spiegelklang", "gegenklang", "flutweise", "funkenregen", "erdweise", "pfeilnote"
   ]
 }

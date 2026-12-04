@@ -139,12 +139,28 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void SetLoadout(const TArray<FName>& NewLoadout);
 
-	/** Plätze im Zauberrad (Inventar der Weisen, die man gerade dabeihat). Basis-Weise und Schild kommen dazu. */
-	static constexpr int32 WheelSlotCount = 6;
+	/** Zauber-Sets: 4 Sets mit je 4 Plätzen. Basis-Weise und Schild kommen dazu (immer dabei). */
+	static constexpr int32 SetCount = 4;
+	static constexpr int32 SlotsPerSet = 6;
 
-	/** Zauberbuch: Weise auf Platz 1–6 legen. Liegt sie schon woanders, tauschen die Plätze. Lokal aufrufen, läuft auf dem Server. */
+	/** Zauberbuch: Weise auf Platz 1–4 von Set 0–3 legen. Liegt sie im selben Set schon woanders, tauschen die Plätze.
+	 *  Dieselbe Weise darf in mehreren Sets liegen. Lokal aufrufen, läuft auf dem Server. */
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Magic")
-	void RequestSetWheelSlot(int32 SlotIndex, FName SpellId);
+	void RequestSetSlot(int32 SetIndex, int32 SlotIndex, FName SpellId);
+
+	/** Aktives Set wechseln (F1–F4, Mausrad, Steuerkreuz). Lokal sofort, Server bestätigt. */
+	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Magic")
+	void RequestSelectSet(int32 SetIndex);
+
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
+	int32 GetActiveSet() const { return ActiveSet; }
+
+	/** Weise auf Platz 1–4 von Set 0–3. NAME_None, wenn leer. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
+	FName GetSetSpell(int32 SetIndex, int32 SlotIndex) const;
+
+	/** Reine Rechenfunktion (getestet): Belegung in feste Form bringen = Basis, Schild, dann 16 Plätze (leer = NAME_None). */
+	static TArray<FName> NormalizeSetLoadout(const TArray<FName>& Raw, FName Basic, FName Shield);
 
 	/** Alle Weisen, die die Figur kann (Zauberbuch). Basis und Schild eingeschlossen. */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
@@ -179,7 +195,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	TArray<FName> GetLoadout() const { return Loadout; }
 
-	/** Weise auf Platz 1–8 (Belegung ohne Basis- und Schild-Weise), 0 = Basis. NAME_None, wenn leer. */
+	/** Weise auf Platz 1–4 des aktiven Sets, 0 = Basis. NAME_None, wenn leer. */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	FName GetSlotSpell(int32 SlotIndex) const;
 
@@ -288,10 +304,13 @@ protected:
 	void Server_SetShield(bool bUp);
 
 	UFUNCTION(Server, Reliable)
-	void Server_SetWheelSlot(int32 SlotIndex, FName SpellId);
+	void Server_SetSetSlot(uint8 SetIndex, uint8 SlotIndex, FName SpellId);
 
-	/** Belegung neu ordnen: Basis, Schild, dann Platz 1–6 (fehlende = leer). Nur Server. */
-	void ApplyWheel(const TArray<FName>& Wheel);
+	UFUNCTION(Server, Reliable)
+	void Server_SelectSet(uint8 SetIndex);
+
+	/** Index in Loadout für Set/Platz (Loadout = Basis, Schild, Set 1 Platz 1–4, Set 2 …). */
+	static int32 SetSlotToLoadoutIndex(int32 SetIndex, int32 SlotIndex) { return 2 + SetIndex * SlotsPerSet + (SlotIndex - 1); }
 
 	UFUNCTION(Client, Reliable)
 	void Client_CastRejected(FName SpellId, EEwigfelsCastFailReason Reason);
@@ -358,6 +377,10 @@ private:
 
 	UPROPERTY(Replicated)
 	TArray<FName> Loadout;
+
+	/** Aktives Zauber-Set 0–3. */
+	UPROPERTY(Replicated)
+	uint8 ActiveSet = 0;
 
 	UPROPERTY(Replicated)
 	TArray<FName> KnownSpells;

@@ -3,11 +3,14 @@
 #include "Character/EwigfelsCharacter.h"
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Character/EwigfelsCharacterMovementComponent.h"
+#include "Character/EwigfelsDodgeRollComponent.h"
+#include "Character/EwigfelsHandShieldComponent.h"
 #include "Character/EwigfelsInputSetup.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Combat/EwigfelsComboComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
@@ -89,6 +92,11 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	PlaceholderBody = CreateDefaultSubobject<UEwigfelsPlaceholderBody>(TEXT("PlaceholderBody"));
 	PlaceholderBody->SetupAttachment(RootComponent);
 	PlaceholderBody->SetLook(FLinearColor(0.035f, 0.05f, 0.11f), FLinearColor(1.f, 0.78f, 0.42f), FLinearColor(0.75f, 0.9f, 1.f), 1.f, false);
+
+	Combo = CreateDefaultSubobject<UEwigfelsComboComponent>(TEXT("Combo"));
+	HandShield = CreateDefaultSubobject<UEwigfelsHandShieldComponent>(TEXT("HandShield"));
+	HandShield->SetupAttachment(RootComponent);
+	DodgeRoll = CreateDefaultSubobject<UEwigfelsDodgeRollComponent>(TEXT("DodgeRoll"));
 }
 
 void AEwigfelsCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -210,20 +218,24 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	Input->BindAction(S->Spell4, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell4);
 	Input->BindAction(S->Spell5, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell5);
 	Input->BindAction(S->Spell6, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell6);
-	Input->BindAction(S->Spell7, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell7);
-	Input->BindAction(S->Spell8, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpell8);
+	Input->BindAction(S->Set1, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet1);
+	Input->BindAction(S->Set2, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet2);
+	Input->BindAction(S->Set3, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet3);
+	Input->BindAction(S->Set4, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSet4);
+	Input->BindAction(S->SetCycle, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSetCycle);
+	Input->BindAction(S->SpellLayer, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellLayerStart);
+	Input->BindAction(S->SpellLayer, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputSpellLayerEnd);
 	Input->BindAction(S->LockOn, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputLockOn);
 	Input->BindAction(S->SwitchTarget, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSwitchTarget);
 	Input->BindAction(S->Interact, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputInteract);
 	Input->BindAction(S->ToggleHelp, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputToggleHelp);
-	Input->BindAction(S->SpellWheel, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputWheelOpen);
-	Input->BindAction(S->SpellWheel, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputWheelClose);
-	Input->BindAction(S->CastSelected, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputCastSelected);
+	Input->BindAction(S->Finisher, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputFinisher);
 	Input->BindAction(S->Spellbook, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellbook);
 	Spellbook->BindInput(Input);
-	// Rad-Zeiger und Geräte-Erkennung immer, auch wenn ein Blueprint Bewegung/Kamera selbst steuert
-	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputWheelPointMouse);
-	Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputWheelPointStick);
+	// Geräte-Erkennung und Zielwechsel per Ruck immer, auch wenn ein Blueprint Bewegung/Kamera selbst steuert
+	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookMouseExtra);
+	Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookStickExtra);
+	Input->BindAction(S->LookStick, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputLookStickExtra);
 	// Jede Taste meldet das Gerät (Controller oder Maus/Tastatur), ohne sie zu verschlucken
 	// Enhanced Input sperrt BindKey (= delete), die Basisklasse UInputComponent kann es noch
 	FInputKeyBinding& AnyKey = static_cast<UInputComponent*>(Input)->BindKey(EKeys::AnyKey, IE_Pressed, this, &AEwigfelsCharacter::InputAnyKey);
@@ -241,6 +253,7 @@ void AEwigfelsCharacter::SetGameplayInputBlocked(bool bBlocked)
 		}
 		Caster->RequestShield(false);
 		LockOn->Release();
+		InputSpellLayerEnd();
 	}
 }
 
@@ -262,7 +275,7 @@ void AEwigfelsCharacter::InputMove(const FInputActionValue& Value)
 
 void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 {
-	if (bInputBlocked || bWheelOpen || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
+	if (bInputBlocked || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
 	{
 		return;
 	}
@@ -273,7 +286,7 @@ void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 
 void AEwigfelsCharacter::InputLookStick(const FInputActionValue& Value)
 {
-	if (bInputBlocked || bWheelOpen || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
+	if (bInputBlocked || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
 	{
 		return;
 	}
@@ -328,15 +341,17 @@ void AEwigfelsCharacter::InputDodge()
 		Dir = -GetActorForwardVector(); // ohne Richtung: Schritt zurück
 	}
 	LastDodgeTime = Now;
+	const bool bRoll = IsRollDirection(Dir);
 	if (!HasAuthority())
 	{
-		StartDodge(Dir); // Vorhersage
+		StartDodge(Dir, bRoll); // Vorhersage
+		PlayDodgeFx(Dir, bRoll);
 	}
-	Server_Dodge(Dir);
+	Server_Dodge(Dir, bRoll);
 	NoteTutorialStep(StepDodge);
 }
 
-void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal Direction)
+void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal Direction, bool bRoll)
 {
 	if (!Combat->CanAct() || IsDodging() || !Caster->TrySpendAtem(DodgeAtemCost))
 	{
@@ -345,27 +360,52 @@ void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal D
 	Caster->CancelForDefense();
 	Caster->RequestShield(false);
 	Combat->SetInvulnerableFor(DodgeInvulnerability);
-	StartDodge(FVector(Direction).GetSafeNormal2D());
+	StartDodge(FVector(Direction).GetSafeNormal2D(), bRoll);
+	Multicast_DodgeFx(Direction, bRoll);
 }
 
-void AEwigfelsCharacter::StartDodge(const FVector& Direction)
+void AEwigfelsCharacter::Multicast_DodgeFx_Implementation(FVector_NetQuantizeNormal Direction, bool bRoll)
+{
+	// Der eigene Client hat schon bei der Eingabe gerollt
+	if (HasAuthority() || !IsLocallyControlled())
+	{
+		PlayDodgeFx(FVector(Direction).GetSafeNormal2D(), bRoll);
+	}
+}
+
+bool AEwigfelsCharacter::IsRollDirection(const FVector& Direction) const
+{
+	const FVector Ahead = FRotator(0.f, GetControlRotation().Yaw, 0.f).Vector();
+	return FVector::DotProduct(Ahead, Direction.GetSafeNormal2D()) > 0.5f;
+}
+
+void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction, bool bRoll)
+{
+	if (GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	USceneComponent* Body = (GetMesh() && GetMesh()->GetSkeletalMeshAsset()) ? static_cast<USceneComponent*>(GetMesh()) : PlaceholderBody.Get();
+	DodgeRoll->PlayRoll(Direction, bRoll ? DodgeDuration : SidestepDuration, Body, bRoll);
+	// Kurzer Lichtschweif am Boden
+	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation() - FVector(0.f, 0.f, 70.f), Direction.Rotation(),
+		FLinearColor(0.6f, 0.75f, 1.f), FVector(0.3f, 0.3f, 0.05f), FVector(2.5f, 0.6f, 0.05f), 0.3f, 1500.f, 300.f);
+}
+
+void AEwigfelsCharacter::StartDodge(const FVector& Direction, bool bRoll)
 {
 	TSharedPtr<FRootMotionSource_ConstantForce> Force = MakeShared<FRootMotionSource_ConstantForce>();
 	Force->InstanceName = DodgeSourceName;
 	Force->AccumulateMode = ERootMotionAccumulateMode::Override;
 	Force->Priority = 5;
-	Force->Force = Direction * (DodgeDistance / DodgeDuration);
-	Force->Duration = DodgeDuration;
+	bDodgeIsRoll = bRoll;
+	const float Distance = bRoll ? DodgeDistance : SidestepDistance;
+	const float Duration = bRoll ? DodgeDuration : SidestepDuration;
+	Force->Force = Direction * (Distance / Duration);
+	Force->Duration = Duration;
 	Force->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
 	Force->FinishVelocityParams.ClampVelocity = GetCharacterMovement()->MaxWalkSpeed;
 	GetCharacterMovement()->ApplyRootMotionSource(Force);
-
-	// Kosmetik: kurzer Lichtschweif am Boden
-	if (PlaceholderBody->IsActiveBody() || GetNetMode() != NM_DedicatedServer)
-	{
-		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation() - FVector(0.f, 0.f, 70.f), Direction.Rotation(),
-			FLinearColor(0.6f, 0.75f, 1.f), FVector(0.3f, 0.3f, 0.05f), FVector(2.5f, 0.6f, 0.05f), 0.3f, 1500.f, 300.f);
-	}
 }
 
 bool AEwigfelsCharacter::IsDodging() const
@@ -405,103 +445,106 @@ void AEwigfelsCharacter::CastSlot(int32 Slot)
 	}
 	Caster->SetAimTarget(Target);
 	Caster->RequestCastSlot(Slot);
-	if (Slot >= 1 && Slot <= UEwigfelsSpellCasterComponent::WheelSlotCount && !Caster->GetSlotSpell(Slot).IsNone())
-	{
-		SelectedSlot = Slot; // zuletzt direkt gewirkte Weise wird die gewählte (Y / F)
-	}
 }
 
-// --- Zauberrad -----------------------------------------------------------
+// --- Zauber-Sets ----------------------------------------------------------
 
-void AEwigfelsCharacter::InputWheelOpen()
+void AEwigfelsCharacter::SelectSet(int32 SetIndex)
 {
-	if (bInputBlocked || bWheelOpen || Combat->IsDead())
+	if (bInputBlocked || Combat->IsDead() || SetIndex == Caster->GetActiveSet())
 	{
 		return;
 	}
-	bWheelOpen = true;
-	WheelHover = 0;
-	WheelMouse = FVector2D::ZeroVector;
-	WheelPointer = FVector2D::ZeroVector;
-	// Kamera steht, solange das Rad offen ist (wirkt auch auf die Kamera des Blueprints)
-	if (APlayerController* PC = Cast<APlayerController>(Controller))
-	{
-		PC->SetIgnoreLookInput(true);
-	}
+	Caster->RequestSelectSet(SetIndex);
+	LastSetSwitchTime = GetWorld()->GetRealTimeSeconds();
 }
 
-void AEwigfelsCharacter::InputWheelClose()
+void AEwigfelsCharacter::InputSetCycle(const FInputActionValue& Value)
 {
-	if (!bWheelOpen)
+	const float Axis = Value.Get<float>();
+	if (FMath::IsNearlyZero(Axis))
 	{
 		return;
 	}
-	bWheelOpen = false;
-	if (APlayerController* PC = Cast<APlayerController>(Controller))
+	// Rad nach oben = voriges Set, nach unten = nächstes (wie Waffenwechsel üblich)
+	const int32 Count = UEwigfelsSpellCasterComponent::SetCount;
+	SelectSet((Caster->GetActiveSet() + (Axis > 0.f ? Count - 1 : 1)) % Count);
+}
+
+void AEwigfelsCharacter::InputSpellLayerStart()
+{
+	if (bSpellLayerHeld || !InputSetup || !InputSetup->LayerContext)
 	{
-		PC->SetIgnoreLookInput(false);
+		return;
 	}
-	if (WheelHover >= 1 && WheelHover <= UEwigfelsSpellCasterComponent::WheelSlotCount && !Caster->GetSlotSpell(WheelHover).IsNone())
+	const APlayerController* PC = Cast<APlayerController>(Controller);
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = PC ? ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()) : nullptr;
+	if (Subsystem)
 	{
-		SelectedSlot = WheelHover;
-		if (const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->GetSlotSpell(SelectedSlot)))
-		{
-			ShowMessage(Spell->Name, Spell->Visual.GlowColor, 0.8f);
-		}
+		Subsystem->AddMappingContext(InputSetup->LayerContext, UEwigfelsInputSetup::LayerPriority);
 	}
-	WheelHover = 0;
+	bSpellLayerHeld = true;
+}
+
+void AEwigfelsCharacter::InputSpellLayerEnd()
+{
+	if (!bSpellLayerHeld)
+	{
+		return;
+	}
+	bSpellLayerHeld = false;
+	const APlayerController* PC = Cast<APlayerController>(Controller);
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = PC ? ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()) : nullptr;
+	if (Subsystem && InputSetup && InputSetup->LayerContext)
+	{
+		Subsystem->RemoveMappingContext(InputSetup->LayerContext);
+	}
 }
 
 void AEwigfelsCharacter::InputSpellbook()
 {
-	if (bWheelOpen)
-	{
-		InputWheelClose();
-	}
+	InputSpellLayerEnd();
 	Spellbook->Toggle();
 }
 
-void AEwigfelsCharacter::InputCastSelected()
-{
-	if (!bWheelOpen)
-	{
-		CastSlot(SelectedSlot);
-	}
-}
-
-void AEwigfelsCharacter::InputWheelPointMouse(const FInputActionValue& Value)
+void AEwigfelsCharacter::InputLookMouseExtra(const FInputActionValue& Value)
 {
 	const FVector2D Delta = Value.Get<FVector2D>();
 	if (Delta.SizeSquared() > 4.f)
 	{
 		SetUsingGamepad(false);
 	}
-	if (bWheelOpen && !bUsingGamepad)
+	if (!LockOn->GetTarget() || bInputBlocked)
 	{
-		WheelMouse += Delta;
-		const float Range = FMath::Max(WheelMouseRange, 1.f);
-		if (WheelMouse.Size() > Range)
-		{
-			WheelMouse = WheelMouse.GetSafeNormal() * Range;
-		}
-		WheelPointer = WheelMouse / Range;
+		TargetFlick = 0.f;
+		return;
+	}
+	// Lock-On: schneller seitlicher Ruck wechselt das Ziel; langsames Wandern klingt ab
+	const float Now = GetWorld()->GetRealTimeSeconds();
+	TargetFlick = TargetFlick * FMath::Exp(-8.f * GetWorld()->GetDeltaSeconds()) + Delta.X;
+	if (FMath::Abs(TargetFlick) > TargetFlickThreshold && Now - LastTargetFlickTime > 0.35f)
+	{
+		LockOn->Switch(TargetFlick > 0.f ? 1 : -1);
+		LastTargetFlickTime = Now;
+		TargetFlick = 0.f;
 	}
 }
 
-void AEwigfelsCharacter::InputWheelPointStick(const FInputActionValue& Value)
+void AEwigfelsCharacter::InputLookStickExtra(const FInputActionValue& Value)
 {
 	const FVector2D Stick = Value.Get<FVector2D>();
 	if (Stick.SizeSquared() > 0.09f)
 	{
 		SetUsingGamepad(true);
 	}
-	if (bWheelOpen && bUsingGamepad)
+	if (FMath::Abs(Stick.X) < 0.4f)
 	{
-		// Stick zurück in die Mitte behält die letzte Wahl (wie bei Waffenrädern üblich)
-		if (Stick.SizeSquared() > 0.25f)
-		{
-			WheelPointer = Stick.GetSafeNormal() * FMath::Min(Stick.Size(), 1.f);
-		}
+		bStickFlickArmed = true;
+	}
+	if (LockOn->GetTarget() && !bInputBlocked && bStickFlickArmed && FMath::Abs(Stick.X) > 0.8f)
+	{
+		LockOn->Switch(Stick.X > 0.f ? 1 : -1);
+		bStickFlickArmed = false;
 	}
 }
 
@@ -524,42 +567,6 @@ void AEwigfelsCharacter::SetUsingGamepad(bool bGamepad)
 		return;
 	}
 	bUsingGamepad = bGamepad;
-	if (bWheelOpen)
-	{
-		WheelMouse = FVector2D::ZeroVector; // Zeiger nicht vom anderen Gerät erben
-	}
-}
-
-void AEwigfelsCharacter::UpdateSpellWheel()
-{
-	if (!bWheelOpen)
-	{
-		return;
-	}
-	if (bInputBlocked || Combat->IsDead())
-	{
-		InputWheelClose();
-		return;
-	}
-	// 6 Felder im Uhrzeigersinn, Platz 1 oben; Y zeigt bei Stick und Maus nach oben
-	if (WheelPointer.Size() < 0.35f)
-	{
-		if (!bUsingGamepad)
-		{
-			WheelHover = 0; // Maus in der Mitte = nichts ändern
-		}
-		return;
-	}
-	float Angle = FMath::RadiansToDegrees(FMath::Atan2(WheelPointer.X, WheelPointer.Y));
-	if (Angle < 0.f)
-	{
-		Angle += 360.f;
-	}
-	const int32 Count = UEwigfelsSpellCasterComponent::WheelSlotCount;
-	const float Step = 360.f / Count;
-	const int32 Sector = FMath::RoundToInt(Angle / Step) % Count;
-	const int32 Slot = Sector + 1;
-	WheelHover = Caster->GetSlotSpell(Slot).IsNone() ? 0 : Slot;
 }
 
 void AEwigfelsCharacter::UpdateInputDevice()
@@ -680,7 +687,6 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 		UpdateCameraPunch(DeltaSeconds);
 		UpdateInteractFocus();
 		UpdateInputDevice();
-		UpdateSpellWheel();
 	}
 	// Magische Landung: Beginn erkennen (Server + eigener Client rechnen sie in der Bewegung aus)
 	if (const UEwigfelsCharacterMovementComponent* Move = GetEwigfelsMovement())
@@ -714,7 +720,8 @@ void AEwigfelsCharacter::UpdateRotationMode()
 {
 	const bool bLocked = IsLocallyControlled() ? LockOn->GetTarget() != nullptr : bLockedOnReplicated;
 	const bool bCasting = Caster->IsCasting() || GetWorld()->GetTimeSeconds() < LocalCastPoseUntil;
-	const bool bNewStrafe = (bLocked || bCasting || Caster->IsShieldUp()) && !IsDodging();
+	// Rolle: Figur dreht sich in Laufrichtung; Ausweichschritt: Blick bleibt nach vorn
+	const bool bNewStrafe = IsDodging() ? !bDodgeIsRoll : (bLocked || bCasting || Caster->IsShieldUp());
 	if (bNewStrafe != bStrafing)
 	{
 		bStrafing = bNewStrafe;
@@ -915,34 +922,31 @@ void AEwigfelsCharacter::HandleCastFailed(FName SpellId, EEwigfelsCastFailReason
 void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 {
 	const FEwigfelsSpellDef* Shield = Caster->FindSpellDef(Caster->ShieldSpell);
-	const FLinearColor Color = Shield ? Shield->Visual.Color : FLinearColor::White;
-	// Echte Kuppel (Niagara), sonst Platzhalter-Blase
 	if (ShieldFx)
 	{
 		ShieldFx->Deactivate(); // Partikel klingen weich aus, Komponente räumt sich selbst weg
 		ShieldFx = nullptr;
 	}
+	// Echter Hex-Schild (NS_glockenschild) an der linken Hand; fehlt er, das Mesh-Sechseck vor der Figur (Schutz = blau)
 	if (bUp && Shield && GetNetMode() != NM_DedicatedServer)
 	{
-		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAttached(GetRootComponent(), Shield->Visual.Niagara, Shield->Visual.Color,
-			Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
+		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAtHand(this, EEwigfelsCastHand::Left, Shield->Visual.Niagara,
+			UEwigfelsHandShieldComponent::ProtectColor, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
 	}
-	PlaceholderBody->SetShieldVisible(bUp && !ShieldFx, Color);
-	if (bUp && Shield)
-	{
-		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Caster->GetCastOrigin(true), GetActorRotation(), Color,
-			FVector(0.1f), FVector(0.9f), 0.18f, 3000.f, 400.f);
-	}
+	HandShield->SetShieldUp(bUp && !ShieldFx);
 }
 
 void AEwigfelsCharacter::HandleParried(AActor* Attacker, FVector Location)
 {
 	const FEwigfelsSpellDef* Shield = Caster->FindSpellDef(Caster->ShieldSpell);
-	const FLinearColor Color = Shield ? Shield->Visual.Color : FLinearColor::White;
-	if (!Shield || !EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ImpactNiagara, Location, GetActorRotation(), Color, 1.f))
+	const FLinearColor Color = UEwigfelsHandShieldComponent::ProtectColor;
+	HandShield->Pulse(1.f);
+	// Aufblitzen am Schild (vorne), nicht um den ganzen Körper
+	const FVector At = HandShield->GetComponentLocation();
+	if (!Shield || !EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ImpactNiagara, At, GetActorRotation(), Color, 1.f))
 	{
-		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation(), FRotator::ZeroRotator, Color,
-			FVector(0.5f), FVector(5.f), 0.45f, 30000.f, 1200.f);
+		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), At, GetActorRotation(), FLinearColor(0.85f, 0.95f, 1.f),
+			FVector(0.05f, 0.3f, 0.3f), FVector(0.1f, 1.8f, 1.8f), 0.25f, 20000.f, 900.f);
 	}
 	if (IsLocallyControlled())
 	{
@@ -959,6 +963,10 @@ void AEwigfelsCharacter::HandleHitFeedback(float Amount, FVector Location, EEwig
 	if (Result == EEwigfelsHitResult::Hit || Result == EEwigfelsHitResult::Blocked || Result == EEwigfelsHitResult::Killed)
 	{
 		PlaceholderBody->PlayHit();
+	}
+	if (Result == EEwigfelsHitResult::Blocked)
+	{
+		HandShield->Pulse(0.45f);
 	}
 	if (IsLocallyControlled() && Result == EEwigfelsHitResult::Ignored && Amount <= 0.f && IsDodging())
 	{

@@ -15,6 +15,9 @@ class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
 class UEwigfelsLockOnComponent;
 class UEwigfelsPlaceholderBody;
+class UEwigfelsHandShieldComponent;
+class UEwigfelsComboComponent;
+class UEwigfelsDodgeRollComponent;
 class UEwigfelsDialogueCameraComponent;
 class UEwigfelsAppearanceComponent;
 class UEwigfelsSpellbookComponent;
@@ -55,6 +58,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsCombatComponent* GetCombat() const { return Combat; }
+	UEwigfelsComboComponent* GetCombo() const { return Combo; }
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsSpellCasterComponent* GetCaster() const { return Caster; }
@@ -72,7 +76,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsAppearanceComponent* GetAppearance() const { return Appearance; }
 
-	/** Zauberbuch (6 Weisen fürs Zauberrad wählen). */
+	/** Zauberbuch (4 Zauber-Sets belegen). */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsSpellbookComponent* GetSpellbook() const { return Spellbook; }
 
@@ -98,19 +102,13 @@ public:
 
 	bool IsHelpVisible() const { return bShowHelp; }
 
-	// --- Zauberrad und Eingabegerät (nur lokal, fürs HUD) ---
+	// --- Zauber-Sets und Eingabegerät (nur lokal, fürs HUD) ---
 
-	/** Zauberrad gerade offen (RB / Q gehalten). */
-	bool IsSpellWheelOpen() const { return bWheelOpen; }
+	/** Controller: RB gehalten, Face-Buttons wirken Platz 1–4. */
+	bool IsSpellLayerHeld() const { return bSpellLayerHeld; }
 
-	/** Platz 1–6 unter Stick/Maus, 0 = Mitte (nichts gewählt). */
-	int32 GetWheelHover() const { return WheelHover; }
-
-	/** Richtung des Rad-Zeigers (Länge 0–1), fürs Zeichnen. */
-	FVector2D GetWheelPointer() const { return WheelPointer; }
-
-	/** Gewählte Weise (Platz 1–6), wird mit Y / F gewirkt. */
-	int32 GetSelectedSlot() const { return SelectedSlot; }
+	/** Echtzeit des letzten Set-Wechsels (HUD lässt das Set kurz aufleuchten). */
+	float GetLastSetSwitchTime() const { return LastSetSwitchTime; }
 
 	/** true = zuletzt Controller benutzt, false = Maus/Tastatur. HUD zeigt passende Tasten-Symbole. */
 	bool IsUsingGamepad() const { return bUsingGamepad; }
@@ -121,15 +119,9 @@ public:
 	/** Für Test-Befehle (Ewigfels.Test.Gesten): Zauber-Platz auslösen wie per Taste (0 = linke Maus). */
 	void TestCastSlot(int32 Slot) { CastSlot(Slot); }
 
-	/** Für Test-Befehle (Ewigfels.Test.UI): Zauberrad öffnen, Zeiger setzen (Länge 0–1), Gerät wählen. */
-	void TestOpenWheel(FVector2D Pointer, bool bGamepad)
-	{
-		SetUsingGamepad(bGamepad);
-		InputWheelOpen();
-		WheelPointer = Pointer;
-		WheelMouse = Pointer * WheelMouseRange;
-	}
-	void TestCloseWheel() { InputWheelClose(); }
+	/** Für Test-Befehle (Ewigfels.Test.UI): Set wählen bzw. Zauber-Ebene halten wie per Taste. */
+	void TestSelectSet(int32 SetIndex) { SelectSet(SetIndex); }
+	void TestHoldSpellLayer(bool bHeld, bool bGamepad) { SetUsingGamepad(bGamepad); bHeld ? InputSpellLayerStart() : InputSpellLayerEnd(); }
 	void TestToggleSpellbook(bool bGamepad) { SetUsingGamepad(bGamepad); InputSpellbook(); }
 
 	/** Aktueller Hinweis, false wenn abgelaufen. Alpha blendet aus. */
@@ -163,25 +155,42 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
 	float GamepadLookRate = 150.f;
 
-	/** Mausweg (Look-Werte) bis zum Rand des Zauberrads. */
+	/** Lock-On: so viel seitlicher Mausweg (Look-Werte) in kurzer Zeit wechselt das Ziel. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
-	float WheelMouseRange = 90.f;
+	float TargetFlickThreshold = 45.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeDistance = 520.f;
+	float DodgeDistance = 500.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeDuration = 0.32f;
+	float DodgeDuration = 0.4f;
+
+	/** Ausweichschritt (zur Seite/zurück): kürzer und schneller als die Rolle nach vorn. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
+	float SidestepDistance = 330.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
+	float SidestepDuration = 0.26f;
 
 	/** Unverwundbar ab Beginn des Ausweichens (i-Frames). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeInvulnerability = 0.28f;
+	float DodgeInvulnerability = 0.32f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeAtemCost = 12.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeCooldown = 0.45f;
+
+	/** Finisher: Schaden je verbrauchtem Segment, Reichweite (cm), Wegschleudern. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Finisher")
+	float FinisherDamagePerSegment = 70.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Finisher")
+	float FinisherRange = 1600.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Finisher")
+	float FinisherLaunch = 1300.f;
 
 	/** Wieder aufstehen nach dem Tod (Testarena). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Combat")
@@ -210,6 +219,18 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsPlaceholderBody> PlaceholderBody;
 
+	/** Kombo-Zähler + Finisher-Leiste. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsComboComponent> Combo;
+
+	/** Leuchtender Schild vor der Figur, aus der linken Hand (nur Optik). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsHandShieldComponent> HandShield;
+
+	/** Optik der Ausweichrolle (Montage oder Selbst-Rolle). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsDodgeRollComponent> DodgeRoll;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsAppearanceComponent> Appearance;
 
@@ -233,24 +254,28 @@ protected:
 	void InputSpell4() { CastSlot(4); }
 	void InputSpell5() { CastSlot(5); }
 	void InputSpell6() { CastSlot(6); }
-	void InputSpell7() { CastSlot(7); }
-	void InputSpell8() { CastSlot(8); }
+	void InputSet1() { SelectSet(0); }
+	void InputSet2() { SelectSet(1); }
+	void InputSet3() { SelectSet(2); }
+	void InputSet4() { SelectSet(3); }
+	void InputSetCycle(const FInputActionValue& Value);
+	void InputSpellLayerStart();
+	void InputSpellLayerEnd();
+	void SelectSet(int32 SetIndex);
 	void InputLockOn();
 	void InputSwitchTarget(const FInputActionValue& Value);
 	void InputInteract();
 	void InputToggleHelp();
-	void InputWheelOpen();
-	void InputWheelClose();
-	void InputCastSelected();
 	void InputSpellbook();
 	void InputAnyKey(FKey Key);
-	void InputWheelPointMouse(const FInputActionValue& Value);
-	void InputWheelPointStick(const FInputActionValue& Value);
+	/** Maus-Look: Geräte-Erkennung und Zielwechsel per Ruck bei Lock-On. */
+	void InputLookMouseExtra(const FInputActionValue& Value);
+	void InputLookStickExtra(const FInputActionValue& Value);
 	void CastSlot(int32 Slot);
 
 	// Netzwerk
 	UFUNCTION(Server, Reliable)
-	void Server_Dodge(FVector_NetQuantizeNormal Direction);
+	void Server_Dodge(FVector_NetQuantizeNormal Direction, bool bRoll);
 
 	UFUNCTION(Server, Reliable)
 	void Server_SetLockedOn(bool bLocked);
@@ -261,6 +286,22 @@ protected:
 	/** Magische Landung für alle anderen sichtbar machen (Server und eigener Client spielen sie selbst). */
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_FallCatchFx();
+
+	/** Ausweichrolle für alle anderen sichtbar machen (der eigene Client spielt sie schon bei der Eingabe). */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction, bool bRoll);
+
+	// Finisher (EwigfelsCharacterFinisher.cpp): verbraucht alle vollen Segmente, Wucht wächst mit der Zahl
+	void InputFinisher();
+
+	UFUNCTION(Server, Reliable)
+	void Server_Finisher();
+
+	UFUNCTION(NetMulticast, Reliable)
+	void Multicast_FinisherFx(AActor* Target, FVector_NetQuantize Location, uint8 Segments);
+
+	/** Server: bester Gegner für den Finisher (vor der Figur, in Reichweite, lebendig). */
+	AActor* FindFinisherTarget() const;
 
 	// Ereignisse aus den Komponenten
 	UFUNCTION()
@@ -302,11 +343,14 @@ protected:
 
 	/** Kamerastoß beim Zaubern/Treffer (Grad Nicken). 0 = aus. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Camera")
-	float CameraPunchStrength = 1.f;
+	float CameraPunchStrength = 0.35f; // 03.12.: Nutzer fand das Wackeln viel zu stark
 
 private:
 	void ApplyDefaultLook();
-	void StartDodge(const FVector& Direction);
+	void StartDodge(const FVector& Direction, bool bRoll);
+	void PlayDodgeFx(const FVector& Direction, bool bRoll);
+	/** Nach vorn (Blickrichtung der Kamera) = Rolle, sonst Ausweichschritt. */
+	bool IsRollDirection(const FVector& Direction) const;
 	void UpdateRotationMode();
 	void UpdateCamera(float DeltaSeconds);
 	void DetectExternalCamera();
@@ -326,7 +370,6 @@ private:
 	bool bWasFallCatching = false;
 	float LastFallCatchFxTime = -10.f;
 	void UpdateInteractFocus();
-	void UpdateSpellWheel();
 	void UpdateInputDevice();
 	void SetUsingGamepad(bool bGamepad);
 	void Respawn();
@@ -336,7 +379,7 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UEwigfelsInputSetup> InputSetup;
 
-	/** Schimmernde Schild-Kuppel (NS_glockenschild), solange der Schild oben ist. Nur Optik. */
+	/** Niagara-Schild (falls die Weise einen hat), hängt am Hand-Schild. Nur Optik. */
 	UPROPERTY(Transient)
 	TObjectPtr<UNiagaraComponent> ShieldFx;
 
@@ -346,13 +389,17 @@ private:
 	bool bStrafing = false;
 	bool bInputBlocked = false;
 	bool bShowHelp = true;
-	bool bWheelOpen = false;
-	int32 WheelHover = 0;
-	int32 SelectedSlot = 1;
-	FVector2D WheelPointer = FVector2D::ZeroVector;
-	FVector2D WheelMouse = FVector2D::ZeroVector;
+	bool bSpellLayerHeld = false;
+	float LastSetSwitchTime = -100.f;
+	/** Seitlicher Mausweg seit dem letzten Zielwechsel (klingt ab). */
+	float TargetFlick = 0.f;
+	float LastTargetFlickTime = -100.f;
+	/** Rechter Stick muss zwischen zwei Zielwechseln zur Mitte zurück. */
+	bool bStickFlickArmed = true;
 	bool bUsingGamepad = false;
 	float LastDodgeTime = -100.f;
+	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
+	bool bDodgeIsRoll = true;
 	float LocalCastPoseUntil = 0.f;
 	float DefaultArmLength = 340.f;
 	float DefaultFov = 80.f;
