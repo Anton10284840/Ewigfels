@@ -37,6 +37,7 @@ ALLOWED = [
     "Bash(python Scripts/Tools/validate_combat.py:*)",
     "Bash(python Scripts/Tools/validate_spells.py:*)",
     "Bash(python Scripts/Tools/validate_appearance.py:*)",
+    "Bash(python Scripts/Tools/runen_umbau.py:*)",
     "Bash(git diff:*)", "Bash(git status:*)",
 ]
 

@@ -66,7 +66,7 @@ Ohne `next` endet die Quest nach der Etappe erfolgreich.
 | `talk` | NPC-ID (`Edda`) | NPC-Interaktion: `ReportEvent("talk", "Edda")` |
 | `dialogue` | Dialog-Name (`D_M101_Lio`) | automatisch, wenn der SUDS-Dialog endet |
 | `reach` | Marker-ID | Trigger-Volumen in der Welt |
-| `collect` / `defeat` / `interact` / `cast` | Item-, Gegner-, Objekt-, Weisen-ID | Inventar, Kampf, Interaktion, Magie |
+| `collect` / `defeat` / `interact` / `cast` | Item-, Gegner-, Objekt-, Siegel-ID | Inventar, Kampf, Interaktion, Magie |
 | `custom` | frei | eigener Code / Konsole |
 | `condition` | Bedingung (`flag:E1_Decided`) | erledigt sich selbst, sobald der Weltstatus passt |
 

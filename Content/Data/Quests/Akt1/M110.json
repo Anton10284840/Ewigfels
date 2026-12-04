@@ -26,7 +26,7 @@
     {
       "id": "s1_jahresakkord",
       "text": {
-        "de": "Die Stimmprobe ist vorbei. Heute wird gezählt, welcher Turm den Jahresakkord spielt.",
+        "de": "Die Siegelprobe ist vorbei. Heute wird gezählt, welcher Turm den Jahresgefüge spielt.",
         "en": "The exams are over. Today the towers' notes are counted to see who plays the Year Chord."
       },
       "objectives": [
@@ -45,7 +45,7 @@
           "kind": "cast",
           "target": "A_Jahresakkord",
           "text": {
-            "de": "Sing den Jahresakkord mit",
+            "de": "Sing den Jahresgefüge mit",
             "en": "Sing along to the Year Chord"
           }
         }

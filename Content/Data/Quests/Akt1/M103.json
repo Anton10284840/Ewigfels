@@ -14,7 +14,7 @@
     "en": "The First Note"
   },
   "summary": {
-    "de": "Dein erster Unterricht in Klangkunde. Und dein erster Nachmittag im Duellsaal.",
+    "de": "Dein erster Unterricht in Runenkunde. Und dein erster Nachmittag im Duellsaal.",
     "en": "Your first lesson in Sound Lore. And your first afternoon in the duelling hall."
   },
   "dialogues": [
@@ -26,7 +26,7 @@
     {
       "id": "s1_klangkunde",
       "text": {
-        "de": "Klangkunde bei Magistra Vornholt. Sie fängt ohne Begrüßung an.",
+        "de": "Runenkunde bei Magistra Vornholt. Sie fängt ohne Begrüßung an.",
         "en": "Sound Lore with Magistra Vornholt. She starts without a greeting."
       },
       "objectives": [
@@ -45,7 +45,7 @@
           "kind": "cast",
           "target": "K_Stimmgabel",
           "text": {
-            "de": "Ordne die Töne mit der Stimmgabel zu",
+            "de": "Ordne die Töne mit der Runengriffel zu",
             "en": "Match the tones with the tuning fork"
           }
         }
@@ -59,7 +59,7 @@
     {
       "id": "s2_tische",
       "text": {
-        "de": "Ollendorfs Tische sind ausgebüxt. Fang sie mit Leichtklang ein.",
+        "de": "Ollendorfs Tische sind ausgebüxt. Fang sie mit Leichtschein ein.",
         "en": "Ollendorf's tables have run off. Catch them with Lightsound."
       },
       "objectives": [
@@ -79,7 +79,7 @@
           "kind": "custom",
           "target": "Probier_Erste_Grundform",
           "text": {
-            "de": "Entdecke im Probier-Modus deine erste Weise",
+            "de": "Entdecke im Probier-Modus dein erstes Siegel",
             "en": "Discover your first air in Tinker Mode"
           }
         }
@@ -122,7 +122,7 @@
           "kind": "custom",
           "target": "Reinklang_Erfolg",
           "text": {
-            "de": "Pariere einmal perfekt (Reinklang)",
+            "de": "Pariere einmal perfekt (Reinschein)",
             "en": "Parry perfectly once (Pure Tone)"
           }
         }

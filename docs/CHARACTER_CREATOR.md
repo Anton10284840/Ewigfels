@@ -16,7 +16,7 @@ Ziel (GDD §13, E4): **Jede Spielfigur sieht anders aus, bis ins Detail.** Am An
 | Male & Schminke | bis zu 8 gleichzeitig: Sommersprossen, Muttermal, Narben, Lidstrich, Lippenfarbe, Rouge; im Laden Tattoos, Bemalung; ab Akt 3 leuchtende Klang-Runen. Jedes mit Farbe und Stärke | Tätowierer & Malerin |
 | Stimme | hell / mittel / tief + Tonhöhe, Probehören | Spiegelhexe |
 | Kleidung | 10 Slots (Kopf, Gesicht, Hals, Oberkörper, Umhang, Gürtel, Handschuhe, Beine, Schuhe, Tasche), jedes Stück mit 3 Farbzonen, Muster, Stoff. 23 Stücke am Start, 11 im Laden, Uniform + Turm-Umhang über die Story | Schneiderei (alles), Handschuhmacher (Handschuhe), Turmzimmer-Spiegel (nur umfärben, gratis) |
-| Stimmring | Metall + **Quarzfarbe = Farbe deiner Magie** (der Ring ist ein Erbstück von zu Hause) | Ringschmied Ambros |
+| Runenring | Metall + **Quarzfarbe = Farbe deiner Magie** (der Ring ist ein Erbstück von zu Hause) | Ringschmied Ambros |
 
 Bedienung: Maus ziehen dreht die Kamera um die Figur, Mausrad zoomt, Strg+Z / Strg+Y, „Zufall“, „Zurücksetzen“. Gesichts-Reiter zoomen automatisch aufs Gesicht, ein warmes Porträtlicht und ein kühles Kantenlicht leuchten die Figur aus.
 
@@ -44,7 +44,7 @@ Bedienung: Maus ziehen dreht die Kamera um die Figur, Mausrad zoomt, Strg+Z / St
 |---|---|
 | `id` | eindeutig, nur `a-z 0-9 _` |
 | `name` | Deutsch + Englisch |
-| `asset` | Skeletal Mesh (Körper, Haare, Kleidung), Textur (Male), Sound (Stimmprobe). Fehlt das Asset noch, läuft trotzdem alles (Platzhalter) |
+| `asset` | Skeletal Mesh (Körper, Haare, Kleidung), Textur (Male), Sound (Siegelprobe). Fehlt das Asset noch, läuft trotzdem alles (Platzhalter) |
 | `unlock` | `start` = Editor und Läden · `shop` = nur im Laden · `flag:<Flag>` = sobald der Weltstatus-Flag gesetzt ist (Flag muss in `Content/Data/World/WorldState.json` stehen) |
 | `price` | Kronen im Laden (zusätzlich zum Grundpreis des Ladens) |
 | `slot` | nur Kleidung: einer der 10 Slots |
@@ -72,8 +72,8 @@ Nach jeder Änderung: `python Scripts/Tools/validate_appearance.py` (läuft auch
 | Male | Parameter `Mark0Tex` … `Mark7Tex`, `Mark0Color` …, `Mark0Opacity` … | 8 Decal-Ebenen im Haut-Material |
 | Haare/Bart/Brauen | Skeletal Meshes (Haar-Karten) unter `/Game/Characters/Player/{Hair,Beard,Brows}/`, Parameter `HairColor`, `HairTipColor` | folgen dem Körper per Leader Pose. Echte Grooms (Strähnen) hängt ein Blueprint über `OnAppearanceApplied` an |
 | Kleidung | `/Game/Characters/Player/Outfit/SK_<id>`, Parameter `Dye1`, `Dye2`, `Dye3`, `PatternIndex`, `FabricIndex` | ein Master-Material mit RGB-Maske (3 Farbzonen) + Muster-/Stoff-Texturen nach Index |
-| Stimmringe | `/Game/Characters/Player/Rings/SM_Stimmring`, Sockets `ring_01_r`, `ring_02_r`, `ring_01_l`, `ring_02_l`, Parameter `Quartz`, `MetalIndex` | Sockets am Hand-Skelett anlegen |
-| Stimmproben | `/Game/Characters/Player/Voice/VS_{Hell,Mittel,Tief}` | Piper/Thorsten (Lizenz in docs/KI_LIZENZEN.md) |
+| Runenringe | `/Game/Characters/Player/Rings/SM_Stimmring`, Sockets `ring_01_r`, `ring_02_r`, `ring_01_l`, `ring_02_l`, Parameter `Quartz`, `MetalIndex` | Sockets am Hand-Skelett anlegen |
+| Siegelproben | `/Game/Characters/Player/Voice/VS_{Hell,Mittel,Tief}` | Piper/Thorsten (Lizenz in docs/KI_LIZENZEN.md) |
 
 Solange diese Assets fehlen, färbt die Komponente den Platzhalter-Körper: Robe = Umhang/Oberteil-Hauptfarbe, leuchtende Hände = Quarzfarbe, Augen = Augenfarbe, Größe und Kapuze stimmen auch.
 
@@ -100,7 +100,7 @@ Zum schnellen Testen ohne Editor: in `Config/DefaultGame.ini` unter `[/Script/Ew
 
 ## 7. Offen (spätere Phasen)
 
-- Magiefarbe aus dem Stimmring in die Weisen-Effekte geben (Platzhalter-Hände zeigen sie schon). Kommt, wenn Phase 3 gebaut und getestet ist.
+- Magiefarbe aus dem Runenring in die Siegel-Effekte geben (Platzhalter-Hände zeigen sie schon). Kommt, wenn Phase 3 gebaut und getestet ist.
 - Bezahlen: `UEwigfelsAppearanceSubsystem::PaymentHandler`/`MoneyQuery` ans Inventar hängen (Phase 5). Bis dahin ist alles gratis (Log-Hinweis).
 - Besitz: Gekaufte Kleidung landet später im Inventar; Turmzimmer + Transmog + 5 Optik-Sets (GDD §13) bauen darauf auf.
 - Gamepad-Bedienung des Editors mit CommonUI (Phase 5, zusammen mit dem restlichen Menü).

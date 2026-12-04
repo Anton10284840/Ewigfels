@@ -1,12 +1,12 @@
 {
- "_kommentar": "Alltagsweisen, Heft 'echo' (4 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "_kommentar": "Alltagssiegel, Heft 'echo' (4 Siegel). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagssiegel aus dem Baukasten: 1 Grundrune (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "A329",
    "kind": "alltag",
    "heft": "echo",
    "name": {
-    "de": "Nachklangsucher",
+    "de": "Lichtspursucher",
     "en": "Afterecho Seeker"
    },
    "grundton": "Hall",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt Nachklänge in der Nähe: Echo-Abdrücke früherer Schüler."
+    "de": "Zeigt Lichtspuren in der Nähe: Echo-Abdrücke früherer Schüler."
    },
    "learn": {
     "how": "mitschueler",
@@ -27,7 +27,7 @@
    "kind": "alltag",
    "heft": "echo",
    "name": {
-    "de": "Nachklangfang",
+    "de": "Lichtspurfang",
     "en": "Afterecho Catch"
    },
    "grundton": "Hall",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Fängt einen Nachklang in einem Glas (Sammelobjekt, spielt ihn ab)."
+    "de": "Fängt einen Lichtspur in einem Glas (Sammelobjekt, spielt ihn ab)."
    },
    "learn": {
     "how": "mitschueler",

@@ -38,7 +38,7 @@
         },
         {
           "id": "taktsplitter",
-          "de": "Taktstein-Splitter (verstummt 2 s)",
+          "de": "Pulsstein-Splitter (verstummt 2 s)",
           "en": "Metronome shard (silences 2 s)"
         }
       ],
@@ -90,7 +90,7 @@
     {
       "id": "Taktgeber",
       "name": {
-        "de": "Taktgeber",
+        "de": "Löscher",
         "en": "Timekeeper"
       },
       "group": "StilleHand",
@@ -110,7 +110,7 @@
         },
         {
           "id": "pfeilnote",
-          "de": "Pfeilnote",
+          "de": "Lichtpfeil",
           "en": "Arrow note"
         },
         {
@@ -129,7 +129,7 @@
     {
       "id": "Choralist",
       "name": {
-        "de": "Choralist",
+        "de": "Schatten",
         "en": "Choralist"
       },
       "group": "StilleHand",
@@ -144,12 +144,12 @@
       "abilities": [
         {
           "id": "staerkungschor",
-          "de": "Stärkungschor (+30 % Schaden)",
+          "de": "Stärkungskreis (+30 % Schaden)",
           "en": "Strengthening choir (+30% damage)"
         },
         {
           "id": "stiller_chor",
-          "de": "Stiller Chor (Weisen kosten doppelt)",
+          "de": "Stiller Chor (Siegel kosten doppelt)",
           "en": "Silent choir (airs cost double)"
         },
         {
@@ -208,7 +208,7 @@
     {
       "id": "Fluchsaenger",
       "name": {
-        "de": "Fluchsänger",
+        "de": "Fluchzeichner",
         "en": "Hexsinger"
       },
       "group": "Missklinger",
@@ -586,12 +586,12 @@
       "abilities": [
         {
           "id": "bannschild",
-          "de": "Bannschild (blockt einen Grundton, wechselt)",
+          "de": "Bannschild (blockt eine Grundrune, wechselt)",
           "en": "Ban shield (blocks one root tone, rotates)"
         },
         {
           "id": "bannglocke",
-          "de": "Bannglocke (Weisen 3 s aus)",
+          "de": "Bannleuchte (Siegel 3 s aus)",
           "en": "Ban bell (airs off 3 s)"
         },
         {
@@ -622,7 +622,7 @@
       "abilities": [
         {
           "id": "sporenwolke",
-          "de": "Sporenwolke (Weisen verzögert)",
+          "de": "Sporenwolke (Siegel verzögert)",
           "en": "Spore cloud (airs delayed)"
         },
         {
@@ -868,7 +868,7 @@
     {
       "id": "Klangwaechter",
       "name": {
-        "de": "Klangwächter",
+        "de": "Runenwächter",
         "en": "Sound Warden"
       },
       "group": "KaelKonstrukt",
@@ -887,7 +887,7 @@
         },
         {
           "id": "resonanzstampf",
-          "de": "Resonanzstampf",
+          "de": "Runenlichtstampf",
           "en": "Resonance stomp"
         },
         {
@@ -972,7 +972,7 @@
     {
       "id": "Stummling",
       "name": {
-        "de": "Stummling",
+        "de": "Blassling",
         "en": "Muteling"
       },
       "group": "Nachhall",
@@ -986,7 +986,7 @@
       "abilities": [
         {
           "id": "klangsog",
-          "de": "Klangsog (Weisen schwächer)",
+          "de": "Klangsog (Siegel schwächer)",
           "en": "Sound drain (airs weaker)"
         },
         {
@@ -1038,7 +1038,7 @@
     {
       "id": "Leerchor",
       "name": {
-        "de": "Leerchor",
+        "de": "Leerkreis",
         "en": "Void Choir"
       },
       "group": "Nachhall",
@@ -1051,7 +1051,7 @@
       "abilities": [
         {
           "id": "verschlucken",
-          "de": "Verschlucken (Weise kommt als Echo zurück)",
+          "de": "Verschlucken (Siegel kommt als Echo zurück)",
           "en": "Swallow (air returns as echo)"
         },
         {
@@ -1395,7 +1395,7 @@
     {
       "id": "Boss_Mara",
       "name": {
-        "de": "Mara Vandermeer, die Taktgeberin",
+        "de": "Mara Vandermeer, die Löscherin",
         "en": "Mara Vandermeer, the Timekeeper"
       },
       "kind": "story",
@@ -1443,7 +1443,7 @@
     {
       "id": "Boss_Dirigent",
       "name": {
-        "de": "Der Dirigent",
+        "de": "Der Lichtlose",
         "en": "The Conductor"
       },
       "kind": "story",

@@ -4,7 +4,7 @@ Was im Unreal-Editor passieren muss, damit aus der Platzhalter-Figur eine echte 
 
 ## 0. Was ohne Editor-Arbeit schon geht
 
-Nach dem Bauen: Editor öffnen, eine **leere Karte** (oder `L_Phase3_Test`) starten → die Testarena baut sich selbst auf: Platzhalter-Figur aus Grundformen, 5 Weisen, Übungspuppen, Lio zum Reden (E), ab 20 s Gegnerwellen. **F1** zeigt die Steuerung. Konsole: `Ewigfels.Arena.Wave 3`, `Ewigfels.Arena.Clear`, `Ewigfels.Spells.List`.
+Nach dem Bauen: Editor öffnen, eine **leere Karte** (oder `L_Phase3_Test`) starten → die Testarena baut sich selbst auf: Platzhalter-Figur aus Grundformen, 5 Siegel, Übungspuppen, Lio zum Reden (E), ab 20 s Gegnerwellen. **F1** zeigt die Steuerung. Konsole: `Ewigfels.Arena.Wave 3`, `Ewigfels.Arena.Clear`, `Ewigfels.Spells.List`.
 
 ## 1. Testkarte und Leucht-Materialien (Claude)
 
@@ -37,7 +37,7 @@ Das Game Animation Sample von Epic enthält ca. 500 Bewegungs-Animationen und fe
 
 Warum Reparent statt neuer AnimBP: Das Sample-AnimBP liest seine Werte aus dem Sample-Charakter. Wenn dieser Charakter von unserer C++-Klasse erbt, behalten wir das fertige Motion Matching und bekommen trotzdem Zauber, Kampf und Mehrspieler-Vorbereitung.
 
-Später (eigenes AnimBP `ABP_EwigfelsCharacter` nach ANIMATION_BIBLE §2): Werte kommen aus `UEwigfelsAnimInstance` (Geschwindigkeit, Richtung, Neigung, Zielwinkel, Zauber-Schule, Grundton, Handbereitschaft, Erschöpfung).
+Später (eigenes AnimBP `ABP_EwigfelsCharacter` nach ANIMATION_BIBLE §2): Werte kommen aus `UEwigfelsAnimInstance` (Geschwindigkeit, Richtung, Neigung, Zielwinkel, Zauber-Schule, Grundrune, Handbereitschaft, Erschöpfung).
 
 ## 3. Eigene Figur (später, MetaHuman)
 
@@ -45,7 +45,7 @@ Erst wenn 2. läuft: MetaHuman-Figur nach CHARACTER_BIBLE (Nutzer wählt das Ges
 
 ## 4. Niagara-Effekte (Claude, Phase 3b)
 
-Jede Weise hat in ihrer JSON schon den Pfad (`vfx.niagara`, z. B. `/Game/VFX/Spells/NS_Funkenstoss`). Sobald es das System an diesem Pfad gibt, wird es statt des Platzhalter-Leuchtens benutzt, ohne Code-Änderung. Parameter `User.Color` bekommt die Farbe der Weise, Strahl-Weisen (`beam`) zusätzlich `User.BeamEnd` (Endpunkt in Weltkoordinaten).
+Jedes Siegel hat in ihrer JSON schon den Pfad (`vfx.niagara`, z. B. `/Game/VFX/Spells/NS_Funkenstoss`). Sobald es das System an diesem Pfad gibt, wird es statt des Platzhalter-Leuchtens benutzt, ohne Code-Änderung. Parameter `User.Color` bekommt die Farbe der Siegel, Strahl-Siegel (`beam`) zusätzlich `User.BeamEnd` (Endpunkt in Weltkoordinaten).
 
 **Magische Landung:** Ab ca. 6 m Fallhöhe bremst die Bewegung kurz vor dem Boden ab (Klangring unter den Füßen, Funken an den Händen, weiches Aufsetzen). Werte in `UEwigfelsCharacterMovementComponent` (FallCatch…). Geste: Montage `/Game/Animations/Magic/AM_Magic_FallCatch`, wird benutzt, sobald es sie gibt. Liste der Effekte: SPELL_FORMAT.md und Grundweisen.json.
 
@@ -53,9 +53,9 @@ Jede Weise hat in ihrer JSON schon den Pfad (`vfx.niagara`, z. B. `/Game/VFX/Spe
 
 - [ ] Leere Karte → Arena erscheint, Nachricht „Nocturna: Phase 3 – Testarena“
 - [ ] WASD, Maus, Springen, Sprinten (Umschalt), Ausweichen (Alt/C)
-- [ ] Linke Maustaste Funkenstoß (3er-Kette), 2 Hammerton, 3 Glutweise, 4 Frostweise, rechte Maustaste Schild, Parade im richtigen Moment = Zeitlupe + Konter
+- [ ] Linke Maustaste Funkenstoß (3er-Kette), 2 Hammerglanz, 3 Glutsiegel, 4 Frostsiegel, rechte Maustaste Schild, Parade im richtigen Moment = Zeitlupe + Konter
 - [ ] Mittlere Maustaste/Tab: Zielaufschaltung, Mausrad wechselt Ziel
 - [ ] Lio ansprechen (E) → Dialogkamera wechselt Einstellungen
-- [ ] Gegnerwellen: Novizen greifen höchstens zu zweit an, Fluchsänger halten Abstand
+- [ ] Gegnerwellen: Novizen greifen höchstens zu zweit an, Fluchzeichner halten Abstand
 - [ ] Tod → nach 3 s Wiederbelebung
 - [ ] Automation-Tests `Ewigfels.*` grün

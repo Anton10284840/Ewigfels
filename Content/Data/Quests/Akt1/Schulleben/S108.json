@@ -21,7 +21,7 @@
     {
       "id": "s1_beweis",
       "text": {
-        "de": "Teste Herrn Quaak: Krone, Kuss-Weise, Ahnenbuch.",
+        "de": "Teste Herrn Quaak: Krone, Kuss-Siegel, Ahnenbuch.",
         "en": "Test Mr Quaak: crown, kiss air, family register."
       },
       "objectives": [
@@ -41,7 +41,7 @@
           "target": "A_Froschkuss",
           "marker": "NPC_Tilda",
           "text": {
-            "de": "Probier die Weise Froschkuss (nur ein Schmatz-Geräusch)",
+            "de": "Probier das Siegel Froschkuss (nur ein Schmatz-Geräusch)",
             "en": "Try the Frog Kiss air (just a smacking sound)"
           }
         }

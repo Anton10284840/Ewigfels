@@ -71,7 +71,7 @@
     {
       "id": "s2_zaun",
       "text": {
-        "de": "Alte Kollegiumszäune, verrostete Bannglocken. Dahinter: Brandheim.",
+        "de": "Alte Kollegiumszäune, verrostete Bannleuchten. Dahinter: Brandheim.",
         "en": "Old Collegium fences, rusted ban bells. Behind them: Brandheim."
       },
       "objectives": [
@@ -126,7 +126,7 @@
           "count": 4,
           "optional": true,
           "text": {
-            "de": "Stummlinge (oder schleich vorbei)",
+            "de": "Blasslinge (oder schleich vorbei)",
             "en": "Silent Ones (or sneak past)"
           }
         }
@@ -140,7 +140,7 @@
     {
       "id": "s4_labor",
       "text": {
-        "de": "Ein Kreis aus geborstenen Bannglocken auf dem Marktplatz. Hier war das Labor. Hier redet Edda.",
+        "de": "Ein Kreis aus geborstenen Bannleuchten auf dem Marktplatz. Hier war das Labor. Hier redet Edda.",
         "en": "A ring of shattered ban bells on the market square. This was the laboratory. Here Edda talks."
       },
       "objectives": [

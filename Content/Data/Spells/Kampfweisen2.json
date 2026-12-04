@@ -1,14 +1,14 @@
 {
-  "_doc": "Kampfweisen, Gruppe 2 (12 Weisen aus dem Kern-Katalog, nur mit vorhandenen Bausteinen). Format: docs/SPELL_FORMAT.md.",
+  "_doc": "Kampfsiegel, Gruppe 2 (12 Siegel aus dem Kern-Katalog, nur mit vorhandenen Bausteinen). Format: docs/SPELL_FORMAT.md.",
   "spells": [
     {
       "id": "splitterchor",
       "catalog_id": "K03",
       "name": {
-        "de": "Splitterchor",
+        "de": "Splitterglanz",
         "en": "Shard Choir"
       },
-      "incantation": "Vitrichorus",
+      "incantation": "Vitrifulgor",
       "school": "Schlag",
       "chord": [
         "Grund",
@@ -65,10 +65,10 @@
       "id": "bassbrecher",
       "catalog_id": "K10",
       "name": {
-        "de": "Bassbrecher",
+        "de": "Schwerbrecher",
         "en": "Bass Breaker"
       },
-      "incantation": "Gravisonus",
+      "incantation": "Gravifrangor",
       "school": "Schlag",
       "chord": [
         "Grund",
@@ -122,7 +122,7 @@
         "de": "Wirbelschlag",
         "en": "Whirl Strike"
       },
-      "incantation": "Rotasonus",
+      "incantation": "Rotafulgor",
       "school": "Schlag",
       "chord": [
         "Strom",
@@ -173,10 +173,10 @@
       "id": "wiegenlied",
       "catalog_id": "K16",
       "name": {
-        "de": "Wiegenlied",
+        "de": "Schlummerlicht",
         "en": "Lullaby"
       },
-      "incantation": "Somnicantus",
+      "incantation": "Somnilux",
       "school": "Schutz",
       "chord": [
         "Quell",
@@ -189,7 +189,7 @@
       "cast_time": 0.5,
       "recovery": 0.4,
       "hands": "one",
-      "_doc": "Sanfte Klangwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
+      "_doc": "Sanfte Lichtwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
       "delivery": {
         "type": "cone",
         "range": 1100,
@@ -215,7 +215,7 @@
         "gesture": "lift"
       },
       "description": {
-        "de": "Sanfte Klangwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
+        "de": "Sanfte Lichtwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
         "en": "Gentle soundcloud forward: foes fall asleep for 8s. One hit wakes them, first hit counts triple."
       }
     },
@@ -330,10 +330,10 @@
       "id": "flutweise",
       "catalog_id": "K29",
       "name": {
-        "de": "Flutweise",
+        "de": "Flutsiegel",
         "en": "Flood Air"
       },
-      "incantation": "Undasonus",
+      "incantation": "Undasignum",
       "school": "Elementar",
       "chord": [
         "Quell",
@@ -346,7 +346,7 @@
       "cast_time": 0.25,
       "recovery": 0.3,
       "hands": "two",
-      "_doc": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmweise doppelt, Frostweise friert sofort.",
+      "_doc": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmsiegel doppelt, Frostsiegel friert sofort.",
       "delivery": {
         "type": "cone",
         "range": 1000,
@@ -382,7 +382,7 @@
         "gesture": "punch"
       },
       "description": {
-        "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmweise doppelt, Frostweise friert sofort.",
+        "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmsiegel doppelt, Frostsiegel friert sofort.",
         "en": "Wall of water: makes wet (extinguishes Burning). Wet targets: Storm Air doubles, Frost Air freezes instantly."
       }
     },
@@ -390,10 +390,10 @@
       "id": "hagelchor",
       "catalog_id": "K35",
       "name": {
-        "de": "Hagelchor",
+        "de": "Hagelglanz",
         "en": "Hail Choir"
       },
-      "incantation": "Grandicantus",
+      "incantation": "Grandifulgor",
       "school": "Elementar",
       "chord": [
         "Firn",
@@ -538,7 +538,7 @@
       "cast_time": 0.45,
       "recovery": 0.4,
       "hands": "two",
-      "_doc": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Paukenschlag oder Sturmweise.",
+      "_doc": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Prallring oder Sturmsiegel.",
       "delivery": {
         "type": "area",
         "radius": 800
@@ -568,7 +568,7 @@
         "gesture": "grab"
       },
       "description": {
-        "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Paukenschlag oder Sturmweise.",
+        "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Prallring oder Sturmsiegel.",
         "en": "Whirlpool around you: pulls all foes to you and makes them wet. Then drumbeat or storm air."
       }
     },

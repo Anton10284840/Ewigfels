@@ -5,13 +5,13 @@ Dialoge liegen in `Content/Data/Dialogues/`: `Akt1/` (Missionen), `Schule/` (fre
 
 ## Grundregeln
 
-- **Lehrkräfte siezen** Schüler. **Schüler duzen** sich. Der **Dirigent siezt alle**, auch Kinder.
+- **Lehrkräfte siezen** Schüler. **Schüler duzen** sich. Der **Lichtlose siezt alle**, auch Kinder.
 - **Kurze Sätze.** Eine Dialogzeile passt in zwei Untertitelzeilen (max. ca. 160 Zeichen).
 - **Jede Figur hat einen Tick**, der in fast jedem Gespräch einmal vorkommt (Tabelle unten). So erkennt man sie auch ohne Namen.
 - **Witz in der Freundesgruppe, Ruhe bei den Erwachsenen.** Pathos nur, wenn es wehtun soll (M108, M206, M406, M504).
 - **Spielerfigur:** Geschlecht ist frei. Nie „der/die Neue“, „Junge“, „Mädchen“ an den Spieler. Stattdessen Name (später per Variable), „du/Sie“, „Spätberufen“, „Kind“ (nur Hanne, Ambros, Kesselmayr), „Kleines“ (Jupp).
 - **Antwortmöglichkeiten:** meist drei. Eine warm, eine frech oder ehrlich, eine still (`(Nichts sagen)`, `(Nicken)`). Keine ist „falsch“, aber sie bewegen Beziehungen.
-- **Ausrufe der Welt:** „Bei beiden Monden!“, „Stimm dich ab!“ (= beruhig dich), „Hallkopf“ (= Dummkopf). Fluchen höchstens „verdammt“.
+- **Ausrufe der Welt:** „Bei beiden Monden!“, „Stimm dich ab!“ (= beruhig dich), „Spiegelkopf“ (= Dummkopf). Fluchen höchstens „verdammt“.
 - **Emotion und Kamera** nur an Wendepunkten setzen (`[event emotion …]`, `[event camera …]`), nicht in jeder Zeile.
 
 ## Die Figuren
@@ -32,7 +32,7 @@ Dialoge liegen in `Content/Data/Dialogues/`: `Akt1/` (Missionen), `Schule/` (fre
 | **Ambros** | brummig, gemütlich, Musik-Metaphern, schweift ab | vergleicht Menschen mit Instrumenten („Klingst wie eine Glocke in Watte.“) | über die Eltern reden (bis M408) |
 | **Kessel Klaus & Brüder** | Aschenhain brummig, Silberquell belehrend, Sturmkamm frech, Moosgrund mütterlich („Klärchen“) | „Ich merk mir alle Gesichter.“ · pfeift beleidigt | – |
 | **Ottilie** | Gezeter, Großbuchstaben, Amtssprache | „Name, Turm, Ausrede! In dieser Reihenfolge!“ · zählt Ausreden | zugeben, dass sie sich über Komplimente freut |
-| **Mirela** | leise, sachlich über unheimliche Dinge, sehr lieb | „Du stehst auf einem Nachklang.“ · erzählt Echos wie Freunde | gruselig sein wollen (sie ist es aus Versehen) |
+| **Mirela** | leise, sachlich über unheimliche Dinge, sehr lieb | „Du stehst auf einem Lichtspur.“ · erzählt Echos wie Freunde | gruselig sein wollen (sie ist es aus Versehen) |
 | **Panki** | begeistert, technisch, optimistisch | „Theoretisch.“ · sagt Unfälle als Feature an | aufgeben |
 | **Tilda** | ernst, stur, kindlich-würdevoll | übersetzt Herrn Quaak („Er sagt tschüss.“) | zugeben, dass Herr Quaak ein Frosch ist |
 | **Ruven** | lässig, elegant, Geschäftston | „Ihr habt mich nie gesehen.“ · Regeln der Schiefen Töne | gemein sein |
@@ -41,7 +41,7 @@ Dialoge liegen in `Content/Data/Dialogues/`: `Akt1/` (Missionen), `Schule/` (fre
 | **Mutter Gundel** | resolut, nennt alle „Schatz“ | Essen als Trost („Ein Knödel extra.“) | Leute hungrig gehen lassen |
 | **Varn (manipuliert)** | Wörter dreimal, im Takt | „Gut. Gut. Gut.“ · „Eins. Zwei. Drei. Vier.“ | normale Sätze |
 | **Nym** | sanft, rätselhaft, Echo am Satzende (kursiv, leiser) | „… *mich … mich …*“ | lange Erklärungen (bis M309) |
-| **Der Dirigent** | höflich, samtig, langsam, siezt, nie laut | „Ich lade Sie ein, zuzuhören.“ · erklärt statt droht | schreien (einziger lauter Satz: Ende M508) |
+| **Der Lichtlose** | höflich, samtig, langsam, siezt, nie laut | „Ich lade Sie ein, zuzuhören.“ · erklärt statt droht | schreien (einziger lauter Satz: Ende M508) |
 | **Fährmann** | nur Wetterberichte | „Morgen Ostwind.“ | etwas anderes |
 
 ## Freie Gespräche (Hub-Aufbau)

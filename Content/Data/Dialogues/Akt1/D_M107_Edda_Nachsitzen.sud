@@ -1,10 +1,10 @@
-# M107 – Nachsitzen bei Edda, 50 Notenfalter falten. Edda schaut zu lange auf das Kael-Buch.
+# M107 – Nachsitzen bei Edda, 50 Glimmfalter falten. Edda schaut zu lange auf das Kael-Buch.
 ===
 [set SpeakerName.Edda "Magistra Vornholt"]
 [set SpeakerName.Lio "Lio"]
 ===
 [event emotion `neutral`]
-Edda: Fünfzig Notenfalter. Jeder muss fliegen. Wer einen entkommen lässt, faltet zehn neue.
+Edda: Fünfzig Glimmfalter. Jeder muss fliegen. Wer einen entkommen lässt, faltet zehn neue.
 Lio: Das ist ...
 Edda: Fünfzig, Herr Vandermeer.
 [event camera `wide`]

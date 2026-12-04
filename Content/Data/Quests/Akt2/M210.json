@@ -14,7 +14,7 @@
     "en": "Masks"
   },
   "summary": {
-    "de": "Das Kollegium inspiziert Nocturna. Bannglocken hängen über dem See, und sie reagieren auf Urton.",
+    "de": "Das Kollegium inspiziert Nocturna. Bannleuchten hängen über dem See, und sie reagieren auf Ur-Rune.",
     "en": "The Collegium inspects Nocturna. Ban bells hang over the lake, and they react to the Urtone."
   },
   "dialogues": [
@@ -59,7 +59,7 @@
     {
       "id": "s2_anhoerung",
       "text": {
-        "de": "Die Anhörung. Die Stimmglocke klingt sauer bei Lügen. Sag die Wahrheit, ohne etwas zu verraten.",
+        "de": "Die Anhörung. Die Lichtkrone klingt sauer bei Lügen. Sag die Wahrheit, ohne etwas zu verraten.",
         "en": "The hearing. The Tuning Bell sounds sour at lies. Tell the truth without giving anything away."
       },
       "objectives": [

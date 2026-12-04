@@ -170,7 +170,7 @@
     {
       "id": "s5_mine",
       "text": {
-        "de": "Bergleute aus Hohlstollen brechen Quarz unter Taktstein-Zwang. Befrei sie, ohne sie zu verletzen.",
+        "de": "Bergleute aus Hohlstollen brechen Quarz unter Pulsstein-Zwang. Befrei sie, ohne sie zu verletzen.",
         "en": "Miners from Hohlstollen are breaking quartz under beat-stone control. Free them without hurting them."
       },
       "objectives": [
@@ -180,7 +180,7 @@
           "target": "Taktsteine_Zerschlagen",
           "count": 5,
           "text": {
-            "de": "Zerschlag die Taktsteine der Bergleute",
+            "de": "Zerschlag die Pulssteine der Bergleute",
             "en": "Shatter the miners' beat stones"
           }
         },

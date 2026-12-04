@@ -10,11 +10,11 @@
     "quest:M308"
   ],
   "title": {
-    "de": "Die Wahrheit über den Urton",
+    "de": "Die Wahrheit über die Ur-Rune",
     "en": "The Truth about the Urtone"
   },
   "summary": {
-    "de": "Nym nimmt dich mit in den Nachhall und zeigt dir alles. Was vor 2000 Jahren geschah. Und was in Brandheim geschah.",
+    "de": "Nym nimmt dich mit ins Nachbild und zeigt dir alles. Was vor 2000 Jahren geschah. Und was in Brandheim geschah.",
     "en": "Nym takes you into the echo realm and shows you everything. What happened 2000 years ago. And what happened in Brandheim."
   },
   "dialogues": [
@@ -44,7 +44,7 @@
           "kind": "custom",
           "target": "Vision_Verstummen",
           "text": {
-            "de": "Sieh das Verstummen durch Nymraels Augen",
+            "de": "Sieh das Erlöschen durch Nymraels Augen",
             "en": "See the Silencing through Nymrael's eyes"
           }
         }
@@ -77,7 +77,7 @@
           "kind": "cast",
           "target": "K58",
           "text": {
-            "de": "Wirk Rückklang zum ersten Mal",
+            "de": "Wirk Rückschein zum ersten Mal",
             "en": "Cast Returning Sound for the first time"
           }
         }

@@ -1,5 +1,5 @@
 {
- "_kommentar": "Alltagsweisen, Heft 'meister' (53 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "_kommentar": "Alltagssiegel, Heft 'meister' (53 Siegel). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagssiegel aus dem Baukasten: 1 Grundrune (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "A271",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Stimmringe glänzen wie neu (Bonus beim Handel)."
+    "de": "Runenringe glänzen wie neu (Bonus beim Handel)."
    },
    "learn": {
     "how": "meister",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Hört, welchen Grundton ein Quarz hat (Ringe bauen)."
+    "de": "Hört, welchen Grundrune ein Quarz hat (Ringe bauen)."
    },
    "learn": {
     "how": "meister",
@@ -174,7 +174,7 @@
    "kind": "alltag",
    "heft": "meister",
    "name": {
-    "de": "Hefelied",
+    "de": "Hefezauber",
     "en": "Yeast Song"
    },
    "grundton": "Wachs",
@@ -405,7 +405,7 @@
    "kind": "alltag",
    "heft": "meister",
    "name": {
-    "de": "Kristallklang",
+    "de": "Kristallschein",
     "en": "Crystal Chime"
    },
    "grundton": "Hall",
@@ -657,7 +657,7 @@
    "kind": "alltag",
    "heft": "meister",
    "name": {
-    "de": "Glockenruf unter Wasser",
+    "de": "Leuchtruf unter Wasser",
     "en": "Underwater Bell"
    },
    "grundton": "Hall",
@@ -699,7 +699,7 @@
    "kind": "alltag",
    "heft": "meister",
    "name": {
-    "de": "Käseklang",
+    "de": "Käseschein",
     "en": "Cheese Tone"
    },
    "grundton": "Grund",
@@ -771,7 +771,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Senkt deine Nachhall-Belastung beim Meditieren schneller."
+    "de": "Senkt deine Nachbild-Belastung beim Meditieren schneller."
    },
    "learn": {
     "how": "meister",
@@ -1035,7 +1035,7 @@
    "kind": "alltag",
    "heft": "meister",
    "name": {
-    "de": "Jonglierklang",
+    "de": "Jonglierschein",
     "en": "Juggling Tone"
    },
    "grundton": "Strom",
@@ -1098,7 +1098,7 @@
    "kind": "alltag",
    "heft": "meister",
    "name": {
-    "de": "Glockenstörer",
+    "de": "Runenstörer",
     "en": "Bell Jammer"
    },
    "grundton": "Hall",
@@ -1107,7 +1107,7 @@
    "unlock": 4,
    "cost": 3,
    "description": {
-    "de": "Eine Bannglocke des Kollegiums klingt 30 s falsch (Sabotage)."
+    "de": "Eine Bannleuchte des Kollegiums klingt 30 s falsch (Sabotage)."
    },
    "learn": {
     "how": "meister",

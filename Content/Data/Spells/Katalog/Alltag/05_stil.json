@@ -1,5 +1,5 @@
 {
- "_kommentar": "Alltagsweisen, Heft 'stil' (25 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "_kommentar": "Alltagssiegel, Heft 'stil' (25 Siegel). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagssiegel aus dem Baukasten: 1 Grundrune (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "A161",
@@ -510,7 +510,7 @@
    "kind": "alltag",
    "heft": "stil",
    "name": {
-    "de": "Ringklang",
+    "de": "Ringschein",
     "en": "Ring Chime"
    },
    "grundton": "Hall",
@@ -519,7 +519,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Stimmringe klingen beim Gestikulieren leise wie Glas."
+    "de": "Deine Runenringe klingen beim Gestikulieren leise wie Glas."
    },
    "learn": {
     "how": "meister",

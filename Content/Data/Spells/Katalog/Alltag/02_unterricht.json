@@ -1,12 +1,12 @@
 {
- "_kommentar": "Alltagsweisen, Heft 'unterricht' (56 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "_kommentar": "Alltagssiegel, Heft 'unterricht' (56 Siegel). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagssiegel aus dem Baukasten: 1 Grundrune (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "A050",
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Stimmgabel",
+    "de": "Runengriffel",
     "en": "Tuning Fork"
    },
    "grundton": "Hall",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Summen zeigt den Grundton eines Dings, und damit, welche Weise darauf wirkt. Der Schlüssel zum Probieren."
+    "de": "Summen zeigt die Grundrune eines Dings, und damit, welches Siegel darauf wirkt. Der Schlüssel zum Probieren."
    },
    "learn": {
     "how": "unterricht",
@@ -48,7 +48,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Notenschrift",
+    "de": "Runenschrift",
     "en": "Note Script"
    },
    "grundton": "Hall",
@@ -132,7 +132,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Stimmprobe",
+    "de": "Siegelprobe",
     "en": "Voice Check"
    },
    "grundton": "Hall",
@@ -237,7 +237,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Trefferglocke",
+    "de": "Trefferfunke",
     "en": "Target Bell"
    },
    "grundton": "Hall",
@@ -321,7 +321,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Polsterklang",
+    "de": "Polsterschein",
     "en": "Cushion Tone"
    },
    "grundton": "Hall",
@@ -342,7 +342,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Warnglocke",
+    "de": "Warnlicht",
     "en": "Alarm Bell"
    },
    "grundton": "Hall",
@@ -384,7 +384,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Schienenklang",
+    "de": "Schienenschein",
     "en": "Splint Tone"
    },
    "grundton": "Grund",
@@ -699,7 +699,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Knotenlied",
+    "de": "Knotenzauber",
     "en": "Knot Song"
    },
    "grundton": "Quell",
@@ -720,7 +720,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Notenfalter",
+    "de": "Glimmfalter",
     "en": "Note Moth"
    },
    "grundton": "Wachs",
@@ -741,7 +741,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Rührlied",
+    "de": "Rührzauber",
     "en": "Stirring Song"
    },
    "grundton": "Quell",
@@ -825,7 +825,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Kühlklang",
+    "de": "Kühlschein",
     "en": "Cooling Tone"
    },
    "grundton": "Firn",
@@ -951,7 +951,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Schnurrklang",
+    "de": "Schnurrschein",
     "en": "Purr Tone"
    },
    "grundton": "Grund",

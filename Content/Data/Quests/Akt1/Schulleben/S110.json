@@ -10,7 +10,7 @@
     "quest:M103"
   ],
   "title": {
-    "de": "Glockenball: Turmrunde",
+    "de": "Funkenball: Turmrunde",
     "en": "Bellball: Tower Round"
   },
   "summary": {
@@ -32,7 +32,7 @@
           "count": 4,
           "marker": "Innenhof_Glockenball",
           "text": {
-            "de": "Spiel ein Glockenball-Spiel",
+            "de": "Spiel ein Funkenball-Spiel",
             "en": "Play a bellball match"
           }
         }

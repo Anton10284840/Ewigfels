@@ -57,8 +57,8 @@ Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** z
 |---|---|---|---|
 | **Hanne Brook** | Waisenhausleiterin | trocken, warm unter der Schale, tut so, als wäre ihr alles egal | Briefe, Erinnerungen, Quest N121; stirbt in M206 |
 | **Hedda** | Bäckerin | lacht laut, backt bei Kummer doppelt, hat ein Geheimrezept | Essen (Buffs), Quest N123 |
-| **Jupp** | Straßenmusikant, Meister für Musikweisen | herzlich, derb, „Wer lernen will, gibt erst was zurück.“ | Liederheft, Musikweisen (M104, S114) |
-| **Ambros Kettler** | Ringschmied | brummig, gemütlich, Musik-Metaphern | Stimmringe, Quarze, Gravuren; Quest N126 |
+| **Jupp** | Straßenmusikant, Meister für Musiksiegel | herzlich, derb, „Wer lernen will, gibt erst was zurück.“ | Siegelbuch, Musiksiegel (M104, S114) |
+| **Ambros Kettler** | Ringschmied | brummig, gemütlich, Musik-Metaphern | Runenringe, Quarze, Gravuren; Quest N126 |
 | **Frieda Dampf** | Bademeisterin | spricht nur in Temperaturen („Heute bin ich 38 Grad gelaunt.“) | Rast im Quellbad, Quest N122 |
 | **Barbier Fridolin Kamm** | Barbier | erzählt Witze beim Schneiden, schneidet schief, wenn er lacht | Frisuren, Haarfarbe, Bart |
 | **Schneiderin Mathilde Saum** | Schneiderin | kritisch, Nadeln im Mund, sagt die Wahrheit über Farben | Kleidung, Farbstoffe, Muster |
@@ -72,7 +72,7 @@ Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** z
 - **Minispiele:** Akkordeon mit Jupp (Rhythmus), Zimtschnecken backen (Hedda, Knet-Rhythmus), Steine flitschen am Quellbach (Kalle), Quellbad-Dampf-Bilder.
 - **Rast:** Quellbad (Atem-Bonus) oder das alte Bett im Waisenhaus (Hanne: „Dein Bett. Ich hab's nicht weggegeben. Hab's nur nicht geschafft.“).
 - **Feste:** **Bergfest** (Sommer, die Kapelle spielt, die Mine ist geschmückt), **Wintersonnenwende** (Akt 2, M206: das Fest, an dem die Stille Hand angreift).
-- **Heimat-Gefühl:** Die Kinder schicken per Notenfalter Briefe nach Nocturna (alle zwei bis drei Spieltage, kurze lustige Zeilen; ab M206 hört es auf).
+- **Heimat-Gefühl:** Die Kinder schicken per Glimmfalter Briefe nach Nocturna (alle zwei bis drei Spieltage, kurze lustige Zeilen; ab M206 hört es auf).
 
 ---
 
@@ -96,7 +96,7 @@ Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** z
 
 | NPC | Wer | Eigenart | Rolle |
 |---|---|---|---|
-| **Egon Ruß, der Rauchschmied** | Missklinger (Schattenweber), Herrscher | breit, Bart voller Ruß, leise, spricht in Schichten („Erste Schicht: Ich hör dir zu. Zweite: Ich glaub dir nicht.“) | Gegner in N124; erlösbar |
+| **Egon Ruß, der Rauchschmied** | Runenbrecher (Schattenweber), Herrscher | breit, Bart voller Ruß, leise, spricht in Schichten („Erste Schicht: Ich hör dir zu. Zweite: Ich glaub dir nicht.“) | Gegner in N124; erlösbar |
 | **Kuno Hartmann** | Bergmann, Lenes Vater | arbeitet seit drei Monaten ohne Pause, erkennt seine Tochter nicht | wird nach der Befreiung neuer Steiger |
 | **Fiete** | Grubenjunge, 14 | hat sich in einem Lorenwagen versteckt, als der Rauch kam; hustet | zeigt den Weg durch die Gassen, ohne vom Rauch gesehen zu werden |
 | **Die zwölf Gesichter** | die Toten des Grubenunglücks | im Rauch, schweigend | Schlüssel: Sie wollen nicht Rache, sie wollen, dass man ihre Namen sagt |
@@ -125,8 +125,8 @@ Egon ging fort und kam als Schattenweber zurück. Er webt den Rauch der Schmelze
 - Die Bergleute wachen auf und schlafen dann zwei Tage am Stück. Kuno Hartmann umarmt Lene.
 - Der Rauch zieht ab, die Schieferdächer glänzen zum ersten Mal in der Sonne.
 - **Kuno Hartmann** wird neuer Steiger (ersetzt die Nennung „Steiger Konrad“ aus AKT1_SCHULLEBEN §13).
-- **Neuer Laden:** Grubenschmiede (Erz-Stimmringe, Grubenlampe als Licht-Upgrade).
-- Bei Gerechtigkeit: Gustav Pfennig muss vor dem Zunftrat erscheinen (Ida Brack aus Tiedmar reist an, Akt 2). Er zahlt Renten an die Familien und lässt eine neue Gedenktafel gießen. Egon bleibt als Rauchschmied und bringt dem Spieler die Weise *Rauchschleier* bei (Sicht nehmen, Schleichen).
+- **Neuer Laden:** Grubenschmiede (Erz-Runenringe, Grubenlampe als Licht-Upgrade).
+- Bei Gerechtigkeit: Gustav Pfennig muss vor dem Zunftrat erscheinen (Ida Brack aus Tiedmar reist an, Akt 2). Er zahlt Renten an die Familien und lässt eine neue Gedenktafel gießen. Egon bleibt als Rauchschmied und bringt dem Spieler das Siegel *Rauchschleier* bei (Sicht nehmen, Schleichen).
 - Die Gedenktafel bekommt zwölf brennende Grubenlampen. Sie gehen nie aus.
 - Im Akt 2 (M206, Wintersperre) schützen die befreiten Bergleute das Waisenhaus mit Grubenlampen. Der Brand wird kleiner, Hanne stirbt trotzdem (STORY_BIBLE), aber mehr Kinder überleben ungesehen leichter (kleiner Dialogunterschied, `flag:Russgrube_Freed`).
 
@@ -136,12 +136,12 @@ Egon ging fort und kam als Schattenweber zurück. Er webt den Rauch der Schmelze
 
 | ID | Name | Wer | Ab | Dauer | Kern | Twist / Entscheidung | Lohn |
 |---|---|---|---|---|---|---|---|
-| N121 | **Das Dach vom Warmen Ofen** | Hanne | M104 | 30 min | Das Waisenhausdach leckt, Winter kommt. Mit den Kindern Schiefer holen, Dach flicken (Weisen *Schwebeklang*, *Ziegelruf*) | Hanne hat kein Geld und sagt es nicht. Die Kinder haben heimlich gespart, um dem Spieler eine Willkommensfeier zu machen. Entscheidung: das Geld fürs Dach nehmen (Kinder stolz) oder die Feier machen lassen und das Dach anders bezahlen (Jupp spielt Benefiz). | Hannes Wollschal (verbessert, +Kälteschutz), Brief-Sammlung |
+| N121 | **Das Dach vom Warmen Ofen** | Hanne | M104 | 30 min | Das Waisenhausdach leckt, Winter kommt. Mit den Kindern Schiefer holen, Dach flicken (Siegel *Schwebeschein*, *Ziegelruf*) | Hanne hat kein Geld und sagt es nicht. Die Kinder haben heimlich gespart, um dem Spieler eine Willkommensfeier zu machen. Entscheidung: das Geld fürs Dach nehmen (Kinder stolz) oder die Feier machen lassen und das Dach anders bezahlen (Jupp spielt Benefiz). | Hannes Wollschal (verbessert, +Kälteschutz), Brief-Sammlung |
 | N122 | **Die kalten Quellen** | Frieda Dampf | M104 | 30 min | Die heißen Quellen werden jede Woche ein Grad kälter | Die Wärme fließt in die Alte Mine: Der Schmelzer zieht sie ab, seit die Russgrube ohne Pause fördert. Spur durch die Quellrohre bis zum Grubenhang. Öffnet N124/N125. | Quellbad-Dauerbonus, Kodex |
 | N123 | **Heddas Geheimrezept** | Hedda | M104 | 25 min | Heddas Zimtschnecken-Rezept ist weg. Verdacht: Ole aus Uferlicht (Pfannkuchen-Rivalität) | Ole hat es nicht gestohlen. Er hat seit 40 Jahren eine Abschrift, von Heddas Großmutter an seinen Großvater, mit einem Liebesbrief auf der Rückseite. Das Original hat Kalle für seine Steinsammlung als Unterlage genommen. Entscheidung: Brief zeigen (Hedda und Ole backen zusammen beim Pfannkuchenfest) oder schweigen. | Rezept Zimtschnecke (Buff), Ole + Hedda Doppelstand (S112) |
 | N124 | **Die Rauchgesichter** | Lene | M104 | 50 min | Russgrube befreien (§3.4) | Gerechtigkeit oder Kampf; Pfennig zur Rede stellen oder ihn laufen lassen | Russgrube befreit, Kuno als Steiger, `rep:Zuenfte+10` (Gerechtigkeit) |
 | N125 | **Der Schmelzer** | Kuno | N124, M107 | 45 min | Alte Mine: Lava-Kanäle mit Hebeln umleiten, Rußgesichter als Ablenkung, Regionsboss Schmelzer | Bei Gerechtigkeit schaltet Egon den Schmelzer mitten im Kampf ab (Phase 2 entfällt, aber man muss ihn eine Minute schützen). Sonst: voller Kampf, mit Frost kühlen, Kern im Bauch. | Ring „Glutherz“, Kodex, Quellen wieder heiß |
-| N126 | **Der summende Quarz** | Ambros | M104 | 25 min | Ambros braucht einen seltenen Quarz aus der Alten Mine (Eingang vor N125 nur Vorhalle) | Der Quarz summt sechs Töne. Der Spieler kennt sie nicht, aber Ambros wird blass und steckt ihn weg. „Falscher Quarz. Klingt wie eine Glocke in Watte.“ Er gibt einen anderen, besseren. (Saat für M408, Wiegenlied der Eltern.) | Stimmring-Quarz „Bernsteinglut“, Gravur gratis |
+| N126 | **Der summende Quarz** | Ambros | M104 | 25 min | Ambros braucht einen seltenen Quarz aus der Alten Mine (Eingang vor N125 nur Vorhalle) | Der Quarz summt sechs Töne. Der Spieler kennt sie nicht, aber Ambros wird blass und steckt ihn weg. „Falscher Quarz. Klingt wie eine Glocke in Watte.“ Er gibt einen anderen, besseren. (Saat für M408, Schlummerlicht der Eltern.) | Runenring-Quarz „Bernsteinglut“, Gravur gratis |
 
 **Reihenfolge-Empfehlung:** N122 führt organisch zu N124. N125 nach N124. N126 jederzeit, aber am stärksten nach M104 (Ambros hat das Flackern gesehen).
 
@@ -151,24 +151,24 @@ Egon ging fort und kam als Schattenweber zurück. Er webt den Rauch der Schmelze
 
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
-| **Quellorgel** | Quellbad | Dampfpfeifen in fünf Höhen | mit Quell- und Glut-Weisen Becken heizen und kühlen, bis die Pfeifen Jupps Melodie spielen | Atem-Kristall |
-| **Lorenbahn** | Russgrube (nach Befreiung) | Weichen-Rätsel mit Klangschaltern | Loren so lenken, dass alle zwölf Lampen am Förderturm Erz bekommen | Stimmring-Quarz (Grubengold) |
+| **Quellorgel** | Quellbad | Dampfpfeifen in fünf Höhen | mit Quell- und Glut-Siegel Becken heizen und kühlen, bis die Pfeifen Jupps Melodie spielen | Atem-Kristall |
+| **Lorenbahn** | Russgrube (nach Befreiung) | Weichen-Rätsel mit Klangschaltern | Loren so lenken, dass alle zwölf Lampen am Förderturm Erz bekommen | Runenring-Quarz (Grubengold) |
 | **Glockenbalken** | Waldhang über dem Dorf | Balken-Waage, auf der Glocken hängen | Glocken durch Töne leichter und schwerer machen (*Hallweite*, *Dämpfer*) | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
 ## 6. Sammelobjekte
 
 | Was | Anzahl | Wo | Lore |
 |---|---|---|---|
-| **Kinderbriefe** | 10 | Waisenhaus, Markt, Notenfalter-Post | Briefe der Waisenkinder an den Spieler (lustig, nach M206 sehr traurig zu lesen) |
+| **Kinderbriefe** | 10 | Waisenhaus, Markt, Glimmfalter-Post | Briefe der Waisenkinder an den Spieler (lustig, nach M206 sehr traurig zu lesen) |
 | **Grubenmarken** | 12 | Russgrube und Mine | Blechmarken der zwölf Toten, je eine kurze Geschichte; alle zwölf = Bonus-Szene am Förderturm |
-| **Nachklänge** | 5 | Marktbrunnen, Waisenhaus-Flur, Förderturm, Schmelzhütte, Ambros' Werkstatt | zählen für S111 (der in Ambros' Werkstatt ist ein Wiegenlied-Fragment) |
+| **Lichtspuren** | 5 | Marktbrunnen, Waisenhaus-Flur, Förderturm, Schmelzhütte, Ambros' Werkstatt | zählen für S111 (der in Ambros' Werkstatt ist ein Schlummerlicht-Fragment) |
 | **Jupps Liedzettel** | 8 | überall im Dorf | neue Akkordeon-Lieder für das Rhythmus-Minispiel |
 
 ## 7. Gegner in der Region
 
 - Kesselbrunn selbst ist in Akt 1 **friedlich** (kein Kampf im Heimatdorf).
 - **Russgrube** nur im Kampf-Weg: Egon Ruß, **Rußgesichter** (Ablenkung, ungefährlich, aber sie verdecken die Sicht).
-- **Alte Mine** (N125): **Erzkriecher** (Varianten von Pilzbrut, aus Stein), **Grubengeister** (Nachhall-Reste, harmlos, wenn man ihre Namen liest), Regionsboss **Schmelzer**.
+- **Alte Mine** (N125): **Erzkriecher** (Varianten von Pilzbrut, aus Stein), **Grubengeister** (Nachbild-Reste, harmlos, wenn man ihre Namen liest), Regionsboss **Schmelzer**.
 - Ab Akt 2: Stille Hand (M206, großer Angriff), Kollegiums-Wachen am Brandheim-Schild.
 
 ## 8. Wie sich die Region über die Akte verändert

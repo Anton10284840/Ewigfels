@@ -1,4 +1,4 @@
-# N115 – Am Wurzelherz spürt der Spieler: Die Krankheit ist der eigene Urton aus M108. Seline sagen oder schweigen.
+# N115 – Am Wurzelherz spürt der Spieler: Die Krankheit ist der eigene Ur-Rune aus M108. Seline sagen oder schweigen.
 ===
 [set SpeakerName.Seline "Seline"]
 ===
@@ -17,4 +17,4 @@ Seline: Ein Ton unter allen Tönen. So was gibt's doch gar nicht.
     Seline: Ich auch nicht. Und das macht mir mehr Angst als der Baum.
   * (Schweigen)
     Seline: Du siehst blass aus. Bleib hinter mir.
-Seline: Er wacht auf. Wiegenlied, wenn du es kannst. Ich singe mit. Wenn das nicht reicht, legst du seinen Kern frei.
+Seline: Er wacht auf. Schlummerlicht, wenn du es kannst. Ich singe mit. Wenn das nicht reicht, legst du seinen Kern frei.

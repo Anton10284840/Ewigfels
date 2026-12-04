@@ -5,7 +5,7 @@
 [event emotion `happy`]
 Hedda: Mein Rezept! Wo war es?
   * Kalle hat es als Unterlage für seine Steine genommen.
-    Hedda: Unter den Steinen! Dieser kleine Hallkopf. Er kriegt trotzdem eine Schnecke. Zwei.
+    Hedda: Unter den Steinen! Dieser kleine Spiegelkopf. Er kriegt trotzdem eine Schnecke. Zwei.
 Hedda: Und Ole? Hat er's zugegeben?
   * Ole hat eine Abschrift. Von deiner Oma an seinen Opa. Schau auf die Rückseite.
     [set flag.Hedda_Ole_Letter true]

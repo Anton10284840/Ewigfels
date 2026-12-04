@@ -1,5 +1,5 @@
 {
- "_kommentar": "60 handgemachte Kernweisen (Kampf, Story, Rätsel). Design-Katalog, Kampfwerte stehen in Content/Data/Spells/*.json (catalog_id = id). cost/cooldown sind Richtwerte. Doku: docs/WEISEN.md",
+ "_kommentar": "60 handgemachte Kernsiegel (Kampf, Story, Rätsel). Design-Katalog, Kampfwerte stehen in Content/Data/Spells/*.json (catalog_id = id). cost/cooldown sind Richtwerte. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "K01",
@@ -39,7 +39,7 @@
    "id": "K02",
    "kind": "kern",
    "name": {
-    "de": "Hammerton",
+    "de": "Hammerglanz",
     "en": "Hammer Tone"
    },
    "school": "schlag",
@@ -73,7 +73,7 @@
    "id": "K03",
    "kind": "kern",
    "name": {
-    "de": "Splitterchor",
+    "de": "Splitterglanz",
     "en": "Shard Choir"
    },
    "school": "schlag",
@@ -107,7 +107,7 @@
    "id": "K04",
    "kind": "kern",
    "name": {
-    "de": "Ziehklang",
+    "de": "Zugstrahl",
     "en": "Pull Tone"
    },
    "school": "schlag",
@@ -125,7 +125,7 @@
     "de": "Zieht einen Gegner oder ein Objekt zu dir heran."
    },
    "combo": {
-    "de": "Danach Hammerton = Combo „Schlagzug“."
+    "de": "Danach Hammerglanz = Combo „Schlagzug“."
    },
    "learn": {
     "how": "unterricht",
@@ -156,7 +156,7 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Ein Klangball, der bis zu dreimal von Wänden abprallt."
+    "de": "Ein Lichtball, der bis zu dreimal von Wänden abprallt."
    },
    "combo": {
     "de": "Trifft Glocken und Schalter um die Ecke (Rätsel), jeder Abprall +20 % Schaden."
@@ -174,7 +174,7 @@
    "id": "K06",
    "kind": "kern",
    "name": {
-    "de": "Zerrton",
+    "de": "Zerrzeichen",
     "en": "Rending Tone"
    },
    "school": "schlag",
@@ -208,7 +208,7 @@
    "id": "K07",
    "kind": "kern",
    "name": {
-    "de": "Pfeilnote",
+    "de": "Lichtpfeil",
     "en": "Arrow Note"
    },
    "school": "schlag",
@@ -259,7 +259,7 @@
     "de": "Kanalisierte Salve vieler kleiner Schläge."
    },
    "combo": {
-    "de": "Gut gegen Schwärme (Pilzbrut, Glimmermotten unter Missklinger-Bann)."
+    "de": "Gut gegen Schwärme (Pilzbrut, Glimmermotten unter Runenbrecher-Bann)."
    },
    "learn": {
     "how": "unterricht",
@@ -274,7 +274,7 @@
    "id": "K09",
    "kind": "kern",
    "name": {
-    "de": "Stoßkadenz",
+    "de": "Stoßkette",
     "en": "Strike Cadence"
    },
    "school": "schlag",
@@ -292,7 +292,7 @@
     "de": "Nahkampf: drei Handstöße, jeder mit eigenem Ton."
    },
    "combo": {
-    "de": "Wer im Takt drückt, bekommt beim dritten Stoß Atem zurück. Nach einer Reinklang-Parade doppelt stark."
+    "de": "Wer im Takt drückt, bekommt beim dritten Stoß Atem zurück. Nach einer Reinschein-Parade doppelt stark."
    },
    "learn": {
     "how": "unterricht",
@@ -307,7 +307,7 @@
    "id": "K10",
    "kind": "kern",
    "name": {
-    "de": "Bassbrecher",
+    "de": "Schwerbrecher",
     "en": "Bass Breaker"
    },
    "school": "schlag",
@@ -325,7 +325,7 @@
     "de": "Stampfen: Bodenwelle in alle Richtungen, wirft Gegner hoch."
    },
    "combo": {
-    "de": "Hochgeworfene Gegner + Haltelied = sie bleiben oben."
+    "de": "Hochgeworfene Gegner + Haltesiegel = sie bleiben oben."
    },
    "learn": {
     "how": "meister",
@@ -358,7 +358,7 @@
     "de": "Rundumschlag, stößt alle Umzingelnden weg."
    },
    "combo": {
-    "de": "Mit Glutweise davor entsteht ein Feuerring."
+    "de": "Mit Glutsiegel davor entsteht ein Feuerring."
    },
    "learn": {
     "how": "unterricht",
@@ -373,7 +373,7 @@
    "id": "K12",
    "kind": "kern",
    "name": {
-    "de": "Paukenschlag",
+    "de": "Prallring",
     "en": "Timpani Clap"
    },
    "school": "schlag",
@@ -391,7 +391,7 @@
     "de": "Hände zusammenklatschen, Druckwelle betäubt eine Gruppe 3 s."
    },
    "combo": {
-    "de": "Betäubte Gegner + Sturmweise = Blitzkette über alle."
+    "de": "Betäubte Gegner + Sturmsiegel = Blitzkette über alle."
    },
    "learn": {
     "how": "meister",
@@ -406,7 +406,7 @@
    "id": "K13",
    "kind": "kern",
    "name": {
-    "de": "Glockenschild",
+    "de": "Runenschild",
     "en": "Bell Ward"
    },
    "school": "schutz",
@@ -421,7 +421,7 @@
    "hands": "one",
    "delivery_hint": "shield",
    "description": {
-    "de": "Block. Perfektes Timing = Reinklang (Konter + Atem zurück)."
+    "de": "Block. Perfektes Timing = Reinschein (Konter + Atem zurück)."
    },
    "combo": {
     "de": "Basis jeder Verteidigung."
@@ -440,7 +440,7 @@
    "id": "K14",
    "kind": "kern",
    "name": {
-    "de": "Spiegelklang",
+    "de": "Spiegelschein",
     "en": "Mirror Tone"
    },
    "school": "schutz",
@@ -474,7 +474,7 @@
    "id": "K15",
    "kind": "kern",
    "name": {
-    "de": "Haltelied",
+    "de": "Haltesiegel",
     "en": "Holding Song"
    },
    "school": "schutz",
@@ -492,7 +492,7 @@
     "de": "Hält einen Gegner 4 s in der Luft fest; nochmal wirken schmettert ihn zu Boden."
    },
    "combo": {
-    "de": "Festgehaltene Gegner + Sturmweise = Kettenstrom."
+    "de": "Festgehaltene Gegner + Sturmsiegel = Kettenstrom."
    },
    "learn": {
     "how": "unterricht",
@@ -508,7 +508,7 @@
    "id": "K16",
    "kind": "kern",
    "name": {
-    "de": "Wiegenlied",
+    "de": "Schlummerlicht",
     "en": "Lullaby"
    },
    "school": "schutz",
@@ -608,7 +608,7 @@
    "id": "K19",
    "kind": "kern",
    "name": {
-    "de": "Klangwand",
+    "de": "Lichtwand",
     "en": "Sound Wall"
    },
    "school": "schutz",
@@ -626,7 +626,7 @@
     "de": "Barriere, hält 8 s alle Projektile auf."
    },
    "combo": {
-    "de": "Glutweise durch die Wand = Feuerwand."
+    "de": "Glutsiegel durch die Wand = Feuerwand."
    },
    "learn": {
     "how": "unterricht",
@@ -642,7 +642,7 @@
    "id": "K20",
    "kind": "kern",
    "name": {
-    "de": "Gegenklang",
+    "de": "Gegenzeichen",
     "en": "Counter Tone"
    },
    "school": "schutz",
@@ -657,10 +657,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Unterbricht eine gegnerische Weise im Aufbau (Fenster 0,5 s)."
+    "de": "Unterbricht ein gegnerisches Siegel im Aufbau (Fenster 0,5 s)."
    },
    "combo": {
-    "de": "Unterbrochene Missklinger sind 2 s betäubt."
+    "de": "Unterbrochene Runenbrecher sind 2 s betäubt."
    },
    "learn": {
     "how": "unterricht",
@@ -690,10 +690,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Leuchtender Kreis am Boden für 10 s. Nachhall-Kreaturen kommen nicht hinein."
+    "de": "Leuchtender Kreis am Boden für 10 s. Nachbild-Kreaturen kommen nicht hinein."
    },
    "combo": {
-    "de": "Rettet Begleiter; Rätsel mit Stummlingen."
+    "de": "Rettet Begleiter; Rätsel mit Blasslingen."
    },
    "learn": {
     "how": "meister",
@@ -741,7 +741,7 @@
    "id": "K23",
    "kind": "kern",
    "name": {
-    "de": "Schutzchor",
+    "de": "Schutzkreis",
     "en": "Guardian Choir"
    },
    "school": "schutz",
@@ -807,7 +807,7 @@
    "id": "K25",
    "kind": "kern",
    "name": {
-    "de": "Glutweise",
+    "de": "Glutsiegel",
     "en": "Ember Air"
    },
    "school": "elementar",
@@ -841,7 +841,7 @@
    "id": "K26",
    "kind": "kern",
    "name": {
-    "de": "Frostweise",
+    "de": "Frostsiegel",
     "en": "Frost Air"
    },
    "school": "elementar",
@@ -859,7 +859,7 @@
     "de": "Eislanze, friert das Ziel kurz ein und friert Wasser."
    },
    "combo": {
-    "de": "Eis + Wasser = Plattform; gefrorene Gegner zerbrechen bei Hammerton."
+    "de": "Eis + Wasser = Plattform; gefrorene Gegner zerbrechen bei Hammerglanz."
    },
    "learn": {
     "how": "unterricht",
@@ -908,7 +908,7 @@
    "id": "K28",
    "kind": "kern",
    "name": {
-    "de": "Sturmweise",
+    "de": "Sturmsiegel",
     "en": "Storm Air"
    },
    "school": "elementar",
@@ -942,7 +942,7 @@
    "id": "K29",
    "kind": "kern",
    "name": {
-    "de": "Flutweise",
+    "de": "Flutsiegel",
     "en": "Flood Air"
    },
    "school": "elementar",
@@ -960,7 +960,7 @@
     "de": "Wasserschwall, macht nass, löscht Feuer."
    },
    "combo": {
-    "de": "Bereitet Sturm- und Frostweise vor."
+    "de": "Bereitet Sturm- und Frostsiegel vor."
    },
    "learn": {
     "how": "unterricht",
@@ -976,7 +976,7 @@
    "id": "K30",
    "kind": "kern",
    "name": {
-    "de": "Nebelweise",
+    "de": "Nebelsiegel",
     "en": "Mist Air"
    },
    "school": "elementar",
@@ -994,7 +994,7 @@
     "de": "Nebelfeld (8 m, 12 s). Gegner verlieren dich aus den Augen."
    },
    "combo": {
-    "de": "Schleichen; Glutweise in den Nebel = er verdampft schlagartig und blendet."
+    "de": "Schleichen; Glutsiegel in den Nebel = er verdampft schlagartig und blendet."
    },
    "learn": {
     "how": "unterricht",
@@ -1142,7 +1142,7 @@
    "id": "K35",
    "kind": "kern",
    "name": {
-    "de": "Hagelchor",
+    "de": "Hagelglanz",
     "en": "Hail Choir"
    },
    "school": "elementar",
@@ -1274,7 +1274,7 @@
    "id": "K39",
    "kind": "kern",
    "name": {
-    "de": "Leichtklang",
+    "de": "Leichtschein",
     "en": "Light Tone"
    },
    "school": "wandel",
@@ -1289,10 +1289,10 @@
    "hands": "one",
    "delivery_hint": "grab",
    "description": {
-    "de": "Lässt Objekte schweben und werfen. Die erste Weise im Unterricht."
+    "de": "Lässt Objekte schweben und werfen. Das erste Siegel im Unterricht."
    },
    "combo": {
-    "de": "Geworfene Fässer + Glutweise."
+    "de": "Geworfene Fässer + Glutsiegel."
    },
    "learn": {
     "how": "story",
@@ -1308,7 +1308,7 @@
    "id": "K40",
    "kind": "kern",
    "name": {
-    "de": "Wiederklang",
+    "de": "Wiederschein",
     "en": "Re-Tone"
    },
    "school": "wandel",
@@ -1357,10 +1357,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Eine Lichtkugel folgt dir und zeigt unsichtbare Schrift und Nachhall-Spuren."
+    "de": "Eine Lichtkugel folgt dir und zeigt unsichtbare Schrift und Nachbild-Spuren."
    },
    "combo": {
-    "de": "Stummlinge scheuen das Licht."
+    "de": "Blasslinge scheuen das Licht."
    },
    "learn": {
     "how": "meister",
@@ -1375,7 +1375,7 @@
    "id": "K42",
    "kind": "kern",
    "name": {
-    "de": "Spurklang",
+    "de": "Spurschein",
     "en": "Trace Tone"
    },
    "school": "wandel",
@@ -1408,7 +1408,7 @@
    "id": "K43",
    "kind": "kern",
    "name": {
-    "de": "Klinkenlied",
+    "de": "Klinkenzauber",
     "en": "Latch Song"
    },
    "school": "wandel",
@@ -1426,7 +1426,7 @@
     "de": "Öffnet Schlösser über ein Melodie-Minispiel (Töne nachspielen)."
    },
    "combo": {
-    "de": "Truhen, Türen, die Stumme Kammer."
+    "de": "Truhen, Türen, die Dunkle Kammer."
    },
    "learn": {
     "how": "mitschueler",
@@ -1474,7 +1474,7 @@
    "id": "K45",
    "kind": "kern",
    "name": {
-    "de": "Schattenweise",
+    "de": "Schattensiegel",
     "en": "Shadow Air"
    },
    "school": "wandel",
@@ -1508,7 +1508,7 @@
    "id": "K46",
    "kind": "kern",
    "name": {
-    "de": "Wachsklang",
+    "de": "Wachsschein",
     "en": "Growth Tone"
    },
    "school": "wandel",
@@ -1608,7 +1608,7 @@
    "id": "K49",
    "kind": "kern",
    "name": {
-    "de": "Schrumpfklang",
+    "de": "Schrumpfschein",
     "en": "Shrink Tone"
    },
    "school": "wandel",
@@ -1693,7 +1693,7 @@
     "de": "Ein Doppelgänger aus Licht lenkt Gegner 6 s ab."
    },
    "combo": {
-    "de": "Zusammen mit Schattenweise: Gegner verfolgen das Bild."
+    "de": "Zusammen mit Schattensiegel: Gegner verfolgen das Bild."
    },
    "learn": {
     "how": "meister",
@@ -1756,10 +1756,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Löscht alle Weisen in einem Radius (auch gegnerische Schilde)."
+    "de": "Löscht alle Siegel in einem Radius (auch gegnerische Schilde)."
    },
    "combo": {
-    "de": "Kosten: Urklang + Nachhall 10."
+    "de": "Kosten: Ur-Rune + Nachbild 10."
    },
    "learn": {
     "how": "story",
@@ -1775,7 +1775,7 @@
    "id": "K54",
    "kind": "kern",
    "name": {
-    "de": "Nachhallschritt",
+    "de": "Nachbildschritt",
     "en": "Afterhall Step"
    },
    "school": "ur",
@@ -1790,10 +1790,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Kurzer Sprung durch den Nachhall (8 m, auch durch Gitter)."
+    "de": "Kurzer Sprung durch das Nachbild (8 m, auch durch Gitter)."
    },
    "combo": {
-    "de": "Rätsel und Flucht. Nachhall 3."
+    "de": "Rätsel und Flucht. Nachbild 3."
    },
    "learn": {
     "how": "story",
@@ -1827,7 +1827,7 @@
     "de": "Zeigt Erinnerungen eines Ortes oder Objekts."
    },
    "combo": {
-    "de": "Detektiv-Questreihe. Nachhall 2."
+    "de": "Detektiv-Questreihe. Nachbild 2."
    },
    "learn": {
     "how": "story",
@@ -1861,7 +1861,7 @@
     "de": "Zieht die Farbe aus einer Fläche (6 m): Gegner verlieren Tarnung und Elementar-Schilde. Die Stelle bleibt eine Minute grau."
    },
    "combo": {
-    "de": "Nachhall 5. Gruseliger Moment für NPCs, die zusehen."
+    "de": "Nachbild 5. Gruseliger Moment für NPCs, die zusehen."
    },
    "learn": {
     "how": "kael",
@@ -1876,7 +1876,7 @@
    "id": "K57",
    "kind": "kern",
    "name": {
-    "de": "Entklang",
+    "de": "Entzeichen",
     "en": "Unsounding"
    },
    "school": "ur",
@@ -1894,7 +1894,7 @@
     "de": "Löst Materie und Barrieren auf, enormer Schaden."
    },
    "combo": {
-    "de": "Nachhall 20."
+    "de": "Nachbild 20."
    },
    "learn": {
     "how": "story",
@@ -1910,7 +1910,7 @@
    "id": "K58",
    "kind": "kern",
    "name": {
-    "de": "Rückklang",
+    "de": "Rückschein",
     "en": "Rewind"
    },
    "school": "ur",
@@ -1928,7 +1928,7 @@
     "de": "Setzt ein Objekt oder einen Gegner 5 s in einen früheren Zustand zurück (Brücke vor dem Einsturz, Gegner vor seinem Zauber)."
    },
    "combo": {
-    "de": "Nachhall 15. Rätsel in Vor-Kael."
+    "de": "Nachbild 15. Rätsel in Vor-Kael."
    },
    "learn": {
     "how": "kael",
@@ -1943,7 +1943,7 @@
    "id": "K59",
    "kind": "kern",
    "name": {
-    "de": "Stummer Chor",
+    "de": "Stummer Kreis",
     "en": "Silent Choir"
    },
    "school": "ur",
@@ -1958,10 +1958,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Ruft drei Echos aus dem Nachhall, die 10 s mitkämpfen."
+    "de": "Ruft drei Echos aus dem Nachbild, die 10 s mitkämpfen."
    },
    "combo": {
-    "de": "Nachhall 25."
+    "de": "Nachbild 25."
    },
    "learn": {
     "how": "kael",
@@ -1976,7 +1976,7 @@
    "id": "K60",
    "kind": "kern",
    "name": {
-    "de": "Grundton",
+    "de": "Grundrune",
     "en": "Root Tone"
    },
    "school": "ur",
@@ -1991,10 +1991,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Ultimative Weise: Flächeneffekt, schreibt Gegner „um“."
+    "de": "Ultimative Siegel: Flächeneffekt, schreibt Gegner „um“."
    },
    "combo": {
-    "de": "Nachhall 40, nur mit vollem Urklang."
+    "de": "Nachbild 40, nur mit vollem Ur-Rune."
    },
    "learn": {
     "how": "story",

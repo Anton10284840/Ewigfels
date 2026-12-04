@@ -1,5 +1,5 @@
 {
-  "_doc": "Kampfweisen, Gruppe 3 (10 Weisen aus dem Kern-Katalog, neue Bausteine: Abpraller, Salve, Boden, Unterbrechen, Spiegeln). Format: docs/SPELL_FORMAT.md.",
+  "_doc": "Kampfsiegel, Gruppe 3 (10 Siegel aus dem Kern-Katalog, neue Bausteine: Abpraller, Salve, Boden, Unterbrechen, Spiegeln). Format: docs/SPELL_FORMAT.md.",
   "spells": [
     {
       "id": "prellschlag",
@@ -8,7 +8,7 @@
         "de": "Prellschlag",
         "en": "Ricochet Note"
       },
-      "incantation": "Resilivox",
+      "incantation": "Resililux",
       "school": "Schlag",
       "chord": [
         "Strom",
@@ -21,7 +21,7 @@
       "cast_time": 0.15,
       "recovery": 0.3,
       "hands": "one",
-      "_doc": "Klangball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker.",
+      "_doc": "Lichtball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker.",
       "delivery": {
         "type": "projectile",
         "speed": 2600,
@@ -56,7 +56,7 @@
         "gesture": "flick"
       },
       "description": {
-        "de": "Klangball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker.",
+        "de": "Lichtball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker.",
         "en": "Sound orb bounces up to three times off walls. Each bounce makes it 20% stronger."
       }
     },
@@ -64,10 +64,10 @@
       "id": "pfeilnote",
       "catalog_id": "K07",
       "name": {
-        "de": "Pfeilnote",
+        "de": "Lichtpfeil",
         "en": "Arrow Note"
       },
-      "incantation": "Sagittonus",
+      "incantation": "Sagittalux",
       "school": "Schlag",
       "chord": [
         "Strom",
@@ -127,7 +127,7 @@
         "de": "Trommelfeuer",
         "en": "Drumfire"
       },
-      "incantation": "Crebritonus",
+      "incantation": "Crebrilux",
       "school": "Schlag",
       "chord": [
         "Glut",
@@ -186,10 +186,10 @@
       "id": "stosskadenz",
       "catalog_id": "K09",
       "name": {
-        "de": "Stoßkadenz",
+        "de": "Stoßkette",
         "en": "Strike Cadence"
       },
-      "incantation": "Cadentrius",
+      "incantation": "Catenictus",
       "school": "Schlag",
       "chord": [
         "Grund",
@@ -250,10 +250,10 @@
       "id": "spiegelklang",
       "catalog_id": "K14",
       "name": {
-        "de": "Spiegelklang",
+        "de": "Spiegelschein",
         "en": "Mirror Tone"
       },
-      "incantation": "Speculasonus",
+      "incantation": "Speculalux",
       "school": "Schutz",
       "chord": [
         "Hall",
@@ -299,10 +299,10 @@
       "id": "gegenklang",
       "catalog_id": "K20",
       "name": {
-        "de": "Gegenklang",
+        "de": "Gegenzeichen",
         "en": "Counter Tone"
       },
-      "incantation": "Contrasonus",
+      "incantation": "Contrasignum",
       "school": "Schutz",
       "chord": [
         "Hall",
@@ -315,7 +315,7 @@
       "cast_time": 0.05,
       "recovery": 0.2,
       "hands": "one",
-      "_doc": "Scharfer Gegenton: unterbricht eine gegnerische Weise im Aufbau. Wer unterbrochen wird, ist 2 s betäubt.",
+      "_doc": "Scharfer Gegenton: unterbricht ein gegnerisches Siegel im Aufbau. Wer unterbrochen wird, ist 2 s betäubt.",
       "delivery": {
         "type": "projectile",
         "speed": 7000,
@@ -349,7 +349,7 @@
         "gesture": "flick"
       },
       "description": {
-        "de": "Scharfer Gegenton: unterbricht eine gegnerische Weise im Aufbau. Wer unterbrochen wird, ist 2 s betäubt.",
+        "de": "Scharfer Gegenton: unterbricht ein gegnerisches Siegel im Aufbau. Wer unterbrochen wird, ist 2 s betäubt.",
         "en": "Sharp counter-tone: interrupts an enemy spell cast. The interrupted foe is stunned for 2s."
       }
     },

@@ -62,14 +62,14 @@ Fläche: ca. 3 × 4 km westlich von Nocturna und dem Ilsensee. Uralte Buchen und
 | **Großmutter Morchel** | Älteste, Köchin, Kräuterkundige | resolut, füttert alle, „Kinderchen“, hat immer noch einen Pilz | Essen (Buffs), Pilzkunde, Quest N116, Pilzleder-Sattel |
 | **Trüffel** | Waldkind, 9, Morchels Enkel | sammelt alles, was glänzt, will Nebelfuchs zähmen | Quest N111, Schätze-Tausch |
 | **Die Waldkinder** | Hutzel (11), Mira (7), Pfiff (6) | tanzen den Mottenreigen, singen beim Gehen | Quest N112 |
-| **Gernot Borke** | Holzschnitzer, wortkarg | spricht mit Bäumen, nicht mit Menschen (mit Menschen nur über Bäume) | Holzschmuck, Stimmring-Fassungen aus Holz, Turmzimmer-Möbel |
+| **Gernot Borke** | Holzschnitzer, wortkarg | spricht mit Bäumen, nicht mit Menschen (mit Menschen nur über Bäume) | Holzschmuck, Runenring-Fassungen aus Holz, Turmzimmer-Möbel |
 | **Hutmacherin Sporella** | Schneiderin für Hüte aus Pilzleder und Blättern | redet sehr schnell, misst jeden Kopf ungefragt | Hüte, Kapuzen (Personalisierung) |
 | **Seline** | junge Hüterin der Adern, Wurzelläuferin | knapp, misstrauisch gegen die Akademie, ehrlich | Questgeberin N115, später Hüter-Ruf |
 
 ### 2.2 Was man in Pilzhausen tut
 
 - **Läden:** Holzschmuck, Hüte, Kräuter, Pilzgerichte. Ab N113: Spiegelhexe im Süden.
-- **Minispiele:** Mottenbilder (Lockruf, Tonfolge halten), Pilzkreis-Rätsel, Pilze sammeln mit Morchel (giftige erkennen), Hängebrücken-Wettlauf mit den Waldkindern.
+- **Minispiele:** Mottenbilder (Lockruf, Zeichenfolge halten), Pilzkreis-Rätsel, Pilze sammeln mit Morchel (giftige erkennen), Hängebrücken-Wettlauf mit den Waldkindern.
 - **Feste:** **Mottenreigen** (jede klare Nacht, N112 einmalig groß), **Pilzfest** im Herbst (Riesenpilz-Suppe, alle Gruppen aus dem Raunwald kommen).
 - **Weltaufgabe aus dem Unterricht** (Kreaturenkunde): „Zeichne drei Raunwald-Kreaturen im Kodex, ohne sie aufzuwecken“ → Borkenbär-Hügel, Moosling, schlafender Nebelfuchs.
 
@@ -95,7 +95,7 @@ Fläche: ca. 3 × 4 km westlich von Nocturna und dem Ilsensee. Uralte Buchen und
 
 | NPC | Wer | Eigenart | Rolle |
 |---|---|---|---|
-| **Mauritz Knochenfeld** | Missklinger (Knochenpfeifer), Herrscher | groß, dünn, Mantel aus Krähenfedern, Knochenflöte, spricht höflich wie ein Lehrer, verbessert Grammatik | Gegner in N114; erlösbar |
+| **Mauritz Knochenfeld** | Runenbrecher (Knochenpfeifer), Herrscher | groß, dünn, Mantel aus Krähenfedern, Knochenflöte, spricht höflich wie ein Lehrer, verbessert Grammatik | Gegner in N114; erlösbar |
 | **Edwin** | Holzfällersohn, 10, einziger Wacher | hat sich vor drei Monaten im Kirchturm versteckt, lebt von Zwieback aus der Sakristei, flüstert mit den Krähen | Questgeber N114, danach Puppenmacher-Lehrling (fröhliche Puppen) |
 | **Die Puppen** | 46 Dorfbewohner, die „unartig“ waren | schlafen, hängen, drehen manchmal den Kopf | zu befreien |
 | **Bürgermeisterin Hilde Span** (Puppe) | hat Mauritz als Kind am lautesten ausgelacht | ihre Puppe hängt am höchsten | Schlüsselfigur der Erlösung: Sie entschuldigt sich |
@@ -105,7 +105,7 @@ Fläche: ca. 3 × 4 km westlich von Nocturna und dem Ilsensee. Uralte Buchen und
 
 Mauritz Knochenfeld war ein stilles Kind, das Puppen schnitzte. Seine erste Puppe war ein Krähenjunges aus Holz mit einer Stimme: Wenn man sie drückte, sang sie eine Zeile des Pilzhausen-Lieds, schief, weil Mauritz nicht singen konnte. Die Dorfkinder lachten. Die Erwachsenen lachten mit. Bürgermeisterin Hilde nahm ihm die Puppe weg und hängte sie zum Spott in den Baum über der Kirche: „Da kann sie mit den anderen Krähen singen.“
 
-Mauritz ging fort und lernte bei einem Missklinger das Knochenpfeifen. Er kam vor drei Monaten zurück, als Mann, höflich und ruhig. Er spielte eine Melodie, und wer im Dorf je über jemanden gelacht hatte, wurde zur Puppe und kam in den Baum. Das waren alle. Nur Edwin nicht: Er war neu im Dorf und hatte nie über Mauritz gelacht, er kannte ihn gar nicht.
+Mauritz ging fort und lernte bei einem Runenbrecher das Knochenpfeifen. Er kam vor drei Monaten zurück, als Mann, höflich und ruhig. Er spielte eine Melodie, und wer im Dorf je über jemanden gelacht hatte, wurde zur Puppe und kam in den Baum. Das waren alle. Nur Edwin nicht: Er war neu im Dorf und hatte nie über Mauritz gelacht, er kannte ihn gar nicht.
 
 Mauritz will kein Monster sein. Er will, dass das Dorf „artig“ ist, so artig, wie er es als Kind sein musste. Er hat seine erste Puppe nie wieder heruntergeholt. Er traut sich nicht in den Baum.
 
@@ -127,9 +127,9 @@ Mauritz will kein Monster sein. Er will, dass das Dorf „artig“ ist, so artig
 - Die Fäden fallen aus den Bäumen, die Krähen krächzen zum ersten Mal (Musik-Moment: das ganze Dorf hört es und lacht).
 - Die Spieluhr in der Kirche spielt das Lied richtig.
 - **Edwin** wird Puppenmacher-Lehrling (Bei Erlösung: bei Mauritz. Bei Kampf: bei Gernot Borke). Puppentheater in Pilzhausen und Krähenhain, Laden für Puppen-Deko und Handpuppen-Begleiter (kosmetisch).
-- **Neuer Laden:** Holzfäller-Schmiede (Stimmring-Fassungen aus Eibe).
+- **Neuer Laden:** Holzfäller-Schmiede (Runenring-Fassungen aus Eibe).
 - Das **Schild am Dornpfad** heißt jetzt „LACHEN ERLAUBT“ (Edwin hat es übermalt).
-- Bei Erlösung: Mauritz lehrt die Weise *Krähenruf* (lenkt Vögel) und repariert gratis Puppen und Instrumente. Seine erste Puppe hängt über seiner Werkbank, unten.
+- Bei Erlösung: Mauritz lehrt das Siegel *Krähenruf* (lenkt Vögel) und repariert gratis Puppen und Instrumente. Seine erste Puppe hängt über seiner Werkbank, unten.
 
 ---
 
@@ -137,11 +137,11 @@ Mauritz will kein Monster sein. Er will, dass das Dorf „artig“ ist, so artig
 
 | ID | Name | Wer | Ab | Dauer | Kern | Twist / Entscheidung | Lohn |
 |---|---|---|---|---|---|---|---|
-| N111 | **Der Fuchs, der im Kreis läuft** | Trüffel | M105 | 25 min | Trüffel will den Nebelfuchs zähmen, der Wanderer im Kreis führt | Der Fuchs führt Leute im Kreis, damit sie nicht nach Krähenhain laufen. Er beschützt sie. Folgt man ihm bis zum Bau, zeigt er einen sicheren Weg und drei Fuchs-Verstecke (Schätze). | Weise *Spurklang* Stufe 2, Nebelfuchs besucht das Turmzimmer |
-| N112 | **Der Mottenreigen** | Hutzel | M105 | 25 min | Die Waldkinder wollen den großen Reigen tanzen, aber die Motten sind weg | Die Motten fliegen nach Krähenhain, weil dort eine Spieluhr läuft. Lockruf-Melodie mit den Kindern üben und sie zurücksingen, ohne das Dorf zu betreten. Der große Reigen formt am Ende das Turmwappen des Spielers. | Glimmerglas-Laterne, Fotomodus-Rahmen „Mottenreigen“ |
+| N111 | **Der Fuchs, der im Kreis läuft** | Trüffel | M105 | 25 min | Trüffel will den Nebelfuchs zähmen, der Wanderer im Kreis führt | Der Fuchs führt Leute im Kreis, damit sie nicht nach Krähenhain laufen. Er beschützt sie. Folgt man ihm bis zum Bau, zeigt er einen sicheren Weg und drei Fuchs-Verstecke (Schätze). | Siegel *Spurschein* Stufe 2, Nebelfuchs besucht das Turmzimmer |
+| N112 | **Der Mottenreigen** | Hutzel | M105 | 25 min | Die Waldkinder wollen den großen Reigen tanzen, aber die Motten sind weg | Die Motten fliegen nach Krähenhain, weil dort eine Spieluhr läuft. Lockruf-Melodie mit den Kindern üben und sie zurückzeichnen, ohne das Dorf zu betreten. Der große Reigen formt am Ende das Turmwappen des Spielers. | Glimmerglas-Laterne, Fotomodus-Rahmen „Mottenreigen“ |
 | N113 | **Die Spiegelhexe** | Wendeline | M105 | 30 min | Die Spiegelhexe hat ihr Spiegelbild verloren und kann ohne es keine Gesichter zaubern | Das Spiegelbild ist nach Stillwasser abgehauen, um im Spiegelfest mitzutanzen (Verbindung Ilsensee). Zurückholen: im Spiegelsteg mittanzen. Oder es dort lassen, weil es glücklich ist (dann zaubert Wendeline schlechter, aber lustiger). | Laden Spiegelhexe (Gesicht, Augen, Stimme ändern) |
 | N114 | **Krähenhain** | Edwin | M105 | 50 min | Krähenhain befreien (§3.4) | Erlösung oder Kampf; Hilde Span muss sich entschuldigen, sonst bleibt sie Puppe (Dialog-Entscheidung, Spieler kann sie überzeugen oder zwingen lassen) | Krähenhain befreit, Edwin als Puppenmacher, `rep:Hueter+10` (Erlösung) |
-| N115 | **Der Wurzelvater** | Seline | M108 | 45 min | Der uralte Baumgeist ist krank, seit der Urton im Raunwald ausbrach (M108) | Er ist krank durch den Ton des Spielers. Seline weiß es nicht. Der Spieler kann es ihr sagen (sie ist wütend, dann dankbar) oder schweigen. Kampf: Ranken brennen, Kern freilegen mit *Ziehklang*. Heilung: Wiegenlied plus Hüter-Gesang, Kern sanft reinigen. | Ring „Wurzelherz“, Aderquelle Schnellreise, `rep:Hueter+10` |
+| N115 | **Der Wurzelvater** | Seline | M108 | 45 min | Der uralte Baumgeist ist krank, seit die Ur-Rune im Raunwald ausbrach (M108) | Er ist krank durch den Ton des Spielers. Seline weiß es nicht. Der Spieler kann es ihr sagen (sie ist wütend, dann dankbar) oder schweigen. Kampf: Ranken brennen, Kern freilegen mit *Zugstrahl*. Heilung: Schlummerlicht plus Hüter-Gesang, Kern sanft reinigen. | Ring „Wurzelherz“, Aderquelle Schnellreise, `rep:Hueter+10` |
 | N116 | **Der Bock mit dem Garten** | Morchel | M105 | 35 min | Ein Moosbock frisst die Kräuterbeete leer | Sein Hang ist voller Wildererfallen. Fallen entschärfen, Wurzelknollen bringen, dreimal neben ihm grasen (nicht bewegen), aufsteigen. | Reittier **Moosbock** (R3), Pilzleder-Sattel |
 
 **Reihenfolge-Empfehlung:** N116 vor N114 (Moosbock klettert in den Kirchenbaum). N113 nach N104 ist lustiger (Stillwasser kennt man dann). N115 erst nach M108 (Winter), dann liegt Schnee im Wurzelherz.
@@ -153,7 +153,7 @@ Mauritz will kein Monster sein. Er will, dass das Dorf „artig“ ist, so artig
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
 | **Pilzkreis** | Nebelsenke | Pilze leuchten in einer Reihenfolge, die nur der Nebel zeigt | *Nebellicht* oder Morgennebel, Reihenfolge nachtippen, rückwärts | Atem-Kristall |
-| **Raunender Baum** | bei Pilzhausen | Ein Baum stellt Rätsel in Raunen-Silben | dreimal zuhören, Silben ordnen (Antwort: „Echo“) | Stimmring-Quarz (Moosgrün) |
+| **Raunender Baum** | bei Pilzhausen | Ein Baum stellt Rätsel in Raunen-Silben | dreimal zuhören, Silben ordnen (Antwort: „Echo“) | Runenring-Quarz (Moosgrün) |
 | **Moosbock-Hang** | Nordosten | Wandlauf-Rätsel | nur mit Moosbock: Wand hochlaufen, Glocken oben läuten | Sattel-Optik „Farnkrone“ |
 | **Krähenkirche** | Krähenhain (nach Befreiung) | Spieluhr-Walze: Stifte setzen | das Pilzhausen-Lied richtig auf die Walze bringen | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
@@ -163,13 +163,13 @@ Mauritz will kein Monster sein. Er will, dass das Dorf „artig“ ist, so artig
 |---|---|---|---|
 | **Raunsprüche** | 15 | raunende Bäume | kurze Sätze, die der Wald über die Jahrhunderte aufgeschnappt hat (einer ist von Konrad Grau, einer von Corvin als Kind: „Ich will Lehrer werden.“) |
 | **Puppenköpfe** | 10 | Krähenhain und Wald | jeder gefundene Kopf gibt einer Puppe nach der Befreiung ihr Gesicht zurück (Bonus-Dialoge) |
-| **Nachklänge** | 5 | Mottenbaum, Fuchsbau, Wurzelherz, Kirche, Werkstatt | zählen für S111 |
+| **Lichtspuren** | 5 | Mottenbaum, Fuchsbau, Wurzelherz, Kirche, Werkstatt | zählen für S111 |
 | **Kodex-Kreaturen** | Nebelfuchs, Borkenbär, Moosling, Moosbock, Glimmermotte, Skelettkrähe | beobachten | Kreaturen-Kodex |
 
 ## 7. Gegner in der Region
 
 - **Pilzbrut** (überall, nachts mehr), **Pilzbrut-Mutter** (M105 und am Wurzelherz),
-- **Borkenbär** (Wild, territorial: rückwärts weggehen oder Wiegenlied),
+- **Borkenbär** (Wild, territorial: rückwärts weggehen oder Schlummerlicht),
 - in **Krähenhain** nur im Kampf-Weg: Mauritz Knochenfeld, **Skelettkrähen**, 2 Marionetten,
 - im **Wurzelherz** (N115): kranke Ranken, Pilzbrut, Wurzelvater,
 - **M108:** Varn und das Winterlager (Story-Boss).

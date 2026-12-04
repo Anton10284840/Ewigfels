@@ -7,7 +7,7 @@ Grundlagen: [STORY_BIBLE §4](../STORY_BIBLE.md), [BESTIARIUM](../BESTIARIUM.md)
 
 ## 1. Überblick und Karte
 
-Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tiefer Canyon, den vor 2000 Jahren ein Fluss gegraben hat. Hier lag das **Becken der Kael**, bevor Nymrael den Urton brach und alles verdorrte. Am Rand die **Oase Sela**, in der Schlucht die Ruinenstadt **Vor-Kael** mit ihren Klangtürmen, ganz hinten das **Grab der Nymrael** (M308–M309).
+Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tiefer Canyon, den vor 2000 Jahren ein Fluss gegraben hat. Hier lag das **Becken der Kael**, bevor Nymrael die Ur-Rune brach und alles verdorrte. Am Rand die **Oase Sela**, in der Schlucht die Ruinenstadt **Vor-Kael** mit ihren Runentürmen, ganz hinten das **Grab der Nymrael** (M308–M309).
 
 ```
                          N
@@ -19,7 +19,7 @@ Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tief
         │
    Canyon-Eingang ── Echoschlucht (Felsbrücken, Runenschildkröte)
         │
-   VOR-KAEL (Ruinenstadt, 3 Klangtürme) ── Sängerhalle ● (Der Letzte Sänger)
+   VOR-KAEL (Ruinenstadt, 3 Runentürme) ── Lichthalle ● (Der Letzte Sänger)
         │
    GRAB DER NYMRAEL ● (M308, Wächter von Kael)
                          S
@@ -31,12 +31,12 @@ Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tief
 | **Oase Sela** | Norden | Karawanenstadt, Gewürzmarkt, Tanzplatz | Palmentor (nach M307) |
 | **Sandgrab** | Westen | Gruseldorf, Stimmen aus dem Sand | Brunnenstein (nach Befreiung) |
 | **Echoschlucht** | Mitte | Canyon, Felsbrücken, Runenschildkröte | – |
-| **Vor-Kael** | Süden | Ruinen, Klangtürme, Sängerhalle | Turmplatz (nach M307) |
+| **Vor-Kael** | Süden | Ruinen, Runentürme, Lichthalle | Turmplatz (nach M307) |
 | **Grab der Nymrael** | ganz im Süden | Dungeon M308–M309 | – |
 
-**Hitze und Stille als Mechanik:** Tagsüber ist es heiß (Atem regeneriert langsamer ohne Schatten, Wasserflaschen helfen). Nachts ist es kalt und sternenklar, und die Kael-Ruinen leuchten schwach. Der **Dünengräber** hört Schritte: Auf Sand macht jeder Schritt Lärm, auf Fels nicht. Rennen und Weisen ziehen ihn an, Schleichen und Springen über Felsen nicht. Der **Dünenschreiter** (N321) ist leicht genug, dass der Gräber ihn nicht hört.
+**Hitze und Stille als Mechanik:** Tagsüber ist es heiß (Atem regeneriert langsamer ohne Schatten, Wasserflaschen helfen). Nachts ist es kalt und sternenklar, und die Kael-Ruinen leuchten schwach. Der **Dünengräber** hört Schritte: Auf Sand macht jeder Schritt Lärm, auf Fels nicht. Rennen und Siegel ziehen ihn an, Schleichen und Springen über Felsen nicht. Der **Dünenschreiter** (N321) ist leicht genug, dass der Gräber ihn nicht hört.
 
-**Musik:** Sela = Oud, Rahmentrommeln, Handklatschen, Frauenchor mit Trillern. Canyon = Wind in den Klangtürmen, tiefe Obertöne. Sandgrab = Flüstern aus allen Richtungen, das fast Worte bildet, und ein einzelnes Saiteninstrument, das immer denselben Ton zupft.
+**Musik:** Sela = Oud, Rahmentrommeln, Handklatschen, Frauenchor mit Trillern. Canyon = Wind in den Runentürmen, tiefe Obertöne. Sandgrab = Flüstern aus allen Richtungen, das fast Worte bildet, und ein einzelnes Saiteninstrument, das immer denselben Ton zupft.
 
 ---
 
@@ -63,7 +63,7 @@ Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tief
 | **Liyan** | Tänzerin, 17 | tanzt beim Reden, kann nicht still stehen | Tanz-Minispiel, Quest N324 |
 | **Brunnenwart Oskan** | Hüter der Quelle | uralt, taub auf einem Ohr, hört mit dem anderen alles | Quest N326 |
 | **Kemi** | Saffas Enkel, 10 | sammelt Steine mit Zeichen, will Kael-Gelehrter werden | Quest N323 |
-| **Malerin Dunja** | Tätowiererin | malt Klang-Runen auf die Haut, die bei Weisen leuchten | Tattoos, leuchtende Runen, Henna-Muster |
+| **Malerin Dunja** | Tätowiererin | malt Klang-Runen auf die Haut, die bei Siegeln leuchten | Tattoos, leuchtende Runen, Henna-Muster |
 
 ### 2.2 Was man in Sela tut
 
@@ -92,7 +92,7 @@ Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tief
 
 | NPC | Wer | Eigenart | Rolle |
 |---|---|---|---|
-| **Der Sandflüsterer** | Missklinger (Schattenweber), Herrscher | in Sand gehüllt, Gesicht ständig in Bewegung wie eine Düne, spricht mit vielen Stimmen gleichzeitig, nie mit seiner eigenen | Gegner in N322; erlösbar |
+| **Der Sandflüsterer** | Runenbrecher (Schattenweber), Herrscher | in Sand gehüllt, Gesicht ständig in Bewegung wie eine Düne, spricht mit vielen Stimmen gleichzeitig, nie mit seiner eigenen | Gegner in N322; erlösbar |
 | **Mira** | Weberin, 30 | redet nur noch mit ihrem Webstuhl | Questgeberin N322 |
 | **Der alte Bek** | früher Karawanenführer | sitzt seit Monaten auf derselben Bank | Zeuge: kannte den Gelehrten |
 
@@ -100,7 +100,7 @@ Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tief
 
 Der Sandflüsterer hieß einmal **Ammar ben Sahl** und war ein Kael-Gelehrter aus Sela. Er zog nach Sandgrab, weil der Sand dort Kael-Echos trägt: Sätze, die vor 2000 Jahren gesagt wurden. Er hörte sie, schrieb sie auf, sammelte sie in Muscheln. Jahrzehntelang. Er hörte so viele Stimmen, dass er irgendwann nicht mehr wusste, welche seine eigene war.
 
-Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Taktstein: „Damit die Stimmen Ordnung bekommen.“ Ammar lernte das Schattenweben. Jetzt ordnet er alle Stimmen, auch die der Lebenden: Was jemand denkt, sagt der Sand laut. Er glaubt, er hilft: Keine Lügen mehr, keine Geheimnisse. Aber ohne Geheimnisse gibt es auch kein Vertrauen. Seine eigene Stimme liegt noch in einer Muschel in seinem alten Haus. Er weiß nicht mehr, dass sie dort ist.
+Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Pulsstein: „Damit die Stimmen Ordnung bekommen.“ Ammar lernte das Schattenweben. Jetzt ordnet er alle Stimmen, auch die der Lebenden: Was jemand denkt, sagt der Sand laut. Er glaubt, er hilft: Keine Lügen mehr, keine Geheimnisse. Aber ohne Geheimnisse gibt es auch kein Vertrauen. Seine eigene Stimme liegt noch in einer Muschel in seinem alten Haus. Er weiß nicht mehr, dass sie dort ist.
 
 ### 3.3 Grusel-Momente (je einmal)
 
@@ -132,8 +132,8 @@ Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Taktstein: �
 | N322 | **Sandgrab** | Mira | M307 | 50 min | Sandgrab befreien (§3.4) | Erlösung (Muschel mit Ammars Stimme) oder Kampf | Sandgrab befreit, Kael-Lesen, `rep:Zuenfte+5` |
 | N323 | **Die Runenschildkröte** | Kemi | M307 | 25 min | Kemi hat eine riesige alte Schildkröte gefunden, auf deren Panzer Kael-Zeichen wachsen | Sie ist hungrig und schwach. Füttern (Wüstenblüten aus der Echoschlucht), dann liest sie still vor (der Panzer leuchtet). Kemi schreibt ab. Eine Strophe über ein Kind, das Elin hieß | Kodex „Panzerstrophe“, Kael-Wörterbuch, Kemi als Kael-Schüler |
 | N324 | **Der Tanz von Sela** | Liyan | M307 | 30 min | Liyan übt einen alten Tanz für die Nacht der Lampen und braucht einen Partner | Der Tanz ist ein Kael-Regenritual. Wenn man ihn richtig tanzt (Rhythmus, drei Teile), regnet es zum ersten Mal seit 40 Jahren. Ganz Sela tanzt im Regen | Tanzschritt (Emote), Regenfest freigeschaltet |
-| N325 | **Der Letzte Sänger** | Saffa | M308 | 45 min | In der Sängerhalle von Vor-Kael ist ein Kael-Konstrukt erwacht, Karawanen trauen sich nicht mehr durch die Schlucht | Regionsboss (Akkorde, Kanon, Stille). Er ergibt sich und lehrt eine Kael-Weise. Er ist der letzte von sieben Sängern, die Nymraels Volk für Totenlieder gebaut hat | Kael-Weise *Totenlied*, Kodex „Die sieben Sänger“ |
-| N326 | **Die Wasserorgel** | Brunnenwart Oskan | M307 | 25 min | Die Quelle von Sela wird schwächer | Unter dem Brunnenhaus spielt eine Kael-Wasserorgel. Die Stille Hand hat beim Durchzug zwei Pfeifen gestohlen (für Taktsteine). Ersatz aus Vor-Kael holen und die Orgel neu stimmen (Rhythmus) | Ring „Quellton“, Atem-Kristall |
+| N325 | **Der Letzte Sänger** | Saffa | M308 | 45 min | In der Lichthalle von Vor-Kael ist ein Kael-Konstrukt erwacht, Karawanen trauen sich nicht mehr durch die Schlucht | Regionsboss (Gefüge, Kanon, Stille). Er ergibt sich und lehrt eine Kael-Siegel. Er ist der letzte von sieben Sängern, die Nymraels Volk für Totenlieder gebaut hat | Kael-Siegel *Totenlied*, Kodex „Die sieben Sänger“ |
+| N326 | **Die Wasserorgel** | Brunnenwart Oskan | M307 | 25 min | Die Quelle von Sela wird schwächer | Unter dem Brunnenhaus spielt eine Kael-Wasserorgel. Die Stille Hand hat beim Durchzug zwei Pfeifen gestohlen (für Pulssteine). Ersatz aus Vor-Kael holen und die Orgel neu stimmen (Rhythmus) | Ring „Quellton“, Atem-Kristall |
 
 **Reihenfolge-Empfehlung:** N321 zuerst (Dünenschreiter macht die Wüste viel leichter). N326 vor N324. N325 nach M308.
 
@@ -143,9 +143,9 @@ Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Taktstein: �
 
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
-| **Palmengarten** | Sela | Palmen werfen Schatten, die eine Sonnenuhr bilden | zur richtigen Stunde die Schatten mit Lichtweisen verschieben, bis sie ein Kael-Zeichen formen | Atem-Kristall |
-| **Echoschlucht** | Canyon | Felsbrücken, die nur beim Echo halten | Ton rufen, über die Brücke laufen, solange das Echo zurückkommt | Stimmring-Quarz (Dünenrot) |
-| **Sternenturm** | Vor-Kael, vierter (kleiner) Turm | Öffnungen nach den Sternen | nachts mit *Nachhallschritt* die Sterne von vor 2000 Jahren sehen und nach ihnen ausrichten | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
+| **Palmengarten** | Sela | Palmen werfen Schatten, die eine Sonnenuhr bilden | zur richtigen Stunde die Schatten mit Lichtsiegeln verschieben, bis sie ein Kael-Zeichen formen | Atem-Kristall |
+| **Echoschlucht** | Canyon | Felsbrücken, die nur beim Echo halten | Ton rufen, über die Brücke laufen, solange das Echo zurückkommt | Runenring-Quarz (Dünenrot) |
+| **Sternenturm** | Vor-Kael, vierter (kleiner) Turm | Öffnungen nach den Sternen | nachts mit *Nachbildschritt* die Sterne von vor 2000 Jahren sehen und nach ihnen ausrichten | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
 ## 6. Sammelobjekte
 
@@ -153,12 +153,12 @@ Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Taktstein: �
 |---|---|---|---|
 | **Kael-Inschriften** | 15 | Vor-Kael, Echoschlucht, Grab | Teil der Questreihe „Stimmen aus Stein“; zusammen ergeben sie Nymraels Lied |
 | **Echo-Muscheln** | 10 | Sandgrab, Dünen, Sela | jede ein Satz von vor 2000 Jahren (Alltag der Kael: Kinder, Märkte, Streit) |
-| **Nachklänge** | 5 | Sandbrunnen, Gelehrtenhaus, Klangturm, Sängerhalle, Grabeingang | zählen für S111 |
+| **Lichtspuren** | 5 | Sandbrunnen, Gelehrtenhaus, Runenturm, Lichthalle, Grabeingang | zählen für S111 |
 
 ## 7. Gegner in der Region
 
 - **Dünengräber** (Umwelt-Gefahr im Dünenmeer und Canyon, Mini-Boss in N321), **Sandsänger** (Kael-Konstrukte, Fernkampf mit Echos), **Skorpionflöter** (kleine Skorpione, die pfeifen, bevor sie stechen).
-- **Stille Hand** in Vor-Kael und am Grab (M307–M310): Novizen, Taktgeber, Maras Einheit.
+- **Stille Hand** in Vor-Kael und am Grab (M307–M310): Novizen, Löscher, Maras Einheit.
 - **Sandgrab** nur im Kampf-Weg: der Sandflüsterer, Sandschatten.
 - **Der Letzte Sänger** (N325, ergibt sich).
 
@@ -168,4 +168,4 @@ Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Taktstein: �
 |---|---|
 | 3 | wie oben; M310 am Ausgang der Schlucht (Entscheidung 3) |
 | 4 | Karawanen bringen Nachrichten aus Aurenburg; Ammar (bei Erlösung) übersetzt Kael-Texte aus dem Archiv (M404) |
-| 5 | Vor-Kael ist ein dünner Ort: von hier sieht man im Nachhall die versunkene Kael-Stadt (M503); Sela schickt Wasserträger zum Finale |
+| 5 | Vor-Kael ist ein dünner Ort: von hier sieht man im Nachbild die versunkene Kael-Stadt (M503); Sela schickt Wasserträger zum Finale |

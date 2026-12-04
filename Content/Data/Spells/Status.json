@@ -1,5 +1,5 @@
 {
-  "_doc": "Status-Effekte (GDD §4.3). Format: docs/SPELL_FORMAT.md §3. Farben = Grundton-Farben (STORY_BIBLE §3.2).",
+  "_doc": "Status-Effekte (GDD §4.3). Format: docs/SPELL_FORMAT.md §3. Farben = Grundrune-Farben (STORY_BIBLE §3.2).",
   "statuses": [
     {
       "id": "burning",

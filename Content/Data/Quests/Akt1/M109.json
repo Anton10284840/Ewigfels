@@ -14,7 +14,7 @@
     "en": "What Have You Done?"
   },
   "summary": {
-    "de": "Die Lauscher erzählen es jedem. Die Stimmglocke klingt schief. Und Lio redet nicht mehr mit dir.",
+    "de": "Die Lauscher erzählen es jedem. Die Lichtkrone klingt schief. Und Lio redet nicht mehr mit dir.",
     "en": "The Listeners tell everyone. The Tuning Bell sounds off-key. And Lio isn't talking to you anymore."
   },
   "dialogues": [
@@ -105,7 +105,7 @@
           "target": "Firnnacht_Eisglockenball",
           "marker": "Ilsensee_Eis",
           "text": {
-            "de": "Spiel Eis-Glockenball auf dem See",
+            "de": "Spiel Eis-Funkenball auf dem See",
             "en": "Play ice bellball on the lake"
           }
         },

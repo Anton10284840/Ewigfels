@@ -1,4 +1,4 @@
-# M204 – Erster Nachhallschritt. Nym flüstert den Weg. Echo am Satzende (kursiv, leiser).
+# M204 – Erster Nachbildschritt. Nym flüstert den Weg. Echo am Satzende (kursiv, leiser).
 ===
 [set SpeakerName.Nym "Die Stimme"]
 ===
@@ -6,7 +6,7 @@
 Nym: Du bist gefallen. *... gefallen ...*
 Nym: Nicht schlimm. Hier fällt alles hin. *... alles hin ...*
   * Wo bin ich?
-    Nym: Im Nachhall. Wo die Welt hinhallt, wenn sie verklungen ist. *... verklungen ...*
+    Nym: Im Nachbild. Wo die Welt hinhallt, wenn sie verklungen ist. *... verklungen ...*
   * Bist du die Stimme aus meinen Träumen?
     Nym: Ja. Und nein. Hier bin ich lauter. *... lauter ...*
 [event emotion `scared`]

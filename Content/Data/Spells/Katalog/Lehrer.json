@@ -1,5 +1,5 @@
 {
- "_kommentar": "Wer oder was Weisen lehrt. learn.who in Kernweisen/Alltagsweisen/Koopweisen zeigt hierher. act = ab welchem Akt erreichbar. Prüfen: python Scripts/Tools/validate_spells.py",
+ "_kommentar": "Wer oder was Siegel lehrt. learn.who in Kernsiegel/Alltagssiegel/Bundsiegel zeigt hierher. act = ab welchem Akt erreichbar. Prüfen: python Scripts/Tools/validate_spells.py",
  "teachers": [
   {
    "id": "edda",

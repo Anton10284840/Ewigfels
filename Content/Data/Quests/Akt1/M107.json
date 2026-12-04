@@ -10,7 +10,7 @@
     "quest:M106"
   ],
   "title": {
-    "de": "Die Stumme Kammer",
+    "de": "Die Dunkle Kammer",
     "en": "The Mute Chamber"
   },
   "summary": {
@@ -114,7 +114,7 @@
           "target": "K_Klinkenlied",
           "marker": "Regal_K",
           "text": {
-            "de": "Öffne den Bücherschlund mit dem Klinkenlied",
+            "de": "Öffne den Bücherschlund mit dem Klinkenzauber",
             "en": "Open the Book Maw with the Latch Song"
           }
         }
@@ -128,7 +128,7 @@
     {
       "id": "s4_kammer",
       "text": {
-        "de": "Die Stumme Kammer. Hier macht nichts ein Geräusch. Außer einem Buch.",
+        "de": "Die Dunkle Kammer. Hier macht nichts ein Geräusch. Außer einem Buch.",
         "en": "The Mute Chamber. Nothing makes a sound here. Except one book."
       },
       "objectives": [
@@ -175,7 +175,7 @@
           "target": "Notenfalter_Gefaltet",
           "count": 50,
           "text": {
-            "de": "Falte 50 Notenfalter",
+            "de": "Falte 50 Glimmfalter",
             "en": "Fold 50 paper moths"
           }
         }

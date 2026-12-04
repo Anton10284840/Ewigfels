@@ -1,14 +1,14 @@
 {
-  "_doc": "Kampfweisen aus Vorschau 2 (jede mit eigener Wirkung, Farbe aus dem Akkord, eigener Fingergeste). Format: docs/SPELL_FORMAT.md. Ziel: am Ende ist jede der ~430 Weisen so individuell (TODO.md).",
+  "_doc": "Kampfsiegel aus Vorschau 2 (jede mit eigener Wirkung, Farbe aus dem Gefüge, eigener Fingergeste). Format: docs/SPELL_FORMAT.md. Ziel: am Ende ist jede der ~430 Siegel so individuell (TODO.md).",
   "spells": [
     {
       "id": "paukenschlag",
       "catalog_id": "K12",
       "name": {
-        "de": "Paukenschlag",
+        "de": "Prallring",
         "en": "Timpani Clap"
       },
-      "incantation": "Tympaplausus",
+      "incantation": "Orbiplausus",
       "school": "Schlag",
       "chord": [
         "Grund",
@@ -64,10 +64,10 @@
       "id": "haltelied",
       "catalog_id": "K15",
       "name": {
-        "de": "Haltelied",
+        "de": "Haltesiegel",
         "en": "Holding Song"
       },
-      "incantation": "Tenecantus",
+      "incantation": "Tenesignum",
       "school": "Schutz",
       "chord": [
         "Firn",
@@ -149,10 +149,10 @@
       "id": "ziehklang",
       "catalog_id": "K04",
       "name": {
-        "de": "Ziehklang",
+        "de": "Zugstrahl",
         "en": "Pull Tone"
       },
-      "incantation": "Trahisonus",
+      "incantation": "Trahiradius",
       "school": "Schlag",
       "chord": [
         "Hall",
@@ -165,7 +165,7 @@
       "cast_time": 0.15,
       "recovery": 0.3,
       "hands": "one",
-      "_doc": "Klangband greift das Ziel und reißt es heran. Danach Hammerton = Combo Schlagzug.",
+      "_doc": "Lichtband greift das Ziel und reißt es heran. Danach Hammerglanz = Combo Schlagzug.",
       "delivery": {
         "type": "beam",
         "radius": 30,
@@ -200,7 +200,7 @@
         "gesture": "grab"
       },
       "description": {
-        "de": "Klangband greift das Ziel und reißt es heran. Danach Hammerton = Combo Schlagzug.",
+        "de": "Lichtband greift das Ziel und reißt es heran. Danach Hammerglanz = Combo Schlagzug.",
         "en": "Sound band grapples and pulls the target. Follow up with Hammertone for combo strike."
       }
     },
@@ -208,10 +208,10 @@
       "id": "sturmweise",
       "catalog_id": "K28",
       "name": {
-        "de": "Sturmweise",
+        "de": "Sturmsiegel",
         "en": "Storm Air"
       },
-      "incantation": "Tempestivox",
+      "incantation": "Tempestilux",
       "school": "Elementar",
       "chord": [
         "Strom",

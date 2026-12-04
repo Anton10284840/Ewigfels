@@ -44,7 +44,7 @@
           "kind": "cast",
           "target": "A_Tischlied",
           "text": {
-            "de": "Summe das Tischlied mit",
+            "de": "Summe das Tischzauber mit",
             "en": "Hum along to the Table Song"
           }
         }
@@ -82,7 +82,7 @@
     {
       "id": "s3_treppe",
       "text": {
-        "de": "Dein Turmsprecher führt dich über die Notentreppe.",
+        "de": "Dein Turmsprecher führt dich über die Runentreppe.",
         "en": "Your tower speaker leads you across the Note Stair."
       },
       "objectives": [
@@ -92,7 +92,7 @@
           "target": "Notentreppe_Melodie",
           "marker": "Notentreppe",
           "text": {
-            "de": "Lauf die Melodie der Notentreppe",
+            "de": "Lauf die Melodie der Runentreppe",
             "en": "Walk the melody of the Note Stair"
           }
         },
@@ -102,7 +102,7 @@
           "target": "A_Turmmelodie",
           "marker": "Turmtuer",
           "text": {
-            "de": "Summe die Turmmelodie an der Tür",
+            "de": "Summe die Turmlicht an der Tür",
             "en": "Hum the tower melody at the door"
           }
         }

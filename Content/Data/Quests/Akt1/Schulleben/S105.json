@@ -14,7 +14,7 @@
     "en": "Floating Supper in Trouble"
   },
   "summary": {
-    "de": "Der Küchenchor ist heiser, und ohne Gesang fällt das Abendessen vom Himmel. Jemand muss das Tischlied anstimmen. Laut.",
+    "de": "Der Küchenkreis ist heiser, und ohne Gesang fällt das Abendessen vom Himmel. Jemand muss das Tischzauber anstimmen. Laut.",
     "en": "The kitchen choir is hoarse, and without singing dinner falls out of the sky. Someone has to start the Table Song. Loudly."
   },
   "stages": [
@@ -41,7 +41,7 @@
           "target": "Tischlied_Vorsingen",
           "marker": "Grosse_Halle",
           "text": {
-            "de": "Sing das Tischlied vor der ganzen Halle (Rhythmus)",
+            "de": "Sing das Tischzauber vor der ganzen Halle (Rhythmus)",
             "en": "Lead the Table Song in front of the whole hall (rhythm)"
           }
         }

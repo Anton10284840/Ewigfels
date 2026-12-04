@@ -1,5 +1,5 @@
 # M104 – Ambros Kettler stimmt den ersten Ring. Der Quarz flackert violett. Er weiß Bescheid und schweigt.
-# Faden: das Wiegenlied (6 Töne). Siehe docs/missions/README.md §3.
+# Faden: das Schlummerlicht (6 Töne). Siehe docs/missions/README.md §3.
 ===
 [set SpeakerName.Ambros "Ambros Kettler"]
 ===
@@ -8,7 +8,7 @@ Ambros: Na, wer stört mich denn beim ... ach. Ach so. Du.
 Ambros: Komm rein, komm rein. Fass nichts an, was tickt. Und nichts, was summt. Eigentlich fass gar nichts an.
 Ambros: Erste Ringe, hm? Zeig mal die Hände.
 [event camera `closeup`]
-Ambros: Hm. Hmhm. Gute Finger. Lang. Da passt ein Akkord rein. Mal klopfen.
+Ambros: Hm. Hmhm. Gute Finger. Lang. Da passt ein Gefüge rein. Mal klopfen.
 Ambros: ... Klingst wie eine Glocke, die man in Watte gepackt hat. Das wird sich geben.
 Ambros: Metall? Silber ist kühl, Messing ist warm, Kupfer ist ehrlich, Eisen ist stur.
   * Silber.

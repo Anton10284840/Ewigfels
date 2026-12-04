@@ -7,7 +7,7 @@ Grundlagen: [STORY_BIBLE §4](../STORY_BIBLE.md), [BESTIARIUM](../BESTIARIUM.md)
 
 ## 1. Überblick und Karte
 
-Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarzes Wasser, Torfinseln, Birken mit weißer Rinde, Stege auf Pfählen. Das Moor ist **grau, aber nicht tot**: Frösche singen zweistimmig, Stelzreiher stehen im Nebel, Mooslinge rollen über die Bulten. Unter dem Moor läuft eine große **Ader**, und an einer Stelle ist die Welt dünn: Dort liegt Altwacht, die versunkene Festung, und dort kommt man in den Nachhall (M204).
+Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarzes Wasser, Torfinseln, Birken mit weißer Rinde, Stege auf Pfählen. Das Moor ist **grau, aber nicht tot**: Frösche singen zweistimmig, Stelzreiher stehen im Nebel, Mooslinge rollen über die Bulten. Unter dem Moor läuft eine große **Ader**, und an einer Stelle ist die Welt dünn: Dort liegt Altwacht, die versunkene Festung, und dort kommt man ins Nachbild (M204).
 
 ```
                        N
@@ -20,7 +20,7 @@ Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarz
                 │                      │
         Irrlichtsenke  ~~~~~~~~  Königinnenteich ●  (Moorkönigin)
                 │
-          ALTWACHT ● (versunkene Festung, dünner Ort zum Nachhall)
+          ALTWACHT ● (versunkene Festung, dünner Ort zum Nachbild)
                        S
 ◇ = Rätselschrein   ● = Dungeon/Boss   ✝ = Gruseldorf
 ```
@@ -34,7 +34,7 @@ Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarz
 | **Irrlichtsenke** | Südwesten | tausend Irrlichter im Nebel, gefährlich | – |
 | **Torfstich** | Norden | nur bei `E2_KeyCollegium`: Kanäle, Pumpen, Kollegiums-Ingenieure | Pumpenhaus |
 
-**Klang-Navigation:** Im dichten Nebel sieht man 10 m weit. Orientierung über **Tonquellen**: Froschchöre (sicherer Boden), Stelzreiher (offenes Wasser), Glockenbojen der Hüter (Weg nach Stelzenheim). Wer auf Irrlichter zugeht, landet im Schlamm.
+**Klang-Navigation:** Im dichten Nebel sieht man 10 m weit. Orientierung über **Tonquellen**: Froschkreise (sicherer Boden), Stelzreiher (offenes Wasser), Glockenbojen der Hüter (Weg nach Stelzenheim). Wer auf Irrlichter zugeht, landet im Schlamm.
 
 **Musik:** Stelzenheim = Froschchor als Rhythmus, Holzmaultrommel, Kehlgesang der Hüter, tief und warm. Moor = Bordun-Ton (ein tiefer Dauerton), über dem leise das Akt-2-Thema auf Bratsche liegt. Moorwinkel = ein Kinderlied (Ringelreihen), von Holzpuppen-Klappern begleitet, eine Spur zu langsam.
 
@@ -54,8 +54,8 @@ Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarz
 1. **Froschsteg:** Anlegestelle, Begrüßung durch einen Froschchor.
 2. **Quendels Haus:** das höchste Haus, Pfeifenrauch, Kael-Inschriften an den Wänden, eine Kiste mit Kinderzeichnungen.
 3. **Ratskreis:** runde Plattform, hier tagen die Hüter (M205 Entscheidung).
-4. **Heilerhütte:** Kräuter, Moorbäder, Nachhall-Reinigung (`NachhallLoad` senken gegen Gold oder Gefallen).
-5. **Schnitzerplattform:** Holzperlen, Masken, Stimmring-Fassungen aus Mooreiche.
+4. **Heilerhütte:** Kräuter, Moorbäder, Nachbild-Reinigung (`NachhallLoad` senken gegen Gold oder Gefallen).
+5. **Schnitzerplattform:** Holzperlen, Masken, Runenring-Fassungen aus Mooreiche.
 6. **Aderknoten:** ein Ring aus Steinen im Wasser, unter dem die Ader pulsiert (M203, M205).
 
 ### 2.1 Bewohner
@@ -63,8 +63,8 @@ Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarz
 | NPC | Wer | Eigenart | Was man bekommt |
 |---|---|---|---|
 | **Mutter Quendel** | Älteste der Hüter, spricht Kael | lacht mit Goldzahn, Pfeife, sagt Unbequemes laut | Hauptfigur M203/M205; Kael-Unterricht ab Akt 3 |
-| **Bruder Ilmo** | Heiler der Hüter | spricht sehr langsam, macht Pausen mitten im Satz, hat immer recht | Nachhall-Reinigung, Moorbäder, Quest N203 |
-| **Wenna Bult** | Schnitzerin | schnitzt beim Reden, die Figur sieht am Ende immer aus wie der Gesprächspartner | Holzperlen, Masken (Personalisierung), Stimmring-Fassungen Mooreiche |
+| **Bruder Ilmo** | Heiler der Hüter | spricht sehr langsam, macht Pausen mitten im Satz, hat immer recht | Nachbild-Reinigung, Moorbäder, Quest N203 |
+| **Wenna Bult** | Schnitzerin | schnitzt beim Reden, die Figur sieht am Ende immer aus wie der Gesprächspartner | Holzperlen, Masken (Personalisierung), Runenring-Fassungen Mooreiche |
 | **Fips und Fino** | Froschhüter-Zwillinge (12) | streiten sich, wer Frösche besser versteht | Quest N201, Froschrennen |
 | **Seline** | junge Hüterin (aus dem Raunwald, N115) | knapp, ehrlich | kommt mit Akt 2 nach Stelzenheim, Fraktionsaufträge |
 | **Herr Quaak** | Froschkönig (nach S108, M203) | sitzt auf einem Seerosenthron im Sommer | Tilda besucht ihn |
@@ -97,14 +97,14 @@ Ein weites Moor südwestlich des Raunwalds, ca. 5 × 4 km. Grauer Nebel, schwarz
 
 | NPC | Wer | Eigenart | Rolle |
 |---|---|---|---|
-| **Agathe Dornfeld** | Missklingerin (Hexenmutter), Herrscherin | uralt, krumm, Kleid aus Moos und Fäden, Puppen am Gürtel, nennt alle „mein Herzchen“, freundlich bis zur Gänsehaut | Gegnerin in N204; erlösbar |
+| **Agathe Dornfeld** | Runenbrecherin (Hexenmutter), Herrscherin | uralt, krumm, Kleid aus Moos und Fäden, Puppen am Gürtel, nennt alle „mein Herzchen“, freundlich bis zur Gänsehaut | Gegnerin in N204; erlösbar |
 | **Bäuerin Martha Ackerlein** | Marionette, früher Dorfvorsteherin | spricht im Schlaf, wenn man ihren Faden lockert | Zeugin der Verstoßung |
 | **Tobi** | Junge, 10, nicht an Fäden | versteckt sich als Vogelscheuche zwischen den anderen, bewegt sich nur, wenn niemand hinsieht | Questgeber N204 |
 | **Die Vogelscheuchen** | Puppen in Kinderkleidern | tragen Namensschilder der Dorfkinder | Hinweis: Die Kinder sind nach Stelzenheim geflohen, die Puppen sind ihr Ersatz |
 
 ### 3.2 Die Geschichte von Moorwinkel
 
-Agathe Dornfeld war vor 50 Jahren eine junge Hüterin in Stelzenheim, Quendels beste Freundin. Sie hörte als Einzige die Stimmen aus dem dünnen Ort bei Altwacht: verlorene Kael-Echos, die um Hilfe baten. Sie sprach mit ihnen. Die Hüter fürchteten den Nachhall und verstießen sie. Quendel stimmte als Letzte zu. Agathe zog nach Moorwinkel und half dort den Bauern mit Wetterliedern.
+Agathe Dornfeld war vor 50 Jahren eine junge Hüterin in Stelzenheim, Quendels beste Freundin. Sie hörte als Einzige die Stimmen aus dem dünnen Ort bei Altwacht: verlorene Kael-Echos, die um Hilfe baten. Sie sprach mit ihnen. Die Hüter fürchteten das Nachbild und verstießen sie. Quendel stimmte als Letzte zu. Agathe zog nach Moorwinkel und half dort den Bauern mit Wetterliedern.
 
 Vor einem Jahr brach die Ader unter dem Moor (die Stille Hand bohrte bei Altwacht, M204). Die Felder von Moorwinkel versanken, die Ernte faulte. Die Bauern wollten fortziehen. Agathe hatte Angst, wieder allein zu sein. Sie band sie mit Fäden, „nur bis die Ernte wieder wächst“. Die Kinder schickte sie nach Stelzenheim, damit sie nicht gebunden werden. An ihrer Stelle stellte sie Vogelscheuchen auf. Das Grab ohne Namen ist ihr eigenes: Sie hat es sich gegraben, weil sie glaubt, dass niemand anderes es tun würde.
 
@@ -125,7 +125,7 @@ Vor einem Jahr brach die Ader unter dem Moor (die Stille Hand bohrte bei Altwach
 **Danach:**
 - Die Fäden reißen, die Bauern sinken auf die Felder und schlafen einen Tag. Die Windmühle steht still.
 - Die Kinder kommen aus Stelzenheim zurück und werfen die Vogelscheuchen um (Tobi zuerst).
-- Bei Versöhnung: Agathe zieht nach Stelzenheim zurück, wird Lehrerin für **Fadenweisen** (Gegenstände an Fäden ziehen, Seile spannen) und spricht in Akt 5 mit den Echos im Nachhall (hilft beim Weg zu Nym). Sie streicht das Grab zu.
+- Bei Versöhnung: Agathe zieht nach Stelzenheim zurück, wird Lehrerin für **Fadensiegel** (Gegenstände an Fäden ziehen, Seile spannen) und spricht in Akt 5 mit den Echos im Nachbild (hilft beim Weg zu Nym). Sie streicht das Grab zu.
 - Moorwinkel feiert jedes Jahr ein **Erntefest**, bei dem man nur tanzt, wenn man will.
 - **Neuer Laden:** Webstube von Martha (Umhänge, Schals aus Moorwolle).
 
@@ -137,8 +137,8 @@ Vor einem Jahr brach die Ader unter dem Moor (die Stille Hand bohrte bei Altwach
 |---|---|---|---|---|---|---|---|
 | N201 | **Das große Froschrennen** | Fips und Fino | M203 | 25 min | Froschrennen zwischen den Zwillingen, jeder will den Spieler im Team | Die Frösche laufen nur, wenn man ihnen vorsingt. Fips' Frosch ist taub. Entscheidung: Fips verraten, ihm ein Lied mit Klopfrhythmus zeigen (er gewinnt fair) oder Fino helfen. | Froschpfeife (lockt Frösche, zeigt sicheren Boden) |
 | N202 | **Die Wilderer am Birkenhain** | Seline | M203 | 35 min | Wilderer fangen Mooslinge und Stelzreiher | Sie haben einen Vertrag mit Aurenburg: Kreaturen mit Kael-Quarz im Magen. (Anstoß Questreihe „Die Arche“, Verbindung zu Fraktionskonflikt) | Arche-Questreihe, `rep:Hueter+10` |
-| N203 | **Bruder Ilmos Bad** | Ilmo | M204 | 25 min | Nachhall-Reinigung: Ilmo braucht drei Zutaten (Moorlilie, Stelzreiherfeder, Irrlicht im Glas) | Das Irrlicht ist ein verlorenes Kind-Echo aus Moorwinkel. Freilassen (Seelenecho zeigt den Weg) oder ins Bad geben (stärkere Reinigung). | `NachhallLoad-10` oder Echo-Kodex + Agathe-Hinweis |
-| N204 | **Moorwinkel** | Tobi | M204 | 50 min | Moorwinkel befreien (§3.4) | Versöhnung (Ruf Hüter ≥ 30) oder Kampf | Moorwinkel befreit, Fadenweisen, `rep:Hueter+10` |
+| N203 | **Bruder Ilmos Bad** | Ilmo | M204 | 25 min | Nachbild-Reinigung: Ilmo braucht drei Zutaten (Moorlilie, Stelzreiherfeder, Irrlicht im Glas) | Das Irrlicht ist ein verlorenes Kind-Echo aus Moorwinkel. Freilassen (Seelenecho zeigt den Weg) oder ins Bad geben (stärkere Reinigung). | `NachhallLoad-10` oder Echo-Kodex + Agathe-Hinweis |
+| N204 | **Moorwinkel** | Tobi | M204 | 50 min | Moorwinkel befreien (§3.4) | Versöhnung (Ruf Hüter ≥ 30) oder Kampf | Moorwinkel befreit, Fadensiegel, `rep:Hueter+10` |
 | N205 | **Die Moorkönigin** | Quendel | M205 | 45 min | Riesige Moorlicht-Unke greift Stelzenheim an | Bei `E2_KeyKeepers`: Sie ist krank vom Bohren bei Altwacht, Quendel singt sie gesund (Spieler hält Irrlichter fern). Bei `E2_KeyCollegium`: Kampf, sie flieht vor den Pumpen. | Ring „Moorkrone“, Kodex |
 | N206 | **Die Nebelnacht** | Wenna Bult | M203 | 30 min | Nebelnacht-Fest: Alle Laternen aus, man findet seine Leute nur über ihr Lied | Man muss die Lieder von Lio, Aurelia (falls dabei) und Wim erkennen. Am Ende singt einer, den man nicht kennt: Quendel am Steg, auf Kael, und aus dem Nebel antwortet eine Frau (Saat aus M203). | Nebellaterne, Kodex „Lieder der Freunde“ |
 
@@ -148,9 +148,9 @@ Vor einem Jahr brach die Ader unter dem Moor (die Stille Hand bohrte bei Altwach
 
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
-| **Aderknoten** | Stelzenheim | drei Steine, drei Stimmen | Grundton halten, Ober- und Mittelstimme mit Stimmringen wechseln | Atem-Kristall |
-| **Birkenorgel** | Birkenhain | hohle Birken, durch die der Wind pfeift | Löcher mit Moos stopfen, bis die Birken das Froschlied spielen | Stimmring-Quarz (Irrlichtgrün) |
-| **Wachglocke von Altwacht** | Altwacht, äußerer Turm | Glocke, die im Nachhall heil ist und draußen gesprungen | Nachhallschritt, dort läuten, draußen klingt sie mit | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
+| **Aderknoten** | Stelzenheim | drei Steine, drei Stimmen | Grundrune halten, Ober- und Mittelstimme mit Runenringen wechseln | Atem-Kristall |
+| **Birkenorgel** | Birkenhain | hohle Birken, durch die der Wind pfeift | Löcher mit Moos stopfen, bis die Birken das Froschlied spielen | Runenring-Quarz (Irrlichtgrün) |
+| **Wachglocke von Altwacht** | Altwacht, äußerer Turm | Glocke, die im Nachbild heil ist und draußen gesprungen | Nachbildschritt, dort läuten, draußen klingt sie mit | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
 ## 6. Sammelobjekte
 
@@ -158,13 +158,13 @@ Vor einem Jahr brach die Ader unter dem Moor (die Stille Hand bohrte bei Altwach
 |---|---|---|---|
 | **Irrlichter im Glas** | 10 | überall im Nebel, nur nachts | jedes ist ein Echo eines Satzes, der im Moor gesagt wurde |
 | **Hüterperlen** | 12 | bei Hütern, an Aderquellen | jede Perle trägt ein Symbol, alle zusammen = Hüter-Kette (Bonus Ruf) |
-| **Nachklänge** | 5 | Ratskreis, Aderknoten, Windmühle, Grab, Altwacht-Tor | zählen für S111 |
+| **Lichtspuren** | 5 | Ratskreis, Aderknoten, Windmühle, Grab, Altwacht-Tor | zählen für S111 |
 
 ## 7. Gegner in der Region
 
 - **Moorlicht-Unken** (überall im Nebel), **Irrlichter** (harmlos, aber locken in Schlamm).
 - **Wilderer** und **Wildererhunde** am Birkenhain (N202).
-- **Stille Hand** bei Altwacht (M204): Novizen, Schweiger, Choralist; im Nachhall Stummlinge.
+- **Stille Hand** bei Altwacht (M204): Novizen, Schweiger, Schatten; im Nachbild Blasslinge.
 - **Moorwinkel** nur im Kampf-Weg: Agathe Dornfeld, Marionetten-Bauern (Fäden trennen, nicht verletzen).
 - **Moorkönigin** (N205).
 
@@ -175,4 +175,4 @@ Vor einem Jahr brach die Ader unter dem Moor (die Stille Hand bohrte bei Altwach
 | 2 | wie oben; Frösche-Chor-Fest, Wilderer, Altwacht |
 | 3 | E2-Folgen werden sichtbar (Lichtsumpf oder Torfstich); Quendel lehrt Kael in Stelzenheim |
 | 4 | Bei `E2_KeyKeepers` kommen die Hüter zur Verteidigung der Akademie (M406), bei Kollegium bleiben sie fern |
-| 5 | Quendel singt den Weg in den Nachhall frei (M502), Agathe (bei Versöhnung) spricht mit den Echos |
+| 5 | Quendel singt den Weg ins Nachbild frei (M502), Agathe (bei Versöhnung) spricht mit den Echos |

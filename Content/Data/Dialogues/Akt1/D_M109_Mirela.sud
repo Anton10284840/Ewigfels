@@ -1,10 +1,10 @@
-# M109 – Mirela Sandor, Nachklang-Sammlerin, etwas unheimlich, sehr lieb. Ahnt früh etwas.
+# M109 – Mirela Sandor, Lichtspur-Sammlerin, etwas unheimlich, sehr lieb. Ahnt früh etwas.
 ===
 [set SpeakerName.Mirela "Mirela Sandor"]
 [set SpeakerName.Lio "Lio"]
 ===
 [event emotion `thoughtful`]
-Mirela: Die Nachklänge reden über dich. Die ganz alten. Die, die seit dreihundert Jahren nur einen Satz sagen. Sie haben angefangen zu flüstern, seit dem Wald.
+Mirela: Die Lichtspuren reden über dich. Die ganz alten. Die, die seit dreihundert Jahren nur einen Satz sagen. Sie haben angefangen zu flüstern, seit dem Wald.
 Lio: Mirela, du darfst so was nicht sagen, ohne zu blinzeln.
 Mirela: Entschuldigung. *blinzelt*
 Mirela: Varn ist im Krankenflügel. Er weiß nichts mehr seit dem Sommer. Niemand vergisst einen ganzen Sommer. Außer jemand nimmt ihn weg.

@@ -15,13 +15,13 @@ Concept-Prompts: `Scripts/ComfyUI/prompts/characters.json`, `houses.json`, `crea
 | Gesicht | 8 eigene MetaHuman-Presets als Startpunkte (4 eher weiblich, 4 eher männlich, alle Hauttöne abgedeckt) + Regler im Spiel: Morph-Targets über eigene Blendshapes (Kiefer, Nase, Augenabstand, Wangen, Brauen). Kein Live-MetaHuman-Creator im Spiel (geht technisch nicht). |
 | Haut | 6 Haut-Albedo-Varianten × Tönungsregler (Material-Parameter) |
 | Haare | 10 Grooms (inkl. 2 Locken-, 1 Afro-, 1 Zopf-Variante), Farbe frei per Melanin/Rot-Regler |
-| Augen | Irisfarbe frei, 2 Sonder-Varianten (Heterochromie, „Urton-Schimmer“ ab Akt 3 automatisch) |
+| Augen | Irisfarbe frei, 2 Sonder-Varianten (Heterochromie, „Ur-Rune-Schimmer“ ab Akt 3 automatisch) |
 | Narben/Male | 12 Decals im Gesichts-Material (Maske + Detail-Normal) |
 | Stimme | 3 Varianten (hell, mittel, tief), Lautgeber nur in Kampf/Emotes, Dialoge ohne Spielerstimme (Textwahl) |
 | Körper | 3 MetaHuman-Körpertypen × Größe (Skalierung ±5 %) |
 | Outfit | **Modular:** Kopf, Oberkörper, Umhang, Hände, Beine, Schuhe = einzelne Skeletal Meshes, gemeinsames Skelett, Leader Pose Component (Kleidung folgt dem Körper ohne eigenes AnimBP) |
 | Stoff | **Chaos Cloth** auf Umhang, Robensaum, Schal (Wind, Laufen, Gleiten, Fliegen). Budget: max. 2 Cloth-Meshes pro Figur gleichzeitig |
-| Hände & Magie | Kein Stab. 4 Stimmringe als Static Meshes an Finger-Sockets (`ring_01_l` … `ring_04_r`), Quarzfarbe bestimmt Niagara-Farbe. Handschuhe als eigener Outfit-Slot. VFX-Sockets an allen 10 Fingerspitzen (`fx_tip_*`) |
+| Hände & Magie | Kein Stab. 4 Runenringe als Static Meshes an Finger-Sockets (`ring_01_l` … `ring_04_r`), Quarzfarbe bestimmt Niagara-Farbe. Handschuhe als eigener Outfit-Slot. VFX-Sockets an allen 10 Fingerspitzen (`fx_tip_*`) |
 
 **Personalisierung nach dem Start:** Alles oben ist später in Läden änderbar (Schneider, Barbier, Tätowierer, Ringschmied, Spiegelhexe, Stallmeister). Liste und Regeln: [GDD §13](GDD.md#13-personalisierung-und-läden). Technik dafür: Kleidung mit 3 Farbzonen (RGB-Maske) + Muster-Detailtextur, Haar-Farbverlauf im Groom-Material, Tattoos/Narben als Decal-Layer im Haut-Material (Position/Skalierung per UV-Offset).
 
@@ -71,13 +71,13 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 
 | | |
 |---|---|
-| Alter / Rolle / Fraktion | 64 · Lehrerin für Klangkunde und Kael · ehem. Kollegium, heute neutral |
+| Alter / Rolle / Fraktion | 64 · Lehrerin für Runenkunde und Kael · ehem. Kollegium, heute neutral |
 | Persönlichkeit | trocken, scharfsinnig, warmherzig nur mit Taten, nie mit Worten. Lacht selten, dann laut. |
 | Ziel | das Kind aus Brandheim finden und schützen, ihre Schuld abtragen |
 | Geheimnis | leitete 789 das Experiment, das Brandheim auslöschte. Hat den Spieler als Säugling aus den Trümmern getragen und ins Waisenhaus gegeben. |
-| Bogen | A1 strenge Lehrerin, die zu viel weiß · A2 schützt den Spieler, lügt dafür · A3 Geständnis in Brandheim · A4 vom Kollegium verhaftet (bei Entscheidung „Verhandeln“) oder kämpft mit · A5 gibt ihren Urklang ab, um den Spieler zu stärken; stirbt in Ende B/C, lebt in A/D |
+| Bogen | A1 strenge Lehrerin, die zu viel weiß · A2 schützt den Spieler, lügt dafür · A3 Geständnis in Brandheim · A4 vom Kollegium verhaftet (bei Entscheidung „Verhandeln“) oder kämpft mit · A5 gibt ihren Ur-Rune ab, um den Spieler zu stärken; stirbt in Ende B/C, lebt in A/D |
 | Aussehen | schmales, kantiges Gesicht, hohe Wangenknochen, tiefe Lachfalten, eisgraue Augen, graues Haar zu einem strengen Knoten, eine weiße Strähne. Mittelgroß, aufrecht, hager. |
-| Kleidung / Palette | lange dunkelgrüne Wollrobe, Lederweste mit vielen Taschen, Stimmgabel an einer Kette · Flaschengrün `#2F4A3A`, Asche `#8A8680`, Messing |
+| Kleidung / Palette | lange dunkelgrüne Wollrobe, Lederweste mit vielen Taschen, Runengriffel an einer Kette · Flaschengrün `#2F4A3A`, Asche `#8A8680`, Messing |
 | MetaHuman | Preset: ältere Frau, schmales Gesicht, helle, kühle Haut · Blend: Kiefer kantiger, Augen tiefer liegend · Skin: hell-kühl, Altersfalten hoch, leichte Altersflecken · Eyes: hellgrau · Hair: Knoten (Bun), Grau 85 % · Body: schlank, 168 cm |
 | Stimme | alt, klar, leise, spricht in kurzen Sätzen. TTS: weiblich, tiefere Lage, Tempo −10 % |
 | Körpersprache / Idle | Hände hinter dem Rücken, klopft mit dem Finger den Takt auf den Unterarm; schaut über die Brille statt durch |
@@ -104,7 +104,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Alter / Rolle / Fraktion | 15 · Mitschülerin, Turm Silberquell, beste Duellantin ihres Jahrgangs · Kollegium (Tochter des Kanzlers) |
 | Persönlichkeit | ehrgeizig, präzise, kalt nach außen, ehrlich bis zur Grausamkeit. Hasst Mitleid. |
 | Ziel | ihrem Vater beweisen, dass sie mehr ist als sein Name |
-| Geheimnis | weiß seit A2, dass der Spieler den Urton hat, und verrät es nicht. Hat einen verstoßenen Halbbruder (Fink), von dem sie nichts weiß. |
+| Geheimnis | weiß seit A2, dass der Spieler die Ur-Rune hat, und verrät es nicht. Hat einen verstoßenen Halbbruder (Fink), von dem sie nichts weiß. |
 | Bogen | A1 Duell-Rivalin · A2 deckt den Spieler bei der Inspektion · A3 Turnierfinale, erstes ehrliches Gespräch · A4 muss zwischen Vater und Freunden wählen (E5) · A5 Verbündete oder Gegnerin, je nach Beziehung; Kanzlerin im Epilog möglich |
 | Aussehen | ovales, symmetrisches Gesicht, schmale gerade Nase, hellblaue Augen, platinblondes Haar zu einem geflochtenen Kranz. Helle, kühle Haut. Schlank, sportlich, 170 cm. |
 | Kleidung / Palette | perfekt sitzende Uniform, maßgeschneidert, silberne Manschetten, Duellhandschuh aus weißem Leder · Tiefblau, Silber, Weiß |
@@ -116,9 +116,9 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 
 | | |
 |---|---|
-| Alter / Rolle / Fraktion | 38 · Lehrkraft ab A2 · heimlich Stille Hand (Choralist) |
+| Alter / Rolle / Fraktion | 38 · Lehrkraft ab A2 · heimlich Stille Hand (Schatten) |
 | Persönlichkeit | charmant, witzig, „der coole Lehrer“, hört wirklich zu. Ehrlich überzeugt, das Richtige zu tun. |
-| Ziel | den Urton des Spielers messen und für den Dirigenten (seinen Halbbruder) nutzbar machen |
+| Ziel | die Ur-Rune des Spielers messen und für den Lichtlosen (seinen Halbbruder) nutzbar machen |
 | Geheimnis | Brandheim-Überlebender, Halbbruder von Theodric Vaal. Hat Varn (A1) manipuliert. |
 | Bogen | A2 Vertrauensperson, hilft beim Verbergen · A3 schickt Briefe, rät zur Vorsicht · A4 öffnet die Tore in der Nacht der Glocken, Story-Boss · A5 tot oder, wenn verschont (Dialogcheck), erscheint er im Finale und bereut |
 | Aussehen | gepflegter Dreitagebart, warme braune Augen, Lachfältchen, dunkelblondes, nach hinten gestrichenes Haar mit grauen Schläfen. Hellbraune, warme Haut. 183 cm, sportlich. |
@@ -127,7 +127,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Stimme | warm, sympathisch, leicht ironisch. Im Verrat plötzlich ruhig und müde. TTS: `de_DE-thorsten`, Tempo normal |
 | Körpersprache / Idle | lehnt am Pult, rührt beiläufig in einem Glas; berührt Leute an der Schulter. Nach dem Verrat: keine Berührungen mehr |
 
-### 4.5 Meister Tobiah Grell – Lehrer für Schutzweisen und Duellkunde
+### 4.5 Meister Tobiah Grell – Lehrer für Schutzsiegel und Duellkunde
 
 | | |
 |---|---|
@@ -149,7 +149,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Alter / Rolle / Fraktion | 41 · Lehrkraft, Leiterin der Gehege · Hüter der Adern |
 | Persönlichkeit | sanft, verträumt, stur wie ein Esel, wenn es um Tiere geht. Redet mit Kreaturen mehr als mit Menschen. |
 | Ziel | ein Schutzgebiet am Ilsensee aufbauen (Questreihe „Die Arche am See“) |
-| Geheimnis | versteckt in den Gehegen einen Nachhall-Echohund, den sie gesund pflegt |
+| Geheimnis | versteckt in den Gehegen ein Nachbild-Echohund, den sie gesund pflegt |
 | Bogen | A1 Ausflug in den Raunwald · A2 Wilderer-Spur · A3 Schutzgebiet wächst · A4 stirbt beim Schutz der Gehege (E4 = Corvin verfolgen) oder überlebt · A5 Kreaturen kämpfen mit |
 | Aussehen | rundliches Gesicht, Sommersprossen, grüne Augen, rotblonde, dicke Haare zu einem lockeren Zopf mit Federn und Zweigen darin. Helle, warme Haut. 165 cm, kräftig. |
 | Kleidung / Palette | gewachste Jacke, viele Schals, schwere Handschuhe, Taschen voller Futter · Moosgrün, Rost, Creme |
@@ -172,41 +172,41 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Stimme | tief, ruhig, jedes Wort gesetzt. TTS: weiblich, tiefe Lage, Tempo −15 % |
 | Körpersprache / Idle | sitzt sehr gerade, Fingerspitzen aneinander; dreht den Siegelring |
 
-### 4.8 Theodric Vaal, „Der Dirigent“ – Antagonist, Anführer der Stillen Hand
+### 4.8 Theodric Vaal, „Der Lichtlose“ – Antagonist, Anführer der Stillen Hand
 
 | | |
 |---|---|
 | Alter / Rolle / Fraktion | 42 · Anführer · Stille Hand |
 | Persönlichkeit | höflich, ruhig, belesen, nie laut. Tiefe Trauer, verwandelt in Überzeugung. Siezt alle, auch Kinder. |
-| Ziel | den Urton einmal vollständig spielen, damit alle Magie verstummt. Kein Brandheim mehr, nie wieder. |
+| Ziel | die Ur-Rune einmal vollständig spielen, damit alle Magie verstummt. Kein Brandheim mehr, nie wieder. |
 | Geheimnis | trägt die Stimmen seiner Familie als Echo in einem Glasquarz um den Hals; er hört sie jede Nacht |
 | Bogen | A1 nur Gerüchte · A2 Briefe an den Spieler · A3 erstes Treffen in Brandheim (im Traum) · A4 zeigt sich nach dem Angriff · A5 Endboss; kann im Ende A verschont werden und lebt in Stille |
 | Aussehen | schmales, blasses, sehr ruhiges Gesicht, tiefe Augenringe, graue Augen, schulterlanges schwarzes Haar mit einer silbernen Strähne, glatt rasiert. Sehr helle Haut. 185 cm, hager. |
-| Kleidung / Palette | langer schwarzer Mantel mit hohem Kragen, schwarzer Handschuh nur rechts, ein Taktstock aus weißem Knochenholz (als Einziger wirkt er Magie über ein Werkzeug: er traut seinen eigenen Händen nicht) · Schwarz, Knochenweiß `#E8E2D4`, Glas |
+| Kleidung / Palette | langer schwarzer Mantel mit hohem Kragen, schwarzer Handschuh nur rechts, ein Schwarzer Griffel aus weißem Knochenholz (als Einziger wirkt er Magie über ein Werkzeug: er traut seinen eigenen Händen nicht) · Schwarz, Knochenweiß `#E8E2D4`, Glas |
 | MetaHuman | Preset: Mann um 40, schmales Gesicht, sehr helle Haut · Blend: Wangen eingefallen, Augen tief · Skin: sehr hell-kühl, Augenringe (Makeup) · Eyes: grau · Hair: schulterlang glatt, Schwarz mit Strähne (Phase 3 Groom-Färbung) · Body: groß, sehr schlank |
 | Stimme | leise, samtig, langsam, keine Emotion bis zum Finale. TTS: `de_DE-thorsten`, Tonhöhe −10 %, Tempo −20 % |
 | Körpersprache / Idle | steht völlig still, bewegt nur die rechte Hand wie beim Dirigieren; berührt den Glasquarz am Hals |
 
-### 4.9 Nym, die Echofrau (Nymrael) – mysteriöse Figur aus dem Nachhall
+### 4.9 Nym, die Echofrau (Nymrael) – mysteriöse Figur aus dem Nachbild
 
 | | |
 |---|---|
-| Alter / Rolle / Fraktion | ~2000 Jahre (wirkt Mitte 30) · Hohe Sängerin der Kael · keine |
+| Alter / Rolle / Fraktion | ~2000 Jahre (wirkt Mitte 30) · Hohe Zeichnerin der Kael · keine |
 | Persönlichkeit | rätselhaft, sanft, manchmal kindlich, manchmal uralt. Spricht in Echos (letzte Worte wiederholen sich leise). |
-| Ziel | zurück in die Welt, und den Fehler des Verstummens wiedergutmachen |
-| Geheimnis | sie hat den Spieler „vorhergehört“ und den Urton in Brandheim zu ihm gelenkt. Sie ist mitschuldig an seiner Gabe. |
-| Bogen | A1 Träume · A2 Stimme im Kopf beim Urton · A3 Erscheinung in der Kaelschlucht, zeigt die Wahrheit · A4 warnt vor Corvin (wenn Spieler ihr vertraut) · A5 Entscheidung 6: befreien oder binden |
-| Aussehen | langes Gesicht, große dunkle Augen ohne sichtbare Iris im Nachhall, dunkelbraune Haut mit feinen goldenen Linien (Kael-Tätowierungen, leuchten beim Sprechen), schwarzes Haar sehr lang, schwebt wie unter Wasser. 175 cm. Rand der Figur flimmert (Material-Dither). |
-| Kleidung / Palette | Gewand aus vielen dünnen Schichten, teilweise transparent, Goldschmuck an Stirn und Hals · Elfenbein, Gold, Nachhall-Violett `#B8A7D9` |
+| Ziel | zurück in die Welt, und den Fehler des Erlöschens wiedergutmachen |
+| Geheimnis | sie hat den Spieler „vorhergehört“ und die Ur-Rune in Brandheim zu ihm gelenkt. Sie ist mitschuldig an seiner Gabe. |
+| Bogen | A1 Träume · A2 Stimme im Kopf beim Ur-Rune · A3 Erscheinung in der Kaelschlucht, zeigt die Wahrheit · A4 warnt vor Corvin (wenn Spieler ihr vertraut) · A5 Entscheidung 6: befreien oder binden |
+| Aussehen | langes Gesicht, große dunkle Augen ohne sichtbare Iris im Nachbild, dunkelbraune Haut mit feinen goldenen Linien (Kael-Tätowierungen, leuchten beim Sprechen), schwarzes Haar sehr lang, schwebt wie unter Wasser. 175 cm. Rand der Figur flimmert (Material-Dither). |
+| Kleidung / Palette | Gewand aus vielen dünnen Schichten, teilweise transparent, Goldschmuck an Stirn und Hals · Elfenbein, Gold, Nachbild-Violett `#B8A7D9` |
 | MetaHuman | Preset: Frau Mitte 30, langes Gesicht, dunkle Haut · Blend: Augen größer, Wangenknochen hoch · Skin: dunkel-warm, sehr glatt · Eyes: sehr dunkel (später Material-Override) · Hair: langes, glattes Groom + Physik/Wind-Override für Schwebeeffekt · Body: schlank, groß |
-| Stimme | weich, mehrstimmig (gleiche Aufnahme 3× leicht versetzt, Hall). TTS: weiblich, + MetaSounds-Echo-Kette |
+| Stimme | weich, mehrstimmig (gleiche Aufnahme 3× leicht versetzt, Glanz). TTS: weiblich, + MetaSounds-Echo-Kette |
 | Körpersprache / Idle | schwebt 10 cm über dem Boden, Kopf leicht schräg, Hände öffnen und schließen sich langsam |
 
 ### 4.10 Ambros Kettler – Ringschmied und Händler in Kesselbrunn
 
 | | |
 |---|---|
-| Alter / Rolle / Fraktion | 71 · Ringschmied, stimmt Stimmringe, handelt mit Quarzen · Freie Zünfte |
+| Alter / Rolle / Fraktion | 71 · Ringschmied, stimmt Runenringe, handelt mit Quarzen · Freie Zünfte |
 | Persönlichkeit | gemütlich, schlitzohrig, redet in Musik-Metaphern, spielt Bandoneon in der Werkstatt (Akkordeon-Leitmotiv!) |
 | Ziel | in Ruhe arbeiten. Und das Versprechen halten, das er den Eltern des Spielers gab. |
 | Geheimnis | kannte die Eltern des Spielers (beide Instrumentenbauer in Brandheim) und hat Edda den Säugling abgenommen; das Waisenhaus war seine Idee |
@@ -223,11 +223,11 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 |---|---|
 | Alter / Rolle / Fraktion | 61 · Kanzler · Hohes Kollegium |
 | Persönlichkeit | gewinnend, rhetorisch brillant, pragmatisch bis zur Skrupellosigkeit. Glaubt, Ordnung rechtfertigt alles. |
-| Ziel | Kontrolle über den Urton, um das Kollegium unangreifbar zu machen |
+| Ziel | Kontrolle über die Ur-Rune, um das Kollegium unangreifbar zu machen |
 | Geheimnis | Mitleiter des Brandheim-Experiments; hat die Vertuschung befohlen; hat einen unehelichen Sohn (Fink) verstoßen |
 | Bogen | A1 Rede bei Ilsenlicht · A2 Inspektion · A3 Bietet Schutz an · A4 Kriegsrecht, Archiv-Enthüllung · A5 gestürzt, verhaftet oder (bei Verhandlung) gezwungen, abzudanken zugunsten Aurelias |
 | Aussehen | quadratisches Gesicht, silbernes, akkurat gescheiteltes Haar, gepflegter kurzer Kinnbart, blaue Augen wie Aurelia. Helle, rosige Haut. 180 cm, breitschultrig. |
-| Kleidung / Palette | weißer Amtsmantel mit Goldstickerei, Bannglocke als Brosche, schwere Ringe · Weiß, Gold `#C9A227`, Königsblau |
+| Kleidung / Palette | weißer Amtsmantel mit Goldstickerei, Bannleuchte als Brosche, schwere Ringe · Weiß, Gold `#C9A227`, Königsblau |
 | MetaHuman | Preset: Mann um 60, kantiges Gesicht, helle Haut · Blend: Kiefer breit, Augen wie Aurelia (gleiches Preset im Augenbereich!) · Skin: hell-rosig, Falten mittel · Eyes: hellblau · Hair: kurzer Seitenscheitel, Silber; Kinnbart · Body: breit, 180 cm |
 | Stimme | sonor, Redner. TTS: `de_DE-thorsten`, Tonhöhe −5 % |
 | Körpersprache / Idle | Hände auf dem Rücken, Brust raus; legt Leuten die Hand auf die Schulter, um sie zu lenken |
@@ -262,20 +262,20 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Stimme | jung, rau, kann von leise auf Rede umschalten. TTS: `de_DE-thorsten`, Tonhöhe +5 %, Tempo +5 % |
 | Körpersprache / Idle | sitzt verkehrt herum auf Stühlen, zeichnet Kreide-Finken an Wände, ständig in Bewegung |
 
-### 4.14 Mara Vandermeer, „die Taktgeberin“ – Lios Schwester, Stille Hand
+### 4.14 Mara Vandermeer, „die Löscherin“ – Lios Schwester, Stille Hand
 
 | | |
 |---|---|
-| Alter / Rolle / Fraktion | 19 · Taktgeberin der Stillen Hand · Stille Hand (rekrutiert von Corvin) |
-| Persönlichkeit | kühl, diszipliniert, innerlich zerrissen. Glaubt an den Dirigenten wie an einen Vater. |
+| Alter / Rolle / Fraktion | 19 · Löscherin der Stillen Hand · Stille Hand (rekrutiert von Corvin) |
+| Persönlichkeit | kühl, diszipliniert, innerlich zerrissen. Glaubt an den Lichtlosen wie an einen Vater. |
 | Ziel | Magie verstummen lassen, weil ihre Magie (unkontrolliert) einst ein Boot und zwei Fischer versenkte |
 | Geheimnis | ist nicht weggelaufen wegen des Streits mit Lio, sondern weil sie die Fischer getötet hat und sich schämte |
 | Bogen | A2 Angriff auf Kesselbrunn, Story-Boss 2 · A3 Entscheidung 3 · A4 je nach E3: tot, gefangen, Doppelagentin · A5 kämpft gegen oder neben dem Spieler |
 | Aussehen | Lios Züge, aber schärfer: schmales Gesicht, Sommersprossen, gleiche Augen, kurzgeschorenes dunkles Haar, eine Seite länger. Mittelbraune Haut. 170 cm, athletisch. |
-| Kleidung / Palette | schwarze Stille-Hand-Uniform, Metronom-Anhänger, Taktstock an der Hüfte, eine Haarsträhne mit Netzknoten (von Lio) · Schwarz, Dunkelblau, ein Fleck Senfgelb |
+| Kleidung / Palette | schwarze Stille-Hand-Uniform, Metronom-Anhänger, Schwarzer Griffel an der Hüfte, eine Haarsträhne mit Netzknoten (von Lio) · Schwarz, Dunkelblau, ein Fleck Senfgelb |
 | MetaHuman | Preset: junge Frau, schmales Gesicht, mittlere warme Haut · Blend: Augen/Mund 40 % von Lios Preset (Geschwister!) · Skin: wie Lio, Sommersprossen · Eyes: haselnuss · Hair: asymmetrischer Kurzhaarschnitt, dunkelbraun · Body: athletisch |
 | Stimme | beherrscht, knapp, bricht, wenn Lio spricht. TTS: weiblich, mittlere Lage |
-| Körpersprache / Idle | tippt mit dem Taktstock gegen den Oberschenkel (Metronom-Rhythmus), Blick nie lange in Augen |
+| Körpersprache / Idle | tippt mit dem Schwarzer Griffel gegen den Oberschenkel (Metronom-Rhythmus), Blick nie lange in Augen |
 
 ### 4.15 Mutter Quendel – Älteste der Hüter der Adern
 
@@ -283,9 +283,9 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 |---|---|
 | Alter / Rolle / Fraktion | 83 · Älteste der Hüter · Hüter der Adern |
 | Persönlichkeit | schelmisch, derb, weise, Pfeifenkräuter-Raucherin. Redet mit Bäumen und mit dem Spieler gleich. |
-| Ziel | die kranke Ader im Graumoor heilen, den Nachhall „zurücksingen“ |
+| Ziel | die kranke Ader im Graumoor heilen, das Nachbild „zurückzeichnen“ |
 | Geheimnis | die einzige Lebende, die Kael fließend spricht. Sie hört Nym seit 60 Jahren und hat ihr aus Angst nie geantwortet. |
-| Bogen | A2 Graumoor, Schlüssel-Entscheidung (E2) · A3 lehrt Kael · A4 bringt die Hüter zur Verteidigung (wenn E2 = Hüter) · A5 singt den Weg in den Nachhall frei, Ende A: hilft beim Neustimmen |
+| Bogen | A2 Graumoor, Schlüssel-Entscheidung (E2) · A3 lehrt Kael · A4 bringt die Hüter zur Verteidigung (wenn E2 = Hüter) · A5 singt den Weg ins Nachbild frei, Ende A: hilft beim Neustimmen |
 | Aussehen | tief gefurchtes, braungebranntes Gesicht, schwarze, funkelnde Augen, dicke weiße Zöpfe mit Holzperlen, ein Goldzahn. Dunkle, warme Haut. 152 cm, gebeugt. |
 | Kleidung / Palette | Schichten aus Moos-, Leinen- und Fellstoffen, Ketten aus Knochen und Quarz, Wurzelstab · Moosgrün, Ocker, Knochen |
 | MetaHuman | Preset: sehr alte Frau, rundes Gesicht, dunkle Haut · Blend: Augen kleiner, Lachfalten tief · Skin: dunkel-warm, Alter maximal · Eyes: sehr dunkelbraun · Hair: zwei dicke Zöpfe, Weiß · Body: klein (Skalierung −5 %) |
@@ -294,9 +294,9 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 
 **Wichtige Nebenfiguren** (ohne volles Blatt, MetaHuman „Optimized“): Ausbilder Varn (Akt-1-Boss) · Hanne Brook (Waisenhausleiterin, stirbt in M206) · Ida Brack (Hafenmeisterin, Zunftrat) · die vier Turmsprecher Greta Kohlhammer (Aschenhain), Jonte Weißdorn (Silberquell), Fenja Brise (Sturmkamm), Hannes Wurzel (Moosgrund) · Großinquisitor Halmar Dräger (Regionsboss Aurenburg) · Bruder Stumm (Abt der Schweigemönche).
 
-**Neu aus dem Missionsdesign (docs/missions/, 27.11.2026):** Wim Hasel (11, Erstklässler ab Akt 2, Schützling des Spielers, Angst vor Wasser) · Jorin und Elise (Eltern des Spielers, Instrumentenbauer in Brandheim, nur als Echo in M504; Nachname = im Editor wählbar, Standard Harlander) · Magister Lorenz Feil (Kollegiumsgesandter, M205) · Seline (junge Hüterin, Wurzelläuferin, M105) · Choralist Benedikt Raue (Kapitän der *Schweigenden Möwe*, M303) · Olga (Fischhändlerin, Tiedmar) · Ansgar Lenz (Ältester von Windnest) · Hedda (Bäckerin) und Jupp (Akkordeonspieler) in Kesselbrunn · Großmutter Morchel (Pilzhausen) · der Fährmann (spricht nur in Wetterberichten).
+**Neu aus dem Missionsdesign (docs/missions/, 27.11.2026):** Wim Hasel (11, Erstklässler ab Akt 2, Schützling des Spielers, Angst vor Wasser) · Jorin und Elise (Eltern des Spielers, Instrumentenbauer in Brandheim, nur als Echo in M504; Nachname = im Editor wählbar, Standard Harlander) · Magister Lorenz Feil (Kollegiumsgesandter, M205) · Seline (junge Hüterin, Wurzelläuferin, M105) · Schatten Benedikt Raue (Kapitän der *Schweigenden Möwe*, M303) · Olga (Fischhändlerin, Tiedmar) · Ansgar Lenz (Ältester von Windnest) · Hedda (Bäckerin) und Jupp (Akkordeonspieler) in Kesselbrunn · Großmutter Morchel (Pilzhausen) · der Fährmann (spricht nur in Wetterberichten).
 
-**Neu für den Akt-1-Schulvibe (E10, ohne volles Blatt):** Lehrkräfte Haldor Brams (Schlagweisen), Bruni Kesselmayr (Elementar/Tränke in Akt 1), Pim Ollendorf (Wandelkunde), Ilka Morgenroth (Sternkunde) · Personal Mutter Gundel (Küche), Herr Fennimore Staub (Bibliothek), Gärtnerin Rosa Dornbusch · Mitschüler Pankraz „Panki“ Holler, Mirela Sandor, Tilda Morn (mit Frosch Herr Quaak), Ruven Falk (Die Schiefen Töne) · lebendige Dinge: Ottilie (wandelnde Laterne), Kessel Klaus und Brüder (Teekessel), Sessel Barnabas, die Stimmglocke · 36 Meister in der Welt (Liste mit Ort und Bedingung: `Content/Data/Spells/Katalog/Lehrer.json`, Übersicht in WEISEN_KATALOG §5). Beschreibungen: AKT1_SCHULLEBEN.md §3 und §7.
+**Neu für den Akt-1-Schulvibe (E10, ohne volles Blatt):** Lehrkräfte Haldor Brams (Schlagsiegel), Bruni Kesselmayr (Elementar/Tränke in Akt 1), Pim Ollendorf (Wandelkunde), Ilka Morgenroth (Sternkunde) · Personal Mutter Gundel (Küche), Herr Fennimore Staub (Bibliothek), Gärtnerin Rosa Dornbusch · Mitschüler Pankraz „Panki“ Holler, Mirela Sandor, Tilda Morn (mit Frosch Herr Quaak), Ruven Falk (Die Schiefen Töne) · lebendige Dinge: Ottilie (wandelnde Laterne), Kessel Klaus und Brüder (Teekessel), Sessel Barnabas, die Lichtkrone · 36 Meister in der Welt (Liste mit Ort und Bedingung: `Content/Data/Spells/Katalog/Lehrer.json`, Übersicht in WEISEN_KATALOG §5). Beschreibungen: AKT1_SCHULLEBEN.md §3 und §7.
 
 ## 5. NPCs und Crowds
 
@@ -319,8 +319,8 @@ Alle Kreaturen sind Eigenentwürfe. Regeln: keine bekannten Fabelwesen-Namen aus
 | 3 | **Laternenkrähe** | Nocturna, Glockenturm | Krähe mit einer glühenden Kehle, die nachts wie eine Laterne leuchtet | neugierig, klaut glänzende Dinge, bringt Botschaften | ja | Haustier im Turmzimmer, Sammel-Quest |
 | 4 | **Nebelfuchs** | Raunwald | silbergrauer Fuchs, löst sich bei Gefahr in Nebel auf | verspielt, führt Verirrte im Kreis | ja (selten) | Rätsel-Führer, Sidequest |
 | 5 | **Borkenbär** | Raunwald, Zinnen-Ausläufer | Bär mit Fell, das wie Rinde und Moos verwächst, Pilze auf dem Rücken | territorial, schläft im Winter als „Hügel“ | nein | Gegner (Wild), Schutzgebiet-Quest |
-| 6 | **Wurzelvater** | Raunwald-Herz | uralter, 12 m hoher Baumgeist aus verflochtenen Wurzeln, Laternen-Pilze als Augen | schläft, erwacht krank durch Nachhall | nein | Regionsboss |
-| 7 | **Moosling** | Raunwald, Graumoor | katzengroßes, rundes Wesen aus Moos mit Kulleraugen und Blattohren | rollt sich zusammen, frisst Nachhall-Reste | ja | Begleiter-Kreatur im Garten, reinigt Belastung (Housing-Bonus) |
+| 6 | **Wurzelvater** | Raunwald-Herz | uralter, 12 m hoher Baumgeist aus verflochtenen Wurzeln, Laternen-Pilze als Augen | schläft, erwacht krank durch Nachbild | nein | Regionsboss |
+| 7 | **Moosling** | Raunwald, Graumoor | katzengroßes, rundes Wesen aus Moos mit Kulleraugen und Blattohren | rollt sich zusammen, frisst Nachbild-Reste | ja | Begleiter-Kreatur im Garten, reinigt Belastung (Housing-Bonus) |
 | 8 | **Moorlicht-Unke** | Graumoor | große Kröte, deren Rückenblasen wie Irrlichter leuchten und Opfer locken | lauert, springt aus dem Nebel | nein | Gegner; Königin = Regionsboss |
 | 9 | **Stelzreiher** | Graumoor, Ilsensee | Reiher mit drei Meter langen Beinen und Kristallschnabel, singt zweistimmig | ruhig, flieht bei Lärm | nein | Ambient, Kodex, Klang-Rätsel (sein Ruf öffnet Schreine) |
 | 10 | **Glasnatter** | Glastiefen | durchsichtige Schlange, Organe als leuchtende Kristalle sichtbar | jagt Wärme, versteinert Beute mit Klang | nein | Gegner |
@@ -332,8 +332,8 @@ Alle Kreaturen sind Eigenentwürfe. Regeln: keine bekannten Fabelwesen-Namen aus
 | 16 | **Dünengräber** | Kaelschlucht | sandfarbener Riesenwurm mit Klangtrichter-Maul, „hört“ Schritte | taucht unter Schritten auf, meidet Stille | nein | Umwelt-Gefahr (schleichen!), Mini-Boss |
 | 17 | **Runenschildkröte** | Kaelschlucht, Treibende Inseln | Schildkröte mit Kael-Inschriften auf dem Panzer, die sie über Jahrhunderte „wachsen“ lässt | uralt, langsam, weise | ja (nur füttern) | Lore-Träger (Kael-Wörterbuch) |
 | 18 | **Wolkenrochen** | Treibende Inseln | fliegender Rochen, durchscheinend, Wolken als Muster auf der Haut | gleitet in Schwärmen, Sturm-Alpha ist aggressiv | nein | Ambient, Regionsboss „Sturmrochen“ |
-| 19 | **Echohund** | Nachhall, (versteckt in den Gehegen) | negativfarbener Hund, Konturen flimmern, sein Bellen läuft rückwärts | jagt Klang, loyal, wenn gerettet | ja (nur einer, Story) | Gegner im Nachhall; Saphiras Geheimnis |
-| 20 | **Stummling** | Nachhall, dünne Orte | humanoid, porzellanglatt, kein Gesicht, nur ein runder Mund ohne Ton; Körper aus zusammengesetzten Scherben verlorener Dinge | saugt Klang aus der Umgebung (Ton wird dumpf in der Nähe) | nein | Haupt-Gegner im Nachhall |
+| 19 | **Echohund** | Nachbild, (versteckt in den Gehegen) | negativfarbener Hund, Konturen flimmern, sein Bellen läuft rückwärts | jagt Klang, loyal, wenn gerettet | ja (nur einer, Story) | Gegner im Nachbild; Saphiras Geheimnis |
+| 20 | **Blassling** | Nachbild, dünne Orte | humanoid, porzellanglatt, kein Gesicht, nur ein runder Mund ohne Ton; Körper aus zusammengesetzten Scherben verlorener Dinge | saugt Klang aus der Umgebung (Ton wird dumpf in der Nähe) | nein | Haupt-Gegner im Nachbild |
 
 **Reittier-Animationsset** (Sturmschwinge): siehe ANIMATION_BIBLE §6. Rig: eigener Vierbeiner-mit-Flügeln-Rig (Basis: Fab-Gratis-Vierbeiner + Vogelflügel-Kette in Blender, Control Rig für Flügel-IK).
 

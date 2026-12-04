@@ -103,7 +103,7 @@
     {
       "id": "s3_ader",
       "text": {
-        "de": "Ein Aderknoten ist krank. Singt ihn mit Quendel zurück, drei Stimmen, du hältst den Grundton.",
+        "de": "Ein Aderknoten ist krank. Singt ihn mit Quendel zurück, drei Stimmen, du hältst die Grundrune.",
         "en": "A vein knot is sick. Sing it back with Quendel, three voices, you hold the root note."
       },
       "objectives": [
@@ -113,7 +113,7 @@
           "target": "Aderknoten_Zuruecksingen",
           "marker": "Aderknoten_Moor",
           "text": {
-            "de": "Halte den Grundton (Rhythmus, drei Stimmen)",
+            "de": "Halte die Grundrune (Rhythmus, drei Stimmen)",
             "en": "Hold the root note (rhythm, three voices)"
           }
         },

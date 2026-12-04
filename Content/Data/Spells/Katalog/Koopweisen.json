@@ -1,5 +1,5 @@
 {
- "_kommentar": "Koop-Weisen für 2–4 Spieler (Koop kommt später). Im Einzelspiel übernimmt ein Begleiter den zweiten Part. Doku: docs/WEISEN.md §6",
+ "_kommentar": "Koop-Siegel für 2–4 Spieler (Koop kommt später). Im Einzelspiel übernimmt ein Begleiter den zweiten Part. Doku: docs/WEISEN.md §6",
  "spells": [
   {
    "id": "D01",
@@ -12,12 +12,12 @@
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Reinklang eines Spielers gibt beiden Atem zurück."
+     "de": "Reinschein eines Spielers gibt beiden Atem zurück."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Glockenschilde nebeneinander verschmelzen zu einer Kuppel, die beide schützt."
+    "de": "Zwei Runenschilde nebeneinander verschmelzen zu einer Kuppel, die beide schützt."
    },
    "learn": {
     "how": "unterricht",
@@ -32,7 +32,7 @@
    "id": "D02",
    "kind": "koop",
    "name": {
-    "de": "Kanonfeuer",
+    "de": "Kettenfeuer",
     "en": "Canon Fire"
    },
    "unlock": 1,
@@ -59,14 +59,14 @@
    "id": "D03",
    "kind": "koop",
    "name": {
-    "de": "Brückenlied",
+    "de": "Brückensiegel",
     "en": "Bridge Song"
    },
    "unlock": 1,
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Rätsel, die man allein mit Leichtklang + Wiederklang lösen muss, gehen zu zweit schneller."
+     "de": "Rätsel, die man allein mit Leichtschein + Wiederschein lösen muss, gehen zu zweit schneller."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
@@ -98,7 +98,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Einer hebt mit Leichtklang einen Gegenstand (oder Mitspieler!), der andere schießt ihn mit Windstoß weit weg."
+    "de": "Einer hebt mit Leichtschein einen Gegenstand (oder Mitspieler!), der andere schießt ihn mit Windstoß weit weg."
    },
    "learn": {
     "how": "mitschueler",
@@ -125,7 +125,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Spiegelklänge werfen einen Strahl hin und her: jeder Abprall wird stärker, am Ende trifft er alle Gegner auf der Linie."
+    "de": "Zwei Spiegelscheine werfen einen Strahl hin und her: jeder Abprall wird stärker, am Ende trifft er alle Gegner auf der Linie."
    },
    "learn": {
     "how": "unterricht",
@@ -194,7 +194,7 @@
    "id": "D08",
    "kind": "koop",
    "name": {
-    "de": "Rufklang",
+    "de": "Rufschein",
     "en": "Rally Tone"
    },
    "unlock": 1,
@@ -221,19 +221,19 @@
    "id": "T01",
    "kind": "koop",
    "name": {
-    "de": "Dreiklang",
+    "de": "Dreirune",
     "en": "Triad"
    },
    "unlock": 2,
    "koop": {
     "min_players": 3,
     "bonus": {
-     "de": "Ein eigener Baukasten für Gruppen: 84 Akkorde, darunter 12 benannte „Meisterakkorde“ mit besonderem Effekt."
+     "de": "Ein eigener Baukasten für Gruppen: 84 Gefüge, darunter 12 benannte „Meistergefüge“ mit besonderem Effekt."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Drei Spieler spielen je einen Grundton. Der fertige Akkord löst eine starke Flächenweise aus, die von den drei Tönen abhängt (z. B. Glut+Strom+Hall = Feuersturm, Firn+Quell+Grund = Gletscherwelle)."
+    "de": "Drei Spieler spielen je eine Grundrune. Der fertige Gefüge löst eine starke Flächenweise aus, die von den drei Tönen abhängt (z. B. Glut+Strom+Glanz = Feuersturm, Firn+Quell+Grund = Gletscherwelle)."
    },
    "learn": {
     "how": "unterricht",
@@ -260,7 +260,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Drei Bannkreise überlappen zu einer Festung, Nachhall-Kreaturen werden darin geschwächt."
+    "de": "Drei Bannkreise überlappen zu einer Festung, Nachbild-Kreaturen werden darin geschwächt."
    },
    "learn": {
     "how": "meister",
@@ -275,7 +275,7 @@
    "id": "V01",
    "kind": "koop",
    "name": {
-    "de": "Vierklang",
+    "de": "Vierrune",
     "en": "Four-Part Chord"
    },
    "unlock": 4,
@@ -287,7 +287,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Vier Spieler bilden einen Chor: 6 s lang verdoppeln sich alle Weisen der Gruppe."
+    "de": "Vier Spieler bilden einen Chor: 6 s lang verdoppeln sich alle Siegel der Gruppe."
    },
    "learn": {
     "how": "unterricht",
@@ -302,7 +302,7 @@
    "id": "V02",
    "kind": "koop",
    "name": {
-    "de": "Glockenchor",
+    "de": "Runenkreis",
     "en": "Bell Choir"
    },
    "unlock": 4,

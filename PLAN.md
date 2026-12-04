@@ -1,554 +1,155 @@
-# PLAN: Funkenstoß-Look kräftiger machen (Runde 2)
-Ziel: Der neue Funkenstoß ist auf den Bildern zu klein und schwach, der Strahl ist unsichtbar, beim Laden sieht man nichts.  ·  Nicht anfassen: alles außer den genannten Dateien/Zeilen.
+# PLAN: Runen-Umbau Teil 2 – restliche Sätze von Musik auf Runen und Licht umschreiben
+Ziel: Die Magie in Nocturna ist kein Klang mehr, sondern Licht und Zeichen. Die festen Begriffe hat `Scripts/Tools/runen_umbau.py` schon ersetzt. Jetzt kommen die Sätze dran, die die MAGIE noch mit Musik beschreiben.  ·  Nicht anfassen: Code (`Source/`), Dateinamen, IDs, JSON-Schlüssel, Zeilen mit `[` am Anfang in .sud-Dateien, Text in `Backticks`.
+
+## So geht jeder Schritt (für alle Schritte gleich)
+1. Führe aus: `python Scripts/Tools/runen_umbau.py --zeilen <Datei>`. Das zeigt nur die Zeilen mit Musik-Wörtern (Zeilennummer, [Wörter], Text).
+2. Entscheide für jede gezeigte Zeile:
+   - **Beschreibt sie MAGIE** (Zaubern, Siegel, Wirker, Magie-Unterricht, Ur-Rune, Nachbild, Kael-Magie, Adern, magische Gegner, die Stille Hand) mit Musik-Wörtern (Klang, klingen, Ton, Töne, singen, summen, Lied, Melodie, Takt, schwingen, hallen, Glocke als Zauberquelle, Chor)? → **Umschreiben** mit Licht- und Zeichen-Wörtern: leuchten, glimmen, aufblitzen, zeichnen, Linien, Muster, Runen, Schein, Glanz, Funken, flackern, verblassen, dunkel werden.
+   - **Beschreibt sie normale Musik der Welt** (Musikanten, Shanty, Lagerfeuerlied, Kinderlied, Frösche-Chor, Glocken als Gegenstand wie Seeglocke/Schiffsglocke/Glockenturm, singende Tiere oder Kreaturen, das Akkordeon) → **nicht ändern**.
+3. Ändere mit Edit nur den nötigen Satzteil. Länge ähnlich, Stil und Stimme der Figur behalten. Grammatik prüfen (die Ur-Rune, das Nachbild, das Siegel, das Gefüge, die Grundrune).
+4. Ist eine Zeile schon falsch ersetzt (z. B. „ein Grundrune“, „jedem Grundrune“, „Er ist die Ur-Rune“), Grammatik reparieren.
+5. Prüfung bei .json und .sud: `python Scripts/Tools/validate_data.py` muss 0 Fehler melden.
+
+Wörterbuch (immer nachschlagen bei Zweifel): `docs/RUNEN_WOERTERBUCH.md`.
+
+### Beispiele
+| vorher | nachher |
+|---|---|
+| Edda: Erstens: Alles schwingt. … Drittens: Kein Klang verschwindet. | Edda: Erstens: Alles trägt ein Muster. … Drittens: Kein Zeichen verlischt ganz. |
+| Lio: Und was passiert mit dem Klang, wenn er nicht verschwindet? | Lio: Und was passiert mit dem Zeichen, wenn es nicht verlischt? |
+| Edda: Er hallt nach. Irgendwo. Darum denkt man nach, bevor man spielt. | Edda: Es hinterlässt eine Spur. Irgendwo. Darum denkt man nach, bevor man zeichnet. |
+| Der Fels summt nachts unter den Monden. | Der Fels glimmt nachts unter den Monden. |
+| Seine Magie klingt schief. | Seine Runen sind verzerrt. |
+| Die Fischer singen ihr Shanty am Hafen. | (bleibt) |
+| Die Seeglocke läutet im Sturm. | (bleibt) |
 
 ## Schritte
-- [x] 1. 🧠 Claude (Remote Control) – Strahl unsichtbar + weiße eckige Karten an der Hand: Ursache finden. Tests im Editor: (a) `NS_funkenstoss` einmal ohne Anhängen per SpawnNiagaraAt spawnen, (b) Material der drei Beam-Emitter testweise auf `M_EwVfx_Trail` stellen, (c) Emitter `Flimmern` und `Spruehen` einzeln ausschalten, um die weißen Karten zuzuordnen. Ursache im Code beheben (`EwigfelsFxMaterials.cpp`, `EwigfelsSpellFxNeu.cpp` oder `EwigfelsSpellVisuals.cpp`), nicht nur im Asset.
-- [x] 2. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – Werte in der Funktion `Funkenstoss()` ändern, genau nach Tabelle unten (jede Zeile: alter Text → neuer Text, nur die Zahlen ändern sich). – Prüfung: `git diff` zeigt genau 18 geänderte Zeilen.
-- [x] 3. `Content/Data/Spells/Grundweisen.json` – bei der Weise `funkenstoss` die Zeile `"cast_time": 0.12,` ersetzen durch `"cast_time": 0.2,` (nur bei funkenstoss, Zeile 21). – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-- [x] 4. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss`, Tests, `Ewigfels.Test.Weisen funkenstoss bilder`, dabei EIN Schuss auf den Boden (Brandfleck/Rauch prüfen). Ehrliche Bildbeschreibung.
-
-## Ergebnis Schritt 1 (Stand 2026-12-03)
-- Gefunden + behoben: Neu gebaute Systeme starteten im Spiel nie (IsActive = 0). `Ewigfels.FX.Neu` leert vorhandene Systeme und füllt sie neu; die alte Kompilierung blieb hängen. Jetzt `RequestCompile(true)` + Prüfung in `EwigfelsVfxBuilder.cpp`.
-- Strahl: Das Material ist in Ordnung, frei quer gespawnt ist er eine klare Zickzack-Linie (Bild `_9_frei`). Im Spiel zielt er von der Hand genau auf das Fadenkreuz, also fast in Blickrichtung. Man sieht ihn von vorn, zusammengeschoben zu weißen Zacken an der Hand: das sind die „eckigen Karten“. Offen: Darstellung dafür (z. B. weniger Zacken nahe der Kamera, Kamera seitlicher).
-
-## Tabelle Schritt 2 (alter Text → neuer Text)
-| alt | neu |
-|---|---|
-| `TEXT("Sog"), 90.f, 1.f, 2.f, 0.14f, 0.22f, -120.f, -70.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 22.f, 1.f), 16.f)` | `TEXT("Sog"), 180.f, 1.5f, 3.f, 0.14f, 0.22f, -180.f, -110.f, 0.f, S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f), 28.f)` |
-| `Stretch(V, Sog, 0.8f, 5.f);` | `Stretch(V, Sog, 1.2f, 9.f);` |
-| `TEXT("Kern"), 5.f, S::Hdr(TEXT("User.Color"), 30.f, 1.f)` | `TEXT("Kern"), 12.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` |
-| `TEXT("Halo"), 20.f, S::Hdr(TEXT("User.GlowColor"), 4.f, 0.6f)` | `TEXT("Halo"), 50.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)` |
-| `TEXT("Rune"), 14.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)` | `TEXT("Rune"), 32.f, S::Hdr(TEXT("User.GlowColor"), 10.f, 0.9f)` |
-| `TEXT("Blitz"), 26.f, 0.06f, S::Hdr(TEXT("User.Color"), 30.f, 1.f)` | `TEXT("Blitz"), 70.f, 0.08f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` |
-| `TEXT("Rune"), 34.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.9f)` | `TEXT("Rune"), 70.f, 0.18f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` |
-| `TEXT("Spruehen"), 14, 300.f, 750.f, 1.f,` | `TEXT("Spruehen"), 26, 400.f, 1000.f, 1.f,` |
-| `Stretch(V, Spray, 0.7f, 7.f);` | `Stretch(V, Spray, 1.2f, 12.f);` |
-| `TEXT("Saum"), 14, 16.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 14.f, 0.7f)` | `TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f)` |
-| `TEXT("Kern"), 20, 3.f, 0.14f, S::Hdr(TEXT("User.Color"), 80.f, 1.f)` | `TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f)` |
-| `TEXT("Aeste"), 12, 1.5f, 0.09f, S::Hdr(TEXT("User.SparkColor"), 40.f, 1.f)` | `TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f)` |
-| `TEXT("Blitz"), 110.f, 0.08f, S::Hdr(TEXT("User.Color"), 25.f, 1.f)` | `TEXT("Blitz"), 240.f, 0.1f, S::Hdr(TEXT("User.Color"), 35.f, 1.f)` |
-| `TEXT("Ring"), 70.f, 0.2f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.9f)` | `TEXT("Ring"), 180.f, 0.25f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` |
-| `TEXT("Funken"), 55, 400.f, 1300.f, 1.f,` | `TEXT("Funken"), 90, 500.f, 1600.f, 1.f,` |
-| `Stretch(V, Funken, 0.9f, 10.f);` | `Stretch(V, Funken, 1.5f, 18.f);` |
-| `TEXT("Glut"), 18, 8.f, S::Hdr(TEXT("User.SparkColor"), 10.f, 1.f)` | `TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)` |
-| `TEXT("Rauch"), 6, 40.f, 90.f, 0.9f, 1.6f, 20.f, 80.f, 40.f, Soot)` | `TEXT("Rauch"), 8, 70.f, 150.f, 1.0f, 1.8f, 30.f, 110.f, 40.f, Soot)` |
+- [ ] 1. `docs/BESTIARIUM.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 2. `docs/AKT1_SCHULLEBEN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 3. `docs/regionen/TIEDMAR.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 4. `docs/missions/AKT1.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 5. `docs/regionen/ILSENSEE.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 6. `docs/missions/BOSSE.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 7. `docs/STORY_BIBLE.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 8. `docs/missions/AKT2.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 9. `docs/GDD.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 10. `docs/regionen/GRAUMOOR.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 11. `docs/missions/AKT5.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 12. `docs/regionen/GLASTIEFEN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 13. `docs/regionen/KESSELBRUNN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 14. `docs/regionen/WEISSE_ZINNEN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 15. `docs/regionen/RAUNWALD.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 16. `docs/WEISEN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 17. `docs/CHARACTER_BIBLE.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 18. `docs/missions/AKT3.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 19. `docs/missions/AKT4.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 20. `Content/Data/Spells/Katalog/Alltag/10_musik.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 21. `docs/regionen/KAELSCHLUCHT.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 22. `docs/VFX_PLAN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 23. `Content/Data/Spells/Katalog/Alltag/02_unterricht.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 24. `docs/DIALOG_STIMMEN.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 25. `Content/Data/Dialogues/Akt3/D_M309_Nym.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 26. `docs/SPELL_FORMAT.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 27. `Content/Data/Quests/Akt1/Ilsensee/N105.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 28. `Content/Data/Dialogues/Tiedmar/D_N303_Moor.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 29. `Content/Data/Dialogues/Glastiefen/D_N211_Echokind.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 30. `docs/missions/README.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 31. `docs/ART_BIBLE.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 32. `Content/Data/Dialogues/Tiedmar/D_N302_Knut.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 33. `Content/Data/Dialogues/Kesselbrunn/D_N126_Ambros.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 34. `Content/Data/Creatures/Design/Bestiarium.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 35. `docs/ANIMATION_BIBLE.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 36. `Content/Data/Quests/Akt3/Tiedmar/N303.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 37. `Content/Data/Dialogues/Schule/D_Schule_Brams.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 38. `Content/Data/Dialogues/Kesselbrunn/D_N126_Ambros_Quarz.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 39. `Content/Data/Dialogues/Akt1/D_M104_Ambros.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 40. `Content/Data/Spells/Katalog/Koopweisen.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 41. `Content/Data/Spells/Katalog/Alltag/11_meister.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 42. `Content/Data/Dialogues/Schule/D_Schule_Morgenroth.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 43. `Content/Data/Dialogues/Akt2/D_M210_Draeger.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 44. `Content/Data/Spells/Katalog/Alltag/15_kael.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 45. `Content/Data/Spells/Katalog/Alltag/06_fest.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 46. `Content/Data/Quests/Akt3/Kaelschlucht/N326.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 47. `Content/Data/Quests/Akt2/Graumoor/N206.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 48. `Content/Data/Dialogues/Weisse_Zinnen/D_N312_Sepp_Entscheidung.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 49. `Content/Data/Dialogues/Tiedmar/D_N304_Ida.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 50. `Content/Data/Dialogues/Raunwald/D_N115_Wahrheit.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 51. `Content/Data/Dialogues/Raunwald/D_N112_Waldkinder.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 52. `Content/Data/Dialogues/Kaelschlucht/D_N326_Oskan.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 53. `Content/Data/Dialogues/Akt1/D_M102_Turmsprecher.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 54. `docs/SETUP_WINDOWS.md` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 55. `Content/Data/Spells/Katalog/Alltag/07_tiere.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 56. `Content/Data/Quests/Akt3/Tiedmar/N302.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 57. `Content/Data/Dialogues/Tiedmar/D_N305_Salzmutter.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 58. `Content/Data/Dialogues/Ilsensee/D_N103_Lotte.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 59. `Content/Data/Dialogues/Ilsensee/D_N101_Wenke_Bericht.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 60. `Content/Data/Dialogues/Glastiefen/D_N211_Lumi.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 61. `Content/Data/Dialogues/Akt1/D_M103_Edda.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 62. `Content/Data/Spells/Katalog/Kernweisen.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 63. `Content/Data/Spells/Katalog/Alltag/04_haus.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 64. `Content/Data/Quests/Akt3/M301.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 65. `Content/Data/Quests/Akt1/Schulleben/S114.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 66. `Content/Data/Quests/Akt1/Schulleben/S105.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 67. `Content/Data/Quests/Akt1/Raunwald/N114.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 68. `Content/Data/Quests/Akt1/Ilsensee/N104.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 69. `Content/Data/Dialogues/Tiedmar/D_N303_Svea.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 70. `Content/Data/Dialogues/Raunwald/D_N114_Mauritz.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 71. `Content/Data/Dialogues/Akt3/D_M310_Mara.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 72. `Content/Data/Dialogues/Akt3/D_M307_Sela_Haendlerin.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 73. `Content/Data/Dialogues/Akt3/D_M301_Edda.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 74. `Content/Data/Dialogues/Akt2/D_M209_Mara.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 75. `Content/Data/Dialogues/Akt1/D_M104_Jupp.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 76. `Content/Data/Spells/Kampfweisen3.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 77. `Content/Data/Quests/Akt3/Weisse_Zinnen/N312.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 78. `Content/Data/Quests/Akt3/Tiedmar/N304.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 79. `Content/Data/Quests/Akt3/M305.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 80. `Content/Data/Quests/Akt3/M303.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 81. `Content/Data/Quests/Akt2/Graumoor/N201.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 82. `Content/Data/Quests/Akt2/Glastiefen/N211.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 83. `Content/Data/Quests/Akt1/Raunwald/N112.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 84. `Content/Data/Quests/Akt1/Kesselbrunn/N126.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 85. `Content/Data/Quests/Akt1/Ilsensee/N101.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 86. `Content/Data/Dialogues/Weisse_Zinnen/D_N313_Reifhild_Feld.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 87. `Content/Data/Dialogues/Tiedmar/D_N303_Okke.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 88. `Content/Data/Dialogues/Tiedmar/D_N302_Hella.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 89. `Content/Data/Dialogues/Kaelschlucht/D_N325_Saffa.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 90. `Content/Data/Dialogues/Graumoor/D_N205_Quendel.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 91. `Content/Data/Dialogues/Glastiefen/D_N215_Gunda.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 92. `Content/Data/Dialogues/Akt3/D_M305_Sturmschwinge.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 93. `Content/Data/Dialogues/Akt3/D_M303_Nell.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 94. `Content/Data/Dialogues/Akt3/D_M301_Edda_Reise.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 95. `Content/Data/Dialogues/Akt2/D_M208_Lio.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 96. `Content/Data/Dialogues/Akt2/D_M203_Quendel.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 97. `Content/Data/Dialogues/Akt2/D_M201_Corvin.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 98. `Content/Data/Dialogues/Akt1/D_M107_Ruven.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 99. `Content/Data/Dialogues/Akt1/D_M101_Hanne.sud` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 100. `Content/Data/Appearance/Appearance.json` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 101. `1683` – nach „So geht jeder Schritt“ bearbeiten.
+- [ ] 102. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `docs/ZAUBER_LOOK.md`, `docs/PROJEKT_KARTE.md`, `docs/CHARACTER_CREATOR.md`, `Content/Data/Spells/Katalog/Alltag/05_stil.json`, `Content/Data/Spells/Katalog/Alltag/01_grundformen.json`, `Content/Data/Quests/Akt3/Tiedmar/N305.json`, `Content/Data/Quests/Akt2/M208.json`, `Content/Data/Quests/Akt2/M203.json`
+- [ ] 103. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt2/Graumoor/N205.json`, `Content/Data/Quests/Akt2/Glastiefen/N212.json`, `Content/Data/Quests/Akt1/Schulleben/S106.json`, `Content/Data/Quests/Akt1/Ilsensee/N103.json`, `Content/Data/Dialogues/Weisse_Zinnen/D_N313_Alois.sud`, `Content/Data/Dialogues/Weisse_Zinnen/D_N312_Sepp.sud`, `Content/Data/Dialogues/Schule/D_Schule_Mirela.sud`, `Content/Data/Dialogues/Schule/D_Schule_Kesselmayr.sud`
+- [ ] 104. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Ilsensee/D_N101_Wenke.sud`, `Content/Data/Dialogues/Graumoor/D_N206_Wenna.sud`, `Content/Data/Dialogues/Graumoor/D_N206_Quendel_Steg.sud`, `Content/Data/Dialogues/Graumoor/D_N201_Zwillinge.sud`, `Content/Data/Dialogues/Glastiefen/D_N212_Prisma.sud`, `Content/Data/Dialogues/Akt3/D_M306_BruderStumm.sud`, `Content/Data/Dialogues/Akt3/D_M303_Raue.sud`, `Content/Data/Dialogues/Akt2/D_M203_Saphira.sud`
+- [ ] 105. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Akt2/D_M202_Varn.sud`, `Content/Data/Dialogues/Akt1/D_M108_Varn.sud`, `Content/Data/Dialogues/Akt1/D_M107_Edda_Nachsitzen.sud`, `Content/Data/Dialogues/Akt1/D_M106_Aurelia_Duell.sud`, `Content/Data/Spells/Katalog/Alltag/14_spiel.json`, `Content/Data/Spells/Katalog/Alltag/13_echo.json`, `Content/Data/Spells/Katalog/Alltag/03_streiche.json`, `Content/Data/Spells/Kampfweisen.json`
+- [ ] 106. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt3/Weisse_Zinnen/N313.json`, `Content/Data/Quests/Akt3/M307.json`, `Content/Data/Quests/Akt3/M306.json`, `Content/Data/Quests/Akt2/M209.json`, `Content/Data/Quests/Akt2/M207.json`, `Content/Data/Quests/Akt2/M206.json`, `Content/Data/Quests/Akt2/M204.json`, `Content/Data/Quests/Akt2/M202.json`
+- [ ] 107. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt2/Glastiefen/N216.json`, `Content/Data/Quests/Akt2/Glastiefen/N215.json`, `Content/Data/Quests/Akt1/Schulleben/S118.json`, `Content/Data/Quests/Akt1/Schulleben/S116.json`, `Content/Data/Quests/Akt1/Raunwald/N115.json`, `Content/Data/Quests/Akt1/M108.json`, `Content/Data/Quests/Akt1/M107.json`, `Content/Data/Quests/Akt1/M104.json`
+- [ ] 108. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt1/M103.json`, `Content/Data/Dialogues/Tiedmar/D_N305_Nell.sud`, `Content/Data/Dialogues/Schule/D_Schule_Lio.sud`, `Content/Data/Dialogues/Schule/D_Schule_Gundel.sud`, `Content/Data/Dialogues/Kesselbrunn/D_N124_Fiete.sud`, `Content/Data/Dialogues/Kaelschlucht/D_N325_Saenger.sud`, `Content/Data/Dialogues/Kaelschlucht/D_N323_Schildkroete.sud`, `Content/Data/Dialogues/Kaelschlucht/D_N322_Mira.sud`
+- [ ] 109. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Kaelschlucht/D_N322_Bek.sud`, `Content/Data/Dialogues/Kaelschlucht/D_N321_Schreiter.sud`, `Content/Data/Dialogues/Ilsensee/D_N104_Agnes.sud`, `Content/Data/Dialogues/Ilsensee/D_N103_Leine.sud`, `Content/Data/Dialogues/Ilsensee/D_N102_Pips_Glocke.sud`, `Content/Data/Dialogues/Graumoor/D_N201_Fips.sud`, `Content/Data/Dialogues/Glastiefen/D_N212_Prisma_See.sud`, `Content/Data/Dialogues/Akt3/D_M305_Lio_Berg.sud`
+- [ ] 110. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Akt3/D_M304_Aurelia_Mauer.sud`, `Content/Data/Dialogues/Akt2/D_M210_Aurelia.sud`, `Content/Data/Dialogues/Akt2/D_M207_Lio_Glockenturm.sud`, `Content/Data/Dialogues/Akt2/D_M205_Quendel.sud`, `Content/Data/Dialogues/Akt2/D_M204_Nym_Echo.sud`, `Content/Data/Dialogues/Akt2/D_M201_Edda_Grotte.sud`, `Content/Data/Dialogues/Akt1/D_M110_Nym.sud`, `Content/Data/Dialogues/Akt1/D_M108_Edda_Lichtung.sud`
+- [ ] 111. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Akt1/D_M105_Saphira.sud`, `Content/Data/Dialogues/Akt1/D_M102_KesselKlaus.sud`, `docs/STEUERUNG.md`, `docs/PHASE3_EDITOR.md`, `docs/KI_LIZENZEN.md`, `Content/Data/Spells/Katalog/Alltag/12_bastel.json`, `Content/Data/Spells/Katalog/Alltag/09_reise.json`, `Content/Data/Spells/Katalog/Alltag/08_natur.json`
+- [ ] 112. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt3/Weisse_Zinnen/N311.json`, `Content/Data/Quests/Akt3/Tiedmar/N306.json`, `Content/Data/Quests/Akt3/M310.json`, `Content/Data/Quests/Akt3/M308.json`, `Content/Data/Quests/Akt3/Kaelschlucht/N325.json`, `Content/Data/Quests/Akt3/Kaelschlucht/N324.json`, `Content/Data/Quests/Akt3/Kaelschlucht/N322.json`, `Content/Data/Quests/Akt2/M210.json`
+- [ ] 113. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt2/M201.json`, `Content/Data/Quests/Akt2/Graumoor/N203.json`, `Content/Data/Quests/Akt1/Schulleben/S117.json`, `Content/Data/Quests/Akt1/Schulleben/S115.json`, `Content/Data/Quests/Akt1/Schulleben/S111.json`, `Content/Data/Quests/Akt1/Schulleben/S104.json`, `Content/Data/Quests/Akt1/Schulleben/S102.json`, `Content/Data/Quests/Akt1/Raunwald/N116.json`
+- [ ] 114. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt1/Raunwald/N113.json`, `Content/Data/Quests/Akt1/M110.json`, `Content/Data/Quests/Akt1/M109.json`, `Content/Data/Quests/Akt1/M106.json`, `Content/Data/Quests/Akt1/M105.json`, `Content/Data/Quests/Akt1/M102.json`, `Content/Data/Quests/Akt1/M101.json`, `Content/Data/Quests/Akt1/Kesselbrunn/N121.json`
+- [ ] 115. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Quests/Akt1/Ilsensee/N102.json`, `Content/Data/Dialogues/Weisse_Zinnen/D_N311_Burgl.sud`, `Content/Data/Dialogues/Tiedmar/D_N301_Pelle.sud`, `Content/Data/Dialogues/Schule/D_Schule_Varga.sud`, `Content/Data/Dialogues/Schule/D_Schule_Ottilie.sud`, `Content/Data/Dialogues/Schule/D_Schule_Ollendorf.sud`, `Content/Data/Dialogues/Schule/D_Schule_Aurelia.sud`, `Content/Data/Dialogues/Raunwald/D_N115_Seline.sud`
+- [ ] 116. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Raunwald/D_N113_Wendeline.sud`, `Content/Data/Dialogues/Kesselbrunn/D_N122_Frieda.sud`, `Content/Data/Dialogues/Kesselbrunn/D_N121_Hanne.sud`, `Content/Data/Dialogues/Kaelschlucht/D_N324_Liyan.sud`, `Content/Data/Dialogues/Ilsensee/D_N104_Hinnerk_Schuld.sud`, `Content/Data/Dialogues/Ilsensee/D_N104_Hinnerk.sud`, `Content/Data/Dialogues/Ilsensee/D_N102_Matti_Heim.sud`, `Content/Data/Dialogues/Ilsensee/D_Dorf_Lotte.sud`
+- [ ] 117. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Ilsensee/D_Dorf_Agnes.sud`, `Content/Data/Dialogues/Graumoor/D_N204_Tobi.sud`, `Content/Data/Dialogues/Glastiefen/D_N213_Grimm.sud`, `Content/Data/Dialogues/Akt3/D_M309_Lio.sud`, `Content/Data/Dialogues/Akt3/D_M308_Nym.sud`, `Content/Data/Dialogues/Akt3/D_M306_Abschied.sud`, `Content/Data/Dialogues/Akt3/D_M302_Nell.sud`, `Content/Data/Dialogues/Akt2/D_M209_Lio_Nachher.sud`
+- [ ] 118. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Akt2/D_M208_KaelEcho.sud`, `Content/Data/Dialogues/Akt2/D_M208_Aurelia.sud`, `Content/Data/Dialogues/Akt2/D_M206_Hanne.sud`, `Content/Data/Dialogues/Akt2/D_M205_Aurelia.sud`, `Content/Data/Dialogues/Akt2/D_M204_Lio.sud`, `Content/Data/Dialogues/Akt2/D_M201_Grell_Varga.sud`, `Content/Data/Dialogues/Akt1/D_M110_Freunde_Dach.sud`, `Content/Data/Dialogues/Akt1/D_M110_Edda.sud`
+- [ ] 119. Mehrere kleine Dateien, jede nach „So geht jeder Schritt“: `Content/Data/Dialogues/Akt1/D_M109_Grell_Handschuh.sud`, `Content/Data/Dialogues/Akt1/D_M106_Corvin.sud`, `Content/Data/Dialogues/Akt1/D_M104_Lio_Mara.sud`, `Content/Data/Dialogues/Akt1/D_M103_Lio.sud`, `Content/Data/Dialogues/Akt1/D_M101_Lio.sud`
+- [ ] 120. 🧠 Claude – Stichproben-Review (`git diff --word-diff`), `runen_umbau.py --rest`, alle Prüfskripte, PR.
 
 ## Fallen
-- Nur die Zahlen in diesen 18 Zeilen ändern, sonst nichts. Zwei Zeilen heißen `TEXT("Rune")` und zwei `TEXT("Blitz")`/`TEXT("Kern")`: jeweils am alten Zahlenwert unterscheiden.
-- Zahlen mit `f` am Ende lassen (z. B. `34.f`).
+- Kleine Modelle ersetzen gern zu viel: Normale Musik der Welt bleibt! Im Zweifel nicht ändern.
+- Keine Dateien neu schreiben (kein Write), nur Edit an einzelnen Zeilen.
+- In JSON nur den Text in Anführungszeichen ändern, keine Kommas/Klammern anfassen.
+- `WEISEN.md`, `Kernweisen.json` usw. sind Dateinamen und bleiben so.
 
 ## Fertig, wenn
-- Build grün, Tests grün, Bilder: Laden an der Hand sichtbar, Strahl als Linie sichtbar, Einschlag mit Funken/Rauch, Brandfleck am Boden.
-
-## Runde 3 (Claude hat Code geschrieben, nur bauen + prüfen)
-- [x] 5. 🧠 Claude (Remote Control) – Bauen, `Ewigfels.FX.Neu funkenstoss` (neu: NS_funkenstoss_Tracer), Tests, Bildertest mit Bodenschuss. Prüfen: Leuchtkopf mit Spur fliegt sichtbar von der Hand zum Ziel, keine weißen Zacken-Karten mehr an der Hand, Rauch sichtbar, kein Leuchtball mehr nach dem letzten Schlag. – Ergebnis 2026-12-03: Build grün, 22/22. Leuchtball weg; Leuchtkopf nur als kurzer Streifen direkt vor der Hand (Bild _4), kein Flug zum Ziel erkennbar; beim Bodenschuss noch große weiße Zacken an der Hand; statt Rauch ein heller Leuchtpuff über dem Brandfleck.
-
-## Spiel mit einem Klick starten
-- [x] 6. `Scripts/Tools/Spiel-Starten.cmd` – neue Datei anlegen, Inhalt genau so (Zeilen zwischen den ``` ):
-```
-@echo off
-rem Startet Nocturna direkt als Spiel (ohne Editor-Fenster). Desktop-Verknuepfung "Nocturna spielen" zeigt hierher.
-rem Engine-Pfad aendern: Umgebungsvariable EWIGFELS_ENGINE setzen.
-setlocal
-set "ENGINE=%EWIGFELS_ENGINE%"
-if "%ENGINE%"=="" set "ENGINE=C:\Program Files\Epic Games\UE_5.8"
-cd /d "%~dp0..\.."
-start "" "%ENGINE%\Engine\Binaries\Win64\UnrealEditor.exe" "%CD%\Ewigfels.uproject" -game -windowed -ResX=1920 -ResY=1080
-endlocal
-```
-  – Prüfung: Datei existiert, `git diff --stat` zeigt nur diese neue Datei.
-- [x] 7. 🧠 Claude (Remote Control) – Prüfen, dass `-game` in der Test-Arena startet (sonst Kartenpfad als erstes Argument nach der .uproject ergänzen). Desktop-Verknüpfung „Nocturna spielen“ auf `Scripts\Tools\Spiel-Starten.cmd` anlegen (Symbol: Ewigfels-Icon oder UnrealEditor.exe), einmal starten und wieder schließen.
-
-## Runde 4: Funkenstoß weniger grell, klarer, futuristischer (Nutzer: Blitz viel zu hell, Helligkeit wie im Genre-Vorbild)
-- [x] 8. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – in `Funkenstoss()` die 20 Textstellen nach Tabelle A ersetzen (jede kommt genau einmal vor; nur Zahlen ändern sich). – Prüfung: `git diff --stat` zeigt nur diese Datei, 20 geänderte Zeilen.
-- [x] 9. `Source/EwigfelsEditor/Private/EwigfelsFxMaterials.cpp` – weißer Kern schwächer: `lum * core * 0.6` ersetzen durch `lum * core * 0.3` und `lum * core * 0.7` ersetzen durch `lum * core * 0.35`. – Prüfung: `git diff` zeigt genau 2 geänderte Zeilen.
-- [x] 10. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu funkenstoss materialien`, Tests, Bildertest, kurz beschreiben (Helligkeit, Rune gut lesbar?).
-
-### Tabelle A (alter Text → neuer Text)
-| alt | neu |
-|---|---|
-| `S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f), 28.f)` | `S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f), 28.f)` |
-| `TEXT("Kern"), 12.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Kern"), 10.f, S::Hdr(TEXT("User.Color"), 18.f, 1.f)` |
-| `TEXT("Halo"), 50.f, S::Hdr(TEXT("User.GlowColor"), 6.f, 0.7f)` | `TEXT("Halo"), 40.f, S::Hdr(TEXT("User.GlowColor"), 3.f, 0.5f)` |
-| `Light(V, Halo, 6.f);` | `Light(V, Halo, 4.f);` |
-| `TEXT("Rune"), 32.f, S::Hdr(TEXT("User.GlowColor"), 10.f, 0.9f)` | `TEXT("Rune"), 40.f, S::Hdr(TEXT("User.GlowColor"), 8.f, 1.f)` |
-| `TEXT("Blitz"), 70.f, 0.08f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Blitz"), 40.f, 0.06f, S::Hdr(TEXT("User.Color"), 14.f, 1.f)` |
-| `Light(V, Blitz, 10.f);` | `Light(V, Blitz, 5.f);` |
-| `TEXT("Rune"), 70.f, 0.18f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` | `TEXT("Rune"), 80.f, 0.22f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)` |
-| `S::Hdr(TEXT("User.SparkColor"), 25.f, 1.f)), TEXT("Streak"));` | `S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)), TEXT("Streak"));` |
-| `TEXT("Saum"), 14, 34.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 18.f, 0.8f)` | `TEXT("Saum"), 14, 26.f, 0.16f, S::Hdr(TEXT("User.GlowColor"), 8.f, 0.6f)` |
-| `TEXT("Kern"), 20, 7.f, 0.16f, S::Hdr(TEXT("User.Color"), 90.f, 1.f)` | `TEXT("Kern"), 20, 5.f, 0.16f, S::Hdr(TEXT("User.Color"), 30.f, 1.f)` |
-| `TEXT("Aeste"), 12, 3.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 50.f, 1.f)` | `TEXT("Aeste"), 12, 2.f, 0.1f, S::Hdr(TEXT("User.SparkColor"), 20.f, 1.f)` |
-| `TEXT("Kopf"), 30.f, S::Hdr(TEXT("User.Color"), 40.f, 1.f)` | `TEXT("Kopf"), 20.f, S::Hdr(TEXT("User.Color"), 16.f, 1.f)` |
-| `TEXT("Spur"), 900.f, 14.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 20.f, 0.9f)` | `TEXT("Spur"), 900.f, 12.f, 0.14f, S::Hdr(TEXT("User.GlowColor"), 9.f, 0.8f)` |
-| `TEXT("Spurkern"), 900.f, 4.f, 0.1f, S::Hdr(TEXT("User.Color"), 60.f, 1.f)` | `TEXT("Spurkern"), 900.f, 3.f, 0.1f, S::Hdr(TEXT("User.Color"), 24.f, 1.f)` |
-| `TEXT("Blitz"), 240.f, 0.1f, S::Hdr(TEXT("User.Color"), 35.f, 1.f)` | `TEXT("Blitz"), 120.f, 0.08f, S::Hdr(TEXT("User.Color"), 12.f, 1.f)` |
-| `Light(V, Blitz, 6.f);` | `Light(V, Blitz, 4.f);` |
-| `TEXT("Ring"), 180.f, 0.25f, S::Hdr(TEXT("User.GlowColor"), 12.f, 1.f)` | `TEXT("Ring"), 200.f, 0.35f, S::Hdr(TEXT("User.GlowColor"), 9.f, 1.f)` |
-| `S::Hdr(TEXT("User.SparkColor"), 30.f, 1.f)), TEXT("Streak"));` | `S::Hdr(TEXT("User.SparkColor"), 16.f, 1.f)), TEXT("Streak"));` |
-| `TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 14.f, 1.f)` | `TEXT("Glut"), 30, 20.f, S::Hdr(TEXT("User.SparkColor"), 8.f, 1.f)` |
-
-## Alle übrigen Weisen im neuen Look (Nutzer 03.12.: „Bearbeite jetzt die anderen Zaubersprüche auch so“)
-Baukasten in `EwigfelsSpellFxNeu.cpp` (FLook/KitBuild) ist fertig (🧠). Die lokale KI trägt nur noch Zeilen und Daten ein.
-
-- [x] 11. `Source/EwigfelsEditor/Private/EwigfelsSpellFxNeu.cpp` – im Array `const FLook Looks[] = {` die eine vorhandene Zeile `{ TEXT("glutweise"), EKind::Projectile, 0, 100.f },` durch genau diese 31 Zeilen ersetzen (das Komma hinter jeder Zeile, auch der letzten, ist richtig):
-```
-		{ TEXT("glockenschild"), EKind::Shield, 3, 100.f },
-		{ TEXT("reinklang_konter"), EKind::Projectile, 3, 100.f },
-		{ TEXT("hammerton"), EKind::Cone, 1, 650.f },
-		{ TEXT("glutweise"), EKind::Projectile, 0, 100.f },
-		{ TEXT("frostweise"), EKind::Projectile, 2, 100.f },
-		{ TEXT("paukenschlag"), EKind::Area, 1, 520.f },
-		{ TEXT("haltelied"), EKind::Projectile, 2, 100.f },
-		{ TEXT("ziehklang"), EKind::Beam, 1, 100.f },
-		{ TEXT("sturmweise"), EKind::Beam, 0, 100.f },
-		{ TEXT("splitterchor"), EKind::Cone, 0, 900.f },
-		{ TEXT("bassbrecher"), EKind::Area, 1, 480.f },
-		{ TEXT("wirbelschlag"), EKind::Area, 1, 420.f },
-		{ TEXT("wiegenlied"), EKind::Cone, 2, 1100.f },
-		{ TEXT("atemwende"), EKind::Self, 3, 100.f },
-		{ TEXT("windstoss"), EKind::Cone, 1, 1200.f },
-		{ TEXT("flutweise"), EKind::Cone, 1, 1000.f },
-		{ TEXT("hagelchor"), EKind::Projectile, 0, 100.f },
-		{ TEXT("donnerkeil"), EKind::Projectile, 0, 100.f },
-		{ TEXT("wirbelflut"), EKind::Area, 1, 800.f },
-		{ TEXT("felsfaust"), EKind::Projectile, 0, 100.f },
-		{ TEXT("glutpeitsche"), EKind::Beam, 0, 100.f },
-		{ TEXT("prellschlag"), EKind::Projectile, 1, 100.f },
-		{ TEXT("pfeilnote"), EKind::Projectile, 0, 100.f },
-		{ TEXT("trommelfeuer"), EKind::Projectile, 0, 100.f },
-		{ TEXT("stosskadenz"), EKind::Cone, 1, 260.f },
-		{ TEXT("spiegelklang"), EKind::Self, 3, 100.f },
-		{ TEXT("gegenklang"), EKind::Projectile, 2, 100.f },
-		{ TEXT("stillpunkt"), EKind::Area, 2, 400.f },
-		{ TEXT("reifpfad"), EKind::Self, 2, 100.f },
-		{ TEXT("funkenregen"), EKind::Ground, 0, 350.f },
-		{ TEXT("erdweise"), EKind::Ground, 1, 180.f },
-```
-  – Prüfung: `git diff --stat` nur diese Datei; im Array stehen 31 Zeilen.
-
-- [x] 12. `Content/Data/Spells/Grundweisen.json` – bei jeder der 5 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-  - **glockenschild** (Schutz):
-```json
-"vfx": {
-    "color": "#D6EDFF",
-    "glow_color": "#146BFF",
-    "spark_color": "#73B8FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_glockenschild.NS_glockenschild",
-    "impact_niagara": "/Game/VFX/Neu/NS_glockenschild_Impact.NS_glockenschild_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_glockenschild_Charge.NS_glockenschild_Charge"
-  }
-```
-  - **reinklang_konter** (Schutz):
-```json
-"vfx": {
-    "color": "#D6EDFF",
-    "glow_color": "#146BFF",
-    "spark_color": "#73B8FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_reinklang_konter.NS_reinklang_konter",
-    "impact_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Impact.NS_reinklang_konter_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Charge.NS_reinklang_konter_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Release.NS_reinklang_konter_Release"
-  }
-```
-  - **hammerton** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_hammerton.NS_hammerton",
-    "impact_niagara": "/Game/VFX/Neu/NS_hammerton_Impact.NS_hammerton_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_hammerton_Charge.NS_hammerton_Charge"
-  }
-```
-  - **glutweise** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_glutweise.NS_glutweise",
-    "impact_niagara": "/Game/VFX/Neu/NS_glutweise_Impact.NS_glutweise_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_glutweise_Charge.NS_glutweise_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_glutweise_Release.NS_glutweise_Release",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-  - **frostweise** (Kontrolle):
-```json
-"vfx": {
-    "color": "#FFF5C7",
-    "glow_color": "#FFB80F",
-    "spark_color": "#FFE066",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_frostweise.NS_frostweise",
-    "impact_niagara": "/Game/VFX/Neu/NS_frostweise_Impact.NS_frostweise_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_frostweise_Charge.NS_frostweise_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_frostweise_Release.NS_frostweise_Release"
-  }
-```
-- [x] 13. `Content/Data/Spells/Kampfweisen.json` – bei jeder der 4 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-  - **paukenschlag** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_paukenschlag.NS_paukenschlag",
-    "impact_niagara": "/Game/VFX/Neu/NS_paukenschlag_Impact.NS_paukenschlag_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_paukenschlag_Charge.NS_paukenschlag_Charge"
-  }
-```
-  - **haltelied** (Kontrolle):
-```json
-"vfx": {
-    "color": "#FFF5C7",
-    "glow_color": "#FFB80F",
-    "spark_color": "#FFE066",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_haltelied.NS_haltelied",
-    "impact_niagara": "/Game/VFX/Neu/NS_haltelied_Impact.NS_haltelied_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_haltelied_Charge.NS_haltelied_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_haltelied_Release.NS_haltelied_Release"
-  }
-```
-  - **ziehklang** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "duration": 0.25,
-    "beam_style": "tether",
-    "niagara": "/Game/VFX/Neu/NS_ziehklang.NS_ziehklang",
-    "impact_niagara": "/Game/VFX/Neu/NS_ziehklang_Impact.NS_ziehklang_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_ziehklang_Charge.NS_ziehklang_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_ziehklang_Release.NS_ziehklang_Release",
-    "tracer_niagara": "/Game/VFX/Neu/NS_ziehklang_Tracer.NS_ziehklang_Tracer"
-  }
-```
-  - **sturmweise** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "duration": 0.25,
-    "niagara": "/Game/VFX/Neu/NS_sturmweise.NS_sturmweise",
-    "impact_niagara": "/Game/VFX/Neu/NS_sturmweise_Impact.NS_sturmweise_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_sturmweise_Charge.NS_sturmweise_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_sturmweise_Release.NS_sturmweise_Release",
-    "tracer_niagara": "/Game/VFX/Neu/NS_sturmweise_Tracer.NS_sturmweise_Tracer",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-- [x] 14. `Content/Data/Spells/Kampfweisen2.json` – bei jeder der 12 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-  - **splitterchor** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_splitterchor.NS_splitterchor",
-    "impact_niagara": "/Game/VFX/Neu/NS_splitterchor_Impact.NS_splitterchor_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_splitterchor_Charge.NS_splitterchor_Charge"
-  }
-```
-  - **bassbrecher** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_bassbrecher.NS_bassbrecher",
-    "impact_niagara": "/Game/VFX/Neu/NS_bassbrecher_Impact.NS_bassbrecher_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_bassbrecher_Charge.NS_bassbrecher_Charge"
-  }
-```
-  - **wirbelschlag** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_wirbelschlag.NS_wirbelschlag",
-    "impact_niagara": "/Game/VFX/Neu/NS_wirbelschlag_Impact.NS_wirbelschlag_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_wirbelschlag_Charge.NS_wirbelschlag_Charge"
-  }
-```
-  - **wiegenlied** (Kontrolle):
-```json
-"vfx": {
-    "color": "#FFF5C7",
-    "glow_color": "#FFB80F",
-    "spark_color": "#FFE066",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_wiegenlied.NS_wiegenlied",
-    "impact_niagara": "/Game/VFX/Neu/NS_wiegenlied_Impact.NS_wiegenlied_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_wiegenlied_Charge.NS_wiegenlied_Charge"
-  }
-```
-  - **atemwende** (Schutz):
-```json
-"vfx": {
-    "color": "#D6EDFF",
-    "glow_color": "#146BFF",
-    "spark_color": "#73B8FF",
-    "scale": 1.0,
-    "duration": 1.5,
-    "niagara": "/Game/VFX/Neu/NS_atemwende.NS_atemwende",
-    "impact_niagara": "/Game/VFX/Neu/NS_atemwende_Impact.NS_atemwende_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_atemwende_Charge.NS_atemwende_Charge"
-  }
-```
-  - **windstoss** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_windstoss.NS_windstoss",
-    "impact_niagara": "/Game/VFX/Neu/NS_windstoss_Impact.NS_windstoss_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_windstoss_Charge.NS_windstoss_Charge"
-  }
-```
-  - **flutweise** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_flutweise.NS_flutweise",
-    "impact_niagara": "/Game/VFX/Neu/NS_flutweise_Impact.NS_flutweise_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_flutweise_Charge.NS_flutweise_Charge"
-  }
-```
-  - **hagelchor** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_hagelchor.NS_hagelchor",
-    "impact_niagara": "/Game/VFX/Neu/NS_hagelchor_Impact.NS_hagelchor_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_hagelchor_Charge.NS_hagelchor_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_hagelchor_Release.NS_hagelchor_Release",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-  - **donnerkeil** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_donnerkeil.NS_donnerkeil",
-    "impact_niagara": "/Game/VFX/Neu/NS_donnerkeil_Impact.NS_donnerkeil_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_donnerkeil_Charge.NS_donnerkeil_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_donnerkeil_Release.NS_donnerkeil_Release",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-  - **wirbelflut** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_wirbelflut.NS_wirbelflut",
-    "impact_niagara": "/Game/VFX/Neu/NS_wirbelflut_Impact.NS_wirbelflut_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_wirbelflut_Charge.NS_wirbelflut_Charge"
-  }
-```
-  - **felsfaust** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_felsfaust.NS_felsfaust",
-    "impact_niagara": "/Game/VFX/Neu/NS_felsfaust_Impact.NS_felsfaust_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_felsfaust_Charge.NS_felsfaust_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_felsfaust_Release.NS_felsfaust_Release",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-  - **glutpeitsche** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "duration": 0.25,
-    "beam_style": "tether",
-    "niagara": "/Game/VFX/Neu/NS_glutpeitsche.NS_glutpeitsche",
-    "impact_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Impact.NS_glutpeitsche_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Charge.NS_glutpeitsche_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Release.NS_glutpeitsche_Release",
-    "tracer_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Tracer.NS_glutpeitsche_Tracer",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-- [x] 15. `Content/Data/Spells/Kampfweisen3.json` – bei jeder der 10 Weisen unten das komplette `"vfx": { … }`-Objekt (vom `"vfx": {` bis zur zugehörigen `}`) durch das hier angegebene ersetzen. Gibt es kein `vfx`-Objekt, dieses direkt vor `"anim"` einfügen. Nichts anderes ändern. – Prüfung: `python Scripts/Tools/validate_combat.py` 0 Fehler.
-  - **prellschlag** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_prellschlag.NS_prellschlag",
-    "impact_niagara": "/Game/VFX/Neu/NS_prellschlag_Impact.NS_prellschlag_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_prellschlag_Charge.NS_prellschlag_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_prellschlag_Release.NS_prellschlag_Release"
-  }
-```
-  - **pfeilnote** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_pfeilnote.NS_pfeilnote",
-    "impact_niagara": "/Game/VFX/Neu/NS_pfeilnote_Impact.NS_pfeilnote_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_pfeilnote_Charge.NS_pfeilnote_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_pfeilnote_Release.NS_pfeilnote_Release",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-  - **trommelfeuer** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 0.7,
-    "niagara": "/Game/VFX/Neu/NS_trommelfeuer.NS_trommelfeuer",
-    "impact_niagara": "/Game/VFX/Neu/NS_trommelfeuer_Impact.NS_trommelfeuer_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_trommelfeuer_Charge.NS_trommelfeuer_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_trommelfeuer_Release.NS_trommelfeuer_Release",
-    "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
-    "decal_size": 45
-  }
-```
-  - **stosskadenz** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_stosskadenz.NS_stosskadenz",
-    "impact_niagara": "/Game/VFX/Neu/NS_stosskadenz_Impact.NS_stosskadenz_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_stosskadenz_Charge.NS_stosskadenz_Charge"
-  }
-```
-  - **spiegelklang** (Schutz):
-```json
-"vfx": {
-    "color": "#D6EDFF",
-    "glow_color": "#146BFF",
-    "spark_color": "#73B8FF",
-    "scale": 1.0,
-    "duration": 2.0,
-    "niagara": "/Game/VFX/Neu/NS_spiegelklang.NS_spiegelklang",
-    "impact_niagara": "/Game/VFX/Neu/NS_spiegelklang_Impact.NS_spiegelklang_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_spiegelklang_Charge.NS_spiegelklang_Charge"
-  }
-```
-  - **gegenklang** (Kontrolle):
-```json
-"vfx": {
-    "color": "#FFF5C7",
-    "glow_color": "#FFB80F",
-    "spark_color": "#FFE066",
-    "scale": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_gegenklang.NS_gegenklang",
-    "impact_niagara": "/Game/VFX/Neu/NS_gegenklang_Impact.NS_gegenklang_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_gegenklang_Charge.NS_gegenklang_Charge",
-    "release_niagara": "/Game/VFX/Neu/NS_gegenklang_Release.NS_gegenklang_Release"
-  }
-```
-  - **stillpunkt** (Kontrolle):
-```json
-"vfx": {
-    "color": "#FFF5C7",
-    "glow_color": "#FFB80F",
-    "spark_color": "#FFE066",
-    "scale": 1.0,
-    "duration": 3.0,
-    "niagara": "/Game/VFX/Neu/NS_stillpunkt.NS_stillpunkt",
-    "impact_niagara": "/Game/VFX/Neu/NS_stillpunkt_Impact.NS_stillpunkt_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_stillpunkt_Charge.NS_stillpunkt_Charge"
-  }
-```
-  - **reifpfad** (Kontrolle):
-```json
-"vfx": {
-    "color": "#FFF5C7",
-    "glow_color": "#FFB80F",
-    "spark_color": "#FFE066",
-    "scale": 1.0,
-    "duration": 3.0,
-    "niagara": "/Game/VFX/Neu/NS_reifpfad.NS_reifpfad",
-    "impact_niagara": "/Game/VFX/Neu/NS_reifpfad_Impact.NS_reifpfad_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_reifpfad_Charge.NS_reifpfad_Charge"
-  }
-```
-  - **funkenregen** (Schaden):
-```json
-"vfx": {
-    "color": "#FFD19A",
-    "glow_color": "#FF4209",
-    "spark_color": "#FF8C26",
-    "scale": 1.0,
-    "duration": 2.6,
-    "niagara": "/Game/VFX/Neu/NS_funkenregen.NS_funkenregen",
-    "impact_niagara": "/Game/VFX/Neu/NS_funkenregen_Impact.NS_funkenregen_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_funkenregen_Charge.NS_funkenregen_Charge"
-  }
-```
-  - **erdweise** (Kraft):
-```json
-"vfx": {
-    "color": "#EBD6FF",
-    "glow_color": "#731AFF",
-    "spark_color": "#BF80FF",
-    "scale": 1.0,
-    "duration": 1.0,
-    "niagara": "/Game/VFX/Neu/NS_erdweise.NS_erdweise",
-    "impact_niagara": "/Game/VFX/Neu/NS_erdweise_Impact.NS_erdweise_Impact",
-    "charge_niagara": "/Game/VFX/Neu/NS_erdweise_Charge.NS_erdweise_Charge"
-  }
-```
-- [x] 16. 🧠 Claude (Remote Control) – bauen, `Ewigfels.FX.Neu` (ohne id = alle), Tests, Bildertest für 4 Stichproben (glutweise, hammerton, paukenschlag, atemwende), kurz beschreiben.
-
-### Fallen
-- Pfade exakt kopieren, Zahlen ohne Anführungszeichen, JSON gültig halten (Komma nach dem vfx-Objekt, wenn danach noch ein Feld kommt).
-- `beam_style` nur dort, wo er in der Vorgabe steht.
+Alle Schritte abgehakt, `validate_data.py`, `validate_combat.py`, `validate_spells.py` 0 Fehler, und `runen_umbau.py --rest` zeigt nur noch normale Welt-Musik.

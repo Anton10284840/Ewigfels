@@ -1,11 +1,11 @@
 # M210 – Anhörung bei Großinquisitor Halmar Dräger. Dialog-Rätsel: Wahrheit sagen, ohne zu verraten.
-# Die Stimmglocke klingt sauer bei Lügen (Lüge = Draeger_Alarm). Aurelia lässt den Handschuh fallen, wenn es klingt (D_M210_Aurelia).
+# Die Lichtkrone klingt sauer bei Lügen (Lüge = Draeger_Alarm). Aurelia lässt den Handschuh fallen, wenn es klingt (D_M210_Aurelia).
 ===
 [set SpeakerName.Draeger "Großinquisitor Dräger"]
 ===
 [event camera `wide`]
 [event emotion `neutral`]
-Draeger: Setzen Sie sich. Die Glocke über Ihnen ist eine Stimmglocke. Sie mag keine Lügen. Ich auch nicht. Wir haben viel gemeinsam.
+Draeger: Setzen Sie sich. Die Glocke über Ihnen ist eine Lichtkrone. Sie mag keine Lügen. Ich auch nicht. Wir haben viel gemeinsam.
 Draeger: Waren Sie während der Wintersperre in den Glastiefen?
   * Ich war dort, wo meine Freunde mich gebraucht haben.
     Draeger: Eine schöne Antwort. Und eine wahre, sagt die Glocke. Leider keine nützliche.

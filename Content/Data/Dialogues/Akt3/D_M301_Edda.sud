@@ -9,7 +9,7 @@ Edda: Hier. Genau hier stand ich. In jener Nacht.
 [event emotion `neutral`]
 Edda: Sie haben mir einmal die Wahrheit gesagt, als es Sie viel gekostet hat. Jetzt bin ich dran.
 Edda: Ich habe das Experiment geleitet. Nicht beobachtet. Geleitet. Kanzler Ruprecht hat es befohlen, und ich habe Ja gesagt, weil ich neugierig war.
-Edda: Wir wollten wissen, ob man den Urton bändigen kann. In Glocken. Diese Glocken.
+Edda: Wir wollten wissen, ob man die Ur-Rune bändigen kann. In Glocken. Diese Glocken.
 [event emotion `sad`]
 Edda: Er ließ sich nicht bändigen. Die Stadt wurde still. Erst die Farben, dann die Stimmen, dann alles.
 Edda: In einer Werkstatt am Markt hat ein Kind geweint. Das Einzige, was noch Ton hatte. Ich habe es aufgehoben und bin gelaufen. Bis Kesselbrunn. Zu Ambros.
@@ -27,7 +27,7 @@ Edda: Ich habe Sie nicht gerettet. Ich habe Sie übrig gelassen.
 [else]
 [event camera `close`]
 [event emotion `neutral`]
-Edda: Es gab ein Experiment. Das Kollegium wollte den Urton in Glocken fassen. Es ging schief. Die Stadt ...
+Edda: Es gab ein Experiment. Das Kollegium wollte die Ur-Rune in Glocken fassen. Es ging schief. Die Stadt ...
   * Ich habe einen Brief. Von T. V. Er schreibt, Sie haben es geleitet.
     [event emotion `angry`]
     Edda: Vaal schreibt Ihnen Briefe. Natürlich tut er das.

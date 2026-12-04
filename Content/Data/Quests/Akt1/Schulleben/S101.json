@@ -14,14 +14,14 @@
     "en": "The First Letter"
   },
   "summary": {
-    "de": "Ein Notenfalter hat sich in der Großen Halle verflogen und will sich nicht fangen lassen. Er trägt einen Brief für dich.",
+    "de": "Ein Glimmfalter hat sich in der Großen Halle verflogen und will sich nicht fangen lassen. Er trägt einen Brief für dich.",
     "en": "A paper moth has got lost in the Great Hall and refuses to be caught. It carries a letter for you."
   },
   "stages": [
     {
       "id": "s1_jagen",
       "text": {
-        "de": "Fang den Notenfalter mit Lio, ohne den Speisefluss umzuwerfen.",
+        "de": "Fang den Glimmfalter mit Lio, ohne den Speisefluss umzuwerfen.",
         "en": "Catch the paper moth with Lio without upsetting the floating dinner."
       },
       "objectives": [
@@ -31,7 +31,7 @@
           "target": "Notenfalter_Verflogen",
           "marker": "Grosse_Halle",
           "text": {
-            "de": "Fang den Notenfalter (er fliegt zum Licht)",
+            "de": "Fang den Glimmfalter (er fliegt zum Licht)",
             "en": "Catch the paper moth (it flies towards light)"
           }
         },
@@ -65,7 +65,7 @@
           "target": "Notenfalter_Senden",
           "marker": "Turmzimmer_Schreibtisch",
           "text": {
-            "de": "Schick einen Notenfalter zurück nach Kesselbrunn",
+            "de": "Schick einen Glimmfalter zurück nach Kesselbrunn",
             "en": "Send a paper moth back to Kesselbrunn"
           }
         }

@@ -14,14 +14,14 @@
     "en": "The Founders' Room"
   },
   "summary": {
-    "de": "Hinter der Stimmglocke soll ein Raum liegen, den seit 400 Jahren niemand betreten hat. Er öffnet sich nur auf alle vier Turmmelodien.",
+    "de": "Hinter der Lichtkrone soll ein Raum liegen, den seit 400 Jahren niemand betreten hat. Er öffnet sich nur auf alle vier Turmlichter.",
     "en": "Behind the Tuning Bell there is said to be a room nobody has entered in 400 years. It only opens to all four tower melodies."
   },
   "stages": [
     {
       "id": "s1_glocke",
       "text": {
-        "de": "Summe alle vier Turmmelodien hintereinander an der Stimmglocke.",
+        "de": "Summe alle vier Turmlichter hintereinander an der Lichtkrone.",
         "en": "Hum all four tower melodies in a row at the Tuning Bell."
       },
       "objectives": [
@@ -31,7 +31,7 @@
           "target": "Gruenderzimmer_Melodien",
           "marker": "Stimmglocke",
           "text": {
-            "de": "Summe die vier Turmmelodien",
+            "de": "Summe die vier Turmlichter",
             "en": "Hum the four tower melodies"
           }
         }
@@ -45,7 +45,7 @@
     {
       "id": "s2_zimmer",
       "text": {
-        "de": "Das Gründerzimmer. Ein Nachklang der Gründer spricht von einem Ton unter allen Tönen.",
+        "de": "Das Gründerzimmer. Ein Lichtspur der Gründer spricht von einem Ton unter allen Tönen.",
         "en": "The Founders' Room. An afterecho of the founders speaks of a note beneath all notes."
       },
       "objectives": [
@@ -55,7 +55,7 @@
           "target": "Gruender_Nachklang",
           "marker": "Gruenderzimmer",
           "text": {
-            "de": "Hör dem Gründer-Nachklang zu",
+            "de": "Hör dem Gründer-Lichtspur zu",
             "en": "Listen to the founders' afterecho"
           }
         }

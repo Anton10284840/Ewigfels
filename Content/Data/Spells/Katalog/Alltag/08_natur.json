@@ -1,5 +1,5 @@
 {
- "_kommentar": "Alltagsweisen, Heft 'natur' (15 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "_kommentar": "Alltagssiegel, Heft 'natur' (15 Siegel). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagssiegel aus dem Baukasten: 1 Grundrune (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "A226",

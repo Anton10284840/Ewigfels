@@ -10,7 +10,7 @@
     "quest:M109"
   ],
   "title": {
-    "de": "Die Stimmprobe",
+    "de": "Die Siegelprobe",
     "en": "The Tuning Exam"
   },
   "summary": {
@@ -21,7 +21,7 @@
     {
       "id": "s1_pruefungen",
       "text": {
-        "de": "Leg die Stimmprobe in allen acht Fächern ab.",
+        "de": "Leg die Siegelprobe in allen acht Fächern ab.",
         "en": "Take the tuning exam in all eight subjects."
       },
       "objectives": [

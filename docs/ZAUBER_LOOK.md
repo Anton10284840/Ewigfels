@@ -2,9 +2,9 @@
 
 Ziel: Zauber auf Spitzenniveau – leuchtend, mit Wucht, leicht futuristisch (Hex-Runen, holografisch). Keine fremden Texturen:
 Materialien `M_EwFx_*` rechnen ihre Formen im Shader (`Source/EwigfelsEditor/Private/EwigfelsFxMaterials.cpp`),
-Systeme in `/Game/VFX/Neu` (`EwigfelsSpellFxNeu.cpp`). Erste Weise: **funkenstoss**. Kein Musik-/Noten-Look.
+Systeme in `/Game/VFX/Neu` (`EwigfelsSpellFxNeu.cpp`). Erste Siegel: **funkenstoss**. Kein Musik-/Noten-Look.
 
-## Fünf Phasen je Weise
+## Fünf Phasen je Siegel
 | Phase | Asset / Code | Inhalt |
 |---|---|---|
 | Laden | `NS_<id>_Charge`, `vfx.charge_niagara` → `EwigfelsSpellVisuals::PlayCharge` | an `index_03_r` (Snap to Target): Energie zieht sich zusammen, flackernder Kern, Hex-Rune, Punktlicht |

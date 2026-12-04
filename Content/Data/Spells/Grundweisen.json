@@ -1,5 +1,5 @@
 {
-  "_doc": "Grund-Weisen (GDD §4.2) + Belegung der Testarena (LMB, RMB, Tasten 1–7). Weitere Kampfweisen: Kampfweisen.json. Format: docs/SPELL_FORMAT.md. Grundtöne/Farben: STORY_BIBLE §3.2.",
+  "_doc": "Grund-Siegel (GDD §4.2) + Belegung der Testarena (LMB, RMB, Tasten 1–7). Weitere Kampfsiegel: Kampfweisen.json. Format: docs/SPELL_FORMAT.md. Grundrunen/Farben: STORY_BIBLE §3.2.",
   "spells": [
     {
       "id": "funkenstoss",
@@ -8,7 +8,7 @@
         "de": "Funkenstoß",
         "en": "Spark Burst"
       },
-      "incantation": "Scintivox",
+      "incantation": "Scintilux",
       "school": "Schlag",
       "chord": [
         "Glut",
@@ -81,10 +81,10 @@
       "id": "glockenschild",
       "catalog_id": "K13",
       "name": {
-        "de": "Glockenschild",
+        "de": "Runenschild",
         "en": "Bell Ward"
       },
-      "incantation": "Campanimur",
+      "incantation": "Signimurus",
       "school": "Schutz",
       "chord": [
         "Hall",
@@ -129,19 +129,19 @@
         "gesture": "stiff"
       },
       "description": {
-        "de": "Block. Perfektes Timing = Reinklang (Konter + Atem zurück).",
+        "de": "Block. Perfektes Timing = Reinschein (Konter + Atem zurück).",
         "en": "Block. Perfect timing yields Pure Chime (counter restore breath)."
       }
     },
     {
       "id": "reinklang_konter",
       "catalog_id": "K13",
-      "_doc": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise.",
+      "_doc": "Konter nach gelungener Parade von K13 Runenschild, kein eigenes Siegel.",
       "name": {
-        "de": "Reinklang",
+        "de": "Reinschein",
         "en": "Pure Chime"
       },
-      "incantation": "Purisonus",
+      "incantation": "Purilux",
       "school": "Schutz",
       "chord": [
         "Hall",
@@ -184,7 +184,7 @@
         "release_niagara": "/Game/VFX/Neu/NS_reinklang_konter_Release.NS_reinklang_konter_Release"
       },
       "description": {
-        "de": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise.",
+        "de": "Konter nach gelungener Parade von K13 Runenschild, kein eigenes Siegel.",
         "en": "Counter after successful parry with Bell Ward; not a standalone spell."
       }
     },
@@ -192,10 +192,10 @@
       "id": "hammerton",
       "catalog_id": "K02",
       "name": {
-        "de": "Hammerton",
+        "de": "Hammerglanz",
         "en": "Hammer Tone"
       },
-      "incantation": "Malletonus",
+      "incantation": "Malleofulgor",
       "school": "Schlag",
       "chord": [
         "Grund",
@@ -258,10 +258,10 @@
       "id": "glutweise",
       "catalog_id": "K25",
       "name": {
-        "de": "Glutweise",
+        "de": "Glutsiegel",
         "en": "Ember Air"
       },
-      "incantation": "Ardesonus",
+      "incantation": "Ardesignum",
       "school": "Elementar",
       "chord": [
         "Glut",
@@ -325,10 +325,10 @@
       "id": "frostweise",
       "catalog_id": "K26",
       "name": {
-        "de": "Frostweise",
+        "de": "Frostsiegel",
         "en": "Frost Air"
       },
-      "incantation": "Gelucantus",
+      "incantation": "Gelusignum",
       "school": "Elementar",
       "chord": [
         "Firn",
@@ -375,9 +375,9 @@
         "montage": "/Game/Animations/Magic/AM_Magic_Frostweise",
         "gesture": "stiff"
       },
-      "_doc": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerton oder Funkenstoß = Zerspringen.",
+      "_doc": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerglanz oder Funkenstoß = Zerspringen.",
       "description": {
-        "de": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerton oder Funkenstoß = Zerspringen.",
+        "de": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerglanz oder Funkenstoß = Zerspringen.",
         "en": "Ice lance freezes target for 2.5 s. Afterward Hammer or Spark Blast explodes it."
       }
     }

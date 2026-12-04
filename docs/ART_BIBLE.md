@@ -16,7 +16,7 @@ Moodboard-Prompts: `Scripts/ComfyUI/prompts/moodboards.json` · Ablauf: [`Script
 2. **Luft ist sichtbar.** Fast immer etwas Nebel/Dunst, Staub im Licht, Lichtstrahlen. Tiefe entsteht durch Atmosphäre.
 3. **Oberflächen haben Geschichte.** Nichts ist neu: Moos in Fugen, Wachsflecken, abgegriffenes Holz, Ruß über Fackeln, Wasserlaufspuren.
 4. **Magie ist die hellste Farbe im Bild.** Umgebung bleibt eher entsättigt und dunkel, Magie darf strahlen. So „teuer“ wirkt sie.
-5. **Klang wird sichtbar.** Magie hat Wellen, Ringe, schwingende Partikel, Verzerrung wie Hitzeflimmern im Takt (Leitmotiv Resonanz).
+5. **Klang wird sichtbar.** Magie hat Wellen, Ringe, schwingende Partikel, Verzerrung wie Hitzeflimmern im Takt (Leitmotiv Runenlicht).
 
 ### 1.2 Was wir nicht machen
 
@@ -38,11 +38,11 @@ Primär = dominante Flächenfarbe, Sekundär = zweite Fläche, Akzent = kleine H
 | 8 | Kaelschlucht | Sandstein-Rot `#B5603A` | Staubbeige `#D9BE95` | Kael-Gold `#E2B23C` | 4500, sehr hart | klar, Sandsturm | uralt, sengend |
 | 9 | Treibende Inseln | Himmelblau `#8DB7E0` | Wolkenweiß `#F3F1EA` | Morgenrosa `#F2A28C` | 5800, weich | klar, Wolkenmeer, Gewitter | schwerelos, frei |
 | 10 | Aurenburg | Marmorweiß `#E7E2D8` | Kollegiumsblau `#24406B` | Blattgold `#C9A227` | 5400 | klar, bewölkt, Regen | prächtig, kalt, drückend |
-| 10b | Der Nachhall | Aschgrau `#7A7A7E` | Negativ-Violett `#B8A7D9` | Urton-Weiß `#F4F0FF` | Licht von **unten**, 9000 | „Trümmerwind“ | entrückt, falsch |
+| 10b | Das Nachbild | Aschgrau `#7A7A7E` | Negativ-Violett `#B8A7D9` | Ur-Rune-Weiß `#F4F0FF` | Licht von **unten**, 9000 | „Trümmerwind“ | entrückt, falsch |
 
 ### 2.1 Dorf-Looks: fröhlich gegen gruselig
 
-| | Fröhliche Dörfer | Gruseldörfer (Missklinger) |
+| | Fröhliche Dörfer | Gruseldörfer (Runenbrecher) |
 |---|---|---|
 | Farbe | gesättigter als die Region (+15 %), bunte Fensterläden, Wimpelketten, Blumenkästen | entsättigt (−40 %), Schwarz-Violett `#2A1F33`, kränkliches Grün `#9BB06A`, einzelne rote Akzente |
 | Licht | warm 2700–3500 K, viele Laternen, Lichterketten bei Festen | kalt, wenig Licht, Kerzen nur hinter Fenstern, Lichtquellen flackern unregelmäßig |
@@ -98,8 +98,8 @@ Weitere Festlegungen (Umsetzung Phase 4, Benchmark-Szene):
 | `M_Master_Foliage` | gleich | Two-Sided Foliage/Subsurface, Wind über **Pivot Painter 2** oder einfache WPO, Farbvariation pro Instanz | `WindStrength`, `SeasonTint`, `SSSColor` |
 | `M_Master_Water` | gleich | Water-Plugin-basiert: Refraktion, Schaum an Ufern (Distance Field), Kaustiken (Light Function an Unterwasser-Szenen) | `DeepColor`, `Clarity`, `FoamAmount` |
 | `M_Master_Glass` | gleich | Translucent mit Lumen-Reflexionen, Schmutzmaske, Buntglas-Variante (Farbe färbt volumetrisches Licht über Light Function) | `Tint`, `Dirt`, `IsStained` |
-| `M_Master_Magic` | `Content/VFX/Materials/` | Emissiv, Fresnel, Distortion (Refraction), Dissolve mit Rand-Glühen, Panner-Rauschen; **Grundton-Farbe** als Parameter | `ToneColor`, `PulseRate`, `DissolveAmount` |
-| `M_Master_Nachhall` | gleich | Post-Process-Material für das Schattenreich: Entsättigung, invertierte Helligkeit in Schatten, Kanten-Flimmern | `Intensity` (0–1, auch für Nachhall-Belastung des Spielers) |
+| `M_Master_Magic` | `Content/VFX/Materials/` | Emissiv, Fresnel, Distortion (Refraction), Dissolve mit Rand-Glühen, Panner-Rauschen; **Grundrune-Farbe** als Parameter | `ToneColor`, `PulseRate`, `DissolveAmount` |
+| `M_Master_Nachhall` | gleich | Post-Process-Material für das Schattenreich: Entsättigung, invertierte Helligkeit in Schatten, Kanten-Flimmern | `Intensity` (0–1, auch für Nachbild-Belastung des Spielers) |
 
 ### 4.2 Wetter über Material Parameter Collection
 
@@ -139,20 +139,20 @@ Pro Shot im Sequencer: **Key** (motiviert durch Szene, z. B. Kerze), **Fill** (�
 
 ### 6.1 Zauber
 
-Jede Weise hat vier Teile: **Cast** (an den Fingerspitzen: kleine Lichtfäden pro Finger, Ringe glimmen mit), **Projektil/Strahl**, **Impact**, **Nachglühen** (Decal + Restpartikel 2–4 s). Farbe = Grundtöne der Weise (STORY_BIBLE §3.2). Gemeinsames Leitmotiv: **Resonanzringe** (konzentrische Schallwellen-Ringe aus Distortion-Partikeln) beim Cast.
+Jedes Siegel hat vier Teile: **Cast** (an den Fingerspitzen: kleine Lichtfäden pro Finger, Ringe glimmen mit), **Projektil/Strahl**, **Impact**, **Nachglühen** (Decal + Restpartikel 2–4 s). Farbe = Grundrunen der Siegel (STORY_BIBLE §3.2). Gemeinsames Leitmotiv: **Runenlichtringe** (konzentrische Schallwellen-Ringe aus Distortion-Partikeln) beim Cast.
 
 | Schule | Visuelle Signatur |
 |---|---|
 | Grundgeste | Licht sammelt sich an den Fingerspitzen (10 kleine Emitter an `fx_tip_*`), Lichtfäden zwischen den Fingern beim Greifen, Ringe glimmen in Quarzfarbe |
-| Schlagweisen | scharfe Splitter, Schockwellen-Distortion, Funken |
-| Schutzweisen | Glockenform, Hexagon-Muster aus Schallwellen, silberweiß |
+| Schlagsiegel | scharfe Splitter, Schockwellen-Distortion, Funken |
+| Schutzsiegel | Glockenform, Hexagon-Muster aus Schallwellen, silberweiß |
 | Elementar | echte Elemente (Feuer, Eis, Blitz, Wasser, Stein) mit Klang-Ringen verwoben |
-| Wandelweisen | grüne/goldene Ranken-Linien, Partikel, die Formen nachzeichnen |
-| Urweisen | **Negativ:** Farbe wird aus der Umgebung gesaugt (lokales Post-Process-Volume), schwarze Kerne mit weißem Rand, Ton fällt weg |
+| Wandelsiegel | grüne/goldene Ranken-Linien, Partikel, die Formen nachzeichnen |
+| Ursiegel | **Negativ:** Farbe wird aus der Umgebung gesaugt (lokales Post-Process-Volume), schwarze Kerne mit weißem Rand, Ton fällt weg |
 
 ### 6.2 Umgebung
 
-Glühwürmchen, Glimmermotten, Staub im Licht, Blätter im Wind (Wind aus MPC), Regen mit Splashes (Depth-Buffer-Kollision), Schneeflocken, Funken (Schmiede, Fackeln), schwebende Kerzen (Große Halle), magische Partikel entlang der **Adern** (Ley-Linien, Spline-gesteuert), Sandschleier (Kaelschlucht), Gischt (Tiedmar), Nachhall-Trümmerstaub.
+Glühwürmchen, Glimmermotten, Staub im Licht, Blätter im Wind (Wind aus MPC), Regen mit Splashes (Depth-Buffer-Kollision), Schneeflocken, Funken (Schmiede, Fackeln), schwebende Kerzen (Große Halle), magische Partikel entlang der **Adern** (Ley-Linien, Spline-gesteuert), Sandschleier (Kaelschlucht), Gischt (Tiedmar), Nachbild-Trümmerstaub.
 
 ### 6.3 Skalierung
 

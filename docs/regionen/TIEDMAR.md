@@ -93,7 +93,7 @@ Hafenstadt an einer Steilküste im Westen, ca. 3 × 2 km plus Küste. Häuser in
 
 | NPC | Wer | Eigenart | Rolle |
 |---|---|---|---|
-| **Kapitän Jorgen Moor** | Missklinger (Fluchsänger), Herrscher | nass, bärtig, Mantel voller Muscheln, singt alle Sätze halb, höflich wie ein alter Offizier | Gegner in N303; erlösbar |
+| **Kapitän Jorgen Moor** | Runenbrecher (Fluchzeichner), Herrscher | nass, bärtig, Mantel voller Muscheln, singt alle Sätze halb, höflich wie ein alter Offizier | Gegner in N303; erlösbar |
 | **Svea Moor** | Tochter, 12, kein Seil | hat sich die Ohren mit Wachs verstopft und liest von Lippen | Questgeberin N303 |
 | **Smutje Okke** | alter Schmuggler | knotet ständig sein Seil neu | Zeuge: weiß, was mit dem Schiff geschah |
 
@@ -115,13 +115,13 @@ Seitdem singt er. Er singt die Glocken seiner toten Kameraden zum Klingen, jede 
 
 **Zwei Wege:**
 - **Erlösung (kein Kampf):** Moors eigene Schiffsglocke aus dem Hafenbecken heben (N304, Taucherglocke von Ida Brack oder Gischtrobbe) und sie ihm zurückgeben. Er läutet sie ein einziges Mal, und alle Glocken im Watt antworten und verstummen dann. „Sie sind zu Hause. Ich hab sie nach Hause geläutet.“
-- **Kampf:** Kapitän Moor als Mini-Boss (Fluchsänger-Elite: Glockenwellen, die den Spieler ins Wasser ziehen, Schlickgeister der Mannschaft, Phase 2 steigt die Flut). Danach zerfällt er zu Schlick und Muscheln. Die Glocken läuten noch einen Monat, leiser.
+- **Kampf:** Kapitän Moor als Mini-Boss (Fluchzeichner-Elite: Glockenwellen, die den Spieler ins Wasser ziehen, Schlickgeister der Mannschaft, Phase 2 steigt die Flut). Danach zerfällt er zu Schlick und Muscheln. Die Glocken läuten noch einen Monat, leiser.
 
 **Danach:**
 - Die Seile kommen ab. Ebbgrund feiert das **Seilfest**: Alle Seile werden zu einem einzigen langen Tau geknotet und dem Meer geschenkt.
 - Svea nimmt das Wachs aus den Ohren.
 - Bei Erlösung: Moor bittet, die Glocke der Salzmutter zu schenken („Sie hat dreißig Jahre darauf aufgepasst.“). Das öffnet die Erlösung in N305. Moor wird Lotse und zeigt die **Schmuggelpfade** der Zünfte (Schnellreise-Boote).
-- **Neuer Laden:** Okkes Schmuggelware (seltene Stimmring-Quarze, teuer, keine Fragen).
+- **Neuer Laden:** Okkes Schmuggelware (seltene Runenring-Quarze, teuer, keine Fragen).
 
 ---
 
@@ -144,9 +144,9 @@ Seitdem singt er. Er singt die Glocken seiner toten Kameraden zum Klingen, jede 
 
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
-| **Kranberg-Orgel** | Kranberg | Hafenkräne als Gegengewichte | Kräne mit *Leichtklang* so drehen, dass die Ketten einen Akkord spielen | Atem-Kristall |
-| **Glockenwrack** | unter Wasser, Ebbgrund | Glocken nur bei Ebbe erreichbar | drei Glocken in der richtigen Reihenfolge läuten, bevor die Flut kommt | Stimmring-Quarz (Gischtblau) |
-| **Gezeitenstein** | Gezeitenpfad | Stein, der nur bei Flut singt | mit *Nachhallschritt* die Flut im Nachhall sehen, den Ton dort spielen | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
+| **Kranberg-Orgel** | Kranberg | Hafenkräne als Gegengewichte | Kräne mit *Leichtschein* so drehen, dass die Ketten ein Gefüge spielen | Atem-Kristall |
+| **Glockenwrack** | unter Wasser, Ebbgrund | Glocken nur bei Ebbe erreichbar | drei Glocken in der richtigen Reihenfolge läuten, bevor die Flut kommt | Runenring-Quarz (Gischtblau) |
+| **Gezeitenstein** | Gezeitenpfad | Stein, der nur bei Flut singt | mit *Nachbildschritt* die Flut im Nachbild sehen, den Ton dort spielen | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
 ## 6. Sammelobjekte
 
@@ -154,13 +154,13 @@ Seitdem singt er. Er singt die Glocken seiner toten Kameraden zum Klingen, jede 
 |---|---|---|---|
 | **Shanty-Texte** | 10 | Kneipen, Schiffe, Knut | jedes ein neues Lied für das Shanty-Minispiel |
 | **Flaschenpost** | 12 | Strand, Watt, Wracks | Briefe aus ganz Velmark, eine ist von Mara (an Lio, nie abgeschickt) |
-| **Nachklänge** | 5 | Pier 9, Leuchtturm, Glockengrund, Kapitänshaus, Wrack | zählen für S111 |
+| **Lichtspuren** | 5 | Pier 9, Leuchtturm, Glockengrund, Kapitänshaus, Wrack | zählen für S111 |
 
 ## 7. Gegner in der Region
 
 - **Klingenschnapper** (Krebse mit Klangscheren, Strand), **junge Salzkraken** (Gezeitentümpel), **Taschendiebe** (Möwenkai, harmlos).
 - **Schmuggler und Schmugglerwirker** (Leuchtturm, Schmugglerbucht).
-- **Stille Hand** auf der *Schweigenden Möwe* (M303): Novizen, Choralist Raue.
+- **Stille Hand** auf der *Schweigenden Möwe* (M303): Novizen, Schatten Raue.
 - **Ebbgrund** nur im Kampf-Weg: Kapitän Moor, Schlickgeister.
 - **Salzmutter** (N305, erlösbar).
 

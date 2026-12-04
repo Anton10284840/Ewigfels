@@ -1,12 +1,12 @@
 {
- "_kommentar": "Alltagsweisen, Heft 'spiel' (11 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "_kommentar": "Alltagssiegel, Heft 'spiel' (11 Siegel). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagssiegel aus dem Baukasten: 1 Grundrune (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
  "spells": [
   {
    "id": "A333",
    "kind": "alltag",
    "heft": "spiel",
    "name": {
-    "de": "Glockenballwurf",
+    "de": "Funkenballwurf",
     "en": "Bellball Throw"
    },
    "grundton": "Strom",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Wirft den Glockenball mit Drall (Glockenball-Sport)."
+    "de": "Wirft den Funkenball mit Drall (Funkenball-Sport)."
    },
    "learn": {
     "how": "unterricht",
@@ -27,7 +27,7 @@
    "kind": "alltag",
    "heft": "spiel",
    "name": {
-    "de": "Glockenballfang",
+    "de": "Funkenballfang",
     "en": "Bellball Catch"
    },
    "grundton": "Hall",
@@ -48,7 +48,7 @@
    "kind": "alltag",
    "heft": "spiel",
    "name": {
-    "de": "Torglocke",
+    "de": "Torlicht",
     "en": "Goal Bell"
    },
    "grundton": "Hall",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Lässt die Torglocke des Gegners klingen, wenn der Ball nah genug ist."
+    "de": "Lässt die Torlicht des Gegners klingen, wenn der Ball nah genug ist."
    },
    "learn": {
     "how": "unterricht",

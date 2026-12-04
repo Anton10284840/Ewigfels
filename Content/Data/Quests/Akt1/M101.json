@@ -12,7 +12,7 @@
     "en": "The Boat Across Lake Ilsen"
   },
   "summary": {
-    "de": "Ein Notenfalter bringt dir eine Einladung nach Nocturna. Ein Boot bringt dich im Nebel dorthin.",
+    "de": "Ein Glimmfalter bringt dir eine Einladung nach Nocturna. Ein Boot bringt dich im Nebel dorthin.",
     "en": "A paper moth brings you an invitation to Nocturna. A boat carries you there through the fog."
   },
   "dialogues": [
@@ -23,7 +23,7 @@
     {
       "id": "s0_falter",
       "text": {
-        "de": "Ein Notenfalter summt durch den Schlafsaal des Waisenhauses.",
+        "de": "Ein Glimmfalter summt durch den Schlafsaal des Waisenhauses.",
         "en": "A paper moth hums through the orphanage dormitory."
       },
       "objectives": [
@@ -33,7 +33,7 @@
           "target": "Notenfalter_Einladung",
           "marker": "M101_Falter",
           "text": {
-            "de": "Fang den Notenfalter",
+            "de": "Fang den Glimmfalter",
             "en": "Catch the paper moth"
           }
         },

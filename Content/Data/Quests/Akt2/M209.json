@@ -10,7 +10,7 @@
     "quest:M208"
   ],
   "title": {
-    "de": "Die Taktgeberin",
+    "de": "Die Löscherin",
     "en": "The Beatkeeper"
   },
   "summary": {
@@ -25,7 +25,7 @@
     {
       "id": "s1_klangraum",
       "text": {
-        "de": "Geh in den Kael-Klangraum.",
+        "de": "Geh in den Kael-Lichtraum.",
         "en": "Enter the Kael sound chamber."
       },
       "objectives": [
@@ -35,7 +35,7 @@
           "target": "Kael_Klangraum",
           "marker": "Kael_Klangraum",
           "text": {
-            "de": "Erreich den Klangraum",
+            "de": "Erreich den Lichtraum",
             "en": "Reach the sound chamber"
           }
         },

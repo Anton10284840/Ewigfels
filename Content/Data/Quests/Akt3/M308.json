@@ -45,7 +45,7 @@
           "target": "Zeitplatten",
           "marker": "Grab_Kammer2",
           "text": {
-            "de": "Zeitplatten: wechsel mit Nachhallschritt zwischen zwei Zuständen der Kammer",
+            "de": "Zeitplatten: wechsel mit Nachbildschritt zwischen zwei Zuständen der Kammer",
             "en": "Time plates: switch between two states of the chamber with Echo Step"
           }
         },
@@ -55,7 +55,7 @@
           "target": "Spiegel_Nachhall",
           "marker": "Grab_Kammer3",
           "text": {
-            "de": "Licht von unten: richte die Spiegel im Nachhall aus",
+            "de": "Licht von unten: richte die Spiegel im Nachbild aus",
             "en": "Light from below: align the mirrors in the echo realm"
           }
         },
@@ -65,7 +65,7 @@
           "target": "Klangwaechter",
           "count": 6,
           "text": {
-            "de": "Klangwächter und Scherbengolems",
+            "de": "Runenwächter und Scherbengolems",
             "en": "Sound wardens and shard golems"
           }
         }
@@ -112,7 +112,7 @@
     {
       "id": "s3_boss",
       "text": {
-        "de": "Der Wächter spielt Akkorde. Antworte mit Gegenakkorden.",
+        "de": "Der Wächter spielt Gefüge. Antworte mit Gegengefügen.",
         "en": "The Warden plays chords. Answer with counter-chords."
       },
       "objectives": [

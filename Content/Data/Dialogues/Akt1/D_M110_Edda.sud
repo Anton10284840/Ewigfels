@@ -22,7 +22,7 @@ Edda: Hat heute Nacht jemand zu Ihnen gesprochen?
         [event emotion `sad`]
         Edda: Zu früh. Ja. Das sind wir alle.
     [event emotion `neutral`]
-    Edda: Gut. Nächstes Jahr lernen Sie nicht mehr nur Weisen. Nächstes Jahr lernen Sie, sie zu halten. Jeden Abend, in der Seegrotte. Niemand erfährt davon.
+    Edda: Gut. Nächstes Jahr lernen Sie nicht mehr nur Siegel. Nächstes Jahr lernen Sie, sie zu halten. Jeden Abend, in der Seegrotte. Niemand erfährt davon.
   * Nein. Ich hab nur schlecht geschlafen.
     [set flag.E1_HidePower true]
     [event emotion `sad`]
