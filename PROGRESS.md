@@ -12,7 +12,7 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | 1 | Bibeln + Moodboards | 🟨 Bibeln + ComfyUI-Pipeline fertig, Bilder generieren + Grundsatzentscheidungen E1–E4 bestätigen beim Nutzer |
 | 2 | Kernsysteme (Quest, Dialog, Entscheidung, Save) | ✅ Build + 9/9 Automation-Tests grün auf dem PC (26.11.2026). Offen: Test im Level (Phase 3/5). Entscheidung: SUDS + eigenes JSON (docs/PLUGINS.md §3) |
 | 3 | Charakter & Animation | 🟨 C++ komplett (Figur, 5 Weisen, Kampf, 2 Gegnertypen, Dialogkamera, HUD, Testarena), Koop-fähig gebaut (GDD E11). Offen: Build + Tests auf dem PC, Game Animation Sample einbinden, Niagara-Effekte (docs/PHASE3_EDITOR.md) |
-| 4 | Grafik-Benchmark-Szene | ⬜ |
+| 4 | Grafik-Benchmark-Szene | 🟨 vorgezogen (04.12.): Plan + Asset-Liste (docs/BENCHMARK_SZENE.md), Licht-Presets gold/regen (Content/Data/World/Benchmark_Licht.json), Aufbau-Skript create_benchmark_scene.py. Offen: Fab-Pakete holen, am PC bauen |
 | 5 | Vertical Slice Akt 1 | ⬜ |
 | 6–10 | Akte 2–5 | ⬜ |
 | 11 | Finale | ⬜ |
