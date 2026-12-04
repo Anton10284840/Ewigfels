@@ -215,7 +215,7 @@ def do_ground(eas, folder):
             continue
         if normal is None and (name.endswith("_n") or "normal" in name):
             normal = p
-        elif color is None and (name.endswith("_b") or name.endswith("_d") or "basecolor" in name or "albedo" in name):
+        elif color is None and (name.endswith("_b") or name.endswith("_b-o") or name.endswith("_d") or "basecolor" in name or "albedo" in name):
             color = p
     if not color:
         warn("Pflaster: keine Farbtextur gefunden")

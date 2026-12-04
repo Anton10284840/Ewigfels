@@ -2,9 +2,9 @@
 Ziel: Alle heute importierten Fab-Pakete in CREDITS.md eintragen und die Doku ergänzen.  ·  Nicht anfassen: alles außer den genannten Dateien.
 
 ## Schritte
-- [ ] 1. `CREDITS.md` – In der Tabelle, in der die Zeile `| Megascans (Quixel, Epic Games): Bauteile, ...` steht, direkt unter dieser Zeile die 11 Zeilen aus der Tabelle „Credits“ unten einfügen, wörtlich, in derselben Reihenfolge. – Prüfung: `grep -c "Benchmark-Szene (Phase 4)" CREDITS.md` gibt `11`.
-- [ ] 2. `docs/BENCHMARK_SZENE.md` – Am Dateiende neuen Abschnitt `## 8. Echte Teile (Megascans/Fab)` anhängen. Inhalt genau: der Text aus „Doku §8“ unten, wörtlich.
-- [ ] 3. 🧠 Claude (Remote Control) – `dress_benchmark_scene.py` im Editor ausführen, Screenshots gold3/regen3, prüfen.
+- [x] 1. `CREDITS.md` – In der Tabelle, in der die Zeile `| Megascans (Quixel, Epic Games): Bauteile, ...` steht, direkt unter dieser Zeile die 11 Zeilen aus der Tabelle „Credits“ unten einfügen, wörtlich, in derselben Reihenfolge. – Prüfung: `grep -c "Benchmark-Szene (Phase 4)" CREDITS.md` gibt `11`.
+- [x] 2. `docs/BENCHMARK_SZENE.md` – Am Dateiende neuen Abschnitt `## 8. Echte Teile (Megascans/Fab)` anhängen. Inhalt genau: der Text aus „Doku §8“ unten, wörtlich.
+- [x] 3. 🧠 Claude (Remote Control) – `dress_benchmark_scene.py` im Editor ausführen, Screenshots gold3/regen3, prüfen.
 
 ## Credits (Zeilen wörtlich einfügen)
 | Megaplants: European Beech (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Megaplant_Library/Tree_European_Beech` |

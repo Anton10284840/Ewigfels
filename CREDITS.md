@@ -48,6 +48,17 @@ Lizenz-Details und Bewertung der Tools: [`docs/KI_LIZENZEN.md`](docs/KI_LIZENZEN
 | Paragon: Gideon (Epic Games) | Fab (https://www.fab.com), kostenlos | UE-Content (Fab Standard-Lizenz, nur in Unreal-Projekten) | Zauber-Animationen als Vorlage für die Fingergesten `Content/Animations/Magic/Gesten/AM_Geste_*` (umgezielt auf unsere Figur); Figur/Name von Gideon werden nicht verwendet |
 | Niagara Examples Pack | Epic Games, Fab (https://www.fab.com/listings/0e188eca-4e54-4fb2-a9ed-d8b8a565e600) | Fab Standard License (nur in Unreal Engine) | Grundlage für Zauber-Effekte, liegt unter `Content/NiagaraExamples` (nicht im Git) |
 | Megascans (Quixel, Epic Games): Bauteile, Oberflächen, Megaplants für die Benchmark-Szene (Liste: `docs/BENCHMARK_SZENE.md` §4) | Fab (https://www.fab.com), seit 11/2026 komplett kostenlos | Fab Standard-Lizenz (in Unreal-Projekten kommerziell nutzbar) | Phase 4, `Content/Megascans/` (nicht im Git); einzelne Pakete beim Holen hier ergänzen |
+| Megaplants: European Beech (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Megaplant_Library/Tree_European_Beech` |
+| Megaplants: European Beech Saplings (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01` |
+| Megaplants: European Hornbeam (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Megaplant_Library/Tree_Hornbeam` |
+| Megascans: Mossy Castle Wall (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Fab/Megascans/3D/Mossy_Castle_Wall_sdCbm` |
+| Megascans: Mossy Castle Wall Structure (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Fab/Megascans/3D/Mossy_Castle_Wall_Structure_sdxbd` |
+| Megascans: Medieval Modular Wall (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Fab/Megascans/3D/Medieval_Modular_Wall_uewibagdw` |
+| Megascans: Mossy Rock Formation, Old Wooden Bench (2×), Lady Fern, Mossy Cobblestone Path (Quixel) | Fab | Fab Standard-Lizenz | Benchmark-Szene (Phase 4), `Content/Fab/Megascans/` |
+| Old Stone Arch (Community-Asset, nicht Megascans) | Fab | ⚠️ Lizenz noch prüfen (Fab-Seite, Feld „Lizenz“) | Benchmark-Szene (Phase 4), `Content/Fab/Old_Stone_Arch` |
+| Stone Arch Pillars – Ruins (Community-Asset) | Fab | ⚠️ Lizenz noch prüfen | Benchmark-Szene (Phase 4), `Content/Fab/Stone_Arch_Pillars_-_Ruins` |
+| Mossy Beach Boulder Photoscan (Community-Asset) | Fab | ⚠️ Lizenz noch prüfen | Benchmark-Szene (Phase 4), `Content/Fab/Mossy_Beach_Boulder_Photoscan` |
+| Rocky Stone Path Scan (Community-Asset) | Fab | ⚠️ Lizenz noch prüfen | Benchmark-Szene (Phase 4), `Content/Fab/Rocky_Stone_Path_Scan` |
 
 ## Audio & Musik
 
