@@ -204,8 +204,8 @@
         5500
       ]
     },
-    "count": 140,
-    "min_dist": 120,
+    "count": 320,
+    "min_dist": 90,
     "keep_free": {
       "x": [
         4200,
@@ -220,7 +220,7 @@
       0.8,
       1.3
     ],
-    "courtyard_edges": 24
+    "courtyard_edges": 60
   },
   "rocks": [
     {
@@ -309,6 +309,22 @@
         -1200
       ],
       "yaw": 20
+    },
+    {
+      "mesh": "/Game/Fab/Megascans/3D/Old_Wooden_Bench_uchpfjefa/Raw/uchpfjefa_tier_0/StaticMeshes/uchpfjefa_tier_0",
+      "loc": [
+        -2600,
+        -1800
+      ],
+      "yaw": 45
+    },
+    {
+      "mesh": "/Game/Fab/Megascans/3D/Old_Wooden_Bench_ueigebjfa/Raw/ueigebjfa_tier_0/StaticMeshes/ueigebjfa_tier_0",
+      "loc": [
+        2600,
+        1800
+      ],
+      "yaw": 225
     }
   ],
   "surfaces": [

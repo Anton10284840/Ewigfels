@@ -3,7 +3,7 @@
 // Neuer Zauber-Look (docs/ZAUBER_LOOK.md), komplett selbst gebaut: Systeme in /Game/VFX/Neu, Materialien M_EwFx_* ohne fremde Texturen.
 // Je Weise fünf Phasen: _Charge (Laden an der Fingerspitze), _Release (Mündungsblitz), NS_<id> (Strahl/Geschoss), _Impact (Einschlag
 // mit Rauch, Glut, Hitzeflimmern) und der Brandfleck M_EwFx_Scorch (Nachglühen, Decal aus C++).
-// Befehle:  Ewigfels.FX.Neu [id ...]            baut Materialien (falls nötig) + Systeme
+// Befehle:  Ewigfels.FX.Neu [id ...]            baut Materialien (falls nötig) + Systeme (auch "regen" = /Game/VFX/Wetter/NS_Regen)
 //           Ewigfels.FX.Notify <Montage> [l|b]   setzt "Zauber los" auf den schnellsten Moment der Fingerspitze
 
 #include "EwigfelsFxMaterials.h"
@@ -380,10 +380,42 @@ namespace EwigfelsFxNeu
 		{ TEXT("erdweise"), EKind::Ground, 1, 180.f },
 	};
 
+	// ---------------------------------------------------------------- Wetter: Regen (Benchmark-Szene, kein Zauber)
+
+	/** Flache Scheibe statt Kugel: Partikel entstehen auf einer Ebene (Radius in cm), optional nach unten versetzt. */
+	void Disc(B& V, FName E, float Radius, float OffsetZ)
+	{
+		V.Set(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Sphere Radius"), B::F(Radius));
+		V.Set(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Non Uniform Scale"), B::V3(FVector3f(1.f, 1.f, 0.01f)));
+		if (OffsetZ != 0.f)
+		{
+			V.SetEnum(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Offset Mode"), TEXT("Default"));
+			V.Set(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Offset"), B::V3(FVector3f(0.f, 0.f, OffsetZ)));
+		}
+	}
+
+	/** NS_Regen: Tropfen fallen aus 25 m Höhe als dünne Striche, am Boden kurze Spritzer. Actor bei Z = 2500 setzen. */
+	bool Regen()
+	{
+		B V;
+		if (!V.Begin(TEXT("NS_Regen"), TEXT("/Game/VFX/Wetter"))) { return false; }
+		const FString Tropfen = B::Col(FLinearColor(0.75f, 0.8f, 0.88f, 0.35f));
+		const FString Spritzer = B::Col(FLinearColor(0.8f, 0.85f, 0.9f, 0.45f));
+		const FName T = S::Stream(V, TEXT("Tropfen"), 4000.f, 1.f, 1.f, 1.35f, 1.45f, 0.f, 0.f, -2600.f, Tropfen, 2500.f);
+		Disc(V, T, 2500.f, 0.f);
+		Fx(V, T, TEXT("Streak"));
+		Stretch(V, T, 0.5f, 55.f);
+		const FName P = S::Stream(V, TEXT("Spritzer"), 1200.f, 1.f, 1.f, 0.1f, 0.18f, 60.f, 140.f, -980.f, Spritzer, 2500.f);
+		Disc(V, P, 2500.f, -2490.f);
+		Fx(V, P, TEXT("Streak"));
+		Stretch(V, P, 0.6f, 5.f);
+		return V.Finish();
+	}
+
 	int32 Build(const TArray<FString>& Ids)
 	{
 		struct FEntry { const TCHAR* Id; bool (*Fn)(); };
-		const FEntry All[] = { { TEXT("funkenstoss"), &Funkenstoss } };
+		const FEntry All[] = { { TEXT("funkenstoss"), &Funkenstoss }, { TEXT("regen"), &Regen } };
 		if (!EwigfelsFxMaterials::AllExist() || Ids.Contains(TEXT("materialien")))
 		{
 			EwigfelsFxMaterials::BuildAll();

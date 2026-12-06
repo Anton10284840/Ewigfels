@@ -20,7 +20,7 @@
       "enabled": false
     },
     "sky_light": {
-      "intensity": 1.0,
+      "intensity": 1.6,
       "lower_hemisphere": [
         0.18,
         0.15,
@@ -56,7 +56,7 @@
       "motion_blur": 0.3,
       "exp_min": -1.0,
       "exp_max": 3.0,
-      "exp_bias": 0.0,
+      "exp_bias": 0.5,
       "exp_up": 3.0,
       "exp_down": 1.0,
       "white_temp": 6100,
