@@ -585,10 +585,13 @@ void UEwigfelsCreatorSubsystem::UpdateCamera(bool bInstant)
 	const bool bFace = CreatorIsFaceTab(CurrentTab);
 	// Kapselmitte = Hüfte; Kopf ≈ 80 % der halben Höhe darüber
 	const FVector Focus = Owner->GetActorLocation() + FVector(0.f, 0.f, bFace ? HalfHeight * 0.8f * Working.Height : HalfHeight * 0.05f);
-	const float Distance = FMath::Lerp(bFace ? 95.f : 330.f, bFace ? 55.f : 170.f, ZoomAlpha);
+	// Ganze Figur braucht mehr Bildwinkel statt mehr Abstand (sonst stünde die Kamera in kleinen Läden in der Wand)
+	const float Fov = bFace ? 32.f : 50.f;
+	Camera->GetCameraComponent()->SetFieldOfView(Fov);
+	const float Distance = FMath::Lerp(bFace ? 135.f : 390.f, bFace ? 70.f : 180.f, ZoomAlpha);
 	const FRotator View(OrbitPitch, Owner->GetActorRotation().Yaw + 180.f + OrbitYaw, 0.f);
-	// Kamera nach links versetzt: die Figur steht rechts neben dem Bedienfeld (links)
-	const FVector Side = FRotationMatrix(View).GetUnitAxis(EAxis::Y) * (bFace ? -16.f : -60.f);
+	// Das Bedienfeld deckt das linke Drittel ab: Kamera nach links, damit die Figur mittig in den rechten zwei Dritteln steht
+	const FVector Side = FRotationMatrix(View).GetUnitAxis(EAxis::Y) * (-Distance * FMath::Tan(FMath::DegreesToRadians(Fov * 0.5f)) / 3.f);
 	Camera->SetActorLocationAndRotation(Focus - View.Vector() * Distance + Side, View);
 }
 

@@ -52,7 +52,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 18. 🤖 Code für Charakter-Editor und Läden (PR #11)
 - [x] 19. 👤 Neu entschieden: einfacher und bunter, 12 fertige Köpfe statt Regler, Kleiderschrank-Stil, Controller + Maus
 - [x] 19a. 🤖 Charakter-Editor umgebaut (PR #19, Prüfung 0 Fehler)
-- [ ] 20. 🤝 PR #19 am PC bauen und testen, Köpfe einbauen (wartet, bis Schritt 13 am PC fertig ist)
+- [x] 20. 🤖 PR #19 am PC gebaut und getestet (22.12.: 22/22 Tests, Bildtest `Ewigfels.Test.Editor`). Köpfe fehlen noch
 - [ ] 20a. 👤 PR #19 übernehmen, wenn Claude „fertig“ sagt
 - [ ] 21. 👤 Eigene Figur im Editor zusammenstellen und sagen, ob es gefällt
 - [ ] 22. 🤝 Spieler-MetaHuman und Lippen-Test
