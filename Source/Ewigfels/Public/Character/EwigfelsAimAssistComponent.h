@@ -31,6 +31,7 @@ public:
 
 	/** Kegel (Grad) für Ziel und Zauber: Controller größer als Maus. */
 	float GetConeDeg() const;
+	float GetPullConeDeg() const;
 
 	/** Reine Rechenfunktion (getestet): Drehung dieses Bildes in Grad. Nie über das Ziel hinaus. */
 	static FVector2D Pull(const FVector2D& Offset, const FVector2D& TargetMotion, float ConeDeg, float Strength, float DeltaTime);

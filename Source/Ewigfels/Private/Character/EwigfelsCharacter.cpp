@@ -18,6 +18,7 @@
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "UI/EwigfelsSpellbookComponent.h"
 #include "UI/EwigfelsTitleMenu.h"
+#include "Settings/EwigfelsSettings.h"
 #include "World/EwigfelsInteractable.h"
 #include "Ewigfels.h"
 #include "Animation/AnimInstance.h"
@@ -69,10 +70,11 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->TargetArmLength = DefaultArmLength;
-	CameraBoom->SocketOffset = FVector(0.f, 55.f, 55.f); // über die rechte Schulter
+	CameraBoom->SocketOffset = FVector(0.f, 45.f, 60.f); // über die rechte Schulter
 	CameraBoom->bUsePawnControlRotation = true;
 	CameraBoom->bEnableCameraLag = true;
-	CameraBoom->CameraLagSpeed = 14.f;
+	CameraBoom->CameraLagSpeed = 11.f;
+	CameraBoom->CameraLagMaxDistance = 60.f;
 	CameraBoom->ProbeSize = 14.f;
 	DefaultSocketOffset = CameraBoom->SocketOffset;
 
@@ -206,8 +208,6 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	if (bUseBuiltInMovementInput)
 	{
 		Input->BindAction(S->Move, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputMove);
-		Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLook);
-		Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookStick);
 		Input->BindAction(S->Jump, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputJump);
 		Input->BindAction(S->Jump, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputJumpReleased);
 		Input->BindAction(S->Sprint, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSprint);
@@ -238,7 +238,8 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	Input->BindAction(S->Spellbook, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellbook);
 	Spellbook->BindInput(Input);
 	PlayerInputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &AEwigfelsCharacter::InputPauseMenu);
-	// Geräte-Erkennung und Zielwechsel per Ruck immer, auch wenn ein Blueprint Bewegung/Kamera selbst steuert
+	// Umsehen immer von hier, auch wenn ein Blueprint die Bewegung selbst steuert (dessen Umsehen wird verworfen)
+	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLook);
 	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookMouseExtra);
 	Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookStickExtra);
 	Input->BindAction(S->LookStick, ETriggerEvent::Completed, this, &AEwigfelsCharacter::InputLookStickExtra);
@@ -285,31 +286,27 @@ void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 	{
 		return;
 	}
+	// Maus 1:1 ohne Beschleunigung
 	const FVector2D Axis = Value.Get<FVector2D>();
+	TGuardValue<bool> Guard(bOwnLook, true);
 	AddControllerYawInput(Axis.X * MouseSensitivity);
 	AddControllerPitchInput(-Axis.Y * MouseSensitivity);
 }
 
 void AEwigfelsCharacter::AddControllerYawInput(float Val)
 {
-	Super::AddControllerYawInput(AimAssist->FilterLook(Val));
+	if (bOwnLook)
+	{
+		Super::AddControllerYawInput(AimAssist->FilterLook(Val));
+	}
 }
 
 void AEwigfelsCharacter::AddControllerPitchInput(float Val)
 {
-	Super::AddControllerPitchInput(AimAssist->FilterLook(Val));
-}
-
-void AEwigfelsCharacter::InputLookStick(const FInputActionValue& Value)
-{
-	if (bInputBlocked || LockOn->GetTarget() || DialogueCamera->IsDialogueActive())
+	if (bOwnLook)
 	{
-		return;
+		Super::AddControllerPitchInput(AimAssist->FilterLook(Val));
 	}
-	const FVector2D Axis = Value.Get<FVector2D>();
-	const float Dt = GetWorld()->GetDeltaSeconds();
-	AddControllerYawInput(Axis.X * GamepadLookRate * Dt);
-	AddControllerPitchInput(-Axis.Y * GamepadLookRate * 0.7f * Dt);
 }
 
 void AEwigfelsCharacter::InputJump()
@@ -466,7 +463,7 @@ void AEwigfelsCharacter::CastSlot(int32 Slot)
 	AActor* Target = LockOn->GetTarget();
 	if (!Target)
 	{
-		Target = AimAssist->GetTarget() ? AimAssist->GetTarget() : LockOn->FindSoftTarget(FMath::Max(7.f, AimAssist->GetConeDeg()));
+		Target = AimAssist->GetTarget() ? AimAssist->GetTarget() : LockOn->FindSoftTarget(AimAssist->GetConeDeg());
 	}
 	Caster->SetAimTarget(Target);
 	Caster->RequestCastSlot(Slot);
@@ -579,6 +576,7 @@ void AEwigfelsCharacter::InputLookMouseExtra(const FInputActionValue& Value)
 void AEwigfelsCharacter::InputLookStickExtra(const FInputActionValue& Value)
 {
 	const FVector2D Stick = Value.Get<FVector2D>();
+	LookStick = Stick;
 	if (Stick.SizeSquared() > 0.09f)
 	{
 		SetUsingGamepad(true);
@@ -735,6 +733,7 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 	bMenuFree = !bInputBlocked && !Spellbook->IsOpen() && !DialogueCamera->IsDialogueActive();
 	if (IsLocallyControlled() && IsPlayerControlled())
 	{
+		UpdateLook(DeltaSeconds);
 		UpdateCamera(DeltaSeconds);
 		UpdateCameraPunch(DeltaSeconds);
 		UpdateInteractFocus();
@@ -790,6 +789,15 @@ void AEwigfelsCharacter::DetectExternalCamera()
 	{
 		if (Comp && Comp->GetClass()->GetName().Contains(TEXT("GameplayCameraComponent")))
 		{
+			if (!bUseBlueprintCamera)
+			{
+				// Eigene Schulterkamera statt der des Beispielprojekts
+				const_cast<UActorComponent*>(Comp)->SetAutoActivate(false);
+				const_cast<UActorComponent*>(Comp)->Deactivate();
+				FollowCamera->Activate(true);
+				UE_LOG(LogEwigfels, Log, TEXT("Figur: Kamera des Blueprints abgeschaltet, eigene Schulterkamera"));
+				break;
+			}
 			bExternalCamera = true;
 			break;
 		}
@@ -798,6 +806,49 @@ void AEwigfelsCharacter::DetectExternalCamera()
 	{
 		// FollowCamera bleibt bestehen (Probestart lief so), wird aber nicht mehr nachgeführt
 		UE_LOG(LogEwigfels, Log, TEXT("Figur: Kamera kommt aus dem Blueprint (%s)"), *GetClass()->GetName());
+	}
+}
+
+void AEwigfelsCharacter::UpdateLook(float DeltaSeconds)
+{
+	const bool bBlocked = bInputBlocked || LockOn->GetTarget() || DialogueCamera->IsDialogueActive() || Combat->IsDead();
+	const UEwigfelsSettings* Settings = UEwigfelsSettings::Get();
+	const float Deflection = FMath::Min(static_cast<float>(LookStick.Size()), 1.f);
+	if (bBlocked || Deflection <= 0.f)
+	{
+		LookHeld = 0.f;
+	}
+	else
+	{
+		LookHeld += DeltaSeconds;
+		NoLookTime = 0.f;
+	}
+	// Weiche Kurve: kleine Ausschläge fein, voller Ausschlag zügig; mit Beschleunigung läuft das Tempo an
+	const float Accel = FMath::Clamp(Settings->CameraAcceleration, 0.f, 1.5f);
+	const float Ramp = FMath::Lerp(1.f - 0.4f * Accel, 1.f, FMath::SmoothStep(0.f, 0.55f, LookHeld));
+	const FVector2D Wish = bBlocked || Deflection <= 0.f ? FVector2D::ZeroVector
+		: LookStick.GetSafeNormal() * (FMath::Pow(Deflection, 1.7f) * Ramp);
+	LookSmooth = FMath::Vector2DInterpTo(LookSmooth, Wish, DeltaSeconds, 16.f);
+	if (!LookSmooth.IsNearlyZero(0.001))
+	{
+		TGuardValue<bool> Guard(bOwnLook, true);
+		const float Yaw = LookSmooth.X * GamepadLookRate * DeltaSeconds;
+		const float Pitch = -LookSmooth.Y * GamepadLookRate * 0.6f * DeltaSeconds;
+		AddControllerYawInput(Yaw);
+		AddControllerPitchInput(Pitch);
+	}
+
+	// Folgekamera: dreht beim Laufen langsam hinter die Figur (nur Controller, nicht im Kampf)
+	NoLookTime += DeltaSeconds;
+	const FVector Velocity = GetVelocity();
+	if (!bBlocked && bUsingGamepad && Controller && NoLookTime > 0.9f && Velocity.SizeSquared2D() > FMath::Square(150.0)
+		&& GetWorld()->GetTimeSeconds() > CombatViewUntil)
+	{
+		FRotator Control = Controller->GetControlRotation();
+		const float Side = FMath::Sin(FMath::DegreesToRadians(FRotator::NormalizeAxis(Velocity.Rotation().Yaw - Control.Yaw)));
+		const float Blend = FMath::Clamp((NoLookTime - 0.9f) / 0.8f, 0.f, 1.f);
+		Control.Yaw += Side * 38.f * Blend * FMath::Clamp(Settings->FollowCameraSpeed, 0.f, 1.5f) * DeltaSeconds;
+		Controller->SetControlRotation(Control);
 	}
 }
 
@@ -813,20 +864,25 @@ void AEwigfelsCharacter::UpdateCamera(float DeltaSeconds)
 	FVector TargetOffset = DefaultSocketOffset;
 	if (Move && Move->IsSprinting())
 	{
-		TargetFov = DefaultFov + 8.f;
-		TargetArm = DefaultArmLength + 30.f;
+		TargetFov = DefaultFov + 5.f;
+		TargetArm = DefaultArmLength + 25.f;
 	}
-	if (Caster->IsShieldUp())
+	// Gegner in Sicht: ruhig etwas zurück, damit die Gruppe ins Bild passt
+	if (AimAssist->GetTarget() || LockOn->GetTarget())
 	{
-		TargetArm = DefaultArmLength - 50.f;
+		CombatViewUntil = GetWorld()->GetTimeSeconds() + 3.f;
+	}
+	if (GetWorld()->GetTimeSeconds() < CombatViewUntil)
+	{
+		TargetArm += 45.f;
 	}
 	if (LockOn->GetTarget())
 	{
 		TargetArm = DefaultArmLength + 60.f;
 		TargetOffset = DefaultSocketOffset + FVector(0.f, 15.f, 20.f);
 	}
-	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, 5.f);
-	CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOffset, DeltaSeconds, 5.f);
+	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, 3.f);
+	CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOffset, DeltaSeconds, 3.f);
 	FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, TargetFov, DeltaSeconds, 6.f));
 }
 

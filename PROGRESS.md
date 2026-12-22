@@ -50,6 +50,12 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Bilder generiert | ⬜ | beim Nutzer (ca. 40–60 min), danach Key-Frames wählen |
 | Missionsdesign-Dokumente | ✅ | alle 50 Missionen + 5 Story-Bosse in docs/missions/ (27.11.2026); Akt 1 komplett als JSON + SUDS, Stimmen-Leitfaden docs/DIALOG_STIMMEN.md |
 
+## Zwischenstand 22.12.2026: Zielen, Startbildschirm, Hochschloss (noch nicht fertig geprüft)
+
+- Gebaut, 33/33 Tests grün vor den letzten Änderungen: Zielhilfe (Maus und Controller), eigene Schulterkamera und Umsehen nach Hogwarts Legacy (Tempo, Abstand, Glättung geschätzt), Vorladen der Effekte, Startbildschirm mit Pausenmenü (Esc) und Einstellungen, ruhigerer Charakter-Editor, Hochschloss (`hochschloss_bauteile.py`, dann `build_akademie.py import schloss`).
+- Offen: Burgfelsen prüfen (Schloss schwebte vom See aus), 29 Bilder/s am See (Ursache unbekannt), Vorschaubilder im Editor (`vorschaubilder.py`), Bildrate Hof und Kampf messen, neue Texte ins Englische, Dorf Kesselbrunn in Unreal aufbauen, Spielgefühl von Hand testen.
+- Assets (Karte, Meshes, Vorschaubilder) liegen nur lokal im Ordner Ewigfels-runen und lassen sich mit den Skripten neu erzeugen.
+
 ## Systeme
 
 | System | Geschrieben | Umgesetzt | Getestet |

@@ -30,8 +30,8 @@
 namespace
 {
 	// Kamerafahrt im Akademie-Hof, Blick über den Westflügel zum Hochschloss (cm)
-	const FVector TitleFrom(3000.f, 420.f, 190.f);
-	const FVector TitleTo(2300.f, -160.f, 330.f);
+	const FVector TitleFrom(1950.f, 480.f, 190.f);
+	const FVector TitleTo(1500.f, -120.f, 340.f);
 	const FVector TitleLook(-7500.f, 1500.f, 3000.f); // Schloss rechts der Mitte, links steht das Menü
 	constexpr float TitleFov = 78.f;
 	const FName PracticeBlock(TEXT("Uebungshof"));

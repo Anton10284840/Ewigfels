@@ -651,7 +651,7 @@ void AEwigfelsHUD::DrawCrosshair(AEwigfelsCharacter* Player)
 	if (Aimed)
 	{
 		const FVector Screen = Project(Aimed->GetActorLocation() + FVector(0.f, 0.f, 25.f));
-		Wish = Screen.Z > 0.f ? (FVector2D(Screen.X, Screen.Y) - C).GetClampedToMaxSize(S(90.f)) : Wish;
+		Wish = Screen.Z > 0.f ? (FVector2D(Screen.X, Screen.Y) - C).GetClampedToMaxSize(S(560.f)) : Wish;
 		Tint = FLinearColor(1.f, 0.35f, 0.25f);
 	}
 	const float Dt = GetWorld()->GetDeltaSeconds();

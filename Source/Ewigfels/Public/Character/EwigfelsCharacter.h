@@ -163,7 +163,7 @@ public:
 	float MouseSensitivity = 0.5f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
-	float GamepadLookRate = 150.f;
+	float GamepadLookRate = 165.f;
 
 	/** Lock-On: so viel seitlicher Mausweg (Look-Werte) in kurzer Zeit wechselt das Ziel. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
@@ -256,7 +256,6 @@ protected:
 	// Eingabe
 	void InputMove(const FInputActionValue& Value);
 	void InputLook(const FInputActionValue& Value);
-	void InputLookStick(const FInputActionValue& Value);
 	void InputJump();
 	void InputJumpReleased();
 	void InputSprint(const FInputActionValue& Value);
@@ -374,6 +373,18 @@ private:
 	bool IsRollDirection(const FVector& Direction) const;
 	void UpdateRotationMode();
 	void UpdateCamera(float DeltaSeconds);
+	/** Umsehen mit dem Stick: Kurve, Anlauf, Glättung, Folgekamera. */
+	void UpdateLook(float DeltaSeconds);
+	FVector2D LookStick = FVector2D::ZeroVector;
+	FVector2D LookSmooth = FVector2D::ZeroVector;
+	float LookHeld = 0.f;
+	float NoLookTime = 0.f;
+	float CombatViewUntil = -1.f;
+	/** Nur eigenes Umsehen durchlassen, das des Blueprints verwerfen. */
+	bool bOwnLook = false;
+	/** true = Kamera des Blueprints (Game Animation Sample) statt der eigenen Schulterkamera. */
+	UPROPERTY(EditDefaultsOnly, Category = "Ewigfels|Camera")
+	bool bUseBlueprintCamera = false;
 	void DetectExternalCamera();
 	bool bExternalCamera = false;
 	/** Kurzer Kamerastoß über die Control Rotation (wirkt mit jeder Kamera, auch der des Samples). Nur lokal. */
@@ -424,8 +435,8 @@ private:
 	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
 	bool bDodgeIsRoll = true;
 	float LocalCastPoseUntil = 0.f;
-	float DefaultArmLength = 340.f;
-	float DefaultFov = 80.f;
+	float DefaultArmLength = 310.f;
+	float DefaultFov = 70.f;
 	FVector DefaultSocketOffset = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> FocusedInteractable;
 	TSet<FName> TutorialSteps;

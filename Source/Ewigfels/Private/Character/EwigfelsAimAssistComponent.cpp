@@ -10,8 +10,11 @@
 
 namespace
 {
-	constexpr float GamepadCone = 11.f;
-	constexpr float MouseCone = 6.f;
+	/** Wie weit neben der Bildmitte ein Gegner noch als Ziel gilt (Zauber und Fadenkreuz gehen dorthin). */
+	constexpr float TargetCone = 22.f;
+	/** Innerhalb davon zieht und bremst die Kamera. */
+	constexpr float GamepadCone = 13.f;
+	constexpr float MouseCone = 11.f;
 	/** Grad/s bei voller Stärke am Rand des Kegels. */
 	constexpr float PullSpeed = 34.f;
 	constexpr float FollowShare = 0.65f;
@@ -33,6 +36,11 @@ bool UEwigfelsAimAssistComponent::IsGamepad() const
 }
 
 float UEwigfelsAimAssistComponent::GetConeDeg() const
+{
+	return GetStrength() > 0.f ? TargetCone : 7.f;
+}
+
+float UEwigfelsAimAssistComponent::GetPullConeDeg() const
 {
 	return IsGamepad() ? GamepadCone : MouseCone;
 }
@@ -66,12 +74,12 @@ FVector2D UEwigfelsAimAssistComponent::Pull(const FVector2D& Offset, const FVect
 float UEwigfelsAimAssistComponent::FilterLook(float Value)
 {
 	const UEwigfelsSettings* Settings = UEwigfelsSettings::Get();
-	const float Speed = FMath::Clamp(IsGamepad() ? Settings->LookSpeedGamepad : Settings->LookSpeedMouse, 0.2f, 3.f);
+	const float Speed = FMath::Clamp(IsGamepad() ? Settings->LookSpeedGamepad : Settings->LookSpeedMouse, 0.5f, 2.f);
 	if (FMath::Abs(Value) > KINDA_SMALL_NUMBER && GetWorld())
 	{
 		LastLookTime = GetWorld()->GetTimeSeconds();
 	}
-	return Value * Speed * (Target.IsValid() ? Friction(AngleDeg, GetConeDeg(), GetStrength()) : 1.f);
+	return Value * Speed * (Target.IsValid() ? Friction(AngleDeg, GetPullConeDeg(), GetStrength()) : 1.f);
 }
 
 void UEwigfelsAimAssistComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -123,7 +131,7 @@ void UEwigfelsAimAssistComponent::TickComponent(float DeltaTime, ELevelTick Tick
 	const bool bMoving = IsGamepad() && Hero->GetVelocity().SizeSquared2D() > FMath::Square(80.0);
 	if (bLooking || bMoving)
 	{
-		const FVector2D Turn = Pull(Offset, Motion, GetConeDeg(), GetStrength(), DeltaTime);
+		const FVector2D Turn = Pull(Offset, Motion, GetPullConeDeg(), GetStrength(), DeltaTime);
 		FRotator Control = PC->GetControlRotation();
 		Control.Yaw += Turn.X;
 		Control.Pitch = FMath::ClampAngle(Control.Pitch + Turn.Y, -80.0, 80.0);

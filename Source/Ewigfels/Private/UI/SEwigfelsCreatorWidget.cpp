@@ -381,7 +381,7 @@ TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTabBar()
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 8.f)
 				[
-					SNew(STextBlock).Text(CrTabName(Tab)).Font(CrFont(12))
+					SNew(STextBlock).Text(CrTabName(Tab)).Font(CrFont(11))
 					.ColorAndOpacity_Lambda([this, Tab, Accent]() { return FSlateColor(C() && C()->GetTab() == Tab ? Accent : CrMuted); })
 				]
 				+ SVerticalBox::Slot().AutoHeight()

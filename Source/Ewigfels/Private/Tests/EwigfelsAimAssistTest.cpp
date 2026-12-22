@@ -19,7 +19,7 @@ bool FEwigfelsAimAssistTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("nie darueber hinaus"), A::Pull(FVector2D(0.2, 0.0), None, 11.f, 1.f, 5.f).X <= 0.2);
 	TestTrue(TEXT("ausserhalb nichts"), A::Pull(FVector2D(12.0, 0.0), FVector2D(1.0, 0.0), 11.f, 1.f, 0.016f).IsZero());
 	TestTrue(TEXT("Staerke 0 = aus"), A::Pull(Off, FVector2D(1.0, 0.0), 11.f, 0.f, 0.016f).IsZero());
-	TestTrue(TEXT("Maus schwaecher als Controller"), A::Pull(Off, None, 6.f, 0.25f, 0.016f).X < A::Pull(Off, None, 11.f, 0.7f, 0.016f).X);
+	TestTrue(TEXT("weniger Staerke zieht weniger"), A::Pull(Off, None, 11.f, 0.3f, 0.016f).X < A::Pull(Off, None, 11.f, 0.7f, 0.016f).X);
 	TestTrue(TEXT("geht nur teilweise mit"), A::Pull(None, FVector2D(1.0, 0.0), 11.f, 1.f, 0.016f).X < 1.0);
 	// Unabhängig von der Bildrate: 1 Schritt oder 4 kleine ergeben ungefähr dasselbe
 	FVector2D O = Off;

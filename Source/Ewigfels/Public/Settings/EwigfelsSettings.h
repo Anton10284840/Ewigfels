@@ -20,12 +20,20 @@ public:
 	float AimAssistGamepad = 0.7f;
 
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1))
-	float AimAssistMouse = 0.25f;
+	float AimAssistMouse = 0.6f;
 
 	/** Faktor auf das Umsehen, 1 = Standard. */
-	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0.2, ClampMax = 3))
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0.5, ClampMax = 2))
 	float LookSpeedGamepad = 1.f;
 
-	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0.2, ClampMax = 3))
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0.5, ClampMax = 2))
 	float LookSpeedMouse = 1.f;
+
+	/** Stick: wie stark das Umsehen anläuft. 0 = sofort volles Tempo. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1.5))
+	float CameraAcceleration = 1.f;
+
+	/** Controller: wie schnell die Kamera beim Laufen hinter die Figur dreht. 0 = nie. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1.5))
+	float FollowCameraSpeed = 1.f;
 };
