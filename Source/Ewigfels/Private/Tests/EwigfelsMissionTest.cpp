@@ -38,6 +38,13 @@ bool FEwigfelsMissionM101Test::RunTest(const FString& Parameters)
 	Game->GetSubsystem<UEwigfelsSaveSubsystem>()->SetAutosaveInterval(0.f);
 	Quests->ResetProgress();
 	State->ReplaceData(FEwigfelsWorldStateData());
+	// Übungshof: eine Änderung am Weltstatus (Figur fertig) darf den Prolog nicht starten, ein neues Spiel schon
+	Quests->HoldAutoQuests();
+	State->SetValue(EEwigfelsStateDomain::Flag, TEXT("Look_Created"), 1);
+	TestTrue(TEXT("Übungshof bleibt ohne Prolog"), Quests->GetQuestStatus(TEXT("M101")) == EEwigfelsQuestStatus::NotStarted);
+	Quests->StartAvailableAutoQuests();
+	TestTrue(TEXT("neues Spiel startet M101"), Quests->GetQuestStatus(TEXT("M101")) == EEwigfelsQuestStatus::Active);
+
 	Quests->StartQuest(TEXT("M101"), true); // evtl. schon per auto_start aktiv
 	TestTrue(TEXT("M101 aktiv"), Quests->GetQuestStatus(TEXT("M101")) == EEwigfelsQuestStatus::Active);
 

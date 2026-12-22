@@ -2,6 +2,110 @@
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
   {
+   "de": "Hoch und runter vertauschen",
+   "en": "Invert up and down"
+  },
+  {
+   "de": "Gesamtlautstärke",
+   "en": "Master volume"
+  },
+  {
+   "de": "Zauber, Kampf und Schritte",
+   "en": "Spells, combat and footsteps"
+  },
+  {
+   "de": "Wetter und Natur",
+   "en": "Weather and nature"
+  },
+  {
+   "de": "Menü und Aufträge",
+   "en": "Menu and quests"
+  },
+  {
+   "de": "Grafik",
+   "en": "Graphics"
+  },
+  {
+   "de": "mittel",
+   "en": "medium"
+  },
+  {
+   "de": "hoch",
+   "en": "high"
+  },
+  {
+   "de": "sehr hoch",
+   "en": "very high"
+  },
+  {
+   "de": "niedrig",
+   "en": "low"
+  },
+  {
+   "de": "Bilder pro Sekunde",
+   "en": "Frames per second"
+  },
+  {
+   "de": "höchstens {0}",
+   "en": "up to {0}"
+  },
+  {
+   "de": "ohne Grenze",
+   "en": "unlimited"
+  },
+  {
+   "de": "Bild mit dem Monitor abgleichen",
+   "en": "VSync"
+  },
+  {
+   "de": "Bewegungsunschärfe",
+   "en": "Motion blur"
+  },
+  {
+   "de": "Größe der Untertitel",
+   "en": "Subtitle size"
+  },
+  {
+   "de": "Untertitel mit dunklem Hintergrund",
+   "en": "Subtitles with dark background"
+  },
+  {
+   "de": "Kamera-Wackeln",
+   "en": "Camera shake"
+  },
+  {
+   "de": "Helle Blitze",
+   "en": "Bright flashes"
+  },
+  {
+   "de": "Ton",
+   "en": "Sound"
+  },
+  {
+   "de": "Lesen und Sehen",
+   "en": "Reading and vision"
+  },
+  {
+   "de": "Lio kämpft im Übungshof mit",
+   "en": "Lio fights alongside you in the training yard"
+  },
+  {
+   "de": "Tag, Nacht und Wetter im Übungshof",
+   "en": "Day, night and weather in the training yard"
+  },
+  {
+   "de": "ja",
+   "en": "yes"
+  },
+  {
+   "de": "nein",
+   "en": "no"
+  },
+  {
+   "de": "{0}: {1}",
+   "en": "{0}: {1}"
+  },
+  {
    "de": "Tag, Nacht und Wetter im Übungshof: ja",
    "en": "Day, night and weather in the training yard: yes"
   },

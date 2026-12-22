@@ -35,6 +35,7 @@ public class Ewigfels : ModuleRules
 			"RenderCore",        // HUD: runde Formen (GWhiteTexture)
 			"Slate",             // Charakter-Editor-Fenster (ohne UMG-Asset)
 			"SlateCore",
+			"AudioMixer",        // Hörprobe aufnehmen (Ewigfels.Test.Klang)
 			"JsonUtilities",     // Look-Code (FJsonObjectConverter)
 			"ApplicationCore"    // Zwischenablage für Ewigfels.Look.Code
 		});

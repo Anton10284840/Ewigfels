@@ -44,4 +44,47 @@ public:
 	/** Tag, Nacht und Wetter im Übungshof. Aus = immer Abendlicht. */
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Himmel")
 	bool bDayCycle = true;
+
+	/** Lautstärken 0–1, 0 = aus. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Ton", meta = (ClampMin = 0, ClampMax = 1))
+	float VolumeMaster = 1.f;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Ton", meta = (ClampMin = 0, ClampMax = 1))
+	float VolumeEffects = 1.f;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Ton", meta = (ClampMin = 0, ClampMax = 1))
+	float VolumeAmbience = 1.f;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Ton", meta = (ClampMin = 0, ClampMax = 1))
+	float VolumeInterface = 1.f;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen")
+	bool bInvertLookY = false;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort", meta = (ClampMin = 0.8, ClampMax = 2))
+	float SubtitleScale = 1.f;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort")
+	bool bSubtitleBackground = true;
+
+	/** Faktor auf Rückstoß und Wackeln der Kamera. 0 = ruhig. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort", meta = (ClampMin = 0, ClampMax = 1))
+	float CameraShake = 1.f;
+
+	/** Kurze Vollbild-Aufheller bei Zaubern und das Aufleuchten bei Gewitter. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort")
+	bool bScreenFlashes = true;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Grafik")
+	bool bMotionBlur = true;
+
+	void ApplyMotionBlur() const;
+
+	/** Grafik läuft über UGameUserSettings der Engine; dort wird auch gespeichert. Stufe 0–3 (die niedrigste zählt). */
+	static int32 GetQuality();
+	static void SetQuality(int32 Level);
+	static int32 GetFrameLimit();
+	static void SetFrameLimit(int32 Limit);
+	static bool IsVSync();
+	static void SetVSync(bool bOn);
 };

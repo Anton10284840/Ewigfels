@@ -165,17 +165,25 @@ bool AEwigfelsMissionDirector::Boot()
 	{
 		return false;
 	}
+	UEwigfelsQuestSubsystem* Quests = GetQuests();
 	if (Title && Title->GetChoice() == EEwigfelsTitleChoice::Practice)
 	{
+		if (Quests)
+		{
+			Quests->HoldAutoQuests(); // sonst reißt der Prolog einen mit, sobald die Figur fertig ist
+		}
 		return true;
 	}
-	UEwigfelsQuestSubsystem* Quests = GetQuests();
 	UEwigfelsSaveSubsystem* Save = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsSaveSubsystem>() : nullptr;
 	const TCHAR* Cmd = FCommandLine::Get();
 	// Werkzeug-Läufe (Fotos, Messungen) starten mit -ExecCmds und wollen den leeren Hof
 	const bool bToolRun = FParse::Param(Cmd, TEXT("NoStory")) || FCString::Stristr(Cmd, TEXT("ExecCmds=")) != nullptr;
 	if (!Quests || !Save || !bAutoStartStory || bToolRun || Quests->GetSaveData().Quests.Num() > 0)
 	{
+		if (Quests && bToolRun)
+		{
+			Quests->HoldAutoQuests();
+		}
 		return true;
 	}
 	if (!FParse::Param(Cmd, TEXT("NewGame")))

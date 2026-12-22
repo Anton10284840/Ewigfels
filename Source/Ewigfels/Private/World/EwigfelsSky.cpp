@@ -5,6 +5,7 @@
 #include "Settings/EwigfelsSettings.h"
 #include "UI/EwigfelsTitleMenu.h"
 #include "World/EwigfelsMissionDirector.h"
+#include "World/EwigfelsSound.h"
 #include "World/EwigfelsTestArena.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
@@ -48,6 +49,8 @@ namespace
 	constexpr int32 RainRange = 3;
 	/** Heller wird keine Laterne (Lumen), sonst überstrahlt sie nachts die Gasse. */
 	constexpr float LampMax = 170.f;
+	/** Grad je Schritt der Sonne. */
+	constexpr float SunStep = 0.15f;
 	/** Nach einer Mission gehört der Nebel noch kurz dem Missions-Ablauf. */
 	constexpr float ReleaseDelay = 4.f;
 	const FName WeatherClear(TEXT("klar"));
@@ -388,6 +391,11 @@ bool AEwigfelsSky::ShouldHold() const
 	return Title && Title->IsOpen();
 }
 
+float AEwigfelsSky::GetShownHour() const
+{
+	return bHeld ? FEwigfelsSkyData::Get().MapHour : GetHour();
+}
+
 void AEwigfelsSky::ShowMapLight()
 {
 	bHeld = true;
@@ -466,8 +474,12 @@ void AEwigfelsSky::UpdateLightning(float DeltaSeconds)
 	}
 	else if (Time >= NextFlash)
 	{
-		Flash = 1.f;
+		Flash = UEwigfelsSettings::Get()->bScreenFlashes ? 1.f : 0.f;
 		NextFlash = 0.f;
+		if (UEwigfelsSoundSubsystem* Sound = GetWorld()->GetSubsystem<UEwigfelsSoundSubsystem>())
+		{
+			Sound->Thunder();
+		}
 	}
 }
 
@@ -495,7 +507,12 @@ void AEwigfelsSky::Apply(float DeltaSeconds)
 		// Sonne und Mond wandern 15 Grad je Stunde; der Mond steht um Mitternacht dort, wo die Karte ihr Abendlicht hat
 		const float Since = bNight ? FMath::Fmod(Hour + 12.f, 24.f) - 12.f : Hour - Data.MapHour;
 		const float Pitch = bNight ? Data.NightPitch : MixOpt(A->Pitch, B->Pitch, MapSunRotation.Pitch);
-		Sun->SetActorRotation(FRotator(Pitch, MapSunRotation.Yaw + Since * (bNight ? 6.f : 15.f), 0.f));
+		// Jede Drehung rechnet alle Schatten neu: darum in kleinen Schritten, die man nicht sieht
+		const FRotator Aim(Pitch, MapSunRotation.Yaw + Since * (bNight ? 6.f : 15.f), 0.f);
+		if (FMath::RadiansToDegrees(FMath::Acos(FMath::Min(1.0, Aim.Vector() | Sun->GetActorForwardVector()))) > SunStep)
+		{
+			Sun->SetActorRotation(Aim);
+		}
 	}
 	if (SkyLight.IsValid())
 	{

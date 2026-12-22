@@ -376,8 +376,16 @@ namespace
 		case 1: Shot(TEXT("1_Titel.png")); break;
 		case 2: if (Menu->GetWidget()) { Menu->GetWidget()->ShowSettings(true); } break;
 		case 3: Shot(TEXT("2_Einstellungen.png")); break;
-		case 4: Menu->Practice(); UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Editor offen=%d"), Creator->IsOpen()); Wait = 4.f; break;
-		case 5: Shot(TEXT("3_Editor.png")); break;
+		case 4: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Controls); } break;
+		case 5: Shot(TEXT("2a_Steuerung.png")); break;
+		case 6: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Sound); } break;
+		case 7: Shot(TEXT("2b_Ton.png")); break;
+		case 8: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Graphics); } break;
+		case 9: Shot(TEXT("2c_Grafik.png")); break;
+		case 10: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Comfort); } break;
+		case 11: Shot(TEXT("2d_Komfort.png")); break;
+		case 12: Menu->Practice(); UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Editor offen=%d"), Creator->IsOpen()); Wait = 4.f; break;
+		case 13: Shot(TEXT("3_Editor.png")); break;
 		default:
 			UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] fertig"));
 			if (bQuit)
