@@ -19,6 +19,7 @@ class UEwigfelsHandShieldComponent;
 class UEwigfelsComboComponent;
 class UEwigfelsDodgeRollComponent;
 class UEwigfelsDialogueCameraComponent;
+class UEwigfelsDialogueRunnerComponent;
 class UEwigfelsAppearanceComponent;
 class UEwigfelsSpellbookComponent;
 class UEwigfelsInputSetup;
@@ -68,6 +69,9 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsDialogueCameraComponent* GetDialogueCamera() const { return DialogueCamera; }
+
+	/** Laufendes Story-Gespräch (SUDS). */
+	UEwigfelsDialogueRunnerComponent* GetDialogueRunner() const { return DialogueRunner; }
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsCharacterMovementComponent* GetEwigfelsMovement() const;
@@ -215,6 +219,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsDialogueCameraComponent> DialogueCamera;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsDialogueRunnerComponent> DialogueRunner;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsPlaceholderBody> PlaceholderBody;

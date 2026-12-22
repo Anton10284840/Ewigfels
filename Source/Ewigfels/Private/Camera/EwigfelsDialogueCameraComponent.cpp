@@ -187,6 +187,14 @@ void UEwigfelsDialogueCameraComponent::ShowLine(int32 Index)
 	SetShot(ChooseShot(Line, Index == 0), Line.bPartnerSpeaks);
 }
 
+void UEwigfelsDialogueCameraComponent::SetPartner(AActor* Partner)
+{
+	if (bActive && Partner)
+	{
+		PartnerActor = Partner;
+	}
+}
+
 void UEwigfelsDialogueCameraComponent::SetShot(EEwigfelsDialogueShot Shot, bool bOnPartner)
 {
 	const AActor* Partner = PartnerActor.Get();

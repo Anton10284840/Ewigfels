@@ -4,6 +4,7 @@
 #include "Ewigfels.h"
 #include "Character/EwigfelsCharacter.h"
 #include "UI/EwigfelsHUD.h"
+#include "World/EwigfelsMissionDirector.h"
 #include "World/EwigfelsTestArena.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -52,6 +53,10 @@ void AEwigfelsGameMode::InitGame(const FString& MapName, const FString& Options,
 		Params.Name = TEXT("EwigfelsTestArena");
 		Arena = World->SpawnActor<AEwigfelsTestArena>(AEwigfelsTestArena::StaticClass(), FTransform::Identity, Params);
 		UE_LOG(LogEwigfels, Log, TEXT("GameMode: Testarena gespawnt (%s)"), bYard ? TEXT("Akademie-Hof") : TEXT("leeres Level"));
+	}
+	if (bYard && !AEwigfelsMissionDirector::Find(World))
+	{
+		World->SpawnActor<AEwigfelsMissionDirector>(); // Story: M101 …
 	}
 	if (Arena && !bHasStart)
 	{

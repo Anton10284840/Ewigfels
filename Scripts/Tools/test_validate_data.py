@@ -87,6 +87,30 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("'o9' gibt es in Quest Q1 nicht", out)
         self.assertNotIn("rep:Kollegium+5", out)
 
+    def test_missions_welt(self):
+        self.quest("Q1", stages=[{"id": "s1", "text": {"de": "x", "en": "x"}, "objectives": [
+            {"id": "o1", "kind": "reach", "target": "Tor", "marker": "Tor", "text": {"de": "a", "en": "a"}},
+            {"id": "o2", "kind": "interact", "target": "Lampe", "count": 2, "text": {"de": "a", "en": "a"}}]}])
+        folder = self.tmp / "Content/Data/World/Missionen"
+        folder.mkdir()
+        lamp = {"id": "L1", "target": "Lampe", "prompt": {"de": "a", "en": "a"}, "spots": [[0, 0, 0]]}
+        welt = {"quest": "Q1", "stages": [{"id": "s1", "spawn": [0, 0, 0]}], "zones": [{"target": "Tor", "loc": [1, 2, 3]}],
+                "props": [lamp, dict(lamp, id="L2")]}
+        (folder / "Q1.json").write_text(json.dumps(welt), encoding="utf-8")
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        welt["props"].pop()
+        welt["zones"] = []
+        welt["stages"][0]["id"] = "fehlt"
+        (folder / "Q1.json").write_text(json.dumps(welt), encoding="utf-8")
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        self.assertIn("reach 'Tor' braucht 1, in der Welt 0", out)
+        self.assertIn("interact 'Lampe' braucht 2, in der Welt 1", out)
+        self.assertIn("Wegpunkt 'Tor' gibt es in dieser Etappe nicht", out)
+        self.assertIn("Etappe 'fehlt' gibt es in der Quest nicht", out)
+        self.assertIn("braucht einen spawn", out)
+
     def test_spielzeit(self):
         self.quest("Q1", type="main", duration_min=120)
         code, out = run(self.tmp)
