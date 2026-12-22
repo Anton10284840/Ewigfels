@@ -1,0 +1,257 @@
+"""
+Plan von Kesselbrunn: rechnet aus Content/Data/World/Kesselbrunn_Dorf.json aus, welches Teil wo steht.
+Reines Python (kein unreal, kein bpy), damit Blender-Skript, Karten-Skript, Vorschau und Test denselben Plan benutzen.
+
+Koordinaten hier in Metern: o = Osten, n = Norden, z = oben, dreh in Grad gegen den Uhrzeigersinn (0 = Front nach Süden).
+In Unreal (cm, Y zeigt nach Süden): x = o * 100, y = -n * 100, yaw = -dreh.
+"""
+import json
+import math
+import os
+import random
+
+UEBERSTAND = 0.25   # so weit kragt jedes Fachwerkgeschoss vor
+KLEIN = ("Dampf", "Akad_Laterne", "Kampf_Fass", "Kampf_Kiste")
+
+
+def lade(content_dir=None):
+    d = content_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Content")
+    with open(os.path.join(d, "Data", "World", "Kesselbrunn_Dorf.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ---------- Rauschen und Gelände ----------
+
+def _h(i, j):
+    k = (i * 374761393 + j * 668265263) & 0xFFFFFFFF
+    k = ((k ^ (k >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((k ^ (k >> 16)) & 0xFFFF) / 65535.0
+
+
+def rauschen(x, y):
+    """Weiches Rauschen 0..1."""
+    i, j = math.floor(x), math.floor(y)
+    u, v = x - i, y - j
+    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+    return (_h(i, j) * (1 - u) + _h(i + 1, j) * u) * (1 - v) + (_h(i, j + 1) * (1 - u) + _h(i + 1, j + 1) * u) * v
+
+
+def stufe(a, b, x):
+    t = min(max((x - a) / (b - a), 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def q_von(o, n):
+    """Abstand zur Dorfmitte: 1 = Dorfrand, darüber beginnt der Hang."""
+    return math.hypot(o / 54.0, n / 50.0)
+
+
+def strecke(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = min(max(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / max(dx * dx + dy * dy, 1e-9), 0), 1)
+    return math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t)
+
+
+class Plan:
+    def __init__(self, cfg=None):
+        self.cfg = cfg or lade()
+        self.rng = random.Random(self.cfg["seed"])
+
+    # --- Boden ---
+    def weg_abstand(self, o, n):
+        return min(strecke((o, n), a, b) for w in self.cfg["wege"] for a, b in zip(w["punkte"][:-1], w["punkte"][1:]))
+
+    def gepflastert(self, o, n, rand=0.0):
+        return any(p["o"][0] - rand <= o <= p["o"][1] + rand and p["n"][0] - rand <= n <= p["n"][1] + rand for p in self.cfg["pflaster"])
+
+    def hoehe(self, o, n):
+        q = q_von(o, n)
+        k = max(q - 1.02, 0.0)
+        berg = 30.0 * stufe(0.0, 1.75, k) + 9.0 * k * (rauschen(o / 31, n / 31) - 0.35) + 2.2 * min(k * 3, 1) * (rauschen(o / 9 + 5, n / 9) - 0.5)
+        if k > 0:   # Wege schneiden sich flacher in den Hang
+            berg *= 0.38 + 0.62 * stufe(2.5, 17.0, self.weg_abstand(o, n))
+        flach = 0.0 if self.gepflastert(o, n, 1.0) else 0.1 * rauschen(o / 5, n / 5) * stufe(0, 3, q * 3)
+        return -0.05 + berg + flach
+
+    # --- Häuser ---
+    def masse(self, typ):
+        """Breite und Tiefe am breitesten Stock."""
+        s = self.cfg["haustypen"][typ]
+        k = 2 * UEBERSTAND * (len(s["stock"]) - 1)
+        return s["w"] + k, s["d"] + k
+
+    def ort(self, haus, x, y):
+        """Hauspunkt (x quer, y nach hinten, 0/0 = Mitte der Front) in Dorfkoordinaten."""
+        a = math.radians(haus["dreh"])
+        return haus["o"] + x * math.cos(a) - y * math.sin(a), haus["n"] + x * math.sin(a) + y * math.cos(a)
+
+    def ecken(self, haus, zugabe=0.0):
+        s = self.cfg["haustypen"][haus["typ"]]
+        w, d = self.masse(haus["typ"])
+        k = (d - s["d"]) / 2 + zugabe
+        w = w / 2 + zugabe
+        return [self.ort(haus, x, y) for x, y in ((-w, -k), (w, -k), (w, s["d"] + k), (-w, s["d"] + k))]
+
+    def im_haus(self, o, n, zugabe=0.3):
+        for h in self.cfg["haeuser"]:
+            s = self.cfg["haustypen"][h["typ"]]
+            a = math.radians(-h["dreh"])
+            dx, dy = o - h["o"], n - h["n"]
+            x, y = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
+            if abs(x) < s["w"] / 2 + zugabe and -zugabe < y < s["d"] + zugabe:
+                return True
+        return False
+
+    def first_hoehe(self, typ):
+        s = self.cfg["haustypen"][typ]
+        w, d = self.masse(typ)
+        spann = w if s["first"] == "giebel" else d
+        return sum(g[2] for g in s["stock"]) + 0.1 + spann / 2 * math.tan(math.radians(s["neigung"]))
+
+    def kamin_hoehe(self, typ):
+        """Oberkante des Schornsteins: über First, aber höchstens 2,3 m aus dem Dach."""
+        s = self.cfg["haustypen"][typ]
+        H = self.first_hoehe(typ)
+        ab = abs(s["kamin"][0] if s["first"] == "giebel" else s["kamin"][1])
+        return min(H + 0.85, H - ab * math.tan(math.radians(s["neigung"])) + 2.3)
+
+    # --- Alle Teile ---
+    def teile(self):
+        """Liste aus (Teil, o, n, z, dreh, Größe, Gruppe). Teil beginnt mit / = fremder Asset-Pfad."""
+        r, out = self.rng, []
+        out.append(("Gelaende", 0, 0, 0, 0, 1.0, "Boden"))
+        for h in self.cfg["haeuser"]:
+            s = self.cfg["haustypen"][h["typ"]]
+            out.append((("Haus_" + h["typ"]).replace("Haus_Haus_", "Haus_"), h["o"], h["n"], 0, h["dreh"], 1.0, "Haeuser"))
+            vor = -UEBERSTAND * (len(s["stock"]) - 1)
+            muster = s["stock"][0][1]
+            feld = s["w"] / len(muster)
+            tuer = [-s["w"] / 2 + feld * (i + 0.5) for i, m in enumerate(muster) if m in "TB"][-1]
+            if h.get("schild"):   # hängt neben der Tür unter dem ersten Vorsprung
+                x, y = self.ort(h, tuer + (feld * 0.5 if tuer < 0 else -feld * 0.5), 0.0)
+                out.append(("Schild_" + h["schild"], x, y, s["stock"][0][2] - 0.55, h["dreh"], 1.0, "Schilder"))
+            if "laube" not in s:
+                x, y = self.ort(h, tuer + 1.0, 0.0)
+                out.append(("Wandlaterne", x, y, 1.95, h["dreh"], 1.0, "Laternen"))
+                x, y = self.ort(h, tuer, -0.28)
+                if s["stock"][0][0] == "stein":
+                    out.append(("Stufe", x, y, 0, h["dreh"], 1.0, "Haeuser"))
+            kx, ky = s["kamin"]
+            x, y = self.ort(h, kx, s["d"] / 2 + ky)
+            if r.random() < 0.7:
+                out.append(("Dampf_Rauch", x, y, self.kamin_hoehe(h["typ"]) + 0.3, r.uniform(0, 180), r.uniform(0.8, 1.2), "Dampf"))
+        self._pflaster(out)
+        for t in self.cfg["teile"]:
+            for p in t["orte"]:
+                z = p[3] if len(p) > 3 else 0.0
+                g = "Dampf" if t["teil"] == "Dampf" else ("Laternen" if "aterne" in t["teil"] else "Requisiten")
+                out.append((t["teil"], p[0], p[1], z, p[2], p[4] if len(p) > 4 else 1.0, g))
+        for i in range(len(self.cfg["wimpel"])):
+            out.append(("Wimpel_%d" % i, 0, 0, 0, 0, 1.0, "Requisiten"))
+        self._gras(out)
+        self._bewuchs(out)
+        self._wald(out)
+        return out
+
+    def kacheln(self):
+        k = set()
+        for p in self.cfg["pflaster"]:
+            for i in range(round(p["o"][0] / 4), round(p["o"][1] / 4)):
+                for j in range(round(p["n"][0] / 4), round(p["n"][1] / 4)):
+                    k.add((i, j))
+        return sorted(k)
+
+    def _pflaster(self, out):
+        for i, j in self.kacheln():   # Kachel liegt mittig, darum einfach drehbar
+            out.append(("Kopfstein_" + self.rng.choice("ABC"), i * 4 + 2, j * 4 + 2, 0, self.rng.randrange(4) * 90, 1.0, "Boden"))
+
+    def _gras(self, out):
+        """Rasen auf den freien Flächen im Dorf, dicht am Pflaster."""
+        r = self.rng
+        for i in range(-40, 40):
+            for j in range(-37, 37):
+                o, n = i * 1.6 + r.uniform(-0.6, 0.6), j * 1.6 + r.uniform(-0.6, 0.6)
+                s = r.uniform(0.75, 1.15)
+                if q_von(o, n) > 1.25 or self.im_haus(o, n, 0.8 * s) or self.weg_abstand(o, n) < 1.7 + s:
+                    continue
+                if any(self.gepflastert(o + 1.15 * s * math.cos(a), n + 1.15 * s * math.sin(a)) for a in (0, 0.785, 1.571, 2.356, 3.142, 3.927, 4.712, 5.498)):
+                    continue
+                if not self.gepflastert(o, n, 5.0) and rauschen(o / 6 + 3, n / 6) + r.uniform(-0.15, 0.15) < 0.42:
+                    continue
+                out.append(("Wiese_" + r.choice("AABC"), o, n, self.hoehe(o, n), r.uniform(0, 360), s, "Rasen"))
+
+    def _bewuchs(self, out):
+        """Gras in den Fugen am Mauerfuß, Efeu an ein paar Wänden, verwehtes Laub auf dem Pflaster."""
+        r = self.rng
+        for h in self.cfg["haeuser"]:
+            s = self.cfg["haustypen"][h["typ"]]
+            w, d = s["w"], s["d"]
+            muster = s["stock"][0][1]
+            for x0, y0, wand, l in ((0, 0, 0, w), (w / 2, d / 2, 90, d), (0, d, 180, w), (-w / 2, d / 2, 270, d)):
+                n = int(l / 1.1)
+                for i in range(n):
+                    k = -l / 2 + l * (i + 0.5) / n
+                    if wand == 0 and muster[min(int((k + w / 2) / w * len(muster)), len(muster) - 1)] in "TB":
+                        continue
+                    if r.random() < 0.5:
+                        a = math.radians(wand)
+                        x, y = x0 + k * math.cos(a) + 0.13 * math.sin(a), y0 + k * math.sin(a) - 0.13 * math.cos(a)
+                        o, n_ = self.ort(h, x, y)
+                        out.append(("Fugengras_" + r.choice("AB"), o, n_, max(self.hoehe(o, n_), -0.01) if not self.gepflastert(o, n_) else 0.0, h["dreh"] + wand, r.uniform(0.7, 1.1), "Rasen"))
+        for haus, x, y, wand, teil, s in self.cfg["efeu"]:
+            h = next(q for q in self.cfg["haeuser"] if q["name"] == haus)
+            o, n = self.ort(h, x, y)
+            out.append(("Akad_Efeu_" + teil, o, n, 0, h["dreh"] + wand, s, "Rasen"))
+        zahl = 0
+        while zahl < 70:
+            p = r.choice(self.cfg["pflaster"])
+            o, n = r.uniform(*p["o"]), r.uniform(*p["n"])
+            if self.im_haus(o, n, 1.0) or math.hypot(o, n) < 4:
+                continue
+            out.append(("Akad_Laub_A", o, n, 0.0, r.uniform(0, 360), r.uniform(0.5, 1.0), "Rasen"))
+            zahl += 1
+
+    def _wald(self, out):
+        w, r, belegt = self.cfg["wald"], self.rng, []
+        for g in w["gruppen"]:
+            arten, zahl, versuche = w["arten"][g["art"]], 0, 0
+            ab = g.get("abstand", 0)
+            while zahl < g["anzahl"] and versuche < g["anzahl"] * 60:
+                versuche += 1
+                a, q = r.uniform(0, 2 * math.pi), math.sqrt(r.uniform(g["q"][0] ** 2, g["q"][1] ** 2))
+                o, n = 54 * q * math.cos(a), 50 * q * math.sin(a)
+                if max(abs(o), abs(n)) > 128 or self.weg_abstand(o, n) < g["weg_frei"] or self.gepflastert(o, n, 1.2) or self.im_haus(o, n, 1.0):
+                    continue
+                if ab and any((o - x) ** 2 + (n - y) ** 2 < max(ab, c) ** 2 for x, y, c in belegt):
+                    continue
+                if ab:
+                    belegt.append((o, n, ab if g["art"] == "baum" else 0))
+                s = r.uniform(*g["groesse"])
+                out.append((r.choice(arten), o, n, self.hoehe(o, n) - g.get("versenkt", 0) * s, r.uniform(0, 360),
+                            ("meter", s) if g.get("meter") else s, "Wald/" + g["name"]))
+                zahl += 1
+
+    # --- Licht ---
+    def lampen(self):
+        """Orte (o, n, z) der brennenden Laternen."""
+        out = []
+        for t in self.teile_fest():
+            if t[0] == "Akad_Laterne":
+                out.append((t[1], t[2], 3.05))
+            elif t[0] == "Wandlaterne":
+                a = math.radians(t[4])
+                out.append((t[1] + 0.45 * math.sin(a), t[2] - 0.45 * math.cos(a), t[3] + 0.2))
+        return out
+
+    def teile_fest(self):
+        """Plan immer mit frischem Zufall: gleiche Liste bei jedem Aufruf."""
+        self.rng = random.Random(self.cfg["seed"])
+        return self.teile()
+
+    def rand(self):
+        """Unsichtbare Wand am Kesselrand: (o, n, dreh, Länge)."""
+        out, zahl, q = [], 40, 2.3
+        P = [(54 * q * math.cos(2 * math.pi * i / zahl), 50 * q * math.sin(2 * math.pi * i / zahl)) for i in range(zahl + 1)]
+        for a, b in zip(P[:-1], P[1:]):
+            out.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), math.dist(a, b) + 1.0))
+        return out

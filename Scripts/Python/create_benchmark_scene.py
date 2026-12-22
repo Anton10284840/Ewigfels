@@ -77,7 +77,7 @@ def tagged(eas, prefix=""):
     out = []
     for a in eas.get_all_level_actors():
         tags = [str(t) for t in a.tags]
-        if TAG in tags and (not prefix or str(a.get_folder_path()).startswith("Benchmark/" + prefix)):
+        if TAG in tags and (not prefix or str(a.get_folder_path()).startswith(TAG + "/" + prefix)):
             out.append(a)
     return out
 
@@ -89,7 +89,7 @@ def clear(eas, prefix=""):
 
 def mark(actor, folder, label):
     actor.set_editor_property("tags", [unreal.Name(TAG)])
-    actor.set_folder_path("Benchmark/" + folder)
+    actor.set_folder_path(TAG + "/" + folder)
     actor.set_actor_label(label)
     return actor
 
@@ -179,6 +179,9 @@ WINDOWS = [(x, 2860, 1080) for x in (-2250, -750, 750, 2250, 3750)] + [(x, -2860
 LANTERNS = [(x, y, 352) for y in (2770, -2770) for x in range(-2750, 4000, 2000)] + [(-3770, y, 352) for y in (-1250, 750)] + \
            [(x, y, 305) for x in (760, -760) for y in (760, -760)] + [(x, y, 305) for x in (2000, -2000) for y in (330, -330)] + \
            [(3350, y, 305) for y in (520, -520)] + [(4400, 0, 420)]
+
+
+RUNE = (0, 0, 515)
 
 
 def directional(eas, p, label, index):
@@ -293,7 +296,7 @@ def build_light(eas, pr):
     if ln["lumen"] > 0:
         for i, loc in enumerate(LANTERNS):
             point(eas, loc, ln["lumen"], "Laterne_%02d" % i, kelvin=ln["kelvin"], radius=ln["radius"])
-    point(eas, (0, 0, 515), r["lumen"], "Rune_Brunnen", rgb=r["color"], radius=r["radius"])
+    point(eas, RUNE, r["lumen"], "Rune_Brunnen", rgb=r["color"], radius=r["radius"])
     log("Licht gesetzt: " + pr["name"])
 
 
@@ -393,4 +396,5 @@ def main():
     log("Fertig: %s. Kamera 'KeyShot' im Outliner > Rechtsklick > Pilot." % pr["name"])
 
 
-main()
+if __name__ == "__main__":   # build_kesselbrunn.py nutzt nur Licht und Kamera
+    main()

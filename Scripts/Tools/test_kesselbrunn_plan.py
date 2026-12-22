@@ -1,0 +1,79 @@
+"""Prüft den Dorfplan von Kesselbrunn: python Scripts/Tools/test_kesselbrunn_plan.py"""
+import math
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Python"))
+import kesselbrunn_plan as kp  # noqa: E402
+
+GROSS = {"Stand_Obst": 1.6, "Stand_Brot": 1.6, "Stand_Quarz": 1.6, "Stand_Stoff": 1.6, "Brunnen": 3.1, "Handkarren": 1.2, "Podest": 1.3}
+
+
+def trennt(P, Q):
+    """Zwei konvexe Vierecke: gibt es eine trennende Achse?"""
+    for A in (P, Q):
+        for (x0, y0), (x1, y1) in zip(A, A[1:] + A[:1]):
+            nx, ny = y1 - y0, x0 - x1
+            p, q = [x * nx + y * ny for x, y in P], [x * nx + y * ny for x, y in Q]
+            if max(p) <= min(q) or max(q) <= min(p):
+                return True
+    return False
+
+
+class PlanTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.p = kp.Plan()
+        cls.t = cls.p.teile_fest()
+
+    def test_haeuser_ueberlappen_nicht(self):
+        H = self.p.cfg["haeuser"]
+        for i, a in enumerate(H):
+            for b in H[i + 1:]:
+                self.assertTrue(trennt(self.p.ecken(a), self.p.ecken(b)), "%s / %s" % (a["name"], b["name"]))
+
+    def test_gassen_sind_frei(self):
+        """Vom Marktplatz führt jede Gasse mindestens 2,4 m breit bis zum Waldweg."""
+        for w in self.p.cfg["wege"]:
+            o, n = w["punkte"][0]
+            ziel = (20.0 if o > 20 else -20.0 if o < -20 else o, 16.0 if n > 16 else -16.0 if n < -16 else n)
+            for k in range(41):
+                x, y = o + (ziel[0] - o) * k / 40, n + (ziel[1] - n) * k / 40
+                for a in range(8):
+                    self.assertFalse(self.p.im_haus(x + 1.2 * math.cos(a * math.pi / 4), y + 1.2 * math.sin(a * math.pi / 4), 0.0), "%s bei %.1f/%.1f" % (w["name"], x, y))
+
+    def test_start_und_requisiten_stehen_frei(self):
+        s = self.p.cfg["start"]
+        self.assertFalse(self.p.im_haus(s["o"], s["n"], 1.0))
+        dinge = [(t, o, n, GROSS[t]) for t, o, n, *_ in self.t if t in GROSS]
+        for t, o, n, r in dinge:
+            self.assertFalse(self.p.im_haus(o, n, r * 0.7), "%s %.1f/%.1f steckt im Haus" % (t, o, n))
+            self.assertGreater(math.dist((s["o"], s["n"]), (o, n)), r + 1.0)
+        for i, a in enumerate(dinge):
+            for b in dinge[i + 1:]:
+                self.assertGreater(math.dist(a[1:3], b[1:3]), (a[3] + b[3]) * 0.8, "%s / %s" % (a[0], b[0]))
+
+    def test_tueren_sind_nicht_zugestellt(self):
+        for h in self.p.cfg["haeuser"]:
+            m = self.p.cfg["haustypen"][h["typ"]]
+            f = m["w"] / len(m["stock"][0][1])
+            for i, z in enumerate(m["stock"][0][1]):
+                if z in "TB":
+                    x, y = self.p.ort(h, -m["w"] / 2 + f * (i + 0.5), -1.0)
+                    for t, o, n, *_, g in self.t:
+                        if g in ("Requisiten", "Laternen") and t not in ("Wandlaterne", "Gully") and not t.startswith("Wimpel"):
+                            self.assertGreater(math.dist((x, y), (o, n)), 0.75, "%s vor der Tür von %s" % (t, h["name"]))
+
+    def test_plan_ist_wiederholbar(self):
+        self.assertEqual(self.t, self.p.teile_fest())
+
+    def test_pflaster_liegt_ueber_dem_gelaende(self):
+        for i, j in self.p.kacheln():
+            for a in range(5):
+                for b in range(5):
+                    self.assertLess(self.p.hoehe(i * 4 + a, j * 4 + b), -0.02)
+
+
+if __name__ == "__main__":
+    unittest.main()
