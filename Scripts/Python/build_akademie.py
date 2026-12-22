@@ -668,4 +668,5 @@ def main():
         les.save_current_level()
 
 
-main()
+if __name__ == "__main__":   # build_figur.py nutzt nur die Helfer
+    main()
