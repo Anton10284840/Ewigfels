@@ -111,7 +111,7 @@
         {
           "id": "o_klinke",
           "kind": "cast",
-          "target": "K_Klinkenlied",
+          "target": "K43",
           "marker": "Regal_K",
           "text": {
             "de": "Öffne den Bücherschlund mit dem Klinkenzauber",

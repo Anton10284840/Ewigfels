@@ -102,7 +102,7 @@
     {
       "id": "schutzkreis",
       "catalog_id": "K23",
-      "name": {"de": "Schutzkreis", "en": "Guardian Choir"},
+      "name": {"de": "Schutzkreis", "en": "Guardian Circle"},
       "incantation": "Tutelumbra",
       "school": "Schutz",
       "chord": ["Hall", "Quell", "Grund"],
@@ -133,7 +133,7 @@
     {
       "id": "nebelsiegel",
       "catalog_id": "K30",
-      "name": {"de": "Nebelsiegel", "en": "Mist Air"},
+      "name": {"de": "Nebelsiegel", "en": "Mist Sigil"},
       "incantation": "Nebulocaecum",
       "school": "Elementar",
       "chord": ["Quell", "Quell", "Hall"],
@@ -257,7 +257,7 @@
     {
       "id": "stummer_kreis",
       "catalog_id": "K59",
-      "name": {"de": "Stummer Kreis", "en": "Silent Choir"},
+      "name": {"de": "Stummer Kreis", "en": "Mute Circle"},
       "incantation": "Tacitumbrae",
       "school": "Ur",
       "chord": ["Urton", "Urton", "Urton"],

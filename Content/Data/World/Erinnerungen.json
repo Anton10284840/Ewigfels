@@ -44,6 +44,422 @@
      "height": 0.75
     }
    ]
+  },
+  {
+   "id": "M208_Stille_Hand",
+   "lines": [
+    {
+     "de": "„Verladen wird nur nachts. Und niemand singt.“",
+     "en": "“We only load at night. And nobody sings.”"
+    },
+    {
+     "de": "„Und wenn die Bergleute Fragen stellen?“",
+     "en": "“And if the miners ask questions?”"
+    },
+    {
+     "de": "„Mit dem Pulsstein fragt hier keiner mehr.“",
+     "en": "“With the pulse stone, no one asks anymore.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      200,
+      -150,
+      0
+     ],
+     "to": [
+      200,
+      -40,
+      0
+     ]
+    },
+    {
+     "from": [
+      210,
+      150,
+      0
+     ],
+     "to": [
+      200,
+      60,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N204_Faeden",
+   "lines": [
+    {
+     "de": "„Setz dich auf die Treppe, Agathe. Und warte.“",
+     "en": "“Sit on the stairs, Agathe. And wait.”"
+    },
+    {
+     "de": "„Wie lange denn?“",
+     "en": "“For how long?”"
+    },
+    {
+     "de": "„Bis ich dich rufe.“",
+     "en": "“Until I call you.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      180,
+      -60,
+      0
+     ],
+     "to": [
+      320,
+      -200,
+      0
+     ]
+    },
+    {
+     "from": [
+      180,
+      60,
+      0
+     ],
+     "to": [
+      180,
+      60,
+      0
+     ],
+     "height": 0.7
+    }
+   ]
+  },
+  {
+   "id": "N211_Schacht",
+   "lines": [
+    {
+     "de": "„Ist da oben jemand?“",
+     "en": "“Is someone up there?”"
+    },
+    {
+     "de": "„Ich kenne dein Lied. Kennst du auch meins?“",
+     "en": "“I know your song. Do you know mine?”"
+    },
+    {
+     "de": "„Sing weiter. Dann ist es nicht so dunkel.“",
+     "en": "“Keep singing. Then it is not so dark.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      220,
+      0,
+      0
+     ],
+     "to": [
+      160,
+      0,
+      0
+     ],
+     "height": 0.65
+    }
+   ]
+  },
+  {
+   "id": "M301_Letzter_Abend_1",
+   "lines": [
+    {
+     "de": "„Noch zwei Lieder, dann bauen wir den Stand ab.“",
+     "en": "“Two more songs, then we pack up the stall.”"
+    },
+    {
+     "de": "„Schau, wie bunt heute alles leuchtet!“",
+     "en": "“Look how brightly everything glows today!”"
+    },
+    {
+     "de": "„Tanz mit mir. Morgen ist auch noch ein Tag.“",
+     "en": "“Dance with me. There is always tomorrow.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      200,
+      -140,
+      0
+     ],
+     "to": [
+      220,
+      -30,
+      0
+     ]
+    },
+    {
+     "from": [
+      200,
+      140,
+      0
+     ],
+     "to": [
+      220,
+      30,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M301_Letzter_Abend_2",
+   "lines": [
+    {
+     "de": "„Die Musik klingt auf einmal so weit weg.“",
+     "en": "“The music suddenly sounds so far away.”"
+    },
+    {
+     "de": "„Mama, warum ist dein Kleid jetzt grau?“",
+     "en": "“Mama, why is your dress grey now?”"
+    },
+    {
+     "de": "„Gib mir die Hand. Und nicht umdrehen.“",
+     "en": "“Take my hand. And do not look back.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      200,
+      -40,
+      0
+     ],
+     "to": [
+      420,
+      -160,
+      0
+     ]
+    },
+    {
+     "from": [
+      200,
+      20,
+      0
+     ],
+     "to": [
+      420,
+      -100,
+      0
+     ],
+     "height": 0.6
+    }
+   ]
+  },
+  {
+   "id": "M301_Letzter_Abend_3",
+   "lines": [
+    {
+     "de": "„Haltet den Kreis! Er darf nicht brechen!“",
+     "en": "“Hold the circle! It must not break!”"
+    },
+    {
+     "de": "„Ich kann mich selbst nicht mehr hören.“",
+     "en": "“I can no longer hear myself.”"
+    },
+    {
+     "de": "„Sag etwas. Irgendwas. Bitte.“",
+     "en": "“Say something. Anything. Please.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      180,
+      -160,
+      0
+     ],
+     "to": [
+      180,
+      -120,
+      0
+     ]
+    },
+    {
+     "from": [
+      300,
+      0,
+      0
+     ],
+     "to": [
+      260,
+      0,
+      0
+     ]
+    },
+    {
+     "from": [
+      180,
+      160,
+      0
+     ],
+     "to": [
+      180,
+      120,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M302_Pier_9",
+   "lines": [
+    {
+     "de": "„Schnell jetzt. Das Schiff wartet nicht.“",
+     "en": "“Quickly now. The ship will not wait.”"
+    },
+    {
+     "de": "„Wohin bringt ihr uns?“",
+     "en": "“Where are you taking us?”"
+    },
+    {
+     "de": "„Dahin, wo euch niemand mehr hört.“",
+     "en": "“Somewhere no one will hear you.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      160,
+      -120,
+      0
+     ],
+     "to": [
+      380,
+      -120,
+      0
+     ]
+    },
+    {
+     "from": [
+      160,
+      -20,
+      0
+     ],
+     "to": [
+      380,
+      -40,
+      0
+     ]
+    },
+    {
+     "from": [
+      120,
+      80,
+      0
+     ],
+     "to": [
+      340,
+      40,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N303_Glockengrund",
+   "lines": [
+    {
+     "de": "„Käpt’n, das Wasser steigt!“",
+     "en": "“Captain, the water is rising!”"
+    },
+    {
+     "de": "„Haltet euch fest! Keiner lässt los!“",
+     "en": "“Hold on tight! Nobody lets go!”"
+    },
+    {
+     "de": "„Läut die Glocke, bis uns jemand hört!“",
+     "en": "“Ring the bell until someone hears us!”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      220,
+      -120,
+      0
+     ],
+     "to": [
+      200,
+      -60,
+      0
+     ]
+    },
+    {
+     "from": [
+      260,
+      0,
+      0
+     ],
+     "to": [
+      240,
+      0,
+      0
+     ],
+     "height": 1.05
+    },
+    {
+     "from": [
+      220,
+      120,
+      0
+     ],
+     "to": [
+      200,
+      60,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N322_Aelteste_Stimme",
+   "lines": [
+    {
+     "de": "„Sprich hinein. Die Muschel merkt es sich.“",
+     "en": "“Speak into it. The shell will remember.”"
+    },
+    {
+     "de": "„Und wenn der Sand es weitererzählt?“",
+     "en": "“And what if the sand tells everyone?”"
+    },
+    {
+     "de": "„Dann erzähl ihm etwas Schönes.“",
+     "en": "“Then tell it something beautiful.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      180,
+      -90,
+      0
+     ],
+     "to": [
+      180,
+      -40,
+      0
+     ]
+    },
+    {
+     "from": [
+      180,
+      110,
+      0
+     ],
+     "to": [
+      180,
+      40,
+      0
+     ],
+     "height": 0.75
+    }
+   ]
   }
  ]
 }

@@ -43,7 +43,7 @@
         {
           "id": "o_wiegenlied",
           "kind": "cast",
-          "target": "K_Wiegenlied",
+          "target": "K16",
           "marker": "M105_Baerchen",
           "text": {
             "de": "Beruhige das Borkenbär-Junge",
@@ -53,7 +53,7 @@
         {
           "id": "o_motten",
           "kind": "cast",
-          "target": "K_Lockruf",
+          "target": "K44",
           "marker": "M105_Mottenwiese",
           "text": {
             "de": "Locke die Glimmermotten zu einem Bild",
