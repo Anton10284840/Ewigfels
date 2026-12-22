@@ -3,6 +3,9 @@
 #include "World/EwigfelsTestArena.h"
 #include "Engine/StaticMeshActor.h"
 #include "World/EwigfelsTestNPC.h"
+#include "AI/EwigfelsCompanion.h"
+#include "Settings/EwigfelsSettings.h"
+#include "GameFramework/PlayerController.h"
 #include "World/EwigfelsSpellProp.h"
 #include "World/EwigfelsThrowable.h"
 #include "Magic/EwigfelsSpellTypes.h"
@@ -371,6 +374,7 @@ void AEwigfelsTestArena::SpawnNextWave()
 	}
 	const FVector Base = GetActorLocation();
 	SpawnThrowables();
+	JoinCompanion();
 	for (int32 i = 0; i < Creatures.Num(); ++i)
 	{
 		// Am Ostende der Arena, gestaffelt
@@ -387,6 +391,24 @@ void AEwigfelsTestArena::SpawnNextWave()
 	UE_LOG(LogEwigfels, Log, TEXT("Arena: Welle %d (%d Gegner)"), NextWave + 1, Creatures.Num());
 	++NextWave;
 	WaveClearedTime = -1.f;
+}
+
+void AEwigfelsTestArena::JoinCompanion()
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	APawn* Player = PC ? PC->GetPawn() : nullptr;
+	if (!Player || !UEwigfelsSettings::Get()->bCompanion || AEwigfelsCompanion::FindFor(Player))
+	{
+		return;
+	}
+	// Der Übungs-Lio macht jetzt selbst mit
+	const AActor* Talker = TestLio.Get();
+	const FVector At = Talker ? Talker->GetActorLocation() : Player->GetActorLocation() - Player->GetActorForwardVector() * 200.f;
+	if (TestLio.IsValid())
+	{
+		TestLio->Destroy();
+	}
+	AEwigfelsCompanion::Join(Player, TEXT("Lio"), At);
 }
 
 void AEwigfelsTestArena::ClearEnemies()

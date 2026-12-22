@@ -407,12 +407,12 @@ double UEwigfelsSaveSubsystem::GetPlayTimeSeconds() const
 FString UEwigfelsSaveSubsystem::MakeDefaultDisplayName() const
 {
 	const UWorld* World = GetGameInstance()->GetWorld();
-	FString Name = World ? UGameplayStatics::GetCurrentLevelName(World, true) : FString(TEXT("Velmark"));
-	if (Quests && !Quests->GetTrackedQuest().IsNone())
+	FEwigfelsQuestDef Quest;
+	if (Quests && Quests->GetQuestDefinition(Quests->GetTrackedQuest(), Quest) && !Quest.Title.IsEmpty())
 	{
-		Name += TEXT(" - ") + Quests->GetTrackedQuest().ToString();
+		return Quest.Title.ToString();
 	}
-	return Name;
+	return World ? UGameplayStatics::GetCurrentLevelName(World, true) : FString(TEXT("Velmark"));
 }
 
 FString UEwigfelsSaveSubsystem::GetLevelPackageName(const UWorld* World)

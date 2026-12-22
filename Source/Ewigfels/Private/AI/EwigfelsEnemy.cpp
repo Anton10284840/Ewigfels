@@ -61,20 +61,22 @@ void AEwigfelsEnemy::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 	DOREPLIFETIME(AEwigfelsEnemy, ThreatTarget);
 }
 
-AEwigfelsEnemy* AEwigfelsEnemy::SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds)
+AEwigfelsEnemy* AEwigfelsEnemy::SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds,
+	TSubclassOf<AEwigfelsEnemy> Class, TFunctionRef<void(AEwigfelsEnemy*)> Prepare)
 {
 	const UEwigfelsCombatComponent* MasterCombat = UEwigfelsCombatComponent::Find(Summoner);
 	if (!MasterCombat || !Summoner->HasAuthority())
 	{
 		return nullptr;
 	}
-	AEwigfelsEnemy* Helper = Summoner->GetWorld()->SpawnActorDeferred<AEwigfelsEnemy>(StaticClass(), At, Summoner, nullptr,
+	AEwigfelsEnemy* Helper = Summoner->GetWorld()->SpawnActorDeferred<AEwigfelsEnemy>(Class ? Class.Get() : StaticClass(), At, Summoner, nullptr,
 		ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
 	if (Helper)
 	{
 		Helper->SetCreatureId(Creature);
 		Helper->Master = Summoner;
 		Helper->Combat->SetTeam(MasterCombat->GetTeam());
+		Prepare(Helper);
 		UGameplayStatics::FinishSpawningActor(Helper, At);
 		Helper->SetLifeSpan(Seconds);
 	}

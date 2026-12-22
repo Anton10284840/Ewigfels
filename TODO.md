@@ -46,7 +46,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte)
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
-- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 22.12.: 38 von 60 Kernweisen als Daten fertig (Gruppe 4 in `Kampfweisen4.json`, am PC noch `Ewigfels.FX.Neu` laufen lassen und testen). Die restlichen 22 brauchen neue Bausteine im Code
+- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 22.12.: alle 60 Kernweisen wirkbar, als Nächstes Lehrer-, Koop- und Alltagsweisen
 
 ## C · Charakter-Editor 🟨
 
@@ -89,7 +89,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 Systeme:
 - [ ] 39. 🤖 Questlog, HUD, Karte, Kompass, Inventar, Läden
 - [ ] 40. 🤖 Tag-Nacht-Zyklus und Wetter
-- [ ] 41. 🤖 Begleiter Lio mit eigener Kampf-KI und Sprüchen
+- [x] 41. 🤖 Begleiter Lio mit eigener Kampf-KI und Sprüchen (im Übungshof, abschaltbar in den Einstellungen; in Missionen ab M102 mit `AEwigfelsCompanion::Join`)
 - [ ] 42. 🤖 Unterrichts-Minispiele, Glockenball, Probier-Modus für Weisen
 
 Welt bauen:

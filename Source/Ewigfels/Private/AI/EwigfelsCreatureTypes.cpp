@@ -39,13 +39,17 @@ namespace
 		}
 	}
 
-	/** Pfade in anim_sets sind relativ zu "path"; "Idle" → <path>/Idle.Idle */
+	/** Pfade in anim_sets sind relativ zu "path"; "Idle" → <path>/Idle.Idle. Mit "/" am Anfang: ganzer Pfad. */
 	FEwigfelsAnimSet ParseAnimSet(const TSharedPtr<FJsonObject>& Obj, const FString& Where, TArray<FString>& Errors)
 	{
 		FEwigfelsAnimSet Set;
 		FString Base;
 		Obj->TryGetStringField(TEXT("path"), Base);
-		auto ToPath = [&Base](const FString& Name) { return FSoftObjectPath(FString::Printf(TEXT("%s/%s.%s"), *Base, *Name, *Name)); };
+		auto ToPath = [&Base](const FString& Name)
+		{
+			const FString Full = Name.StartsWith(TEXT("/")) ? Name : Base / Name;
+			return FSoftObjectPath(Full + TEXT(".") + FPaths::GetBaseFilename(Full));
+		};
 		auto Read = [&](const TCHAR* Field, FSoftObjectPath& Out)
 		{
 			FString Name;

@@ -73,7 +73,7 @@
     {
       "id": "spurschein",
       "catalog_id": "K42",
-      "name": {"de": "Spurschein", "en": "Trace Tone"},
+      "name": {"de": "Spurschein", "en": "Trace Shine"},
       "incantation": "Vestigilumen",
       "school": "Wandel",
       "chord": ["Hall", "Hall", "Grund"],
@@ -104,7 +104,7 @@
     {
       "id": "schattensiegel",
       "catalog_id": "K45",
-      "name": {"de": "Schattensiegel", "en": "Shadow Air"},
+      "name": {"de": "Schattensiegel", "en": "Shadow Sigil"},
       "incantation": "Umbravelum",
       "school": "Wandel",
       "chord": ["Hall", "Firn", "Wachs"],
@@ -166,7 +166,7 @@
     {
       "id": "nachbildschritt",
       "catalog_id": "K54",
-      "name": {"de": "Nachbildschritt", "en": "Afterhall Step"},
+      "name": {"de": "Nachbildschritt", "en": "Afterimage Step"},
       "incantation": "Vestigipassum",
       "school": "Ur",
       "chord": ["Urton", "Urton", "Urton"],

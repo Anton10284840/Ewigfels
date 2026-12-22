@@ -1329,4 +1329,20 @@ bool AEwigfelsCharacter::GetMessage(FText& OutText, FLinearColor& OutColor, floa
 	return true;
 }
 
+void AEwigfelsCharacter::ShowBark(const FText& Speaker, const FText& Text, float Seconds)
+{
+	BarkSpeaker = Speaker;
+	BarkText = Text;
+	BarkUntil = GetWorld()->GetRealTimeSeconds() + Seconds;
+}
+
+bool AEwigfelsCharacter::GetBark(FText& OutSpeaker, FText& OutText, float& OutAlpha) const
+{
+	const float Left = BarkUntil - GetWorld()->GetRealTimeSeconds();
+	OutSpeaker = BarkSpeaker;
+	OutText = BarkText;
+	OutAlpha = FMath::Clamp(Left / 0.3f, 0.f, 1.f);
+	return Left > 0.f;
+}
+
 #undef LOCTEXT_NAMESPACE

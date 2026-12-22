@@ -95,6 +95,8 @@ protected:
 
 private:
 	void CheckWave();
+	/** Lio kämpft ab der ersten Welle mit (Einstellung bCompanion). */
+	void JoinCompanion();
 	void SpawnStatic();
 	void SpawnThrowables();
 	class AEwigfelsEnemy* SpawnEnemy(FName CreatureId, const FVector& Location, const FRotator& Rotation);

@@ -45,6 +45,9 @@ public:
 	/** Vom Boden bis zur Kapselmitte (Spawn-Höhe). */
 	static float HalfHeightOf(const FEwigfelsMissionNpc& Def);
 
+	/** Zieht einer Figur auf dem Baukasten-Skelett Kopf, Haare und Kleidung dieser Missions-Figur an. Nur Server. */
+	static void DressAs(const FEwigfelsMissionNpc& Def, const ACharacter* Figure, UEwigfelsAppearanceComponent* Appearance);
+
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|NPC")
 	TObjectPtr<UEwigfelsCombatComponent> Combat;
@@ -68,7 +71,6 @@ protected:
 private:
 	const FEwigfelsMissionNpc* GetDef() const;
 	void BuildBody(const FEwigfelsMissionNpc& Def);
-	void ApplyLook(const FEwigfelsMissionNpc& Def);
 	const APawn* FindNearestPlayer(float& OutDistance) const;
 
 	int32 PathIndex = 0;

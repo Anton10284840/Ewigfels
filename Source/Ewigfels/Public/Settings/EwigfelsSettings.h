@@ -36,4 +36,8 @@ public:
 	/** Controller: wie schnell die Kamera beim Laufen hinter die Figur dreht. 0 = nie. */
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1.5))
 	float FollowCameraSpeed = 1.f;
+
+	/** Lio kämpft im Übungshof mit. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Begleiter")
+	bool bCompanion = true;
 };

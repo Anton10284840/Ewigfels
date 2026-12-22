@@ -138,6 +138,10 @@ public:
 	/** Aktueller Hinweis, false wenn abgelaufen. Alpha blendet aus. */
 	bool GetMessage(FText& OutText, FLinearColor& OutColor, float& OutAlpha) const;
 
+	/** Zuruf eines Begleiters: unten im Bild, damit ihn die Zauberworte nicht verdrängen. */
+	void ShowBark(const FText& Speaker, const FText& Text, float Seconds);
+	bool GetBark(FText& OutSpeaker, FText& OutText, float& OutAlpha) const;
+
 	// --- Einstellungen (DefaultGame.ini: [/Script/Ewigfels.EwigfelsCharacter]) ---
 
 	/** Skeletal Mesh, das C++ beim Start setzt, wenn im Blueprint keins zugewiesen ist. Leer = Platzhalter. */
@@ -446,5 +450,8 @@ private:
 	FLinearColor MessageColor = FLinearColor::White;
 	float MessageStart = -100.f;
 	float MessageLength = 1.f;
+	FText BarkSpeaker;
+	FText BarkText;
+	float BarkUntil = -100.f;
 	FTimerHandle RespawnTimer;
 };

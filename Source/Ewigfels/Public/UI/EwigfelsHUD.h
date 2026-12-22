@@ -72,6 +72,7 @@ private:
 	void UpdateThreatSlowMotion(int32 ThreatCount);
 	void DrawFloatingNumbers();
 	void DrawMessage(AEwigfelsCharacter* Player);
+	void DrawBark(const AEwigfelsCharacter* Player);
 	void DrawInteractPrompt(AEwigfelsCharacter* Player);
 	void DrawSubtitles(AEwigfelsCharacter* Player);
 	void DrawHelp(AEwigfelsCharacter* Player);

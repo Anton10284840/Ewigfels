@@ -8,7 +8,7 @@
     {
       "id": "lichtwand",
       "catalog_id": "K19",
-      "name": {"de": "Lichtwand", "en": "Sound Wall"},
+      "name": {"de": "Lichtwand", "en": "Light Wall"},
       "incantation": "Murilumen",
       "school": "Schutz",
       "chord": ["Hall", "Grund", "Grund"],
@@ -71,7 +71,7 @@
       "id": "fesselkanon",
       "category": "kontrolle",
       "catalog_id": "K22",
-      "name": {"de": "Fesselkanon", "en": "Binding Canon"},
+      "name": {"de": "Fesselkanon", "en": "Fetter Chain"},
       "incantation": "Vinculignis",
       "school": "Schutz",
       "chord": ["Firn", "Strom", "Wachs"],
