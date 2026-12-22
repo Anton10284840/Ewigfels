@@ -1,0 +1,142 @@
+﻿Benchmark-Assets aus Fab/Megascans-Import, Stand 2026-12-04 19:45 UTC (aus Editor-Log + Content-Ordner)
+HINWEIS: Die meisten Fab-Pakete waren zu dem Zeitpunkt noch NICHT gespeichert (nur Autosave). Im Editor File > Save All, sonst fehlen sie auf der Platte.
+Legende: SM = Static Mesh, SKM/SK = Skeletal Mesh/Skeleton (Megaplant), PVE = Procedural-Vegetation-Asset, MAT = M_/MI_
+
+== /Game/Fab/Materials  (SM: 0, SKM/Tree: 0, PVE: 0, MAT: 28)
+
+== /Game/Fab/Megascans/3D/Medieval_Modular_Wall_uewibagdw  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/3D/Medieval_Modular_Wall_uewibagdw/Raw/uewibagdw_tier_0/StaticMeshes/uewibagdw_tier_0
+  MAT  /Game/Fab/Megascans/3D/Medieval_Modular_Wall_uewibagdw/Raw/uewibagdw_tier_0/Materials/MI_uewibagdw
+
+== /Game/Fab/Megascans/3D/Mossy_Castle_Wall_sdCbm  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/3D/Mossy_Castle_Wall_sdCbm/Raw/sdCbm_tier_0/StaticMeshes/sdCbm_tier_0
+  MAT  /Game/Fab/Megascans/3D/Mossy_Castle_Wall_sdCbm/Raw/sdCbm_tier_0/Materials/MI_sdCbm
+
+== /Game/Fab/Megascans/3D/Mossy_Castle_Wall_Structure_sdxbd  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/3D/Mossy_Castle_Wall_Structure_sdxbd/Raw/sdxbd_tier_0/StaticMeshes/sdxbd_tier_0
+  MAT  /Game/Fab/Megascans/3D/Mossy_Castle_Wall_Structure_sdxbd/Raw/sdxbd_tier_0/Materials/MI_sdxbd
+
+== /Game/Fab/Megascans/3D/Mossy_Rock_Formation_plFhY  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/3D/Mossy_Rock_Formation_plFhY/Raw/plFhY_tier_0/StaticMeshes/plFhY_tier_0
+  MAT  /Game/Fab/Megascans/3D/Mossy_Rock_Formation_plFhY/Raw/plFhY_tier_0/Materials/MI_plFhY
+
+== /Game/Fab/Megascans/3D/Old_Wooden_Bench_uchpfjefa  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/3D/Old_Wooden_Bench_uchpfjefa/Raw/uchpfjefa_tier_0/StaticMeshes/uchpfjefa_tier_0
+  MAT  /Game/Fab/Megascans/3D/Old_Wooden_Bench_uchpfjefa/Raw/uchpfjefa_tier_0/Materials/MI_uchpfjefa
+
+== /Game/Fab/Megascans/3D/Old_Wooden_Bench_ueigebjfa  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/3D/Old_Wooden_Bench_ueigebjfa/Raw/ueigebjfa_tier_0/StaticMeshes/ueigebjfa_tier_0
+  MAT  /Game/Fab/Megascans/3D/Old_Wooden_Bench_ueigebjfa/Raw/ueigebjfa_tier_0/Materials/MI_ueigebjfa
+
+== /Game/Fab/Megascans/Decals/Mossy_Cobblestone_Path_tdnlccjs  (SM: 0, SKM/Tree: 0, PVE: 0, MAT: 2)
+  MAT  /Game/Fab/Megascans/Decals/Mossy_Cobblestone_Path_tdnlccjs/Medium/tdnlccjs_tier_2/Materials/MI_tdnlccjs
+  MAT  /Game/Fab/Megascans/Decals/Mossy_Cobblestone_Path_tdnlccjs/Raw/tdnlccjs_tier_0/Materials/MI_tdnlccjs
+
+== /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia  (SM: 9, SKM/Tree: 0, PVE: 0, MAT: 1)
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarA
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarB
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarC
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarD
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarE
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarF
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarG
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarH
+  SM   /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarI
+  MAT  /Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/Materials/MI_wdvlditia
+
+== /Game/Fab/Mossy_Beach_Boulder_Photoscan  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 0)
+  SM   /Game/Fab/Mossy_Beach_Boulder_Photoscan/mossy_beach_boulder_photoscan/StaticMeshes/mossy_beach_boulder_photoscan
+
+== /Game/Fab/Old_Stone_Arch  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 0)
+  SM   /Game/Fab/Old_Stone_Arch/old_stone_arch/StaticMeshes/old_stone_arch
+
+== /Game/Fab/Rocky_Stone_Path_Scan  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 0)
+  SM   /Game/Fab/Rocky_Stone_Path_Scan/rocky_stone_path_scan/StaticMeshes/rocky_stone_path_scan
+
+== /Game/Fab/Stone_Arch_Pillars_-_Ruins  (SM: 1, SKM/Tree: 0, PVE: 0, MAT: 0)
+  SM   /Game/Fab/Stone_Arch_Pillars_-_Ruins/stone_arch_pillars_ruins/StaticMeshes/stone_arch_pillars_ruins
+
+== /Game/Megaplant_Library/Tree_European_Beech  (SM: 0, SKM/Tree: 44, PVE: 6, MAT: 2)
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Branch_European_Beech_01
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Branch_European_Beech_02
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Leaf_European_Beech_07
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Leaf_European_Beech_08
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Leaf_European_Beech_09
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Leaf_European_Beech_10
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Leaf_European_Beech_11
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Leaf_European_Beech_12
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Twig_European_Beech_01
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Twig_European_Beech_02
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Twig_European_Beech_03
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Twig_European_Beech_04
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Twig_European_Beech_05
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SK_Twig_European_Beech_06
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Branch_European_Beech_01
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Branch_European_Beech_02
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Leaf_European_Beech_07
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Leaf_European_Beech_08
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Leaf_European_Beech_09
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Leaf_European_Beech_10
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Leaf_European_Beech_11
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Leaf_European_Beech_12
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Twig_European_Beech_01
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Twig_European_Beech_02
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Twig_European_Beech_03
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Twig_European_Beech_04
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Twig_European_Beech_05
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Instances/SKM_Twig_European_Beech_06
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_A
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_A_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_B
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_B_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_C
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_C_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_D
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_D_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_A
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_A_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_B
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_B_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_C
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_C_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_D
+  SKM  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_D_Skeleton
+  PVE  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/PVE_European_Beech_01
+  PVE  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/PVE_European_Beech_01_Data
+  PVE  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/PVE_Preset_European_Beech_01
+  PVE  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/PVE_Preset_European_Beech_Saplings
+  PVE  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/PVE_Tree_European_Beech_Saplings_01
+  PVE  /Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/PVE_Tree_European_Beech_Saplings_01_Data
+  MAT  /Game/Megaplant_Library/Tree_European_Beech/Materials/MI_European_Beech_Bark_01
+  MAT  /Game/Megaplant_Library/Tree_European_Beech/Materials/MI_European_Beech_Foliage_01
+
+== /Game/Megaplant_Library/Tree_Hornbeam  (SM: 0, SKM/Tree: 22, PVE: 3, MAT: 2)
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Large_01
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Large_02
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Large_03
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Large_04
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Medium_01
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Medium_02
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SK_Branch_Hornbeam_Medium_03
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Large_01
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Large_02
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Large_03
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Large_04
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Medium_01
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Medium_02
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Instances/SKM_Branch_Hornbeam_Medium_03
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_C
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_C_Skeleton
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_D
+  SKM  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_D_Skeleton
+  PVE  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/PVE_Preset_Tree_Hornbeam_01
+  PVE  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/PVE_Tree_Hornbeam_01
+  PVE  /Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/PVE_Tree_Hornbeam_01_Data
+  MAT  /Game/Megaplant_Library/Tree_Hornbeam/Materials/MI_Tree_Hornbeam_01_Bark
+  MAT  /Game/Megaplant_Library/Tree_Hornbeam/Materials/MI_Tree_Hornbeam_01_Foliage
+
+Fehlgeschlagen/abgebrochen: Megascans 3d22b5f4, 9ae80d28, c43713b5; 'Pine Tree (218poly)'; abgebrochen d11cc01d, c3ea5b62 (Namen nicht im Log)

@@ -135,6 +135,23 @@ def fresh(path_dir, name, cls=unreal.Material, factory=None):
     return asset_tools.create_asset(name, path_dir, cls, factory or unreal.MaterialFactoryNew())
 
 
+def weather_mpc():
+    """MPC_Weather (ART_BIBLE §4.2) holen oder anlegen; Wetness muss existieren, sonst kompiliert das Material nicht."""
+    path = "/Game/Environment/Materials/MPC_Weather"
+    if not eal.does_asset_exist(path):
+        asset_tools.create_asset("MPC_Weather", "/Game/Environment/Materials", unreal.MaterialParameterCollection,
+                                 unreal.MaterialParameterCollectionFactoryNew())
+    mpc = unreal.load_asset(path)
+    params = list(mpc.get_editor_property("scalar_parameters"))
+    if "Wetness" not in [str(p.get_editor_property("parameter_name")) for p in params]:
+        p = unreal.CollectionScalarParameter()
+        p.set_editor_property("parameter_name", "Wetness")
+        params.append(p)
+        mpc.set_editor_property("scalar_parameters", params)
+        eal.save_loaded_asset(mpc)
+    return mpc
+
+
 def make_triplanar(defaults):
     """Weltbezogenes PBR: drei Projektionen (oben, vorne, seitlich), nach Flächennormale überblendet."""
     mat = fresh(MAT_DIR, "M_EwigfelsTriplanar")
@@ -218,9 +235,35 @@ def make_triplanar(defaults):
     amask = node(mat, unreal.MaterialExpressionComponentMask, 50, 900)
     amask.set_editor_property("r", True)
     connect(ao, "", amask, "")
-    mel.connect_material_property(tinted, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    # Nässe aus MPC_Weather (Regennacht): dunkler + glatter, nach oben zeigende Flächen stärker (Pfützen-Glanz)
+    wet = node(mat, unreal.MaterialExpressionCollectionParameter, -150, 500)
+    wet.set_editor_property("collection", weather_mpc())
+    wet.set_editor_property("parameter_name", "Wetness")
+    vn = node(mat, unreal.MaterialExpressionVertexNormalWS, -150, 620)
+    vz = node(mat, unreal.MaterialExpressionComponentMask, 0, 620)
+    vz.set_editor_property("b", True)
+    connect(vn, "", vz, "")
+    up = node(mat, unreal.MaterialExpressionLinearInterpolate, 150, 620)
+    up.set_editor_property("const_a", 0.6)
+    up.set_editor_property("const_b", 1.0)
+    connect(vz, "", up, "Alpha")
+    wmask = node(mat, unreal.MaterialExpressionMultiply, 300, 560)
+    connect(wet, "", wmask, "A")
+    connect(up, "", wmask, "B")
+    rwet = node(mat, unreal.MaterialExpressionLinearInterpolate, 450, 300)
+    rwet.set_editor_property("const_b", 0.06)
+    connect(rmask, "", rwet, "A")
+    connect(wmask, "", rwet, "Alpha")
+    dark = node(mat, unreal.MaterialExpressionLinearInterpolate, 250, -800)
+    dark.set_editor_property("const_a", 1.0)
+    dark.set_editor_property("const_b", 0.5)
+    connect(wmask, "", dark, "Alpha")
+    cwet = node(mat, unreal.MaterialExpressionMultiply, 450, -900)
+    connect(tinted, "", cwet, "A")
+    connect(dark, "", cwet, "B")
+    mel.connect_material_property(cwet, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
-    mel.connect_material_property(rmask, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(rwet, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(amask, "", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat)
