@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Game\n"
-"POT-Creation-Date: 2026-12-22 17:31\n"
-"PO-Revision-Date: 2026-12-22 17:31\n"
+"POT-Creation-Date: 2026-12-22 18:11\n"
+"PO-Revision-Date: 2026-12-22 18:11\n"
 "Language-Team: \n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -1634,79 +1634,93 @@ msgctxt "EwigfelsTitle,CompanionOn"
 msgid "Lio kämpft im Übungshof mit: ja"
 msgstr "Lio kämpft im Übungshof mit: ja"
 
+#. Key:	DayCycleOff
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(151)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(151)
+msgctxt "EwigfelsTitle,DayCycleOff"
+msgid "Tag, Nacht und Wetter im Übungshof: nein"
+msgstr "Tag, Nacht und Wetter im Übungshof: nein"
+
+#. Key:	DayCycleOn
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(151)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(151)
+msgctxt "EwigfelsTitle,DayCycleOn"
+msgid "Tag, Nacht und Wetter im Übungshof: ja"
+msgstr "Tag, Nacht und Wetter im Übungshof: ja"
+
 #. Key:	Back
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(153)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(153)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(157)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(157)
 msgctxt "EwigfelsTitle,Back"
 msgid "Zurück"
 msgstr "Zurück"
 
 #. Key:	Resume
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(158)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(158)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(162)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(162)
 msgctxt "EwigfelsTitle,Resume"
 msgid "Weiterspielen"
 msgstr "Weiterspielen"
 
 #. Key:	Settings
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(159)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(159)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(163)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(163)
 msgctxt "EwigfelsTitle,Settings"
 msgid "Einstellungen"
 msgstr "Einstellungen"
 
 #. Key:	ToTitle
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(160)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(160)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(164)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(164)
 msgctxt "EwigfelsTitle,ToTitle"
 msgid "Zum Startbildschirm"
 msgstr "Zum Startbildschirm"
 
 #. Key:	Quit
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(161)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(161)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(165)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(165)
 msgctxt "EwigfelsTitle,Quit"
 msgid "Beenden"
 msgstr "Beenden"
 
 #. Key:	Continue
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(168)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(168)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(172)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(172)
 msgctxt "EwigfelsTitle,Continue"
 msgid "Fortsetzen"
 msgstr "Fortsetzen"
 
 #. Key:	New
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(172)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(172)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(176)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(176)
 msgctxt "EwigfelsTitle,New"
 msgid "Neues Spiel"
 msgstr "Neues Spiel"
 
 #. Key:	NewSure
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(172)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(172)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(176)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(176)
 msgctxt "EwigfelsTitle,NewSure"
 msgid "Wirklich neu beginnen?"
 msgstr "Wirklich neu beginnen?"
 
 #. Key:	Practice
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(186)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(186)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(190)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(190)
 msgctxt "EwigfelsTitle,Practice"
 msgid "Übungshof"
 msgstr "Übungshof"
 
 #. Key:	PracticeNote
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(186)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(186)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(190)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(190)
 msgctxt "EwigfelsTitle,PracticeNote"
 msgid "Frei zaubern und kämpfen, ohne Geschichte"
 msgstr "Frei zaubern und kämpfen, ohne Geschichte"
 
 #. Key:	Off
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(264)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(264)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(268)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(268)
 msgctxt "EwigfelsTitle,Off"
 msgid "aus"
 msgstr "aus"
@@ -1740,36 +1754,36 @@ msgid "In den Spiegel schauen ({0})"
 msgstr "In den Spiegel schauen ({0})"
 
 #. Key:	Done
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
 msgctxt "EwigfelsMission,Done"
 msgid "Mission geschafft"
 msgstr "Mission geschafft"
 
 #. Key:	New
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
 msgctxt "EwigfelsMission,New"
 msgid "Neue Mission"
 msgstr "Neue Mission"
 
 #. Key:	Xp
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(852)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(852)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(857)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(857)
 msgctxt "EwigfelsMission,Xp"
 msgid "+{0} Erfahrung"
 msgstr "+{0} Erfahrung"
 
 #. Key:	Gold
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(858)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(858)
 msgctxt "EwigfelsMission,Gold"
 msgid "+{0} Gold"
 msgstr "+{0} Gold"
 
 #. Key:	Wip
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(858)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(858)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(863)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(863)
 msgctxt "EwigfelsMission,Wip"
 msgid "Diese Mission ist noch im Bau"
 msgstr "Diese Mission ist noch im Bau"

@@ -88,7 +88,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 
 Systeme:
 - [ ] 39. 🤖 Questlog, HUD, Karte, Kompass, Inventar, Läden
-- [ ] 40. 🤖 Tag-Nacht-Zyklus und Wetter
+- [x] 40. 🤖 Tag-Nacht-Zyklus und Wetter (`AEwigfelsSky`, Werte in `Content/Data/World/Himmel.json`; Regengeräusch und Donner fehlen noch)
 - [x] 41. 🤖 Begleiter Lio mit eigener Kampf-KI und Sprüchen (im Übungshof, abschaltbar in den Einstellungen; in Missionen ab M102 mit `AEwigfelsCompanion::Join`)
 - [ ] 42. 🤖 Unterrichts-Minispiele, Glockenball, Probier-Modus für Weisen
 

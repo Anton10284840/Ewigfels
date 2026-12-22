@@ -959,7 +959,7 @@ def regen(n=850, breit=8.0, hoch=10.0):
     t = Teil()
     for _ in range(n):
         x, y, k = r.uniform(-breit / 2, breit / 2), r.uniform(-breit / 2, breit / 2), r.random()
-        w, l, a = r.uniform(0.0012, 0.0026), r.uniform(0.22, 0.5), r.uniform(0, math.pi)
+        w, l, a = r.uniform(0.002, 0.004), r.uniform(0.3, 0.65), r.uniform(0, math.pi)
         dx, dy, z = w * math.cos(a), w * math.sin(a), k * hoch
         t.add([(x - dx, y - dy, z), (x + dx, y + dy, z), (x + dx, y + dy, z + l), (x - dx, y - dy, z + l)], [[0, 1, 2, 3]], "Regen", (k, r.random(), 0))
         t.add([(x - dy, y + dx, z), (x + dy, y - dx, z), (x + dy, y - dx, z + l), (x - dy, y + dx, z + l)], [[0, 1, 2, 3]], "Regen", (k, r.random(), 0))
