@@ -125,7 +125,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - **Die KI nutzt genau zwei `spells`.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
 - Große, langsame oder feststehende Bosse sind `ranged`: von weitem Geschoss oder Bodenfläche, aus der Nähe der Rundumschlag.
 - `anim_sets` gelten nur für die eigene Datei. `look.height` 0,4–3.
-- Dateien: `Phase3_Gegner.json` (Testarena), `Akt1_Gegner.json` (alle Gegner und Bosse aus Akt 1, Angriffe in `Spells/Akt1_Gegnerweisen.json`). Das Prüfskript listet Quest-Gegner auf, die noch keine Werte haben.
+- Dateien: `Phase3_Gegner.json` (Testarena), `Akt1_Gegner.json` (alle Gegner und Bosse aus Akt 1, Angriffe in `Spells/Akt1_Gegnerweisen.json`), `Akt2_Gegner.json` (ebenso für Akt 2). Das Prüfskript listet Quest-Gegner auf, die noch keine Werte haben.
 - Noch nicht im Code: Boss-Phasen, Aufgeben bei wenig Leben, Platzen in Brut, Marionetten.
 - Nahkämpfer greifen höchstens zu zweit gleichzeitig an (Kampf-Regie), die anderen kreisen.
 

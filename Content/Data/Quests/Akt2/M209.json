@@ -76,7 +76,7 @@
         {
           "id": "o_novizen",
           "kind": "defeat",
-          "target": "Stille_Hand_Novize",
+          "target": "Novize",
           "count": 6,
           "text": {
             "de": "Brich den Takt der Novizen",

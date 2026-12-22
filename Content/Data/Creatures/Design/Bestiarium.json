@@ -1267,7 +1267,7 @@
       "redemption": "Egon Ruß schaltet ihn ab (Russgrube befreit)"
     },
     {
-      "id": "Boss_Moorkoenigin",
+      "id": "Moorkoenigin",
       "name": {
         "de": "Moorkönigin",
         "en": "Bog Queen"
@@ -1393,7 +1393,7 @@
       "redemption": "überlebt immer"
     },
     {
-      "id": "Boss_Mara",
+      "id": "Mara_Taktgeberin",
       "name": {
         "de": "Mara Vandermeer, die Löscherin",
         "en": "Mara Vandermeer, the Timekeeper"

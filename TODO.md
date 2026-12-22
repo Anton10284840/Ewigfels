@@ -115,6 +115,7 @@ Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Reg
 
 - [ ] 54. Akt 2: Graumoor, Glastiefen · Boss Mara · Reittiere Gischtrobbe + Glutdachs
   - [x] 🤖 Hauptmissionen M201–M210 als Quest-JSON + 29 Dialoge (PR #18)
+  - [x] 🤖 Kampfwerte: 19 Gegner und Bosse (22.12.). Fehlen: Schattenweber und Kristallwal (brauchen eigenen Code)
   - [x] 🤖 Regionen Graumoor + Glastiefen: N201–N216 + 23 Dialoge, Glutdachs-Zähmquest N216 (PR #18)
 - [ ] 55. Akt 3: Tiedmar, Weiße Zinnen, Kaelschlucht · Boss Wächter von Kael · Sturmschwinge + Dünenschreiter
   - [x] 🤖 Hauptmissionen M301–M310 als Quest-JSON + 26 Dialoge (PR #20)

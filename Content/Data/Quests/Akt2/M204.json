@@ -126,7 +126,7 @@
         {
           "id": "o_wachen",
           "kind": "defeat",
-          "target": "Stille_Hand_Novize",
+          "target": "Novize",
           "count": 5,
           "text": {
             "de": "Besiege die Wachen",
