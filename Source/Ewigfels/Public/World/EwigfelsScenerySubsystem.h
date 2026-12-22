@@ -17,9 +17,13 @@ class EWIGFELS_API UEwigfelsScenerySubsystem : public UWorldSubsystem
 public:
 	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 
+	/** Gras, Laub und Efeu: man läuft hindurch, und ihr Schatten steht still. */
+	static bool IsSoftPlant(const FString& MeshName);
+
 protected:
 	virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
 
 private:
 	void FreezeScenery();
+	void SoftenPlants();
 };
