@@ -384,8 +384,10 @@ namespace
 		case 9: Shot(TEXT("2c_Grafik.png")); break;
 		case 10: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Comfort); } break;
 		case 11: Shot(TEXT("2d_Komfort.png")); break;
-		case 12: Menu->Practice(); UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Editor offen=%d"), Creator->IsOpen()); Wait = 4.f; break;
-		case 13: Shot(TEXT("3_Editor.png")); break;
+		case 12: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Difficulty); } break;
+		case 13: Shot(TEXT("2e_Schwierigkeit.png")); break;
+		case 14: Menu->Practice(); UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Editor offen=%d"), Creator->IsOpen()); Wait = 4.f; break;
+		case 15: Shot(TEXT("3_Editor.png")); break;
 		default:
 			UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] fertig"));
 			if (bQuit)

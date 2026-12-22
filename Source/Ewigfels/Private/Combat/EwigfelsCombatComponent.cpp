@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Settings/EwigfelsDifficulty.h"
 #include "Combat/EwigfelsComboComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Combat/EwigfelsForcedMotionComponent.h"
@@ -116,6 +117,15 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 	{
 		const FEwigfelsStatusDef* ActiveDef = StatusDef(Active.Id);
 		Info.Amount *= ActiveDef ? ActiveDef->DamageTakenMultiplier : 1.f;
+	}
+
+	if (Team == EEwigfelsTeam::Player)
+	{
+		const UEwigfelsCombatComponent* Attacker = Find(Info.Instigator);
+		if (Attacker && Attacker->GetTeam() == EEwigfelsTeam::Enemy)
+		{
+			Info.Amount *= FEwigfelsDifficulty::Get().EnemyDamage;
+		}
 	}
 
 	EEwigfelsHitResult Result = EEwigfelsHitResult::Hit;

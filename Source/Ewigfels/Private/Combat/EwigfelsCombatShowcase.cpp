@@ -253,6 +253,7 @@ namespace
 		int32 Still = 0;
 		FVector LastSpot = FVector::ZeroVector;
 		float LastHealth = 0.f;
+		float Lost = 0.f;
 		bool bQuit = false;
 		int32 Phase = INDEX_NONE;
 		bool bGaveUp = false;
@@ -272,6 +273,7 @@ namespace
 		if (Self->GetHealth() < G->LastHealth)
 		{
 			++G->Hurt;
+			G->Lost += G->LastHealth - Self->GetHealth();
 		}
 		Self->SetMaxHealth(Self->GetMaxHealth(), true);
 		G->LastHealth = Self->GetHealth();
@@ -294,7 +296,7 @@ namespace
 		const bool bDone = !Near && G->Wave >= Arena->Waves.Num();
 		if (bDone || G->Beat > G->MaxBeat || G->Still > 45)
 		{
-			UE_LOG(LogTemp, Display, TEXT("[Gefecht] fertig: %d Wellen, %d Schlaege, %d Treffer eingesteckt, geschafft=%d"), G->Wave, G->Beat, G->Hurt, bDone);
+			UE_LOG(LogTemp, Display, TEXT("[Gefecht] fertig: %d Wellen, %d Schlaege, %d Treffer eingesteckt (%.0f Leben), geschafft=%d"), G->Wave, G->Beat, G->Hurt, G->Lost, bDone);
 			Hero->GetWorldTimerManager().ClearTimer(G->Timer);
 			if (G->bQuit) { FPlatformMisc::RequestExit(false); }
 			return;
@@ -318,7 +320,7 @@ namespace
 		// Fernkämpfer halten Abstand: hinterhergehen, sonst endet der Kampf nie
 		if (AController* C = Hero->GetController())
 		{
-			if (To.Size() > 1700.f) { UAIBlueprintHelperLibrary::SimpleMoveToActor(C, Near); }
+			if (To.Size() > 1300.f) { UAIBlueprintHelperLibrary::SimpleMoveToActor(C, Near); }
 			else { C->StopMovement(); }
 		}
 		if (To.Size() < 2200.f)

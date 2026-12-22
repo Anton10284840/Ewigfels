@@ -22,7 +22,7 @@ public:
 	void ShowSettings(bool bShow);
 
 	/** Unterseiten der Einstellungen. */
-	enum class EPage : uint8 { Overview, Controls, Sound, Graphics, Comfort };
+	enum class EPage : uint8 { Overview, Controls, Sound, Graphics, Comfort, Difficulty };
 	void ShowPage(EPage NewPage);
 
 	virtual bool SupportsKeyboardFocus() const override { return true; }

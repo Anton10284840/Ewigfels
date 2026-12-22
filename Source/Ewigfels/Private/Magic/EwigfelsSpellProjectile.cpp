@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Magic/EwigfelsSpellProjectile.h"
+#include "Ewigfels.h"
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "Magic/EwigfelsSpellVisuals.h"
@@ -10,14 +11,18 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "NiagaraComponent.h"
 
+static constexpr float WorldRadius = 6.f;
+
 AEwigfelsSpellProjectile::AEwigfelsSpellProjectile()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
 	bReplicates = true;
 	SetReplicatingMovement(true);
 	SetCanBeDamaged(false);
@@ -97,7 +102,8 @@ void AEwigfelsSpellProjectile::ConfigureMovement()
 	}
 	bMovementConfigured = true;
 	const auto& D = Spell->Delivery;
-	Collision->SetSphereRadius(FMath::Max(2.f, D.Radius));
+	// An der Welt nur dünn, sonst bleiben dicke Geschosse an Bänken und Mauerkanten hängen. Ziele trifft SweepTargets mit voller Dicke.
+	Collision->SetSphereRadius(FMath::Clamp(D.Radius, 2.f, WorldRadius));
 	Movement->InitialSpeed = D.Speed;
 	Movement->MaxSpeed = FMath::Max(D.Speed * 1.5f, 100.f);
 	Movement->ProjectileGravityScale = D.Gravity;
@@ -128,8 +134,20 @@ void AEwigfelsSpellProjectile::BeginPlay()
 	{
 		Collision->IgnoreActorWhenMoving(Caster, true);
 	}
+	// Geschosse fliegen aneinander vorbei
+	for (TActorIterator<AEwigfelsSpellProjectile> It(GetWorld()); It; ++It)
+	{
+		if (*It != this)
+		{
+			Collision->IgnoreActorWhenMoving(*It, true);
+			It->Collision->IgnoreActorWhenMoving(this, true);
+		}
+	}
 	if (HasAuthority())
 	{
+		LastSweep = GetActorLocation();
+		AddTickPrerequisiteComponent(Movement);
+		SetActorTickEnabled(true);
 		Collision->OnComponentBeginOverlap.AddDynamic(this, &AEwigfelsSpellProjectile::OnOverlap);
 		Collision->OnComponentHit.AddDynamic(this, &AEwigfelsSpellProjectile::OnBlockingHit);
 		if (const FEwigfelsSpellDef* Spell = GetSpell())
@@ -142,6 +160,39 @@ void AEwigfelsSpellProjectile::BeginPlay()
 		}
 	}
 	ApplyVisuals();
+}
+
+void AEwigfelsSpellProjectile::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	SweepTargets();
+}
+
+void AEwigfelsSpellProjectile::SweepTargets()
+{
+	const FEwigfelsSpellDef* Spell = GetSpell();
+	const FVector From = LastSweep;
+	LastSweep = GetActorLocation();
+	if (bImpacted || !Spell || Spell->Delivery.Radius <= WorldRadius)
+	{
+		return; // dünne Geschosse trifft die eigene Bewegung schon
+	}
+	FCollisionObjectQueryParams Objects;
+	Objects.AddObjectTypesToQuery(ECC_Pawn);
+	Objects.AddObjectTypesToQuery(ECC_PhysicsBody);
+	const FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsProjectile), false, this);
+	TArray<FHitResult> Hits;
+	GetWorld()->SweepMultiByObjectType(Hits, From, LastSweep, FQuat::Identity, Objects, FCollisionShape::MakeSphere(Spell->Delivery.Radius), Params);
+	Hits.Sort([](const FHitResult& A, const FHitResult& B) { return A.Distance < B.Distance; });
+	for (const FHitResult& H : Hits)
+	{
+		const bool bWasReflected = bReflected;
+		OnOverlap(Collision, H.GetActor(), H.GetComponent(), H.Item, !H.bStartPenetrating, H);
+		if (bImpacted || bReflected != bWasReflected)
+		{
+			return;
+		}
+	}
 }
 
 void AEwigfelsSpellProjectile::OnRep_SpellId()
@@ -228,6 +279,11 @@ void AEwigfelsSpellProjectile::OnBlockingHit(UPrimitiveComponent* HitComp, AActo
 	{
 		return;
 	}
+	SweepTargets(); // wer knapp vor der Wand steht, wird noch getroffen
+	if (bImpacted)
+	{
+		return;
+	}
 	const FEwigfelsSpellDef* Spell = GetSpell();
 	if (Spell && WallBouncesUsed < Spell->Delivery.WallBounces)
 	{
@@ -236,6 +292,7 @@ void AEwigfelsSpellProjectile::OnBlockingHit(UPrimitiveComponent* HitComp, AActo
 		Multicast_Impact(Hit.ImpactPoint, Hit.ImpactNormal);
 		return;
 	}
+	UE_LOG(LogEwigfels, Verbose, TEXT("[Geschoss] %s endet an %s (%s) bei %s"), *SpellId.ToString(), *GetNameSafe(OtherActor), *GetNameSafe(OtherComp), *Hit.ImpactPoint.ToCompactString());
 	Impact(Hit.ImpactPoint, Hit.ImpactNormal);
 }
 
@@ -246,6 +303,7 @@ void AEwigfelsSpellProjectile::Reflect(AActor* NewOwner, const FVector& Location
 		return;
 	}
 	bReflected = true;
+	LastSweep = GetActorLocation();
 	AActor* OldOwner = GetOwner();
 	if (OldOwner)
 	{

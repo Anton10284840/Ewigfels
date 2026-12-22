@@ -2,6 +2,54 @@
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
   {
+   "de": "Schwierigkeit",
+   "en": "Difficulty"
+  },
+  {
+   "de": "Geschichte",
+   "en": "Story"
+  },
+  {
+   "de": "Normal",
+   "en": "Normal"
+  },
+  {
+   "de": "Schwer",
+   "en": "Hard"
+  },
+  {
+   "de": "Meister",
+   "en": "Master"
+  },
+  {
+   "de": "Schwache Gegner, viel Zeit zum Kontern",
+   "en": "Weak enemies, plenty of time to counter"
+  },
+  {
+   "de": "Ausgewogen, so ist das Spiel gedacht",
+   "en": "Balanced, the way the game is meant to be played"
+  },
+  {
+   "de": "Gegner treffen härter und greifen öfter an",
+   "en": "Enemies hit harder and attack more often"
+  },
+  {
+   "de": "Fast doppelter Schaden, knappe Konter",
+   "en": "Almost double damage, tight counters"
+  },
+  {
+   "de": "{0} (gewählt)",
+   "en": "{0} (selected)"
+  },
+  {
+   "de": "Schaden der Gegner",
+   "en": "Enemy damage"
+  },
+  {
+   "de": "Zeit zum Kontern",
+   "en": "Time to counter"
+  },
+  {
    "de": "Hauptgeschichte",
    "en": "Main story"
   },

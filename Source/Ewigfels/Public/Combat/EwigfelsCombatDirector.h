@@ -20,7 +20,7 @@ struct FEwigfelsHitEvent
 DECLARE_MULTICAST_DELEGATE_OneParam(FEwigfelsHitEventSignature, const FEwigfelsHitEvent&);
 
 /**
- * Kampf-Koordinator pro Welt (GDD §5): verteilt Angriffs-Plätze, damit nie mehr als MaxMeleeAttackers gleichzeitig
+ * Kampf-Koordinator pro Welt (GDD §5): verteilt Angriffs-Plätze, damit nie mehr als FEwigfelsDifficulty::MeleeAttackers gleichzeitig
  * auf denselben Spieler einschlagen (fair, lesbar; im Koop pro Spieler getrennt). Nur Server.
  * Außerdem Sammelstelle für Treffer-Ereignisse (HUD, lokal).
  */
@@ -39,8 +39,6 @@ public:
 
 	/** Anzahl Nahkämpfer, die gerade Target angreifen (für Tests). */
 	int32 CountAttackers(const AActor* Target) const;
-
-	int32 MaxMeleeAttackers = 2;
 
 	/** Treffer melden/abonnieren (HUD). */
 	void BroadcastHit(const FEwigfelsHitEvent& Event) { OnHit.Broadcast(Event); }

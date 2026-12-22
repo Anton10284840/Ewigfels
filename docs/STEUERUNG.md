@@ -59,6 +59,10 @@ Solange das Buch offen ist, schluckt ein eigener Eingabe-Kontext (Priorität 100
 Mausrad oder LT/RT zoomt, Klick oder A setzt eine eigene Markierung (türkis), Rechtsklick oder X löscht sie. Gold = Ziele des verfolgten Auftrags.
 **Kompass** oben: Norden = -Y, Osten = +X. Abschaltbar unter Einstellungen → Lesen und Sehen. Code: `UI/EwigfelsJournal.*`, `UI/SEwigfelsJournalWidget.*`, Bildtest: `Ewigfels.Test.Reisebuch quit`.
 
+## Schwierigkeit
+Einstellungen → Schwierigkeit: Geschichte, Normal, Schwer, Meister, dazu zwei Regler (Schaden der Gegner, Zeit zum Kontern). Werte: `Content/Data/World/Schwierigkeit.json`, Code: `FEwigfelsDifficulty`.
+Schaden, Tempo und Konter ändern sich sofort, das Leben gilt für neu erscheinende Gegner. Im Koop zählt die Stufe des Gastgebers. Zum Testen: `Ewigfels.Schwierigkeit 0–3`, danach `Ewigfels.Test.Gefecht quit`.
+
 ## Code
 - Aktionen und Tasten: `Character/EwigfelsInputSetup.cpp`
 - Sets, Zauber-Ebene (RB), Zielwechsel per Ruck, Geräte-Erkennung: `Character/EwigfelsCharacter.cpp` (`SelectSet`, `InputSpellLayer*`, `InputLook*Extra`, `InputAnyKey`)
