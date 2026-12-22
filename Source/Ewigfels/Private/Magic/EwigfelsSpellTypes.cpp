@@ -27,27 +27,7 @@ namespace
 	/** "Text" oder {"de": "...", "en": "..."}; Rückfall Deutsch (gleiche Regel wie Quests). */
 	FText ReadSpellLocText(const TSharedPtr<FJsonObject>& Obj, const FString& Field)
 	{
-		const TSharedPtr<FJsonValue> Value = Obj->TryGetField(Field);
-		if (!Value.IsValid())
-		{
-			return FText::GetEmpty();
-		}
-		FString Plain;
-		if (Value->TryGetString(Plain))
-		{
-			return FText::FromString(Plain);
-		}
-		const TSharedPtr<FJsonObject>* LocObj = nullptr;
-		if (Value->TryGetObject(LocObj) && LocObj)
-		{
-			const FString Lang = EwigfelsLanguage::Get();
-			FString Out;
-			if ((*LocObj)->TryGetStringField(Lang, Out) || (*LocObj)->TryGetStringField(TEXT("de"), Out))
-			{
-				return FText::FromString(Out);
-			}
-		}
-		return FText::GetEmpty();
+		return Obj.IsValid() ? EwigfelsLanguage::TextFromJson(Obj->TryGetField(Field)) : FText::GetEmpty();
 	}
 
 	FName ReadSpellName(const TSharedPtr<FJsonObject>& Obj, const FString& Field)
