@@ -173,11 +173,12 @@ def build_blockout(eas):
 
 # ---------- Licht ----------
 
-# Fensterlichter (vor den Fassaden) und Laternen (an den Arkaden-Säulen)
-WINDOWS = [(x, 2950, 900) for x in (-3000, -1500, 0, 1500, 3000)] + \
-          [(x, -2950, 800) for x in (-2000, 0, 2000)] + \
-          [(-3950, y, 1000) for y in (-1500, 0, 1500)] + [(-3600, 2050, 3400)]
-LANTERNS = [(-3200 + i * 1600, 2550, 420) for i in range(5)]
+# Orte passend zu Benchmark_Hof.json: warmer Schein vor den Maßwerkfenstern, Hängelampen im Kreuzgang, Laternen am Platz
+WINDOWS = [(x, 2860, 1080) for x in (-2250, -750, 750, 2250, 3750)] + [(x, -2860, 1080) for x in (-2750, -750, 1250, 2750)] + \
+          [(-3860, y, 1080) for y in (-1750, -250, 1250)] + [(3850, 0, 1000)]
+LANTERNS = [(x, y, 352) for y in (2770, -2770) for x in range(-2750, 4000, 2000)] + [(-3770, y, 352) for y in (-1250, 750)] + \
+           [(x, y, 305) for x in (760, -760) for y in (760, -760)] + [(x, y, 305) for x in (2000, -2000) for y in (330, -330)] + \
+           [(3350, y, 305) for y in (520, -520)] + [(4400, 0, 420)]
 
 
 def directional(eas, p, label, index):
@@ -292,7 +293,7 @@ def build_light(eas, pr):
     if ln["lumen"] > 0:
         for i, loc in enumerate(LANTERNS):
             point(eas, loc, ln["lumen"], "Laterne_%02d" % i, kelvin=ln["kelvin"], radius=ln["radius"])
-    point(eas, (0, 0, 330), r["lumen"], "Rune_Brunnen", rgb=r["color"], radius=r["radius"])
+    point(eas, (0, 0, 515), r["lumen"], "Rune_Brunnen", rgb=r["color"], radius=r["radius"])
     log("Licht gesetzt: " + pr["name"])
 
 
@@ -333,6 +334,17 @@ def build_rain(eas, on):
     clear(eas, "Regen")
     if not on:
         return
+    zelle = "/Game/Environment/Academy/SM_Akad_Regen"
+    if eal.does_asset_exist(zelle):   # 8 x 8 x 10 m, nur unter freiem Himmel (Kreuzgang bleibt trocken)
+        mesh = unreal.load_asset(zelle)
+        for x in list(range(-3100, 3900, 800)) + list(range(5300, 9000, 800)):
+            for y in range(-2000, 2001, 800):
+                a = eas.spawn_actor_from_object(mesh, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=4, yaw=(x // 100 + y // 100) % 4 * 90))
+                a.static_mesh_component.set_editor_property("cast_shadow", False)
+                a.set_actor_enable_collision(False)
+                mark(a, "Regen", "Regen_%d_%d" % (x, y))
+        log("Regen: Zellen")
+        return
     ns = find_rain_system()
     if ns is None:
         warn("Kein Regen-System gefunden (Name mit 'Rain'/'Regen'). Szene ist nass, aber ohne Tropfen.")
@@ -369,7 +381,8 @@ def main():
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     if not open_map(les):
         return
-    if not only_light or not tagged(eas, "Grundform"):
+    fertig = eal.does_asset_exist("/Game/Environment/Academy/SM_Akad_Fluegel_A")   # Baukasten da: build_akademie.py baut den Hof
+    if not fertig and (not only_light or not tagged(eas, "Grundform")):
         clear(eas, "Grundform")
         build_blockout(eas)
     build_light(eas, pr)

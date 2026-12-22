@@ -1,0 +1,70 @@
+{
+ "_info": "Kameras für Scripts/Python/benchmark_bilder.py. loc in cm, rot = [Neigung, Drehung] in Grad.",
+ "kameras": [
+  {
+   "name": "hof",
+   "loc": [
+    -3150,
+    -400,
+    260
+   ],
+   "rot": [
+    3,
+    7
+   ],
+   "fov": 80
+  },
+  {
+   "name": "boden",
+   "loc": [
+    -1450,
+    -700,
+    150
+   ],
+   "rot": [
+    4,
+    27
+   ],
+   "fov": 72
+  },
+  {
+   "name": "kreuzgang",
+   "loc": [
+    -2700,
+    2760,
+    175
+   ],
+   "rot": [
+    2,
+    -3
+   ],
+   "fov": 74
+  },
+  {
+   "name": "turm",
+   "loc": [
+    700,
+    -1700,
+    170
+   ],
+   "rot": [
+    14,
+    135
+   ],
+   "fov": 80
+  },
+  {
+   "name": "wald",
+   "loc": [
+    5700,
+    -420,
+    190
+   ],
+   "rot": [
+    1,
+    2
+   ],
+   "fov": 75
+  }
+ ]
+}
