@@ -60,6 +60,9 @@ public:
 	UPROPERTY() TObjectPtr<UInputAction> SwitchTarget;
 	UPROPERTY() TObjectPtr<UInputAction> Interact;
 	UPROPERTY() TObjectPtr<UInputAction> ToggleHelp;
+	/** Reisebuch: Aufträge (J / View) und Karte (M). */
+	UPROPERTY() TObjectPtr<UInputAction> Journal;
+	UPROPERTY() TObjectPtr<UInputAction> Map;
 	UPROPERTY() TObjectPtr<UInputAction> Finisher;
 	/** Ohne Bindung: schluckt Tasten, die im Game Animation Sample sonst Unsinn auslösen. */
 	UPROPERTY() TObjectPtr<UInputAction> Swallow;

@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Game\n"
-"POT-Creation-Date: 2026-12-22 18:49\n"
-"PO-Revision-Date: 2026-12-22 18:49\n"
+"POT-Creation-Date: 2026-12-22 20:59\n"
+"PO-Revision-Date: 2026-12-22 20:59\n"
 "Language-Team: \n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -396,50 +396,50 @@ msgid "„{0}“ ist noch nicht freigeschaltet."
 msgstr "\"{0}\" isn't unlocked yet."
 
 #. Key:	NoAtem
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1027)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1027)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1053)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1053)
 msgctxt "EwigfelsCharacter,NoAtem"
 msgid "Kein Atem"
 msgstr "Out of breath"
 
 #. Key:	Cooldown
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1030)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1030)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1056)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1056)
 msgctxt "EwigfelsCharacter,Cooldown"
 msgid "Siegel lädt noch"
 msgstr "Sigil still charging"
 
 #. Key:	CannotAct
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1033)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1033)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1059)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1059)
 msgctxt "EwigfelsCharacter,CannotAct"
 msgid "Gerade nicht möglich"
 msgstr "Not possible right now"
 
 #. Key:	Parry
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1085)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1085)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1111)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1111)
 msgctxt "EwigfelsCharacter,Parry"
 msgid "Reinschein!"
 msgstr "Pure Shine!"
 
 #. Key:	Dodged
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1105)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1105)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1131)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1131)
 msgctxt "EwigfelsCharacter,Dodged"
 msgid "Ausgewichen"
 msgstr "Dodged"
 
 #. Key:	Died
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1266)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1266)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1292)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1292)
 msgctxt "EwigfelsCharacter,Died"
 msgid "Du sinkst zu Boden …"
 msgstr "You sink to the ground …"
 
 #. Key:	NoAtemDodge
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(354)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(354)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(357)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(357)
 msgctxt "EwigfelsCharacter,NoAtemDodge"
 msgid "Kein Atem zum Ausweichen"
 msgstr "No breath to dodge"
@@ -529,365 +529,449 @@ msgid "Steht dir gut!"
 msgstr "Looks good on you!"
 
 #. Key:	Continue
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1047)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1047)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1052)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1052)
 msgctxt "EwigfelsHUD,Continue"
 msgid "weiter"
 msgstr "next"
 
+#. Key:	JournalHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1071)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1071)
+msgctxt "EwigfelsHUD,JournalHint"
+msgid "Reisebuch"
+msgstr "Travel journal"
+
 #. Key:	HelpHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1057)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1057)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1075)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1075)
 msgctxt "EwigfelsHUD,HelpHint"
 msgid "Steuerung"
 msgstr "Controls"
 
+#. Key:	QuestHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1076)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1076)
+msgctxt "EwigfelsHUD,QuestHint"
+msgid "Aufträge"
+msgstr "Quests"
+
+#. Key:	MapHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1077)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1077)
+msgctxt "EwigfelsHUD,MapHint"
+msgid "Karte"
+msgstr "Map"
+
 #. Key:	HMove
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1062)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1062)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1083)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1083)
 msgctxt "EwigfelsHUD,HMove"
 msgid "Laufen"
 msgstr "Move"
 
 #. Key:	HJump
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1063)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1063)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1084)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1084)
 msgctxt "EwigfelsHUD,HJump"
 msgid "Springen"
 msgstr "Jump"
 
 #. Key:	HDodge
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1064)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1064)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1085)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1085)
 msgctxt "EwigfelsHUD,HDodge"
 msgid "Ausweichen"
 msgstr "Dodge"
 
 #. Key:	HCast
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1065)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1065)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1086)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1086)
 msgctxt "EwigfelsHUD,HCast"
 msgid "Funkenstoß"
 msgstr "Spark Burst"
 
 #. Key:	HShield
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1066)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1066)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1087)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1087)
 msgctxt "EwigfelsHUD,HShield"
 msgid "Schild (kurz vor Treffer = Konter)"
 msgstr "Shield (just before a hit = counter)"
 
 #. Key:	HQuick
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1067)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1067)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1088)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1088)
 msgctxt "EwigfelsHUD,HQuick"
 msgid "Siegel 1–6 wirken"
 msgstr "Cast Sigils 1–6"
 
 #. Key:	HSets
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1068)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1068)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1089)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1089)
 msgctxt "EwigfelsHUD,HSets"
 msgid "Zauber-Set wechseln"
 msgstr "Switch spell set"
 
 #. Key:	HBook
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1069)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1069)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1090)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1090)
 msgctxt "EwigfelsHUD,HBook"
 msgid "Zauberbuch: 4 Sets belegen"
 msgstr "Sigil Book: fill 4 sets"
 
 #. Key:	HLock
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1070)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1070)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1091)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1091)
 msgctxt "EwigfelsHUD,HLock"
 msgid "Ziel aufschalten"
 msgstr "Lock on target"
 
 #. Key:	HSwitch
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1071)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1071)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1092)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1092)
 msgctxt "EwigfelsHUD,HSwitch"
 msgid "Ziel wechseln"
 msgstr "Switch target"
 
 #. Key:	HFinisher
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1072)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1072)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1093)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1093)
 msgctxt "EwigfelsHUD,HFinisher"
 msgid "Finisher (Leiste voll)"
 msgstr "Finisher (bar full)"
 
 #. Key:	HTalk
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1073)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1073)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1094)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1094)
 msgctxt "EwigfelsHUD,HTalk"
 msgid "Sprechen"
 msgstr "Talk"
 
+#. Key:	HJournal
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1095)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1095)
+msgctxt "EwigfelsHUD,HJournal"
+msgid "Reisebuch: Aufträge und Karte"
+msgstr "Travel journal: quests and map"
+
 #. Key:	HHide
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1074)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1074)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1096)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1096)
 msgctxt "EwigfelsHUD,HHide"
 msgid "Hilfe aus"
 msgstr "Hide help"
 
 #. Key:	HelpTitle
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1082)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1082)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1104)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1104)
 msgctxt "EwigfelsHUD,HelpTitle"
 msgid "Steuerung"
 msgstr "Controls"
 
 #. Key:	HTip
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1092)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1092)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1114)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1114)
 msgctxt "EwigfelsHUD,HTip"
 msgid "Tipp: einfrieren, dann Hammerglanz = Zerspringen"
 msgstr "Tip: freeze, then Hammer Gleam = Shatter"
 
 #. Key:	BookTitle
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1157)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1157)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1179)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1179)
 msgctxt "EwigfelsHUD,BookTitle"
 msgid "Zauberbuch"
 msgstr "Sigil Book"
 
 #. Key:	BookSub
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1158)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1158)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1180)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1180)
 msgctxt "EwigfelsHUD,BookSub"
 msgid "Belege 4 Sets mit je 6 Siegeln"
 msgstr "Fill 4 sets with 6 Sigils each"
 
 #. Key:	BookSet
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1177)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1177)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1199)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1199)
 msgctxt "EwigfelsHUD,BookSet"
 msgid "Set {0}"
 msgstr "Set {0}"
 
 #. Key:	BookActive
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1178)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1178)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1200)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1200)
 msgctxt "EwigfelsHUD,BookActive"
 msgid " (aktiv)"
 msgstr " (active)"
 
 #. Key:	Empty
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1214)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1214)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1236)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1236)
 msgctxt "EwigfelsHUD,Empty"
 msgid "leer"
 msgstr "empty"
 
 #. Key:	NoCards
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1302)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1302)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1324)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1324)
 msgctxt "EwigfelsHUD,NoCards"
 msgid "Noch keine Siegel gelernt – geh in den Unterricht!"
 msgstr "No Sigils learned yet – off to class!"
 
 #. Key:	BBrowse
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1312)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1312)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1334)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1334)
 msgctxt "EwigfelsHUD,BBrowse"
 msgid "blättern"
 msgstr "browse"
 
 #. Key:	BPut
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1312)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1312)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1334)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1334)
 msgctxt "EwigfelsHUD,BPut"
 msgid "auf Platz legen"
 msgstr "place in slot"
 
 #. Key:	BBack
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1313)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1313)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1335)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1335)
 msgctxt "EwigfelsHUD,BBack"
 msgid "zurück"
 msgstr "back"
 
 #. Key:	BDirect
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1313)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1313)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1335)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1335)
 msgctxt "EwigfelsHUD,BDirect"
 msgid "direkt auf Platz"
 msgstr "straight to slot"
 
 #. Key:	BClose
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1314)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1314)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1336)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1336)
 msgctxt "EwigfelsHUD,BClose"
 msgid "schließen"
 msgstr "close"
 
 #. Key:	BPick
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1314)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1314)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1336)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1336)
 msgctxt "EwigfelsHUD,BPick"
 msgid "Platz wählen"
 msgstr "Choose slot"
 
 #. Key:	BSet
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1314)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1314)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1336)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1336)
 msgctxt "EwigfelsHUD,BSet"
 msgid "Set wählen"
 msgstr "Choose set"
 
 #. Key:	BClose2
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1315)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1315)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1337)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1337)
 msgctxt "EwigfelsHUD,BClose2"
 msgid "Buch zu"
 msgstr "Close book"
 
 #. Key:	Parried
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(163)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(163)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(167)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(167)
 msgctxt "EwigfelsHUD,Parried"
 msgid "Reinschein!"
 msgstr "Pure Shine!"
 
 #. Key:	Warded
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(177)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(177)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(181)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(181)
 msgctxt "EwigfelsHUD,Warded"
 msgid "Braucht {0}!"
 msgstr "Needs {0}!"
 
 #. Key:	Miss
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(187)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(187)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(191)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(191)
 msgctxt "EwigfelsHUD,Miss"
 msgid "Ausgewichen"
 msgstr "Dodged"
 
 #. Key:	NoPawn
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(370)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(370)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(374)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(374)
 msgctxt "EwigfelsHUD,NoPawn"
 msgid "Nocturna"
 msgstr "Nocturna"
 
 #. Key:	Life
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(457)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(457)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(462)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(462)
 msgctxt "EwigfelsHUD,Life"
 msgid "Leben"
 msgstr "Health"
 
 #. Key:	Again
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(531)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(531)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(536)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(536)
 msgctxt "EwigfelsHUD,Again"
 msgid "nochmal!"
 msgstr "again!"
 
 #. Key:	SetLabel
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(613)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(613)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(618)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(618)
 msgctxt "EwigfelsHUD,SetLabel"
 msgid "Set {0}"
 msgstr "Set {0}"
 
 #. Key:	LayerHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(619)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(619)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(624)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(624)
 msgctxt "EwigfelsHUD,LayerHint"
 msgid "halten"
 msgstr "hold"
 
 #. Key:	SetHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(619)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(619)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(624)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(624)
 msgctxt "EwigfelsHUD,SetHint"
 msgid "Set"
 msgstr "Set"
 
 #. Key:	ComboHits
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(800)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(800)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(805)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(805)
 msgctxt "EwigfelsHUD,ComboHits"
 msgid "Treffer"
 msgstr "Hits"
 
 #. Key:	ComboRank2
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(803)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(803)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(808)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(808)
 msgctxt "EwigfelsHUD,ComboRank2"
 msgid "Sturm"
 msgstr "Storm"
 
 #. Key:	ComboRank3
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(803)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(803)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(808)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(808)
 msgctxt "EwigfelsHUD,ComboRank3"
 msgid "Entfesselt"
 msgstr "Unleashed"
 
 #. Key:	ComboRank1
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(804)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(804)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(809)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(809)
 msgctxt "EwigfelsHUD,ComboRank1"
 msgid "Wirbel"
 msgstr "Vortex"
 
 #. Key:	FinisherReady
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(845)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(845)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(850)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(850)
 msgctxt "EwigfelsHUD,FinisherReady"
 msgid "Finisher bereit"
 msgstr "Finisher ready"
 
 #. Key:	Wip
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(158)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(158)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(162)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(162)
 msgctxt "EwigfelsHUDQuest,Wip"
 msgid "Diese Mission ist noch im Bau"
 msgstr "This mission is still under construction"
 
+#. Key:	E
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,E"
+msgid "O"
+msgstr "E"
+
+#. Key:	N
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,N"
+msgid "N"
+msgstr "N"
+
+#. Key:	NE
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,NE"
+msgid "NO"
+msgstr "NE"
+
+#. Key:	NW
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,NW"
+msgid "NW"
+msgstr "NW"
+
+#. Key:	S
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,S"
+msgid "S"
+msgstr "S"
+
+#. Key:	SE
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,SE"
+msgid "SO"
+msgstr "SE"
+
+#. Key:	SW
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,SW"
+msgid "SW"
+msgstr "SW"
+
+#. Key:	W
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(268)
+msgctxt "EwigfelsHUDQuest,W"
+msgid "W"
+msgstr "W"
+
 #. Key:	Move
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(236)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(236)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(318)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(318)
 msgctxt "EwigfelsHUDQuest,Move"
 msgid "Laufen"
 msgstr "Move"
 
 #. Key:	Jump
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(237)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(237)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(319)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(319)
 msgctxt "EwigfelsHUDQuest,Jump"
 msgid "Springen"
 msgstr "Jump"
 
 #. Key:	Dodge
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(238)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(238)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(320)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(320)
 msgctxt "EwigfelsHUDQuest,Dodge"
 msgid "Ausweichen"
 msgstr "Dodge"
 
 #. Key:	Next
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(83)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(83)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(87)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(87)
 msgctxt "EwigfelsHUDQuest,Next"
 msgid "weiter"
 msgstr "next"
 
 #. Key:	Take
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(83)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(83)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(87)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(87)
 msgctxt "EwigfelsHUDQuest,Take"
 msgid "antworten"
 msgstr "reply"
 
 #. Key:	Browse
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(88)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(88)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(92)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(92)
 msgctxt "EwigfelsHUDQuest,Browse"
 msgid "wählen"
 msgstr "choose"
@@ -1578,6 +1662,160 @@ msgctxt "EwigfelsCreator,NoMarks"
 msgid "Hier gibt es gerade nichts zum Aussuchen."
 msgstr "Nothing to choose here right now."
 
+#. Key:	North
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(241)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(241)
+msgctxt "EwigfelsJournal,North"
+msgid "N"
+msgstr "N"
+
+#. Key:	Quests
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(290)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(290)
+msgctxt "EwigfelsJournal,Quests"
+msgid "Aufträge"
+msgstr "Quests"
+
+#. Key:	Map
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(291)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(291)
+msgctxt "EwigfelsJournal,Map"
+msgid "Karte"
+msgstr "Map"
+
+#. Key:	HintQuestPad
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(357)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(357)
+msgctxt "EwigfelsJournal,HintQuestPad"
+msgid "Steuerkreuz: auswählen     A: verfolgen     LB / RB: Seite     Y: Steuerung anzeigen     B: zurück"
+msgstr "D-pad: select     A: track     LB / RB: page     Y: show controls     B: back"
+
+#. Key:	HintQuestKey
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(358)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(358)
+msgctxt "EwigfelsJournal,HintQuestKey"
+msgid "Klick oder Pfeiltasten: auswählen     Enter: verfolgen     Q / E: Seite     Esc: zurück"
+msgstr "Click or arrow keys: select     Enter: track     Q / E: page     Esc: back"
+
+#. Key:	HintMapPad
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(362)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(362)
+msgctxt "EwigfelsJournal,HintMapPad"
+msgid "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen     X: Markierung löschen     B: zurück"
+msgstr "Left stick: move     LT / RT: zoom     A: place marker     X: remove marker     B: back"
+
+#. Key:	HintMapKey
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(363)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(363)
+msgctxt "EwigfelsJournal,HintMapKey"
+msgid "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen     Rechtsklick: Markierung löschen     Esc: zurück"
+msgstr "Drag: move     Mouse wheel: zoom     Click: place marker     Right click: remove marker     Esc: back"
+
+#. Key:	None
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(384)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(384)
+msgctxt "EwigfelsJournal,None"
+msgid "Noch keine Aufträge. Im Übungshof darfst du einfach zaubern."
+msgstr "No quests yet. In the training yard you can simply cast spells."
+
+#. Key:	Active
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(395)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(395)
+msgctxt "EwigfelsJournal,Active"
+msgid "AKTIV"
+msgstr "ACTIVE"
+
+#. Key:	Done
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(396)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(396)
+msgctxt "EwigfelsJournal,Done"
+msgid "ERLEDIGT"
+msgstr "COMPLETED"
+
+#. Key:	Now
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(473)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(473)
+msgctxt "EwigfelsJournal,Now"
+msgid "JETZT"
+msgstr "NOW"
+
+#. Key:	Count
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(479)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(479)
+msgctxt "EwigfelsJournal,Count"
+msgid "{0}  ({1} von {2})"
+msgstr "{0}  ({1} of {2})"
+
+#. Key:	Optional
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(480)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(480)
+msgctxt "EwigfelsJournal,Optional"
+msgid "{0}  (freiwillig)"
+msgstr "{0}  (optional)"
+
+#. Key:	Reward
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(494)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(494)
+msgctxt "EwigfelsJournal,Reward"
+msgid "BELOHNUNG"
+msgstr "REWARD"
+
+#. Key:	Xp
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(495)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(495)
+msgctxt "EwigfelsJournal,Xp"
+msgid "{0} Erfahrung"
+msgstr "{0} experience"
+
+#. Key:	Gold
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(496)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(496)
+msgctxt "EwigfelsJournal,Gold"
+msgid "{0} Gold"
+msgstr "{0} gold"
+
+#. Key:	Track
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(510)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(510)
+msgctxt "EwigfelsJournal,Track"
+msgid "Verfolgen"
+msgstr "Track"
+
+#. Key:	Tracked
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(510)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(510)
+msgctxt "EwigfelsJournal,Tracked"
+msgid "Wird verfolgt"
+msgstr "Tracked"
+
+#. Key:	Main
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(60)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(60)
+msgctxt "EwigfelsJournal,Main"
+msgid "Hauptgeschichte"
+msgstr "Main story"
+
+#. Key:	Series
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(61)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(61)
+msgctxt "EwigfelsJournal,Series"
+msgid "Auftragsreihe"
+msgstr "Quest series"
+
+#. Key:	Faction
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(62)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(62)
+msgctxt "EwigfelsJournal,Faction"
+msgid "Gruppenauftrag"
+msgstr "Faction quest"
+
+#. Key:	Side
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(63)
+#: Source/Ewigfels/Private/UI/SEwigfelsJournalWidget.cpp(63)
+msgctxt "EwigfelsJournal,Side"
+msgid "Nebenauftrag"
+msgstr "Side quest"
+
 #. Key:	Resume
 #. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(154)
 #: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(154)
@@ -1823,72 +2061,79 @@ msgctxt "EwigfelsTitle,SubtitleBox"
 msgid "Untertitel mit dunklem Hintergrund"
 msgstr "Subtitles with dark background"
 
-#. Key:	Shake
+#. Key:	Compass
 #. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(249)
 #: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(249)
+msgctxt "EwigfelsTitle,Compass"
+msgid "Kompass"
+msgstr "Compass"
+
+#. Key:	Shake
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(250)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(250)
 msgctxt "EwigfelsTitle,Shake"
 msgid "Kamera-Wackeln"
 msgstr "Camera shake"
 
 #. Key:	Flashes
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(250)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(250)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(251)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(251)
 msgctxt "EwigfelsTitle,Flashes"
 msgid "Helle Blitze"
 msgstr "Bright flashes"
 
 #. Key:	PageControls
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(253)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(253)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(254)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(254)
 msgctxt "EwigfelsTitle,PageControls"
 msgid "Steuerung"
 msgstr "Controls"
 
 #. Key:	PageSound
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(254)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(254)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(255)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(255)
 msgctxt "EwigfelsTitle,PageSound"
 msgid "Ton"
 msgstr "Sound"
 
 #. Key:	PageGraphics
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(255)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(255)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(256)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(256)
 msgctxt "EwigfelsTitle,PageGraphics"
 msgid "Grafik"
 msgstr "Graphics"
 
 #. Key:	PageComfort
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(256)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(256)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(257)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(257)
 msgctxt "EwigfelsTitle,PageComfort"
 msgid "Lesen und Sehen"
 msgstr "Reading and vision"
 
 #. Key:	Companion
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(257)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(257)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(258)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(258)
 msgctxt "EwigfelsTitle,Companion"
 msgid "Lio kämpft im Übungshof mit"
 msgstr "Lio fights alongside you in the training yard"
 
 #. Key:	DayCycle
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(258)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(258)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(259)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(259)
 msgctxt "EwigfelsTitle,DayCycle"
 msgid "Tag, Nacht und Wetter im Übungshof"
 msgstr "Day, night and weather in the training yard"
 
 #. Key:	Back
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(263)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(263)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(264)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(264)
 msgctxt "EwigfelsTitle,Back"
 msgid "Zurück"
 msgstr "Back"
 
 #. Key:	Off
-#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(349)
-#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(349)
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(350)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(350)
 msgctxt "EwigfelsTitle,Off"
 msgid "aus"
 msgstr "off"

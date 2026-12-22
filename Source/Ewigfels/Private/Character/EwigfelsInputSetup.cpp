@@ -72,6 +72,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->SwitchTarget = MakeAction(S, TEXT("IA_SwitchTarget"), EInputActionValueType::Axis1D);
 	S->Interact     = MakeAction(S, TEXT("IA_Interact"), EInputActionValueType::Boolean);
 	S->ToggleHelp   = MakeAction(S, TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);
+	S->Journal      = MakeAction(S, TEXT("IA_Journal"), EInputActionValueType::Boolean);
+	S->Map          = MakeAction(S, TEXT("IA_Map"), EInputActionValueType::Boolean);
 	S->Finisher     = MakeAction(S, TEXT("IA_Finisher"), EInputActionValueType::Boolean);
 
 	// Bewegen / Kamera
@@ -131,6 +133,8 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->Interact, EKeys::E);
 	C->MapKey(S->Interact, EKeys::Gamepad_FaceButton_Left);
 	C->MapKey(S->ToggleHelp, EKeys::H); // F1–F4 = Sets
+	C->MapKey(S->Journal, EKeys::J);
+	C->MapKey(S->Map, EKeys::M);
 	C->MapKey(S->Finisher, EKeys::G);
 	C->MapKey(S->Finisher, EKeys::Gamepad_FaceButton_Top); // RB+Y = Weise 1 (Ebene hat Vorrang)
 
@@ -146,7 +150,7 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->Swallow, EKeys::R); // Sample: Ragdoll
 	C->MapKey(S->Swallow, EKeys::Q); // frühere Rad-Tasten: weiter schlucken, damit das Sample dort nichts auslöst
 	C->MapKey(S->Swallow, EKeys::F);
-	C->MapKey(S->ToggleHelp, EKeys::Gamepad_Special_Left);
+	C->MapKey(S->Journal, EKeys::Gamepad_Special_Left); // dort Y = Steuerung anzeigen
 
 	// Das Sample sprintet am Controller nur mit LB (bei uns: Ziel wechseln, wird geschluckt). Damit L3 dort weiter
 	// sprintet, legen wir dessen eigene Sprint-Aktion zusätzlich auf L3 (fehlt das Sample, passiert nichts).

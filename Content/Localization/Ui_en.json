@@ -2,6 +2,134 @@
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
   {
+   "de": "Hauptgeschichte",
+   "en": "Main story"
+  },
+  {
+   "de": "Auftragsreihe",
+   "en": "Quest series"
+  },
+  {
+   "de": "Gruppenauftrag",
+   "en": "Faction quest"
+  },
+  {
+   "de": "Nebenauftrag",
+   "en": "Side quest"
+  },
+  {
+   "de": "N",
+   "en": "N"
+  },
+  {
+   "de": "NO",
+   "en": "NE"
+  },
+  {
+   "de": "O",
+   "en": "E"
+  },
+  {
+   "de": "SO",
+   "en": "SE"
+  },
+  {
+   "de": "S",
+   "en": "S"
+  },
+  {
+   "de": "SW",
+   "en": "SW"
+  },
+  {
+   "de": "W",
+   "en": "W"
+  },
+  {
+   "de": "NW",
+   "en": "NW"
+  },
+  {
+   "de": "Aufträge",
+   "en": "Quests"
+  },
+  {
+   "de": "Karte",
+   "en": "Map"
+  },
+  {
+   "de": "Kompass",
+   "en": "Compass"
+  },
+  {
+   "de": "Reisebuch",
+   "en": "Travel journal"
+  },
+  {
+   "de": "Reisebuch: Aufträge und Karte",
+   "en": "Travel journal: quests and map"
+  },
+  {
+   "de": "Steuerkreuz: auswählen     A: verfolgen     LB / RB: Seite     Y: Steuerung anzeigen     B: zurück",
+   "en": "D-pad: select     A: track     LB / RB: page     Y: show controls     B: back"
+  },
+  {
+   "de": "Klick oder Pfeiltasten: auswählen     Enter: verfolgen     Q / E: Seite     Esc: zurück",
+   "en": "Click or arrow keys: select     Enter: track     Q / E: page     Esc: back"
+  },
+  {
+   "de": "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen     X: Markierung löschen     B: zurück",
+   "en": "Left stick: move     LT / RT: zoom     A: place marker     X: remove marker     B: back"
+  },
+  {
+   "de": "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen     Rechtsklick: Markierung löschen     Esc: zurück",
+   "en": "Drag: move     Mouse wheel: zoom     Click: place marker     Right click: remove marker     Esc: back"
+  },
+  {
+   "de": "Noch keine Aufträge. Im Übungshof darfst du einfach zaubern.",
+   "en": "No quests yet. In the training yard you can simply cast spells."
+  },
+  {
+   "de": "AKTIV",
+   "en": "ACTIVE"
+  },
+  {
+   "de": "ERLEDIGT",
+   "en": "COMPLETED"
+  },
+  {
+   "de": "JETZT",
+   "en": "NOW"
+  },
+  {
+   "de": "BELOHNUNG",
+   "en": "REWARD"
+  },
+  {
+   "de": "{0}  ({1} von {2})",
+   "en": "{0}  ({1} of {2})"
+  },
+  {
+   "de": "{0}  (freiwillig)",
+   "en": "{0}  (optional)"
+  },
+  {
+   "de": "{0} Erfahrung",
+   "en": "{0} experience"
+  },
+  {
+   "de": "{0} Gold",
+   "en": "{0} gold"
+  },
+  {
+   "de": "Wird verfolgt",
+   "en": "Tracked"
+  },
+  {
+   "de": "Verfolgen",
+   "en": "Track"
+  },
+  {
    "de": "Hoch und runter vertauschen",
    "en": "Invert up and down"
   },

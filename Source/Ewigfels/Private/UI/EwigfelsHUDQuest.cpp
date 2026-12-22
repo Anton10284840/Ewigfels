@@ -7,12 +7,16 @@
 #include "Character/EwigfelsCharacter.h"
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
+#include "UI/EwigfelsJournal.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionDirector.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Engine/GameInstance.h"
+#include "Engine/LocalPlayer.h"
+#include "GameFramework/PlayerController.h"
 #include "Engine/World.h"
 #include "Settings/EwigfelsSettings.h"
 
@@ -206,26 +210,104 @@ void AEwigfelsHUD::DrawWaypoints(AEwigfelsCharacter* Player, const UEwigfelsQues
 		{
 			continue;
 		}
-		const float Meters = FVector::Dist(Location, Player->GetActorLocation()) / 100.f;
-		const FVector Screen = Project(Location, false);
-		const bool bBehind = Screen.Z <= 0.f;
-		// Außerhalb des Bildes: am Rand festhalten, hinter der Kamera gespiegelt am unteren Rand
-		const float EdgeX = S(70.f), EdgeTop = S(90.f), EdgeBottom = S(230.f);
-		FVector2D P(Screen.X, Screen.Y);
-		if (bBehind)
+		DrawWaypoint(Player, Location, QuestGold);
+	}
+}
+
+void AEwigfelsHUD::DrawWaypoint(AEwigfelsCharacter* Player, const FVector& Location, const FLinearColor& Color)
+{
+	const float Meters = FVector::Dist(Location, Player->GetActorLocation()) / 100.f;
+	const FVector Screen = Project(Location, false);
+	const bool bBehind = Screen.Z <= 0.f;
+	// Außerhalb des Bildes: am Rand festhalten, hinter der Kamera gespiegelt am unteren Rand
+	const float EdgeX = S(70.f), EdgeTop = S(90.f), EdgeBottom = S(230.f);
+	FVector2D P(Screen.X, Screen.Y);
+	if (bBehind)
+	{
+		P = FVector2D(Canvas->ClipX - Screen.X, Canvas->ClipY);
+	}
+	P.X = FMath::Clamp(P.X, EdgeX, Canvas->ClipX - EdgeX);
+	P.Y = FMath::Clamp(P.Y, EdgeTop, Canvas->ClipY - EdgeBottom);
+	const float Pulse = 0.5f + 0.5f * FMath::Sin(Now() * 3.f);
+	Glow(P, S(9.f), S(14.f), Color, 0.35f + 0.25f * Pulse);
+	Ring(P, S(6.f), S(9.f), 0.f, 1.f, Color, Color);
+	Disc(P, S(3.f), FLinearColor::White);
+	if (Meters > 4.f)
+	{
+		TextC(FString::Printf(TEXT("%.0f m"), Meters), P.X, P.Y + S(24.f), QuestSoft, GEngine->GetSmallFont(), 1.f);
+	}
+}
+
+void AEwigfelsHUD::DrawCompass(AEwigfelsCharacter* Player)
+{
+	const APlayerController* PC = GetOwningPlayerController();
+	const UEwigfelsJournalSubsystem* Journal = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsJournalSubsystem>() : nullptr;
+	const FVector Here = Player->GetActorLocation();
+	const TOptional<FVector> Pin = Journal ? Journal->GetPin() : TOptional<FVector>();
+	if (Pin.IsSet())
+	{
+		DrawWaypoint(Player, Pin.GetValue(), QuestAqua);
+	}
+	if (!PC || !PC->PlayerCameraManager || !UEwigfelsSettings::Get()->bCompass)
+	{
+		return;
+	}
+	const float View = FEwigfelsMapMath::Heading(PC->PlayerCameraManager->GetCameraRotation().Vector());
+	const float CX = Canvas->ClipX * 0.5f, CY = S(40.f);
+	const float Half = S(300.f);
+	constexpr float Range = 80.f; // Grad links und rechts der Mitte
+	UFont* Font = GEngine->GetMediumFont();
+	auto Place = [&](float Heading, float& X)
+	{
+		const float Off = FMath::FindDeltaAngleDegrees(View, Heading);
+		X = CX + Off / Range * Half;
+		return FMath::Clamp((Range - FMath::Abs(Off)) / 22.f, 0.f, 1.f); // zu den Rändern hin ausblenden
+	};
+	RoundRect(CX - Half - S(20.f), CY - S(20.f), Half * 2.f + S(40.f), S(40.f), S(20.f), QuestAlpha(QuestNight, 0.85f));
+
+	const FText Names[] = { LOCTEXT("N", "N"), LOCTEXT("NE", "NO"), LOCTEXT("E", "O"), LOCTEXT("SE", "SO"), LOCTEXT("S", "S"), LOCTEXT("SW", "SW"), LOCTEXT("W", "W"), LOCTEXT("NW", "NW") };
+	for (int32 Deg = 0; Deg < 360; Deg += 15)
+	{
+		float X = 0.f;
+		const float A = Place(static_cast<float>(Deg), X);
+		if (A <= 0.f)
 		{
-			P = FVector2D(Canvas->ClipX - Screen.X, Canvas->ClipY);
+			continue;
 		}
-		P.X = FMath::Clamp(P.X, EdgeX, Canvas->ClipX - EdgeX);
-		P.Y = FMath::Clamp(P.Y, EdgeTop, Canvas->ClipY - EdgeBottom);
-		const float Pulse = 0.5f + 0.5f * FMath::Sin(Now() * 3.f);
-		Glow(P, S(9.f), S(14.f), QuestGold, 0.35f + 0.25f * Pulse);
-		Ring(P, S(6.f), S(9.f), 0.f, 1.f, QuestGold, QuestGold);
-		Disc(P, S(3.f), FLinearColor::White);
-		if (Meters > 4.f)
+		if (Deg % 45 == 0)
 		{
-			TextC(FString::Printf(TEXT("%.0f m"), Meters), P.X, P.Y + S(24.f), QuestSoft, GEngine->GetSmallFont(), 1.f);
+			const bool bMain = Deg % 90 == 0;
+			TextC(Names[Deg / 45].ToString(), X, CY, QuestAlpha(Deg == 0 ? QuestGold : QuestSoft, A * (bMain ? 1.f : 0.75f)), Font, bMain ? 1.35f : 1.f);
 		}
+		else
+		{
+			DrawRect(QuestAlpha(QuestSoft, 0.35f * A), X - S(1.f), CY - S(5.f), S(2.f), S(10.f));
+		}
+	}
+	// Mitte
+	DrawRect(QuestAlpha(QuestGold, 0.9f), CX - S(1.5f), CY + S(14.f), S(3.f), S(8.f));
+
+	auto Target = [&](const FVector& Spot, const FLinearColor& Color)
+	{
+		const float Off = FMath::Clamp(FMath::FindDeltaAngleDegrees(View, FEwigfelsMapMath::Heading(Spot - Here)), -Range, Range); // außerhalb: am Rand festhalten
+		const FVector2D P(CX + Off / Range * Half, CY + S(20.f));
+		Glow(P, S(5.f), S(9.f), Color, 0.5f);
+		Disc(P, S(6.f), Color);
+		Disc(P, S(2.5f), FLinearColor::White);
+	};
+	const UEwigfelsQuestSubsystem* Quests = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr;
+	const AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld());
+	if (Quests && Director && Director->IsMissionActive())
+	{
+		for (const FName& Marker : Quests->GetTrackedMarkers())
+		{
+			FVector Spot;
+			if (Director->GetMarkerLocation(Marker, Spot)) { Target(Spot, QuestGold); }
+		}
+	}
+	if (Pin.IsSet())
+	{
+		Target(Pin.GetValue(), QuestAqua);
 	}
 }
 

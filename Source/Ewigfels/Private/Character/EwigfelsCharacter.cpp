@@ -17,6 +17,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "UI/EwigfelsSpellbookComponent.h"
+#include "UI/EwigfelsJournal.h"
 #include "UI/EwigfelsTitleMenu.h"
 #include "Settings/EwigfelsSettings.h"
 #include "World/EwigfelsInteractable.h"
@@ -237,6 +238,8 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	Input->BindAction(S->ToggleHelp, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputToggleHelp);
 	Input->BindAction(S->Finisher, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputFinisher);
 	Input->BindAction(S->Spellbook, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellbook);
+	Input->BindAction(S->Journal, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputJournal);
+	Input->BindAction(S->Map, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputMap);
 	Spellbook->BindInput(Input);
 	PlayerInputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &AEwigfelsCharacter::InputPauseMenu);
 	// Umsehen immer von hier, auch wenn ein Blueprint die Bewegung selbst steuert (dessen Umsehen wird verworfen)
@@ -550,6 +553,29 @@ void AEwigfelsCharacter::InputSpellbook()
 {
 	InputSpellLayerEnd();
 	Spellbook->Toggle();
+}
+
+void AEwigfelsCharacter::InputJournal()
+{
+	if (bShowHelp && bUsingGamepad) // View blendet zuerst die Steuerung wieder aus
+	{
+		bShowHelp = false;
+		return;
+	}
+	const APlayerController* PC = GetController<APlayerController>();
+	if (UEwigfelsJournalSubsystem* Journal = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsJournalSubsystem>() : nullptr)
+	{
+		Journal->Open(UEwigfelsJournalSubsystem::EPage::Quests);
+	}
+}
+
+void AEwigfelsCharacter::InputMap()
+{
+	const APlayerController* PC = GetController<APlayerController>();
+	if (UEwigfelsJournalSubsystem* Journal = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsJournalSubsystem>() : nullptr)
+	{
+		Journal->Open(UEwigfelsJournalSubsystem::EPage::Map);
+	}
 }
 
 void AEwigfelsCharacter::InputLookMouseExtra(const FInputActionValue& Value)

@@ -38,7 +38,7 @@ public:
 	enum class EAction : uint8
 	{
 		Move, Sprint, Jump, Dodge, Cast, Shield, SpellLayer, Sets, QuickSlots, LockOn, Switch, Interact, Help, Finisher,
-		Book, Confirm, Back, Browse, Cards
+		Book, Confirm, Back, Browse, Cards, Journal, Map
 	};
 
 private:
@@ -83,6 +83,10 @@ private:
 	bool DrawStoryDialogue(AEwigfelsCharacter* Player, float Band);
 	void DrawTracker(const UEwigfelsQuestSubsystem& Quests);
 	void DrawWaypoints(AEwigfelsCharacter* Player, const UEwigfelsQuestSubsystem& Quests, const AEwigfelsMissionDirector& Director);
+	/** Goldener Punkt mit Entfernung; außerhalb des Bildes am Rand. */
+	void DrawWaypoint(AEwigfelsCharacter* Player, const FVector& Location, const FLinearColor& Color);
+	/** Kompass oben: Himmelsrichtungen, Auftragsziele, eigene Markierung. */
+	void DrawCompass(AEwigfelsCharacter* Player);
 	void DrawTutorialKeys(AEwigfelsCharacter* Player, uint8 Mask);
 	void DrawMissionBanner(AEwigfelsMissionDirector& Director);
 

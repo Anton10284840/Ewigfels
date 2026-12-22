@@ -15,7 +15,8 @@ Die Anzeige wechselt die Tasten-Symbole automatisch auf das zuletzt benutzte Ger
 | Ziel aufschalten | R3 | Tab oder Mausrad-Klick |
 | Ziel wechseln (aufgeschaltet) | LB oder rechten Stick zur Seite schnippen | Maus ruckartig zur Seite |
 | Sprechen / Dialog weiter | X | E |
-| Hilfe | View | H |
+| **Reisebuch** (Aufträge und Karte, hält das Spiel an) | View | J = Aufträge, M = Karte |
+| Steuerung anzeigen | View, dann Y | H |
 
 Raute unten: Plätze 1–6 um den Mittelpunkt (1 oben, 2 rechts, 3 unten, 4 links, 5 über RT, 6 über LT) – genau wie Y/B/A/X/RT/LT und das Steuerkreuz.
 Abklingzeit = leuchtender Ring um die Kugel, der sich bis „bereit“ füllt. Die sechs Perlen in der Mitte zeigen das aktive Set.
@@ -51,6 +52,12 @@ unten alle gelernten Siegel als große Karten (Karussell, Mausrad blättert).
 Platz wählen (A / Klick), dann Karte wählen (A / Klick) = Siegel liegt auf dem Platz; liegt sie im selben Set schon woanders,
 tauschen die Plätze. Dieselbe Siegel darf in mehreren Sets liegen. Tastatur: über einer Karte 1–6 drücken. Zurück: B / Esc / rechte Maus.
 Solange das Buch offen ist, schluckt ein eigener Eingabe-Kontext (Priorität 100) alle Spieltasten.
+
+## Reisebuch und Kompass
+**Aufträge:** links aktive und erledigte, rechts Beschreibung, Ziele und Belohnung. Enter / A verfolgt den gewählten Auftrag.
+**Karte:** entsteht beim Öffnen aus der echten Umgebung (Aufnahme von oben, als Tinte auf Pergament gezeichnet, 240 × 240 m um die Figur). Ziehen oder linker Stick verschiebt,
+Mausrad oder LT/RT zoomt, Klick oder A setzt eine eigene Markierung (türkis), Rechtsklick oder X löscht sie. Gold = Ziele des verfolgten Auftrags.
+**Kompass** oben: Norden = -Y, Osten = +X. Abschaltbar unter Einstellungen → Lesen und Sehen. Code: `UI/EwigfelsJournal.*`, `UI/SEwigfelsJournalWidget.*`, Bildtest: `Ewigfels.Test.Reisebuch quit`.
 
 ## Code
 - Aktionen und Tasten: `Character/EwigfelsInputSetup.cpp`
