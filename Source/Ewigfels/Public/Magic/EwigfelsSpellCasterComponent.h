@@ -11,6 +11,7 @@
 
 class UEwigfelsSpellSubsystem;
 class UEwigfelsCombatComponent;
+class UEwigfelsSpellTargetComponent;
 
 USTRUCT(BlueprintType)
 struct EWIGFELS_API FEwigfelsSpellCooldown
@@ -180,6 +181,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	bool IsRecastReady(FName SpellId) const;
 
+	/** Klinkenzauber: lässt den Spieler die Rune im Schloss nachzeichnen (UEwigfelsRuneLockSubsystem). Nur Server. */
+	void StartLock(UEwigfelsSpellTargetComponent* Lock);
+
+	/** Rune fertig gezeichnet. Der Server öffnet nur das Schloss, an dem er das Zeichnen gestartet hat. */
+	UFUNCTION(Server, Reliable)
+	void Server_LockSolved(UEwigfelsSpellTargetComponent* Lock);
+
 	// --- Abfragen ---
 
 	/** Prüfung ohne Wirkung (HUD: Slot ausgegraut). */
@@ -313,6 +321,9 @@ protected:
 	static int32 SetSlotToLoadoutIndex(int32 SetIndex, int32 SlotIndex) { return 2 + SetIndex * SlotsPerSet + (SlotIndex - 1); }
 
 	UFUNCTION(Client, Reliable)
+	void Client_OpenLock(UEwigfelsSpellTargetComponent* Lock);
+
+	UFUNCTION(Client, Reliable)
 	void Client_CastRejected(FName SpellId, EEwigfelsCastFailReason Reason);
 
 	UFUNCTION(NetMulticast, Unreliable)
@@ -421,6 +432,7 @@ private:
 	EEwigfelsCastHand PendingHand = EEwigfelsCastHand::Right;
 	TArray<TWeakObjectPtr<AActor>> RecastTargets;
 	float LastSpendTime = -100.f;
+	TWeakObjectPtr<UEwigfelsSpellTargetComponent> OpenLock;
 	float AmbushMultiplier = 1.f;
 	float AmbushUntil = -1.f;
 

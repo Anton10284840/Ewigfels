@@ -89,6 +89,11 @@ void AEwigfelsEnemyController::UpdateTarget()
 		Target = nullptr;
 		return;
 	}
+	if (Self->GetCombat()->FindStatusWhere([](const FEwigfelsStatusDef& Status) { return Status.bCalms; }))
+	{
+		Target = nullptr; // beruhigt: geht höchstens dem Lockruf nach
+		return;
+	}
 	const float Radius = Self->IsHunting() ? 20000.f : Def->AggroRadius;
 	const FVector Loc = Self->GetActorLocation();
 	AActor* Current = Target.Get();
@@ -300,6 +305,11 @@ bool AEwigfelsEnemyController::TrySpecial(AEwigfelsEnemy* Self, AActor* Goal, fl
 	return false;
 }
 
+FVector AEwigfelsEnemyController::GetPastLocation() const
+{
+	return Past.Num() ? Past[0] : GetPawn() ? GetPawn()->GetActorLocation() : FVector::ZeroVector;
+}
+
 void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -327,6 +337,15 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 	}
 
 	const float Now = GetWorld()->GetTimeSeconds();
+	if (Now >= NextPast && !Self->GetCharacterMovement()->IsFalling())
+	{
+		NextPast = Now + 0.5f;
+		if (Past.Num() >= 10)
+		{
+			Past.RemoveAt(0);
+		}
+		Past.Add(Self->GetActorLocation());
+	}
 	if (Now >= NextTargetScan)
 	{
 		NextTargetScan = Now + 0.3f;
@@ -370,6 +389,14 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 		{
 			StopMovement();
 		}
+		return;
+	}
+
+	if (Combat->FindStatusWhere([](const FEwigfelsStatusDef& Status) { return Status.bFlees; }))
+	{
+		SetEngagedRotation(false);
+		Self->SetRunning(true);
+		SteerDirection(Self->GetActorLocation() - Goal->GetActorLocation());
 		return;
 	}
 

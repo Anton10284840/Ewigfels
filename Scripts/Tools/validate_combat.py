@@ -28,12 +28,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 TONES = {"Glut", "Firn", "Strom", "Quell", "Grund", "Wachs", "Hall", "Urton"}
-DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground", "object", "ally"}
+DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground", "object", "ally", "touch"}
 OBJECTS = {"wall", "ward", "mist", "lure", "double", "helper"}
-EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt", "blink", "link"}
+EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt", "blink", "link",
+           "levitate", "repair", "unlock", "resize", "memory", "rewind", "transform", "calm"}
 GESTURES = {"flick", "punch", "stiff", "clap", "lift", "slam", "grab", "rub", "twitch"}
 BEAM_STYLES = {"bolt", "tether"}
-STATUS_LOOKS = {"ice", "notes", "flames", "rings", "lantern", "veil", "shell", "tint"}
+STATUS_LOOKS = {"ice", "notes", "flames", "rings", "lantern", "veil", "shell", "critter", "tint"}
 # Zauberworte, die nach fremden Marken klingen (CLAUDE.md: eigenständige Welt) – nie verwenden
 FORBIDDEN_WORDS = {"accio", "incendio", "glacius", "levioso", "leviosa", "depulso", "confringo", "stupefy", "expelliarmus",
                    "petrificus", "lumos", "nox", "protego", "reducto", "bombarda", "flipendo", "diffindo", "descendo",
@@ -45,10 +46,10 @@ SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "ch
                 "incantation", "recast", "on_land", "land_radius", "unblockable", "category"}
 CREATURE_FIELDS = {"id", "name", "faction", "behavior", "health", "walk_speed", "run_speed", "aggro_radius", "attack_range",
                    "preferred_range", "flee_range", "spells", "element_mult", "stagger_threshold", "guard", "guard_restore", "ward",
-                   "look", "phases", "surrender", "on_death_spawn"}
+                   "look", "animal", "phases", "surrender", "on_death_spawn"}
 STATUS_FIELDS = {"id", "name", "duration", "damage_per_second", "move_speed_mult", "action_speed_mult", "atem_regen_mult",
                  "stops_actions", "cancels", "escalate_at", "escalate_to", "color", "look", "breaks_on_damage", "reflects_projectiles",
-                 "fall_speed", "climb_speed", "hidden", "ambush_mult", "reveal_radius", "shy_faction", "damage_taken_mult"}
+                 "fall_speed", "climb_speed", "hidden", "ambush_mult", "reveal_radius", "shy_faction", "damage_taken_mult", "calms", "flees"}
 PHASE_FIELDS = {"at", "name", "spells", "speed_mult", "ward", "invulnerable", "summon"}
 CATEGORIES = {"kontrolle", "kraft", "schaden", "alle"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
@@ -176,6 +177,8 @@ def check_effects(rep, where, effects, statuses, field):
         if t == "status":
             if e.get("status") not in statuses:
                 rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
+        if t in ("transform", "calm") and e.get("status") not in statuses:
+            rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
         if t == "link" and e.get("status") and e["status"] not in statuses:
             rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
         if t == "interrupt":
@@ -536,6 +539,26 @@ def check_throwables(rep):
             rep.error(f"{f.name} arena[{i}]", "loc braucht drei Zahlen")
 
 
+def check_memories(rep):
+    f = ROOT / "Content" / "Data" / "World" / "Erinnerungen.json"
+    data = load_json(f, rep) if f.exists() else {}
+    ids = set()
+    for m in (data or {}).get("memories", []):
+        where = f"{f.name} {m.get('id')}"
+        if not m.get("id") or m["id"] in ids:
+            rep.error(where, "id fehlt oder doppelt")
+        ids.add(m.get("id"))
+        if not m.get("lines"):
+            rep.error(where, "lines fehlt")
+        for i, line in enumerate(m.get("lines") or []):
+            check_loc(rep, where, line, f"lines[{i}]")
+            if isinstance(line, dict) and max(len(str(v)) for v in line.values()) > 60:
+                rep.warn(where, f"lines[{i}] ist länger als 60 Zeichen (passt nicht ins Bild)")
+        for i, fig in enumerate(m.get("figures") or []):
+            if any(not isinstance(fig.get(k, [0, 0, 0]), list) or len(fig.get(k, [0, 0, 0])) != 3 for k in ("from", "to")):
+                rep.error(where, f"figures[{i}]: from/to brauchen drei Zahlen")
+
+
 def check_creature(rep, cid, where, c, spells, anim_sets, creatures):
     for k in set(c) - CREATURE_FIELDS:
         if not k.startswith("_"):
@@ -626,6 +649,7 @@ def main() -> int:
     for cid, where, c in creature_items:
         check_creature(rep, cid, where, c, spells, anim_sets, creatures)
     check_throwables(rep)
+    check_memories(rep)
 
     if not args.quiet:
         for line in rep.errors + rep.warnings:

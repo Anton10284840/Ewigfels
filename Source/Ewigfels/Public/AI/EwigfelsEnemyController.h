@@ -46,6 +46,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
 	AActor* GetTarget() const { return Target.Get(); }
 
+	/** Wo der Gegner vor etwa 5 s stand (Rückschein). */
+	FVector GetPastLocation() const;
+
 private:
 	void SetState(EEwigfelsEnemyState NewState);
 	void UpdateTarget();
@@ -74,6 +77,9 @@ private:
 	float DirectUntil = 0.f;
 	float StrafeSign = 1.f;
 	float NextStrafeFlip = 0.f;
+	/** Plätze der letzten 5 s, ältester zuerst. */
+	TArray<FVector> Past;
+	float NextPast = 0.f;
 	FVector Home = FVector::ZeroVector;
 	FVector LastMoveGoal = FVector(FLT_MAX);
 };

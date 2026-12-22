@@ -8,6 +8,7 @@
 #include "EwigfelsThrowable.generated.h"
 
 struct FEwigfelsSpellDef;
+class UEwigfelsSpellTargetComponent;
 class UStaticMeshComponent;
 
 /** Ein Wurfgegenstand aus Content/Data/World/Wurfobjekte.json. */
@@ -59,6 +60,9 @@ public:
 	/** Vom Zaubern aufgerufen: greift oder wirft passende Gegenstände. true, wenn etwas bewegt wurde. Nur Server. */
 	static bool HandleSpell(AActor* Caster, const FEwigfelsSpellDef& Spell, const FVector& Direction, AActor* LockedTarget);
 
+	/** Leichtschein, zweiter Druck: wirft, was Caster gerade schweben lässt. false = hält nichts. Nur Server. */
+	static bool ThrowHeld(AActor* Caster, const FVector& Direction, AActor* LockedTarget, FVector& OutPoint);
+
 	/** Reine Rechenfunktion (getestet): Startgeschwindigkeit, mit der ein Wurf To trifft. */
 	static FVector ThrowVelocity(const FVector& From, const FVector& To, float Speed, float Gravity);
 
@@ -71,6 +75,10 @@ public:
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|World")
 	TObjectPtr<UStaticMeshComponent> Mesh;
+
+	/** Leichtschein, Schrumpfschein, Rückschein. */
+	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|World")
+	TObjectPtr<UEwigfelsSpellTargetComponent> SpellTarget;
 
 	UPROPERTY(ReplicatedUsing = OnRep_ObjectId)
 	FName ObjectId;
@@ -89,6 +97,7 @@ protected:
 	void Multicast_Shatter(FVector_NetQuantize At, FVector_NetQuantize Drift);
 
 private:
+	static FVector AimPoint(AActor* Caster, const FVector& Direction, AActor* LockedTarget);
 	void ApplyLook();
 	void Drop();
 	void Shatter(const FVector& At, AActor* DirectHit);

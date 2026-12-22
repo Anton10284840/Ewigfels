@@ -141,6 +141,8 @@ struct EWIGFELS_API FEwigfelsCreatureDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FName> Spells;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TMap<FName, float> ElementMultipliers;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float StaggerThreshold = 18.f;
+	/** Lässt sich mit Lockruf beruhigen. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bAnimal = false;
 	/** Turmschild nach vorn (Schildträger). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bGuard = false;
 	/** Weggerissener Turmschild ist nach so vielen Sekunden wieder da. */

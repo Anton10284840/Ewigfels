@@ -2,6 +2,9 @@
 
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "AI/EwigfelsCreatureTypes.h"
+#include "AI/EwigfelsEnemy.h"
+#include "AI/EwigfelsEnemyController.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsForcedMotionComponent.h"
 #include "CollisionQueryParams.h"
@@ -446,12 +449,47 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 			}
 			break;
 
+		case EEwigfelsSpellEffectType::Transform:
+		case EEwigfelsSpellEffectType::Calm:
+			if (const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Target); Enemy && !Enemy->IsDefeated())
+			{
+				const FEwigfelsCreatureDef* Def = Enemy->GetCreatureDef();
+				const bool bWorks = Def && Def->Phases.IsEmpty() && (Effect.Type == EEwigfelsSpellEffectType::Calm ? Def->bAnimal : Def->Health <= Effect.Amount);
+				if (bWorks)
+				{
+					Enemy->GetCaster()->InterruptCast();
+					Combat->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+				}
+			}
+			break;
+
+		case EEwigfelsSpellEffectType::Rewind:
+			if (AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Target); Enemy && !Enemy->IsDefeated())
+			{
+				// Vor seinen Zauber zurück; große Bosse bleiben stehen
+				Enemy->GetCaster()->InterruptCast();
+				const FEwigfelsCreatureDef* Def = Enemy->GetCreatureDef();
+				const AEwigfelsEnemyController* AI = Cast<AEwigfelsEnemyController>(Enemy->GetController());
+				if (AI && Def && Def->Phases.IsEmpty())
+				{
+					Enemy->TeleportTo(AI->GetPastLocation(), Enemy->GetActorRotation());
+				}
+				if (Effect.Amount > 0.f)
+				{
+					Combat->Stagger(Effect.Amount);
+				}
+			}
+			break;
+
 		case EEwigfelsSpellEffectType::StaggerAttacker:
 			if (UEwigfelsCombatComponent* AttackerCombat = UEwigfelsCombatComponent::Find(Attacker))
 			{
 				AttackerCombat->Stagger(FMath::Max(0.2f, Effect.Amount));
 			}
 			break;
+
+		default:
+			break; // wirkt nur auf Dinge (UEwigfelsSpellTargetComponent)
 		}
 	}
 

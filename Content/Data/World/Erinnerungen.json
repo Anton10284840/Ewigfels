@@ -1,0 +1,49 @@
+{
+ "_doc": "Erinnerungen für Seelenecho (Feld MemoryId an UEwigfelsSpellTargetComponent). lines: höchstens 60 Zeichen je Sprache. figures: Lichtgestalten, from/to in cm relativ zum Ort, height 1 = Erwachsene.",
+ "memories": [
+  {
+   "id": "Arena_Erste_Stunde",
+   "lines": [
+    {
+     "de": "„Noch einmal. Und diesmal mit Gefühl.“",
+     "en": "“Once more. And this time with feeling.”"
+    },
+    {
+     "de": "„Es funkelt! Haben Sie das gesehen?“",
+     "en": "“It sparkles! Did you see that?”"
+    },
+    {
+     "de": "„Ich habe es gesehen. Vergiss es nie.“",
+     "en": "“I saw it. Never forget it.”"
+    }
+   ],
+   "figures": [
+    {
+     "from": [
+      150,
+      -120,
+      0
+     ],
+     "to": [
+      150,
+      -40,
+      0
+     ]
+    },
+    {
+     "from": [
+      150,
+      160,
+      0
+     ],
+     "to": [
+      150,
+      60,
+      0
+     ],
+     "height": 0.75
+    }
+   ]
+  }
+ ]
+}

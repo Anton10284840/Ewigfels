@@ -221,6 +221,7 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 		Def.FleeRange = CreatureNum(C, TEXT("flee_range"), Def.FleeRange);
 		Def.StaggerThreshold = CreatureNum(C, TEXT("stagger_threshold"), Def.StaggerThreshold);
 		C->TryGetBoolField(TEXT("guard"), Def.bGuard);
+		C->TryGetBoolField(TEXT("animal"), Def.bAnimal);
 		Def.GuardRestore = FMath::Max(1.f, CreatureNum(C, TEXT("guard_restore"), Def.GuardRestore));
 		if (C->TryGetStringField(TEXT("ward"), S) && !EwigfelsSpells::ParseCategory(S, Def.Ward))
 		{

@@ -398,6 +398,14 @@ namespace EwigfelsFxNeu
 		{ TEXT("spiegelbild"), EKind::Ground, 2, 120.f },
 		{ TEXT("belebung"), EKind::Ground, 1, 220.f },
 		{ TEXT("stummer_kreis"), EKind::Ground, 4, 350.f },
+		{ TEXT("leichtschein"), EKind::Beam, 1, 100.f },
+		{ TEXT("wiederschein"), EKind::Beam, 3, 100.f },
+		{ TEXT("klinkenzauber"), EKind::Beam, 2, 100.f },
+		{ TEXT("lockruf"), EKind::Ground, 2, 300.f },
+		{ TEXT("schrumpfschein"), EKind::Beam, 1, 100.f },
+		{ TEXT("formwandel"), EKind::Beam, 2, 100.f },
+		{ TEXT("seelenecho"), EKind::Beam, 4, 100.f },
+		{ TEXT("rueckschein"), EKind::Beam, 4, 100.f },
 	};
 
 	// ---------------------------------------------------------------- Wetter: Regen (Benchmark-Szene, kein Zauber)
