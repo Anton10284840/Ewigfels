@@ -81,4 +81,7 @@ private:
 
 	/** Abstand Kapsel-Unterkante → Boden (cm), oder < 0, wenn innerhalb MaxDistance nichts ist. */
 	float TraceGroundDistance(float MaxDistance) const;
+
+	/** Gleitschleier (sanft sinken) und Kletterhauch (an Wänden haften), beide als Status. */
+	void ApplyAirSpells(FVector& Velocity3D) const;
 };

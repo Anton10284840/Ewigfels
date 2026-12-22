@@ -28,11 +28,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 TONES = {"Glut", "Firn", "Strom", "Quell", "Grund", "Wachs", "Hall", "Urton"}
-DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground"}
-EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt"}
+DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground", "object", "ally"}
+OBJECTS = {"wall", "ward", "mist", "lure", "double", "helper"}
+EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt", "blink", "link"}
 GESTURES = {"flick", "punch", "stiff", "clap", "lift", "slam", "grab", "rub", "twitch"}
 BEAM_STYLES = {"bolt", "tether"}
-STATUS_LOOKS = {"ice", "notes", "flames", "rings", "tint"}
+STATUS_LOOKS = {"ice", "notes", "flames", "rings", "lantern", "veil", "shell", "tint"}
 # Zauberworte, die nach fremden Marken klingen (CLAUDE.md: eigenständige Welt) – nie verwenden
 FORBIDDEN_WORDS = {"accio", "incendio", "glacius", "levioso", "leviosa", "depulso", "confringo", "stupefy", "expelliarmus",
                    "petrificus", "lumos", "nox", "protego", "reducto", "bombarda", "flipendo", "diffindo", "descendo",
@@ -45,6 +46,9 @@ SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "ch
 CREATURE_FIELDS = {"id", "name", "faction", "behavior", "health", "walk_speed", "run_speed", "aggro_radius", "attack_range",
                    "preferred_range", "flee_range", "spells", "element_mult", "stagger_threshold", "guard", "guard_restore", "ward",
                    "look", "phases", "surrender", "on_death_spawn"}
+STATUS_FIELDS = {"id", "name", "duration", "damage_per_second", "move_speed_mult", "action_speed_mult", "atem_regen_mult",
+                 "stops_actions", "cancels", "escalate_at", "escalate_to", "color", "look", "breaks_on_damage", "reflects_projectiles",
+                 "fall_speed", "climb_speed", "hidden", "ambush_mult", "reveal_radius", "shy_faction", "damage_taken_mult"}
 PHASE_FIELDS = {"at", "name", "spells", "speed_mult", "ward", "invulnerable", "summon"}
 CATEGORIES = {"kontrolle", "kraft", "schaden", "alle"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
@@ -164,7 +168,7 @@ def check_effects(rep, where, effects, statuses, field):
         if t not in EFFECTS:
             rep.error(w, f"unbekannter Effekt-Typ '{t}' (erlaubt: {', '.join(sorted(EFFECTS))})")
             continue
-        if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam"):
+        if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam", "blink", "link"):
             if num(rep, w, e, "amount", 0, 8000) in (None, 0) and not (t == "knockback" and e.get("up")):
                 rep.warn(w, f"{t} ohne amount wirkt nicht")
         if t == "damage" and e.get("element") and e["element"] not in TONES:
@@ -172,6 +176,8 @@ def check_effects(rep, where, effects, statuses, field):
         if t == "status":
             if e.get("status") not in statuses:
                 rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
+        if t == "link" and e.get("status") and e["status"] not in statuses:
+            rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
         if t == "interrupt":
             num(rep, w, e, "amount", 0, 5)
             if e.get("status") and e["status"] not in statuses:
@@ -187,7 +193,7 @@ def check_effects(rep, where, effects, statuses, field):
             num(rep, w, bonus, "mult", 0.1, 10)
 
 
-def check_spell(rep, sid, where, s, statuses, spells, catalog):
+def check_spell(rep, sid, where, s, statuses, spells, catalog, creatures=()):
     for key in s:
         if key not in SPELL_FIELDS and key not in CATALOG_EXTRA and not key.startswith("_"):
             rep.warn(where, f"unbekanntes Feld '{key}' (Tippfehler? wird als Extra durchgereicht)")
@@ -248,7 +254,20 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
         if pw is not None and not 0.08 <= pw <= 0.4:
             rep.warn(where, f"parry_window {pw}s fühlt sich unfair an (gut: 0.12–0.3)")
         num(rep, where, d, "block_damage_mult", 0, 1)
-    if dt != "shield" and not s.get("effects"):
+    if dt == "object":
+        kind = d.get("object")
+        if kind not in OBJECTS:
+            rep.error(where, f"unbekanntes object '{kind}' (erlaubt: {', '.join(sorted(OBJECTS))})")
+        num(rep, where, d, "duration", 0.5, 120)
+        num(rep, where, d, "range", 0, 6000)
+        num(rep, where, d, "count", 1, 6)
+        if kind == "helper" and d.get("creature") not in creatures:
+            rep.error(where, f"creature '{d.get('creature')}' gibt es nicht")
+        elif kind != "helper" and kind != "double" and not d.get("radius"):
+            rep.error(where, f"object {kind} braucht radius")
+        if kind == "ward" and not d.get("repels"):
+            rep.error(where, "object ward braucht repels (Fraktion)")
+    if dt not in ("shield", "object") and not s.get("effects"):
         rep.warn(where, "keine effects: Zauber bewirkt nichts")
     if dt != "shield" and (s.get("on_parry") or s.get("counter_spell")):
         rep.warn(where, "on_parry/counter_spell wirken nur bei delivery.type 'shield'")
@@ -345,6 +364,18 @@ def check_status(rep, sid, where, st, statuses):
     num(rep, where, st, "damage_per_second", 0, 100)
     num(rep, where, st, "move_speed_mult", 0, 2)
     num(rep, where, st, "action_speed_mult", 0.05, 2)
+    num(rep, where, st, "fall_speed", 20, 1000)
+    num(rep, where, st, "climb_speed", 20, 1000)
+    num(rep, where, st, "ambush_mult", 1, 10)
+    num(rep, where, st, "damage_taken_mult", 0, 5)
+    num(rep, where, st, "reveal_radius", 100, 10000)
+    if "hidden" in st and not isinstance(st["hidden"], bool):
+        rep.error(where, "hidden muss true oder false sein")
+    if "ambush_mult" in st and not st.get("hidden"):
+        rep.error(where, "ambush_mult braucht hidden: true")
+    for k in set(st) - STATUS_FIELDS:
+        if not k.startswith("_"):
+            rep.warn(where, f"unbekanntes Feld '{k}'")
     check_color(rep, where + " color", st.get("color"))
     if "reflects_projectiles" in st and not isinstance(st["reflects_projectiles"], bool):
         rep.error(where, "reflects_projectiles muss true oder false sein")
@@ -590,7 +621,7 @@ def main() -> int:
     for sid, where, st in status_items:
         check_status(rep, sid, where, st, statuses)
     for sid, where, s in spell_items:
-        check_spell(rep, sid, where, s, statuses, spells, catalog)
+        check_spell(rep, sid, where, s, statuses, spells, catalog, creatures)
     anim_sets = load_anim_sets()
     for cid, where, c in creature_items:
         check_creature(rep, cid, where, c, spells, anim_sets, creatures)

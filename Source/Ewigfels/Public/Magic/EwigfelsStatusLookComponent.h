@@ -7,11 +7,12 @@
 #include "EwigfelsStatusLookComponent.generated.h"
 
 class UMaterialInstanceDynamic;
+class UPointLightComponent;
 class UStaticMeshComponent;
 
 /**
  * Zeigt Status am Ziel (Status.json "look"): "ice" Eisblock + Animation steht, "notes" kreisende Noten über dem Kopf,
- * "flames" flackernde Flammen, "rings" Schweberinge unter den Füßen. Neue Looks: hier einen Fall ergänzen.
+ * "flames" flackernde Flammen, "rings" Schweberinge unter den Füßen, "lantern" Lichtkugel, "veil" Tarnschleier. Neue Looks: hier einen Fall ergänzen.
  *
  * Rein kosmetisch: läuft auf jeder Maschine lokal (nicht auf dem Dedicated Server) und folgt dem replizierten
  * Status-Array der Kampfkomponente (OnStatusesChanged). Wird von UEwigfelsCombatComponent selbst angehängt.
@@ -45,6 +46,8 @@ private:
 	{
 		FName Look;
 		TArray<FLookPiece> Pieces;
+		/** Nur "lantern". */
+		TObjectPtr<UPointLightComponent> Lamp;
 	};
 
 	void BuildLook(FLook& Look, const FLinearColor& Color);

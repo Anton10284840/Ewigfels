@@ -3,6 +3,7 @@
 #include "Character/EwigfelsCharacterMovementComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "Magic/EwigfelsSpellTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
@@ -197,9 +198,45 @@ float UEwigfelsCharacterMovementComponent::TraceGroundDistance(float MaxDistance
 	return -1.f;
 }
 
+void UEwigfelsCharacterMovementComponent::ApplyAirSpells(FVector& Velocity3D) const
+{
+	// Status sind repliziert, Beschleunigung kommt per Saved Move: Server und eigener Client rechnen dasselbe
+	const ACharacter* Char = GetCharacterOwner();
+	const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Char);
+	if (!Combat || Combat->GetActiveStatusCount() == 0)
+	{
+		return;
+	}
+	if (const FEwigfelsStatusDef* Glide = Combat->FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.FallSpeed > 0.f; }))
+	{
+		Velocity3D.Z = FMath::Max(Velocity3D.Z, -Glide->FallSpeed);
+	}
+	const FEwigfelsStatusDef* Climb = Combat->FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.ClimbSpeed > 0.f; });
+	const UCapsuleComponent* Capsule = Char->GetCapsuleComponent();
+	if (!Climb || !Capsule || !GetWorld())
+	{
+		return;
+	}
+	// Füße tasten nach vorn: Solange dort Wand ist, haftet die Figur; an der Oberkante ist sie frei und tritt auf die Kante
+	const FVector Push = Acceleration.GetSafeNormal2D();
+	const FVector Ahead = Push.IsNearlyZero() ? Char->GetActorForwardVector() : Push;
+	const FVector From = Capsule->GetComponentLocation() - FVector(0.0, 0.0, Capsule->GetScaledCapsuleHalfHeight() - 12.0);
+	FHitResult Wall;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsClimb), false, Char);
+	FCollisionResponseParams Response;
+	Capsule->InitSweepCollisionParams(Params, Response);
+	if (!GetWorld()->LineTraceSingleByChannel(Wall, From, From + Ahead * (Capsule->GetScaledCapsuleRadius() + 45.0), Capsule->GetCollisionObjectType(), Params, Response)
+		|| FMath::Abs(Wall.ImpactNormal.Z) > 0.35f || Cast<APawn>(Wall.GetActor()))
+	{
+		return;
+	}
+	Velocity3D.Z = Push.IsNearlyZero() ? FMath::Max(Velocity3D.Z, 0.0) : FMath::Max(Velocity3D.Z, static_cast<double>(Climb->ClimbSpeed));
+}
+
 FVector UEwigfelsCharacterMovementComponent::NewFallVelocity(const FVector& InitialVelocity, const FVector& Gravity, float DeltaTime) const
 {
 	FVector Result = Super::NewFallVelocity(InitialVelocity, Gravity, DeltaTime);
+	ApplyAirSpells(Result);
 	const float GravityAbs = FMath::Abs(Gravity.Z);
 	const float DownSpeed = -Result.Z;
 	if (!bFallCatchEnabled || DownSpeed <= FallCatchLandingSpeed || GravityAbs <= KINDA_SMALL_NUMBER)

@@ -111,6 +111,11 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 	{
 		Info.Amount *= *Mult;
 	}
+	for (const FEwigfelsActiveStatus& Active : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* ActiveDef = StatusDef(Active.Id);
+		Info.Amount *= ActiveDef ? ActiveDef->DamageTakenMultiplier : 1.f;
+	}
 
 	EEwigfelsHitResult Result = EEwigfelsHitResult::Hit;
 	if (Info.bCanBeBlocked && DamageInterceptor.IsBound())
@@ -175,6 +180,18 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 		}
 	}
 
+	static const FName LinkSource(TEXT("fessel"));
+	UEwigfelsCombatComponent* Other = LinkedTo.Get();
+	if (Other && Now < LinkUntil && Dealt > 0.f && Info.Source != LinkSource)
+	{
+		FEwigfelsDamageInfo Shared = Info;
+		Shared.Amount = Dealt * LinkShare;
+		Shared.Source = LinkSource; // springt nicht wieder zurück
+		Shared.HitLocation = Other->GetOwner()->GetActorLocation();
+		Shared.bCanBeBlocked = false;
+		Other->ApplyDamage(Shared);
+	}
+
 	if (Result == EEwigfelsHitResult::Killed)
 	{
 		Die(Info.Instigator);
@@ -230,6 +247,18 @@ void UEwigfelsCombatComponent::Kill(AActor* Killer)
 		SetHealth(0.f);
 		Die(Killer);
 	}
+}
+
+void UEwigfelsCombatComponent::LinkWith(UEwigfelsCombatComponent* Other, float Share, float Seconds)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !Other || Other == this)
+	{
+		return;
+	}
+	LinkedTo = Other;
+	Other->LinkedTo = this;
+	LinkShare = Other->LinkShare = FMath::Clamp(Share, 0.f, 1.f);
+	LinkUntil = Other->LinkUntil = GetServerTime() + Seconds;
 }
 
 void UEwigfelsCombatComponent::ClearStatuses()
@@ -508,6 +537,35 @@ bool UEwigfelsCombatComponent::ReflectsProjectiles() const
 		}
 	}
 	return false;
+}
+
+const FEwigfelsStatusDef* UEwigfelsCombatComponent::FindStatusWhere(TFunctionRef<bool(const FEwigfelsStatusDef&)> Test) const
+{
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* Def = StatusDef(S.Id);
+		if (Def && Test(*Def))
+		{
+			return Def;
+		}
+	}
+	return nullptr;
+}
+
+bool UEwigfelsCombatComponent::IsHidden() const
+{
+	return FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.bHidden; }) != nullptr;
+}
+
+float UEwigfelsCombatComponent::GetRevealRadius() const
+{
+	float Best = 0.f;
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* Def = StatusDef(S.Id);
+		Best = FMath::Max(Best, Def ? Def->RevealRadius : 0.f);
+	}
+	return Best;
 }
 
 float UEwigfelsCombatComponent::GetActionSpeedMultiplier() const

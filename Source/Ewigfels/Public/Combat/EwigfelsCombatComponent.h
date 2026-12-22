@@ -76,6 +76,9 @@ public:
 	/** Stirbt sofort, an Schild, Untergrenze und Unverwundbarkeit vorbei. Nur Server. */
 	void Kill(AActor* Killer);
 
+	/** Fesselkanon: Share jedes Schadens springt auf Other über (und umgekehrt). Nur Server. */
+	void LinkWith(UEwigfelsCombatComponent* Other, float Share, float Seconds);
+
 	/** Alle Status weg, auch Schweben und Festhalten. Nur Server. */
 	void ClearStatuses();
 
@@ -124,12 +127,25 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	TArray<FEwigfelsActiveStatus> GetActiveStatuses() const { return ActiveStatuses; }
 
+	int32 GetActiveStatusCount() const { return ActiveStatuses.Num(); }
+
 	/** Produkt der Bewegungs-Multiplikatoren aller Status (Gefroren = 0). */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetMoveSpeedMultiplier() const;
 
 	/** Trägt einen Status mit reflects_projectiles (Spiegelklang)? Dann prallen feindliche Geschosse zurück. */
 	bool ReflectsProjectiles() const;
+
+	/** Erster aktiver Status, dessen Definition Test besteht (Tarnung, Schweben …). nullptr = keiner. */
+	const FEwigfelsStatusDef* FindStatusWhere(TFunctionRef<bool(const FEwigfelsStatusDef&)> Test) const;
+
+	/** Getarnt (Schattensiegel). */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
+	bool IsHidden() const;
+
+	/** Umkreis, in dem Verborgenes sichtbar wird (0 = keiner). */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
+	float GetRevealRadius() const;
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetActionSpeedMultiplier() const;
@@ -268,5 +284,8 @@ private:
 	/** Nur Server. */
 	float InvulnerableEndTime = 0.f;
 	float HealthFloor = 0.f;
+	TWeakObjectPtr<UEwigfelsCombatComponent> LinkedTo;
+	float LinkShare = 0.f;
+	float LinkUntil = 0.f;
 	float DotAccumulator = 0.f;
 };

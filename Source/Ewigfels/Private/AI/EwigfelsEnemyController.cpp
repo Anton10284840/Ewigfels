@@ -6,6 +6,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "Magic/EwigfelsSpellObject.h"
 #include "Magic/EwigfelsSpellTypes.h"
 #include "CollisionQueryParams.h"
 #include "Engine/World.h"
@@ -19,6 +20,10 @@ namespace
 {
 	constexpr float AlertDuration = 0.45f;
 	constexpr float OrbitRadius = 420.f;
+	/** Getarnte Ziele bemerkt ein Gegner erst so nah. */
+	constexpr float HiddenNoticeRadius = 240.f;
+	/** So weit reicht das Licht, das Nachbild-Wesen scheuen. */
+	constexpr float ShyRadius = 700.f;
 }
 
 AEwigfelsEnemyController::AEwigfelsEnemyController()
@@ -66,6 +71,10 @@ bool AEwigfelsEnemyController::HasLineOfSight(const AActor* Goal) const
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsEnemyLOS), false, Self);
 	Params.AddIgnoredActor(Goal);
 	FHitResult Hit;
+	if (AEwigfelsSpellObject::IsInMist(GetWorld(), Self->GetActorLocation(), Goal->GetActorLocation()))
+	{
+		return false;
+	}
 	// So dick wie ein Geschoss: knapp über einen Brunnenrand hinweg zählt nicht als freie Bahn
 	return !GetWorld()->SweepSingleByChannel(Hit, Self->GetActorLocation() + FVector(0, 0, 35), Goal->GetActorLocation() + FVector(0, 0, 20), FQuat::Identity,
 		ECC_Visibility, FCollisionShape::MakeSphere(16.f), Params);
@@ -85,10 +94,11 @@ void AEwigfelsEnemyController::UpdateTarget()
 	AActor* Current = Target.Get();
 	const UEwigfelsCombatComponent* CurrentCombat = UEwigfelsCombatComponent::Find(Current);
 	float CurrentDist = FLT_MAX;
-	if (Current && CurrentCombat && !CurrentCombat->IsDead() && !CurrentCombat->IsSafe())
+	if (Current && CurrentCombat && !CurrentCombat->IsDead() && UEwigfelsCombatComponent::AreHostile(Self, Current)
+		&& !AEwigfelsSpellObject::IsInMist(GetWorld(), Loc, Current->GetActorLocation()))
 	{
 		CurrentDist = FVector::Dist(Loc, Current->GetActorLocation());
-		if (CurrentDist > Radius * 1.4f)
+		if (CurrentDist > (CurrentCombat->IsHidden() ? HiddenNoticeRadius * 1.5f : Radius * 1.4f))
 		{
 			Current = nullptr;
 			CurrentDist = FLT_MAX;
@@ -99,13 +109,13 @@ void AEwigfelsEnemyController::UpdateTarget()
 		Current = nullptr;
 	}
 
-	// Alle feindlichen Spielfiguren (Koop: mehrere) – nächste sichtbare
+	// Alle feindlichen Figuren (Koop: mehrere Spieler, dazu Helfer aus Siegeln) – nächste sichtbare
 	AActor* Best = Current;
 	float BestDist = CurrentDist;
 	for (TActorIterator<APawn> It(GetWorld()); It; ++It)
 	{
 		APawn* Candidate = *It;
-		if (!Candidate || Candidate == Self || !Candidate->IsPlayerControlled())
+		if (!Candidate || Candidate == Self)
 		{
 			continue;
 		}
@@ -115,12 +125,24 @@ void AEwigfelsEnemyController::UpdateTarget()
 			continue;
 		}
 		const float Dist = FVector::Dist(Loc, Candidate->GetActorLocation());
+		if ((Combat->IsHidden() && Dist > HiddenNoticeRadius) || AEwigfelsSpellObject::IsInMist(GetWorld(), Loc, Candidate->GetActorLocation()))
+		{
+			continue;
+		}
 		// Nur wechseln, wenn deutlich näher (verhindert Hin-und-Her im Koop)
 		const float Threshold = Candidate == Current ? Dist : Dist + 250.f;
 		if (Dist <= Radius && Threshold < BestDist && (Self->IsHunting() || HasLineOfSight(Candidate)))
 		{
 			Best = Candidate;
 			BestDist = Dist;
+		}
+	}
+	// Ein Lichtbild geht vor: darauf stürzen sich alle, die es sehen
+	if (AActor* Double = AEwigfelsSpellObject::FindDouble(Self, FMath::Min(Radius, 3500.f)))
+	{
+		if (HasLineOfSight(Double))
+		{
+			Best = Double;
 		}
 	}
 	if (Best != Target.Get())
@@ -316,7 +338,24 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 	{
 		SetEngagedRotation(false);
 		Self->SetRunning(false);
-		if (FVector::Dist2D(Self->GetActorLocation(), Home) > 150.f)
+		FVector Noise;
+		if (const AActor* Master = Self->GetMaster())
+		{
+			// Helfer bleiben in der Nähe der Zaubernden
+			Self->SetRunning(true);
+			if (FVector::Dist2D(Self->GetActorLocation(), Master->GetActorLocation()) > 320.f)
+			{
+				SteerTowards(Master->GetActorLocation());
+			}
+		}
+		else if (AEwigfelsSpellObject::FindLure(Self, Noise))
+		{
+			if (FVector::Dist2D(Self->GetActorLocation(), Noise) > 120.f)
+			{
+				SteerTowards(Noise);
+			}
+		}
+		else if (FVector::Dist2D(Self->GetActorLocation(), Home) > 150.f)
 		{
 			SteerTowards(Home, 0.6f);
 		}
@@ -352,6 +391,10 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 		}
 		SetState(EEwigfelsEnemyState::Engage);
 	}
+
+	const UEwigfelsCombatComponent* GoalCombat = UEwigfelsCombatComponent::Find(Goal);
+	Self->SetLightShy(GoalCombat && !Def->Faction.IsNone() && FVector::Dist(Self->GetActorLocation(), Goal->GetActorLocation()) < ShyRadius
+		&& GoalCombat->FindStatusWhere([Def](const FEwigfelsStatusDef& Status) { return Status.ShyFaction == Def->Faction; }));
 
 	SetEngagedRotation(true);
 	if (Def->Behavior == EEwigfelsCreatureBehavior::Melee)

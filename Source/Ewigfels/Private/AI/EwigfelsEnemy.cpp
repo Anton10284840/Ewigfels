@@ -15,6 +15,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 
 AEwigfelsEnemy::AEwigfelsEnemy(const FObjectInitializer& ObjectInitializer)
@@ -58,6 +59,26 @@ void AEwigfelsEnemy::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION(AEwigfelsEnemy, CreatureId, COND_InitialOnly);
 	DOREPLIFETIME(AEwigfelsEnemy, ThreatTarget);
+}
+
+AEwigfelsEnemy* AEwigfelsEnemy::SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds)
+{
+	const UEwigfelsCombatComponent* MasterCombat = UEwigfelsCombatComponent::Find(Summoner);
+	if (!MasterCombat || !Summoner->HasAuthority())
+	{
+		return nullptr;
+	}
+	AEwigfelsEnemy* Helper = Summoner->GetWorld()->SpawnActorDeferred<AEwigfelsEnemy>(StaticClass(), At, Summoner, nullptr,
+		ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
+	if (Helper)
+	{
+		Helper->SetCreatureId(Creature);
+		Helper->Master = Summoner;
+		Helper->Combat->SetTeam(MasterCombat->GetTeam());
+		UGameplayStatics::FinishSpawningActor(Helper, At);
+		Helper->SetLifeSpan(Seconds);
+	}
+	return Helper;
 }
 
 const FEwigfelsCreatureDef* AEwigfelsEnemy::GetCreatureDef() const
@@ -289,7 +310,7 @@ void AEwigfelsEnemy::SetRunning(bool bRun)
 		// Status wirken auch auf Gegner (Unterkühlt, Zeitlupe aus dem Stillpunkt …)
 		const float StatusMult = Combat ? Combat->GetMoveSpeedMultiplier() : 1.f;
 		const FEwigfelsBossPhase* Phase = Boss->GetPhase();
-		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult * (Phase ? Phase->SpeedMultiplier : 1.f);
+		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult * (Phase ? Phase->SpeedMultiplier : 1.f) * (bLightShy ? 0.5f : 1.f);
 	}
 }
 
@@ -405,7 +426,7 @@ void AEwigfelsEnemy::HandleDied(AActor* Killer)
 			Director->ReleaseMeleeToken(this);
 		}
 		// Quest-Ziel {kind: defeat, target: <CreatureId>}
-		if (UEwigfelsQuestSubsystem* Quests = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
+		if (UEwigfelsQuestSubsystem* Quests = GetGameInstance() && !Master.IsValid() ? GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
 		{
 			Quests->ReportEvent(TEXT("defeat"), CreatureId.ToString());
 		}

@@ -44,6 +44,10 @@ public:
 	void SetHunting(bool bHunt) { bHunting = bHunt; }
 	bool IsHunting() const { return bHunting; }
 
+	/** Helfer aus einem Siegel (Belebung, Stummer Kreis): kämpft Seconds s für Summoner. Nur Server. */
+	static AEwigfelsEnemy* SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds);
+	AActor* GetMaster() const { return Master.Get(); }
+
 	const FEwigfelsCreatureDef* GetCreatureDef() const;
 
 	UEwigfelsCreatureBodyComponent* GetBody() const { return Body; }
@@ -96,6 +100,9 @@ public:
 
 	/** KI setzt das Ziel vor jedem Angriff. Nur Server, wird repliziert. */
 	void SetThreatTarget(AActor* NewTarget) { ThreatTarget = NewTarget; }
+
+	/** Scheut das Licht des Ziels: geht gebremst (Server, KI). */
+	void SetLightShy(bool bShy) { bLightShy = bShy; }
 
 	/** Lauf- oder Gehtempo setzen (Server, KI). */
 	void SetRunning(bool bRun);
@@ -156,6 +163,9 @@ private:
 
 	EEwigfelsSpellCategory StartWard = EEwigfelsSpellCategory::None;
 	bool bHunting = false;
+	bool bLightShy = false;
+	/** Nur Server: gesetzt bei Helfern. */
+	TWeakObjectPtr<AActor> Master;
 	bool bFlung = false;
 	bool bBounced = false;
 	FVector LastVelocity = FVector::ZeroVector;

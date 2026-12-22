@@ -5,6 +5,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/GameInstance.h"
@@ -172,6 +173,32 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 		// Hitzeflimmern um den ganzen Körper
 		Add(TEXT("cylinder"), FVector(0.f, 0.f, Half * 0.2f), FVector(D * 1.1f, D * 1.1f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
 	}
+	else if (Look.Look == TEXT("lantern"))
+	{
+		// Lichtkugel schwebt über der Schulter und leuchtet die Umgebung aus
+		Add(TEXT("sphere"), FVector(-15.f, 55.f, Half + 5.f), FVector(0.16f), FRotator::ZeroRotator, 30.f, 1.f, 0.f);
+		UPointLightComponent* Lamp = NewObject<UPointLightComponent>(Owner);
+		Lamp->SetupAttachment(Look.Pieces.Last().Comp);
+		Lamp->SetIntensityUnits(ELightUnits::Lumens);
+		Lamp->SetIntensity(4500.f);
+		Lamp->SetAttenuationRadius(1500.f);
+		Lamp->SetLightColor(Color);
+		Lamp->SetCastShadows(false);
+		Lamp->RegisterComponent();
+		Keep.Add(Lamp);
+		Look.Lamp = Lamp;
+	}
+	else if (Look.Look == TEXT("shell"))
+	{
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D * 1.25f, D * 1.25f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 1.2f, 0.22f, 0.f);
+		Add(TEXT("cylinder"), FVector(0.f, 0.f, -Half + 4.f), FVector(D * 1.5f, D * 1.5f, 0.012f), FRotator::ZeroRotator, 9.f, 0.6f, 0.f);
+	}
+	else if (Look.Look == TEXT("veil"))
+	{
+		// Flimmernder Schleier um die ganze Figur
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D, D, Half * 2.2f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D * 0.9f, D * 0.9f, Half * 2.1f / 100.f), FRotator::ZeroRotator, 0.25f, 0.12f, 0.f);
+	}
 	else if (Look.Look == TEXT("rings"))
 	{
 		for (int32 i = 0; i < 2; ++i)
@@ -192,6 +219,12 @@ void UEwigfelsStatusLookComponent::DestroyLook(FLook& Look)
 			Keep.Remove(P.Mat);
 			P.Comp->DestroyComponent();
 		}
+	}
+	if (Look.Lamp)
+	{
+		Keep.Remove(Look.Lamp);
+		Look.Lamp->DestroyComponent();
+		Look.Lamp = nullptr;
 	}
 	Look.Pieces.Reset();
 }
@@ -224,7 +257,11 @@ void UEwigfelsStatusLookComponent::TickComponent(float DeltaTime, ELevelTick Tic
 			{
 				continue;
 			}
-			if (L.Look == TEXT("notes"))
+			if (L.Look == TEXT("lantern"))
+			{
+				P.Comp->SetRelativeLocation(P.Offset + FVector(FMath::Sin(Age * 0.9f) * 12.f, FMath::Cos(Age * 1.1f) * 8.f, FMath::Sin(Age * 1.7f) * 9.f));
+			}
+			else if (L.Look == TEXT("notes"))
 			{
 				const float A = Age * 3.4f + P.Phase;
 				P.Comp->SetRelativeLocation(P.Offset + FVector(FMath::Cos(A) * 38.f, FMath::Sin(A) * 38.f, FMath::Sin(A * 2.f) * 8.f));

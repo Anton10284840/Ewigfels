@@ -1,0 +1,289 @@
+{
+  "_doc": "Kernsiegel, die etwas in die Welt stellen oder Figuren verbinden (delivery object und ally, Effekt link). Looks: Looks[] in EwigfelsSpellFxNeu.cpp, am PC mit Ewigfels.FX.Neu bauen.",
+  "statuses": [
+    {"id": "linked", "name": {"de": "Gefesselt", "en": "Bound"}, "duration": 10, "color": "#FFC940", "look": "rings"},
+    {"id": "guarded", "name": {"de": "Behütet", "en": "Guarded"}, "duration": 6, "damage_taken_mult": 0.2, "color": "#7DB8FF", "look": "shell"}
+  ],
+  "spells": [
+    {
+      "id": "lichtwand",
+      "catalog_id": "K19",
+      "name": {"de": "Lichtwand", "en": "Sound Wall"},
+      "incantation": "Murilumen",
+      "school": "Schutz",
+      "chord": ["Hall", "Grund", "Grund"],
+      "unlock": "akt2",
+      "cost": 30,
+      "cooldown": 18.0,
+      "cast_time": 0.45,
+      "recovery": 0.35,
+      "hands": "two",
+      "description": {
+        "de": "Eine Wand aus Licht hält acht Sekunden alle Geschosse auf. Mit einem Glutsiegel wird sie zur Feuerwand.",
+        "en": "A wall of light stops every projectile for eight seconds. An ember sigil turns it into a wall of fire."
+      },
+      "delivery": {"type": "object", "object": "wall", "radius": 260, "range": 900, "duration": 8},
+      "effects": [],
+      "vfx": {
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_lichtwand.NS_lichtwand",
+        "impact_niagara": "/Game/VFX/Neu/NS_lichtwand_Impact.NS_lichtwand_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_lichtwand_Charge.NS_lichtwand_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_lichtwand_Release.NS_lichtwand_Release"
+      },
+      "anim": {"gesture": "lift"}
+    },
+    {
+      "id": "bannkreis",
+      "catalog_id": "K21",
+      "name": {"de": "Bannkreis", "en": "Warding Circle"},
+      "incantation": "Circumbannis",
+      "school": "Schutz",
+      "chord": ["Hall", "Wachs", "Grund"],
+      "unlock": "akt2",
+      "cost": 35,
+      "cooldown": 30.0,
+      "cast_time": 0.5,
+      "recovery": 0.4,
+      "hands": "two",
+      "description": {
+        "de": "Ein leuchtender Kreis am Boden, zehn Sekunden lang. Wesen aus dem Nachbild kommen nicht hinein.",
+        "en": "A glowing circle on the ground for ten seconds. Creatures of the Afterimage cannot enter."
+      },
+      "delivery": {"type": "object", "object": "ward", "radius": 420, "range": 0, "duration": 10, "repels": "Nachbild"},
+      "effects": [],
+      "vfx": {
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_bannkreis.NS_bannkreis",
+        "impact_niagara": "/Game/VFX/Neu/NS_bannkreis_Impact.NS_bannkreis_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_bannkreis_Charge.NS_bannkreis_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_bannkreis_Release.NS_bannkreis_Release"
+      },
+      "anim": {"gesture": "slam"}
+    },
+    {
+      "id": "fesselkanon",
+      "category": "kontrolle",
+      "catalog_id": "K22",
+      "name": {"de": "Fesselkanon", "en": "Binding Canon"},
+      "incantation": "Vinculignis",
+      "school": "Schutz",
+      "chord": ["Firn", "Strom", "Wachs"],
+      "unlock": "akt3",
+      "cost": 30,
+      "cooldown": 15.0,
+      "cast_time": 0.3,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Eine Lichtfessel verbindet zwei Gegner: Was einer abbekommt, spürt der andere zur Hälfte mit.",
+        "en": "A bond of light ties two foes together: what hurts one hurts the other by half."
+      },
+      "delivery": {"type": "projectile", "speed": 2600, "radius": 20, "range": 2800, "homing": 0.3},
+      "effects": [{"type": "damage", "amount": 10, "element": "Strom"}, {"type": "link", "amount": 0.5, "duration": 10, "status": "linked"}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_fesselkanon.NS_fesselkanon",
+        "impact_niagara": "/Game/VFX/Neu/NS_fesselkanon_Impact.NS_fesselkanon_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_fesselkanon_Charge.NS_fesselkanon_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_fesselkanon_Release.NS_fesselkanon_Release"
+      },
+      "anim": {"gesture": "grab"}
+    },
+    {
+      "id": "schutzkreis",
+      "catalog_id": "K23",
+      "name": {"de": "Schutzkreis", "en": "Guardian Choir"},
+      "incantation": "Tutelumbra",
+      "school": "Schutz",
+      "chord": ["Hall", "Quell", "Grund"],
+      "unlock": "akt3",
+      "cost": 30,
+      "cooldown": 25.0,
+      "cast_time": 0.3,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Legt sechs Sekunden eine Schutzhülle um einen Mitspieler oder Begleiter. Ohne Ziel schützt sie dich selbst.",
+        "en": "Wraps a fellow player or companion in a protective shell for six seconds. Without a target it protects you."
+      },
+      "delivery": {"type": "ally", "range": 2200},
+      "effects": [{"type": "status", "status": "guarded"}],
+      "vfx": {
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_schutzkreis.NS_schutzkreis",
+        "impact_niagara": "/Game/VFX/Neu/NS_schutzkreis_Impact.NS_schutzkreis_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_schutzkreis_Charge.NS_schutzkreis_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_schutzkreis_Release.NS_schutzkreis_Release"
+      },
+      "anim": {"gesture": "stiff"}
+    },
+    {
+      "id": "nebelsiegel",
+      "catalog_id": "K30",
+      "name": {"de": "Nebelsiegel", "en": "Mist Air"},
+      "incantation": "Nebulocaecum",
+      "school": "Elementar",
+      "chord": ["Quell", "Quell", "Hall"],
+      "unlock": "akt2",
+      "cost": 25,
+      "cooldown": 20.0,
+      "cast_time": 0.4,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Dichter Nebel, in dem dich Gegner aus den Augen verlieren. Mit einem Glutsiegel verdampft er schlagartig und blendet alle darin.",
+        "en": "Thick mist in which foes lose sight of you. An ember sigil makes it flash to steam and blind everyone inside."
+      },
+      "delivery": {"type": "object", "object": "mist", "radius": 800, "range": 1200, "duration": 12},
+      "effects": [],
+      "vfx": {
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_nebelsiegel.NS_nebelsiegel",
+        "impact_niagara": "/Game/VFX/Neu/NS_nebelsiegel_Impact.NS_nebelsiegel_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_nebelsiegel_Charge.NS_nebelsiegel_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_nebelsiegel_Release.NS_nebelsiegel_Release"
+      },
+      "anim": {"gesture": "stiff"}
+    },
+    {
+      "id": "echokoeder",
+      "catalog_id": "K48",
+      "name": {"de": "Echoköder", "en": "Echo Lure"},
+      "incantation": "Resonuncus",
+      "school": "Wandel",
+      "chord": ["Hall", "Hall", "Strom"],
+      "unlock": "akt2",
+      "cost": 15,
+      "cooldown": 10.0,
+      "cast_time": 0.2,
+      "recovery": 0.2,
+      "hands": "one",
+      "description": {
+        "de": "Wirft ein Geräusch an einen Ort. Gegner, die dich noch nicht bemerkt haben, gehen nachsehen.",
+        "en": "Throws a noise to a spot. Foes who have not noticed you go and look."
+      },
+      "delivery": {"type": "object", "object": "lure", "radius": 2000, "range": 2500, "duration": 8},
+      "effects": [],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_echokoeder.NS_echokoeder",
+        "impact_niagara": "/Game/VFX/Neu/NS_echokoeder_Impact.NS_echokoeder_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_echokoeder_Charge.NS_echokoeder_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_echokoeder_Release.NS_echokoeder_Release"
+      },
+      "anim": {"gesture": "flick"}
+    },
+    {
+      "id": "spiegelbild",
+      "catalog_id": "K51",
+      "name": {"de": "Spiegelbild", "en": "Mirror Double"},
+      "incantation": "Gemellumen",
+      "school": "Wandel",
+      "chord": ["Hall", "Hall", "Wachs"],
+      "unlock": "akt4",
+      "cost": 30,
+      "cooldown": 25.0,
+      "cast_time": 0.3,
+      "recovery": 0.2,
+      "hands": "two",
+      "description": {
+        "de": "Ein Ebenbild aus Licht bleibt sechs Sekunden stehen. Alle Gegner stürzen sich darauf.",
+        "en": "A likeness made of light stands for six seconds. Every foe goes for it."
+      },
+      "delivery": {"type": "object", "object": "double", "range": 0, "duration": 6},
+      "effects": [],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_spiegelbild.NS_spiegelbild",
+        "impact_niagara": "/Game/VFX/Neu/NS_spiegelbild_Impact.NS_spiegelbild_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_spiegelbild_Charge.NS_spiegelbild_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_spiegelbild_Release.NS_spiegelbild_Release"
+      },
+      "anim": {"gesture": "grab"}
+    },
+    {
+      "id": "belebung",
+      "catalog_id": "K52",
+      "name": {"de": "Belebung", "en": "Quickening"},
+      "incantation": "Expergestatua",
+      "school": "Wandel",
+      "chord": ["Wachs", "Wachs", "Grund"],
+      "unlock": "akt4",
+      "cost": 45,
+      "cooldown": 40.0,
+      "cast_time": 0.8,
+      "recovery": 0.4,
+      "hands": "two",
+      "description": {
+        "de": "Eine steinerne Wache erwacht und kämpft fünfzehn Sekunden an deiner Seite.",
+        "en": "A stone guardian awakens and fights at your side for fifteen seconds."
+      },
+      "delivery": {"type": "object", "object": "helper", "range": 700, "duration": 15, "count": 1, "creature": "Steinwache"},
+      "effects": [],
+      "vfx": {
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_belebung.NS_belebung",
+        "impact_niagara": "/Game/VFX/Neu/NS_belebung_Impact.NS_belebung_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_belebung_Charge.NS_belebung_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_belebung_Release.NS_belebung_Release"
+      },
+      "anim": {"gesture": "lift"}
+    },
+    {
+      "id": "stummer_kreis",
+      "catalog_id": "K59",
+      "name": {"de": "Stummer Kreis", "en": "Silent Choir"},
+      "incantation": "Tacitumbrae",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt4",
+      "cost": 0,
+      "cooldown": 60.0,
+      "cast_time": 0.8,
+      "recovery": 0.5,
+      "hands": "two",
+      "description": {
+        "de": "Ruft drei Echos aus dem Nachbild. Sie kämpfen zehn Sekunden mit dir.",
+        "en": "Calls three echoes from the Afterimage. They fight beside you for ten seconds."
+      },
+      "delivery": {"type": "object", "object": "helper", "range": 350, "duration": 10, "count": 3, "creature": "Echo_Gestalt"},
+      "effects": [],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_stummer_kreis.NS_stummer_kreis",
+        "impact_niagara": "/Game/VFX/Neu/NS_stummer_kreis_Impact.NS_stummer_kreis_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_stummer_kreis_Charge.NS_stummer_kreis_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_stummer_kreis_Release.NS_stummer_kreis_Release"
+      },
+      "anim": {"gesture": "clap"}
+    }
+  ]
+}

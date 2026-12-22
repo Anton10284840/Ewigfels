@@ -61,6 +61,10 @@ Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (l
 | `shield` | `parry_window` 0.2, `block_atem_per_damage` 0.5, `block_damage_mult` 0.2, `radius` | Halten = blocken (kostet Atem pro Schaden), im Fenster nach dem Hochnehmen = Parade |
 | `self` | – | Wirkt nur auf die Zaubernde (Heilung, Atem) |
 | `ground` | `radius`, `range` (max. Abstand zum Zielpunkt), `delay` (0), `ticks` (1), `tick_interval` 0.5 | Fläche am Zielpunkt auf dem Boden: Vorwarnung sofort, nach `delay` s wirken die Effekte `ticks`-mal auf alle im Kreis (Funkenregen, Erdweise). Optik: `vfx.niagara` beim Wirken am Boden, `vfx.impact_niagara` bei jeder Wirkung |
+| `ally` | `range` | Wirkt auf den angepeilten Mitspieler oder Begleiter, sonst auf die Zaubernde (Schutzkreis) |
+| `object` | `object`, `duration`, `range` (0 = bei der Zaubernden), `radius`, `count`, `creature`, `repels` | Stellt etwas in die Welt (`AEwigfelsSpellObject`), je Zaubernde und Siegel nur eins. `effects` ist hier nicht nötig |
+
+`object`: `wall` (hält Geschosse und Figuren auf, `radius` = halbe Breite; Glut macht sie zur Feuerwand), `ward` (Fraktion `repels` kommt nicht hinein), `mist` (nimmt Gegnern die Sicht; Glut lässt ihn verdampfen und betäubt), `lure` (Gegner ohne Ziel in Hörweite `radius` gehen nachsehen), `double` (Lichtbild, auf das alle losgehen), `helper` (`count` Wesen vom Typ `creature` kämpfen mit).
 
 Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von Wänden ab, `bounce_mult` (1) = Schadensfaktor je Abprall (Prellschlag); `burst` (1) = Salve aus so vielen Geschossen, `burst_interval` 0.08 s Abstand, `spread` (0) Grad Streuung (Trommelfeuer). Jeder Schuss einer Salve zielt neu.
 
@@ -78,6 +82,8 @@ Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von W�
 | `lift` | `amount` (Höhe cm), `duration` | hebt das Ziel hoch und hält es in der Luft (Status `lifted`, Schweberinge) |
 | `slam` | `amount` (cm/s nach unten) | schmettert ein gehaltenes Ziel zu Boden; beim Aufprall wirkt `on_land` |
 | `interrupt` | `amount` (Taumeln in s), `status`, `duration` | bricht ein Siegel ab, die das Ziel gerade aufbaut; `status` wirkt nur, wenn wirklich etwas abgebrochen wurde (Gegenzeichen) |
+| `blink` | `amount` (cm) | versetzt das Ziel in Laufrichtung; Wände halten auf, Figuren und Actors mit dem Tag `Gitter` nicht (Nachbildschritt) |
+| `link` | `amount` (Anteil 0–1), `duration`, `status` | verbindet das Ziel mit dem nächsten Gegner in 10 m: Schaden springt anteilig über (Fesselkanon) |
 
 Jeder Effekt kann `"to_caster": true` bekommen: Er wirkt dann bei jedem Treffer auf die Zaubernde statt aufs Ziel (z. B. `restore_atem` beim dritten Stoß der Stoßkette).
 
@@ -100,6 +106,8 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - `cancels` hebt andere Status auf (Feuer taut Eis).
 - `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Runen über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
 - `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelschein, Status `mirrored`).
+- Bewegung und Tarnung: `fall_speed` (sinkt höchstens so schnell), `climb_speed` (haftet beim Sprung gegen eine Wand und klettert), `hidden` + `ambush_mult` (Gegner bemerken die Trägerin erst aus gut 2 m; endet beim ersten Zauber auf andere, der erste Treffer zählt `ambush_mult`-fach), `reveal_radius` (Actors mit `UEwigfelsRevealComponent` werden für diese Spielerin sichtbar), `shy_faction` (Wesen dieser Fraktion werden in ihrer Nähe langsam). Looks dazu: `lantern`, `veil`.
+- Schutz: `damage_taken_mult` (0,2 = nur ein Fünftel Schaden), Look `shell`.
 - Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt). Von Akt-1-Gegnern: `spored` (Zaubern langsamer), `muted` (Zaubern halb so schnell, kein Atem zurück), `snared` (kaum laufen).
 
 ## 3. Start-Ausrüstung (`loadout`)
