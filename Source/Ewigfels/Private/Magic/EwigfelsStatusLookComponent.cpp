@@ -188,6 +188,11 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 		Keep.Add(Lamp);
 		Look.Lamp = Lamp;
 	}
+	else if (Look.Look == TEXT("shell"))
+	{
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D * 1.25f, D * 1.25f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 1.2f, 0.22f, 0.f);
+		Add(TEXT("cylinder"), FVector(0.f, 0.f, -Half + 4.f), FVector(D * 1.5f, D * 1.5f, 0.012f), FRotator::ZeroRotator, 9.f, 0.6f, 0.f);
+	}
 	else if (Look.Look == TEXT("veil"))
 	{
 		// Flimmernder Schleier um die ganze Figur

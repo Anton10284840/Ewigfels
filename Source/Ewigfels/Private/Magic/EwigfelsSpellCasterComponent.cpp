@@ -2,6 +2,7 @@
 
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
+#include "Magic/EwigfelsSpellObject.h"
 #include "World/EwigfelsThrowable.h"
 #include "Magic/EwigfelsSpellProjectile.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
@@ -665,6 +666,7 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	UWorld* World = GetWorld();
 	const bool bChainEnd = ChainIndex + 1 >= Spell.Delivery.Chain;
 	LeaveStealth(Spell);
+	AEwigfelsSpellObject::HandleSpell(Owner, Spell, AimPoint);
 	if (UEwigfelsCombatComponent* Combat = GetCombat(); Combat && Combat->GetTeam() == EEwigfelsTeam::Player)
 	{
 		AEwigfelsThrowable::HandleSpell(Owner, Spell, Direction, PendingTarget.Get());
@@ -719,6 +721,22 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 		EwigfelsSpellEffects::ApplyEffects(Spell, Spell.Effects, Hit);
 		break;
 	}
+	case EEwigfelsSpellDelivery::Ally:
+	{
+		FEwigfelsSpellHit Hit;
+		Hit.Caster = Owner;
+		Hit.Target = EwigfelsSpellEffects::FindAlly(Owner, Direction, Spell.Delivery.Range);
+		Hit.Location = Hit.Target->GetActorLocation();
+		EwigfelsSpellEffects::ApplyEffects(Spell, Spell.Effects, Hit);
+		break;
+	}
+	case EEwigfelsSpellDelivery::Object:
+	{
+		const FVector Point = ResolveGroundPoint(Spell, AimPoint);
+		Multicast_GroundFx(Spell.Id, Point, -1);
+		AEwigfelsSpellObject::Place(Owner, Spell, Point);
+		break;
+	}
 	case EEwigfelsSpellDelivery::Beam:
 	{
 		FVector End;
@@ -769,7 +787,7 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 void UEwigfelsSpellCasterComponent::LeaveStealth(const FEwigfelsSpellDef& Spell)
 {
 	UEwigfelsCombatComponent* Combat = GetCombat();
-	const FEwigfelsStatusDef* Veil = Combat && Spell.Delivery.Type != EEwigfelsSpellDelivery::Self
+	const FEwigfelsStatusDef* Veil = Combat && Spell.Delivery.Type != EEwigfelsSpellDelivery::Self && Spell.Delivery.Type != EEwigfelsSpellDelivery::Object
 		? Combat->FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.bHidden; }) : nullptr;
 	if (Veil)
 	{

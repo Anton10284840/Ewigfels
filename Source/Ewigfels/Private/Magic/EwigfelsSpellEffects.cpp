@@ -7,6 +7,7 @@
 #include "CollisionQueryParams.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
@@ -208,6 +209,30 @@ bool EwigfelsSpellEffects::Blink(ACharacter* Character, float Distance)
 	return false;
 }
 
+AActor* EwigfelsSpellEffects::FindAlly(AActor* Caster, const FVector& Direction, float Range)
+{
+	const UEwigfelsCombatComponent* Own = UEwigfelsCombatComponent::Find(Caster);
+	AActor* Best = Caster;
+	float BestFacing = 0.75f;
+	for (TActorIterator<APawn> It(Caster->GetWorld()); Own && It; ++It)
+	{
+		const UEwigfelsCombatComponent* Combat = *It != Caster ? UEwigfelsCombatComponent::Find(*It) : nullptr;
+		const FVector To = It->GetActorLocation() - Caster->GetActorLocation();
+		// Eigene Seite oder Unbeteiligte (Begleiter bei Eskorten)
+		if (!Combat || Combat->IsDead() || To.Size() > Range || (Combat->GetTeam() != Own->GetTeam() && Combat->GetTeam() != EEwigfelsTeam::Neutral))
+		{
+			continue;
+		}
+		const float Facing = FVector::DotProduct(To.GetSafeNormal2D(), Direction.GetSafeNormal2D());
+		if (Facing > BestFacing)
+		{
+			BestFacing = Facing;
+			Best = *It;
+		}
+	}
+	return Best;
+}
+
 float EwigfelsSpellEffects::AirComboMultiplier(const AActor* Target, const AActor* Caster, FName SpellId)
 {
 	if (!Target || Target == Caster)
@@ -392,6 +417,33 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 
 		case EEwigfelsSpellEffectType::Blink:
 			EwigfelsSpellEffects::Blink(Cast<ACharacter>(Target), Effect.Amount);
+			break;
+
+		case EEwigfelsSpellEffectType::Link:
+			if (Combat && !Combat->IsDead())
+			{
+				// Partner: der nächste andere Gegner im Umkreis von 10 m
+				UEwigfelsCombatComponent* Partner = nullptr;
+				float Best = FLT_MAX;
+				for (AActor* Other : GatherSphere(Hit.Caster, Target->GetActorLocation(), 1000.f, Target))
+				{
+					const float Dist = FVector::DistSquared(Other->GetActorLocation(), Target->GetActorLocation());
+					if (Dist < Best)
+					{
+						Best = Dist;
+						Partner = UEwigfelsCombatComponent::Find(Other);
+					}
+				}
+				if (Partner)
+				{
+					Combat->LinkWith(Partner, Effect.Amount, Effect.Duration);
+					if (!Effect.Status.IsNone())
+					{
+						Combat->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+						Partner->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+					}
+				}
+			}
 			break;
 
 		case EEwigfelsSpellEffectType::StaggerAttacker:

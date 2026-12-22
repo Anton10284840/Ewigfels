@@ -76,6 +76,9 @@ public:
 	/** Stirbt sofort, an Schild, Untergrenze und Unverwundbarkeit vorbei. Nur Server. */
 	void Kill(AActor* Killer);
 
+	/** Fesselkanon: Share jedes Schadens springt auf Other über (und umgekehrt). Nur Server. */
+	void LinkWith(UEwigfelsCombatComponent* Other, float Share, float Seconds);
+
 	/** Alle Status weg, auch Schweben und Festhalten. Nur Server. */
 	void ClearStatuses();
 
@@ -281,5 +284,8 @@ private:
 	/** Nur Server. */
 	float InvulnerableEndTime = 0.f;
 	float HealthFloor = 0.f;
+	TWeakObjectPtr<UEwigfelsCombatComponent> LinkedTo;
+	float LinkShare = 0.f;
+	float LinkUntil = 0.f;
 	float DotAccumulator = 0.f;
 };

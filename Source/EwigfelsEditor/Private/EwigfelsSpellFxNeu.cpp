@@ -390,6 +390,14 @@ namespace EwigfelsFxNeu
 		{ TEXT("schattensiegel"), EKind::Self, 4, 100.f },
 		{ TEXT("kletterhauch"), EKind::Self, 1, 100.f },
 		{ TEXT("nachbildschritt"), EKind::Self, 4, 100.f },
+		{ TEXT("lichtwand"), EKind::Ground, 3, 260.f },
+		{ TEXT("bannkreis"), EKind::Ground, 3, 420.f },
+		{ TEXT("fesselkanon"), EKind::Projectile, 2, 100.f },
+		{ TEXT("nebelsiegel"), EKind::Ground, 3, 800.f },
+		{ TEXT("echokoeder"), EKind::Ground, 2, 120.f },
+		{ TEXT("spiegelbild"), EKind::Ground, 2, 120.f },
+		{ TEXT("belebung"), EKind::Ground, 1, 220.f },
+		{ TEXT("stummer_kreis"), EKind::Ground, 4, 350.f },
 	};
 
 	// ---------------------------------------------------------------- Wetter: Regen (Benchmark-Szene, kein Zauber)

@@ -6,6 +6,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
+#include "Magic/EwigfelsSpellObject.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "Magic/EwigfelsSpellTypes.h"
 #include "Components/SceneComponent.h"
@@ -79,6 +80,49 @@ bool FEwigfelsKernBewegungTest::RunTest(const FString& Parameters)
 	Player->ApplyStatus(TEXT("lantern"), 0.f, nullptr);
 	Player->ApplyStatus(TEXT("tracing"), 0.f, nullptr);
 	TestEqual(TEXT("größter Umkreis zählt"), Player->GetRevealRadius(), 3000.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsKernWeltTest, "Ewigfels.Combat.KernsiegelWelt",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsKernWeltTest::RunTest(const FString& Parameters)
+{
+	FKernTestGame Game;
+	const UEwigfelsSpellSubsystem* Spells = Game.GameInstance->GetSubsystem<UEwigfelsSpellSubsystem>();
+	auto KindOf = [&](const TCHAR* Id)
+	{
+		const FEwigfelsSpellDef* Spell = Spells->FindSpell(Id);
+		TestTrue(FString::Printf(TEXT("%s stellt etwas hin"), Id), Spell && Spell->Delivery.Type == EEwigfelsSpellDelivery::Object);
+		return Spell ? Spell->Delivery.Object : EEwigfelsSpellObject::Lure;
+	};
+	TestTrue(TEXT("Lichtwand"), KindOf(TEXT("lichtwand")) == EEwigfelsSpellObject::Wall);
+	TestTrue(TEXT("Bannkreis"), KindOf(TEXT("bannkreis")) == EEwigfelsSpellObject::Ward);
+	TestTrue(TEXT("Nebelsiegel"), KindOf(TEXT("nebelsiegel")) == EEwigfelsSpellObject::Mist);
+	TestTrue(TEXT("Spiegelbild"), KindOf(TEXT("spiegelbild")) == EEwigfelsSpellObject::Double);
+	TestTrue(TEXT("Belebung"), KindOf(TEXT("belebung")) == EEwigfelsSpellObject::Helper);
+
+	// Nebel nimmt die Sicht, aber nicht aus nächster Nähe, und nur wo er liegt
+	UWorld* World = Game.GameInstance->GetWorld();
+	UEwigfelsCombatComponent* Player = Game.Fighter(EEwigfelsTeam::Player, FVector::ZeroVector);
+	AEwigfelsSpellObject::Place(Player->GetOwner(), *Spells->FindSpell(TEXT("nebelsiegel")), FVector(1500.0, 0.0, 0.0));
+	TestTrue(TEXT("quer durch den Nebel"), AEwigfelsSpellObject::IsInMist(World, FVector(0.0, 0.0, 90.0), FVector(3000.0, 0.0, 90.0)));
+	TestFalse(TEXT("daran vorbei"), AEwigfelsSpellObject::IsInMist(World, FVector(0.0, 2000.0, 90.0), FVector(3000.0, 2000.0, 90.0)));
+	TestFalse(TEXT("Nase an Nase"), AEwigfelsSpellObject::IsInMist(World, FVector(1500.0, 0.0, 90.0), FVector(1600.0, 0.0, 90.0)));
+
+	// Fesselkanon: halber Schaden springt über, aber nicht zurück
+	UEwigfelsCombatComponent* A = Game.Fighter(EEwigfelsTeam::Enemy, FVector(300.0, 0.0, 0.0));
+	UEwigfelsCombatComponent* B = Game.Fighter(EEwigfelsTeam::Enemy, FVector(300.0, 400.0, 0.0));
+	A->LinkWith(B, 0.5f, 10.f);
+	FEwigfelsDamageInfo Hit;
+	Hit.Amount = 100.f;
+	A->ApplyDamage(Hit);
+	TestEqual(TEXT("Getroffener"), A->GetHealth(), 900.f);
+	TestEqual(TEXT("Gefesselter spürt die Hälfte"), B->GetHealth(), 950.f);
+
+	Player->ApplyStatus(TEXT("guarded"), 0.f, nullptr);
+	Player->ApplyDamage(Hit);
+	TestEqual(TEXT("Schutzkreis lässt ein Fünftel durch"), Player->GetHealth(), 980.f);
 	return true;
 }
 

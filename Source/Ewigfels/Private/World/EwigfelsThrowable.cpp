@@ -195,7 +195,8 @@ bool AEwigfelsThrowable::HandleSpell(AActor* Caster, const FEwigfelsSpellDef& Sp
 	UWorld* World = Caster && Caster->HasAuthority() ? Caster->GetWorld() : nullptr;
 	const bool bForce = Spell.Category == EEwigfelsSpellCategory::Force;
 	const bool bAttack = Spell.Category == EEwigfelsSpellCategory::None || Spell.Category == EEwigfelsSpellCategory::Damage;
-	if (!World || (!bForce && !bAttack) || Spell.Delivery.Type == EEwigfelsSpellDelivery::Self || Spell.Delivery.Type == EEwigfelsSpellDelivery::Shield)
+	if (!World || (!bForce && !bAttack) || Spell.Delivery.Type == EEwigfelsSpellDelivery::Self
+		|| Spell.Delivery.Type == EEwigfelsSpellDelivery::Object || Spell.Delivery.Type == EEwigfelsSpellDelivery::Ally || Spell.Delivery.Type == EEwigfelsSpellDelivery::Shield)
 	{
 		return false;
 	}
