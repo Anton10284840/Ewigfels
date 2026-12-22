@@ -10,6 +10,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "GameFramework/Pawn.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "NiagaraComponent.h"
@@ -109,6 +110,14 @@ void AEwigfelsSpellProjectile::ConfigureMovement()
 		Movement->HomingAccelerationMagnitude = D.Homing * D.Speed * 6.f;
 	}
 	PierceLeft = D.Pierce;
+	if (D.WallBounces > 0)
+	{
+		// Prellschlag: die Bewegung prallt selbst ab, OnBlockingHit zählt mit
+		Movement->bShouldBounce = true;
+		Movement->Bounciness = 1.f;
+		Movement->Friction = 0.f;
+		Movement->BounceVelocityStopSimulatingThreshold = 10.f;
+	}
 }
 
 void AEwigfelsSpellProjectile::BeginPlay()
@@ -195,6 +204,11 @@ void AEwigfelsSpellProjectile::OnOverlap(UPrimitiveComponent* OverlappedComp, AA
 		return;
 	}
 	const FVector Location = bFromSweep ? FVector(SweepResult.ImpactPoint) : GetActorLocation();
+	if (!bReflected && Combat->ReflectsProjectiles())
+	{
+		Reflect(OtherActor, Location);
+		return;
+	}
 	HitTarget(OtherActor, Location);
 
 	const FEwigfelsSpellDef* Spell = GetSpell();
@@ -210,10 +224,60 @@ void AEwigfelsSpellProjectile::OnOverlap(UPrimitiveComponent* OverlappedComp, AA
 void AEwigfelsSpellProjectile::OnBlockingHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimitiveComponent* OtherComp,
 	FVector NormalImpulse, const FHitResult& Hit)
 {
-	if (!bImpacted)
+	if (bImpacted)
 	{
-		Impact(Hit.ImpactPoint, Hit.ImpactNormal);
+		return;
 	}
+	const FEwigfelsSpellDef* Spell = GetSpell();
+	if (Spell && WallBouncesUsed < Spell->Delivery.WallBounces)
+	{
+		// Abprall: kleiner Einschlag-Funke, Bewegung prallt von selbst ab
+		++WallBouncesUsed;
+		Multicast_Impact(Hit.ImpactPoint, Hit.ImpactNormal);
+		return;
+	}
+	Impact(Hit.ImpactPoint, Hit.ImpactNormal);
+}
+
+void AEwigfelsSpellProjectile::Reflect(AActor* NewOwner, const FVector& Location)
+{
+	if (!HasAuthority() || !NewOwner)
+	{
+		return;
+	}
+	bReflected = true;
+	AActor* OldOwner = GetOwner();
+	if (OldOwner)
+	{
+		Collision->IgnoreActorWhenMoving(OldOwner, false);
+	}
+	SetOwner(NewOwner);
+	SetInstigator(Cast<APawn>(NewOwner));
+	Collision->IgnoreActorWhenMoving(NewOwner, true);
+	AlreadyHit.Reset();
+
+	// Zurück zum Absender (Brusthöhe), sonst einfach umkehren
+	const float Speed = FMath::Max(Movement->Velocity.Size(), 1000.f) * 1.15f;
+	FVector Dir = -Movement->Velocity.GetSafeNormal();
+	if (OldOwner && UEwigfelsCombatComponent::AreHostile(NewOwner, OldOwner))
+	{
+		Dir = (OldOwner->GetActorLocation() - Location).GetSafeNormal();
+		Movement->bIsHomingProjectile = true;
+		Movement->HomingTargetComponent = OldOwner->GetRootComponent();
+		Movement->HomingAccelerationMagnitude = Speed * 4.f;
+	}
+	else
+	{
+		Movement->bIsHomingProjectile = false;
+		Movement->HomingTargetComponent = nullptr;
+	}
+	Movement->Velocity = Dir * Speed;
+	SetActorRotation(Dir.Rotation());
+	if (const FEwigfelsSpellDef* Spell = GetSpell())
+	{
+		SetLifeSpan(Spell->Delivery.Range / Speed + 0.2f);
+	}
+	Multicast_Impact(Location, -Dir);
 }
 
 void AEwigfelsSpellProjectile::HitTarget(AActor* Target, const FVector& Location)
@@ -230,6 +294,7 @@ void AEwigfelsSpellProjectile::HitTarget(AActor* Target, const FVector& Location
 	Hit.Location = Location;
 	Hit.Direction = GetVelocity().GetSafeNormal();
 	Hit.bChainEnd = bChainEnd;
+	Hit.DamageScale = FMath::Pow(Spell->Delivery.BounceMultiplier, static_cast<float>(WallBouncesUsed));
 	EwigfelsSpellEffects::ApplyEffects(*Spell, Spell->Effects, Hit);
 }
 

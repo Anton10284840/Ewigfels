@@ -1,0 +1,530 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'haus' (25 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A136",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Tischlied",
+    "en": "Table Song"
+   },
+   "grundton": "Strom",
+   "wirkart": "summen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Alle summen, und die Teller schweben vom Küchenchor zu dir an den Tisch."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A137",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Pfannkuchenwende",
+    "en": "Pancake Flip"
+   },
+   "grundton": "Strom",
+   "wirkart": "schnippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Der Pfannkuchen fliegt hoch, dreht sich und landet perfekt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A138",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Teigknete",
+    "en": "Dough Knead"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Teig knetet sich selbst im Takt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A139",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Krustenklang",
+    "en": "Crust Tone"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Brot bekommt eine goldene Kruste."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A140",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Sahneschlag",
+    "en": "Cream Whip"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Sahne schlägt sich in Sekunden steif."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A141",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Abwaschlied",
+    "en": "Washing-up Song"
+   },
+   "grundton": "Quell",
+   "wirkart": "summen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Das Geschirr wäscht sich und stellt sich ins Regal."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A142",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Kakaoschaum",
+    "en": "Cocoa Foam"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Schaumtier auf dem Kakao (jedes Mal ein anderes)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A143",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Gewürzsinn",
+    "en": "Spice Sense"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt, welches Gewürz einem Gericht fehlt (Kochen)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "gundel"
+   }
+  },
+  {
+   "id": "A144",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Seitenwender",
+    "en": "Page Turner"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Buchseiten blättern sich selbst um."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A145",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Buchrufer",
+    "en": "Book Caller"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Buch fliegt aus dem Regal zu dir."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A146",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Staubschlucker",
+    "en": "Dust Gulp"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Sammelt allen Staub zu einer kleinen Kugel."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A147",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Eselsohrglätter",
+    "en": "Dog-ear Smoother"
+   },
+   "grundton": "Grund",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Glättet Eselsohren und Knicke im Papier."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A148",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Vorleselied",
+    "en": "Reading Hum"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Buch liest sich selbst leise vor (auch als Barrierefreiheits-Hilfe)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A149",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Lesezeichenfalter",
+    "en": "Bookmark Moth"
+   },
+   "grundton": "Wachs",
+   "wirkart": "schnippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Papierfalter merkt sich die Seite und schläft darauf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A150",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Tintentrockner",
+    "en": "Ink Dryer"
+   },
+   "grundton": "Glut",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Frische Tinte ist sofort trocken."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "staub"
+   }
+  },
+  {
+   "id": "A151",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Bettmacher",
+    "en": "Bed Maker"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Das Bett macht sich selbst, Kissen werden aufgeschüttelt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A152",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Vorhangzug",
+    "en": "Curtain Pull"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Vorhänge öffnen oder schließen sich."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A153",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Kaminpfiff",
+    "en": "Hearth Whistle"
+   },
+   "grundton": "Glut",
+   "wirkart": "pfeifen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Pfiff zündet den Kamin an."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A154",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Sockensucher",
+    "en": "Sock Seeker"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Findet die passende zweite Socke (und andere verlorene Dinge im Zimmer)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A155",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Aufräumlied",
+    "en": "Tidy Song"
+   },
+   "grundton": "Grund",
+   "wirkart": "summen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Das Zimmer räumt sich auf. Manche Dinge landen an seltsamen Orten."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A156",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Weckklang",
+    "en": "Wake Tone"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Weckt dich zu einer gewählten Uhrzeit (Zeit überspringen)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A157",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Teekesselpfiff",
+    "en": "Kettle Whistle"
+   },
+   "grundton": "Quell",
+   "wirkart": "pfeifen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Das Wasser kocht und der Kessel pfeift ein Lied."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A158",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Fensterputz",
+    "en": "Window Wipe"
+   },
+   "grundton": "Quell",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Fenster werden blitzblank."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A159",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Kissenwolke",
+    "en": "Pillow Cloud"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Alle Kissen schweben und lassen sich werfen (Kissenschlacht)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  },
+  {
+   "id": "A160",
+   "kind": "alltag",
+   "heft": "haus",
+   "name": {
+    "de": "Kofferpacker",
+    "en": "Trunk Packer"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Koffer packt sich selbst ordentlich."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kessel_klaus"
+   }
+  }
+ ]
+}

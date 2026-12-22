@@ -1,0 +1,1118 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'meister' (53 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A271",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Flüsterschleier",
+    "en": "Whisper Veil"
+   },
+   "grundton": "Hall",
+   "wirkart": "kreisen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Du und deine Begleiter sprecht so leise, dass euch niemand hört."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "agnes"
+   }
+  },
+  {
+   "id": "A272",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Stillwasserblick",
+    "en": "Stillwater Gaze"
+   },
+   "grundton": "Quell",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Eine Wasseroberfläche zeigt, was darunter liegt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "agnes"
+   }
+  },
+  {
+   "id": "A273",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Lebensfaden",
+    "en": "Life Thread"
+   },
+   "grundton": "Wachs",
+   "wirkart": "streichen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Eine Puppe läuft ein paar Schritte (harmlos, nach der Befreiung von Krähenhain)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "puppenmacher"
+   }
+  },
+  {
+   "id": "A274",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Fadenzieher",
+    "en": "String Puller"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Zieht einen Gegenstand an einem unsichtbaren Faden."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "puppenmacher"
+   }
+  },
+  {
+   "id": "A275",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Puppenstimme",
+    "en": "Puppet Voice"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Eine Puppe spricht ein paar freundliche Worte."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "puppenmacher"
+   }
+  },
+  {
+   "id": "A276",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Ringpolitur",
+    "en": "Ring Polish"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Stimmringe glänzen wie neu (Bonus beim Handel)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ambros"
+   }
+  },
+  {
+   "id": "A277",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Quarzlauschen",
+    "en": "Quartz Listening"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Hört, welchen Grundton ein Quarz hat (Ringe bauen)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ambros"
+   }
+  },
+  {
+   "id": "A278",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Brötchenduft",
+    "en": "Bread Scent"
+   },
+   "grundton": "Glut",
+   "wirkart": "pusten",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Duft nach frischem Brot, alle Leute werden freundlicher."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "hedda"
+   }
+  },
+  {
+   "id": "A279",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Hefelied",
+    "en": "Yeast Song"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Teig geht in Sekunden auf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "hedda"
+   }
+  },
+  {
+   "id": "A280",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Quellbad",
+    "en": "Spring Bath"
+   },
+   "grundton": "Quell",
+   "wirkart": "kreisen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Ein Becken Wasser wird angenehm heiß (Rast-Bonus)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "badewirtin"
+   }
+  },
+  {
+   "id": "A281",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Dampfwolke",
+    "en": "Steam Cloud"
+   },
+   "grundton": "Quell",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Eine Dampfwolke wie über den heißen Quellen (Sichtschutz, Wellness)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "badewirtin"
+   }
+  },
+  {
+   "id": "A282",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Butterflöckchen",
+    "en": "Butter Flake"
+   },
+   "grundton": "Firn",
+   "wirkart": "schnippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Stück Butter, perfekt gekühlt, fliegt auf den Pfannkuchen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ole"
+   }
+  },
+  {
+   "id": "A283",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Grubenfreund",
+    "en": "Mine Friend"
+   },
+   "grundton": "Grund",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Grubenponys und Bergkatzen folgen dir."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "steiger_ruß"
+   }
+  },
+  {
+   "id": "A284",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Sumpfgang",
+    "en": "Bog Walk"
+   },
+   "grundton": "Quell",
+   "wirkart": "summen",
+   "wirkung": "physik",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Du sinkst im Moor nicht ein."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "unkenrufer"
+   }
+  },
+  {
+   "id": "A285",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Irrlichtfang",
+    "en": "Wisp Catch"
+   },
+   "grundton": "Hall",
+   "wirkart": "schnippen",
+   "wirkung": "licht",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "Fängt ein Irrlicht in einer Flasche (Licht, Rätsel)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "unkenrufer"
+   }
+  },
+  {
+   "id": "A286",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Froschsprung",
+    "en": "Frog Leap"
+   },
+   "grundton": "Wachs",
+   "wirkart": "stampfen",
+   "wirkung": "physik",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Ein hoher Sprung wie ein Frosch (Moor-Wege)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "unkenrufer"
+   }
+  },
+  {
+   "id": "A287",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Schilftarnung",
+    "en": "Reed Cover"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "material",
+   "unlock": 2,
+   "cost": 3,
+   "description": {
+    "de": "Du verschmilzt mit Schilf und hohem Gras."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rieke"
+   }
+  },
+  {
+   "id": "A288",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Libellenblick",
+    "en": "Dragonfly Eye"
+   },
+   "grundton": "Strom",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "Fernziele werden kurz näher herangeholt (Zoom)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rieke"
+   }
+  },
+  {
+   "id": "A289",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Ködergeruch",
+    "en": "Bait Scent"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "ki",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Lockt Wild an eine Stelle."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rieke"
+   }
+  },
+  {
+   "id": "A290",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Kristallklang",
+    "en": "Crystal Chime"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 2,
+   "cost": 3,
+   "description": {
+    "de": "Ein Kristall singt und zeigt seinen Wert."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mina"
+   }
+  },
+  {
+   "id": "A291",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Funkelschliff",
+    "en": "Sparkle Cut"
+   },
+   "grundton": "Firn",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 2,
+   "cost": 3,
+   "description": {
+    "de": "Ein Edelstein bekommt einen perfekten Schliff."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mina"
+   }
+  },
+  {
+   "id": "A292",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Lichtbrechung",
+    "en": "Light Split"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "licht",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "Ein Lichtstrahl teilt sich in Regenbogenfarben (Lichträtsel)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mina"
+   }
+  },
+  {
+   "id": "A293",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Kristallwuchs",
+    "en": "Crystal Growth"
+   },
+   "grundton": "Firn",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 2,
+   "cost": 4,
+   "description": {
+    "de": "Ein kleiner Kristall wächst als Deko oder Trittstein."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mina"
+   }
+  },
+  {
+   "id": "A294",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Blinzelruf",
+    "en": "Blink Call"
+   },
+   "grundton": "Hall",
+   "wirkart": "schnippen",
+   "wirkung": "ki",
+   "unlock": 2,
+   "cost": 5,
+   "description": {
+    "de": "Weckt Leute aus Trance (nach Hohlstollen eine Gruselhilfe)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "anselm"
+   }
+  },
+  {
+   "id": "A295",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Stollenecho",
+    "en": "Tunnel Echo"
+   },
+   "grundton": "Grund",
+   "wirkart": "pfeifen",
+   "wirkung": "ui",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt Gänge, die hinter Geröll weitergehen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "anselm"
+   }
+  },
+  {
+   "id": "A296",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Gischtlauf",
+    "en": "Spray Run"
+   },
+   "grundton": "Quell",
+   "wirkart": "streichen",
+   "wirkung": "physik",
+   "unlock": 3,
+   "cost": 5,
+   "description": {
+    "de": "Ein paar Schritte über Wellen laufen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "lotte"
+   }
+  },
+  {
+   "id": "A297",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Seemannsknoten",
+    "en": "Sailor's Knot"
+   },
+   "grundton": "Quell",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 3,
+   "cost": 4,
+   "description": {
+    "de": "Ein Tau knotet sich bombenfest."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "lotte"
+   }
+  },
+  {
+   "id": "A298",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Spurensiegel",
+    "en": "Evidence Seal"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Eine Spur bleibt sichtbar, bis der Fall gelöst ist."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "nell"
+   }
+  },
+  {
+   "id": "A299",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Lügenlauscher",
+    "en": "Lie Listener"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Eine Stimme klingt schief, wenn jemand lügt (manchmal)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "nell"
+   }
+  },
+  {
+   "id": "A300",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Fingerabdruck",
+    "en": "Fingerprint"
+   },
+   "grundton": "Grund",
+   "wirkart": "pusten",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Puder zeigt Fingerabdrücke auf Gegenständen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "nell"
+   }
+  },
+  {
+   "id": "A301",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Tiefenatem",
+    "en": "Deep Breath"
+   },
+   "grundton": "Quell",
+   "wirkart": "summen",
+   "wirkung": "material",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Doppelt so lange unter Wasser bleiben."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "smilla"
+   }
+  },
+  {
+   "id": "A302",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Glockenruf unter Wasser",
+    "en": "Underwater Bell"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt ertrunkene Glocken und Wracks am Meeresgrund."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "smilla"
+   }
+  },
+  {
+   "id": "A303",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Schlittenwind",
+    "en": "Sled Wind"
+   },
+   "grundton": "Strom",
+   "wirkart": "pusten",
+   "wirkung": "physik",
+   "unlock": 3,
+   "cost": 5,
+   "description": {
+    "de": "Dein Schlitten wird schneller."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jorin"
+   }
+  },
+  {
+   "id": "A304",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Käseklang",
+    "en": "Cheese Tone"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 3,
+   "cost": 4,
+   "description": {
+    "de": "Käse reift in einer Nacht."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jorin"
+   }
+  },
+  {
+   "id": "A305",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Lawinenhören",
+    "en": "Avalanche Ear"
+   },
+   "grundton": "Firn",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Warnt vor Lawinen und brüchigem Eis."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jorin"
+   }
+  },
+  {
+   "id": "A306",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Schweigeschritt",
+    "en": "Silent Step"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ton",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Deine Schritte machen keinen Laut (Schleichen)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "bruder_stumm"
+   }
+  },
+  {
+   "id": "A307",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Atemstille",
+    "en": "Breath Stillness"
+   },
+   "grundton": "Firn",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Senkt deine Nachhall-Belastung beim Meditieren schneller."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "bruder_stumm"
+   }
+  },
+  {
+   "id": "A308",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Klosterglocke",
+    "en": "Monastery Bell"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "welt",
+   "unlock": 3,
+   "cost": 6,
+   "description": {
+    "de": "Eine Glocke, deren Ton Lawinen beruhigt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "bruder_stumm"
+   }
+  },
+  {
+   "id": "A309",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Eismalerei",
+    "en": "Ice Painting"
+   },
+   "grundton": "Firn",
+   "wirkart": "streichen",
+   "wirkung": "material",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Bilder aus Eis auf Fenstern und Wänden."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "eismalerin"
+   }
+  },
+  {
+   "id": "A310",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Auftauen",
+    "en": "Thaw"
+   },
+   "grundton": "Glut",
+   "wirkart": "kreisen",
+   "wirkung": "welt",
+   "unlock": 3,
+   "cost": 6,
+   "description": {
+    "de": "Taut eingefrorene Dinge (und Menschen in Frostwacht) sanft auf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "eismalerin"
+   }
+  },
+  {
+   "id": "A311",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Feuertanzschritt",
+    "en": "Fire Step"
+   },
+   "grundton": "Glut",
+   "wirkart": "tanzen",
+   "wirkung": "partikel",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Deine Schritte hinterlassen kurz glühende Abdrücke."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "seraya"
+   }
+  },
+  {
+   "id": "A312",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Hitzeschleier",
+    "en": "Heat Veil"
+   },
+   "grundton": "Firn",
+   "wirkart": "kreisen",
+   "wirkung": "material",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Die Wüstenhitze macht dir nichts aus."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "seraya"
+   }
+  },
+  {
+   "id": "A313",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Sandleserei",
+    "en": "Sand Reading"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "ui",
+   "unlock": 3,
+   "cost": 2,
+   "description": {
+    "de": "Sand zeigt ein Bild der Zukunft. Liegt meistens falsch, manchmal nicht."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "sandleserin"
+   }
+  },
+  {
+   "id": "A314",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Sandstufen",
+    "en": "Sand Steps"
+   },
+   "grundton": "Grund",
+   "wirkart": "streichen",
+   "wirkung": "welt",
+   "unlock": 3,
+   "cost": 6,
+   "description": {
+    "de": "Sand verfestigt sich zu Stufen an einer Düne."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "sandleserin"
+   }
+  },
+  {
+   "id": "A315",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Drachenwind",
+    "en": "Kite Wind"
+   },
+   "grundton": "Strom",
+   "wirkart": "pfeifen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Ein Drachen steigt sofort in den Himmel."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kiki"
+   }
+  },
+  {
+   "id": "A316",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Wolkenhüpfen",
+    "en": "Cloud Hop"
+   },
+   "grundton": "Strom",
+   "wirkart": "stampfen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Kurzer Sprung von Wolke zu Wolke (nur auf den Treibenden Inseln)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "kiki"
+   }
+  },
+  {
+   "id": "A317",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Kopfüber",
+    "en": "Upside Down"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Ein Gegenstand fällt 10 s lang nach oben."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "purzel"
+   }
+  },
+  {
+   "id": "A318",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Schwebetasse",
+    "en": "Floating Cup"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Deine Tasse schwebt immer neben dir."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "purzel"
+   }
+  },
+  {
+   "id": "A319",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Schwerkraftschluckauf",
+    "en": "Gravity Hiccup"
+   },
+   "grundton": "Grund",
+   "wirkart": "schnippen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Alles im Raum hüpft einmal kurz hoch."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "purzel"
+   }
+  },
+  {
+   "id": "A320",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Jonglierklang",
+    "en": "Juggling Tone"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 4,
+   "cost": 5,
+   "description": {
+    "de": "Drei bis sieben Gegenstände jonglieren sich selbst."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "zappo"
+   }
+  },
+  {
+   "id": "A321",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Zauberhut",
+    "en": "Magic Hat"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 4,
+   "cost": 4,
+   "description": {
+    "de": "Aus einem Hut kommt etwas Unerwartetes (zufällig: Taube, Blumen, Socke)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "zappo"
+   }
+  },
+  {
+   "id": "A322",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Flugblattregen",
+    "en": "Leaflet Rain"
+   },
+   "grundton": "Strom",
+   "wirkart": "pusten",
+   "wirkung": "objekt",
+   "unlock": 4,
+   "cost": 4,
+   "description": {
+    "de": "Flugblätter verteilen sich über einen ganzen Platz."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "fink"
+   }
+  },
+  {
+   "id": "A323",
+   "kind": "alltag",
+   "heft": "meister",
+   "name": {
+    "de": "Glockenstörer",
+    "en": "Bell Jammer"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 4,
+   "cost": 3,
+   "description": {
+    "de": "Eine Bannglocke des Kollegiums klingt 30 s falsch (Sabotage)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "fink"
+   }
+  }
+ ]
+}

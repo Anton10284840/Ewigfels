@@ -47,6 +47,21 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
 	bool IsTelegraphing() const;
 
+	/** Restzeit bis zum Schlag in s (0 = kein Angriff unterwegs). Lokal. */
+	float GetTelegraphRemaining() const;
+
+	/** Gesamte Ausholzeit des laufenden Angriffs (für den Warnring). Lokal. */
+	float GetTelegraphDuration() const { return TelegraphDuration; }
+
+	/** Laufender Angriff ist nicht blockbar (rotes Warnsymbol: ausweichen). */
+	bool IsThreatUnblockable() const { return bThreatUnblockable; }
+
+	/** Wen der laufende Angriff treffen soll (Warnsymbol über dessen Kopf). nullptr = alle in der Nähe. */
+	AActor* GetThreatTarget() const { return ThreatTarget; }
+
+	/** KI setzt das Ziel vor jedem Angriff. Nur Server, wird repliziert. */
+	void SetThreatTarget(AActor* NewTarget) { ThreatTarget = NewTarget; }
+
 	/** Lauf- oder Gehtempo setzen (Server, KI). */
 	void SetRunning(bool bRun);
 
@@ -88,6 +103,11 @@ private:
 	void ApplyCreatureDef();
 
 	float TelegraphUntil = 0.f;
+	float TelegraphDuration = 0.f;
+	bool bThreatUnblockable = false;
+
+	UPROPERTY(Replicated)
+	TObjectPtr<AActor> ThreatTarget;
 	float LastHitTime = -100.f;
 	bool bDefApplied = false;
 };

@@ -1,17 +1,22 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Magic/EwigfelsSpellVisuals.h"
+#include "Components/DecalComponent.h"
 #include "Components/MaterialBillboardComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Camera/PlayerCameraManager.h"
+#include "GameFramework/Character.h"
 #include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
 #include "NiagaraComponent.h"
+#include "TimerManager.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 
@@ -227,6 +232,28 @@ UStaticMesh* EwigfelsSpellVisuals::GetShape(FName Shape)
 	return Cast<UStaticMesh>(LoadIfExists(FSoftObjectPath(FString::Printf(TEXT("/Engine/BasicShapes/%s.%s"), *Name, *Name))));
 }
 
+namespace
+{
+	/** Endlos-Effekte nach Seconds sanft ausblenden (Deactivate lässt Partikel auslaufen, AutoDestroy räumt auf). */
+	void LimitLifetime(UNiagaraComponent* Comp, float Seconds)
+	{
+		UWorld* World = Comp ? Comp->GetWorld() : nullptr;
+		if (!World || Seconds <= 0.f)
+		{
+			return;
+		}
+		TWeakObjectPtr<UNiagaraComponent> Weak(Comp);
+		FTimerHandle Handle;
+		World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([Weak]()
+		{
+			if (UNiagaraComponent* C = Weak.Get())
+			{
+				C->Deactivate();
+			}
+		}), Seconds, false);
+	}
+}
+
 void EwigfelsSpellVisuals::SetNiagaraColors(UNiagaraComponent* Comp, const FLinearColor& Color, const FLinearColor& Glow, const FLinearColor& Spark)
 {
 	if (!Comp)
@@ -237,6 +264,15 @@ void EwigfelsSpellVisuals::SetNiagaraColors(UNiagaraComponent* Comp, const FLine
 	Comp->SetVariableLinearColor(TEXT("User.Color"), Color);
 	Comp->SetVariableLinearColor(TEXT("User.GlowColor"), Glow.A > 0.f ? Glow : Color);
 	Comp->SetVariableLinearColor(TEXT("User.SparkColor"), Spark.A > 0.f ? Spark : Color);
+	// Brücke zu fertigen Systemen (Niagara Examples): deren Farb-Parameter heißen anders. Fehlende Namen ignoriert Niagara.
+	const FLinearColor G = Glow.A > 0.f ? Glow : Color;
+	const FLinearColor S = Spark.A > 0.f ? Spark : Color;
+	Comp->SetVariableLinearColor(TEXT("User.Color Secondary"), G);
+	Comp->SetVariableLinearColor(TEXT("User.Flame Color"), Color);
+	Comp->SetVariableLinearColor(TEXT("User.Burst Color"), Color);
+	Comp->SetVariableLinearColor(TEXT("User.Jet Color"), G);
+	Comp->SetVariableLinearColor(TEXT("User.Flash Base Color"), Color);
+	Comp->SetVariableLinearColor(TEXT("User.Spark Color Gain"), S);
 }
 
 UNiagaraComponent* EwigfelsSpellVisuals::SpawnNiagaraAt(UWorld* World, const FSoftObjectPath& System, const FVector& Location,
@@ -255,6 +291,7 @@ UNiagaraComponent* EwigfelsSpellVisuals::SpawnNiagaraAt(UWorld* World, const FSo
 		if (BeamEnd)
 		{
 			Comp->SetVariableVec3(TEXT("User.BeamEnd"), *BeamEnd);
+			Comp->SetVariablePosition(TEXT("User.PositionTarget"), *BeamEnd); // NS_TeslaCoil, NS_Player_Electricity_Looping
 		}
 		Comp->Activate(true);
 	}
@@ -269,9 +306,14 @@ UNiagaraComponent* EwigfelsSpellVisuals::SpawnNiagaraAttached(USceneComponent* A
 	{
 		return nullptr;
 	}
+	// Wie SpawnNiagaraAt: erst Farben setzen, dann starten (sonst hat das erste Bild die Standardfarbe)
 	UNiagaraComponent* Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Asset, AttachTo, NAME_None, FVector::ZeroVector,
-		FRotator::ZeroRotator, FVector(Scale), EAttachLocation::KeepRelativeOffset, true, ENCPoolMethod::None);
+		FRotator::ZeroRotator, FVector(Scale), EAttachLocation::KeepRelativeOffset, true, ENCPoolMethod::None, false);
 	SetNiagaraColors(Comp, Color, Glow, Spark);
+	if (Comp)
+	{
+		Comp->Activate(true);
+	}
 	return Comp;
 }
 
@@ -295,8 +337,10 @@ AEwigfelsSpellFlash* EwigfelsSpellVisuals::SpawnFlash(UWorld* World, FName Shape
 void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, const FVector& Normal)
 {
 	const FRotator Rot = Normal.IsNearlyZero() ? FRotator::ZeroRotator : Normal.Rotation();
-	if (SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, Rot, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	SpawnScorch(World, Spell, Location, Normal);
+	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, Rot, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
 	{
+		LimitLifetime(Comp, Spell.Visual.ImpactDuration);
 		return;
 	}
 	const float Size = Spell.Delivery.ExplodeRadius > 0.f ? Spell.Delivery.ExplodeRadius / 50.f : 0.9f * Spell.Visual.Scale;
@@ -304,8 +348,48 @@ void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Sp
 		Spell.Delivery.ExplodeRadius > 0.f ? 20000.f : 4000.f, FMath::Max(400.f, Spell.Delivery.ExplodeRadius * 3.f));
 }
 
+
+void EwigfelsSpellVisuals::PlayGround(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, int32 Tick)
+{
+	if (!World || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	const float Radius = Spell.Delivery.Radius;
+	if (Tick < 0)
+	{
+		// Vorwarnung: Gegner (und Mitspieler) sehen, wo es gleich einschlägt
+		if (UNiagaraComponent* Warn = SpawnNiagaraAt(World, Spell.Visual.Niagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
+			Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		{
+			LimitLifetime(Warn, Spell.Visual.Duration);
+		}
+		else
+		{
+			const float Life = FMath::Max(0.3f, Spell.Delivery.Delay + Spell.Delivery.Ticks * Spell.Delivery.TickInterval);
+			SpawnFlash(World, TEXT("cylinder"), Location + FVector(0.f, 0.f, 3.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
+				FVector(Radius / 50.f, Radius / 50.f, 0.01f), FVector(Radius / 50.f, Radius / 50.f, 0.02f), Life, 1500.f, Radius * 1.5f);
+		}
+		return;
+	}
+	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
+		Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	{
+		LimitLifetime(Comp, Spell.Visual.ImpactDuration);
+		return;
+	}
+	// Platzhalter: Lichtsäule + Funken nach oben, an einer zufälligen Stelle im Kreis (Regen wirkt so verteilt)
+	const FVector P = Location + (Spell.Delivery.Ticks > 1 ? FVector(FMath::RandPointInCircle(Radius * 0.6f), 0.f) : FVector::ZeroVector);
+	SpawnFlash(World, TEXT("cylinder"), P + FVector(0.f, 0.f, 60.f), FRotator::ZeroRotator, Spell.Visual.Color,
+		FVector(0.2f, 0.2f, 0.4f), FVector(0.6f, 0.6f, 2.4f) * Spell.Visual.Scale, 0.25f, 6000.f, Radius * 2.f);
+	if (AEwigfelsSparkBurst* Sparks = World->SpawnActor<AEwigfelsSparkBurst>(AEwigfelsSparkBurst::StaticClass(), FTransform(P)))
+	{
+		Sparks->Setup(P + FVector(0.f, 0.f, 10.f), FVector::UpVector, Spell.Visual.SparkColor, 24, 650.f);
+	}
+}
+
 void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End,
-	const FVector& Normal, bool bHitTarget, uint8 ChainIndex)
+	const FVector& Normal, bool bHitTarget, uint8 ChainIndex, const AActor* Caster)
 {
 	if (!World || World->GetNetMode() == NM_DedicatedServer)
 	{
@@ -315,7 +399,46 @@ void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spel
 	const FVector Dir = (End - Start).GetSafeNormal();
 	const float Scale = Spell.Visual.Scale * (bStrong ? 1.6f : 1.f);
 
-	if (!SpawnNiagaraAt(World, Spell.Visual.Niagara, Start, Dir.Rotation(), Spell.Visual.Color, Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor, &End))
+	StopCharge(Caster);
+	// Neuer Look (Ladephase vorhanden): Strahl und Mündungsblitz hängen an der Fingerspitze, Strahl-Anfang läuft mit der Hand mit
+	USceneComponent* HandComp = nullptr;
+	FName HandSocket;
+	const bool bAttach = !Spell.Visual.ChargeNiagara.IsNull() && FindHandSocket(Caster, EEwigfelsCastHand::Right, HandComp, HandSocket);
+	UNiagaraComponent* BeamComp = nullptr;
+	if (bAttach)
+	{
+		if (UNiagaraSystem* Asset = Cast<UNiagaraSystem>(LoadIfExists(Spell.Visual.Niagara)))
+		{
+			BeamComp = UNiagaraFunctionLibrary::SpawnSystemAttached(Asset, HandComp, HandSocket, Start, Dir.Rotation(), FVector(Scale),
+				EAttachLocation::KeepWorldPosition, true, ENCPoolMethod::None, false);
+			if (BeamComp)
+			{
+				SetNiagaraColors(BeamComp, Spell.Visual.Color, Spell.Visual.GlowColor, Spell.Visual.SparkColor);
+				BeamComp->SetVariableVec3(TEXT("User.BeamEnd"), End);
+				BeamComp->SetVariableFloat(TEXT("User.Strength"), bStrong ? 1.f : 0.f);
+				BeamComp->Activate(true);
+			}
+		}
+		if (UNiagaraSystem* Muzzle = Cast<UNiagaraSystem>(LoadIfExists(Spell.Visual.ReleaseNiagara)))
+		{
+			if (UNiagaraComponent* M = UNiagaraFunctionLibrary::SpawnSystemAttached(Muzzle, HandComp, HandSocket, Start, Dir.Rotation(), FVector(Scale),
+				EAttachLocation::KeepWorldPosition, true, ENCPoolMethod::None, false))
+			{
+				SetNiagaraColors(M, Spell.Visual.Color, Spell.Visual.GlowColor, Spell.Visual.SparkColor);
+				M->Activate(true);
+			}
+		}
+	}
+	else
+	{
+		BeamComp = SpawnNiagaraAt(World, Spell.Visual.Niagara, Start, Dir.Rotation(), Spell.Visual.Color, Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor, &End);
+	}
+	if (BeamComp)
+	{
+		LimitLifetime(BeamComp, Spell.Visual.Duration);
+		PlayTracer(World, Spell, Start, End, Scale);
+	}
+	else
 	{
 		FActorSpawnParameters Params;
 		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
@@ -336,12 +459,22 @@ void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spel
 	}
 
 	// Mündungsblitz: kurzer Funke vor den Fingern (etwas vor der Hand, schwaches Licht, damit die Figur nicht weiß wird)
+	if (!bAttach || Spell.Visual.ReleaseNiagara.IsNull())
 	SpawnFlash(World, TEXT("sphere"), Start + Dir * 18.f, FRotator::ZeroRotator, FLinearColor::LerpUsingHSV(Spell.Visual.Color, FLinearColor::White, 0.4f),
 		FVector(0.05f), FVector(0.18f * Scale), 0.08f, 1200.f, 220.f);
 
 	// Einschlag: Niagara oder Lichtkugel; bei Treffer stärker, beim Kettenende mit Druckring
 	const FRotator Rot = Normal.IsNearlyZero() ? FRotator::ZeroRotator : Normal.Rotation();
-	if (!SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, End, Rot, Spell.Visual.Color, Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	if (!bHitTarget)
+	{
+		SpawnScorch(World, Spell, End, Normal, bStrong ? 1.5f : 1.f);
+	}
+	if (UNiagaraComponent* HitComp = SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, End, Rot, Spell.Visual.Color, Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	{
+		HitComp->SetVariableFloat(TEXT("User.Strength"), bStrong ? 1.f : 0.f);
+		LimitLifetime(HitComp, Spell.Visual.ImpactDuration);
+	}
+	else
 	{
 		SpawnFlash(World, TEXT("sphere"), End, Rot, Spell.Visual.Color, FVector(0.15f), FVector((bHitTarget ? 0.9f : 0.55f) * Scale),
 			bStrong ? 0.3f : 0.2f, bHitTarget ? 14000.f : 6000.f, bStrong ? 900.f : 550.f);
@@ -378,8 +511,189 @@ void EwigfelsSpellVisuals::PlayLandImpact(UWorld* World, const FEwigfelsSpellDef
 	FlashScreen(World, bBig ? 0.12f : 0.06f, 0.06f);
 }
 
+bool EwigfelsSpellVisuals::FindHandSocket(const AActor* Caster, EEwigfelsCastHand Hand, USceneComponent*& OutComp, FName& OutSocket)
+{
+	OutComp = nullptr;
+	OutSocket = NAME_None;
+	if (!Caster)
+	{
+		return false;
+	}
+	const bool bLeft = Hand == EEwigfelsCastHand::Left;
+	if (const ACharacter* Char = Cast<ACharacter>(Caster))
+	{
+		USkeletalMeshComponent* Mesh = Char->GetMesh();
+		if (Mesh && Mesh->GetSkeletalMeshAsset())
+		{
+			const FName Finger(bLeft ? TEXT("index_03_l") : TEXT("index_03_r"));
+			const FName Palm(bLeft ? TEXT("hand_l") : TEXT("hand_r"));
+			const FName Socket = Mesh->DoesSocketExist(Finger) ? Finger : (Mesh->DoesSocketExist(Palm) ? Palm : NAME_None);
+			if (!Socket.IsNone())
+			{
+				OutComp = Mesh;
+				OutSocket = Socket;
+				return true;
+			}
+		}
+	}
+	// Platzhalter-Körper: Komponente mit Tag CastOriginR / CastOriginL
+	TArray<UActorComponent*> Tagged = Caster->GetComponentsByTag(USceneComponent::StaticClass(), bLeft ? FName(TEXT("CastOriginL")) : FName(TEXT("CastOriginR")));
+	if (Tagged.Num() == 0 && bLeft)
+	{
+		Tagged = Caster->GetComponentsByTag(USceneComponent::StaticClass(), TEXT("CastOriginR"));
+	}
+	if (Tagged.Num() > 0)
+	{
+		OutComp = CastChecked<USceneComponent>(Tagged[0]);
+		return true;
+	}
+	OutComp = Caster->GetRootComponent();
+	return false;
+}
+
+void EwigfelsSpellVisuals::PlayCharge(const AActor* Caster, const FEwigfelsSpellDef& Spell, EEwigfelsCastHand Hand, float Seconds)
+{
+	UWorld* World = Caster ? Caster->GetWorld() : nullptr;
+	UNiagaraSystem* Asset = Cast<UNiagaraSystem>(LoadIfExists(Spell.Visual.ChargeNiagara));
+	if (!World || !Asset || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	StopCharge(Caster); // Kombo: altes Glühen klingt aus, neues startet
+	const EEwigfelsCastHand Hands[2] = { Hand == EEwigfelsCastHand::Left ? EEwigfelsCastHand::Left : EEwigfelsCastHand::Right, EEwigfelsCastHand::Left };
+	const int32 Count = Hand == EEwigfelsCastHand::Both ? 2 : 1;
+	for (int32 i = 0; i < Count; ++i)
+	{
+		USceneComponent* HandComp = nullptr;
+		FName Socket;
+		FindHandSocket(Caster, Hands[i], HandComp, Socket);
+		if (!HandComp)
+		{
+			continue;
+		}
+		UNiagaraComponent* Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Asset, HandComp, Socket, FVector::ZeroVector, FRotator::ZeroRotator,
+			FVector(Spell.Visual.Scale), EAttachLocation::SnapToTarget, true, ENCPoolMethod::None, false);
+		if (!Comp)
+		{
+			continue;
+		}
+		SetNiagaraColors(Comp, Spell.Visual.Color, Spell.Visual.GlowColor, Spell.Visual.SparkColor);
+		Comp->SetVariableFloat(TEXT("User.ChargeTime"), FMath::Max(Seconds, 0.05f));
+		Comp->ComponentTags.Add(TEXT("EwChargeFx"));
+		Comp->Activate(true);
+		// Sicherheitsnetz, falls das Auslösen ausfällt (Unterbrechung): spätestens nach Ladezeit + 0,6 s weg
+		TWeakObjectPtr<UNiagaraComponent> Weak(Comp);
+		FTimerHandle Handle;
+		World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([Weak]()
+		{
+			if (UNiagaraComponent* N = Weak.Get())
+			{
+				N->DeactivateImmediate();
+			}
+		}), Seconds + 0.6f, false);
+	}
+}
+
+UNiagaraComponent* EwigfelsSpellVisuals::SpawnNiagaraAtHand(const AActor* Caster, EEwigfelsCastHand Hand, const FSoftObjectPath& System,
+	const FLinearColor& Color, float Scale, const FLinearColor& Glow, const FLinearColor& Spark)
+{
+	UWorld* World = Caster ? Caster->GetWorld() : nullptr;
+	UNiagaraSystem* Asset = Cast<UNiagaraSystem>(LoadIfExists(System));
+	USceneComponent* HandComp = nullptr;
+	FName Socket;
+	FindHandSocket(Caster, Hand, HandComp, Socket);
+	if (!World || !Asset || !HandComp || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return nullptr;
+	}
+	UNiagaraComponent* Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Asset, HandComp, Socket, FVector::ZeroVector, FRotator::ZeroRotator,
+		FVector(Scale), EAttachLocation::SnapToTarget, true, ENCPoolMethod::None, false);
+	SetNiagaraColors(Comp, Color, Glow, Spark);
+	if (Comp)
+	{
+		Comp->Activate(true);
+	}
+	return Comp;
+}
+
+void EwigfelsSpellVisuals::PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale)
+{
+	UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.TracerNiagara, Start, (End - Start).Rotation(), Spell.Visual.Color, Scale,
+		Spell.Visual.GlowColor, Spell.Visual.SparkColor);
+	if (!Comp)
+	{
+		return;
+	}
+	// Kopf fliegt in 0,07 s zum Ziel (Spur bleibt im Weltraum liegen), danach aus
+	const float StartTime = World->GetTimeSeconds();
+	const float FlightTime = 0.07f;
+	TWeakObjectPtr<UNiagaraComponent> Weak(Comp);
+	TSharedRef<FTimerHandle> Handle = MakeShared<FTimerHandle>();
+	TWeakObjectPtr<UWorld> WeakWorld(World);
+	World->GetTimerManager().SetTimer(*Handle, FTimerDelegate::CreateLambda([Weak, WeakWorld, Handle, Start, End, StartTime, FlightTime]()
+	{
+		UWorld* W = WeakWorld.Get();
+		UNiagaraComponent* N = Weak.Get();
+		if (!W)
+		{
+			return;
+		}
+		if (!N)
+		{
+			W->GetTimerManager().ClearTimer(*Handle);
+			return;
+		}
+		const float Alpha = FMath::Clamp((W->GetTimeSeconds() - StartTime) / FlightTime, 0.f, 1.f);
+		N->SetWorldLocation(FMath::Lerp(Start, End, Alpha));
+		if (Alpha >= 1.f)
+		{
+			N->Deactivate();
+			W->GetTimerManager().ClearTimer(*Handle);
+		}
+	}), 1.f / 120.f, true);
+}
+
+void EwigfelsSpellVisuals::StopCharge(const AActor* Caster)
+{
+	if (!Caster)
+	{
+		return;
+	}
+	TArray<UActorComponent*> Charges = Caster->GetComponentsByTag(UNiagaraComponent::StaticClass(), TEXT("EwChargeFx"));
+	for (UActorComponent* C : Charges)
+	{
+		UNiagaraComponent* N = CastChecked<UNiagaraComponent>(C);
+		N->ComponentTags.Remove(TEXT("EwChargeFx"));
+		N->DeactivateImmediate(); // Kern ist ein Dauer-Partikel: Deactivate allein ließe ihn ewig an der Hand glühen
+	}
+}
+
+void EwigfelsSpellVisuals::SpawnScorch(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, const FVector& Normal, float SizeMul)
+{
+	UMaterialInterface* Mat = Cast<UMaterialInterface>(LoadIfExists(Spell.Visual.Decal));
+	if (!World || !Mat || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	const FVector N = Normal.IsNearlyZero() ? FVector::UpVector : Normal.GetSafeNormal();
+	FRotator Rot = (-N).Rotation(); // Decal projiziert entlang seiner X-Achse in die Fläche
+	Rot.Roll = FMath::FRandRange(0.f, 360.f);
+	const float Half = Spell.Visual.DecalSize * 0.5f * SizeMul;
+	if (UDecalComponent* Decal = UGameplayStatics::SpawnDecalAtLocation(World, Mat, FVector(Half * 0.6f, Half, Half), Location, Rot, 8.f))
+	{
+		// Rand glüht in der Glühfarbe nach (Parameter "Color" von M_EwFx_Scorch)
+		if (UMaterialInstanceDynamic* Mid = Decal->CreateDynamicMaterialInstance())
+		{
+			Mid->SetVectorParameterValue(TEXT("Color"), Spell.Visual.GlowColor);
+		}
+		Decal->SetFadeScreenSize(0.002f);
+		Decal->SetFadeOut(4.f, 3.f, false);
+	}
+}
+
 void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Origin, const FVector& Direction, const AActor* Caster)
 {
+	StopCharge(Caster);
 	const FVector Flat = FVector(Direction.X, Direction.Y, 0.f).GetSafeNormal();
 	switch (Spell.Delivery.Type)
 	{
@@ -401,7 +715,11 @@ void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& S
 	case EEwigfelsSpellDelivery::Area:
 	{
 		const FVector Base = Caster ? Caster->GetActorLocation() - FVector(0.f, 0.f, 80.f) : Origin;
-		if (!SpawnNiagaraAt(World, Spell.Visual.Niagara, Base, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.Niagara, Base, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+		{
+			LimitLifetime(Comp, Spell.Visual.Duration);
+		}
+		else
 		{
 			SpawnFlash(World, TEXT("cylinder"), Base, FRotator::ZeroRotator, Spell.Visual.Color, FVector(0.2f, 0.2f, 0.04f),
 				FVector(Spell.Delivery.Radius / 50.f, Spell.Delivery.Radius / 50.f, 0.06f), 0.4f, 4000.f, Spell.Delivery.Radius * 1.1f);
@@ -409,18 +727,51 @@ void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& S
 		break;
 	}
 	case EEwigfelsSpellDelivery::Self:
-		// Sanfter Lichtring um den Wirker (Atemwende), ohne grelles Licht
-		if (Caster && !SpawnNiagaraAt(World, Spell.Visual.Niagara, Caster->GetActorLocation(), FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
-		{
-			SpawnFlash(World, TEXT("cylinder"), Caster->GetActorLocation() - FVector(0.f, 0.f, 85.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
-				FVector(0.3f, 0.3f, 0.02f), FVector(2.2f, 2.2f, 0.03f), 0.6f, 1200.f, 300.f);
-		}
-		break;
+	{
+			// Selbst-Weisen: Effekt hängt an der Figur (läuft mit, z. B. Reifpfad), Endlos-Effekte enden nach vfx.duration
+			if (!Caster)
+			{
+				break;
+			}
+			// An das Skelett-Mesh hängen: Körper-Effekte (NS_Player_Buff_Looping …) verteilen ihre Partikel über das Mesh ihres Elternteils
+			USceneComponent* AttachTo = Caster->GetRootComponent();
+			if (const ACharacter* Char = Cast<ACharacter>(Caster))
+			{
+				AttachTo = Char->GetMesh();
+			}
+			if (UNiagaraComponent* Comp = SpawnNiagaraAttached(AttachTo, Spell.Visual.Niagara, Spell.Visual.Color, Spell.Visual.Scale,
+				Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+			{
+				LimitLifetime(Comp, Spell.Visual.Duration);
+			}
+			else
+			{
+				// Sanfter Lichtring um den Wirker (Atemwende), ohne grelles Licht
+				SpawnFlash(World, TEXT("cylinder"), Caster->GetActorLocation() - FVector(0.f, 0.f, 85.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
+					FVector(0.3f, 0.3f, 0.02f), FVector(2.2f, 2.2f, 0.03f), 0.6f, 1200.f, 300.f);
+			}
+			break;
+	}
 	case EEwigfelsSpellDelivery::Projectile:
-		// Mündungsblitz an den Fingerspitzen
+	{
+		// Mündungsblitz an den Fingerspitzen: neuer Look (vfx.release_niagara) hängt an der Hand
+		USceneComponent* HandComp = nullptr;
+		FName HandSocket;
+		UNiagaraSystem* Muzzle = Cast<UNiagaraSystem>(LoadIfExists(Spell.Visual.ReleaseNiagara));
+		if (Muzzle && World && World->GetNetMode() != NM_DedicatedServer && FindHandSocket(Caster, EEwigfelsCastHand::Right, HandComp, HandSocket))
+		{
+			if (UNiagaraComponent* M = UNiagaraFunctionLibrary::SpawnSystemAttached(Muzzle, HandComp, HandSocket, Origin, Direction.Rotation(),
+				FVector(Spell.Visual.Scale), EAttachLocation::KeepWorldPosition, true, ENCPoolMethod::None, false))
+			{
+				SetNiagaraColors(M, Spell.Visual.Color, Spell.Visual.GlowColor, Spell.Visual.SparkColor);
+				M->Activate(true);
+			}
+			break;
+		}
 		SpawnFlash(World, TEXT("sphere"), Origin, FRotator::ZeroRotator, Spell.Visual.Color, FVector(0.05f), FVector(0.45f * Spell.Visual.Scale),
 			0.12f, 2500.f, 300.f);
 		break;
+	}
 	default:
 		break;
 	}

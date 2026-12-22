@@ -45,14 +45,20 @@
         }
       ],
       "vfx": {
-        "color": "#E7A8FF",
-        "scale": 0.9
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_splitterchor.NS_splitterchor",
+        "impact_niagara": "/Game/VFX/Neu/NS_splitterchor_Impact.NS_splitterchor_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_splitterchor_Charge.NS_splitterchor_Charge"
       },
       "anim": {
         "gesture": "rub"
       },
       "description": {
-        "de": "Fächer aus Quarzsplittern nach vorn: auf kurze Distanz stark, zerschneidet gefrorene Ziele (×2)."
+        "de": "Fächer aus Quarzsplittern nach vorn: auf kurze Distanz stark, zerschneidet gefrorene Ziele (×2).",
+        "en": "Fan of shards forward: strong at short range, cuts frozen targets (×2)."
       }
     },
     {
@@ -93,14 +99,20 @@
         }
       ],
       "vfx": {
-        "color": "#C9863E",
-        "scale": 1.1
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_bassbrecher.NS_bassbrecher",
+        "impact_niagara": "/Game/VFX/Neu/NS_bassbrecher_Impact.NS_bassbrecher_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_bassbrecher_Charge.NS_bassbrecher_Charge"
       },
       "anim": {
         "gesture": "slam"
       },
       "description": {
-        "de": "Stampfen: Bodenwelle rundum, wirft alle Gegner hoch in die Luft. Danach Funkenstoß in der Luft = Jonglieren."
+        "de": "Stampfen: Bodenwelle rundum, wirft alle Gegner hoch in die Luft. Danach Funkenstoß in der Luft = Jonglieren.",
+        "en": "Stomp: circular ground wave throws all foes high into the air, then sparks in mid-air like juggling."
       }
     },
     {
@@ -141,14 +153,20 @@
         }
       ],
       "vfx": {
-        "color": "#F2F4FF",
-        "scale": 1.0
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_wirbelschlag.NS_wirbelschlag",
+        "impact_niagara": "/Game/VFX/Neu/NS_wirbelschlag_Impact.NS_wirbelschlag_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_wirbelschlag_Charge.NS_wirbelschlag_Charge"
       },
       "anim": {
         "gesture": "rub"
       },
       "description": {
-        "de": "Rundumschlag: stößt alle Umzingelnden weit weg. Rettung, wenn man umstellt ist."
+        "de": "Rundumschlag: stößt alle Umzingelnden weit weg. Rettung, wenn man umstellt ist.",
+        "en": "Circumstrike: knocks all surrounding foes far away. Lifeline when surrounded."
       }
     },
     {
@@ -185,15 +203,20 @@
         }
       ],
       "vfx": {
-        "color": "#B9A6FF",
-        "glow_color": "#E6DCFF",
-        "scale": 1.0
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_wiegenlied.NS_wiegenlied",
+        "impact_niagara": "/Game/VFX/Neu/NS_wiegenlied_Impact.NS_wiegenlied_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_wiegenlied_Charge.NS_wiegenlied_Charge"
       },
       "anim": {
         "gesture": "lift"
       },
       "description": {
-        "de": "Sanfte Klangwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach."
+        "de": "Sanfte Klangwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
+        "en": "Gentle soundcloud forward: foes fall asleep for 8s. One hit wakes them, first hit counts triple."
       }
     },
     {
@@ -231,14 +254,21 @@
         }
       ],
       "vfx": {
-        "color": "#7FE0B0",
-        "scale": 1.0
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "duration": 1.5,
+        "niagara": "/Game/VFX/Neu/NS_atemwende.NS_atemwende",
+        "impact_niagara": "/Game/VFX/Neu/NS_atemwende_Impact.NS_atemwende_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_atemwende_Charge.NS_atemwende_Charge"
       },
       "anim": {
         "gesture": "clap"
       },
       "description": {
-        "de": "Hand auf die Brust, tief durchatmen: heilt 35 Leben und füllt 50 Atem."
+        "de": "Hand auf die Brust, tief durchatmen: heilt 35 Leben und füllt 50 Atem.",
+        "en": "Hand on chest, deep breath: heals 35 HP and fills 50 Breath."
       }
     },
     {
@@ -280,14 +310,20 @@
         }
       ],
       "vfx": {
-        "color": "#DDF6FF",
-        "scale": 1.0
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_windstoss.NS_windstoss",
+        "impact_niagara": "/Game/VFX/Neu/NS_windstoss_Impact.NS_windstoss_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_windstoss_Charge.NS_windstoss_Charge"
       },
       "anim": {
         "gesture": "stiff"
       },
       "description": {
-        "de": "Kräftige Böe nach vorn: schiebt Gegner weit weg, löscht Brennen, bläst Nebel fort."
+        "de": "Kräftige Böe nach vorn: schiebt Gegner weit weg, löscht Brennen, bläst Nebel fort.",
+        "en": "Strong gust forward: pushes foes away, extinguishes Burning, blows Mist away."
       }
     },
     {
@@ -334,15 +370,20 @@
         }
       ],
       "vfx": {
-        "color": "#2FB8FF",
-        "glow_color": "#9BE7FF",
-        "scale": 1.0
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_flutweise.NS_flutweise",
+        "impact_niagara": "/Game/VFX/Neu/NS_flutweise_Impact.NS_flutweise_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_flutweise_Charge.NS_flutweise_Charge"
       },
       "anim": {
         "gesture": "punch"
       },
       "description": {
-        "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmweise doppelt, Frostweise friert sofort."
+        "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmweise doppelt, Frostweise friert sofort.",
+        "en": "Wall of water: makes wet (extinguishes Burning). Wet targets: Storm Air doubles, Frost Air freezes instantly."
       }
     },
     {
@@ -387,14 +428,23 @@
         }
       ],
       "vfx": {
-        "color": "#BFE9FF",
-        "scale": 0.9
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_hagelchor.NS_hagelchor",
+        "impact_niagara": "/Game/VFX/Neu/NS_hagelchor_Impact.NS_hagelchor_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_hagelchor_Charge.NS_hagelchor_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_hagelchor_Release.NS_hagelchor_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "flick"
       },
       "description": {
-        "de": "Hagelkugel, die über dem Ziel zerplatzt: Hagel auf die Fläche, alle werden unterkühlt (3× = gefroren)."
+        "de": "Hagelkugel, die über dem Ziel zerplatzt: Hagel auf die Fläche, alle werden unterkühlt (3× = gefroren).",
+        "en": "Iceball explodes over target: hail on the area, all become chilled (3× = frozen)."
       }
     },
     {
@@ -449,15 +499,23 @@
         }
       ],
       "vfx": {
-        "color": "#FFF2A0",
-        "glow_color": "#B8C8FF",
-        "scale": 1.3
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_donnerkeil.NS_donnerkeil",
+        "impact_niagara": "/Game/VFX/Neu/NS_donnerkeil_Impact.NS_donnerkeil_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_donnerkeil_Charge.NS_donnerkeil_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_donnerkeil_Release.NS_donnerkeil_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "punch"
       },
       "description": {
-        "de": "Aufgeladener Blitzeinschlag: großer Schaden und Betäubung in der Fläche, nasse Ziele doppelt."
+        "de": "Aufgeladener Blitzeinschlag: großer Schaden und Betäubung in der Fläche, nasse Ziele doppelt.",
+        "en": "Charged lightning strike: heavy damage and stun in the area, wet targets double."
       }
     },
     {
@@ -498,14 +556,20 @@
         }
       ],
       "vfx": {
-        "color": "#2AD1E0",
-        "scale": 1.2
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_wirbelflut.NS_wirbelflut",
+        "impact_niagara": "/Game/VFX/Neu/NS_wirbelflut_Impact.NS_wirbelflut_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_wirbelflut_Charge.NS_wirbelflut_Charge"
       },
       "anim": {
         "gesture": "grab"
       },
       "description": {
-        "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Paukenschlag oder Sturmweise."
+        "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Paukenschlag oder Sturmweise.",
+        "en": "Whirlpool around you: pulls all foes to you and makes them wet. Then drumbeat or storm air."
       }
     },
     {
@@ -556,14 +620,23 @@
         }
       ],
       "vfx": {
-        "color": "#A67A4F",
-        "scale": 1.4
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_felsfaust.NS_felsfaust",
+        "impact_niagara": "/Game/VFX/Neu/NS_felsfaust_Impact.NS_felsfaust_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_felsfaust_Charge.NS_felsfaust_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_felsfaust_Release.NS_felsfaust_Release",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "grab"
       },
       "description": {
-        "de": "Reißt einen Felsbrocken aus dem Boden und schleudert ihn: wuchtiger Treffer, wirft um."
+        "de": "Reißt einen Felsbrocken aus dem Boden und schleudert ihn: wuchtiger Treffer, wirft um.",
+        "en": "Tears a rock from the ground and throws it: heavy hit, knocks around."
       }
     },
     {
@@ -610,16 +683,26 @@
         }
       ],
       "vfx": {
-        "color": "#FF6A20",
-        "glow_color": "#FFC060",
-        "scale": 0.9,
-        "beam_style": "tether"
+        "color": "#FFD19A",
+        "glow_color": "#FF4209",
+        "spark_color": "#FF8C26",
+        "scale": 1.0,
+        "duration": 0.25,
+        "beam_style": "tether",
+        "niagara": "/Game/VFX/Neu/NS_glutpeitsche.NS_glutpeitsche",
+        "impact_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Impact.NS_glutpeitsche_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Charge.NS_glutpeitsche_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Release.NS_glutpeitsche_Release",
+        "tracer_niagara": "/Game/VFX/Neu/NS_glutpeitsche_Tracer.NS_glutpeitsche_Tracer",
+        "decal": "/Game/VFX/Neu/Materials/M_EwFx_Scorch.M_EwFx_Scorch",
+        "decal_size": 45
       },
       "anim": {
         "gesture": "twitch"
       },
       "description": {
-        "de": "Feuerpeitsche: schnalzt nach vorn, holt das Ziel heran und setzt es in Brand."
+        "de": "Feuerpeitsche: schnalzt nach vorn, holt das Ziel heran und setzt es in Brand.",
+        "en": "Fire whip: snaps forward, pulls target closer, and sets it ablaze."
       }
     }
   ]

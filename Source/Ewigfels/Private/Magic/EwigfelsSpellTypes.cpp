@@ -127,6 +127,7 @@ namespace
 		if (S == TEXT("area"))       { Out = EEwigfelsSpellDelivery::Area; return true; }
 		if (S == TEXT("self"))       { Out = EEwigfelsSpellDelivery::Self; return true; }
 		if (S == TEXT("beam"))       { Out = EEwigfelsSpellDelivery::Beam; return true; }
+		if (S == TEXT("ground"))     { Out = EEwigfelsSpellDelivery::Ground; return true; }
 		return false;
 	}
 
@@ -141,6 +142,7 @@ namespace
 		if (S == TEXT("stagger_attacker")) { Out = EEwigfelsSpellEffectType::StaggerAttacker; return true; }
 		if (S == TEXT("lift"))             { Out = EEwigfelsSpellEffectType::Lift; return true; }
 		if (S == TEXT("slam"))             { Out = EEwigfelsSpellEffectType::Slam; return true; }
+		if (S == TEXT("interrupt"))        { Out = EEwigfelsSpellEffectType::Interrupt; return true; }
 		return false;
 	}
 
@@ -171,6 +173,7 @@ namespace
 			Effect.Duration = ReadFloat(E, TEXT("duration"), 0.f);
 			Effect.Up = ReadFloat(E, TEXT("up"), 0.f);
 			Effect.bChainEndOnly = ReadBool(E, TEXT("chain_end_only"), false);
+			Effect.bToCaster = ReadBool(E, TEXT("to_caster"), false);
 			if (const TSharedPtr<FJsonObject> Bonus = ReadObject(E, TEXT("bonus")))
 			{
 				Effect.Bonus.IfStatus = ReadSpellName(Bonus, TEXT("if_status"));
@@ -193,7 +196,7 @@ namespace
 			TEXT("id"), TEXT("name"), TEXT("description"), TEXT("kind"), TEXT("catalog_id"), TEXT("school"), TEXT("chord"), TEXT("unlock"), TEXT("cost"), TEXT("cooldown"),
 			TEXT("cast_time"), TEXT("recovery"), TEXT("hands"), TEXT("delivery"), TEXT("effects"), TEXT("on_parry"),
 			TEXT("counter_spell"), TEXT("vfx"), TEXT("anim"), TEXT("sfx"), TEXT("incantation"), TEXT("recast"), TEXT("on_land"),
-			TEXT("land_radius")
+			TEXT("land_radius"), TEXT("unblockable")
 		};
 		return Known;
 	}
@@ -231,6 +234,7 @@ namespace
 		FString Hands;
 		Out.bTwoHanded = S->TryGetStringField(TEXT("hands"), Hands) && Hands == TEXT("two");
 		Out.CounterSpell = ReadSpellName(S, TEXT("counter_spell"));
+		Out.bUnblockable = ReadBool(S, TEXT("unblockable"), false);
 
 		const TSharedPtr<FJsonObject> D = ReadObject(S, TEXT("delivery"));
 		if (!D)
@@ -260,6 +264,14 @@ namespace
 		Del.BlockDamageMultiplier = FMath::Clamp(ReadFloat(D, TEXT("block_damage_mult"), Del.BlockDamageMultiplier), 0.f, 1.f);
 		Del.Bounces = FMath::Clamp(ReadInt(D, TEXT("bounces"), Del.Bounces), 0, 8);
 		Del.BounceRange = FMath::Max(0.f, ReadFloat(D, TEXT("bounce_range"), Del.BounceRange));
+		Del.WallBounces = FMath::Clamp(ReadInt(D, TEXT("wall_bounces"), Del.WallBounces), 0, 8);
+		Del.BounceMultiplier = FMath::Clamp(ReadFloat(D, TEXT("bounce_mult"), Del.BounceMultiplier), 0.1f, 5.f);
+		Del.Burst = FMath::Clamp(ReadInt(D, TEXT("burst"), Del.Burst), 1, 24);
+		Del.BurstInterval = FMath::Clamp(ReadFloat(D, TEXT("burst_interval"), Del.BurstInterval), 0.02f, 1.f);
+		Del.Spread = FMath::Clamp(ReadFloat(D, TEXT("spread"), Del.Spread), 0.f, 45.f);
+		Del.Delay = FMath::Clamp(ReadFloat(D, TEXT("delay"), Del.Delay), 0.f, 5.f);
+		Del.Ticks = FMath::Clamp(ReadInt(D, TEXT("ticks"), Del.Ticks), 1, 40);
+		Del.TickInterval = FMath::Clamp(ReadFloat(D, TEXT("tick_interval"), Del.TickInterval), 0.05f, 5.f);
 
 		ReadSpellEffects(S, TEXT("effects"), Where, Ctx, Out.Effects);
 		ReadSpellEffects(S, TEXT("on_parry"), Where, Ctx, Out.OnParry);
@@ -300,6 +312,8 @@ namespace
 				Out.Visual.BeamStyle = BeamStyle;
 			}
 			Out.Visual.Scale = ReadFloat(V, TEXT("scale"), 1.f);
+			Out.Visual.Duration = FMath::Clamp(ReadFloat(V, TEXT("duration"), 0.f), 0.f, 30.f);
+			Out.Visual.ImpactDuration = FMath::Clamp(ReadFloat(V, TEXT("impact_duration"), 0.f), 0.f, 30.f);
 			const FName Shape = ReadSpellName(V, TEXT("shape"));
 			if (!Shape.IsNone())
 			{
@@ -307,6 +321,11 @@ namespace
 			}
 			Out.Visual.Niagara = ReadPath(V, TEXT("niagara"));
 			Out.Visual.ImpactNiagara = ReadPath(V, TEXT("impact_niagara"));
+			Out.Visual.ChargeNiagara = ReadPath(V, TEXT("charge_niagara"));
+			Out.Visual.ReleaseNiagara = ReadPath(V, TEXT("release_niagara"));
+			Out.Visual.TracerNiagara = ReadPath(V, TEXT("tracer_niagara"));
+			Out.Visual.Decal = ReadPath(V, TEXT("decal"));
+			Out.Visual.DecalSize = FMath::Clamp(ReadFloat(V, TEXT("decal_size"), 60.f), 5.f, 2000.f);
 		}
 		// Fester Ablageort, falls im JSON nichts steht: /Game/VFX/Spells/NS_<id> und NS_<id>_Impact.
 		// Fehlt das Asset, bleibt der Platzhalter-Look (LoadIfExists).
@@ -330,6 +349,7 @@ namespace
 		{
 			Out.Visual.Montage = ReadPath(A, TEXT("montage"));
 			Out.Visual.Gesture = ReadSpellName(A, TEXT("gesture"));
+			Out.Visual.bReleaseOnNotify = ReadSpellName(A, TEXT("release")) == TEXT("notify");
 		}
 		if (const TSharedPtr<FJsonObject> Sfx = ReadObject(S, TEXT("sfx")))
 		{
@@ -368,6 +388,7 @@ namespace
 		Out.EscalateTo = ReadSpellName(S, TEXT("escalate_to"));
 		Out.Look = ReadSpellName(S, TEXT("look"));
 		Out.bBreaksOnDamage = ReadBool(S, TEXT("breaks_on_damage"), false);
+		Out.bReflectsProjectiles = ReadBool(S, TEXT("reflects_projectiles"), false);
 		FString Hex;
 		if (S->TryGetStringField(TEXT("color"), Hex) && !EwigfelsSpells::ParseHexColor(Hex, Out.Color))
 		{

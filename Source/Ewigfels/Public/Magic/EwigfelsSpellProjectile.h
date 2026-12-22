@@ -57,6 +57,8 @@ private:
 	void ConfigureMovement();
 	void HitTarget(AActor* Target, const FVector& Location);
 	void Impact(const FVector& Location, const FVector& Normal);
+	/** Spiegelklang: Geschoss kehrt um und gehört ab jetzt NewOwner. Nur Server. */
+	void Reflect(AActor* NewOwner, const FVector& Location);
 
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|Magic")
 	TObjectPtr<USphereComponent> Collision;
@@ -88,6 +90,9 @@ private:
 	TArray<TWeakObjectPtr<AActor>> AlreadyHit;
 
 	int32 PierceLeft = 0;
+	/** Abpraller an Wänden bisher (Prellschlag). */
+	int32 WallBouncesUsed = 0;
+	bool bReflected = false;
 	bool bImpacted = false;
 	bool bVisualsApplied = false;
 	bool bMovementConfigured = false;

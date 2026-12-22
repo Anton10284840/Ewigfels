@@ -1,0 +1,236 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'spiel' (11 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A333",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Glockenballwurf",
+    "en": "Bellball Throw"
+   },
+   "grundton": "Strom",
+   "wirkart": "schnippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Wirft den Glockenball mit Drall (Glockenball-Sport)."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A334",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Glockenballfang",
+    "en": "Bellball Catch"
+   },
+   "grundton": "Hall",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Fängt den Ball aus der Luft und hält ihn kurz fest."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A335",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Torglocke",
+    "en": "Goal Bell"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Lässt die Torglocke des Gegners klingen, wenn der Ball nah genug ist."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A336",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Duellverbeugung",
+    "en": "Duel Bow"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Startet ein freundliches Übungsduell mit einem NPC."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "grell"
+   }
+  },
+  {
+   "id": "A337",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Kerzenwettlauf",
+    "en": "Candle Race"
+   },
+   "grundton": "Glut",
+   "wirkart": "schnippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Wer zündet zuerst alle Kerzen der Strecke? (Minispiel)"
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A338",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Murmelweg",
+    "en": "Marble Run"
+   },
+   "grundton": "Grund",
+   "wirkart": "streichen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Baut eine Murmelbahn aus Licht."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "panki"
+   }
+  },
+  {
+   "id": "A339",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Fangspiel",
+    "en": "Tag Spark"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Wer berührt wird, leuchtet: der nächste Fänger."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A340",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Versteckhauch",
+    "en": "Hide Breath"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Du wirst in Verstecken unauffälliger (Verstecken-Spiel, kein Kampf)."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "tilda"
+   }
+  },
+  {
+   "id": "A341",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Würfelglück",
+    "en": "Dice Luck"
+   },
+   "grundton": "Strom",
+   "wirkart": "schnippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt kurz, wie die Würfel fallen werden (nicht immer ehrlich)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A342",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Laternenregatta",
+    "en": "Lantern Regatta"
+   },
+   "grundton": "Strom",
+   "wirkart": "pusten",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Treibt dein Laternenboot im Rennen an."
+   },
+   "learn": {
+    "how": "fest",
+    "who": "ilsenlicht"
+   }
+  },
+  {
+   "id": "A343",
+   "kind": "alltag",
+   "heft": "spiel",
+   "name": {
+    "de": "Kegelkönig",
+    "en": "Skittle King"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Alle Kegel fallen in einer Spirale."
+   },
+   "learn": {
+    "how": "unterricht",
+    "who": "brams"
+   }
+  }
+ ]
+}

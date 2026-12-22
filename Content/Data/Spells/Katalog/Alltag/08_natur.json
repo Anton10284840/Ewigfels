@@ -1,0 +1,320 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'natur' (15 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A226",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Pflanzengespräch",
+    "en": "Plant Talk"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Eine Pflanze sagt dir, was ihr fehlt (Wasser, Licht, Liebe)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A227",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Unkrautweg",
+    "en": "Weed Away"
+   },
+   "grundton": "Wachs",
+   "wirkart": "streichen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Unkraut zieht sich beleidigt zurück."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A228",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Samenflug",
+    "en": "Seed Flight"
+   },
+   "grundton": "Strom",
+   "wirkart": "pusten",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Samen fliegen und pflanzen sich ins Beet."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A229",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Gießkreis",
+    "en": "Watering Ring"
+   },
+   "grundton": "Quell",
+   "wirkart": "kreisen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Ein feiner Regen gießt das ganze Beet."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A230",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Fruchtreife",
+    "en": "Ripening"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Eine Frucht wird sofort reif."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A231",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Pilzlaterne",
+    "en": "Mushroom Lantern"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Pilz leuchtet die ganze Nacht."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A232",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Pilzring",
+    "en": "Fairy Ring"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Ein Kreis aus Pilzen wächst, in dem man ausruhen kann (Rast-Bonus)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A233",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Sporenschimmer",
+    "en": "Spore Shimmer"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Leuchtende Sporen zeigen den Weg durch den Raunwald."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A234",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Rindenlauschen",
+    "en": "Bark Listening"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein alter Baum erzählt, was er gesehen hat (Hinweise, Lore)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A235",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Moosbett",
+    "en": "Moss Bed"
+   },
+   "grundton": "Wachs",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Weiches Moos wächst als Bett zum Rasten."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A236",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Aderfühlen",
+    "en": "Vein Sense"
+   },
+   "grundton": "Grund",
+   "wirkart": "summen",
+   "wirkung": "ui",
+   "unlock": 2,
+   "cost": 2,
+   "description": {
+    "de": "Spürt Aderquellen in der Nähe."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "quendel"
+   }
+  },
+  {
+   "id": "A237",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Blütenfarbe",
+    "en": "Blossom Dye"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Färbt Blumen in jeder Farbe (Farbstoff-Handwerk)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  },
+  {
+   "id": "A238",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Kräutersinn",
+    "en": "Herb Sense"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pfeifen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Seltene Kräuter in der Nähe leuchten kurz auf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "spiegelhexe"
+   }
+  },
+  {
+   "id": "A239",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Wurzeltreppe",
+    "en": "Root Stairs"
+   },
+   "grundton": "Wachs",
+   "wirkart": "streichen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Wurzeln bilden ein paar Stufen an einem Hang."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "morchel"
+   }
+  },
+  {
+   "id": "A240",
+   "kind": "alltag",
+   "heft": "natur",
+   "name": {
+    "de": "Honigtropfen",
+    "en": "Honey Drop"
+   },
+   "grundton": "Wachs",
+   "wirkart": "schnippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Tropfen Honig aus einer Blüte (Kochzutat)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "rosa"
+   }
+  }
+ ]
+}

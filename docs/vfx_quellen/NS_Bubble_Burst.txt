@@ -1,0 +1,9 @@
+﻿== NS_Bubble_Burst
+-- Emitter Bubbles 
+  [None]
+  [None]
+  [None]
+  FEHLER Das Script „EmitterSpawnScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Bubble_Burst) / Emitter(Bubbles) / Script(EmitterSpawnScript).
+  FEHLER Das Script „EmitterUpdateScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Bubble_Burst) / Emitter(Bubbles) / Script(EmitterUpdateScript).
+  FEHLER Das Script „ParticleSpawnScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Bubble_Burst) / Emitter(Bubbles) / Script(ParticleSpawnScript).
+  FEHLER Das Script „ParticleUpdateScript“ wurde in der Stapelreferenz nicht gefunden: System(NS_Bubble_Burst) / Emitter(Bubbles) / Script(ParticleUpdateScript).

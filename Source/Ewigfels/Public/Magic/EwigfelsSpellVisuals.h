@@ -239,10 +239,32 @@ namespace EwigfelsSpellVisuals
 
 	/** Strahl-Weise: Niagara (vfx.niagara mit User.BeamEnd) oder prozeduraler Blitz, dazu Mündungs- und Einschlagsblitz. Lokal. */
 	EWIGFELS_API void PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, const FVector& Normal,
-		bool bHitTarget, uint8 ChainIndex);
+		bool bHitTarget, uint8 ChainIndex, const AActor* Caster = nullptr);
+
+	/** Finger-Socket der Hand (index_03_r/_l, sonst hand_r/_l; Platzhalter: Tag CastOriginR/L). false = nur Wurzel-Komponente. */
+	EWIGFELS_API bool FindHandSocket(const AActor* Caster, EEwigfelsCastHand Hand, USceneComponent*& OutComp, FName& OutSocket);
+
+	/** Ladephase (vfx.charge_niagara): an die Fingerspitze geheftet (Snap to Target), endet nach Seconds. Lokal. */
+	EWIGFELS_API void PlayCharge(const AActor* Caster, const FEwigfelsSpellDef& Spell, EEwigfelsCastHand Hand, float Seconds);
+
+	/** System an der Fingerspitze der Hand (Snap to Target), z. B. Schild, das die Hand hält. Lokal, nullptr auf dem Server. */
+	EWIGFELS_API UNiagaraComponent* SpawnNiagaraAtHand(const AActor* Caster, EEwigfelsCastHand Hand, const FSoftObjectPath& System,
+		const FLinearColor& Color, float Scale, const FLinearColor& Glow = FLinearColor::Transparent, const FLinearColor& Spark = FLinearColor::Transparent);
+
+	/** Leuchtkopf mit Spur fliegt von Start nach End (vfx.tracer_niagara). Lokal. */
+	EWIGFELS_API void PlayTracer(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Start, const FVector& End, float Scale);
+
+	/** Laufende Ladephase am Wirker sofort entfernen. */
+	EWIGFELS_API void StopCharge(const AActor* Caster);
+
+	/** Brandfleck (vfx.decal) am Boden/an der Wand, blendet nach einigen Sekunden aus. Lokal. */
+	EWIGFELS_API void SpawnScorch(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, const FVector& Normal, float SizeMul = 1.f);
 
 	/** Schwerer Aufprall am Boden (Schmettern, Wurf): Druckring, Staub-/Funkenregen, Licht. Lokal. */
 	EWIGFELS_API void PlayLandImpact(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, bool bBig);
+
+	/** Boden-Weise am Punkt: Tick -1 = Vorwarnung (vfx.niagara bzw. leuchtender Kreis), sonst eine Wirkung (impact_niagara bzw. Blitz + Funken). Lokal. */
+	EWIGFELS_API void PlayGround(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, int32 Tick);
 
 	/** Auslösen (Kegel-Welle, Area-Ring, Mündungsblitz an den Fingern). Lokal. */
 	EWIGFELS_API void PlayRelease(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Origin, const FVector& Direction, const AActor* Caster);

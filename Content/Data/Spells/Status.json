@@ -111,6 +111,40 @@
       "breaks_on_damage": true,
       "color": "#B9A6FF",
       "look": "notes"
+    },
+    {
+      "id": "timeslowed",
+      "name": {
+        "de": "Zeitlupe",
+        "en": "Slowed Time"
+      },
+      "duration": 3.0,
+      "move_speed_mult": 0.2,
+      "action_speed_mult": 0.3,
+      "color": "#B9A7FF",
+      "look": "tint"
+    },
+    {
+      "id": "frostglide",
+      "name": {
+        "de": "Reifgleiten",
+        "en": "Rime Glide"
+      },
+      "duration": 3.0,
+      "move_speed_mult": 1.7,
+      "color": "#BFF3FF",
+      "look": "tint"
+    },
+    {
+      "id": "mirrored",
+      "name": {
+        "de": "Spiegelnd",
+        "en": "Mirroring"
+      },
+      "duration": 2.0,
+      "reflects_projectiles": true,
+      "color": "#E8F4FF",
+      "look": "rings"
     }
   ]
 }

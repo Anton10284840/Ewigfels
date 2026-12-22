@@ -1,0 +1,320 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'musik' (15 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A256",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Akkordeonbalg",
+    "en": "Bellows Charm"
+   },
+   "grundton": "Wachs",
+   "wirkart": "spielen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Dein Akkordeon spielt die Begleitung selbst, während du die Melodie spielst."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jupp"
+   }
+  },
+  {
+   "id": "A257",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Straßenmusik",
+    "en": "Busking"
+   },
+   "grundton": "Hall",
+   "wirkart": "spielen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Leute bleiben stehen, hören zu und werfen Münzen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jupp"
+   }
+  },
+  {
+   "id": "A258",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Tanzbodenzauber",
+    "en": "Dance Floor"
+   },
+   "grundton": "Strom",
+   "wirkart": "spielen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Alle auf dem Platz fangen an zu tanzen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jupp"
+   }
+  },
+  {
+   "id": "A259",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Ohrwurm",
+    "en": "Earworm"
+   },
+   "grundton": "Hall",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein NPC summt den ganzen Tag dein Lied (manche werden davon fröhlich)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jupp"
+   }
+  },
+  {
+   "id": "A260",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Notenregen",
+    "en": "Note Rain"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Leuchtende Noten regnen über dir, wenn du spielst."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jupp"
+   }
+  },
+  {
+   "id": "A261",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Mundharmonikawind",
+    "en": "Harmonica Wind"
+   },
+   "grundton": "Strom",
+   "wirkart": "spielen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Die Mundharmonika spielt, und der Wind spielt mit."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A262",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Kanon",
+    "en": "Round"
+   },
+   "grundton": "Hall",
+   "wirkart": "singen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Dein Gesang wiederholt sich als Echo im Kanon."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A263",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Trommelherz",
+    "en": "Drum Heart"
+   },
+   "grundton": "Grund",
+   "wirkart": "klatschen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Klatschen, und ein ganzer Raum klatscht im Takt mit."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "jupp"
+   }
+  },
+  {
+   "id": "A264",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Glockenspiel",
+    "en": "Glockenspiel"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Jeder Gegenstand wird zur Glocke, die du antippen kannst (eigene Melodien)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "ambros"
+   }
+  },
+  {
+   "id": "A265",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Schiffsglocke",
+    "en": "Ship Bell"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Läutet eine Schiffsglocke, die bis zum Horizont klingt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "lotte"
+   }
+  },
+  {
+   "id": "A266",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Möwenchor",
+    "en": "Gull Choir"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 3,
+   "cost": 5,
+   "description": {
+    "de": "Möwen kreischen im Takt deines Shantys."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "lotte"
+   }
+  },
+  {
+   "id": "A267",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Wüstenflöte",
+    "en": "Desert Flute"
+   },
+   "grundton": "Strom",
+   "wirkart": "pfeifen",
+   "wirkung": "ton",
+   "unlock": 3,
+   "cost": 3,
+   "description": {
+    "de": "Ein Flötenton, der im Canyon zehnfach widerhallt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "seraya"
+   }
+  },
+  {
+   "id": "A268",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Leierkasten",
+    "en": "Hurdy-Gurdy"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "objekt",
+   "unlock": 4,
+   "cost": 4,
+   "description": {
+    "de": "Eine kleine Spieluhr aus Licht dreht sich und spielt dein Lied."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "zappo"
+   }
+  },
+  {
+   "id": "A269",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Wiegenlied der Kael",
+    "en": "Kael Lullaby"
+   },
+   "grundton": "Hall",
+   "wirkart": "singen",
+   "wirkung": "ton",
+   "unlock": 2,
+   "cost": 3,
+   "description": {
+    "de": "Ein altes Lied, das Echos aus dem Nachhall beruhigt."
+   },
+   "learn": {
+    "how": "kael",
+    "who": "echos"
+   }
+  },
+  {
+   "id": "A270",
+   "kind": "alltag",
+   "heft": "musik",
+   "name": {
+    "de": "Glockengruß",
+    "en": "Bell Greeting"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Alle Glocken eines Dorfes läuten einmal, wenn du ankommst."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "agnes"
+   }
+  }
+ ]
+}

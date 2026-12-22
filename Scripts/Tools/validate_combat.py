@@ -28,8 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 TONES = {"Glut", "Firn", "Strom", "Quell", "Grund", "Wachs", "Hall", "Urton"}
-DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self"}
-EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam"}
+DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground"}
+EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt"}
 GESTURES = {"flick", "punch", "stiff", "clap", "lift", "slam", "grab", "rub", "twitch"}
 BEAM_STYLES = {"bolt", "tether"}
 STATUS_LOOKS = {"ice", "notes", "flames", "rings", "tint"}
@@ -41,7 +41,7 @@ FORBIDDEN_WORDS = {"accio", "incendio", "glacius", "levioso", "leviosa", "depuls
 BEHAVIORS = {"melee", "ranged", "dummy"}
 SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "chord", "unlock", "cost", "cooldown",
                 "cast_time", "recovery", "hands", "delivery", "effects", "on_parry", "counter_spell", "vfx", "anim", "sfx",
-                "incantation", "recast", "on_land", "land_radius"}
+                "incantation", "recast", "on_land", "land_radius", "unblockable"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
 CATALOG_EXTRA = {"learn", "combo", "koop", "heft", "grundton", "wirkart", "wirkung", "act", "legacy_name", "delivery_hint"}
 COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -160,13 +160,21 @@ def check_effects(rep, where, effects, statuses, field):
             rep.error(w, f"unbekannter Effekt-Typ '{t}' (erlaubt: {', '.join(sorted(EFFECTS))})")
             continue
         if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam"):
-            if num(rep, w, e, "amount", 0, 8000) in (None, 0):
+            if num(rep, w, e, "amount", 0, 8000) in (None, 0) and not (t == "knockback" and e.get("up")):
                 rep.warn(w, f"{t} ohne amount wirkt nicht")
         if t == "damage" and e.get("element") and e["element"] not in TONES:
             rep.error(w, f"unbekanntes Element '{e['element']}'")
         if t == "status":
             if e.get("status") not in statuses:
                 rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
+        if t == "interrupt":
+            num(rep, w, e, "amount", 0, 5)
+            if e.get("status") and e["status"] not in statuses:
+                rep.error(w, f"Status '{e.get('status')}' gibt es nicht")
+        if "to_caster" in e and not isinstance(e["to_caster"], bool):
+            rep.error(w, "to_caster muss true oder false sein")
+        if e.get("to_caster") and t in ("knockback", "pull", "lift", "slam", "interrupt"):
+            rep.warn(w, f"{t} mit to_caster trifft die Zaubernde selbst – wirklich gewollt?")
         bonus = e.get("bonus")
         if bonus is not None:
             if bonus.get("if_status") not in statuses:
@@ -207,6 +215,21 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
         num(rep, where, d, "range", 100, 10000)
         num(rep, where, d, "homing", 0, 1)
         num(rep, where, d, "chain", 1, 8)
+        num(rep, where, d, "wall_bounces", 0, 8)
+        num(rep, where, d, "bounce_mult", 0.1, 5)
+        num(rep, where, d, "burst", 1, 24)
+        num(rep, where, d, "burst_interval", 0.02, 1)
+        num(rep, where, d, "spread", 0, 45)
+        if d.get("burst", 1) > 1 and d.get("chain", 1) > 1:
+            rep.warn(where, "burst und chain zusammen: jede Kettenstufe feuert eine ganze Salve")
+    if dt == "ground":
+        num(rep, where, d, "radius", 20, 3000)
+        num(rep, where, d, "range", 100, 8000)
+        num(rep, where, d, "delay", 0, 5)
+        ticks = num(rep, where, d, "ticks", 1, 40, 1)
+        num(rep, where, d, "tick_interval", 0.05, 5)
+        if ticks and ticks > 1 and not cd:
+            rep.warn(where, "Boden-Weise mit mehreren Ticks ohne Abklingzeit: kann gestapelt werden")
     if dt == "beam":
         num(rep, where, d, "range", 100, 6000)
         num(rep, where, d, "radius", 1, 120)
@@ -229,6 +252,8 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     check_effects(rep, where, s.get("on_parry"), statuses, "on_parry")
     check_effects(rep, where, s.get("on_land"), statuses, "on_land")
     num(rep, where, s, "land_radius", 0, 2000)
+    if "unblockable" in s and not isinstance(s["unblockable"], bool):
+        rep.error(where, "unblockable muss true oder false sein")
     recast = s.get("recast")
     if recast is not None:
         if not isinstance(recast, dict):
@@ -264,6 +289,10 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
         rep.error(where, f"counter_spell '{cs}' gibt es nicht")
 
     vfx = s.get("vfx") or {}
+    if vfx:
+        num(rep, where + " vfx", vfx, "duration", 0, 30)
+        num(rep, where + " vfx", vfx, "impact_duration", 0, 30)
+        num(rep, where + " vfx", vfx, "decal_size", 5, 2000)
     for k in ("color", "glow_color", "spark_color"):
         check_color(rep, f"{where} vfx.{k}", vfx.get(k))
     if vfx.get("beam_style") and vfx["beam_style"] not in BEAM_STYLES:
@@ -271,7 +300,10 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     gesture = (s.get("anim") or {}).get("gesture")
     if gesture and gesture not in GESTURES:
         rep.error(where, f"anim.gesture '{gesture}' unbekannt (erlaubt: {', '.join(sorted(GESTURES))})")
-    for k in ("niagara", "impact_niagara"):
+    release = (s.get("anim") or {}).get("release")
+    if release and release not in ("timer", "notify"):
+        rep.error(where, f"anim.release '{release}' unbekannt (erlaubt: timer, notify)")
+    for k in ("niagara", "impact_niagara", "charge_niagara", "release_niagara", "tracer_niagara", "decal"):
         check_path(rep, f"{where} vfx.{k}", vfx.get(k))
     check_path(rep, where + " anim.montage", (s.get("anim") or {}).get("montage"))
 
@@ -307,6 +339,8 @@ def check_status(rep, sid, where, st, statuses):
     num(rep, where, st, "move_speed_mult", 0, 2)
     num(rep, where, st, "action_speed_mult", 0.05, 2)
     check_color(rep, where + " color", st.get("color"))
+    if "reflects_projectiles" in st and not isinstance(st["reflects_projectiles"], bool):
+        rep.error(where, "reflects_projectiles muss true oder false sein")
     if st.get("look") and st["look"] not in STATUS_LOOKS:
         rep.error(where, f"look '{st['look']}' unbekannt (erlaubt: {', '.join(sorted(STATUS_LOOKS))})")
     for c in st.get("cancels", []) or []:

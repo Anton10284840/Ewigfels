@@ -26,6 +26,7 @@ Technisches Format für alles, was im Kampf wirkt (Phase 3). Das **Design** der 
   "cast_time": 0.3,                // Ausholen bis zum Auslösen (Sek.), wird durch Status verlangsamt
   "recovery": 0.3,                 // Nachlauf (Sek.)
   "hands": "one",                  // one | two  (zwei Hände = langsamer laufen beim Zaubern)
+  "unblockable": false,            // true = rotes Warnsymbol: Schild/Parade greifen nicht, nur Ausweichen (für Gegnerangriffe)
   "delivery": { "type": "projectile", … },   // wie die Weise ankommt, §1.1
   "effects": [ … ],                // was beim Treffer passiert, §1.2
   "recast": { "window": 4, "effects": [ … ] },   // zweiter Druck auf gehaltene Ziele (Haltelied → Schmettern), §1.3
@@ -43,6 +44,7 @@ Technisches Format für alles, was im Kampf wirkt (Phase 3). Das **Design** der 
 
 - **Farben aus dem Akkord:** 1. Grundton = Kern (`color`), 2. = Glühen/Saum (`glow_color`), 3. = Funken/Splitter (`spark_color`). Jedes Feld in `vfx` überschreibt einzeln. Niagara bekommt `User.Color`; Gegnerweisen ohne Akkord nehmen überall `color`.
 - **Geste:** `anim.gesture` = `flick` (Schnippen), `punch` (Stoß), `stiff` (Finger spreizen), `clap` (Klatschen), `lift` (Hand hebt), `slam` (Faust runter), `grab` (Greifen + Reißen), `rub` (Finger reiben + Wurf), `twitch` (Zucken). Ohne eigene `montage` spielt das Spiel `/Game/Animations/Magic/Gesten/AM_Geste_<gesture>`; die Zweitwirkung (`recast`) spielt immer `slam`.
+- **Neuer Look (5 Phasen, docs/ZAUBER_LOOK.md):** `vfx.charge_niagara` (Laden, hängt am Finger-Socket), `vfx.release_niagara` (Mündungsblitz an der Hand), `vfx.niagara`/`impact_niagara` (Flug/Strahl, Einschlag), `vfx.decal` + `decal_size` (Brandfleck, Nachglühen). Mit `charge_niagara` hängt auch der Strahl an der Fingerspitze. `anim.release` = `notify`: Auslösen im Moment des Anim Notify „Zauber los“ der Geste (`cast_time` ist dann nur die Obergrenze).
 - **Strahl-Look:** `beam_style` `bolt` (Zickzack-Blitz mit Ästen) oder `tether` (ruhiges, pulsierendes Klangband, z. B. Ziehklang).
 
 Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (leuchtende Form in `vfx.color`, Körper-Pose). Man kann also Werte testen, bevor es Effekte gibt. `shape`: `orb` (Kugel), `lance`/`cylinder`, `cone`, `cube`.
@@ -57,6 +59,9 @@ Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (l
 | `area` | `radius` | Kreis um die Figur |
 | `shield` | `parry_window` 0.2, `block_atem_per_damage` 0.5, `block_damage_mult` 0.2, `radius` | Halten = blocken (kostet Atem pro Schaden), im Fenster nach dem Hochnehmen = Parade |
 | `self` | – | Wirkt nur auf die Zaubernde (Heilung, Atem) |
+| `ground` | `radius`, `range` (max. Abstand zum Zielpunkt), `delay` (0), `ticks` (1), `tick_interval` 0.5 | Fläche am Zielpunkt auf dem Boden: Vorwarnung sofort, nach `delay` s wirken die Effekte `ticks`-mal auf alle im Kreis (Funkenregen, Erdweise). Optik: `vfx.niagara` beim Wirken am Boden, `vfx.impact_niagara` bei jeder Wirkung |
+
+Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von Wänden ab, `bounce_mult` (1) = Schadensfaktor je Abprall (Prellschlag); `burst` (1) = Salve aus so vielen Geschossen, `burst_interval` 0.08 s Abstand, `spread` (0) Grad Streuung (Trommelfeuer). Jeder Schuss einer Salve zielt neu.
 
 ### 1.2 `effects[]`
 
@@ -71,6 +76,9 @@ Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (l
 | `stagger_attacker` | `amount` (Sek.) | Angreifer taumelt (bei Parade) |
 | `lift` | `amount` (Höhe cm), `duration` | hebt das Ziel hoch und hält es in der Luft (Status `lifted`, Schweberinge) |
 | `slam` | `amount` (cm/s nach unten) | schmettert ein gehaltenes Ziel zu Boden; beim Aufprall wirkt `on_land` |
+| `interrupt` | `amount` (Taumeln in s), `status`, `duration` | bricht eine Weise ab, die das Ziel gerade aufbaut; `status` wirkt nur, wenn wirklich etwas abgebrochen wurde (Gegenklang) |
+
+Jeder Effekt kann `"to_caster": true` bekommen: Er wirkt dann bei jedem Treffer auf die Zaubernde statt aufs Ziel (z. B. `restore_atem` beim dritten Stoß der Stoßkadenz).
 
 Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag einer Kette.
 
@@ -90,6 +98,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - Erneutes Setzen verlängert und zählt Stapel hoch. Bei `escalate_at` Stapeln wird daraus `escalate_to` (3× Unterkühlt = Gefroren).
 - `cancels` hebt andere Status auf (Feuer taut Eis).
 - `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Noten über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
+- `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelklang, Status `mirrored`).
 - Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt).
 
 ## 3. Start-Ausrüstung (`loadout`)

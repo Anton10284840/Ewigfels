@@ -1,0 +1,635 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'streiche' (30 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A106",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Kitzelklang",
+    "en": "Tickle Tone"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Das Ziel muss kichern. Schwache Gegner sind 2 s abgelenkt."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A107",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Quakschluckauf",
+    "en": "Croak Hiccup"
+   },
+   "grundton": "Quell",
+   "wirkart": "schnippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Das Ziel hickst 30 s lang wie ein Frosch."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A108",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Schnürsenkelknoten",
+    "en": "Lace Knot"
+   },
+   "grundton": "Wachs",
+   "wirkart": "schnippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Die Schnürsenkel von zwei Leuten verknoten sich miteinander."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A109",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Pupskissen",
+    "en": "Whoopee Tone"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Stuhl macht beim Hinsetzen ein peinliches Geräusch."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A110",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Haarsträube",
+    "en": "Hair Raiser"
+   },
+   "grundton": "Strom",
+   "wirkart": "kreisen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Bei allen in der Nähe stehen 10 s die Haare zu Berge."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "lio"
+   }
+  },
+  {
+   "id": "A111",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Echopapagei",
+    "en": "Echo Parrot"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Wiederholt den letzten Satz einer Person mit Piepsstimme."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A112",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Kreidequietschen",
+    "en": "Chalk Squeak"
+   },
+   "grundton": "Firn",
+   "wirkart": "streichen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Die Tafelkreide quietscht schrill."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A113",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Tintenklecks",
+    "en": "Ink Blot"
+   },
+   "grundton": "Quell",
+   "wirkart": "schnippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Klecks auf Pergament oder Nasenspitze."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A114",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Tanzbeine",
+    "en": "Dancing Legs"
+   },
+   "grundton": "Strom",
+   "wirkart": "summen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein NPC muss 5 s tanzen."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A115",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Puddingboden",
+    "en": "Pudding Floor"
+   },
+   "grundton": "Quell",
+   "wirkart": "kreisen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Der Boden wird kurz wabbelig wie Pudding, alle stolpern."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A116",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Zuckersalz",
+    "en": "Sugar Salt"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Salz schmeckt nach Zucker (Große Halle!)."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A117",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Konfettifalle",
+    "en": "Confetti Trap"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Buch oder eine Tür explodiert beim Öffnen in Konfetti."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A118",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Schattenfratze",
+    "en": "Shadow Face"
+   },
+   "grundton": "Hall",
+   "wirkart": "streichen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Dein Schatten macht etwas anderes als du und streckt die Zunge raus."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A119",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Bauchredner",
+    "en": "Ventriloquist"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Eine Rüstung oder Statue spricht mit deiner Stimme."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A120",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Kohlwolke",
+    "en": "Cabbage Cloud"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Riecht nach altem Kohl. Alle fliehen, auch Wachen."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A121",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Rutschsohle",
+    "en": "Slip Sole"
+   },
+   "grundton": "Firn",
+   "wirkart": "tippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Der Boden vor einer Person wird glatt wie Eis."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A122",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Hutflug",
+    "en": "Hat Flight"
+   },
+   "grundton": "Strom",
+   "wirkart": "schnippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Der Hut des Ziels fliegt davon."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A123",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Spiegelschrift",
+    "en": "Mirror Writing"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Text steht plötzlich spiegelverkehrt."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A124",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Quietschtreppe",
+    "en": "Squeaky Stairs"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Treppen quietschen laut, wenn jemand darauf geht (warnt vor Ottilie)."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "panki"
+   }
+  },
+  {
+   "id": "A125",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Grünflacker",
+    "en": "Green Flicker"
+   },
+   "grundton": "Glut",
+   "wirkart": "kreisen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Alle Kerzen flackern grün. Perfekt für Gruselgeschichten."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "mirela"
+   }
+  },
+  {
+   "id": "A126",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Seifenmund",
+    "en": "Soap Mouth"
+   },
+   "grundton": "Quell",
+   "wirkart": "summen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Wer flucht, spuckt Seifenblasen."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A127",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Blumenbart",
+    "en": "Flower Beard"
+   },
+   "grundton": "Wachs",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Das Ziel trägt 30 s einen Bart aus Blumen."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "tilda"
+   }
+  },
+  {
+   "id": "A128",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Taubenparty",
+    "en": "Pigeon Party"
+   },
+   "grundton": "Wachs",
+   "wirkart": "pfeifen",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Tauben sammeln sich um das Ziel und gurren."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "tilda"
+   }
+  },
+  {
+   "id": "A129",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Glockenschluckauf",
+    "en": "Bell Hiccup"
+   },
+   "grundton": "Hall",
+   "wirkart": "tippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Eine Glocke läutet zur falschen Zeit. Der Unterricht endet früher (Lehrkraft merkt es manchmal)."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  },
+  {
+   "id": "A130",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Wanderstuhl",
+    "en": "Wandering Chair"
+   },
+   "grundton": "Strom",
+   "wirkart": "tippen",
+   "wirkung": "objekt",
+   "unlock": 1,
+   "cost": 4,
+   "description": {
+    "de": "Ein Stuhl rutscht weg, wenn sich jemand setzen will."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "panki"
+   }
+  },
+  {
+   "id": "A131",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Farbregen",
+    "en": "Colour Shower"
+   },
+   "grundton": "Quell",
+   "wirkart": "pusten",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Ein Umhang wird bunt gesprenkelt (wäscht sich nach einem Tag aus)."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A132",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Gerüchteflüstern",
+    "en": "Rumour Whisper"
+   },
+   "grundton": "Hall",
+   "wirkart": "pusten",
+   "wirkung": "ki",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Setzt ein Gerücht ins Lauscher-Netz der Akademie. Es kommt verändert zurück."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "mirela"
+   }
+  },
+  {
+   "id": "A133",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Dampfohren",
+    "en": "Steam Ears"
+   },
+   "grundton": "Firn",
+   "wirkart": "pusten",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Aus den Ohren des Ziels steigt Dampf."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A134",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Klapperzähne",
+    "en": "Chattering Teeth"
+   },
+   "grundton": "Firn",
+   "wirkart": "schnippen",
+   "wirkung": "ton",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Die Zähne des Ziels klappern wie im tiefsten Winter."
+   },
+   "learn": {
+    "how": "liedblatt",
+    "who": "bibliothek"
+   }
+  },
+  {
+   "id": "A135",
+   "kind": "alltag",
+   "heft": "streiche",
+   "name": {
+    "de": "Großes Finale",
+    "en": "Grand Finale"
+   },
+   "grundton": "Glut",
+   "wirkart": "klatschen",
+   "wirkung": "partikel",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Feuerwerk aus allen Kaminen der Akademie gleichzeitig. Nur mit dem Club, einmal im Jahr."
+   },
+   "learn": {
+    "how": "mitschueler",
+    "who": "ruven"
+   }
+  }
+ ]
+}

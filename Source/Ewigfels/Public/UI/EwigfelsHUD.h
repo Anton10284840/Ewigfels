@@ -63,6 +63,10 @@ private:
 	TArray<FString> Wrap(const FString& Str, UFont* Font, float Scale, float MaxWidth, int32 MaxLines);
 	void DrawCrosshair(AEwigfelsCharacter* Player);
 	void DrawEnemies(AEwigfelsCharacter* Player);
+	/** Warnsymbol über dem eigenen Kopf: orange = blockbar (Schild), rot = nicht blockbar (ausweichen). */
+	void DrawThreatWarning(AEwigfelsCharacter* Player);
+	/** Kurze Zeitlupe, sobald mehrere Angriffe gleichzeitig kommen. Nur Einzelspiel. */
+	void UpdateThreatSlowMotion(int32 ThreatCount);
 	void DrawFloatingNumbers();
 	void DrawMessage(AEwigfelsCharacter* Player);
 	void DrawInteractPrompt(AEwigfelsCharacter* Player);
@@ -104,4 +108,14 @@ private:
 	/** Karussell im Zauberbuch gleitet weich zur gewählten Karte. */
 	float BookScroll = 0.f;
 	float BookBlend = 0.f;
+
+public:
+	/** Zeitlupe bei mehreren gleichzeitigen Angriffen (nur Einzelspiel, im Koop würde sie alle bremsen). */
+	UPROPERTY(EditAnywhere, Category = "Ewigfels|HUD")
+	bool bThreatSlowMotion = true;
+
+private:
+	int32 LastThreatCount = 0;
+	/** Echtzeit der letzten Warn-Zeitlupe (höchstens alle 3 s). */
+	float LastThreatSlowMo = -100.f;
 };

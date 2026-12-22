@@ -84,7 +84,8 @@ bool FEwigfelsQuestDataTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Quest-JSONs ohne Fehler geladen"), Game.Quests()->ReloadDefinitions(), 0);
 	FEwigfelsQuestDef M110;
 	TestTrue(TEXT("M110 vorhanden"), Game.Quests()->GetQuestDefinition(TEXT("M110"), M110));
-	TestEqual(TEXT("M110 hat 4 Etappen"), M110.Stages.Num(), 4);
+	// Seit der Akt-1-Fassung (PR #13): Jahresakkord, Dach, Traum, Edda und die Entscheidung Vertrauen/Verbergen
+	TestEqual(TEXT("M110 hat 6 Etappen"), M110.Stages.Num(), 6);
 	return true;
 }
 

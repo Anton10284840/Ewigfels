@@ -1,0 +1,320 @@
+{
+ "_kommentar": "Alltagsweisen, Heft 'reise' (15 Weisen). Ein Heft pro Datei, Reihenfolge über die Nummer im Dateinamen. Alltagsweisen aus dem Baukasten: 1 Grundton (Farbe, Klang) × 1 Wirkart (geteilte Geste) × Wirkung (Systemtyp). Englische Beschreibungen folgen mit den String Tables. Doku: docs/WEISEN.md",
+ "spells": [
+  {
+   "id": "A241",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Lagerfeuerlied",
+    "en": "Campfire Song"
+   },
+   "grundton": "Glut",
+   "wirkart": "singen",
+   "wirkung": "welt",
+   "unlock": 1,
+   "cost": 6,
+   "description": {
+    "de": "Entzündet ein Lagerfeuer, an dem du rasten kannst (Schnellreise-Punkt in der Wildnis)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A242",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Wegweiser",
+    "en": "Signpost"
+   },
+   "grundton": "Strom",
+   "wirkart": "streichen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt den kürzesten Weg zum nächsten Dorf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A243",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Proviantfrische",
+    "en": "Ration Fresh"
+   },
+   "grundton": "Wachs",
+   "wirkart": "summen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Proviant bleibt eine Woche frisch."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A244",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Taschenordnung",
+    "en": "Pack Order"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Deine Tasche sortiert sich (Inventar sortieren)."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A245",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Stiefeltrockner",
+    "en": "Boot Dryer"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Nasse Stiefel werden sofort trocken."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A246",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Segelwind",
+    "en": "Sail Wind"
+   },
+   "grundton": "Strom",
+   "wirkart": "pusten",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Boot bekommt Rückenwind."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "wenke"
+   }
+  },
+  {
+   "id": "A247",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Laternenboot",
+    "en": "Lantern Boat"
+   },
+   "grundton": "Glut",
+   "wirkart": "tippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Die Bootslaterne leuchtet weit über den nebligen See."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "wenke"
+   }
+  },
+  {
+   "id": "A248",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Nebellicht",
+    "en": "Fog Light"
+   },
+   "grundton": "Hall",
+   "wirkart": "kreisen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Lichtkreis im Nebel, Wege werden sichtbar."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "wenke"
+   }
+  },
+  {
+   "id": "A249",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Ankerhalt",
+    "en": "Anchor Hold"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "physik",
+   "unlock": 1,
+   "cost": 5,
+   "description": {
+    "de": "Ein Boot bleibt still auf dem Wasser liegen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "wenke"
+   }
+  },
+  {
+   "id": "A250",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Sternennavigation",
+    "en": "Star Navigation"
+   },
+   "grundton": "Hall",
+   "wirkart": "pfeifen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Die Sterne zeigen dir die Himmelsrichtungen."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "wenke"
+   }
+  },
+  {
+   "id": "A251",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Brückenprobe",
+    "en": "Bridge Test"
+   },
+   "grundton": "Grund",
+   "wirkart": "tippen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt, ob eine Brücke oder ein Steg trägt."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "steiger_ruß"
+   }
+  },
+  {
+   "id": "A252",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Grubenlicht",
+    "en": "Mine Light"
+   },
+   "grundton": "Glut",
+   "wirkart": "schnippen",
+   "wirkung": "licht",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Ein Licht, das in Höhlen besonders weit leuchtet."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "steiger_ruß"
+   }
+  },
+  {
+   "id": "A253",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Luftprobe",
+    "en": "Air Test"
+   },
+   "grundton": "Strom",
+   "wirkart": "pusten",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Zeigt, ob die Luft in einer Höhle gefährlich ist."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "steiger_ruß"
+   }
+  },
+  {
+   "id": "A254",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Fußwärmer",
+    "en": "Foot Warmer"
+   },
+   "grundton": "Glut",
+   "wirkart": "summen",
+   "wirkung": "material",
+   "unlock": 1,
+   "cost": 3,
+   "description": {
+    "de": "Warme Füße im Schnee, du wirst nicht langsamer."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  },
+  {
+   "id": "A255",
+   "kind": "alltag",
+   "heft": "reise",
+   "name": {
+    "de": "Kartenzeichner",
+    "en": "Map Sketch"
+   },
+   "grundton": "Grund",
+   "wirkart": "kreisen",
+   "wirkung": "ui",
+   "unlock": 1,
+   "cost": 2,
+   "description": {
+    "de": "Deckt den Nebel auf der Karte im Umkreis von 200 m auf."
+   },
+   "learn": {
+    "how": "meister",
+    "who": "mirli"
+   }
+  }
+ ]
+}

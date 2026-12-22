@@ -132,6 +132,10 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void InterruptCast();
 
+	/** Animation Canceling: Ausholen UND Erholung sofort beenden (Ausweichen, Schild). Setzt die Grundangriff-Kette zurück. Nur Server. */
+	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
+	void CancelForDefense();
+
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void SetLoadout(const TArray<FName>& NewLoadout);
 
@@ -189,12 +193,27 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	bool IsCasting() const;
 
+	/** true = eine Weise wird gerade aufgebaut (Ausholen läuft, noch nicht ausgelöst). Gegenklang unterbricht genau dann. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
+	bool IsWindingUp() const;
+
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	FEwigfelsCastState GetCastState() const { return CastState; }
 
 	/** Fingerspitze (bzw. Mitte beider Hände), aus der die Weise kommt. */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	FVector GetCastOrigin(bool bTwoHanded) const;
+
+	/** Fingerspitze der gewählten Hand (Both = Mitte beider Hände). */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
+	FVector GetCastOriginForHand(EEwigfelsCastHand Hand) const;
+
+	/**
+	 * Anim Notify "Zauber los" (UEwigfelsAnimNotify_SpellRelease): löst die laufende Weise sofort aus, aus dieser Hand.
+	 * Nur Server, nur für Weisen mit anim.release = "notify"; sonst ignoriert (Gesten-Montagen teilen sich viele Weisen).
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Magic")
+	void HandleReleaseNotify(EEwigfelsCastHand Hand);
 
 	const FEwigfelsSpellDef* FindSpellDef(FName SpellId) const;
 
@@ -287,11 +306,19 @@ protected:
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_ImpactFx(FName SpellId, FVector_NetQuantize Location, FVector_NetQuantizeNormal Normal, bool bBig);
 
+	/** Boden-Weise: Tick = -1 beim Wirken (Vorwarnung + Hauptefekt), danach 0..Ticks-1 bei jeder Wirkung. */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_GroundFx(FName SpellId, FVector_NetQuantize Location, int8 Tick);
+
 	UFUNCTION(NetMulticast, Reliable)
 	void Multicast_Parried(AActor* Attacker, FVector_NetQuantize Location);
 
 	UFUNCTION()
 	void OnRep_CastState();
+
+	/** Ladephase-Optik an der Hand (läuft auf jedem Rechner, an dem OnCastStarted feuert). */
+	UFUNCTION()
+	void HandleOwnCastStarted(FName SpellId, uint8 ChainIndex, float CastTime);
 
 	UFUNCTION()
 	void OnRep_ShieldUp();
@@ -306,7 +333,14 @@ private:
 
 	EEwigfelsCastFailReason CastSpellInternal(FName SpellId, FVector AimPoint, AActor* Target, bool bSkipLoadoutCheck);
 	void ReleaseSpell(FName SpellId, uint8 ChainIndex);
-	void ExecuteDelivery(const FEwigfelsSpellDef& Spell, uint8 ChainIndex, const FVector& Origin, const FVector& Direction);
+	void ExecuteDelivery(const FEwigfelsSpellDef& Spell, uint8 ChainIndex, const FVector& Origin, const FVector& Direction, const FVector& AimPoint);
+	void SpawnSpellProjectile(const FEwigfelsSpellDef& Spell, bool bChainEnd, const FVector& Origin, const FVector& Direction);
+	/** Salve (delivery.burst): Schuss ShotIndex abfeuern und den nächsten planen. */
+	void FireBurstShot(FName SpellId, bool bChainEnd, int32 ShotIndex);
+	/** Boden-Weise: eine Wirkung am Punkt, plant die nächste. */
+	void GroundTick(FName SpellId, FVector Point, int32 TickIndex);
+	/** Zielpunkt einer Boden-Weise: auf Reichweite begrenzt und auf den Boden gelegt. */
+	FVector ResolveGroundPoint(const FEwigfelsSpellDef& Spell, const FVector& AimPoint) const;
 	void SpendAtem(float Amount);
 	void SetShieldServer(bool bUp);
 	EEwigfelsHitResult InterceptDamage(FEwigfelsDamageInfo& Info);
@@ -353,6 +387,8 @@ private:
 	FVector PendingAimPoint = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> PendingTarget;
 	FTimerHandle ReleaseTimer;
+	/** Hand, aus der die laufende Weise kommt (Notify kann sie ändern). */
+	EEwigfelsCastHand PendingHand = EEwigfelsCastHand::Right;
 	TArray<TWeakObjectPtr<AActor>> RecastTargets;
 	float LastSpendTime = -100.f;
 
@@ -361,5 +397,7 @@ private:
 	TFunction<FVector()> AimPointProvider;
 	/** Serial der letzten lokal vorhergesagten Wirkung, damit OnRep sie nicht doppelt abspielt. */
 	uint8 PredictedSerial = 0;
+	/** Serial, für das OnRep_CastState zuletzt OnCastStarted gefeuert hat. */
+	uint8 LastRepSerial = 0;
 	bool bHasPrediction = false;
 };

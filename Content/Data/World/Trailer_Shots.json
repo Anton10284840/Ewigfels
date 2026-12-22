@@ -1,0 +1,37 @@
+{
+  "_info": "Trailer der Benchmark-Szene (TODO 38). Gelesen von Scripts/Python/create_trailer_sequence.py. Orte in cm, Drehung [pitch, yaw, roll] in Grad, t in Sekunden ab Shot-Beginn.",
+  "fps": 30,
+  "map": "/Game/Maps/L_Benchmark_Hof",
+  "shots": [
+    {"id": "S1", "start": 0, "end": 12, "preset": "gold", "focal": 24, "fstop": 4.0, "focus": 8000,
+     "keys": [
+       {"t": 0,  "loc": [-7000, 4500, 5200], "rot": [-12, -20, 0]},
+       {"t": 12, "loc": [-1500, 1500, 3800], "rot": [-18, 0, 0]}
+     ],
+     "text": {"de": "Hoch über dem Ilsensee …", "en": "High above Lake Ilsen …"}},
+    {"id": "S2", "start": 12, "end": 24, "preset": "gold", "focal": 28, "fstop": 4.0, "focus": 3000,
+     "keys": [
+       {"t": 0,  "loc": [-1500, 1500, 3000], "rot": [-35, -10, 0]},
+       {"t": 12, "loc": [-900, -600, 350], "rot": [-3, 10, 0]}
+     ],
+     "text": {"de": "… steht eine Akademie, älter als jede Karte.", "en": "… stands an academy older than any map."}},
+    {"id": "S3", "start": 24, "end": 32, "preset": "gold", "focal": 50, "fstop": 1.8, "focus": 300,
+     "keys": [
+       {"t": 0,  "loc": [-900, -400, 330], "rot": [0, 25, 0]},
+       {"t": 8,  "loc": [-260, -120, 320], "rot": [0, 25, 0]}
+     ],
+     "text": {"de": "Hier lernst du, Licht zu formen.", "en": "Here you learn to shape light."}},
+    {"id": "S4", "start": 32, "end": 48, "preset": "regen", "focal": 35, "fstop": 2.0, "focus": 1500,
+     "keys": [
+       {"t": 0,  "loc": [2000, -2600, 60], "rot": [-2, 120, 0]},
+       {"t": 16, "loc": [500, -2200, 120], "rot": [2, 100, 0]}
+     ],
+     "text": {"de": "Doch wenn es dunkel wird …", "en": "But when darkness falls …"}},
+    {"id": "S5", "start": 48, "end": 60, "preset": "regen", "focal": 24, "fstop": 2.8, "focus": 5000,
+     "keys": [
+       {"t": 0,  "loc": [2500, 0, 200], "rot": [0, 0, 0]},
+       {"t": 12, "loc": [7500, 0, 260], "rot": [2, 0, 0]}
+     ],
+     "text": {"de": "NOCTURNA", "en": "NOCTURNA"}}
+  ]
+}

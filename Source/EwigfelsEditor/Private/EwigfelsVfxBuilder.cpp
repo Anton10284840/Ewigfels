@@ -183,6 +183,15 @@ void FEwigfelsVfxBuilder::Renderer(FName Emitter, int32 Index, const FString& Js
 	Collect(*FString::Printf(TEXT("%s Renderer %d"), *Emitter.ToString(), Index), Ctx.Errors);
 }
 
+void FEwigfelsVfxBuilder::RemoveRenderer(FName Emitter, int32 Index)
+{
+	FNiagaraExt_StackItemReference Ref(System, Emitter);
+	Ref.RendererIndex = Index;
+	FNiagaraExternalEditContext Ctx(Ref);
+	UNiagaraExternalEditUtilities::RemoveRenderer(Ref, Ctx);
+	Collect(*FString::Printf(TEXT("%s Renderer %d entfernen"), *Emitter.ToString(), Index), Ctx.Errors);
+}
+
 void FEwigfelsVfxBuilder::AddRenderer(FName Emitter, UClass* RendererClass, const FString& Json)
 {
 	FNiagaraExt_StackItemReference Ref(System, Emitter);
@@ -231,8 +240,14 @@ bool FEwigfelsVfxBuilder::Finish()
 {
 	if (System)
 	{
-		System->RequestCompile(false);
+		// Erzwungen: ein geleertes und neu befülltes System behielt sonst alte Kompilat-Daten und startete im Spiel nie (IsReadyToRun = false)
+		System->RequestCompile(true);
 		System->WaitForCompilationComplete();
+		if (System->GetEmitterHandles().Num() != System->GetEmitterCompiledData().Num())
+		{
+			Errors.Add(FString::Printf(TEXT("%s: %d Emitter, aber %d kompiliert – System startet im Spiel nicht"), *Current,
+				System->GetEmitterHandles().Num(), System->GetEmitterCompiledData().Num()));
+		}
 		{
 			// Kompilier-Meldungen lesen; der Kontext (mit eigenem System-ViewModel) muss vor dem Speichern weg sein.
 			// Die Stapel-Prüfung (GetStackIssues) wird bewusst nicht benutzt: sie braucht die Editor-Oberfläche und

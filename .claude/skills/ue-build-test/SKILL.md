@@ -5,11 +5,11 @@ description: Ewigfels bauen und Automation-Tests ausführen bzw. einen Build-Feh
 
 # Bauen und testen
 
-1. Nur auf dem Windows-Rechner des Nutzers möglich (Engine unter `D:\Epic\UE_5.8`). In der Cloud nicht versuchen.
+1. Nur auf dem Windows-Rechner des Nutzers möglich (Engine unter `C:\Program Files\Epic Games\UE_5.8`). In der Cloud nicht versuchen.
 2. Befehle:
    ```powershell
-   .\Scripts\Tools\Build-Ewigfels.ps1 -EngineDir "D:\Epic\UE_5.8" -SkipProjectFiles
-   .\Scripts\Tools\Test-Ewigfels.ps1  -EngineDir "D:\Epic\UE_5.8"
+   .\Scripts\Tools\Build-Ewigfels.ps1 -EngineDir "C:\Program Files\Epic Games\UE_5.8" -SkipProjectFiles
+   .\Scripts\Tools\Test-Ewigfels.ps1  -EngineDir "C:\Program Files\Epic Games\UE_5.8"
    ```
    `-SkipProjectFiles` weglassen, wenn Dateien/Module/Plugins neu dazugekommen sind.
 3. Log sparsam lesen. Nicht das ganze Log öffnen, sondern filtern:

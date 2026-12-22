@@ -20,11 +20,13 @@ public class EwigfelsEditor : ModuleRules
 			"SlateCore",
 			"AssetTools",
 			"AssetRegistry",
+			"MaterialEditor",  // UMaterialEditingLibrary (Effekt-Materialien)
 			"Niagara",
 			"NiagaraCore",
 			"NiagaraEditor",   // UNiagaraExternalEditUtilities (Systeme per Code bauen, UE 5.8)
 			"Json",
 			"EditorScriptingUtilities",
+			"AnimationBlueprintLibrary", // Anim Notify "Zauber los" in Montagen setzen (Ewigfels.FX.Notify)
 			"Ewigfels"
 		});
 	}
