@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "AI/EwigfelsEnemy.h"
+#include "Settings/EwigfelsDifficulty.h"
 #include "AI/EwigfelsBossComponent.h"
 #include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemyController.h"
@@ -153,6 +154,10 @@ void AEwigfelsEnemy::ApplyCreatureDef()
 	}
 
 	Combat->DefaultMaxHealth = Def->Health;
+	if (Combat->GetTeam() == EEwigfelsTeam::Enemy && Def->Behavior != EEwigfelsCreatureBehavior::Dummy)
+	{
+		Combat->DefaultMaxHealth = FEwigfelsDifficulty::Get().HealthFor(Def->Health, Def->Phases.Num() > 0);
+	}
 	Combat->ElementMultipliers = Def->ElementMultipliers;
 	Combat->StaggerThreshold = Def->StaggerThreshold;
 	if (HasAuthority())

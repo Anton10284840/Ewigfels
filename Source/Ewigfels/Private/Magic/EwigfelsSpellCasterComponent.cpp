@@ -1,6 +1,9 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "AI/EwigfelsCreatureTypes.h"
+#include "AI/EwigfelsEnemy.h"
+#include "Settings/EwigfelsDifficulty.h"
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellObject.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
@@ -468,11 +471,21 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName S
 
 	const float T = Now();
 	const float Speed = GetCombat() ? GetCombat()->GetActionSpeedMultiplier() : 1.f;
-	const float CastTime = Spell->CastTime / Speed;
-	const float Recovery = Spell->Recovery / Speed;
+	float CastTime = Spell->CastTime / Speed;
+	float Recovery = Spell->Recovery / Speed;
+	float Cooldown = Spell->Cooldown;
+	if (GetCombat() && GetCombat()->GetTeam() == EEwigfelsTeam::Enemy)
+	{
+		const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(GetOwner());
+		const FEwigfelsCreatureDef* Def = Enemy ? Enemy->GetCreatureDef() : nullptr;
+		const FEwigfelsDifficulty Level = FEwigfelsDifficulty::Get();
+		CastTime = Level.WarningFor(CastTime, Def && Def->Phases.Num() > 0);
+		Recovery *= Level.Pause;
+		Cooldown *= Level.Pause;
+	}
 
 	SpendAtem(Spell->Cost);
-	if (Spell->Cooldown > 0.f)
+	if (Cooldown > 0.f)
 	{
 		FEwigfelsSpellCooldown* Cd = Cooldowns.FindByPredicate([SpellId](const FEwigfelsSpellCooldown& C) { return C.SpellId == SpellId; });
 		if (!Cd)
@@ -480,7 +493,7 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName S
 			Cd = &Cooldowns.AddDefaulted_GetRef();
 			Cd->SpellId = SpellId;
 		}
-		Cd->ReadyTime = T + Spell->Cooldown;
+		Cd->ReadyTime = T + Cooldown;
 	}
 
 	const uint8 Chain = NextChainIndex(*Spell, CastState.SpellId, CastState.ChainIndex, CastState.ReleaseTime, T);
@@ -1240,7 +1253,7 @@ EEwigfelsHitResult UEwigfelsSpellCasterComponent::InterceptDamage(FEwigfelsDamag
 	}
 
 	const FEwigfelsSpellDeliveryDef& D = Shield->Delivery;
-	if (IsWithinParryWindow(ShieldUpTime, Now(), D.ParryWindow))
+	if (IsWithinParryWindow(ShieldUpTime, Now(), D.ParryWindow * FEwigfelsDifficulty::Get().Parry))
 	{
 		// Reinklang!
 		AActor* Attacker = Info.Instigator;

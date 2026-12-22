@@ -33,6 +33,7 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void PostInitializeComponents() override;
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 
 	FName GetSpellId() const { return SpellId; }
 
@@ -86,6 +87,10 @@ private:
 	TWeakObjectPtr<AActor> HomingTarget;
 
 	/** Schon getroffene Ziele (Durchschlag trifft niemanden doppelt). Nur Server. */
+	/** Nur Server: Ziele auf dem Weg seit dem letzten Aufruf treffen, mit der vollen Dicke des Geschosses. */
+	void SweepTargets();
+	FVector LastSweep = FVector::ZeroVector;
+
 	UPROPERTY()
 	TArray<TWeakObjectPtr<AActor>> AlreadyHit;
 

@@ -15,6 +15,17 @@ class EWIGFELS_API UEwigfelsSettings : public UObject
 public:
 	static UEwigfelsSettings* Get() { return GetMutableDefault<UEwigfelsSettings>(); }
 
+	/** Stufe aus Schwierigkeit.json: 0 Geschichte, 1 Normal, 2 Schwer, 3 Meister. Lesen über FEwigfelsDifficulty::Get(). */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Schwierigkeit", meta = (ClampMin = 0, ClampMax = 3))
+	int32 Difficulty = 1;
+
+	/** Zusätzlich zur Stufe: Schaden der Gegner und Zeit für den Konter. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Schwierigkeit", meta = (ClampMin = 0.25, ClampMax = 2))
+	float EnemyDamageScale = 1.f;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Schwierigkeit", meta = (ClampMin = 0.5, ClampMax = 2))
+	float ParryTimeScale = 1.f;
+
 	/** Zielhilfe 0–1, getrennt nach Gerät. 0 = aus. */
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1))
 	float AimAssistGamepad = 0.7f;

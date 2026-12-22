@@ -2,6 +2,7 @@
 
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Settings/EwigfelsDifficulty.h"
 
 void UEwigfelsCombatDirector::Prune()
 {
@@ -44,7 +45,7 @@ bool UEwigfelsCombatDirector::RequestMeleeToken(AActor* Attacker, AActor* Target
 		}
 		Tokens.Remove(Attacker);
 	}
-	if (CountAttackers(Target) >= MaxMeleeAttackers)
+	if (CountAttackers(Target) >= FEwigfelsDifficulty::Get().MeleeAttackers)
 	{
 		return false;
 	}

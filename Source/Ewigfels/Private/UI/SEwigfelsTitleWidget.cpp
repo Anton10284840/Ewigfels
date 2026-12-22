@@ -51,6 +51,12 @@ namespace
 
 void SEwigfelsTitleWidget::Construct(const FArguments& InArgs)
 {
+	if (!GIsEditor)
+	{
+		// Der blaue Standard-Rahmen der Engine stört, der goldene Strich zeigt die Auswahl schon
+		static FSlateNoResource NoFrame;
+		FCoreStyle::SetFocusBrush(&NoFrame);
+	}
 	Menu = InArgs._Menu;
 	const bool bPause = Menu.IsValid() && Menu->IsPauseMenu();
 	ForceVolatile(true);
@@ -250,7 +256,27 @@ void SEwigfelsTitleWidget::BuildSettings()
 		AddSlider(LOCTEXT("Shake", "Kamera-Wackeln"), S->CameraShake, 0.f, 1.f);
 		AddToggle(LOCTEXT("Flashes", "Helle Blitze"), S->bScreenFlashes);
 		break;
+	case EPage::Difficulty:
+	{
+		const TPair<FText, FText> Levels[] = {
+			{ LOCTEXT("LevelStory", "Geschichte"), LOCTEXT("LevelStoryNote", "Schwache Gegner, viel Zeit zum Kontern") },
+			{ LOCTEXT("LevelNormal", "Normal"), LOCTEXT("LevelNormalNote", "Ausgewogen, so ist das Spiel gedacht") },
+			{ LOCTEXT("LevelHard", "Schwer"), LOCTEXT("LevelHardNote", "Gegner treffen härter und greifen öfter an") },
+			{ LOCTEXT("LevelMaster", "Meister"), LOCTEXT("LevelMasterNote", "Fast doppelter Schaden, knappe Konter") },
+		};
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Levels); ++i)
+		{
+			AddEntry(TAttribute<FText>::CreateLambda([S, i, Name = Levels[i].Key]()
+			{
+				return S->Difficulty == i ? FText::Format(LOCTEXT("LevelChosen", "{0} (gewählt)"), Name) : Name;
+			}), Levels[i].Value, [S, i]() { S->Difficulty = i; });
+		}
+		AddSlider(LOCTEXT("EnemyDamage", "Schaden der Gegner"), S->EnemyDamageScale, 0.25f, 2.f);
+		AddSlider(LOCTEXT("ParryTime", "Zeit zum Kontern"), S->ParryTimeScale, 0.5f, 2.f);
+		break;
+	}
 	default:
+		AddEntry(LOCTEXT("PageDifficulty", "Schwierigkeit"), FText::GetEmpty(), [this]() { ShowPage(EPage::Difficulty); });
 		AddEntry(LOCTEXT("PageControls", "Steuerung"), FText::GetEmpty(), [this]() { ShowPage(EPage::Controls); });
 		AddEntry(LOCTEXT("PageSound", "Ton"), FText::GetEmpty(), [this]() { ShowPage(EPage::Sound); });
 		AddEntry(LOCTEXT("PageGraphics", "Grafik"), FText::GetEmpty(), [this]() { ShowPage(EPage::Graphics); });
