@@ -1237,9 +1237,9 @@ TEILE = {
 }
 
 
-def main():
+def main(teile=None):
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in TEILE.items():
+    for name, fn in (teile or TEILE).items():
         if ONLY and not any(o in name for o in ONLY):
             continue
         for o in list(bpy.data.objects):
@@ -1273,4 +1273,5 @@ def main():
         print("TEIL %s: %d Dreiecke, %s" % (name, len(ob.data.polygons), [m.name for m in ob.data.materials]))
 
 
-main()
+if __name__ == "__main__":   # kesselbrunn_bauteile.py nutzt nur die Helfer
+    main()

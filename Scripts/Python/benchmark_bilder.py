@@ -6,6 +6,7 @@ Umgebungsvariablen:
   EWIGFELS_BILD_NAME    Vorsilbe, z. B. gold
   EWIGFELS_BILD_MAP     Standard /Game/Maps/L_Benchmark_Hof
   EWIGFELS_BILD_GROESSE Standard 3840x2160 (danach verkleinern = saubere Kanten)
+  EWIGFELS_BILD_KAMERAS andere Kamera-Datei, z. B. Saved/Kesselbrunn_Kameras.json (schreibt build_kesselbrunn.py)
   EWIGFELS_BILD_KAMERA  nur diese Kameras (Komma-Liste), sonst alle aus Benchmark_Kameras.json
 Die Map wird nicht gespeichert.
 """
@@ -23,7 +24,7 @@ WARMUP, BETWEEN = 420, 160  # Editor-Bilder: Shader/Streaming/Lumen/Belichtung e
 
 
 def cameras():
-    path = os.path.join(unreal.Paths.project_content_dir(), "Data", "World", "Benchmark_Kameras.json")
+    path = os.environ.get("EWIGFELS_BILD_KAMERAS") or os.path.join(unreal.Paths.project_content_dir(), "Data", "World", "Benchmark_Kameras.json")
     with open(path, encoding="utf-8") as f:
         return [c for c in json.load(f)["kameras"] if not ONLY or c["name"] in ONLY]
 

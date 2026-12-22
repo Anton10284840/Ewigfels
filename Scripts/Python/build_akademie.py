@@ -74,8 +74,8 @@ def do_import():
         if not m:
             continue
         ns = m.get_editor_property("nanite_settings")
-        ns.set_editor_property("enabled", "Regen" not in f)   # Nanite kann nicht durchsichtig
-        if any(k in f for k in ("Gras", "Efeu", "Laub")):   # dünne Blätter behalten in der Ferne ihre Fläche
+        ns.set_editor_property("enabled", not any(k in f for k in ("Regen", "Dampf")))   # Nanite kann nicht durchsichtig
+        if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Wiese", "Kuebel")):   # dünne Blätter behalten in der Ferne ihre Fläche
             try:
                 ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
             except Exception:
