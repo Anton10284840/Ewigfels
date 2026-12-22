@@ -118,7 +118,7 @@
    "en": "Wardrobe"
   },
   {
-   "de": "Dein Stimmring",
+   "de": "Dein Runenring",
    "en": "Your Rune Ring"
   },
   {
@@ -222,7 +222,7 @@
    "en": "Face paint"
   },
   {
-   "de": "Klang-Runen",
+   "de": "Licht-Runen",
    "en": "Light runes"
   },
   {
@@ -482,8 +482,8 @@
    "en": "+{0} crowns"
   },
   {
-   "de": "Reinklang!",
-   "en": "Perfect Gleam!"
+   "de": "Reinschein!",
+   "en": "Pure Shine!"
   },
   {
    "de": "Braucht {0}!",
@@ -566,7 +566,7 @@
    "en": "Shield (just before a hit = counter)"
   },
   {
-   "de": "Weise 1–6 wirken",
+   "de": "Siegel 1–6 wirken",
    "en": "Cast Sigils 1–6"
   },
   {
@@ -598,16 +598,16 @@
    "en": "Hide help"
   },
   {
-   "de": "Tipp: einfrieren, dann Hammerton = Zerspringen",
-   "en": "Tip: freeze, then Hammer Rune = Shatter"
+   "de": "Tipp: einfrieren, dann Hammerglanz = Zerspringen",
+   "en": "Tip: freeze, then Hammer Gleam = Shatter"
   },
   {
    "de": "Zauberbuch",
    "en": "Sigil Book"
   },
   {
-   "de": "Belege 4 Sets mit je 4 Weisen",
-   "en": "Fill 4 sets with 4 Sigils each"
+   "de": "Belege 4 Sets mit je 6 Siegeln",
+   "en": "Fill 4 sets with 6 Sigils each"
   },
   {
    "de": " (aktiv)",
@@ -618,7 +618,7 @@
    "en": "empty"
   },
   {
-   "de": "Noch keine Weisen gelernt – geh in den Unterricht!",
+   "de": "Noch keine Siegel gelernt – geh in den Unterricht!",
    "en": "No Sigils learned yet – off to class!"
   },
   {
@@ -674,20 +674,20 @@
    "en": "The dummies? They don't even hit back."
   },
   {
-   "de": "Die nicht. Aber hinten am Tor warten Novizen der Stillen Hand. Und ein Fluchsänger.",
-   "en": "Not them. But at the gate, novices of the Silent Hand are waiting. And a Hexcaster."
+   "de": "Die nicht. Aber hinten am Tor warten Novizen der Stillen Hand. Und ein Fluchzeichner.",
+   "en": "Not them. But at the gate, novices of the Silent Hand are waiting. And a Hexscribe."
   },
   {
-   "de": "Wenn er singt, wird dir kalt bis in die Fingerspitzen. Halt den Glockenschild bereit.",
-   "en": "When he casts, you go cold right to your fingertips. Keep your Light Shield ready."
+   "de": "Wenn er zeichnet, wird dir kalt bis in die Fingerspitzen. Halt den Runenschild bereit.",
+   "en": "When he draws, you go cold right to your fingertips. Keep your Rune Shield ready."
   },
   {
    "de": "Und wenn ich den Schild genau im richtigen Moment hebe?",
    "en": "And if I raise the shield at exactly the right moment?"
   },
   {
-   "de": "Dann klingt er rein. Und dann gehört der Takt dir.",
-   "en": "Then it flares bright. And the moment is yours."
+   "de": "Dann leuchtet er rein. Und dann gehört der Kampf dir.",
+   "en": "Then it shines pure. And then the fight is yours."
   },
   {
    "de": "In den Spiegel schauen ({0})",
@@ -714,8 +714,8 @@
    "en": "Out of breath"
   },
   {
-   "de": "Weise klingt noch nach",
-   "en": "Sigil still fading"
+   "de": "Siegel lädt noch",
+   "en": "Sigil still charging"
   },
   {
    "de": "Gerade nicht möglich",
@@ -732,6 +732,10 @@
   {
    "de": "Lichtbruch!",
    "en": "Lightbreak!"
+  },
+  {
+   "de": "Kein Gegner in Reichweite",
+   "en": "No enemy in range"
   }
  ]
 }
