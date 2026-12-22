@@ -82,6 +82,33 @@ class CombatValidatorTest(unittest.TestCase):
         self.assertIn("Zauber 'fehlt' gibt es nicht", out)
         self.assertIn("'rot' ist kein #RRGGBB", out)
 
+    def test_gegner_reichweite(self):
+        hieb = spell("hieb", kind="gegner", cooldown=2, delivery={"type": "cone", "range": 200, "angle": 90})
+        ansturm = spell("ansturm", kind="gegner", cooldown=2, delivery={"type": "cone", "range": 440, "angle": 50})
+        klein = {"id": "G1", "name": {"de": "G", "en": "G"}, "behavior": "melee", "attack_range": 160,
+                 "spells": ["hieb", "ansturm"], "look": {"height": 1.0}}
+        self.write([hieb, ansturm], creatures=[klein])
+        self.assertIn("0 Fehler, 0 Warnungen", run(self.tmp)[1])
+        # Dieselben Angriffe an einem 3-fach großen Gegner gehen über den Kopf hinweg
+        self.write([hieb, ansturm], creatures=[{**klein, "look": {"height": 3.0}}])
+        self.assertIn("'hieb' trifft nur bis 87 cm", run(self.tmp)[1])
+        self.write([hieb, ansturm], creatures=[{**klein, "attack_range": 400}])
+        self.assertIn("kommt nie dran", run(self.tmp)[1])
+
+    def test_anim_set_nur_aus_derselben_datei(self):
+        g = {"id": "G1", "name": {"de": "G", "en": "G"}, "behavior": "dummy", "look": {"anim_set": "gideon"}}
+        self.write([spell()], creatures=[g])
+        (self.tmp / "Content/Data/Creatures/Andere.json").write_text(
+            json.dumps({"anim_sets": {"gideon": {}}, "creatures": []}), encoding="utf-8")
+        self.assertIn("fehlt in anim_sets derselben Datei", run(self.tmp)[1])
+
+    def test_quest_gegner_ohne_werte(self):
+        self.write([spell()])
+        (self.tmp / "Content/Data/Quests/Akt1").mkdir(parents=True)
+        (self.tmp / "Content/Data/Quests/Akt1/Q.json").write_text(
+            json.dumps({"stages": [{"objectives": [{"kind": "defeat", "target": "Drache"}]}]}), encoding="utf-8")
+        self.assertIn("Hinweis Akt1: Quest-Gegner noch ohne Kampfwerte: Drache", run(self.tmp)[1])
+
     def test_katalog_abgleich(self):
         (self.tmp / "Content/Data/Spells/Katalog").mkdir()
         (self.tmp / "Content/Data/Spells/Katalog/Kernweisen.json").write_text(json.dumps(

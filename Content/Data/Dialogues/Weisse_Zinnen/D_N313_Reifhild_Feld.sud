@@ -1,9 +1,9 @@
-# N313 – Auf dem Lawinenfeld. Entklang zieht den Nachhall aus dem Kreuz, Reifhild sieht den Moment: Die Kinder hielten sich an den Händen und sangen.
+# N313 – Auf dem Lawinenfeld. Entzeichen zieht das Nachbild aus dem Kreuz, Reifhild sieht den Moment: Die Kinder hielten sich an den Händen und sangen.
 ===
 [set SpeakerName.Reifhild "Reifhild"]
 ===
 [event camera `wide`]
-Reifhild: (Sie steht vor dem Kreuz. Der Nachhall flimmert. Drei kleine Gestalten, Hand in Hand, und ein Lied.)
+Reifhild: (Sie steht vor dem Kreuz. Das Nachbild flimmert. Drei kleine Gestalten, Hand in Hand, und ein Lied.)
 [event camera `close`]
 Reifhild: Das Ziegenlied. Das hab ich ihnen beigebracht. „Geißlein, Geißlein, geh nach Haus ...“
 [event emotion `sad`]

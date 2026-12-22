@@ -23,7 +23,7 @@ Mara: Du wachst nicht auf. Du schnarchst nur gleich wieder. Das hast du immer.
   * Willkommen zurück.
     Mara: Zurück ist ein großes Wort. Sagen wir: unterwegs.
 [event camera `close`]
-Mara: Der Dirigent wird merken, dass ich fehle. Bald. Ich weiß Dinge, die ihr wissen müsst.
+Mara: Der Lichtlose wird merken, dass ich fehle. Bald. Ich weiß Dinge, die ihr wissen müsst.
 Lio: Später. Erst fliegen wir. Du nimmst den Dünenschreiter. Der mag dich, hab ich gesehen.
 [event emotion `happy`]
 Lio: Danke. Dafür, dass du ihr die Hand hingehalten hast. Ich hätte mich das nie getraut.

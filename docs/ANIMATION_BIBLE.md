@@ -23,7 +23,7 @@ Umsetzung ab Phase 3. Checklisten unten werden beim Import abgehakt (`[x]`) und 
 ABP_EwigfelsCharacter (Linked Anim Layers)
  ├─ 1. Locomotion        Motion Matching (PSD_Loco_*), Zustände: Boden, Luft, Schwimmen, Klettern, Gleiten, Reiten
  ├─ 2. Overlay-Layer     Upper-Body-Blend ab spine_01: Zaubern (Montages), Interaktion, Hand- und Fingerposen
- ├─ 3. Additive          Atmung (Ruhe/Erschöpft), Treffer-Additive, Blick-Additive, Nachhall-Zittern (bei hoher Belastung)
+ ├─ 3. Additive          Atmung (Ruhe/Erschöpft), Treffer-Additive, Blick-Additive, Nachbild-Zittern (bei hoher Belastung)
  └─ 4. IK / Procedural   Foot IK (Control Rig, Bodenanpassung), Hand-IK (Türen, Hebel, Leitern), Look-At (Kopf + Augen),
                          Hand-Zielen (Arm-IK, Handfläche/Finger zum Ziel), Orientation Warping, Stride Warping
 ```
@@ -33,7 +33,7 @@ Regeln:
 - Logik im **C++-AnimInstance** (`UEwigfelsAnimInstance`): Werte berechnen, AnimBP nur verdrahten. Thread-safe Update-Funktionen nutzen.
 - Foot IK und Look-At als **Control Rig** (`CR_FootIK`, `CR_LookAt`), nicht im AnimGraph nachgebaut.
 - Kleidung: Leader Pose Component, keine eigenen AnimBPs für Outfit-Teile.
-- **Stand Phase 3:** `UEwigfelsAnimInstance` liefert bereits `GroundSpeed`, `Direction`, `Lean`, `bIsSprinting`, `bIsStrafing`, `bIsDodging`, `AimPitch/AimYaw`, `bIsCasting`, `bTwoHandedCast`, `bShieldUp`, `CastSchool`, `CastNote` (wählt die Fingerpose), `HandReadyAlpha`, `bIsStaggered`, `bIsDead`, `Exhaustion`. Übergang: Game Animation Sample per Reparent auf `AEwigfelsCharacter` (docs/PHASE3_EDITOR.md §2), eigenes `ABP_EwigfelsCharacter` danach. Montages je Weise: `anim.montage` in der Weisen-JSON (SPELL_FORMAT.md).
+- **Stand Phase 3:** `UEwigfelsAnimInstance` liefert bereits `GroundSpeed`, `Direction`, `Lean`, `bIsSprinting`, `bIsStrafing`, `bIsDodging`, `AimPitch/AimYaw`, `bIsCasting`, `bTwoHandedCast`, `bShieldUp`, `CastSchool`, `CastNote` (wählt die Fingerpose), `HandReadyAlpha`, `bIsStaggered`, `bIsDead`, `Exhaustion`. Übergang: Game Animation Sample per Reparent auf `AEwigfelsCharacter` (docs/PHASE3_EDITOR.md §2), eigenes `ABP_EwigfelsCharacter` danach. Montages je Siegel: `anim.montage` in der Siegel-JSON (SPELL_FORMAT.md).
 
 ## 3. Animationssets – Checkliste
 
@@ -52,38 +52,38 @@ Regeln:
 
 ### 3.2 Zaubern
 
-Je Weise: **Cast-Start → Halten (Loop, für kanalisierte) → Release**. Pro Schule eine Grundgeste, pro Weise eine Variante. Alle als Upper-Body-Montages, damit sie während der Bewegung funktionieren.
+Je Siegel: **Cast-Start → Halten (Loop, für kanalisierte) → Release**. Pro Schule eine Grundgeste, pro Siegel eine Variante. Alle als Upper-Body-Montages, damit sie während der Bewegung funktionieren.
 
 - [ ] Grundhaltungen Hände: Ruhe, Bereit (Finger leicht gespreizt, Funken knistern), Zielen (Aim Offset 9 Posen, Hand nach vorne) — KF
-- [ ] **Finger-Posen-Bibliothek** (Pose Asset `PA_Hand_Chords`): 7 Grundton-Griffe pro Hand + Faust (Urton) + Schnippen. Zauber blenden zwischen diesen Posen — KF
+- [ ] **Finger-Posen-Bibliothek** (Pose Asset `PA_Hand_Chords`): 7 Grundrune-Griffe pro Hand + Faust (Ur-Rune) + Schnippen. Zauber blenden zwischen diesen Posen — KF
 - [ ] Funkenstoß: 3er-Kette (schnell), Abschluss-Rückstoß — MC
-- [ ] Schlagweisen: schnelle Variante + schwere Variante (Hammerton, Splitterchor, Ziehklang, Zerrton-Loop) — MC
-- [ ] Schutzweisen: Glockenschild (Hoch, Halten, Reinklang-Konter), Spiegelklang, Haltelied (Loop), Atemwende (Selbst), Klangwand (Boden-Geste) — MC
+- [ ] Schlagsiegel: schnelle Variante + schwere Variante (Hammerglanz, Splitterglanz, Zugstrahl, Zerrzeichen-Loop) — MC
+- [ ] Schutzsiegel: Runenschild (Hoch, Halten, Reinschein-Konter), Spiegelschein, Haltesiegel (Loop), Atemwende (Selbst), Lichtwand (Boden-Geste) — MC
 - [ ] Elementar: Glut, Frost, Sturm (Loop), Flut, Erde (Stampfen) — MC
-- [ ] Wandelweisen: Wiederklang (Loop, präzise Fingerbewegung), Leichtklang (Heben, Halten, Werfen), Wachsklang, Formwandel, Schattenweise (Einhüllen) — MC
-- [ ] Urweisen: Verstummen (Implosion), Nachhallschritt (Start/Ende), Seelenecho (Knien, Hand auf Boden), Entklang, Grundton (Ganzkörper, 3 s) — MC (Signature, du nimmst sie auf)
+- [ ] Wandelsiegel: Wiederschein (Loop, präzise Fingerbewegung), Leichtschein (Heben, Halten, Werfen), Wachsschein, Formwandel, Schattensiegel (Einhüllen) — MC
+- [ ] Ursiegel: Verstummen (Implosion), Nachbildschritt (Start/Ende), Seelenecho (Knien, Hand auf Boden), Entzeichen, Grundrune (Ganzkörper, 3 s) — MC (Signature, du nimmst sie auf)
 - [ ] Combo-Übergänge: gleiche Schule (kurz), andere Schule (Wechsel-Geste) — KF/MC
 - [ ] Zaubern im Sprung/Gleiten (Upper-Body-Blend auf Luft-Pose) — Blend
 - [ ] Zaubern auf dem Reittier (eine Hand, eingeschränkt) — KF
 - [ ] Schnippen (Funken, Licht anmachen, Gruß) und Fingerspiel-Idle (Finger trommeln, kleine Funken) — MC + KF
-- [ ] **Neue Kernweisen aus E10** (35 zusätzlich, Liste mit Gesten-Beschreibung in `Content/Data/Spells/Katalog/Kernweisen.json` → `anim.gesture`, z. B. Prellschlag, Wiegenlied, Gleitschleier, Windstoß, Laternenlicht, Klinkenlied, Paukenschlag) — MC, Reihenfolge nach Akt
-- [ ] **Wirkart-Gesten für alle 358 Alltagsweisen** (WEISEN.md §2): Schnippen, Tippen, Streichen, Kreisen, Pusten, Summen, Pfeifen — je eine Upper-Body-Montage, einhändig im Gehen, gespiegelt für links — MC
+- [ ] **Neue Kernsiegel aus E10** (35 zusätzlich, Liste mit Gesten-Beschreibung in `Content/Data/Spells/Katalog/Kernweisen.json` → `anim.gesture`, z. B. Prellschlag, Schlummerlicht, Gleitschleier, Windstoß, Laternenlicht, Klinkenzauber, Prallring) — MC, Reihenfolge nach Akt
+- [ ] **Wirkart-Gesten für alle 358 Alltagssiegel** (WEISEN.md §2): Schnippen, Tippen, Streichen, Kreisen, Pusten, Summen, Pfeifen — je eine Upper-Body-Montage, einhändig im Gehen, gespiegelt für links — MC
 - [ ] **Sonder-Wirkarten:** Klatschen, Stampfen, Singen (Chor-Haltung), Spielen (Akkordeon, Mundharmonika, Flöte), Tanzen (kurze Schleife) — MC (Akkordeon: du spielst echt)
 - [ ] **Probier-Modus:** „nichts passiert“-Reaktion (Funken verpuffen, Schulterzucken) + Entdecker-Freude (kurzer Jubel, Blick auf die Hand) — MC
-- [ ] **Koop-Weisen** (12): Paar-Posen Rücken an Rücken, Hand in Hand (Tandemgleiten), Hand auf Schulter (Wechselatem), Dreieck/Kreis-Formation — MC mit 2 Personen oder einzeln + Ausrichtung im Editor
+- [ ] **Koop-Siegel** (12): Paar-Posen Rücken an Rücken, Hand in Hand (Tandemgleiten), Hand auf Schulter (Wechselatem), Dreieck/Kreis-Formation — MC mit 2 Personen oder einzeln + Ausrichtung im Editor
 
 Mengen (E10): 60 Kern + 12 Koop + 12 Wirkarten ≈ **84 Zauber-Montages** statt 430. Plan in Scheiben: WEISEN.md §9.
 
-**Signature-Stil:** Unsere Weisen sehen aus wie **Akkordeon spielen in der Luft**: Die Hände greifen Akkorde (Finger gespreizt, Druck wie auf Tasten), die Arme ziehen und drücken wie beim Balg, Licht bricht aus den Fingerspitzen. Leichte Weisen: eine Hand. Schwere: beide Hände ziehen auseinander und schlagen zusammen. Schwere Weisen: Gewicht aus der Hüfte, Atemzug vorher (sichtbar über Brust-Additive).
+**Signature-Stil:** Unsere Siegel sehen aus wie **Akkordeon spielen in der Luft**: Die Hände greifen Gefüge (Finger gespreizt, Druck wie auf Tasten), die Arme ziehen und drücken wie beim Balg, Licht bricht aus den Fingerspitzen. Leichte Siegel: eine Hand. Schwere: beide Hände ziehen auseinander und schlagen zusammen. Schwere Siegel: Gewicht aus der Hüfte, Atemzug vorher (sichtbar über Brust-Additive).
 
 ### 3.3 Kampf
 
 - [ ] Block/Schild Halten (Loop), Block-Treffer leicht/schwer, Schild bricht — MX/MC
-- [ ] Parieren (Reinklang) mit Konter (2 Varianten) — MC
+- [ ] Parieren (Reinschein) mit Konter (2 Varianten) — MC
 - [ ] Treffer-Reaktionen: vorne, hinten, links, rechts × leicht/schwer (8) — GAS/MX
 - [ ] Knockdown (vorne/hinten), Aufstehen (2), Rückstoß-Stolpern — MX
 - [ ] Tod (3 Varianten, Spieler: Zusammensinken statt Ragdoll-Unfall) — MX
-- [ ] Finisher (5 kurze, schulweise: z. B. Hammerton aus nächster Nähe) — MC
+- [ ] Finisher (5 kurze, schulweise: z. B. Hammerglanz aus nächster Nähe) — MC
 - [ ] Lock-On-Strafe (bereits in Locomotion über Motion Matching) — GAS
 - [ ] Gegner: humanoide Sets (Stille Hand, Wilderer, Wachen) über dasselbe Mannequin + eigene Angriffe — MX
 
@@ -109,14 +109,14 @@ Mengen (E10): 60 Kern + 12 Koop + 12 Wirkarten ≈ **84 Zauber-Montages** statt 
 
 ### 3.7 NPC-Alltag
 
-- [ ] Unterrichten (an der Tafel, Weise mit den Händen vorführen), Schreiben, Lesen — MC/MX
+- [ ] Unterrichten (an der Tafel, Siegel mit den Händen vorführen), Schreiben, Lesen — MC/MX
 - [ ] Essen (Sitzen am Tisch), Trinken, Unterhalten (3 Gesprächs-Loops) — MX
 - [ ] Fegen, Holz hacken, Verkaufen (Marktstand: Anpreisen, Ware zeigen), Netze flicken (Tiedmar) — MX/MC
 - [ ] Schüler: Rennen zum Unterricht, auf der Treppe sitzen, Zauber üben (fehlgeschlagen) — MC
 
 ### 3.8 Figuren-Idles (aus CHARACTER_BIBLE)
 
-- [ ] Edda: Finger-Takt am Unterarm · Lio: Fersenwippen + Mundharmonika · Aurelia: Handschuh straffen · Corvin: Glas umrühren · Grell: Fingerknöchel knacken · Saphira: Hocken + Summen · Varga: Siegelring drehen · Dirigent: Dirigier-Hand · Nym: Schweben + Hände · Ambros: Quarz polieren · Ruprecht: Hände auf dem Rücken · Nell: Notizbuch · Fink: verkehrt auf dem Stuhl · Mara: Taktstock-Tippen · Quendel: auf Wurzelstab wippen — alle MC
+- [ ] Edda: Finger-Takt am Unterarm · Lio: Fersenwippen + Mundharmonika · Aurelia: Handschuh straffen · Corvin: Glas umrühren · Grell: Fingerknöchel knacken · Saphira: Hocken + Summen · Varga: Siegelring drehen · Lichtlose: Dirigier-Hand · Nym: Schweben + Hände · Ambros: Quarz polieren · Ruprecht: Hände auf dem Rücken · Nell: Notizbuch · Fink: verkehrt auf dem Stuhl · Mara: Schwarzer Griffel-Tippen · Quendel: auf Wurzelstab wippen — alle MC
 
 ## 4. Eigene Animationen aufnehmen (FreeMoCap, Webcam)
 
@@ -135,7 +135,7 @@ FreeMoCap (AGPL-3.0, nur das Tool; die Animationen gehören dir) ist in SETUP_WI
 2. Bei mehreren Kameras: **Kalibrierung** mit dem ChArUco-Board (in FreeMoCap ausdrucken, auf Pappe kleben, langsam durch den Raum bewegen).
 3. Pro Aufnahme: **T-Pose 2 s** am Anfang (für Retargeting), dann die Bewegung, dann wieder T-Pose. Lieber viele kurze Takes (5–15 s) als lange.
 4. Benennung beim Speichern: `MC_<Kategorie>_<Aktion>_<Take>`, z. B. `MC_Magic_Hammerton_03`.
-5. Zauber: jede Weise 3–5 Takes, ohne Requisite. Webcam-MoCap erfasst Finger nur grob: Arme und Körper aus der Aufnahme, **Finger danach per Pose-Asset/Control Rig** setzen.
+5. Zauber: jedes Siegel 3–5 Takes, ohne Requisite. Webcam-MoCap erfasst Finger nur grob: Arme und Körper aus der Aufnahme, **Finger danach per Pose-Asset/Control Rig** setzen.
 
 ### 4.3 Export und Import
 

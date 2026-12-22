@@ -1,4 +1,4 @@
-# Freies Gespräch: Agnes, Stillwasser. Vor der Befreiung flüsternd, danach laut und ununterbrochen. Meisterin für Flüsterweisen.
+# Freies Gespräch: Agnes, Stillwasser. Vor der Befreiung flüsternd, danach laut und ununterbrochen. Meisterin für Flüstersiegel.
 ===
 [set SpeakerName.Agnes "Agnes"]
 ===
@@ -7,7 +7,7 @@
 Agnes: DA BIST DU JA! Komm her! Ich hab heute schon gesungen, gelacht, gebrüllt und meinen Nachbarn beschimpft. Vor dem Frühstück!
 :themen
 Agnes: Was willst du wissen? Frag ruhig. Ich rede jetzt. Viel.
-  * Bringen Sie mir eine Flüsterweise bei?
+  * Bringen Sie mir ein Flüstersiegel bei?
     Agnes: Ausgerechnet ich! Vierzig Jahre geflüstert, jetzt bin ich Meisterin darin. Das Leben ist ein Witz, Kind. Ein guter.
     Agnes: Flüsterschritt, Wisperwand, Leisezug. Für Leute, die nicht gehört werden wollen. Du wirst sie brauchen. Glaub mir.
     [goto themen]

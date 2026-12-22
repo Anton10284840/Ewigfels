@@ -17,7 +17,7 @@ Aurelia: Noch etwas?
     [goto themen]
   * Wie war dein Sommer?
     [if {rel.Aurelia} >= 20]
-        Aurelia: Drei Empfänge, zwei Bälle, ein Gutachten über Bannglocken. Und ich hab einmal heimlich im Brunnen gebadet. Das war der beste Tag.
+        Aurelia: Drei Empfänge, zwei Bälle, ein Gutachten über Bannleuchten. Und ich hab einmal heimlich im Brunnen gebadet. Das war der beste Tag.
         Aurelia: Wenn du das weitererzählst, behaupte ich, du lügst. Und mir glaubt man.
     [else]
         Aurelia: Lehrreich.

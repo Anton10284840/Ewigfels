@@ -80,7 +80,7 @@
           "kind": "defeat",
           "target": "Duellant_Greta",
           "text": {
-            "de": "Runde 2: Greta (Nahkampf mit Glutweisen)",
+            "de": "Runde 2: Greta (Nahkampf mit Glutsiegeln)",
             "en": "Round 2: Greta (close combat with ember spells)"
           }
         },
@@ -89,7 +89,7 @@
           "kind": "defeat",
           "target": "Duellant_Kadett",
           "text": {
-            "de": "Runde 3: Kollegiums-Kadett aus Aurenburg (Bannweisen)",
+            "de": "Runde 3: Kollegiums-Kadett aus Aurenburg (Bannsiegel)",
             "en": "Round 3: Collegium cadet from Aurenburg (ban spells)"
           }
         }

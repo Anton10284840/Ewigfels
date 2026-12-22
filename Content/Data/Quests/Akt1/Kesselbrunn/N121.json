@@ -144,7 +144,7 @@
           "target": "Dach_Flicken",
           "marker": "Waisenhaus_Dach",
           "text": {
-            "de": "Flick das Dach mit Schwebeklang und Ziegelruf",
+            "de": "Flick das Dach mit Schwebeschein und Ziegelruf",
             "en": "Patch the roof with Floatchime and Tile Call"
           }
         },
@@ -178,7 +178,7 @@
           "target": "Dach_Flicken",
           "marker": "Waisenhaus_Dach",
           "text": {
-            "de": "Flick das Dach mit Schwebeklang und Ziegelruf",
+            "de": "Flick das Dach mit Schwebeschein und Ziegelruf",
             "en": "Patch the roof with Floatchime and Tile Call"
           }
         },

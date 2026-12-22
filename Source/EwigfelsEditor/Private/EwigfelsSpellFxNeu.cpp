@@ -378,6 +378,12 @@ namespace EwigfelsFxNeu
 		{ TEXT("reifpfad"), EKind::Self, 2, 100.f },
 		{ TEXT("funkenregen"), EKind::Ground, 0, 350.f },
 		{ TEXT("erdweise"), EKind::Ground, 1, 180.f },
+		{ TEXT("zerrzeichen"), EKind::Beam, 2, 100.f },
+		{ TEXT("wachsschein"), EKind::Projectile, 2, 100.f },
+		{ TEXT("verstummen"), EKind::Area, 4, 750.f },
+		{ TEXT("farbraub"), EKind::Ground, 4, 600.f },
+		{ TEXT("entzeichen"), EKind::Beam, 4, 100.f },
+		{ TEXT("grundrune"), EKind::Area, 4, 1200.f },
 	};
 
 	// ---------------------------------------------------------------- Wetter: Regen (Benchmark-Szene, kein Zauber)

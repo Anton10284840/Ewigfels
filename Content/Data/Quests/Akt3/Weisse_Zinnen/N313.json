@@ -120,7 +120,7 @@
     {
       "id": "s3a_feld",
       "text": {
-        "de": "Auf dem Lawinenfeld. Zieh den Nachhall aus dem Holzkreuz.",
+        "de": "Auf dem Lawinenfeld. Zieh das Nachbild aus dem Holzkreuz.",
         "en": "On the avalanche field. Draw the echo-shadow out of the wooden cross."
       },
       "objectives": [
@@ -139,7 +139,7 @@
           "kind": "cast",
           "target": "K57",
           "text": {
-            "de": "Wirk Entklang am Holzkreuz",
+            "de": "Wirk Entzeichen am Holzkreuz",
             "en": "Cast Unsounding at the wooden cross"
           }
         },

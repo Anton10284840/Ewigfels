@@ -1,4 +1,4 @@
-# Freies Gespräch: Kapitänin Wenke Haff, Laternenwerft Uferlicht. Meisterin für Wasser- und Reiseweisen.
+# Freies Gespräch: Kapitänin Wenke Haff, Laternenwerft Uferlicht. Meisterin für Wasser- und Reisesiegel.
 ===
 [set SpeakerName.Wenke "Kapitänin Wenke Haff"]
 ===
@@ -9,8 +9,8 @@ Wenke: Wetterbericht für dich persönlich: freundlich, leicht bewölkt, Aussich
 [endif]
 :themen
 Wenke: Was brauchst du?
-  * Bringst du mir eine Weise bei?
-    Wenke: Wasser und Wege, das ist mein Fach. Segelwind, Laternenboot, Nebellicht, Ankerhalt. Und das Brückenlied, aber nur für zwei. Allein fällst du rein.
+  * Bringst du mir ein Siegel bei?
+    Wenke: Wasser und Wege, das ist mein Fach. Segelwind, Laternenboot, Nebellicht, Ankerhalt. Und das Brückensiegel, aber nur für zwei. Allein fällst du rein.
     Wenke: Wie bei Jupp gilt bei mir: erst was zurückgeben. Hilf in der Werft, dann reden wir.
     [goto themen]
   * Kann ich ein Boot leihen?

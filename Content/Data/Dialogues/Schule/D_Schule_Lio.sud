@@ -11,7 +11,7 @@
     Lio: Sag mal, findest du auch, dass Aurelia seit dem Duell zwei Grad weniger kalt ist? Nur zwei. Aber messbar.
 [else]
     [event emotion `happy`]
-    Lio: Na? Wollen wir was anstellen? Ich hab Zeit. Ich hab immer Zeit. Ich sollte eigentlich Schlagweisen üben.
+    Lio: Na? Wollen wir was anstellen? Ich hab Zeit. Ich hab immer Zeit. Ich sollte eigentlich Schlagsiegel üben.
 [endif]
 :themen
 Lio: Und? Was noch?
@@ -22,7 +22,7 @@ Lio: Und? Was noch?
   * Wie geht's dir mit Mara?
     [if {rel.Lio} >= 30]
         [event emotion `sad`]
-        Lio: Manchmal träum ich, dass sie in der Tür steht und sagt: "Du hast meine Mütze, du Hallkopf." Und dann wach ich auf und hab tatsächlich ihre Mütze.
+        Lio: Manchmal träum ich, dass sie in der Tür steht und sagt: "Du hast meine Mütze, du Spiegelkopf." Und dann wach ich auf und hab tatsächlich ihre Mütze.
         Lio: Ich schlaf mit der Mütze. Erzähl das keinem.
     [else]
         Lio: Gut. Alles gut. Weißt du, was nicht gut ist? Brams' Hausaufgaben. Lass uns darüber reden.

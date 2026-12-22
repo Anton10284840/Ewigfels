@@ -651,7 +651,7 @@
   {
    "id": "tattoo_wellen_arm",
    "name": {
-    "de": "Klangwellen am Arm",
+    "de": "Lichtwellen am Arm",
     "en": "Sound waves (arm)"
    },
    "kind": "tattoo",
@@ -684,7 +684,7 @@
   {
    "id": "rune_klang",
    "name": {
-    "de": "Leuchtende Klangrune",
+    "de": "Leuchtende Runenlinie",
     "en": "Glowing sound rune"
    },
    "kind": "rune",

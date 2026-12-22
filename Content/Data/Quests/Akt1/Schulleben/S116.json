@@ -10,18 +10,18 @@
     "quest:M102"
   ],
   "title": {
-    "de": "Turmmelodien",
+    "de": "Turmlichter",
     "en": "Tower Melodies"
   },
   "summary": {
-    "de": "Jeder Turm öffnet sich nur auf eine Melodie, die jede Woche wechselt. Lio will alle vier kennen. Einfach so. Natürlich nur einfach so.",
+    "de": "Jeder Turm öffnet sich nur auf eine Zeichenfolge, die jede Woche wechselt. Lio will alle vier kennen. Einfach so. Natürlich nur einfach so.",
     "en": "Each tower only opens to a melody that changes every week. Lio wants to know all four. Just because. Of course just because."
   },
   "stages": [
     {
       "id": "s1_melodien",
       "text": {
-        "de": "Finde die Turmmelodien der anderen drei Türme heraus.",
+        "de": "Finde die Turmlichter der anderen drei Türme heraus.",
         "en": "Find out the tower melodies of the other three towers."
       },
       "objectives": [
@@ -31,7 +31,7 @@
           "target": "Turmmelodie_Gefunden",
           "count": 3,
           "text": {
-            "de": "Find eine fremde Turmmelodie (Lauscher, Kessel, Beobachten)",
+            "de": "Find eine fremde Turmlicht (Lauscher, Kessel, Beobachten)",
             "en": "Find another tower's melody (Listeners, kettles, observation)"
           }
         }
@@ -45,7 +45,7 @@
     {
       "id": "s2_korridor",
       "text": {
-        "de": "Mit allen Melodien zeigt ein Echopfiff einen Gang zwischen den Türmen.",
+        "de": "Mit allen Siegeln zeigt ein Echopfiff einen Gang zwischen den Türmen.",
         "en": "With all the melodies, an echo whistle reveals a passage between the towers."
       },
       "objectives": [

@@ -1,0 +1,199 @@
+{
+  "_doc": "Kampfsiegel, Gruppe 4: zwei Kernsiegel und vier Ur-Siegel, nur mit vorhandenen Bausteinen. category alle = bricht jeden Farbschild und den Turmschild. Ur-Runen-Vorrat und Nachbild-Kosten (Katalog, combo) gibt es im Code noch nicht, bis dahin bremst nur die Abklingzeit. Look: Looks[] in EwigfelsSpellFxNeu.cpp, am PC mit Ewigfels.FX.Neu bauen.",
+  "spells": [
+    {
+      "id": "zerrzeichen",
+      "category": "alle",
+      "catalog_id": "K06",
+      "name": {"de": "Zerrzeichen", "en": "Rending Tone"},
+      "incantation": "Distorsignum",
+      "school": "Schlag",
+      "chord": ["Strom", "Strom", "Hall"],
+      "unlock": "akt2",
+      "cost": 10,
+      "cooldown": 12.0,
+      "cast_time": 0.35,
+      "recovery": 0.35,
+      "hands": "two",
+      "description": {
+        "de": "Lichtstrahl, der jeden Farbschild zerreißt und einen angefangenen Zauber abbricht.",
+        "en": "A beam of light that tears any colour shield apart and breaks a spell being cast."
+      },
+      "delivery": {"type": "beam", "range": 2400, "radius": 22},
+      "effects": [{"type": "damage", "amount": 12, "element": "Strom"}, {"type": "interrupt", "amount": 0.8, "status": "muted", "duration": 2}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_zerrzeichen.NS_zerrzeichen",
+        "impact_niagara": "/Game/VFX/Neu/NS_zerrzeichen_Impact.NS_zerrzeichen_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_zerrzeichen_Charge.NS_zerrzeichen_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_zerrzeichen_Release.NS_zerrzeichen_Release"
+      },
+      "anim": {"gesture": "grab"}
+    },
+    {
+      "id": "wachsschein",
+      "category": "kontrolle",
+      "catalog_id": "K46",
+      "name": {"de": "Wachsschein", "en": "Growth Tone"},
+      "incantation": "Crescivinea",
+      "school": "Wandel",
+      "chord": ["Wachs", "Wachs", "Quell"],
+      "unlock": "akt2",
+      "cost": 20,
+      "cooldown": 8.0,
+      "cast_time": 0.3,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Wo das Licht landet, schießen Ranken hoch und halten alle Gegner im Kreis fest.",
+        "en": "Where the light lands, vines shoot up and hold every foe in the circle."
+      },
+      "delivery": {"type": "projectile", "speed": 2400, "radius": 20, "range": 2800, "explode_radius": 220},
+      "effects": [{"type": "damage", "amount": 8, "element": "Wachs"}, {"type": "status", "status": "snared", "duration": 3.5}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_wachsschein.NS_wachsschein",
+        "impact_niagara": "/Game/VFX/Neu/NS_wachsschein_Impact.NS_wachsschein_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_wachsschein_Charge.NS_wachsschein_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_wachsschein_Release.NS_wachsschein_Release"
+      },
+      "anim": {"gesture": "lift"}
+    },
+    {
+      "id": "verstummen",
+      "category": "alle",
+      "catalog_id": "K53",
+      "name": {"de": "Verstummen", "en": "Silencing"},
+      "incantation": "Conticuum",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt1",
+      "cost": 0,
+      "cooldown": 30.0,
+      "cast_time": 0.5,
+      "recovery": 0.6,
+      "hands": "two",
+      "description": {
+        "de": "Löscht alle Siegel um dich herum: Schilde brechen, Zauber reißen ab, Gegner verstummen 5 s.",
+        "en": "Snuffs out every sigil around you: shields break, spells snap, foes fall mute for 5 s."
+      },
+      "delivery": {"type": "area", "radius": 750},
+      "effects": [{"type": "interrupt", "amount": 1.0}, {"type": "status", "status": "muted", "duration": 5}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_verstummen.NS_verstummen",
+        "impact_niagara": "/Game/VFX/Neu/NS_verstummen_Impact.NS_verstummen_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_verstummen_Charge.NS_verstummen_Charge"
+      },
+      "anim": {"gesture": "slam"}
+    },
+    {
+      "id": "farbraub",
+      "category": "alle",
+      "catalog_id": "K56",
+      "name": {"de": "Farbraub", "en": "Colour Theft"},
+      "incantation": "Decolorumbra",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt2",
+      "cost": 0,
+      "cooldown": 20.0,
+      "cast_time": 0.4,
+      "recovery": 0.4,
+      "hands": "one",
+      "description": {
+        "de": "Zieht die Farbe aus einer Fläche. Gegner darin verlieren ihren Farbschild und werden langsam.",
+        "en": "Drains the colour from an area. Foes inside lose their colour shield and slow down."
+      },
+      "delivery": {"type": "ground", "radius": 600, "range": 2500, "delay": 0.3},
+      "effects": [{"type": "damage", "amount": 10, "element": "Urton"}, {"type": "status", "status": "cursed", "duration": 6}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "duration": 2.0,
+        "niagara": "/Game/VFX/Neu/NS_farbraub.NS_farbraub",
+        "impact_niagara": "/Game/VFX/Neu/NS_farbraub_Impact.NS_farbraub_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_farbraub_Charge.NS_farbraub_Charge"
+      },
+      "anim": {"gesture": "grab"}
+    },
+    {
+      "id": "entzeichen",
+      "category": "alle",
+      "catalog_id": "K57",
+      "name": {"de": "Entzeichen", "en": "Unsounding"},
+      "incantation": "Dissignaris",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt3",
+      "cost": 0,
+      "cooldown": 25.0,
+      "cast_time": 0.8,
+      "recovery": 0.7,
+      "hands": "two",
+      "description": {
+        "de": "Lautloser Strahl, der alles auflöst, was im Weg steht. Enormer Schaden, durchschlägt fünf Gegner.",
+        "en": "A silent beam that dissolves whatever is in its way. Enormous damage, pierces five foes."
+      },
+      "delivery": {"type": "beam", "range": 3500, "radius": 35, "pierce": 5},
+      "effects": [{"type": "damage", "amount": 90, "element": "Urton"}, {"type": "knockback", "amount": 600, "up": 150}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.5,
+        "niagara": "/Game/VFX/Neu/NS_entzeichen.NS_entzeichen",
+        "impact_niagara": "/Game/VFX/Neu/NS_entzeichen_Impact.NS_entzeichen_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_entzeichen_Charge.NS_entzeichen_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_entzeichen_Release.NS_entzeichen_Release"
+      },
+      "anim": {"gesture": "punch"}
+    },
+    {
+      "id": "grundrune",
+      "category": "alle",
+      "catalog_id": "K60",
+      "name": {"de": "Grundrune", "en": "Root Tone"},
+      "incantation": "Primarunis",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt4",
+      "cost": 0,
+      "cooldown": 120.0,
+      "cast_time": 2.0,
+      "recovery": 1.0,
+      "hands": "two",
+      "description": {
+        "de": "Die mächtigste Rune. Schreibt für einen Augenblick alles um dich herum um.",
+        "en": "The mightiest rune. For a moment it rewrites everything around you."
+      },
+      "delivery": {"type": "area", "radius": 1200},
+      "effects": [
+        {"type": "damage", "amount": 70, "element": "Urton"},
+        {"type": "knockback", "amount": 700, "up": 500},
+        {"type": "status", "status": "stunned", "duration": 2.5}
+      ],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 2.0,
+        "niagara": "/Game/VFX/Neu/NS_grundrune.NS_grundrune",
+        "impact_niagara": "/Game/VFX/Neu/NS_grundrune_Impact.NS_grundrune_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_grundrune_Charge.NS_grundrune_Charge"
+      },
+      "anim": {"gesture": "clap"}
+    }
+  ]
+}

@@ -358,13 +358,65 @@ def check_status(rep, sid, where, st, statuses):
 
 
 def load_anim_sets():
-    sets = set()
-    for f in sorted((ROOT / "Content" / "Data" / "Creatures").glob("*.json")):
+    """anim_sets je Datei: Der C++-Lader kennt nur die aus derselben Datei."""
+    sets = {}
+    for f in sorted((ROOT / "Content" / "Data" / "Creatures").rglob("*.json")):
         try:
-            sets |= set((json.loads(f.read_text(encoding="utf-8")).get("anim_sets") or {}).keys())
+            sets[f.relative_to(ROOT).as_posix()] = set((json.loads(f.read_text(encoding="utf-8")).get("anim_sets") or {}).keys())
         except (ValueError, AttributeError):
             pass  # kaputtes JSON meldet load_section
     return sets
+
+
+def reach(spell, height):
+    """Wie weit (waagerecht, cm) ein Angriff die 1,8 m große Spielfigur sicher trifft."""
+    d = spell.get("delivery") or {}
+    dz = 90 * abs(height - 1)  # Mitte des Gegners zu Mitte der Spielfigur
+    if d.get("type") == "cone":
+        return max(0, d.get("range", 0) ** 2 - dz ** 2) ** 0.5  # zählt bis zur Mitte
+    if d.get("type") == "area":
+        # Kugel berührt schon den Körper: Radius 38, halbe Höhe 90
+        return max(0, d.get("radius", 0) ** 2 - max(0, dz - 52) ** 2) ** 0.5 + 38
+    return d.get("range", 3000)
+
+
+def check_reach(rep, where, c, spells):
+    """Die KI (EwigfelsEnemyController) wählt nur nach Entfernung: Reicht der Angriff nicht so weit, schlägt sie ins Leere."""
+    used = [spells.get(x) for x in c.get("spells") or []]
+    if len(used) > 2:
+        rep.warn(where, "die KI nutzt nur die ersten zwei spells")
+    ar = c.get("attack_range", 0)
+    need = {"melee": (ar + 20, 430), "ranged": (ar, c.get("flee_range", 0))}.get(c.get("behavior"))
+    if not need:
+        return
+    height = (c.get("look") or {}).get("height", 1.0)
+    for sp, dist in zip(used, need):
+        if sp and reach(sp, height) < dist - 15:
+            rep.warn(where, f"'{sp['id']}' trifft nur bis {reach(sp, height):.0f} cm, die KI nutzt ihn aber bis {dist:.0f} cm")
+    if c["behavior"] == "melee" and len(used) > 1 and ar + 40 >= 430:
+        rep.warn(where, f"attack_range {ar}: der zweite Angriff (bis 430 cm) kommt nie dran")
+
+
+def missing_quest_targets(creatures):
+    """Quest-Ziele {kind: defeat}, für die es keinen Gegner gibt: {Akt-Ordner: {Ziel}}."""
+    missing = {}
+
+    def walk(node, act):
+        if isinstance(node, dict):
+            if node.get("kind") == "defeat" and node.get("target") not in creatures:
+                missing.setdefault(act, set()).add(str(node.get("target")))
+            node = list(node.values())
+        if isinstance(node, list):
+            for v in node:
+                walk(v, act)
+
+    quest_dir = ROOT / "Content" / "Data" / "Quests"
+    for f in sorted(quest_dir.rglob("*.json")):
+        try:
+            walk(json.loads(f.read_text(encoding="utf-8")), f.relative_to(quest_dir).parts[0])
+        except ValueError:
+            pass  # kaputtes JSON meldet validate_data.py
+    return missing
 
 
 def check_throwables(rep):
@@ -426,13 +478,15 @@ def check_creature(rep, cid, where, c, spells, anim_sets):
         check_color(rep, f"{where} look.{k}", look.get(k))
     for k in ("mesh", "static_mesh", "shield_mesh"):
         check_path(rep, f"{where} look.{k}", look.get(k))
-    if look.get("anim_set") and look["anim_set"] not in anim_sets:
-        rep.error(where, f"look.anim_set '{look['anim_set']}' fehlt in anim_sets")
+    if look.get("anim_set") and look["anim_set"] not in anim_sets.get(where.split(" ")[0], ()):
+        rep.error(where, f"look.anim_set '{look['anim_set']}' fehlt in anim_sets derselben Datei")
     if "ward" in c and c["ward"] not in CATEGORIES - {"alle"}:
         rep.error(where, f"unbekannter ward '{c['ward']}'")
     if "guard" in c and not isinstance(c["guard"], bool):
         rep.error(where, "guard muss true oder false sein")
     num(rep, where, c, "guard_restore", 1, 120)
+    num(rep, where, look, "height", 0.4, 3)  # mehr lässt der Lader nicht zu
+    check_reach(rep, where, c, spells)
 
 
 def balance_table(spells) -> str:
@@ -484,6 +538,9 @@ def main() -> int:
         print()
     print(f"{len(spells)} Weisen, {len(statuses)} Status, {len(creatures)} Gegnertypen geprüft: "
           f"{len(rep.errors)} Fehler, {len(rep.warnings)} Warnungen")
+    if not args.quiet:
+        for act, targets in sorted(missing_quest_targets(creatures).items()):
+            print(f"Hinweis {act}: Quest-Gegner noch ohne Kampfwerte: {', '.join(sorted(targets))}")
     if spells and not args.quiet:
         print(balance_table(spells))
     return 1 if rep.errors or (args.strict and rep.warnings) else 0

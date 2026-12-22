@@ -1,4 +1,4 @@
-# M209 – Story-Boss Mara, die Taktgeberin. Vor dem Kampf und Kampfrufe (über [event] aus dem Kampf ausgelöst). Kühl, im Takt, bricht nur bei Lio.
+# M209 – Story-Boss Mara, die Löscherin. Vor dem Kampf und Kampfrufe (über [event] aus dem Kampf ausgelöst). Kühl, im Takt, bricht nur bei Lio.
 ===
 [set SpeakerName.Mara "Mara Vandermeer"]
 [set SpeakerName.Lio "Lio"]

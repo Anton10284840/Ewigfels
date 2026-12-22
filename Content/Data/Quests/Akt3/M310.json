@@ -32,7 +32,7 @@
         {
           "id": "o_einheit",
           "kind": "defeat",
-          "target": "Stille_Hand_Novize",
+          "target": "Novize",
           "count": 5,
           "text": {
             "de": "Besiege die Einheit (das Kind nicht verletzen)",

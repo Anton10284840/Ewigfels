@@ -1,4 +1,4 @@
-# M108 – Nach dem Verstummen. Edda kommt durch den grauen Wald. Sie nimmt die Schuld auf sich.
+# M108 – Nach dem Erlöschen. Edda kommt durch den grauen Wald. Sie nimmt die Schuld auf sich.
 # Schlüsselszene: kurze Sätze, leise. Kein Wahl-Zwang, nur Reaktion.
 ===
 [set SpeakerName.Edda "Magistra Vornholt"]
@@ -18,11 +18,11 @@ Edda: Sehen Sie mich an. Sehen Sie mich an. Sind Sie verletzt?
   * (Nicht antworten können)
     Edda: Schon gut. Nicht sprechen. Atmen. Einatmen. Ausatmen.
 [event emotion `sad`]
-Edda: Hören Sie mir zu. Beide. Hier war ein Aderbruch. Die Ader unter dem Hain klingt seit dem Frühjahr falsch, das weiß jeder.
+Edda: Hören Sie mir zu. Beide. Hier war ein Aderbruch. Die Ader unter dem Hain leuchtet seit dem Frühjahr falsch, das weiß jeder.
 Edda: Ich bin Ihnen gefolgt, und ich habe ihn gebannt. Das war ich. Hören Sie? Das war ich.
 Lio: Aber das war nicht Sie. Das war ...
 Edda: Das. War. Ich. Herr Vandermeer.
 Lio: ... Ja, Magistra.
 [event emotion `soft`]
 Edda: Kommen Sie. Nehmen Sie meinen Mantel. Sie zittern.
-Edda: Die Farbe kommt zurück. Sehen Sie? Von außen nach innen. Kein Klang verschwindet.
+Edda: Die Farbe kommt zurück. Sehen Sie? Von außen nach innen. Kein Zeichen verlischt ganz.

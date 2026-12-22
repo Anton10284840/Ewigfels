@@ -88,7 +88,7 @@ Hannes: Meine Frage: Ein Freund hat Mist gebaut. Großen Mist. Was machst du?
 
 :wahl
 [event camera `closeup`]
-Lio: Und? Leg die Hand auf die Glocke. Sie gibt dann einen Ton dazu. Das ist die ganze Zeremonie. Kein Hut, keine Rede, nur ein Ton.
+Lio: Und? Leg die Hand auf die Glocke. Sie gibt dann eine Rune dazu. Das ist die ganze Zeremonie. Kein Hut, keine Rede, nur eine Rune.
   * Aschenhain.
     [set flag.Tower_Aschenhain true]
     Greta: JA! Komm her, ich muss dich jetzt umarmen, das ist Pflicht.

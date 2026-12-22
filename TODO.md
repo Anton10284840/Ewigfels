@@ -46,7 +46,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte)
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
-- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 02.12.: 32 von 60 Kernweisen spielbar (Gruppe 3 in `Kampfweisen3.json`)
+- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 22.12.: 38 von 60 Kernweisen als Daten fertig (Gruppe 4 in `Kampfweisen4.json`, am PC noch `Ewigfels.FX.Neu` laufen lassen und testen). Die restlichen 22 brauchen neue Bausteine im Code
 
 ## C · Charakter-Editor 🟨
 
@@ -66,7 +66,8 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 26. 🤖 Regionen Ilsensee und Raunwald
 - [x] 27. 🤖 Region Kesselbrunn + Russgrube: Nebenquests N121–N126 und 15 Dialoge (PR #16)
 - [x] 28. 👤 PR #16 übernommen
-- [ ] 29. 🤖 Kampfwerte der Akt-1-Gegner (Pilzbrut, Missklinger, Varn, Seeglocke, Wurzelvater, Schmelzer)
+- [x] 29. 🤖 Kampfwerte der Akt-1-Gegner: 16 Gegner und Bosse mit je zwei eigenen Angriffen (22.12.)
+  - [ ] 🤝 Am PC anspielen und Werte nachstellen; Boss-Phasen und Aufgeben brauchen noch Code
 
 ## E · Bilder und Grundsatzfragen
 
@@ -114,6 +115,7 @@ Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Reg
 
 - [ ] 54. Akt 2: Graumoor, Glastiefen · Boss Mara · Reittiere Gischtrobbe + Glutdachs
   - [x] 🤖 Hauptmissionen M201–M210 als Quest-JSON + 29 Dialoge (PR #18)
+  - [x] 🤖 Kampfwerte: 19 Gegner und Bosse (22.12.). Fehlen: Schattenweber und Kristallwal (brauchen eigenen Code)
   - [x] 🤖 Regionen Graumoor + Glastiefen: N201–N216 + 23 Dialoge, Glutdachs-Zähmquest N216 (PR #18)
 - [ ] 55. Akt 3: Tiedmar, Weiße Zinnen, Kaelschlucht · Boss Wächter von Kael · Sturmschwinge + Dünenschreiter
   - [x] 🤖 Hauptmissionen M301–M310 als Quest-JSON + 26 Dialoge (PR #20)

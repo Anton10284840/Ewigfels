@@ -93,7 +93,7 @@
     {
       "id": "s3_schiff",
       "text": {
-        "de": "Rüber zur Schweigenden Möwe. Unter Deck: Wirker in Taktstein-Trance.",
+        "de": "Rüber zur Schweigenden Möwe. Unter Deck: Wirker in Pulsstein-Trance.",
         "en": "Over to the Silent Gull. Below deck: casters in beat-stone trance."
       },
       "objectives": [
@@ -136,7 +136,7 @@
     {
       "id": "s4_kapitaen",
       "text": {
-        "de": "Der Kapitän, Choralist Raue, stellt sich dir. Dann flieht er.",
+        "de": "Der Kapitän, Schatten Raue, stellt sich dir. Dann flieht er.",
         "en": "The captain, Choralist Raue, faces you. Then he flees."
       },
       "objectives": [
@@ -155,7 +155,7 @@
           "kind": "defeat",
           "target": "Choralist_Raue",
           "text": {
-            "de": "Kämpf gegen Choralist Raue, bis er flieht",
+            "de": "Kämpf gegen Schatten Raue, bis er flieht",
             "en": "Fight Choralist Raue until he flees"
           }
         },

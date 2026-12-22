@@ -33,7 +33,7 @@ Hochgebirge im Norden, ca. 4 × 4 km, von 1200 bis 3800 m. Almen und Lärchenwal
 | **Wolfsgrat** | 2800 m | Revier des Firnfürsten | – |
 | **Kloster** | 3200 m | Schweigemönche (M306) | Klostertor (nach M306) |
 
-**Kälte und Höhe als Mechanik:** Ohne Fellmantel (M305) sinkt die Wärme schnell, Atem regeneriert langsamer, ab 2500 m auch ohne Wind. Feuer, heiße Milch und Glutweisen wärmen. **Schneestürme** ziehen zufällig auf: Sicht 10 m, man orientiert sich über Glockenklang (Kloster, Kapelle von Frostwacht nach Befreiung, Kuhglocken). Die **Sturmschwinge** fliegt nicht im Sturm.
+**Kälte und Höhe als Mechanik:** Ohne Fellmantel (M305) sinkt die Wärme schnell, Atem regeneriert langsamer, ab 2500 m auch ohne Wind. Feuer, heiße Milch und Glutsiegel wärmen. **Schneestürme** ziehen zufällig auf: Sicht 10 m, man orientiert sich über Glockenklang (Kloster, Kapelle von Frostwacht nach Befreiung, Kuhglocken). Die **Sturmschwinge** fliegt nicht im Sturm.
 
 **Musik:** Firnhütten = Hackbrett, Alphorn, Jodel-Chor der Kinder, Kuhglocken im Takt. Frostwacht = Eiskristalle, die wie Glasharmonika singen, sonst Stille. Wenn man genau hinhört: Herzschläge.
 
@@ -61,7 +61,7 @@ Hochgebirge im Norden, ca. 4 × 4 km, von 1200 bis 3800 m. Almen und Lärchenwal
 | **Burgl Steinhauer** | Rennleiterin, Wirtin | pfeift auf zwei Fingern lauter als jedes Alphorn | Schlitten, Quest N311 |
 | **Gidi** | Hirte, 16 | redet kaum, kennt jede Spur im Schnee | Wegwissen, Quest N314 |
 | **Falk Gratner** | Zinnadler-Reiter | eitel, schnell, trägt einen Helm mit Federn | Rennen N316 |
-| **Großmutter Resi** | älteste Frau im Dorf | wärmt Blumen mit einem Lied | Wärmeweise (Kosmetik: warme Hände), Gerüchte aus Frostwacht |
+| **Großmutter Resi** | älteste Frau im Dorf | wärmt Blumen mit einem Lied | Wärmesiegel (Kosmetik: warme Hände), Gerüchte aus Frostwacht |
 | **Kürschner Hias** | Fellmacher | misst mit den Augen | Fellmäntel, Mützen, Handschuhe |
 
 ### 2.2 Was man in Firnhütten tut
@@ -91,7 +91,7 @@ Hochgebirge im Norden, ca. 4 × 4 km, von 1200 bis 3800 m. Almen und Lärchenwal
 
 | NPC | Wer | Eigenart | Rolle |
 |---|---|---|---|
-| **Reifhild** | Missklingerin (Schattenweberin), Herrscherin | groß, grauhaarig, Schultertuch aus Eis, spricht leise und mütterlich, strickt ununterbrochen (an drei Schals) | Gegnerin in N313; erlösbar |
+| **Reifhild** | Runenbrecherin (Schattenweberin), Herrscherin | groß, grauhaarig, Schultertuch aus Eis, spricht leise und mütterlich, strickt ununterbrochen (an drei Schals) | Gegnerin in N313; erlösbar |
 | **Hanni** | Mädchen, 11, halb aufgetaut | ihr linker Arm ist noch Eis, sie hat sich selbst halb herausgekämpft und ist nach Firnhütten gelaufen | Questgeberin N313 |
 | **Pfarrer Alois** | im Eis, an der Kapellentür | sein Satz: „Läutet doch einer die Glocke?“ | Zeuge |
 
@@ -99,7 +99,7 @@ Hochgebirge im Norden, ca. 4 × 4 km, von 1200 bis 3800 m. Almen und Lärchenwal
 
 Reifhild war Hirtin in Frostwacht. Vor acht Jahren schickte sie ihre drei Kinder mit den Ziegen auf die Hochweide. Eine Lawine kam vom Wolfsgrat. Die Kinder kamen nie zurück. Das Dorf trauerte einen Winter lang, dann ging das Leben weiter. Reifhild konnte nicht. Jedes Mal, wenn jemand das Dorf verließ, um auf die Alm zu gehen, auf den Markt, ins Tal, bekam sie Angst, dass er nicht wiederkommt.
 
-Vor einem Jahr kam ein Novize der Stillen Hand durch das Tal und schenkte ihr einen Taktstein: „Damit nichts mehr vergeht.“ Reifhild lernte das Schattenweben. Sie fror das Dorf ein, an einem ruhigen Wintermorgen, damit niemand mehr geht. Sie strickt jeden Tag an drei Schals für ihre Kinder, und sie redet mit den Gefrorenen, als wäre nichts. Sie glaubt, sie schützt sie. Hanni, die als Einzige halb herauskam, nennt sie „das undankbare Kind“, aber sie hat die Tür für sie offen gelassen.
+Vor einem Jahr kam ein Novize der Stillen Hand durch das Tal und schenkte ihr einen Pulsstein: „Damit nichts mehr vergeht.“ Reifhild lernte das Schattenweben. Sie fror das Dorf ein, an einem ruhigen Wintermorgen, damit niemand mehr geht. Sie strickt jeden Tag an drei Schals für ihre Kinder, und sie redet mit den Gefrorenen, als wäre nichts. Sie glaubt, sie schützt sie. Hanni, die als Einzige halb herauskam, nennt sie „das undankbare Kind“, aber sie hat die Tür für sie offen gelassen.
 
 ### 3.3 Grusel-Momente (je einmal)
 
@@ -112,7 +112,7 @@ Vor einem Jahr kam ein Novize der Stillen Hand durch das Tal und schenkte ihr ei
 ### 3.4 Die Befreiung (Quest N313) und was danach passiert
 
 **Zwei Wege:**
-- **Erlösung (kein Kampf):** Reifhild die Lawine noch einmal sehen lassen und sie loslassen. Dafür braucht man **Entklang** (K57, aus M306): Auf dem Lawinenfeld den Nachhall aus dem Holzkreuz ziehen, Reifhild sieht den Moment mit an. Sie sieht, dass ihre Kinder nicht allein waren (sie hielten sich an den Händen und sangen das Ziegenlied). Sie lässt los, das Eis schmilzt.
+- **Erlösung (kein Kampf):** Reifhild die Lawine noch einmal sehen lassen und sie loslassen. Dafür braucht man **Entzeichen** (K57, aus M306): Auf dem Lawinenfeld das Nachbild aus dem Holzkreuz ziehen, Reifhild sieht den Moment mit an. Sie sieht, dass ihre Kinder nicht allein waren (sie hielten sich an den Händen und sangen das Ziegenlied). Sie lässt los, das Eis schmilzt.
 - **Kampf:** Reifhild als Mini-Boss (Schattenweberin-Elite: Eisschatten-Klone, Frosthauch, der den Spieler verlangsamt, Phase 2 tauen zwei Bewohner als Marionetten aus Eis auf, die man nicht verletzen darf, nur das Eis brechen). Danach flieht sie auf den Wolfsgrat. Das Eis schmilzt langsam, über drei Tage.
 
 **Danach:**
@@ -129,12 +129,12 @@ Vor einem Jahr kam ein Novize der Stillen Hand durch das Tal und schenkte ihr ei
 |---|---|---|---|---|---|---|---|
 | N311 | **Das große Schlittenrennen** | Burgl Steinhauer | M305 | 25 min | Schlittenrennen gegen die Dorfkinder und Lio | Ein Zinnadler klaut im Ziel den Siegerkäse. Verfolgung zu Fuß bis zum Adlerhorst | Rennschlitten (Turmzimmer), Käse |
 | N312 | **Der Käse, der summt** | Sepp Almer | M305 | 25 min | Sepps Käselaibe summen. Er glaubt, sie sind krank | In der Käsehöhle tropft Wasser durch eine Kael-Quarzader. Das Summen hält die Firnwölfe vom Dorf fern. Entscheidung: Ader verschließen (Käse wieder normal) oder lassen (Summkäse wird Spezialität, Wölfe bleiben weg) | Summkäse oder Gold, Kodex |
-| N313 | **Frostwacht** | Hanni | M306 | 50 min | Frostwacht befreien (§3.4) | Erlösung (mit Entklang) oder Kampf | Frostwacht befreit, Schal von Reifhild |
+| N313 | **Frostwacht** | Hanni | M306 | 50 min | Frostwacht befreien (§3.4) | Erlösung (mit Entzeichen) oder Kampf | Frostwacht befreit, Schal von Reifhild |
 | N314 | **Die Welpen vom Wolfsgrat** | Gidi | M305 | 35 min | Wilderer haben drei Firnwolf-Welpen gefangen, um sie in Aurenburg zu verkaufen | Die Welpen zurück zum Rudel bringen, ohne von der Mutter für den Dieb gehalten zu werden (langsam, mit Witterung, nicht rennen) | `flag:Cubs_Returned`, Weg zur Erlösung N315 |
 | N315 | **Der Firnfürst** | Gidi | M306 | 45 min | Der Alpha-Firnwolf greift Herden und Wanderer an | Wenn die Welpen zurück sind: Er zieht mit dem Rudel ab, höher hinauf. Sonst Kampf (Lawinen, Eisgeweih brechen) | Ring „Firnzahn“, Kodex |
 | N316 | **Zinnadler-Rennen** | Falk Gratner | M305 | 30 min | Flugrennen auf der Sturmschwinge gegen Falk und seinen Zinnadler | Falk schummelt (Abkürzung durch eine Eisspalte). Man kann ihn verpetzen oder es ihm gleich tun und trotzdem fair gewinnen | Sturmsattel (Ausdauer), Rennstrecke freigeschaltet |
 
-**Reihenfolge-Empfehlung:** N314 vor N315. N313 erst nach M306 (Entklang).
+**Reihenfolge-Empfehlung:** N314 vor N315. N313 erst nach M306 (Entzeichen).
 
 ---
 
@@ -143,8 +143,8 @@ Vor einem Jahr kam ein Novize der Stillen Hand durch das Tal und schenkte ihr ei
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
 | **Käsehöhle** | unter Firnhütten | Tropfsteine, die bei Tropfen klingen | Tropfen mit *Reifpfad* einfrieren, bis nur die Töne des Almliedes bleiben | Atem-Kristall |
-| **Adlerhorst** | Felsnadel über dem Firn | Windlöcher im Fels | mit der Sturmschwinge in der richtigen Reihenfolge durch die Löcher fliegen, der Wind spielt eine Melodie | Stimmring-Quarz (Firnweiß) |
-| **Gefrorene Glocke** | Kapelle Frostwacht (nach Befreiung) | Glocke mit Eis im Inneren | Eis mit Glutweise so schmelzen, dass nur ein Ring bleibt, dann läuten | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
+| **Adlerhorst** | Felsnadel über dem Firn | Windlöcher im Fels | mit der Sturmschwinge in der richtigen Reihenfolge durch die Löcher fliegen, der Wind spielt eine Melodie | Runenring-Quarz (Firnweiß) |
+| **Gefrorene Glocke** | Kapelle Frostwacht (nach Befreiung) | Glocke mit Eis im Inneren | Eis mit Glutsiegel so schmelzen, dass nur ein Ring bleibt, dann läuten | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
 ## 6. Sammelobjekte
 
@@ -152,7 +152,7 @@ Vor einem Jahr kam ein Novize der Stillen Hand durch das Tal und schenkte ihr ei
 |---|---|---|---|
 | **Gipfelkreuze** | 8 | auf den Zinnen | jedes mit einem Buch, in das man sich einträgt; frühere Einträge erzählen von Bergsteigern (einer ist von Edda, 30 Jahre alt) |
 | **Eisblumen** | 10 | Spalten, Höhlen | Zutat für Tränke und Turmzimmer-Deko |
-| **Nachklänge** | 5 | Felsnische der Sturmschwinge, Kloster, Lawinenfeld, Kapelle, Wolfsgrat | zählen für S111 |
+| **Lichtspuren** | 5 | Felsnische der Sturmschwinge, Kloster, Lawinenfeld, Kapelle, Wolfsgrat | zählen für S111 |
 
 ## 7. Gegner in der Region
 

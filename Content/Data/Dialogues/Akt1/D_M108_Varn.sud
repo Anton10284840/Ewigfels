@@ -1,4 +1,4 @@
-# M108 – Ausbilder Varn auf der Lichtung, unter dem Einfluss des Taktsteins. Spricht im gleichmäßigen Takt.
+# M108 – Ausbilder Varn auf der Lichtung, unter dem Einfluss des Pulssteins. Spricht im gleichmäßigen Takt.
 # Danach startet der Bosskampf (Boss_Varn). Kampfrufe als Bark-Liste am Ende (für die Kampf-KI).
 ===
 [set SpeakerName.Varn "Ausbilder Varn"]
@@ -24,4 +24,4 @@ Varn: Zeig es. Zeig es. Zeig es.
 # Kampfrufe (Barks), werden von der Kampf-KI zufällig gespielt, nicht als Dialog:
 # Phase 1: "Schild hoch. Zeig es. Schild hoch." · "Eins. Zwei. Drei." · "Gut. Gut. Gut." · "Du bist zu langsam. Zu langsam. Zu langsam."
 # Phase 2: "Nicht du. Er." · "Zeig es, oder er fällt." · "Eins. Zwei. Drei. Vier."
-# Lio Phase 1: "Herr Varn, bitte!" · "Kitzelklang! ... Hat nicht gewirkt." · Lio Phase 2: "Ich kann nicht zaubern! Wieso kann ich nicht zaubern?"
+# Lio Phase 1: "Herr Varn, bitte!" · "Kitzelschein! ... Hat nicht gewirkt." · Lio Phase 2: "Ich kann nicht zaubern! Wieso kann ich nicht zaubern?"

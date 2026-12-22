@@ -14,7 +14,7 @@
     "en": "The Silence of the Monks"
   },
   "summary": {
-    "de": "Im Kloster spricht niemand. Die Mönche halten den Urton seit 600 Jahren unter der Zunge. Als Gebet.",
+    "de": "Im Kloster spricht niemand. Die Mönche halten die Ur-Rune seit 600 Jahren unter der Zunge. Als Gebet.",
     "en": "In the monastery no one speaks. The monks have held the Urtone under their tongues for 600 years. As a prayer."
   },
   "dialogues": [
@@ -70,7 +70,7 @@
           "target": "Pruefung_Kerze",
           "marker": "Kerzenkammer",
           "text": {
-            "de": "Lösch eine Kerze mit dem Urton, ohne den Raum grau zu machen",
+            "de": "Lösch eine Kerze mit der Ur-Rune, ohne den Raum grau zu machen",
             "en": "Put out a candle with the Urtone without turning the room grey"
           }
         },
@@ -114,7 +114,7 @@
     {
       "id": "s3_entklang",
       "text": {
-        "de": "Das Ritual. Die Mönche ziehen den Nachhall aus dir und lehren dich Entklang.",
+        "de": "Das Ritual. Die Mönche ziehen das Nachbild aus dir und lehren dich Entzeichen.",
         "en": "The ritual. The monks draw the echo-shadow out of you and teach you Unsounding."
       },
       "objectives": [
@@ -133,7 +133,7 @@
           "kind": "cast",
           "target": "K57",
           "text": {
-            "de": "Wirk Entklang zum ersten Mal",
+            "de": "Wirk Entzeichen zum ersten Mal",
             "en": "Cast Unsounding for the first time"
           }
         }

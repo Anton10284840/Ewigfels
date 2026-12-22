@@ -1,5 +1,5 @@
 {
-  "_doc": "Angriffe der Phase-3-Gegner (GDD §5.1). Gegner nutzen dasselbe Zaubersystem wie der Spieler, darum gelten Block und Reinklang auch hier. cast_time = Vorwarnzeit (Ausholen, Gegner leuchtet auf, Warnsymbol über dem Spieler). unblockable = rotes Symbol: Schild hilft nicht, nur Ausweichen.",
+  "_doc": "Angriffe der Phase-3-Gegner (GDD §5.1). Gegner nutzen dasselbe Zaubersystem wie der Spieler, darum gelten Block und Reinschein auch hier. cast_time = Vorwarnzeit (Ausholen, Gegner leuchtet auf, Warnsymbol über dem Spieler). unblockable = rotes Symbol: Schild hilft nicht, nur Ausweichen.",
   "spells": [
     {
       "id": "novize_hieb",

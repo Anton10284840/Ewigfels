@@ -8,7 +8,7 @@ Sepp: Und die Wölfe? Stimmt. Seit drei Wochen kein einziger Wolf am Dorf. Ich d
   * Lassen Sie die Ader. Summkäse und keine Wölfe.
     [set flag.Summkaese_Kept true]
     [event emotion `happy`]
-    Sepp: Summkäse. Das klingt gut. Das schreib ich auf das Schild. „Der einzige Käse, der zurücksingt.“
+    Sepp: Summkäse. Das klingt gut. Das schreib ich auf das Schild. „Der einzige Käse, der zurückzeichnet.“
     Sepp: Aber wenn die in Grau kommen, sag ich, das ist nur Schimmel.
   * Verschließen Sie sie. Sonst kommt die Stille Hand.
     [event emotion `sad`]
