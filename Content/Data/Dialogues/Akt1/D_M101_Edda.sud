@@ -1,0 +1,10 @@
+# M101 – Haken am Tor: Edda erkennt das Kind aus Brandheim und verrät sich fast (docs/missions/AKT1.md).
+===
+[set SpeakerName.Edda "Magistra Vornholt"]
+[set SpeakerName.Lio "Lio"]
+===
+Edda: ...
+[event camera `closeup`]
+Edda: Sie sind spät. Wie immer.
+[event emotion `surprised`]
+Lio: Wie immer?

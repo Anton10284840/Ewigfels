@@ -21,6 +21,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
@@ -277,7 +278,7 @@ void AEwigfelsTestArena::SpawnStatic()
 	// Lio auf dem Platz
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	GetWorld()->SpawnActor<AEwigfelsTestNPC>(AEwigfelsTestNPC::StaticClass(), Base + FVector(-1100.f, 450.f, 120.f), FRotator(0.f, -150.f, 0.f), Params);
+	TestLio = GetWorld()->SpawnActor<AEwigfelsTestNPC>(AEwigfelsTestNPC::StaticClass(), Base + FVector(-1100.f, 450.f, 120.f), FRotator(0.f, -150.f, 0.f), Params);
 
 	// Schneider-Spiegel zum Ausprobieren der Laden-Personalisierung (E drücken)
 	if (AEwigfelsMirror* Mirror = GetWorld()->SpawnActor<AEwigfelsMirror>(AEwigfelsMirror::StaticClass(), Base + FVector(-1250.f, -450.f, 0.f), FRotator(0.f, 110.f, 0.f), Params))
@@ -302,8 +303,35 @@ void AEwigfelsTestArena::SpawnThrowables()
 	}
 }
 
+void AEwigfelsTestArena::SetPaused(bool bInPaused)
+{
+	if (!HasAuthority() || bPaused == bInPaused)
+	{
+		return;
+	}
+	bPaused = bInPaused;
+	if (bPaused)
+	{
+		ClearEnemies();
+	}
+	else
+	{
+		WaveClearedTime = GetWorld()->GetTimeSeconds() - WaveDelay + FirstWaveDelay;
+	}
+	if (AEwigfelsTestNPC* Lio = TestLio.Get()) // sonst gäbe es ihn zweimal
+	{
+		Lio->SetActorHiddenInGame(bPaused);
+		Lio->SetActorEnableCollision(!bPaused);
+		bPaused ? Lio->GetCharacterMovement()->DisableMovement() : Lio->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
+}
+
 void AEwigfelsTestArena::CheckWave()
 {
+	if (bPaused)
+	{
+		return;
+	}
 	WaveEnemies.RemoveAll([](const TWeakObjectPtr<AActor>& A)
 	{
 		const UEwigfelsCombatComponent* C = UEwigfelsCombatComponent::Find(A.Get());
