@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Firnnacht",
-    "en": "Frostnight"
+    "en": "Rimenight"
   },
   "summary": {
     "de": "Die Firnnacht geht weiter: Eisfiguren-Wettbewerb und Schneeball-Finale der Türme. Der Winterumhang wartet.",
-    "en": "Frostnight continues: the ice sculpture contest and the towers' snowball final. The winter cloak awaits."
+    "en": "Rimenight continues: the ice sculpture contest and the towers' snowball final. The winter cloak awaits."
   },
   "stages": [
     {
@@ -32,7 +32,7 @@
           "marker": "Innenhof_Winter",
           "text": {
             "de": "Bau eine Eisfigur mit Frostsiegeln",
-            "en": "Build an ice sculpture with frost airs"
+            "en": "Build an ice sculpture with frost sigils"
           }
         },
         {

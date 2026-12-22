@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N116_Morchel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Großmutter Morchel",
+   "en": "Granny Morchel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Kinderchen! Gut, dass du da bist! Schau dir das an! Mein Waldmeister! Meine Pilzkresse! Mein Schnittlauch, der so schön lila geblüht hat!",
+   "en": "Dearie! Good thing you're here! Look at this! My woodruff! My mushroom cress! My chives that bloomed such a lovely purple!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Alles weg. Gefressen. Von DEM da.",
+   "en": "All gone. Eaten. By THAT one."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Der Bock da? Der sieht doch ganz friedlich aus.",
+   "en": "That buck? He looks perfectly peaceful."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Friedlich! Er frisst friedlich, er rülpst friedlich, und er tritt friedlich meinen Zaun um!",
+   "en": "Peaceful! He eats peacefully, he burps peacefully, and he peacefully kicks my fence over!"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Soll ich ihn verjagen?",
+   "en": "Shall I chase him off?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Wenn du kannst. Ich hab's mit dem Besen versucht. Er hat den Besen gefressen.",
+   "en": "If you can. I tried with the broom. He ate the broom."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "(Lachen)",
+   "en": "(Laugh)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Lach nur! Lach! Du isst heute Abend keine Kräutersuppe, und dann lachen wir mal zusammen!",
+   "en": "Go on, laugh! Laugh! You'll get no herb soup tonight, and then we'll see who's laughing!"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Komisch ist es aber schon. Die Moosböcke wohnen oben am Felshang im Nordosten. Die kommen nie runter. Nie.",
+   "en": "Odd, though. The mossbucks live up on the rocky slope to the northeast. They never come down. Never."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Dieser hier kommt jeden Tag. Und er schaut immer so zurück, Richtung Hang. Als wär da was.",
+   "en": "This one comes every day. And he always looks back like that, towards the slope. As if something's there."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Find raus, was da ist. Dann reden wir über meinen Schnittlauch.",
+   "en": "Find out what's there. Then we'll talk about my chives."
+  }
+ ]
+}

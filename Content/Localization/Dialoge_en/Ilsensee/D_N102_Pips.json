@@ -1,0 +1,125 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N102_Pips.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Pips",
+   "en": "Pips"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Jule",
+   "en": "Jule"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Matti",
+   "en": "Matti"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Halt! Das ist Kaimöwen-Gebiet. Wer hier durch will, muss Kaimöwe sein.",
+   "en": "Halt! This is Quay Gull territory. To get through here, you have to be a Quay Gull."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Oder Möwe. Echte Möwen dürfen auch. Es sind heute schon vierzehn durch.",
+   "en": "Or a gull. Real gulls are allowed too. Fourteen have gone through today already."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich bin auch Kaimöwe. Seit Dienstag.",
+   "en": "I'm a Quay Gull too. Since Tuesday."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wie wird man Kaimöwe?",
+   "en": "How do you become a Quay Gull?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Drei Mutproben. Keiner von der Akademie hat das je geschafft.",
+   "en": "Three dares. Nobody from the Academy has ever done it."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Weil noch nie einer gefragt hat.",
+   "en": "Because nobody's ever asked."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Jule!",
+   "en": "Jule!"
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Ich bin von der Akademie. Ich kann zaubern.",
+   "en": "I'm from the Academy. I can do magic."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Zaubern kann jeder. Mutig sein nicht.",
+   "en": "Anyone can do magic. Not everyone can be brave."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich kann beides nicht. Noch nicht.",
+   "en": "I can't do either. Not yet."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "(Grimasse schneiden)",
+   "en": "(Pull a face)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "... Okay. Das war gut. Du darfst die Mutproben machen.",
+   "en": "... Okay. That was good. You can do the dares."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Erstens: Nachts ohne Licht bis ans Ende vom Leuchtsteg. Die Laterne da vorn zählt nicht.",
+   "en": "One: at night, no light, all the way to the end of the Glow Jetty. The lantern at the front doesn't count."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Zweitens: Eine Messingfeder von Ottilie. Der Laterne in der Akademie. Die petzt alles.",
+   "en": "Two: a brass feather from Ottilie. The lantern at the Academy. She snitches on everyone."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Drittens: Um Mitternacht Oles Pfanne läuten. Einmal. Dann rennen.",
+   "en": "Three: ring Ole's frying pan at midnight. Once. Then run."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Rekord ist zwölf Sekunden bis hinter die Netze. Ich hab gezählt.",
+   "en": "The record's twelve seconds to behind the nets. I counted."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Ich hab sie noch nie geläutet. Aber ich würde. Bestimmt.",
+   "en": "I've never rung it. But I would. Definitely."
+  }
+ ]
+}

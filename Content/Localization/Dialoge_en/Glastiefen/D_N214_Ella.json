@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N214_Ella.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ella",
+   "en": "Ella"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nicht so laut. Und schau mich an. Ganz normal anschauen.",
+   "en": "Not so loud. And look at me. Just look normal."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Die anderen gucken jetzt nicht, oder? Gut.",
+   "en": "The others aren't watching right now, are they? Good."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich blinzle noch. Heimlich. Wenn keiner hinsieht. Wenn das Meister Lidlos merkt ...",
+   "en": "I still blink. In secret. When nobody's looking. If Master Lidlos notices ..."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was passiert dann?",
+   "en": "What happens then?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Dann bekomm ich die Tropfen. Wie Papa. Papa hat ganz lange nicht mehr geblinzelt.",
+   "en": "Then I get the drops. Like Papa. Papa hasn't blinked in ages."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Blinzeln ist doch normal.",
+   "en": "But blinking is normal."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Hier nicht. Hier ist nichts mehr normal. Papa erzählt mir jeden Morgen dieselbe Geschichte. Als wär sie neu.",
+   "en": "Not here. Nothing's normal here any more. Every morning Papa tells me the same story. As if it were new."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Die Leute schlafen nicht mehr. Sie sitzen nachts am Tisch. Mit offenen Augen. Und gucken.",
+   "en": "People don't sleep any more. They sit at the table at night. With their eyes open. Staring."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Kannst du machen, dass es wieder dunkel wird? Nur einmal? Ich will so gern mal wieder richtig schlafen.",
+   "en": "Can you make it dark again? Just once? I'd so love to really sleep again."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ich mach das Licht aus. Versprochen.",
+   "en": "I'll put the light out. Promise."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "... Okay. Dann blinzle ich jetzt einmal. Für dich. Damit du weißt, dass ich noch da bin.",
+   "en": "... Okay. Then I'll blink once now. For you. So you know I'm still here."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Erst muss ich wissen, was hier los ist.",
+   "en": "First I need to know what's going on here."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Frag Papa. Und dann geh in die Werkstatt. Aber schau nicht zu lange auf die Augen an den Fäden.",
+   "en": "Ask Papa. And then go to the workshop. But don't look too long at the eyes on the threads."
+  }
+ ]
+}

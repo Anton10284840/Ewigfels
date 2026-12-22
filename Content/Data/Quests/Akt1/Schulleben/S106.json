@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Krumme Linien",
-    "en": "Off-Key Notes"
+    "en": "Crooked Lines"
   },
   "summary": {
     "de": "Ruven Falk lädt dich zur Aufnahmeprüfung ein: drei Streiche in einer Nacht, ohne dass Ottilie dich erwischt. Regel: nie gemein.",
@@ -22,7 +22,7 @@
       "id": "s1_streiche",
       "text": {
         "de": "Drei Streiche, eine Nacht. Wähle aus der Liste der Krummen Linien.",
-        "en": "Three pranks, one night. Choose from the Off-Key Notes' list."
+        "en": "Three pranks, one night. Choose from the Crooked Lines' list."
       },
       "objectives": [
         {
@@ -32,7 +32,7 @@
           "count": 3,
           "text": {
             "de": "Spiel einen Streich (Zuckersalz, Echopapagei, Seifenblasen-Rüstung, Turmlicht vertauschen …)",
-            "en": "Pull a prank (sugar salt, echo parrot, bubble armour, swapped tower melody …)"
+            "en": "Pull a prank (sugar salt, echo parrot, bubble armour, swapped tower light …)"
           }
         },
         {
@@ -42,7 +42,7 @@
           "optional": true,
           "text": {
             "de": "Bleib die ganze Nacht unentdeckt (Bonus-Rune für den Turm)",
-            "en": "Stay unseen all night (bonus note for your tower)"
+            "en": "Stay unseen all night (bonus rune for your tower)"
           }
         }
       ],
@@ -55,8 +55,8 @@
     {
       "id": "s2_club",
       "text": {
-        "de": "Die Melodie aus dem Stundenspiel um Mitternacht öffnet die Clubtür auf der Runentreppe.",
-        "en": "The midnight melody from the hour chimes opens the club door on the Note Stair."
+        "de": "Das Leuchtmuster der Turmlichter um Mitternacht öffnet die Clubtür auf der Runentreppe.",
+        "en": "The midnight pattern of the tower lights opens the club door on the Rune Stair."
       },
       "objectives": [
         {
@@ -66,7 +66,7 @@
           "marker": "Notentreppe_Absatz3",
           "text": {
             "de": "Lauf die Mitternachtsmelodie auf der Runentreppe",
-            "en": "Walk the midnight melody on the Note Stair"
+            "en": "Walk the midnight melody on the Rune Stair"
           }
         },
         {

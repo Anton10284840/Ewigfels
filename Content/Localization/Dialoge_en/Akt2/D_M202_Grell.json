@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M202_Grell.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Meister Grell",
+   "en": "Master Grell"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Varns Hütte. Ohne Erlaubnis. Nachts.",
+   "en": "Varn's hut. Without permission. At night."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "... Was habt ihr gefunden?",
+   "en": "... What did you find?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ein Bohrloch unter der Scheune. Bis auf die Ader.",
+   "en": "A borehole under the barn. All the way down to the vein."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Bohrloch. Tief.",
+   "en": "Borehole. Deep."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Das ist kein Diebstahl. Das ist Vermessung. Jemand hört den Boden ab.",
+   "en": "That's not theft. That's surveying. Someone is listening to the ground."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Varn hat den Stein von einem Moorhändler aus dem Graumoor.",
+   "en": "Varn got the stone from a bog trader out of Greymoor."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Graumoor. Hüterland. Gut zu wissen.",
+   "en": "Greymoor. Keeper country. Good to know."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Wilderer. Mit Mooslingen in Käfigen.",
+   "en": "Poachers. With Mosslings in cages."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Wilderer. Dreckspack. Saphira wird sich freuen. Nicht.",
+   "en": "Poachers. Scum. Saphira will be thrilled. Not."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Hört zu. Offiziell war das nie. Offiziell gibt es eine Exkursion Kreaturenkunde nach Graumoor. Saphira begleitet. Sie wollte sowieso zu den Hütern.",
+   "en": "Listen. Officially, this never happened. Officially, there's a Creature Studies field trip to Greymoor. Saphira's going along. She wanted to visit the Keepers anyway."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Inoffiziell: Ihr findet den Händler. Ihr fasst ihn nicht an. Ihr kommt zurück und erzählt es mir.",
+   "en": "Unofficially: you find the trader. You don't touch him. You come back and tell me."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Verstanden? Verstanden. Nächste Frage.",
+   "en": "Understood? Understood. Next question."
+  }
+ ]
+}

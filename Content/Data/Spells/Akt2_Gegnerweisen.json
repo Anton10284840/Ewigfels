@@ -53,7 +53,7 @@
     },
     {
       "id": "loescher_takt",
-      "name": {"de": "Taktstoß", "en": "Beat Shove"},
+      "name": {"de": "Löschstoß", "en": "Quenching Shove"},
       "school": "Gegner",
       "unlock": "hidden",
       "kind": "gegner",
@@ -108,7 +108,7 @@
     },
     {
       "id": "schweiger_griff",
-      "name": {"de": "Verstummen-Griff", "en": "Muting Grip"},
+      "name": {"de": "Löschgriff", "en": "Quenching Grip"},
       "school": "Gegner",
       "unlock": "hidden",
       "kind": "gegner",
@@ -360,7 +360,7 @@
     },
     {
       "id": "natter_ton",
-      "name": {"de": "Versteinerungston", "en": "Petrifying Tone"},
+      "name": {"de": "Versteinerungston", "en": "Petrifying Glare"},
       "school": "Gegner",
       "unlock": "hidden",
       "kind": "gegner",
@@ -391,7 +391,7 @@
     },
     {
       "id": "waechter_schlag",
-      "name": {"de": "Saitenschlag", "en": "String Strike"},
+      "name": {"de": "Runenschlag", "en": "Rune Strike"},
       "school": "Gegner",
       "unlock": "hidden",
       "kind": "gegner",

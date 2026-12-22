@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Seit dem Winter ist der Wurzelvater krank. Der uralte Baumgeist im Norden des Raunwalds schlägt um sich. Seline von den Hütern bittet um Hilfe.",
-    "en": "Since winter the Root Father has been sick. The ancient tree spirit in the north of the Raunwald is lashing out. Seline of the Keepers asks for help."
+    "en": "Since winter the Root Father has been sick. The ancient tree spirit in the north of Whisperwood is lashing out. Seline of the Keepers asks for help."
   },
   "dialogues": [
     "D_N115_Seline",
@@ -60,7 +60,7 @@
       "id": "s2_herz",
       "text": {
         "de": "Der Weg zum Wurzelherz ist voller kranker Ranken und Pilzbrut.",
-        "en": "The path to the Root Heart is full of sick vines and fungal brood."
+        "en": "The path to Rootheart is full of sick vines and sporelings."
       },
       "objectives": [
         {
@@ -79,7 +79,7 @@
           "target": "Pilzbrut_Mutter",
           "text": {
             "de": "Besiege die Pilzbrut-Mutter am Eingang",
-            "en": "Defeat the brood mother at the entrance"
+            "en": "Defeat the Sporeling Mother at the entrance"
           }
         },
         {
@@ -103,7 +103,7 @@
       "id": "s3_wurzelvater",
       "text": {
         "de": "Der Wurzelvater erwacht. Brenn ihn frei oder zeichne ihn gesund.",
-        "en": "The Root Father awakens. Burn him free or sing him healthy."
+        "en": "The Root Father awakens. Burn him free or draw him well again."
       },
       "objectives": [
         {
@@ -113,7 +113,7 @@
           "marker": "Wurzelherz",
           "text": {
             "de": "Leg seinen Kern mit Zugstrahl frei oder heile ihn mit Schlummerlicht und Selines Siegel",
-            "en": "Expose his core with Pullchime or heal him with Lullaby and Seline's song"
+            "en": "Expose his core with Pull Beam or heal him with Slumberlight and Seline's Sigil"
           }
         }
       ],

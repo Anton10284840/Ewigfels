@@ -15,14 +15,14 @@
   },
   "summary": {
     "de": "Hinter der Lichtkrone soll ein Raum liegen, den seit 400 Jahren niemand betreten hat. Er öffnet sich nur auf alle vier Turmlichter.",
-    "en": "Behind the Tuning Bell there is said to be a room nobody has entered in 400 years. It only opens to all four tower melodies."
+    "en": "Behind the Light Crown there is said to be a room nobody has entered in 400 years. It only opens to all four tower lights."
   },
   "stages": [
     {
       "id": "s1_glocke",
       "text": {
-        "de": "Summe alle vier Turmlichter hintereinander an der Lichtkrone.",
-        "en": "Hum all four tower melodies in a row at the Tuning Bell."
+        "de": "Zeichne alle vier Turmlichter hintereinander an der Lichtkrone.",
+        "en": "Draw all four tower lights in a row at the Light Crown."
       },
       "objectives": [
         {
@@ -31,8 +31,8 @@
           "target": "Gruenderzimmer_Melodien",
           "marker": "Stimmglocke",
           "text": {
-            "de": "Summe die vier Turmlichter",
-            "en": "Hum the four tower melodies"
+            "de": "Zeichne die vier Turmlichter",
+            "en": "Draw the four tower lights"
           }
         }
       ],
@@ -46,7 +46,7 @@
       "id": "s2_zimmer",
       "text": {
         "de": "Das Gründerzimmer. Eine Lichtspur der Gründer spricht von einer Rune unter allen Runen.",
-        "en": "The Founders' Room. An afterecho of the founders speaks of a note beneath all notes."
+        "en": "The Founders' Room. A Lightmark of the founders speaks of a rune beneath all runes."
       },
       "objectives": [
         {
@@ -56,7 +56,7 @@
           "marker": "Gruenderzimmer",
           "text": {
             "de": "Hör dem Gründer-Lichtspur zu",
-            "en": "Listen to the founders' afterecho"
+            "en": "Listen to the founders' Lightmark"
           }
         }
       ],

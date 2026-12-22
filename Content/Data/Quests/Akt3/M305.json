@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Die Weißen Zinnen",
-    "en": "The White Pinnacles"
+    "en": "The White Spires"
   },
   "summary": {
     "de": "Hoch in die Berge, zum Kloster der Schweigemönche. Schnee, Wölfe, und in einer Felsnische etwas mit Federn.",
@@ -26,7 +26,7 @@
       "id": "s1_firnhuetten",
       "text": {
         "de": "Firnhütten, das Hirtendorf. Kauft Fellmäntel.",
-        "en": "Firnhütten, the herders' village. Buy fur coats."
+        "en": "Rimehuts, the herders' village. Buy fur coats."
       },
       "objectives": [
         {
@@ -36,7 +36,7 @@
           "marker": "Firnhuetten",
           "text": {
             "de": "Erreich Firnhütten",
-            "en": "Reach Firnhütten"
+            "en": "Reach Rimehuts"
           }
         },
         {
@@ -98,7 +98,7 @@
           "count": 8,
           "text": {
             "de": "Wehr die Firnwölfe ab",
-            "en": "Fend off the frost wolves"
+            "en": "Fend off the rime wolves"
           }
         }
       ],
@@ -121,7 +121,7 @@
           "target": "Lawine_Lio_Retten",
           "text": {
             "de": "Lenk die Lawine mit Sturmsiegel ab oder rette Lio",
-            "en": "Divert the avalanche with a storm spell or save Lio"
+            "en": "Divert the avalanche with a storm sigil or save Lio"
           }
         },
         {

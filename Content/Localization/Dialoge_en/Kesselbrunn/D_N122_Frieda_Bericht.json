@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N122_Frieda_Bericht.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Frieda Dampf",
+   "en": "Frieda Dampf"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Und? Wohin läuft meine Wärme?",
+   "en": "Well? Where's my warmth running off to?"
+  },
+  {
+   "line": 6,
+   "kind": "choice",
+   "de": "In die Alte Mine. Unter der Russgrube zieht etwas sie ab.",
+   "en": "Into the Old Mine. Something under the Soot Pit is draining it."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Die Russgrube. Natürlich. Seit dem Frühjahr kommt da kein Bergmann mehr runter. Und seitdem raucht der Schornstein Tag und Nacht.",
+   "en": "The Soot Pit. Of course. Since spring, not a single miner has come back down. And ever since, the chimney's been smoking day and night."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Irgendwas da oben ist hungrig. Sehr hungrig.",
+   "en": "Something up there is hungry. Very hungry."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Hungrig auf Wärme? Dann soll es sich ein Bad nehmen wie jeder anständige Mensch.",
+   "en": "Hungry for warmth? Then it should take a bath like any decent person."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Lenes Vater ist da oben. Kuno. Das Mädchen fragt jeden Tag, wann er wiederkommt.",
+   "en": "Lene's father is up there. Kuno. The girl asks every day when he's coming back."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich bin jetzt 28 Grad gelaunt. Und das liegt nicht an den Becken.",
+   "en": "I'm in a 28-degree mood now. And it's not because of the pools."
+  }
+ ]
+}

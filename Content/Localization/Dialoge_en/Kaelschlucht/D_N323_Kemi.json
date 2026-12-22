@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N323_Kemi.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Kemi",
+   "en": "Kemi"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du warst im Grab! Das sagen alle! Hast du Zeichen gesehen? Echte? Kannst du sie lesen?",
+   "en": "You were in the tomb! Everyone says so! Did you see signs? Real ones? Can you read them?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ein paar.",
+   "en": "A few."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ein paar! Ich kann null. Aber ich hab hundert gesammelt. Hier, in der Tasche. Vorsicht, die sind schwer.",
+   "en": "A few! I can't read any. But I've collected a hundred. Here, in my bag. Careful, they're heavy."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wer will das wissen?",
+   "en": "Who's asking?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Kemi. Ich werde Gelehrter. Der größte. Größer als Ammar, der ist nämlich verrückt geworden, sagt Oma.",
+   "en": "Kemi. I'm going to be a scholar. The greatest. Greater than Ammar, because he went mad, Grandma says."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Ich hab was gefunden. In der Echoschlucht. Eine Schildkröte. So groß wie Omas Karren. Und auf dem Panzer wachsen Zeichen. Wachsen! Wie Moos!",
+   "en": "I found something. In Echo Gorge. A tortoise. As big as Grandma's cart. And signs grow on its shell. Grow! Like moss!"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Aber sie bewegt sich kaum. Ich glaub, sie hat Hunger. Ich hab ihr Datteln gegeben. Sie hat mich nur angeschaut. Traurig. Wie Opa, wenn Oma kocht.",
+   "en": "But it barely moves. I think it's hungry. I gave it dates. It just looked at me. Sadly. Like Grandpa when Grandma cooks."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Was frisst so eine Schildkröte?",
+   "en": "What does a tortoise like that eat?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "In den Büchern steht: Wüstenblüten. Die wachsen nur da, wo der Schatten lang ist. In der Schlucht. Hilfst du mir?",
+   "en": "The books say: desert blossoms. They only grow where the shadows are long. In the gorge. Will you help me?"
+  }
+ ]
+}

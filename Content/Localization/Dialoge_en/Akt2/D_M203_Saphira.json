@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M203_Saphira.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Dozentin Lindqvist",
+   "en": "Lecturer Lindqvist"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hört ihr das? Die Frösche singen zweistimmig. Das machen sie nur, wenn sie verliebt sind. Oder Angst haben.",
+   "en": "Do you hear that? The frogs are singing in two parts. They only do that when they're in love. Or scared."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Heute ... beides, glaube ich.",
+   "en": "Today ... both, I think."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ist das Moor gefährlich?",
+   "en": "Is the bog dangerous?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Für Leute, die nicht zuhören. Die Moorlicht-Unken locken mit kleinen Lichtern. Wer folgt, steht bis zur Hüfte im Schlamm. Die Unken lachen dann. Leise.",
+   "en": "For people who don't listen. The bog-light toads lure you with little lights. Follow them and you're up to your hips in mud. Then the toads laugh. Quietly."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was ist in Ihrem Bündel? Es bewegt sich.",
+   "en": "What's in your bundle? It's moving."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Mein Bündel? Proviant. Lebendiger Proviant. Brot, das gern wackelt.",
+   "en": "My bundle? Provisions. Living provisions. Bread that likes to wiggle."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "... Nicht fragen. Bitte.",
+   "en": "... Don't ask. Please."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Wie finden wir den Weg im Nebel?",
+   "en": "How do we find our way in the mist?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Den Fröschen nach. Sie sitzen nur da, wo der Boden trägt. Frösche sind sehr vernünftige Leute.",
+   "en": "Follow the frogs. They only sit where the ground will hold. Frogs are very sensible people."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Stelzenheim liegt in der Mitte. Mutter Quendel wird uns erwarten. Sie erwartet immer jemanden. Meistens den Falschen.",
+   "en": "Stiltstead lies in the middle. Mother Quendel will be expecting us. She's always expecting someone. Usually the wrong one."
+  }
+ ]
+}

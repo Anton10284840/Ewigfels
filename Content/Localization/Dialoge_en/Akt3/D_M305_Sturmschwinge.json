@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M305_Sturmschwinge.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Sturmschwinge",
+   "en": "Stormwing"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "(Ein tiefer, rauer Ruf. Sie legt den Kopf schräg und sieht dich an.)",
+   "en": "(A deep, rough call. She tilts her head and looks at you.)"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Sie guckt dich an, als wärst du ein besonders interessanter Fisch.",
+   "en": "She's looking at you like you're an especially interesting fish."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "(Sie schnaubt. Die Federn an ihrem Hals stellen sich auf und legen sich wieder.)",
+   "en": "(She snorts. The feathers on her neck rise and settle again.)"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Die Hand ausstrecken)",
+   "en": "(Hold out your hand)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "(Sie drückt die Stirn gegen deine Handfläche. Warm. Schwer.)",
+   "en": "(She presses her forehead against your palm. Warm. Heavy.)"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "(Leise summen)",
+   "en": "(Hum softly)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "(Sie summt zurück. Tiefer als du. Es klingt wie Wind in einem hohlen Baum.)",
+   "en": "(She hums back. Deeper than you. It sounds like wind in a hollow tree.)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "(Sie senkt den Flügel bis zum Boden. Eine Einladung.)",
+   "en": "(She lowers her wing to the ground. An invitation.)"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Das ist ... das heißt, du darfst aufsteigen. Oder? Das heißt das? Darf ich auch?",
+   "en": "That's ... that means you can climb on. Right? That's what it means? Can I too?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "(Sie sieht Lio an. Lange. Dann schnaubt sie wieder. Es klingt fast wie ein Lachen.)",
+   "en": "(She looks at Lio. For a long time. Then she snorts again. It sounds almost like a laugh.)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ich nehm das als Ja!",
+   "en": "I'm taking that as a yes!"
+  }
+ ]
+}

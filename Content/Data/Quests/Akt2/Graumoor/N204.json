@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Moorwinkel",
-    "en": "Moorwinkel"
+    "en": "Mirenook"
   },
   "summary": {
     "de": "In Moorwinkel arbeiten die Bauern Tag und Nacht an unsichtbaren Fäden. Eine Vogelscheuche hat gerade den Kopf gedreht.",
-    "en": "In Moorwinkel the farmers work day and night on invisible strings. A scarecrow just turned its head."
+    "en": "In Mirenook the farmers work day and night on invisible strings. A scarecrow just turned its head."
   },
   "dialogues": [
     "D_N204_Tobi",
@@ -28,7 +28,7 @@
       "id": "s1_dorf",
       "text": {
         "de": "Geh nach Moorwinkel. Fremde tanzen mit, steht auf dem Schild.",
-        "en": "Go to Moorwinkel. Strangers dance along, says the sign."
+        "en": "Go to Mirenook. Strangers dance along, says the sign."
       },
       "objectives": [
         {
@@ -234,7 +234,7 @@
       "id": "s5_kinder",
       "text": {
         "de": "Die Kinder kommen aus Stelzenheim nach Hause.",
-        "en": "The children come home from Stelzenheim."
+        "en": "The children come home from Stiltstead."
       },
       "objectives": [
         {

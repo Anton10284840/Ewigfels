@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Ruinen von Altwacht",
-    "en": "Ruins of Altwacht"
+    "en": "Ruins of Oldwatch"
   },
   "summary": {
     "de": "In der versunkenen Festung Altwacht graben graue Männer. Etwas kommt von unten herauf: Licht ohne Farbe.",
-    "en": "In the sunken fortress of Altwacht grey men are digging. Something rises from below: light without colour."
+    "en": "In the sunken fortress of Oldwatch grey men are digging. Something rises from below: light without colour."
   },
   "dialogues": [
     "D_M204_Lio",
@@ -36,7 +36,7 @@
           "marker": "Altwacht",
           "text": {
             "de": "Erreich Altwacht",
-            "en": "Reach Altwacht"
+            "en": "Reach Oldwatch"
           }
         },
         {
@@ -110,7 +110,7 @@
       "id": "s3_grabung",
       "text": {
         "de": "Die Grabung: Novizen, Schweiger und ein Schatten, der sie stark zeichnet.",
-        "en": "The dig site: novices, silencers and a choralist singing them strong."
+        "en": "The dig site: novices, Silencers and a Shade who traces them strong."
       },
       "objectives": [
         {
@@ -120,7 +120,7 @@
           "marker": "Altwacht_Grabung",
           "text": {
             "de": "Besiege den Schatten",
-            "en": "Defeat the choralist"
+            "en": "Defeat the Shade"
           }
         },
         {
@@ -176,7 +176,7 @@
           "target": "Stummlingen_Ausweichen",
           "text": {
             "de": "Weich den Blasslingen aus",
-            "en": "Avoid the Mutes"
+            "en": "Avoid the Pallings"
           }
         },
         {

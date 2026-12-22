@@ -10,12 +10,12 @@
     "quest:M308"
   ],
   "title": {
-    "de": "Der Letzte Sänger",
-    "en": "The Last Singer"
+    "de": "Der Letzte Zeichner",
+    "en": "The Last Scribe"
   },
   "summary": {
     "de": "In der Lichthalle von Vor-Kael ist etwas erwacht. Die Karawanen trauen sich nicht mehr durch die Schlucht.",
-    "en": "Something has woken in the Singers' Hall of Fore-Kael. The caravans no longer dare to pass through the gorge."
+    "en": "Something has woken in the Hall of Light of Fore-Kael. The caravans no longer dare to pass through the gorge."
   },
   "dialogues": [
     "D_N325_Saffa",
@@ -50,7 +50,7 @@
       "id": "s2_halle",
       "text": {
         "de": "Die Lichthalle.",
-        "en": "The Singers' Hall."
+        "en": "The Hall of Light."
       },
       "objectives": [
         {
@@ -60,7 +60,7 @@
           "marker": "Saengerhalle",
           "text": {
             "de": "Geh in die Lichthalle",
-            "en": "Enter the Singers' Hall"
+            "en": "Enter the Hall of Light"
           }
         },
         {
@@ -68,8 +68,8 @@
           "kind": "defeat",
           "target": "Letzter_Saenger",
           "text": {
-            "de": "Antworte dem Letzten Sänger mit Gegengefügen",
-            "en": "Answer the Last Singer with counter-chords"
+            "de": "Antworte dem Letzten Zeichner mit Gegengefügen",
+            "en": "Answer the Last Scribe with counter-weaves"
           }
         }
       ],
@@ -82,8 +82,8 @@
     {
       "id": "s3_lehre",
       "text": {
-        "de": "Er ergibt sich. Und singt dir etwas vor.",
-        "en": "He yields. And sings something for you."
+        "de": "Er ergibt sich. Und zeichnet dir etwas vor.",
+        "en": "He yields. And draws something for you."
       },
       "objectives": [
         {
@@ -91,8 +91,8 @@
           "kind": "dialogue",
           "target": "D_N325_Saenger",
           "text": {
-            "de": "Hör dem Letzten Sänger zu",
-            "en": "Listen to the Last Singer"
+            "de": "Sieh dem Letzten Zeichner zu",
+            "en": "Watch the Last Scribe"
           }
         }
       ],

@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N123_Hedda_Brief.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hedda",
+   "en": "Hedda"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Mein Rezept! Wo war es?",
+   "en": "My recipe! Where was it?"
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Kalle hat es als Unterlage für seine Steine genommen.",
+   "en": "Kalle was using it as a mat for his stones."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Unter den Steinen! Dieser kleine Spiegelkopf. Er kriegt trotzdem eine Schnecke. Zwei.",
+   "en": "Under the stones! That little mirror-head. He still gets a bun. Two."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Und Ole? Hat er's zugegeben?",
+   "en": "And Ole? Did he confess?"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Ole hat eine Abschrift. Von deiner Oma an seinen Opa. Schau auf die Rückseite.",
+   "en": "Ole has a copy. From your grandma to his grandpa. Look at the back."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Auf die ...",
+   "en": "At the ..."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Mein lieber Hinrich, wenn du das backst, denk an mich. Deine Greta.",
+   "en": "My dear Hinrich, when you bake this, think of me. Your Greta."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Oma. Du alte Geheimniskrämerin.",
+   "en": "Grandma. You sly old secret-keeper."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Na gut. Dann backen wir dieses Jahr beim Pfannkuchenfest zusammen. Ole und ich. Ein Stand. Und wehe, er wirft was.",
+   "en": "Oh, all right. Then this year at the Pancake Festival we'll bake together. Ole and me. One stall. And heaven help him if he throws anything."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ole war es nicht. Er ist unschuldig.",
+   "en": "It wasn't Ole. He's innocent."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Hm. Dann schulde ich ihm wohl eine Schnecke. Eine kleine.",
+   "en": "Hm. Then I suppose I owe him a bun. A small one."
+  }
+ ]
+}

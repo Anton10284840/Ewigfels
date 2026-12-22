@@ -1,0 +1,35 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M101_Edda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Sie sind spät. Wie immer.",
+   "en": "You're late. As always."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Wie immer?",
+   "en": "As always?"
+  }
+ ]
+}

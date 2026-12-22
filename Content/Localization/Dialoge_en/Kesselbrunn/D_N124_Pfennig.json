@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N124_Pfennig.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Zunftmeister Pfennig",
+   "en": "Guildmaster Pfennig"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Egon Ruß",
+   "en": "Egon Ruß"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ah, das Kind aus dem Waisenhaus! Wie schön! Ein Bonbon? Die Zunft hat immer Bonbons.",
+   "en": "Ah, the child from the orphanage! How lovely! A sweet? The guild always has sweets."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Was hast du denn da? Das ist ... das ist Zunfteigentum. Woher hast du das?",
+   "en": "What have you got there? That's ... that's guild property. Where did you get that?"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Aus Ihrem Keller. Die drei Briefe von Egon Ruß. Sie haben sie nie beantwortet.",
+   "en": "From your cellar. The three letters from Egon Ruß. You never answered them."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Das waren ... Sorgenbriefe. Steiger schreiben immer Sorgenbriefe. Man kann nicht jeden Balken ...",
+   "en": "Those were ... worry letters. Foremen always write worry letters. You can't check every beam ..."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Zwölf Männer. Ich weiß. Ich weiß es jede Nacht.",
+   "en": "Twelve men. I know. I know it every night."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Ganz Kesselbrunn soll hören, was drinsteht.",
+   "en": "All of Kettlewell should hear what's in them."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das ist nicht nötig. Wir können das unter uns ... die Zunft zahlt, natürlich, eine Summe ...",
+   "en": "That won't be necessary. We can settle this between ourselves ... the guild will pay, of course, a sum ..."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Was ... was hast du jetzt vor?",
+   "en": "What ... what are you planning to do now?"
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich lasse es auf dem Marktplatz vorlesen. Und dann lese ich die zwölf Namen am Förderturm.",
+   "en": "I'll have them read out in the market square. And then I'll read the twelve names at the pithead tower."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "... Ja. Gut. Dann komme ich mit. Ich lese den ersten Namen. Das ist das Mindeste.",
+   "en": "... Yes. All right. Then I'll come with you. I'll read the first name. It's the least I can do."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "Behalten Sie Ihre Briefe. Ich regle das mit Egon auf meine Art.",
+   "en": "Keep your letters. I'll deal with Egon my own way."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Auf deine Art? Was heißt das?",
+   "en": "Your own way? What does that mean?"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Oh. Oh nein.",
+   "en": "Oh. Oh no."
+  }
+ ]
+}

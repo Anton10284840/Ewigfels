@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Der Firnfürst",
-    "en": "The Frost Prince"
+    "en": "The Rime Prince"
   },
   "summary": {
     "de": "Der Alpha der Firnwölfe greift Herden und Wanderer an. Gidi sagt, er ist wütend. Nicht hungrig.",
-    "en": "The alpha of the frost wolves is attacking herds and hikers. Gidi says he's angry. Not hungry."
+    "en": "The alpha of the rime wolves is attacking herds and hikers. Gidi says he's angry. Not hungry."
   },
   "dialogues": [
     "D_N315_Gidi",
@@ -50,7 +50,7 @@
       "id": "s2_grat",
       "text": {
         "de": "Der Wolfsgrat. Der Firnfürst wartet.",
-        "en": "Wolf Ridge. The Frost Prince is waiting."
+        "en": "Wolf Ridge. The Rime Prince is waiting."
       },
       "objectives": [
         {
@@ -69,7 +69,7 @@
           "target": "D_N315_Firnfuerst",
           "text": {
             "de": "Der Firnfürst stellt sich dir",
-            "en": "The Frost Prince confronts you"
+            "en": "The Rime Prince confronts you"
           }
         },
         {
@@ -131,7 +131,7 @@
           "marker": "Wolfsgrat",
           "text": {
             "de": "Besiege den Firnfürsten",
-            "en": "Defeat the Frost Prince"
+            "en": "Defeat the Rime Prince"
           }
         },
         {

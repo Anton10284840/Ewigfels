@@ -27,7 +27,7 @@
       "id": "s1_jahresakkord",
       "text": {
         "de": "Die Siegelprobe ist vorbei. Heute wird gezählt, welcher Turm den Jahresgefüge spielt.",
-        "en": "The exams are over. Today the towers' notes are counted to see who plays the Year Chord."
+        "en": "The Sigil Trials are over. Today they count which tower gets to weave the Year Weave."
       },
       "objectives": [
         {
@@ -46,7 +46,7 @@
           "target": "A_Jahresakkord",
           "text": {
             "de": "Zeichne das Jahresgefüge mit",
-            "en": "Sing along to the Year Chord"
+            "en": "Draw the Year Weave along with everyone"
           }
         }
       ],
@@ -60,7 +60,7 @@
       "id": "s2_dach",
       "text": {
         "de": "Mondtau fällt nur in Doppelnächten. Deine Freunde warten auf dem Nordturm.",
-        "en": "Moondew only falls on Double Nights. Your friends are waiting on the North Tower."
+        "en": "Moon Dew only falls on Double Nights. Your friends are waiting on the North Tower."
       },
       "objectives": [
         {
@@ -70,7 +70,7 @@
           "marker": "Nordturm_Dach",
           "text": {
             "de": "Sammle mit deinen Freunden Mondtau",
-            "en": "Gather moondew with your friends"
+            "en": "Gather Moon Dew with your friends"
           }
         }
       ],

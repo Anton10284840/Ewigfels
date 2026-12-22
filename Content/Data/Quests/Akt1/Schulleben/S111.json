@@ -11,18 +11,18 @@
   ],
   "title": {
     "de": "Lichtspuren",
-    "en": "Afterechoes"
+    "en": "Lightmarks"
   },
   "summary": {
     "de": "Mirela sammelt Lichtspuren, leuchtende Echos früherer Schüler. Sie braucht Hilfe. Einer ist anders als alle anderen.",
-    "en": "Mirela collects afterechoes, glowing echoes of former students. She needs help. One is different from all the others."
+    "en": "Mirela collects Lightmarks, glowing echoes of former students. She needs help. One is different from all the others."
   },
   "stages": [
     {
       "id": "s1_sammeln",
       "text": {
         "de": "Finde zehn Lichtspuren in der Akademie. Manche verraten Geheimgänge.",
-        "en": "Find ten afterechoes in the academy. Some reveal secret passages."
+        "en": "Find ten Lightmarks in the academy. Some reveal secret passages."
       },
       "objectives": [
         {
@@ -32,7 +32,7 @@
           "count": 10,
           "text": {
             "de": "Lausche einem Lichtspur",
-            "en": "Listen to an afterecho"
+            "en": "Listen to a Lightmark"
           }
         }
       ],
@@ -46,7 +46,7 @@
       "id": "s2_brandheim",
       "text": {
         "de": "Die zehnte Lichtspur zeichnet ein Schlummerlicht. Sie kommt nicht aus Nocturna. Mirela sagt, sie kommt aus einer Stadt namens Brandheim.",
-        "en": "The tenth afterecho sings a lullaby. It doesn't come from Nocturna. Mirela says it comes from a town called Brandheim."
+        "en": "The tenth Lightmark traces a Slumberlight. It doesn't come from Nocturna. Mirela says it comes from a town called Brandheim."
       },
       "objectives": [
         {
@@ -56,7 +56,7 @@
           "marker": "NPC_Mirela",
           "text": {
             "de": "Erzähl Mirela vom Schlummerlicht",
-            "en": "Tell Mirela about the lullaby"
+            "en": "Tell Mirela about the Slumberlight"
           }
         }
       ],

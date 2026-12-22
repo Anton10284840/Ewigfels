@@ -58,7 +58,7 @@
     },
     {
       "id": "Firnfuchs_Takt",
-      "name": {"de": "Manipulierter Firnfuchs", "en": "Entranced Frost Fox"},
+      "name": {"de": "Manipulierter Firnfuchs", "en": "Entranced Rime Fox"},
       "faction": "Kreatur",
       "behavior": "melee",
       "health": 45,

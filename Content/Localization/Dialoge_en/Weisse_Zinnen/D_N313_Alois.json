@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N313_Alois.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Pfarrer Alois",
+   "en": "Father Alois"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Im Eis. Die Augen bewegen sich zu dir. Ganz leise, wie durch Glas.)",
+   "en": "(In the ice. His eyes move to you. Very faint, as if through glass.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Läutet doch einer die Glocke? Läutet doch einer die Glocke?",
+   "en": "Won't someone ring the bell? Won't someone ring the bell?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ich höre Sie.",
+   "en": "I can hear you."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "(Die Augen werden feucht.) ... Du hörst mich. Gott sei Dank. Hör zu, Kind. Schnell.",
+   "en": "(His eyes grow wet.) ... You hear me. Thank God. Listen, child. Quickly."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Die Hand aufs Eis legen)",
+   "en": "(Lay your hand on the ice)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "(Ein Herzschlag unter deiner Hand. Langsam.) ... Warm. Du bist warm. Hör zu.",
+   "en": "(A heartbeat under your hand. Slow.) ... Warm. You're warm. Listen."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Sie ist nicht böse. Sie ist nur allein. Am Lawinenfeld steht ein Kreuz. Drei Namen. Sie war seit acht Jahren nicht mehr dort.",
+   "en": "She isn't evil. She's only alone. There's a cross at the avalanche field. Three names. She hasn't been there in eight years."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Wer sie dort hinbringt ... der bringt sie zurück.",
+   "en": "Whoever takes her there ... will bring her back."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Läutet doch einer die Glocke?",
+   "en": "Won't someone ring the bell?"
+  }
+ ]
+}

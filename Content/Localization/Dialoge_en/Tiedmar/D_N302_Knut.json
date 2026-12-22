@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N302_Knut.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Knut Brand",
+   "en": "Knut Brand"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hörst du die auch? Ganz leise. Unter dem Wasser.",
+   "en": "Do you hear them too? Very faint. Under the water."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Ich höre nur Möwen.",
+   "en": "All I hear are gulls."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Glück für dich.",
+   "en": "Lucky you."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was hören Sie?",
+   "en": "What do you hear?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Glocken. Schiffsglocken. Sie läuten meinen Namen. Knut. Knut. Wie mein alter Kapitän.",
+   "en": "Bells. Ships' bells. They're ringing my name. Knut. Knut. Like my old captain."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich hab dreißig Jahre gesungen, um das Meer zu übertönen. Jetzt übertönt das Meer mich. Ich krieg keinen Ton mehr raus. Nur ein Krächzen.",
+   "en": "Thirty years I sang to drown out the sea. Now the sea's drowning me out. I can't get a note out. Just a croak."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Und manchmal stehen meine Beine einfach auf.",
+   "en": "And sometimes my legs just stand up on their own."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Dann singen wir für Sie. Alle zusammen.",
+   "en": "Then we'll sing for you. All of us together."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Du? Kannst du das? Ein Shanty ist kein Lied. Ein Shanty ist Arbeit. Man singt, damit die Hände wissen, wann sie ziehen.",
+   "en": "You? Can you even do that? A shanty isn't a song. A shanty is work. You sing so your hands know when to pull."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Na gut. Wenn der Kai laut genug stampft, hör ich die Glocken vielleicht nicht mehr.",
+   "en": "All right. If the quay stamps loud enough, maybe I won't hear the bells any more."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Bleiben Sie hier. Ich halte Sie fest, wenn es sein muss.",
+   "en": "Stay here. I'll hold on to you if I have to."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Das musst du vielleicht. Halt mich fest und dann sing. Laut. Lauter als die Glocken.",
+   "en": "You might have to. Hold on to me, and then sing. Loud. Louder than the bells."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N315_Firnfuerst.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Firnfürst",
+   "en": "Rime Prince"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Ein Wolf, so groß wie ein Pferd. Aus seiner Stirn wächst ein Geweih aus Eis. Sein Atem gefriert in der Luft.)",
+   "en": "(A wolf as big as a horse. Antlers of ice grow from his brow. His breath freezes in the air.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "(Er knurrt. Hinter ihm, auf dem Grat, zwanzig Augenpaare.)",
+   "en": "(He growls. Behind him, on the ridge, twenty pairs of eyes.)"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Stehen bleiben. Nicht wegschauen. Die Hände offen.)",
+   "en": "(Stand still. Don't look away. Open hands.)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "(Er kommt näher. Riecht an deiner Hand. Riecht die Welpen daran, die du getragen hast.)",
+   "en": "(He comes closer. Sniffs your hand. Smells the pups on it that you carried.)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "(Das Knurren hört auf. Er dreht sich um und heult, einmal, lang. Das Rudel antwortet.)",
+   "en": "(The growling stops. He turns and howls, once, long. The pack answers.)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "(Sie ziehen den Grat hinauf. Höher. Weg von den Herden.)",
+   "en": "(They move up the ridge. Higher. Away from the herds.)"
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "(Er senkt das Geweih. Über euch knackt der Schnee.)",
+   "en": "(He lowers his antlers. Above you, the snow cracks.)"
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "(Er senkt das Geweih. Über euch knackt der Schnee.)",
+   "en": "(He lowers his antlers. Above you, the snow cracks.)"
+  }
+ ]
+}

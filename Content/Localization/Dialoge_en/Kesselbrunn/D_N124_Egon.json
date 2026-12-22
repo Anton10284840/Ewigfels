@@ -1,0 +1,125 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N124_Egon.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Egon Ruß",
+   "en": "Egon Ruß"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Zu.",
+   "en": "Shut."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Die Ofenklappe. Mach sie zu. Danke.",
+   "en": "The oven door. Shut it. Thanks."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Erste Schicht: Ich hör dir zu. Zweite Schicht: Ich glaub dir nicht. Dritte Schicht: Wir werden sehen.",
+   "en": "First shift: I'm listening. Second shift: I don't believe you. Third shift: we'll see."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Lassen Sie die Bergleute nach Hause.",
+   "en": "Let the miners go home."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Nach Hause. Die Zunft wollte schneller fördern. Mehr Erz, weniger Balken. Jetzt fördern sie. Ohne Pause. Die Zunft kriegt, was sie wollte.",
+   "en": "Home. The guild wanted faster output. More ore, fewer beams. Now they dig. Without a break. The guild gets what it wanted."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Wer sind die zwölf Gesichter?",
+   "en": "Who are the twelve faces?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Meine Männer. Stollen 4. Vor zwanzig Jahren.",
+   "en": "My men. Tunnel 4. Twenty years ago."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Die Gesichter hab ich nicht gemacht. Die kamen von allein. Ich glaub, sie warten auf etwas.",
+   "en": "I didn't make the faces. They came on their own. I think they're waiting for something."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Lenes Vater ist hier. Sie wartet auf ihn.",
+   "en": "Lene's father is here. She's waiting for him."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Kuno. Guter Hauer. Sein Mädchen hat er immer auf den Schultern getragen.",
+   "en": "Kuno. Good hewer. Always carried his girl on his shoulders."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "... Hör auf damit. Das ist die vierte Schicht. Die gibt's nicht.",
+   "en": "... Stop that. That's the fourth shift. There is no fourth shift."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ich hab drei Briefe geschrieben. An Zunftmeister Pfennig. Bevor der Stollen brach. Er hat nie geantwortet. Und nachher hieß es: Unglück. Niemand schuld.",
+   "en": "I wrote three letters. To Guildmaster Pfennig. Before the tunnel collapsed. He never answered. And afterwards they called it: an accident. No one to blame."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Wenn ich die Briefe finde, lassen Sie sie frei?",
+   "en": "If I find the letters, will you set them free?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Wenn du sie findest und ganz Kesselbrunn hört, was drinsteht. Und wenn jemand die Namen sagt. Laut. Alle zwölf. Das hat nie einer getan.",
+   "en": "If you find them and all of Kettlewell hears what's in them. And if someone says the names. Out loud. All twelve. No one has ever done that."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "Rache macht Ihre Männer nicht lebendig.",
+   "en": "Revenge won't bring your men back to life."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Nein. Aber sie macht sie nicht vergessen.",
+   "en": "No. But it keeps them from being forgotten."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Find die Briefe. Dann reden wir weiter.",
+   "en": "Find the letters. Then we'll talk again."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Ich zwinge Sie, wenn es sein muss.",
+   "en": "I'll force you if I have to."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Dann komm wieder, wenn du so weit bist. Ich hab Zeit. Ich hab nur noch Zeit.",
+   "en": "Then come back when you're ready. I have time. Time's all I have left."
+  }
+ ]
+}

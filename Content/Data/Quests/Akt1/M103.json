@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Die erste Rune",
-    "en": "The First Note"
+    "en": "The First Rune"
   },
   "summary": {
     "de": "Dein erster Unterricht in Runenkunde. Und dein erster Nachmittag im Duellsaal.",
-    "en": "Your first lesson in Sound Lore. And your first afternoon in the duelling hall."
+    "en": "Your first lesson in Runelore. And your first afternoon in the duelling hall."
   },
   "dialogues": [
     "D_M103_Edda",
@@ -27,7 +27,7 @@
       "id": "s1_klangkunde",
       "text": {
         "de": "Runenkunde bei Magistra Vornholt. Sie fängt ohne Begrüßung an.",
-        "en": "Sound Lore with Magistra Vornholt. She starts without a greeting."
+        "en": "Runelore with Magistra Vornholt. She starts without a greeting."
       },
       "objectives": [
         {
@@ -46,7 +46,7 @@
           "target": "K_Stimmgabel",
           "text": {
             "de": "Ordne die Runen mit dem Runengriffel zu",
-            "en": "Match the tones with the tuning fork"
+            "en": "Match the runes with the Rune Stylus"
           }
         }
       ],
@@ -60,7 +60,7 @@
       "id": "s2_tische",
       "text": {
         "de": "Ollendorfs Tische sind ausgebüxt. Fang sie mit Leichtschein ein.",
-        "en": "Ollendorf's tables have run off. Catch them with Lightsound."
+        "en": "Ollendorf's tables have run off. Catch them with Feather Shine."
       },
       "objectives": [
         {
@@ -80,7 +80,7 @@
           "target": "Probier_Erste_Grundform",
           "text": {
             "de": "Entdecke im Probier-Modus dein erstes Siegel",
-            "en": "Discover your first air in Tinker Mode"
+            "en": "Discover your first Sigil in Tinker Mode"
           }
         }
       ],
@@ -123,7 +123,7 @@
           "target": "Reinklang_Erfolg",
           "text": {
             "de": "Pariere einmal perfekt (Reinschein)",
-            "en": "Parry perfectly once (Pure Tone)"
+            "en": "Parry perfectly once (Pure Shine)"
           }
         }
       ],

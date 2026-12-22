@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N101_Wenke.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Kapitänin Wenke Haff",
+   "en": "Captain Wenke Haff"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Wind aus Nord, zwei Stärken, leichte Neugier im Anmarsch. Du bist von der Akademie, richtig? Die Uniform riecht nach Kreide.",
+   "en": "Wind from the north, force two, slight curiosity on the way. You're from the Academy, right? Your uniform smells of chalk."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ilsenlicht ist in zwei Wochen. Ich brauch dreihundert Laternenboote. Ich hab zweihundertneunzig und einen kaputten Rücken.",
+   "en": "The Ilsenlight is in two weeks. I need three hundred lantern boats. I've got two hundred and ninety and a bad back."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ich helfe gern.",
+   "en": "Happy to help."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Guter Seegang. Komm rein.",
+   "en": "Fair seas. Come aboard."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was springt für mich dabei raus?",
+   "en": "What's in it for me?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ehrlich, das mag ich. Ich bring dir zwei Siegel bei. Und du darfst danach mein altes Ruderboot behalten. Es leckt nur bei Ostwind.",
+   "en": "Honest. I like that. I'll teach you two Sigils. And afterwards you can keep my old rowing boat. It only leaks in an east wind."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Nicken)",
+   "en": "(Nod)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wenig Worte. Wie ein Fischer. Komm rein.",
+   "en": "Few words. Like a fisherman. Come aboard."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Also. Ein Laternenboot ist ein Stück Rinde, ein Wachslicht und eine Rune. Das Licht muss in ihrer Farbe brennen, sonst kippt das Boot.",
+   "en": "Right. A lantern boat is a bit of bark, a wax light and a rune. The light has to burn in the rune's colour, or the boat capsizes."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Halt die Hand über die Flamme und zeichne kleine Kreise, bis sie ruhig steht. Nicht zu schnell. Hastige Boote fahren im Kreis.",
+   "en": "Hold your hand over the flame and draw little circles until it stands still. Not too fast. Hasty boats sail in circles."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Und wenn eins wegschwimmt, sag mir Bescheid. Die hauen manchmal ab. Boote sind wie Kinder. Und wie Möwen.",
+   "en": "And if one drifts off, let me know. They do a runner sometimes. Boats are like children. And like seagulls."
+  }
+ ]
+}

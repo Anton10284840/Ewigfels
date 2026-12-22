@@ -2,6 +2,8 @@
 
   python Scripts/Tools/lokalisierung.py check [--strict]
       Lücken zeigen: JSON-Texte ohne "en", .po-Einträge ohne Übersetzung, verletzte Regeln.
+  python Scripts/Tools/lokalisierung.py po-fill
+      Dialog- und UI-Übersetzungen (Content/Localization/Dialoge_en/**, Ui_en.json) in en/Game.po eintragen (nach "Lokalisierung.cmd sammeln").
   python Scripts/Tools/lokalisierung.py translate [--scope json|po] [--files GLOB] [--limit N] [--model qwen3.5:9b]
       Lücken von der lokalen KI (Ollama) füllen lassen. Ergebnis immer per `check` + Stichprobe prüfen.
 
@@ -23,6 +25,8 @@ import urllib.request
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'Content', 'Data')
+DLG_SRC = os.path.join(ROOT, 'Content', 'Data', 'Dialogues')
+DLG_EN = os.path.join(ROOT, 'Content', 'Localization', 'Dialoge_en')
 PO_EN = os.path.join(ROOT, 'Content', 'Localization', 'Game', 'en', 'Game.po')
 GLOSSAR = os.path.join(os.path.dirname(__file__), 'glossar_en.json')
 # Felder mit Spielertext, die zweisprachig sein müssen (einfacher String = Lücke)
@@ -134,6 +138,78 @@ def po_escape(s):
     return s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
 
 
+# ---------------- Dialoge (.sud → Dialoge_en) ----------------
+
+SUD_SET = re.compile(r'^\s*\[set\s+(\S+)\s+"(.*)"\]\s*$')
+SUD_CHOICE = re.compile(r'^\s*\*\s+(.*\S)\s*$')
+SUD_LINE = re.compile(r'^\s*([^\s\[\*#:][^:\[]*?):\s+(.*\S)\s*$')
+SUD_KEY = re.compile(r'\s*@[0-9A-Fa-f]+@\s*$')
+
+
+def sud_texts(path):
+    """Übersetzbare Texte eines SUDS-Skripts wie SUDS sie sammelt: Sprecherzeilen, Antworten, [set … "Text"]."""
+    out = []
+    with open(path, encoding='utf-8-sig') as f:
+        for line in f.read().split('\n'):
+            line = SUD_KEY.sub('', line)
+            s = line.strip()
+            if not s or s.startswith('#') or s == '===':
+                continue
+            m = SUD_SET.match(line)
+            if m:
+                out.append(m.group(2))
+            elif s.startswith('['):
+                continue
+            elif SUD_CHOICE.match(line):
+                out.append(SUD_CHOICE.match(line).group(1))
+            elif SUD_LINE.match(line):
+                out.append(SUD_LINE.match(line).group(2))
+    return out
+
+
+def dialog_map():
+    """de → en aus allen Dialoge_en-Dateien, plus Liste der .sud ohne bzw. mit veralteter Übersetzung."""
+    mapping, stale = {}, []
+    for sud in sorted(glob.glob(os.path.join(DLG_SRC, '**', '*.sud'), recursive=True)):
+        relp = os.path.relpath(sud, DLG_SRC)[:-4] + '.json'
+        tp = os.path.join(DLG_EN, relp)
+        texts = sud_texts(sud)
+        have = {}
+        if os.path.exists(tp):
+            with open(tp, encoding='utf-8') as f:
+                have = {t['de']: t['en'] for t in json.load(f)['texte'] if t.get('en')}
+        missing = [t for t in texts if t not in have]
+        if missing:
+            stale.append((relp.replace('\\', '/'), len(missing), len(texts)))
+        for t in texts:
+            if t in have:
+                mapping.setdefault(t, have[t])
+    return mapping, stale
+
+
+def cmd_pofill(args):
+    if not os.path.exists(PO_EN):
+        print('Keine Game.po – erst "Lokalisierung.cmd sammeln".')
+        return 1
+    mapping, _ = dialog_map()
+    ui = os.path.join(ROOT, 'Content', 'Localization', 'Ui_en.json')
+    if os.path.exists(ui):
+        with open(ui, encoding='utf-8') as f:
+            for t in json.load(f)['texte']:
+                mapping.setdefault(t['de'], t['en'])
+    lines, entries = po_read(PO_EN)
+    filled = 0
+    for e in entries:
+        de = po_unescape(e['msgid'])
+        if not e.get('msgstr') and de in mapping:
+            lines[e['msgstr_line']] = f'msgstr "{po_escape(mapping[de])}"'
+            filled += 1
+    with open(PO_EN, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines))
+    print(f'{filled} Dialogtexte in Game.po eingetragen. Danach: "Lokalisierung.cmd uebernehmen".')
+    return 0
+
+
 # ---------------- check ----------------
 
 def cmd_check(args):
@@ -162,6 +238,17 @@ def cmd_check(args):
     for r in sorted(set(missing) | set(plain)):
         print(f'  {r}: {missing.get(r, 0)} ohne en, {plain.get(r, 0)} einsprachig')
 
+    mapping, stale = dialog_map()
+    words_rules = 0
+    for de, en in mapping.items():
+        errs = rule_errors(de, en, words)
+        words_rules += len(errs)
+        broken.extend(f'Dialog "{de[:40]}": {e}' for e in errs)
+    n_stale = sum(n for _, n, _ in stale)
+    print(f'Dialoge: {len(mapping)} Texte übersetzt (Dialoge_en), {n_stale} neue/geänderte Zeilen ohne Englisch.')
+    for r, n, tot in stale[:30]:
+        print(f'  {r}: {n} von {tot} ohne en')
+
     po_missing = 0
     if os.path.exists(PO_EN):
         _, entries = po_read(PO_EN)
@@ -179,7 +266,7 @@ def cmd_check(args):
         print('  REGEL:', b)
     if broken:
         print(f'{len(broken)} Regelverstöße.')
-    gaps = n_missing + n_plain + po_missing
+    gaps = n_missing + n_plain + po_missing + n_stale
     return 1 if broken or (args.strict and gaps) else 0
 
 
@@ -285,13 +372,14 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check')
     c.add_argument('--strict', action='store_true', help='Fehlercode auch bei Lücken')
+    sub.add_parser('po-fill')
     t = sub.add_parser('translate')
     t.add_argument('--scope', choices=['json', 'po'], default='json')
     t.add_argument('--files', help='nur passende Dateien, z. B. "Content/Data/Spells/Katalog/*"')
     t.add_argument('--limit', type=int, default=0)
     t.add_argument('--model', default='qwen3.5:9b')
     args = ap.parse_args()
-    sys.exit(cmd_check(args) if args.cmd == 'check' else cmd_translate(args))
+    sys.exit({'check': cmd_check, 'po-fill': cmd_pofill}.get(args.cmd, cmd_translate)(args))
 
 
 if __name__ == '__main__':

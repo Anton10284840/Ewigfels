@@ -1,0 +1,137 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M101_Hanne.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Hanne Brook",
+   "en": "Hanne Brook"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Kleine Fritzi",
+   "en": "Little Fritzi"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Gebt das Ding her. Fritzi, nicht reinbeißen, das ist Post.",
+   "en": "Hand that thing over. Fritzi, don't bite it, that's post."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Der glimmt!",
+   "en": "It's glowing!"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Glimmfalter glimmen. Das machen die so. Wie Glühwürmchen, nur mit Briefmarke.",
+   "en": "Glimmermoths glimmer. That's what they do. Like fireflies, only with a stamp."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "\"An das Kind im dritten Bett links, Waisenhaus Kesselbrunn. Die Akademie Nocturna lädt dich ein, zur Herbst-Ilse dein erstes Jahr bei uns zu beginnen.\"",
+   "en": "“To the child in the third bed on the left, Kettlewell orphanage. Nocturna Academy invites you to begin your first year with us at Autumn Ilse.”"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "... Das bist du. Dritte Bett links. Das bist eindeutig du.",
+   "en": "... That's you. Third bed on the left. That is definitely you."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Das ist ein Streich. Von Bertram, oder?",
+   "en": "This is a prank. Bertram, right?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Bertram kann nicht mal seinen eigenen Namen schreiben. Das hier hat ein Siegel. Mit zwei Monden drauf.",
+   "en": "Bertram can't even write his own name. This has a sigil on it. With two moons."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ich hab noch nie gezaubert.",
+   "en": "I've never done magic in my life."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Du hast letzten Winter die Suppe zum Kochen gebracht, indem du sie angestarrt hast. Ich hab's gesehen. Ich hab nur nichts gesagt.",
+   "en": "Last winter you brought the soup to the boil by staring at it. I saw. I just didn't say anything."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "(Den Brief nehmen und lange anschauen)",
+   "en": "(Take the letter and stare at it for a long time)"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ja. Mir ging's auch so. Und ich musste ihn nur vorlesen.",
+   "en": "Yes. I felt the same. And I only had to read it out."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Unten steht: \"Das Boot legt bei Sonnenuntergang am Steg ab. Warme Kleidung empfohlen. Der Ilsensee ist ehrlich.\"",
+   "en": "At the bottom it says: “The boat leaves the jetty at sunset. Warm clothing recommended. Lake Ilsen is honest.”"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Was heißt \"der See ist ehrlich\"?",
+   "en": "What does “the lake is honest” mean?"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Dass er kalt ist, Fritzi. Seen sind immer ehrlich.",
+   "en": "That it's cold, Fritzi. Lakes are always honest."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Hier. Mein Schal. Der ist dir zu groß, also passt er genau. Du wächst schon rein.",
+   "en": "Here. My scarf. It's too big for you, so it fits perfectly. You'll grow into it."
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "Danke, Hanne.",
+   "en": "Thanks, Hanne."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Nicht danke sagen. Briefe schreiben. Einmal im Monat, sonst schick ich Fritzi.",
+   "en": "Don't say thanks. Write letters. Once a month, or I'll send Fritzi."
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "Ich komm in den Ferien wieder.",
+   "en": "I'll come back for the holidays."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Das will ich hoffen. Wer soll sonst die Dachrinne freimachen?",
+   "en": "I should hope so. Who else is going to clear the gutters?"
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Und merk dir: Wer schnippen kann, kann zaubern. Du pfeifst schief. Aber laut.",
+   "en": "And remember: if you can snap your fingers, you can do magic. You whistle off-key. But loudly."
+  }
+ ]
+}

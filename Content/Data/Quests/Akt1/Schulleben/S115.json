@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Wachsfest",
-    "en": "Waxing Festival"
+    "en": "Growth Festival"
   },
   "summary": {
     "de": "Frühling. Das Wachsfest steht bevor, aber die Gewächshaus-Pflanzen sind beleidigt und blühen nicht.",
-    "en": "Spring. The Waxing Festival is near, but the greenhouse plants are offended and won't bloom."
+    "en": "Spring. The Growth Festival is near, but the greenhouse plants are offended and won't bloom."
   },
   "stages": [
     {
@@ -57,7 +57,7 @@
       "id": "s2_fest",
       "text": {
         "de": "Die Gewächshäuser blühen. Das Wachsfest beginnt mit Blütenregen und Bändertanz.",
-        "en": "The greenhouses bloom. The Waxing Festival begins with a rain of blossoms and a ribbon dance."
+        "en": "The greenhouses bloom. The Growth Festival begins with Blossom Rain and a ribbon dance."
       },
       "objectives": [
         {

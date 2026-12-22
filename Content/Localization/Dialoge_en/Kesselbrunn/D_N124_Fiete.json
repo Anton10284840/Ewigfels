@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N124_Fiete.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Fiete",
+   "en": "Fiete"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Runter! Nicht stehen bleiben! Wer stehen bleibt, schaut ihn an. Und dann will er, dass man hämmert.",
+   "en": "Get down! Don't stand still! Whoever stands still looks at him. And then he wants you to hammer."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich bin im Wagen, seit der Rauch kam. Ich bin klein, mich sieht er nicht. Hoffentlich.",
+   "en": "I've been in the wagon since the smoke came. I'm small, he doesn't see me. Hopefully."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wer ist er?",
+   "en": "Who is he?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Egon. Der Rauchschmied. Früher war er unser Steiger. Der Beste. Er hat mir mal das Pfeifen beigebracht.",
+   "en": "Egon. The Smoke Smith. He used to be our foreman. The best. He taught me to whistle once."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Die Gesichter im Rauch. Wer sind die?",
+   "en": "The faces in the smoke. Who are they?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Zähl sie mal. Es sind immer zwölf. Wie die Namen auf der Tafel am Förderturm.",
+   "en": "Count them. There are always twelve. Like the names on the plaque at the pithead tower."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Mein Onkel ist einer davon.",
+   "en": "My uncle is one of them."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Wenn du durch die Gasse willst: im Schatten bleiben, wenn der Rauch dreht. Er dreht immer im Takt. Hörst du das Hämmern? Zwischen zwei Schlägen ist er blind.",
+   "en": "If you want to get through the alley: stay in the shadows when the smoke turns. It always turns in rhythm. Hear the hammering? Between two blows he's blind."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M202_Lio.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ich warte nicht mehr. Wenn die Leute mit dem Handschuh Varn umgedreht haben, können sie jeden umdrehen. Dich. Mich. Kessel Klaus.",
+   "en": "I'm done waiting. If the glove people could turn Varn, they can turn anyone. You. Me. Kettle Klaus."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Okay, Kessel Klaus vielleicht nicht. Der ist zu stur.",
+   "en": "Okay, maybe not Kettle Klaus. He's too stubborn."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was willst du machen?",
+   "en": "What do you want to do?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Varns Hütte. Am Waldrand. Er ist zur Kur in Kesselbrunn, die Hütte steht leer. Wir schauen nur. Wir fassen nichts an. Wir fassen fast nichts an.",
+   "en": "Varn's hut. At the edge of the forest. He's taking the cure in Kettlewell, so the hut's empty. We just look. We don't touch anything. We touch almost nothing."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Grell hat gesagt, wir sollen uns raushalten.",
+   "en": "Grell told us to stay out of it."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Grell hat auch gesagt, Funkenball ist kein Sport. Grell hat nicht immer recht.",
+   "en": "Grell also said Sparkball isn't a sport. Grell isn't always right."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ich bin dabei.",
+   "en": "I'm in."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wusste ich. Du hast dieses Gesicht. Das Ich-bin-dabei-Gesicht. Hab ich dir beigebracht.",
+   "en": "Knew it. You've got that face. The I'm-in face. I taught you that."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Und ... wenn wir was finden. Über die Stille Hand. Dann will ich es wissen. Alles. Auch wenn's blöd ist.",
+   "en": "And ... if we find something. About the Silent Hand. Then I want to know. Everything. Even if it's awful."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Mara ist mit sechzehn weg. Ohne Brief. Ich will nur ... ich will nur wissen, wohin Leute gehen, wenn sie gehen.",
+   "en": "Mara left at sixteen. No letter. I just ... I just want to know where people go when they go."
+  }
+ ]
+}

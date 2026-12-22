@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M103_Lio.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Kessel Klaus",
+   "en": "Kettle Klaus"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Pssst. Komm her. Ich hab heute was gelernt. Nicht im Unterricht. Von einem Drittklässler. Gegen Rosinenschnecke.",
+   "en": "Psst. Come here. I learned something today. Not in class. From a third-year. For a raisin bun."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Kitzelschein. Wachs und Strom, ganz leicht, mit dem kleinen Finger. Schau.",
+   "en": "Tickleglow. Growth and Surge, really light, with your little finger. Watch."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Was machst du da mit deinem Fi... hihi... HIHIHI... hör auf... HÖR AUF... ich koche über... HIHIHI...",
+   "en": "What are you doing with your fi... hehe... HEHEHE... stop it... STOP IT... I'm boiling over... HEHEHE..."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich bin ein Genie. Sag, dass ich ein Genie bin.",
+   "en": "I'm a genius. Say I'm a genius."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Du bist ein Genie.",
+   "en": "You're a genius."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ich weiß. Danke. Das musste nur mal jemand laut sagen.",
+   "en": "I know. Thanks. Someone just had to say it out loud."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Du bist ein Spiegelkopf. Er kocht über!",
+   "en": "You're a menace. He's boiling over!"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ein genialer Spiegelkopf. Ich nehm beides.",
+   "en": "A brilliant menace. I'll take both."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Zeig's mir.",
+   "en": "Show me."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ha! Ich wusste, du bist einer von den Guten. Kleiner Finger. Leicht. Nicht wie Grell.",
+   "en": "Ha! I knew you were one of the good ones. Little finger. Light. Not like Grell."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ich merk mir eure Gesichter. Ich merk mir ALLE Gesichter.",
+   "en": "I'll remember your faces. I remember ALL the faces."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Er sagt das jeden Abend. Glaub ich. Ich bin seit zwei Tagen hier.",
+   "en": "He says that every evening. I think. I've been here two days."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Weißt du ... meine Schwester hat mir das Schnippen beigebracht. Mit sechs. Ich hab mir dabei fast die Augenbrauen abgefackelt.",
+   "en": "You know ... my sister taught me how to snap. When I was six. I nearly singed my eyebrows off."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Egal. Morgen ist Schlagsiegel. Brams brüllt angeblich so laut, dass die Glocken mitschwingen.",
+   "en": "Whatever. Tomorrow's Strike Sigil. Apparently Brams roars so loud the bells ring along."
+  }
+ ]
+}

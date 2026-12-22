@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M303_Raue.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Schatten Benedikt Raue",
+   "en": "Shade Benedikt Raue"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ein Gast an Bord. Und ohne Fahrkarte.",
+   "en": "A guest on board. And without a ticket."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich weiß, wer Sie sind. Jeder auf diesem Schiff weiß es. Der Lichtlose hat uns ein Bild von Ihnen gezeigt.",
+   "en": "I know who you are. Everyone on this ship knows. The Lightless showed us a picture of you."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Lassen Sie die Gefangenen frei.",
+   "en": "Let the prisoners go."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Gefangene? Sie sind freiwillig hier. Sie haben nur vergessen, dass sie es nicht wollten.",
+   "en": "Prisoners? They're here of their own free will. They've just forgotten that they didn't want to be."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wohin bringen Sie sie?",
+   "en": "Where are you taking them?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Dahin, wo Arbeit auf sie wartet. Und wo man nicht so viel Lärm macht wie hier.",
+   "en": "To where work awaits them. And where people don't make as much noise as they do here."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Der Lichtlose sagt, man soll Ihnen zuhören. Ich sage, man soll Ihnen nicht zu nahe kommen.",
+   "en": "The Lightless says we should listen to you. I say we shouldn't get too close to you."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Matrosen. Im Gleichschritt.",
+   "en": "Sailors. In step."
+  }
+ ]
+}

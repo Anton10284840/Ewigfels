@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N211_Echokind.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Kind im Schacht",
+   "en": "Child in the Shaft"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lumi",
+   "en": "Lumi"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Kael-a ... Kael-o ... Wer singt da oben mit? Du bist nicht das kleine Mädchen.",
+   "en": "Kael-a ... Kael-o ... Who's singing along up there? You're not the little girl."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich heiß Oren. Mein Vater hat unten Stein geschlagen. Ich hab gesungen, damit er den Weg zurück findet.",
+   "en": "My name's Oren. My dad cut stone down below. I sang so he'd find his way back."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Dann kam der große Knall. Und dann war nur noch Singen. Sehr lange. Wie lange?",
+   "en": "Then came the big bang. And then there was only singing. For a very long time. How long?"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Achthundert Jahre.",
+   "en": "Eight hundred years."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Oh. Dann ist Papa bestimmt schon raus. Oder?",
+   "en": "Oh. Then Papa must be out by now. Right?"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Lange genug.",
+   "en": "Long enough."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das sagen die Großen immer, wenn es zu lange war.",
+   "en": "That's what grown-ups always say when it's been too long."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Das kleine Mädchen singt schön. Schief, aber schön. Sie ist meine Freundin.",
+   "en": "The little girl sings nicely. Off-key, but nicely. She's my friend."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Du kannst ihn hören? Echt jetzt? Was sagt er?",
+   "en": "You can hear him? Really? What's he saying?"
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "(Mit Lumi das letzte Lied singen, damit Oren gehen kann)",
+   "en": "(Sing the last song with Lumi so Oren can go)"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Das ist das Lied, das Papa immer gepfiffen hat ... Ich glaub, ich hör ihn. Tschüss, Lumi. Sing weiter.",
+   "en": "That's the song Papa always whistled ... I think I can hear him. Bye, Lumi. Keep singing."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Tschüss, Oren. ... Ich sing jeden Tag. Damit du's hörst. Da, wo du jetzt bist.",
+   "en": "Bye, Oren. ... I'll sing every day. So you can hear it. Wherever you are now."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "(Lumi weiter mit ihm singen lassen)",
+   "en": "(Let Lumi keep singing with him)"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Bleiben ist auch schön. Ich bring ihr meine Wörter bei. Kael-a heißt „hier bin ich“.",
+   "en": "Staying is nice too. I'll teach her my words. Kael-a means “here I am”."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Kael-a! Kael-a! Hörst du, Kiko? Ich kann eine echte alte Sprache!",
+   "en": "Kael-a! Kael-a! Hear that, Kiko? I know a real old language!"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N104_Hinnerk_Schuld.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hinnerk",
+   "en": "Hinnerk"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Agnes",
+   "en": "Agnes"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du weißt es, oder? Ich seh's dir an.",
+   "en": "You know, don't you? I can see it in your face."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich hab ihn gehört. In der Nacht. Hilfe, hat er gerufen. Zweimal.",
+   "en": "I heard him. That night. Help, he shouted. Twice."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich dachte, das ist Konrad, der Witzbold. Der hat immer solche Späße gemacht. Ich hab gelacht. Und weitergesungen.",
+   "en": "I thought it was Konrad being a joker. He was always pulling pranks like that. I laughed. And kept on singing."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Sie müssen es den anderen sagen. Selbst.",
+   "en": "You have to tell the others. Yourself."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Selbst. Ja. Vierzig Jahre hab ich gewartet, dass es einer für mich sagt. Ist wohl nicht so gedacht.",
+   "en": "Myself. Yes. Forty years I've waited for someone to say it for me. Seems that's not how it works."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "(laut, zum ersten Mal, über den ganzen Steg) Ich hab ihn gehört! Ich hab Konrad gehört und nichts gesagt!",
+   "en": "(loudly, for the first time, across the whole jetty) I heard him! I heard Konrad and said nothing!"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Wir wissen es, du alter Spiegelkopf. Seit dreißig Jahren. Wir haben gewartet, dass du es sagst.",
+   "en": "We know, you old mirrorhead. We've known for thirty years. We were waiting for you to say it."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich sag es Agnes.",
+   "en": "I'll tell Agnes."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Tu das. Ich kann's nicht.",
+   "en": "Do that. I can't."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Hinnerk. Ich weiß es seit dreißig Jahren. Aber es wäre schön gewesen, es von dir zu hören.",
+   "en": "Hinnerk. I've known for thirty years. But it would have been nice to hear it from you."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "... Ja. Wär's.",
+   "en": "... Yes. It would."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Niemand muss es erfahren.",
+   "en": "Nobody has to find out."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Doch. Doch, das muss es. Aber danke. Für das Angebot.",
+   "en": "Yes. Yes, they do. But thank you. For the offer."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Später. Ich sag's später.",
+   "en": "Later. I'll tell them later."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Und jetzt komm. Die Glocken. Ich will die erste selbst auswickeln.",
+   "en": "Now come on. The bells. I want to unwrap the first one myself."
+  }
+ ]
+}

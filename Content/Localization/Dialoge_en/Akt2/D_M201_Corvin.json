@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M201_Corvin.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Corvin Hale",
+   "en": "Corvin Hale"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ah, Sie. Die Person vom Ilsenlicht. Ich vergesse nie ein Gesicht. Namen schon. Ständig.",
+   "en": "Ah, you. The one from the Ilsenlight. I never forget a face. Names, though. Constantly."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Sie haben damals meinen Funkensaft getrunken. Mutig. Der Mann am Stand hat danach eine Woche gepfiffen, wenn er niesen wollte.",
+   "en": "You drank my Sparkjuice back then. Brave. The man at the stall whistled for a week afterwards every time he tried to sneeze."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Sie haben damals meinen Funkensaft abgelehnt. Kluge Entscheidung. Der Mann am Stand pfeift heute noch.",
+   "en": "You turned down my Sparkjuice back then. Wise choice. The man at the stall is still whistling."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Warum sollten wir den Kessel explodieren lassen?",
+   "en": "Why did you make us blow up the kettle?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Damit Sie wissen, wie es klingt, bevor es passiert. Ein Knall, den man kennt, ist ein Lehrer. Ein Knall, den man nicht kennt, ist ein Unfall.",
+   "en": "So you know what it sounds like before it happens. A bang you know is a teacher. A bang you don't is an accident."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Wo kommen Sie her?",
+   "en": "Where are you from?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Aus einem kleinen Dorf, in dem nie etwas passiert ist. Klingt langweilig. Ist es auch.",
+   "en": "A little village where nothing ever happened. Sounds boring. It was."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Und Sie? Wo kommen Sie her? Wirklich her, meine ich.",
+   "en": "And you? Where are you from? Really from, I mean."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Sie sind anders als die anderen Lehrer.",
+   "en": "You're different from the other teachers."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Jünger. Lauter. Schlechter rasiert. Ich arbeite dran. Am Rasieren.",
+   "en": "Younger. Louder. Worse shaved. I'm working on it. The shaving."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Gute Arbeit heute. Ihre Flamme war ruhig. Fast zu ruhig. Wie ein Musiker, der leiser spielt, als er kann.",
+   "en": "Good work today. Your flame was calm. Almost too calm. Like a lamp turned lower than it can burn."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "War nur eine Beobachtung. Kommen Sie gut nach Hause. In den Turm, meine ich.",
+   "en": "Just an observation. Get home safely. To the tower, I mean."
+  }
+ ]
+}

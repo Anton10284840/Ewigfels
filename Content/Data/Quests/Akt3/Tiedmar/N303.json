@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Die Glocken von Ebbgrund",
-    "en": "The Bells of Ebbgrund"
+    "en": "The Bells of Ebbhollow"
   },
   "summary": {
     "de": "In Ebbgrund binden sich alle mit Seilen fest. Bei Ebbe läuten Glocken unter dem Watt, und wer sie hört, geht ins Wasser.",
-    "en": "In Ebbgrund everyone ties themselves down with ropes. At low tide bells ring under the mudflats, and whoever hears them walks into the water."
+    "en": "In Ebbhollow everyone ties themselves down with ropes. At low tide bells ring beneath the mudflats, and whoever hears them walks into the water."
   },
   "dialogues": [
     "D_N303_Svea",
@@ -27,7 +27,7 @@
       "id": "s1_ebbgrund",
       "text": {
         "de": "Geh bei Ebbe über den Gezeitenpfad nach Ebbgrund.",
-        "en": "Cross the tidal path to Ebbgrund at low tide."
+        "en": "Cross the tidal path to Ebbhollow at low tide."
       },
       "objectives": [
         {
@@ -37,7 +37,7 @@
           "marker": "Gezeitenpfad",
           "text": {
             "de": "Erreich Ebbgrund",
-            "en": "Reach Ebbgrund"
+            "en": "Reach Ebbhollow"
           }
         },
         {
@@ -71,7 +71,7 @@
       "id": "s2_glocken",
       "text": {
         "de": "Hör auf dem Glockengrund, wer da ruft.",
-        "en": "Listen on the bell ground to who is calling."
+        "en": "Listen on the Bell Shoal: who is calling?"
       },
       "objectives": [
         {
@@ -81,7 +81,7 @@
           "marker": "Glockengrund",
           "text": {
             "de": "Wirk Seelenecho auf dem Glockengrund",
-            "en": "Cast Soul Echo on the bell ground"
+            "en": "Cast Soul Echo on the Bell Shoal"
           }
         },
         {
@@ -130,7 +130,7 @@
       "id": "s3a_laeuten",
       "text": {
         "de": "Moor läutet seine Glocke ein einziges Mal. Alle Glocken im Watt antworten.",
-        "en": "Moor rings his bell one single time. All the bells in the mudflats answer."
+        "en": "Moor rings his bell just once. Every bell in the mudflats answers."
       },
       "objectives": [
         {

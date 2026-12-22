@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Herr Quaak",
-    "en": "Mr Quaak"
+    "en": "Mr Croak"
   },
   "summary": {
     "de": "Tilda will beweisen, dass ihr Frosch ein verzauberter Prinz ist. Er ist es nicht. Aber irgendwas ist an ihm komisch.",
@@ -22,7 +22,7 @@
       "id": "s1_beweis",
       "text": {
         "de": "Teste Herrn Quaak: Krone, Kuss-Siegel, Ahnenbuch.",
-        "en": "Test Mr Quaak: crown, kiss air, family register."
+        "en": "Test Mr Quaak: crown, kiss sigil, family register."
       },
       "objectives": [
         {
@@ -31,8 +31,8 @@
           "target": "Ahnenbuch_Bibliothek",
           "marker": "Bibliothek",
           "text": {
-            "de": "Such im Gehör nach verzauberten Prinzen",
-            "en": "Search the library for enchanted princes"
+            "de": "Such im Auge nach verzauberten Prinzen",
+            "en": "Search the Eye for enchanted princes"
           }
         },
         {
@@ -42,7 +42,7 @@
           "marker": "NPC_Tilda",
           "text": {
             "de": "Probier das Siegel Froschkuss (nur ein Schmatz-Geräusch)",
-            "en": "Try the Frog Kiss air (just a smacking sound)"
+            "en": "Try the Frog Kiss sigil (just a smacking sound)"
           }
         }
       ],
@@ -56,7 +56,7 @@
       "id": "s2_wahrheit",
       "text": {
         "de": "Kein Prinz. Aber alle Frösche am See verbeugen sich, wenn Herr Quaak vorbeihüpft. Sag es Tilda.",
-        "en": "No prince. But all the frogs at the lake bow when Mr Quaak hops past. Tell Tilda."
+        "en": "No prince. But all the frogs at the lake bow when Mr Croak hops past. Tell Tilda."
       },
       "objectives": [
         {

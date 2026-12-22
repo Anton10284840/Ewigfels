@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M110_Freunde_Dach.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Mirela Sandor",
+   "en": "Mirela Sandor"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Panki Holler",
+   "en": "Panki Holler"
+  },
+  {
+   "line": 6,
+   "kind": "set",
+   "de": "Tilda Morn",
+   "en": "Tilda Morn"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Achtung, ich hab den Taufänger gebaut! Ein Trichter mit Flügeln. Er fängt Tau und fliegt dabei nicht weg.",
+   "en": "Attention, I've built the Dew Catcher! A funnel with wings. It catches dew and doesn't fly away."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Theoretisch.",
+   "en": "In theory."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Herr Quaak sagt, er fliegt weg.",
+   "en": "Mr Croak says it'll fly away."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Herr Quaak ist ein Frosch, Tilda.",
+   "en": "Mr Croak is a frog, Tilda."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ein Frosch mit Meinungen.",
+   "en": "A frog with opinions."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Pssst. Er fällt. Hört ihr? Der Mondtau macht ein Geräusch, wie ganz kleine Glocken.",
+   "en": "Shhh. It's falling. Can you hear? The Moon Dew makes a sound like tiny little bells."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Man flüstert einen Wunsch in den Tropfen. Dann trinkt man ihn. Dann erfüllt er sich. Oder man kriegt Bauchweh. Das ist die Wette.",
+   "en": "You whisper a wish into the drop. Then you drink it. Then it comes true. Or you get a tummy ache. That's the gamble."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ich fang an. Ich wünsch mir ... nein, wenn man's sagt, gilt's nicht.",
+   "en": "I'll go first. I wish ... no, if you say it, it doesn't count."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Ich wünsch mir, dass wir nächstes Jahr alle wieder hier sitzen.",
+   "en": "I wish we'll all be sitting here again next year."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Das ist kein Wunsch, das ist ein Versprechen. Die halten länger.",
+   "en": "That's not a wish, that's a promise. They last longer."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "Ich wünsch mir, dass ich weiß, was in mir ist.",
+   "en": "I wish I knew what's inside me."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Manchmal weiß man das erst, wenn man es hört.",
+   "en": "Sometimes you only know once you hear it."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "(Leise flüstern, sodass es niemand hört)",
+   "en": "(Whisper quietly so no one hears)"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Das ist geschummelt. Das ist das Schlauste, was du heute gemacht hast.",
+   "en": "That's cheating. That's the smartest thing you've done all day."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Der Taufänger fliegt weg.",
+   "en": "The Dew Catcher is flying away."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Herr Quaak hat's gesagt.",
+   "en": "Mr Croak said so."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Weißt du was? Das war ein gutes Jahr. Bis auf den grauen Wald. Und Varn. Und die Gerüchte. Aber sonst. Ein sehr gutes Jahr.",
+   "en": "You know what? That was a good year. Apart from the grey forest. And Varn. And the rumours. But otherwise. A really good year."
+  }
+ ]
+}

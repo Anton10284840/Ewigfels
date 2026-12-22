@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N106_Tammo_Robbe.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Tammo",
+   "en": "Tammo"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ein Junges. Sie hat ein Junges im Netz. Deshalb reißt sie alles auf.",
+   "en": "A pup. She's got a pup caught in the net. That's why she's tearing everything open."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Aber die Fischer brauchen die Netze. Ohne Netze kein Fisch, ohne Fisch kein Uferlicht. Und Bodo wird ... Bodo.",
+   "en": "But the fishermen need the nets. No nets, no fish; no fish, no Shorelight. And Bodo will go all ... Bodo."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wir knüpfen Netze mit einem Tor. Fische bleiben drin, Robben kommen raus.",
+   "en": "We'll knot nets with a gate. Fish stay in, seals get out."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ein Robben-Tor? Das gibt's nicht.",
+   "en": "A seal gate? There's no such thing."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "... Noch nicht. Oma Fenna kann jeden Knoten. Und dein Freund, der Laute, der redet doch immer von Erfindungen.",
+   "en": "... Not yet. Granny Fenna knows every knot there is. And your friend, the loud one, he's always going on about inventions."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Wir vertreiben sie. Es geht nicht anders.",
+   "en": "We'll drive her off. There's no other way."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ja. Wahrscheinlich hast du recht. Ich hol die Lärmkessel.",
+   "en": "Yeah. You're probably right. I'll get the noise kettles."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Was meinst du, Tammo?",
+   "en": "What do you think, Tammo?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich? Ich mein, wir sollten was bauen. Ein Tor. Im Netz. Geht das?",
+   "en": "Me? I think we should build something. A gate. In the net. Would that work?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Wenn's einer kann, dann Oma Fenna.",
+   "en": "If anyone can do it, it's Granny Fenna."
+  }
+ ]
+}

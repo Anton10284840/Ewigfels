@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M110_Nym.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Die Stimme",
+   "en": "The Voice"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du hörst mich. *... hörst mich ... mich ...*",
+   "en": "You hear me. *... hear me ... me ...*"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Endlich. *... endlich ...*",
+   "en": "At last. *... at last ...*"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wer bist du?",
+   "en": "Who are you?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Jemand, der zu lange gesungen hat. *... gesungen hat ...*",
+   "en": "Someone who shone for too long. *... too long ...*"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wo bin ich?",
+   "en": "Where am I?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Unten. Wo alles hinfällt, was jemand ungeschehen macht. *... ungeschehen ...*",
+   "en": "Below. Where everything falls that someone undoes. *... undoes ...*"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Nach dem Kinderwagen schauen)",
+   "en": "(Look at the pram)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Er ist leer. Er war es nicht immer. *... nicht immer ...*",
+   "en": "It is empty. It was not always. *... not always ...*"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Du hast den Wald stumm gemacht. Du hast Angst vor dir. *... vor dir ...*",
+   "en": "You made the forest fall silent. You are afraid of yourself. *... of yourself ...*"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Hab keine Angst. Du bist nicht falsch geprägt. *... geprägt ...*",
+   "en": "Do not be afraid. You were not wrongly marked. *... marked ...*"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Du bist zu früh. *... zu früh ... zu früh ...*",
+   "en": "You are too early. *... too early ... too early ...*"
+  }
+ ]
+}

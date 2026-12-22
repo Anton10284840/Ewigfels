@@ -7,7 +7,7 @@
    "heft": "echo",
    "name": {
     "de": "Lichtspursucher",
-    "en": "Afterecho Seeker"
+    "en": "Lightmark Seeker"
    },
    "grundton": "Hall",
    "wirkart": "pfeifen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt Lichtspuren in der Nähe: Echo-Abdrücke früherer Schüler."
+    "de": "Zeigt Lichtspuren in der Nähe: Echo-Abdrücke früherer Schüler.", "en": "Reveals Lightmarks nearby: echo imprints of former students."
    },
    "learn": {
     "how": "mitschueler",
@@ -28,7 +28,7 @@
    "heft": "echo",
    "name": {
     "de": "Lichtspurfang",
-    "en": "Afterecho Catch"
+    "en": "Lightmark Catch"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Fängt eine Lichtspur in einem Glas (Sammelobjekt, zeigt sie wieder)."
+    "de": "Fängt eine Lichtspur in einem Glas (Sammelobjekt, zeigt sie wieder).", "en": "Catches a Lightmark in a jar (collectible, plays it back)."
    },
    "learn": {
     "how": "mitschueler",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Spielt eine gefangene Stimme an einem anderen Ort ab."
+    "de": "Spielt eine gefangene Stimme an einem anderen Ort ab.", "en": "Plays a captured voice back somewhere else."
    },
    "learn": {
     "how": "mitschueler",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein altes Lachen aus der Wand macht alle im Raum fröhlich."
+    "de": "Ein altes Lachen aus der Wand macht alle im Raum fröhlich.", "en": "An old laugh from the wall cheers up everyone in the room."
    },
    "learn": {
     "how": "mitschueler",

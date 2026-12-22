@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Wintersonnenwende in Kesselbrunn. Lichterfest, Glühwein, Jupp spielt. Dann verstummen die Glocken, eine nach der anderen.",
-    "en": "Winter solstice in Kesselbrunn. Festival of lights, mulled wine, Jupp is playing. Then the bells fall silent, one after another."
+    "en": "Winter solstice in Kettlewell. Festival of lights, mulled wine, Jupp is playing. Then the bells fall silent, one after another."
   },
   "dialogues": [
     "D_M206_Hanne",
@@ -27,7 +27,7 @@
       "id": "s1_fest",
       "text": {
         "de": "Feier mit Kesselbrunn das Lichterfest.",
-        "en": "Celebrate the festival of lights with Kesselbrunn."
+        "en": "Celebrate the festival of lights with Kettlewell."
       },
       "objectives": [
         {
@@ -82,7 +82,7 @@
           "count": 2,
           "text": {
             "de": "Besiege die Löscher, die die Gruppen synchronisieren",
-            "en": "Defeat the beatkeepers synchronising the groups"
+            "en": "Defeat the Snuffers keeping the groups in step"
           }
         },
         {

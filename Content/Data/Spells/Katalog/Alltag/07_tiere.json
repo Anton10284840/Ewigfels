@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Eine Laternenkrähe bringt dir einen Gegenstand oder eine Nachricht."
+    "de": "Eine Laternenkrähe bringt dir einen Gegenstand oder eine Nachricht.", "en": "A lantern crow brings you an item or a message."
    },
    "learn": {
     "how": "kreatur",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Moosling rollt sich bei dir zusammen und frisst Nachbild-Reste (senkt Nachbild leicht)."
+    "de": "Ein Moosling rollt sich bei dir zusammen und frisst Nachbild-Reste (senkt Nachbild leicht).", "en": "A mossling curls up beside you and nibbles Afterimage scraps (slightly lowers Afterimage)."
    },
    "learn": {
     "how": "kreatur",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Nebelfuchs führt dich zu einem Geheimnis (oder im Kreis, wenn er Lust hat)."
+    "de": "Ein Nebelfuchs führt dich zu einem Geheimnis (oder im Kreis, wenn er Lust hat).", "en": "A mist fox leads you to a secret (or in circles, if it feels like it)."
    },
    "learn": {
     "how": "kreatur",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Der zweistimmige Ruf des Stelzreihers öffnet Runenschreine."
+    "de": "Der zweistimmige Ruf des Stelzreihers öffnet Runenschreine.", "en": "The two-tone call of the stilt heron opens rune shrines."
    },
    "learn": {
     "how": "kreatur",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Eine Gischtrobbe schiebt dich auf einer Welle über das Wasser."
+    "de": "Eine Gischtrobbe schiebt dich auf einer Welle über das Wasser.", "en": "A spray seal pushes you across the water on a wave."
    },
    "learn": {
     "how": "kreatur",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Glimmermotten zeigen auf ihren Flügeln das Muster einer Melodie (Rätselhinweis)."
+    "de": "Glimmermotten zeigen auf ihren Flügeln das Muster einer Zeichenfolge (Rätselhinweis).", "en": "Glimmer moths show the pattern of a rune sequence on their wings (puzzle hint)."
    },
    "learn": {
     "how": "kreatur",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein tiefes Brummen, das Borkenbären friedlich macht."
+    "de": "Ein tiefes Brummen, das Borkenbären friedlich macht.", "en": "A deep hum that calms bark bears."
    },
    "learn": {
     "how": "kreatur",
@@ -162,7 +162,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Liest die Kael-Inschriften auf dem Panzer einer Runenschildkröte."
+    "de": "Liest die Kael-Inschriften auf dem Panzer einer Runenschildkröte.", "en": "Reads the Kael inscriptions on a rune tortoise's shell."
    },
    "learn": {
     "how": "kreatur",
@@ -183,7 +183,7 @@
    "unlock": 3,
    "cost": 5,
    "description": {
-    "de": "Firnwolf-Welpen antworten und folgen dir."
+    "de": "Firnwolf-Welpen antworten und folgen dir.", "en": "Rime wolf pups answer and follow you."
    },
    "learn": {
     "how": "kreatur",
@@ -204,7 +204,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Ein Wolkenrochen trägt dich ein Stück durch die Luft."
+    "de": "Ein Wolkenrochen trägt dich ein Stück durch die Luft.", "en": "A cloud ray carries you a short way through the air."
    },
    "learn": {
     "how": "kreatur",
@@ -225,7 +225,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "Die Höhle leuchtet, wenn du mit dem Kristallwal singst."
+    "de": "Die Höhle leuchtet, wenn du mit dem Kristallwal singst.", "en": "The cave lights up when you sing with the crystal whale."
    },
    "learn": {
     "how": "kreatur",
@@ -246,7 +246,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Moorlicht-Unken bleiben ruhig und springen dich nicht an."
+    "de": "Moorlicht-Unken bleiben ruhig und springen dich nicht an.", "en": "Moorlight toads stay calm and don't leap at you."
    },
    "learn": {
     "how": "kreatur",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Jede Katze kommt zum Streicheln."
+    "de": "Jede Katze kommt zum Streicheln.", "en": "Every cat comes over to be stroked."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Entlaufene Hühner laufen zurück in den Stall (Kesselbrunn-Sidequest)."
+    "de": "Entlaufene Hühner laufen zurück in den Stall (Kesselbrunn-Sidequest).", "en": "Runaway chickens run back to the coop (Kettlewell side quest)."
    },
    "learn": {
     "how": "meister",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein scheues Pferd oder Reittier lässt sich anfassen."
+    "de": "Ein scheues Pferd oder Reittier lässt sich anfassen.", "en": "A shy horse or mount lets you touch it."
    },
    "learn": {
     "how": "unterricht",
@@ -330,7 +330,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Bienen zeigen dir, wo Honig oder seltene Blumen sind."
+    "de": "Bienen zeigen dir, wo Honig oder seltene Blumen sind.", "en": "Bees show you where to find honey or rare flowers."
    },
    "learn": {
     "how": "meister",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Frosch quakt dir ein Geheimnis. Herr Quaak bleibt leider ein Frosch."
+    "de": "Ein Frosch quakt dir ein Geheimnis. Herr Quaak bleibt leider ein Frosch.", "en": "A frog croaks you a secret. Mr Croak, sadly, stays a frog."
    },
    "learn": {
     "how": "mitschueler",
@@ -372,7 +372,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Fische versammeln sich im Wasser vor dir (Angeln)."
+    "de": "Fische versammeln sich im Wasser vor dir (Angeln).", "en": "Fish gather in the water in front of you (fishing)."
    },
    "learn": {
     "how": "meister",
@@ -393,7 +393,7 @@
    "unlock": 3,
    "cost": 5,
    "description": {
-    "de": "Ein Zinnadler fordert dich zum Flugrennen heraus."
+    "de": "Ein Zinnadler fordert dich zum Flugrennen heraus.", "en": "A spire eagle challenges you to a flying race."
    },
    "learn": {
     "how": "kreatur",
@@ -414,7 +414,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Dein geretteter Echohund findet Dinge, die ins Nachbild gefallen sind."
+    "de": "Dein geretteter Echohund findet Dinge, die ins Nachbild gefallen sind.", "en": "Your rescued echo hound finds things that fell into the Afterimage."
    },
    "learn": {
     "how": "kreatur",

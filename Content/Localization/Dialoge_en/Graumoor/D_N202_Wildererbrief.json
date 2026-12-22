@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N202_Wildererbrief.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Seline",
+   "en": "Seline"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Lies vor. Ich kann die Aurenburger Schrift nicht gut. Die schreiben zu schön.",
+   "en": "Read it out. I'm not good with Aurenburg script. They write too prettily."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Lebend geliefert. Mageninhalt unberührt. Pro Tier ein Silber, pro Stelzreiher fünf. Abholung: Aurenburg, Lager 7.",
+   "en": "Delivered alive. Stomach contents untouched. One silver per animal, five per stilt heron. Collection: Aurenburg, Warehouse 7."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Mageninhalt? Warum ist der Magen wichtig?",
+   "en": "Stomach contents? Why does the stomach matter?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Mooslinge fressen Nachbild-Reste. Stelzreiher picken Kael-Splitter aus dem Schlamm. In ihren Mägen liegt Quarz. Jemand erntet ihn. Aus lebenden Tieren.",
+   "en": "Mosslings eat Afterimage remnants. Stilt herons peck Kael shards out of the mud. There's quartz in their stomachs. Someone's harvesting it. From living animals."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wer ist der Auftraggeber?",
+   "en": "Who's the client?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Kein Name. Nur ein Siegel. Ein Kreis mit vier Strichen. Das Siegel kenn ich nicht.",
+   "en": "No name. Just a seal. A circle with four strokes. I don't know that seal."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Aber das Papier ist teuer. Leute, die so teures Papier haben, wohnen nicht im Moor.",
+   "en": "But the paper is expensive. People who own paper that expensive don't live in the moor."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Nimm das mit. Zeig es Saphira. Und sag ihr, die Hüter bauen ihr die Gehege. Alle, die sie will.",
+   "en": "Take this with you. Show it to Saphira. And tell her the Wardens will build her the enclosures. As many as she wants."
+  }
+ ]
+}

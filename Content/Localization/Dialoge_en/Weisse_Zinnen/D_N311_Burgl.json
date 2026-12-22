@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N311_Burgl.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Burgl Steinhauer",
+   "en": "Burgl Steinhauer"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Griaß! Du schaust aus wie jemand, der noch nie Schlitten gefahren ist. Das ändern wir.",
+   "en": "Howdy! You look like someone who's never been sledging. We'll fix that."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Das große Rennen. Vom Lärchensteig bis zu meiner Tür. Drei Sprünge, eine Kurve, die keiner schafft, und am Ende ein Käse so groß wie ein Wagenrad.",
+   "en": "The big race. From Larch Path down to my door. Three jumps, one bend nobody makes, and at the end a cheese as big as a cartwheel."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wer fährt mit?",
+   "en": "Who's racing?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Sechs Kinder aus dem Dorf, die fahren seit sie laufen können. Und dein Freund mit den Locken. Der hat sich schon angemeldet. Zweimal.",
+   "en": "Six kids from the village who've been sledging since they could walk. And your friend with the curls. He's already signed up. Twice."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Gibt es Regeln?",
+   "en": "Are there rules?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Eine. Wer jemanden schubst, kriegt keinen Käse. Wer jemanden schubst und gewinnt, kriegt Ärger mit mir.",
+   "en": "One. Whoever shoves someone gets no cheese. Whoever shoves someone and wins gets trouble from me."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Schlitten gibt's im Schuppen. Den roten nicht, der lenkt nach links.",
+   "en": "Sledges are in the shed. Not the red one, it pulls to the left."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Und halt die Augen offen. Die Zinnadler mögen Käse. Mehr als gut für sie ist.",
+   "en": "And keep your eyes open. The spire eagles like cheese. More than is good for them."
+  }
+ ]
+}

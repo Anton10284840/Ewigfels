@@ -36,7 +36,7 @@
           "marker": "NPC_Trueffel",
           "text": {
             "de": "Sprich mit Trüffel in Pilzhausen",
-            "en": "Talk to Trüffel in Pilzhausen"
+            "en": "Talk to Trüffel in Shroomstead"
           }
         }
       ],
@@ -50,7 +50,7 @@
       "id": "s2_folgen",
       "text": {
         "de": "Folg dem Nebelfuchs durch die Nebelsenke. Er löst sich auf, wenn du zu schnell bist.",
-        "en": "Follow the mist fox through the Misty Hollow. He dissolves if you're too fast."
+        "en": "Follow the mist fox through Mist Hollow. He dissolves if you're too fast."
       },
       "objectives": [
         {
@@ -60,7 +60,7 @@
           "marker": "Nebelsenke",
           "text": {
             "de": "Folg den Spuren mit Spurschein",
-            "en": "Follow the tracks with Trackchime"
+            "en": "Follow the tracks with Trace Shine"
           }
         },
         {
@@ -83,7 +83,7 @@
       "id": "s3_bau",
       "text": {
         "de": "Der Fuchs führt dich zu seinem Bau. Von dort sieht man, wohin der Weg geführt hätte: nach Krähenhain.",
-        "en": "The fox leads you to his den. From there you can see where the path would have led: to Krähenhain."
+        "en": "The fox leads you to his den. From there you can see where the path would have led: to Crowgrove."
       },
       "objectives": [
         {

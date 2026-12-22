@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "„Die Rune ist Leben“: Ein Pflänzchen wächst aus nacktem Stein."
+    "de": "„Die Rune ist Leben“: Ein Pflänzchen wächst aus nacktem Stein.", "en": "“The rune is life”: a little plant grows out of bare stone."
    },
    "learn": {
     "how": "kael",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "„Licht-Tor“: Ein Torbogen aus Licht zeigt, wo früher eine Tür war."
+    "de": "„Licht-Tor“: Ein Torbogen aus Licht zeigt, wo früher eine Tür war.", "en": "“Light-gate”: an archway of light shows where a door once stood."
    },
    "learn": {
     "how": "kael",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "„Stein-Himmel“: Ein Stein schwebt zum Himmel und bleibt dort hängen."
+    "de": "„Stein-Himmel“: Ein Stein schwebt zum Himmel und bleibt dort hängen.", "en": "“Stone-sky”: a stone floats up into the sky and stays there."
    },
    "learn": {
     "how": "kael",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "„Echo-Zeichen“: Du siehst, was an diesem Ort zuletzt gesagt wurde."
+    "de": "„Echo-Zeichen“: Du siehst, was an diesem Ort zuletzt gesagt wurde.", "en": "“Echo-sign”: you see what was last said in this place."
    },
    "learn": {
     "how": "kael",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "„Stilles Licht“: Ein Licht, das keinen Schatten wirft."
+    "de": "„Stilles Licht“: Ein Licht, das keinen Schatten wirft.", "en": "“Silent light”: a light that casts no shadow."
    },
    "learn": {
     "how": "kael",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "„Die Siegel“: Alte Inschriften zeichnen, wenn du sie berührst."
+    "de": "„Die Siegel“: Alte Inschriften zeichnen, wenn du sie berührst.", "en": "“The sigils”: ancient inscriptions draw themselves when you touch them."
    },
    "learn": {
     "how": "kael",
@@ -141,7 +141,7 @@
    "unlock": 2,
    "cost": 4,
    "description": {
-    "de": "„Lebender Stein“: Eine Steinfigur dreht kurz den Kopf nach dir."
+    "de": "„Lebender Stein“: Eine Steinfigur dreht kurz den Kopf nach dir.", "en": "“Living stone”: a stone statue briefly turns its head towards you."
    },
    "learn": {
     "how": "kael",
@@ -162,7 +162,7 @@
    "unlock": 2,
    "cost": 6,
    "description": {
-    "de": "„Himmelston“: Die Wolken über dir öffnen sich für einen Sonnenstrahl."
+    "de": "„Himmelston“: Die Wolken über dir öffnen sich für einen Sonnenstrahl.", "en": "“Sky-sign”: the clouds above you part for a ray of sunshine."
    },
    "learn": {
     "how": "kael",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "„Herrinnen-Licht“: Ein violetter Funke, den nur Nym erkennt."
+    "de": "„Herrinnen-Licht“: Ein violetter Funke, den nur Nym erkennt.", "en": "“Mistress-light”: a violet spark that only Nym recognises."
    },
    "learn": {
     "how": "kael",
@@ -204,7 +204,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "„Tor der Stille“: Zeigt dünne Orte zum Nachbild."
+    "de": "„Tor der Stille“: Zeigt dünne Orte zum Nachbild.", "en": "“Gate of silence”: reveals thin places to the Afterimage."
    },
    "learn": {
     "how": "kael",
@@ -225,7 +225,7 @@
    "unlock": 2,
    "cost": 6,
    "description": {
-    "de": "„Zeichen des Volkes“: Ein Kael-Echo zeichnet mit dir und zeigt dir eine verlorene Erinnerung."
+    "de": "„Zeichen des Volkes“: Ein Kael-Echo zeichnet mit dir und zeigt dir eine verlorene Erinnerung.", "en": "“Sign of the people”: a Kael echo draws with you and shows you a lost memory."
    },
    "learn": {
     "how": "kael",
@@ -246,7 +246,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "„Licht-Echo“: Eine Lichtgestalt wiederholt deine Bewegungen."
+    "de": "„Licht-Echo“: Eine Lichtgestalt wiederholt deine Bewegungen.", "en": "“Light-echo”: a figure of light mirrors your movements."
    },
    "learn": {
     "how": "kael",
@@ -267,7 +267,7 @@
    "unlock": 3,
    "cost": 6,
    "description": {
-    "de": "„Stein-Leben“: Moos und Blumen überwachsen eine Ruine für eine Nacht."
+    "de": "„Stein-Leben“: Moos und Blumen überwachsen eine Ruine für eine Nacht.", "en": "“Stone-life”: moss and flowers overgrow a ruin for one night."
    },
    "learn": {
     "how": "kael",
@@ -288,7 +288,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "„Stille-Rune“: Für einen Herzschlag siehst du die Ur-Rune, ohne sie zu zeichnen. Nachbild +1."
+    "de": "„Stille-Rune“: Für einen Herzschlag siehst du die Ur-Rune, ohne sie zu zeichnen. Nachbild +1.", "en": "“Silence-rune”: for one heartbeat you see the First Rune without drawing it. Afterimage +1."
    },
    "learn": {
     "how": "kael",
@@ -309,7 +309,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "„Himmelstor“: Ein Windstrom trägt dich zu einer Treibenden Insel hinauf."
+    "de": "„Himmelstor“: Ein Windstrom trägt dich zu einer Treibenden Insel hinauf.", "en": "“Sky-gate”: a wind current carries you up to a Drifting Isle."
    },
    "learn": {
     "how": "kael",

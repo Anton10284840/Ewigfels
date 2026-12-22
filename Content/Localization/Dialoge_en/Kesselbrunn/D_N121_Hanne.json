@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N121_Hanne.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hanne Brook",
+   "en": "Hanne Brook"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Na sieh mal an. Die Akademie lässt dich raus. Haben sie gemerkt, dass du schief pfeifst?",
+   "en": "Well, look at that. The Academy let you out. Did they notice your whistling's off-key?"
+  },
+  {
+   "line": 6,
+   "kind": "choice",
+   "de": "Ich wollte dich besuchen.",
+   "en": "I wanted to visit you."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mich? Ich bin nicht besuchenswert. Ich bin ein Möbelstück mit Meinung.",
+   "en": "Me? I'm not worth visiting. I'm a piece of furniture with opinions."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "... Schön, dass du da bist. Sag's keinem.",
+   "en": "... Good to have you here. Don't tell anyone."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was tropft denn hier so?",
+   "en": "What's dripping in here?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Das Dach. Das Dach tropft seit drei Wochen. Ich hab ihm gesagt, es soll aufhören. Es hört nicht auf mich. Wie alle hier.",
+   "en": "The roof. The roof's been dripping for three weeks. I told it to stop. It doesn't listen to me. Like everyone else around here."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "(Hanne umarmen)",
+   "en": "(Hug Hanne)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Na, na. Nicht zerdrücken. Ich bin alt und aus Pappe.",
+   "en": "There, there. Don't squash me. I'm old and made of cardboard."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "... Noch ein bisschen. Dann ist gut.",
+   "en": "... A little longer. Then that's enough."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Der Winter kommt. Wenn es reinschneit, schlafen die Kleinen in der Küche. Ist auch gemütlich. Rauchig, aber gemütlich.",
+   "en": "Winter's coming. If it snows in, the little ones sleep in the kitchen. It's cosy too. Smoky, but cosy."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ich flicke das Dach. Ich kann jetzt zaubern.",
+   "en": "I'll fix the roof. I can do magic now."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Zaubern. Dachdecken. Ist ja fast dasselbe.",
+   "en": "Magic. Roofing. Practically the same thing."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Na gut. Schiefer liegt am Grubenweg, bröselt da von allein ab. Nimm die Kinder mit, die wollen eh nicht stillsitzen.",
+   "en": "Oh, all right. There's slate by the pit road, it crumbles off on its own. Take the kids, they can't sit still anyway."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Warum lässt du es nicht reparieren?",
+   "en": "Why don't you get it repaired?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Weil der Dachdecker zu teuer ist und ich zu stur. Frag nicht weiter, sonst muss ich lügen, und ich lüge schlecht.",
+   "en": "Because the roofer's too expensive and I'm too stubborn. Don't ask more, or I'll have to lie, and I'm a bad liar."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Und Kind. Pass auf dich auf da oben in der Akademie. Du schreibst zu selten.",
+   "en": "And, child. Look after yourself up at that Academy. You don't write often enough."
+  }
+ ]
+}

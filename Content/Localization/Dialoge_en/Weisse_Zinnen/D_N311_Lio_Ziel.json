@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N311_Lio_Ziel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du hast ihn! Du hast den Käse einem Adler abgenommen! Das erzähl ich in Tiedmar jedem. Zweimal.",
+   "en": "You got it! You took the cheese off an eagle! I'm telling everyone in Tiedmar. Twice."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Du hast im Rennen ganz schön geflucht.",
+   "en": "You did quite a bit of swearing during the race."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Das war kein Fluchen. Das war ... Anfeuern. Mich selbst. Laut.",
+   "en": "That wasn't swearing. That was ... cheering. For myself. Loudly."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Der Käse gehört uns beiden.",
+   "en": "The cheese belongs to both of us."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Wirklich? Dann nehm ich die Rinde. Nein, Spaß. Ich nehm die Hälfte. Die größere.",
+   "en": "Really? Then I'll take the rind. No, kidding. I'll take half. The bigger half."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Weißt du, was komisch ist? Ich hab da oben fünf Minuten nicht an Mara gedacht. Fünf ganze Minuten.",
+   "en": "You know what's weird? Up there I didn't think about Mara for five minutes. Five whole minutes."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das fühlt sich gut an. Und ein bisschen falsch.",
+   "en": "That feels good. And a bit wrong."
+  }
+ ]
+}

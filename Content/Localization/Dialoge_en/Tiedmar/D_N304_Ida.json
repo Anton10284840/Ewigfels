@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N304_Ida.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ida Brack",
+   "en": "Ida Brack"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Die Heringskönigin. Achtzig Fass Ladung, zwölf Fass Ballast. Sie liegt seit dreißig Jahren im Becken, auf zwölf Faden Tiefe.",
+   "en": "The Herring Queen. Eighty barrels of cargo, twelve barrels of ballast. She's been lying in the basin for thirty years, twelve fathoms down."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich weiß das, weil ich jede Woche drüber fahre und mich ärgere.",
+   "en": "I know because I sail over her every week and get annoyed."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ich brauche ihre Schiffsglocke.",
+   "en": "I need her ship's bell."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Die Glocke. Natürlich die Glocke. Die liegt nicht mehr am Wrack. Die liegt im Nest.",
+   "en": "The bell. Of course it's the bell. It's not at the wreck any more. It's in the nest."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was liegt da sonst noch?",
+   "en": "What else is down there?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Die Salzmutter. Eine Krake, so groß wie das Zunfthaus. Sie sammelt Schiffsglocken. Dreihundert Stück, schätze ich. In Fässern gerechnet: viele.",
+   "en": "The Salt Mother. A kraken as big as the guildhall. She collects ships' bells. Three hundred of them, I reckon. In barrels: lots."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die Alte schläft am Nachmittag. Bei Flut. Nimm die Taucherglocke der Zunft, oder deine Robbe, wenn du eine hast.",
+   "en": "The Old Girl sleeps in the afternoon. At high tide. Take the guild's diving bell, or your seal if you've got one."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und fass nichts an, was nicht deine Glocke ist. Sie zählt nach. Sie zählt immer nach.",
+   "en": "And don't touch anything that isn't your bell. She counts them. She always counts them."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Danke, Ida.",
+   "en": "Thanks, Ida."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Bedank dich, wenn du zurück bist. Mit allen zehn Fingern.",
+   "en": "Thank me when you're back. With all ten fingers."
+  }
+ ]
+}

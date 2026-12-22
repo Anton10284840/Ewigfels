@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N104_Hinnerk.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hinnerk",
+   "en": "Hinnerk"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Schau nicht runter. Oder doch. Ist egal. Ich schau jeden Abend.",
+   "en": "Don't look down. Or do. Doesn't matter. I look every evening."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Siehst du sie? Das Fest. Die Lampions. Da vorn, das bin ich. Mit dem blauen Hut. Ich konnte tanzen damals.",
+   "en": "See them? The festival. The paper lanterns. There, at the front, that's me. In the blue hat. I could dance back then."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was ist in der Nacht passiert?",
+   "en": "What happened that night?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Konrad ist rausgerudert. Er wollte um Mitternacht die Festglocke läuten, auf der Insel. Das war Brauch.",
+   "en": "Konrad rowed out. He meant to ring the festival bell at midnight, out on the isle. That was the custom."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Nebel kam. Er kam nicht wieder.",
+   "en": "The fog came. He didn't come back."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Wer ist der Mann mit dem nassen Haar? Er steht neben mir. Im Wasser.",
+   "en": "Who's the man with the wet hair? He's standing next to me. In the water."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "... Den siehst du auch?",
+   "en": "... You see him too?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Das ist Konrad. Er steht da jeden Abend. Er zeigt immer auf die Insel.",
+   "en": "That's Konrad. He stands there every evening. He always points at the isle."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "(Schweigend neben ihm stehen)",
+   "en": "(Stand beside him in silence)"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Danke. Die meisten reden. Hier redet man nicht.",
+   "en": "Thank you. Most people talk. Here, we don't talk."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Wir haben gesungen. So laut. Das ganze Dorf. Man hat uns bis Uferlicht gehört.",
+   "en": "We were singing. So loud. The whole village. They could hear us all the way to Shorelight."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Und dann ... war da was. Draußen. Ich dachte ...",
+   "en": "And then ... there was something. Out there. I thought ..."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Nein. Nichts. Es war der Wind. Geh heim, Kind von der Akademie. Es ist spät.",
+   "en": "No. Nothing. It was the wind. Go home, child from the Academy. It's late."
+  }
+ ]
+}

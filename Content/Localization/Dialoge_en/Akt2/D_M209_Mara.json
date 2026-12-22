@@ -1,0 +1,113 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M209_Mara.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mara Vandermeer",
+   "en": "Mara Vandermeer"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mara!",
+   "en": "Mara!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Eins. Zwei. Drei. Vier.",
+   "en": "One. Two. Three. Four."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Mara, ich bin's! Lio! Ich hab ... ich hab das Lied ...",
+   "en": "Mara, it's me! Lio! I've ... I've got the song ..."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Du. Nicht er. Du.",
+   "en": "You. Not him. You."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Du bist das, wofür er uns nach Kesselbrunn geschickt hat.",
+   "en": "You're what he sent us to Kettlewell for."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Wer ist er? Wer hat euch geschickt?",
+   "en": "Who is he? Who sent you?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Der, der zuhört. Er hört alles. Auch dich. Besonders dich.",
+   "en": "The one who listens. He hears everything. You too. Especially you."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Du warst da, als Hanne starb.",
+   "en": "You were there when Hanne died."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Ich hab niemanden angefasst.",
+   "en": "... I didn't lay a finger on anyone."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Das ist keine Entschuldigung. Das ist eine Tatsache. Eins. Zwei.",
+   "en": "That's not an excuse. That's a fact. One. Two."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Lio hat jeden Abend für dich gespielt. Fünf Jahre lang.",
+   "en": "Lio played for you every evening. For five years."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Drei. Vier. Gleichschritt halten. Gleichschritt halten.",
+   "en": "Three. Four. Keep in step. Keep in step."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Mara, bitte.",
+   "en": "Mara, please."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Geh zur Seite, Lio. Ich will dir nicht wehtun.",
+   "en": "Step aside, Lio. I don't want to hurt you."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Novizen. Im Gleichschritt.",
+   "en": "Novices. In step."
+  }
+ ]
+}

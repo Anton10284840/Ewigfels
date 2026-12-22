@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M209_Lio_Nachher.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Sie hat dich rausgezogen. Hast du das gesehen? Sie hätte dich liegen lassen können. Hat sie nicht.",
+   "en": "She pulled you out. Did you see that? She could have left you lying there. She didn't."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Das heißt was. Oder?",
+   "en": "That means something. Right?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Das heißt, dass sie noch da ist. Irgendwo drin.",
+   "en": "It means she's still in there. Somewhere."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Irgendwo drin. Ja. Hinter dem Puls.",
+   "en": "Somewhere in there. Yeah. Behind the pulse."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Ich weiß es nicht, Lio.",
+   "en": "I don't know, Lio."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich auch nicht. Aber ich entscheide mich, dass es was heißt.",
+   "en": "Me neither. But I'm deciding that it means something."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und ... was sie gesagt hat. Brandheim-Kind. Was ist Brandheim?",
+   "en": "And ... what she said. Brandheim child. What's Brandheim?"
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Keine Ahnung. Eine Stadt?",
+   "en": "No idea. A town?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Steht in jedem Buch: Aderbrand, vor fünfzehn Jahren. Eine Unglücksstadt. Gesperrt. Kein Mensch wohnt da mehr.",
+   "en": "It's in every book: the Veinfire, fifteen years ago. A cursed town. Sealed off. Nobody lives there any more."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Sie hat gesagt, ich soll Edda fragen.",
+   "en": "She told me to ask Edda."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Edda. Natürlich Edda. Edda weiß alles und sagt nichts. Wie ein Buch mit Schloss.",
+   "en": "Edda. Of course Edda. Edda knows everything and says nothing. Like a book with a lock on it."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Egal, was es ist. Du bist mein bester Freund. Brandheim-Kind oder Kesselbrunn-Kind oder Kuchen-Kind. Ist mir egal.",
+   "en": "Whatever it is, you're my best friend. Brandheim child or Kettlewell child or cake child. I don't care."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Und jetzt raus hier, bevor der Rest auch noch einstürzt.",
+   "en": "Now let's get out of here before the rest of it caves in too."
+  }
+ ]
+}

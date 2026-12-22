@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N325_Saenger.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Der Letzte Zeichner",
+   "en": "The Last Scribe"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Der Stein kniet. Die Runenadern in seiner Brust flackern.)",
+   "en": "(The stone kneels. The rune veins in its chest flicker.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "DU ANTWORTEST RICHTIG. DAS HAT LANGE NIEMAND GETAN.",
+   "en": "YOU ANSWER TRUE. NO ONE HAS DONE THAT IN A LONG TIME."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "WIR WAREN SIEBEN. WIR ZEICHNETEN FÜR DIE TOTEN DES BECKENS, DAMIT SIE NICHT VERBLASSEN. ALS ALLE ERLOSCHEN, ZEICHNETEN WIR WEITER. FÜR NIEMANDEN.",
+   "en": "WE WERE SEVEN. WE DREW FOR THE DEAD OF THE BASIN, SO THEY WOULD NOT FADE. WHEN ALL WENT DARK, WE DREW ON. FOR NO ONE."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Warum hast du die Karawanen angegriffen?",
+   "en": "Why did you attack the caravans?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "ICH HABE SIE NICHT ANGEGRIFFEN. ICH HABE GEFRAGT. SIE HABEN NICHT GEANTWORTET. DANN WIRD DIE FRAGE HELLER.",
+   "en": "I DID NOT ATTACK THEM. I ASKED. THEY DID NOT ANSWER. THEN THE QUESTION BURNS BRIGHTER."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Du bist nicht mehr allein.",
+   "en": "You're not alone any more."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "(Ein leises, weiches Gefüge.) DAS IST EIN SCHÖNES WORT. ICH HEBE ES AUF.",
+   "en": "(A soft, gentle Weave.) THAT IS A BEAUTIFUL WORD. I WILL KEEP IT."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "ICH GEBE DIR DAS ZEICHEN. DAS TOTENLICHT. ES HÄLT, WAS VERBLASSEN WILL. EINEN ATEMZUG LANG.",
+   "en": "I GIVE YOU THE SIGN. THE DEATHLIGHT. IT HOLDS WHAT WANTS TO FADE. FOR THE SPAN OF ONE BREATH."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "WENN DU ES ZEICHNEST, ZEICHNE ICH MIT. AUCH WENN DU WEIT WEG BIST.",
+   "en": "WHEN YOU DRAW IT, I WILL DRAW WITH YOU. EVEN WHEN YOU ARE FAR AWAY."
+  }
+ ]
+}

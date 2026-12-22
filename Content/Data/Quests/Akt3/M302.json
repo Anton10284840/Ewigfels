@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Tiedmar: Möwen, Shantys, Fischsuppe. Lio ist zu Hause. Und eine Hafenkommissarin sucht sieben verschwundene Wirker.",
-    "en": "Tiedmar: gulls, shanties, fish soup. Lio is home. And a harbour inspector is looking for seven missing casters."
+    "en": "Tiedmar: gulls, shanties, fish soup. Lio is home. And a harbour inspector is looking for seven missing Wrights."
   },
   "dialogues": [
     "D_M302_Lio_Kai",
@@ -28,7 +28,7 @@
       "id": "s1_kai",
       "text": {
         "de": "Lio führt dich durch Möwenkai. Er übertreibt alles.",
-        "en": "Lio shows you around Gullquay. He exaggerates everything."
+        "en": "Lio shows you around Gull Quay. He exaggerates everything."
       },
       "objectives": [
         {
@@ -96,7 +96,7 @@
       "id": "s3_nell",
       "text": {
         "de": "Nell Tiedemann, Hafenkommissarin, braucht einen Wirker.",
-        "en": "Nell Tiedemann, harbour inspector, needs a caster."
+        "en": "Nell Tiedemann, harbour inspector, needs a Wright."
       },
       "objectives": [
         {
@@ -150,7 +150,7 @@
           "marker": "Ebbgrund_Rand",
           "text": {
             "de": "Folg der Spur bis an den Rand von Ebbgrund",
-            "en": "Follow the trail to the edge of Ebbgrund"
+            "en": "Follow the trail to the edge of Ebbhollow"
           }
         }
       ],

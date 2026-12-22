@@ -46,7 +46,7 @@
       "id": "s2_oel",
       "text": {
         "de": "Ottilie flackert. Mutter Gundel sagt, nur das Öl aus Uferlicht macht sie froh.",
-        "en": "Ottilie is flickering. Mother Gundel says only oil from Uferlicht makes her happy."
+        "en": "Ottilie is flickering. Mother Gundel says only oil from Shorelight makes her happy."
       },
       "objectives": [
         {
@@ -56,7 +56,7 @@
           "marker": "Uferlicht_Laden",
           "text": {
             "de": "Besorg Lampenöl in Uferlicht",
-            "en": "Get lamp oil in Uferlicht"
+            "en": "Get lamp oil in Shorelight"
           }
         },
         {

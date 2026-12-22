@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M303_Nell.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Nell Tiedemann",
+   "en": "Nell Tiedemann"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Hören Sie das?",
+   "en": "Do you hear that?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich hör gar nichts.",
+   "en": "I don't hear anything."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Eben. Die Windglocke oben auf dem Turm läutet bei jedem Wind. Seit hundert Jahren. Heute nicht.",
+   "en": "Exactly. The wind bell up on the tower rings with every breeze. Has for a hundred years. Not today."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Das ist ihr Signal. Wenn die Glocke schweigt, kommt das Schiff.",
+   "en": "That's their signal. When the bell goes silent, the ship comes."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Was ist der Plan?",
+   "en": "What's the plan?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Sie gehen hoch und bringen die Glocke wieder zum Läuten. Dann kommt die Hafenwache. Ich halte unten die Tür.",
+   "en": "You go up and get the bell ringing again. Then the harbour watch comes. I'll hold the door down here."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Und wenn es zu viele sind?",
+   "en": "And if there are too many of them?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Dann rennen Sie. Ich bin schon da unten und renne mit. Ich bin schnell für mein Alter.",
+   "en": "Then you run. I'll already be down here, and I'll run with you. I'm quick for my age."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Und ich?",
+   "en": "And me?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Sie, junger Mann, machen nichts kaputt.",
+   "en": "You, young man, will break nothing."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ich mach nie was kaputt. Fast nie. Selten.",
+   "en": "I never break anything. Almost never. Rarely."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ich hab Ihre Akte gelesen, Vandermeer.",
+   "en": "I've read your file, Vandermeer."
+  }
+ ]
+}

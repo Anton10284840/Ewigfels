@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N212_Prisma_See.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Großmutter Prisma",
+   "en": "Granny Prisma"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Still. Da. Hörst du das?",
+   "en": "Hush. There. Do you hear that?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Das Wasser ist türkis, oben. Darunter wird es grün, wie Moos im Frühling. Und ganz unten, da ist es fast weiß.",
+   "en": "The water is turquoise, up top. Below that it turns green, like moss in spring. And right at the bottom, it's almost white."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Die Inseln drehen sich. Langsam. Die rechte ist größer, sie hat einen Sprung, man hört ihn, wenn das Licht durchgeht.",
+   "en": "The islands are turning. Slowly. The right one is bigger, it has a crack, you can hear it when the light passes through."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Hab ich recht? Sag die Wahrheit.",
+   "en": "Am I right? Tell the truth."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Jedes Wort.",
+   "en": "Every word."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Dann hab ich es gesehen. Achtundvierzig Jahre hab ich gewartet. Es war es wert.",
+   "en": "Then I've seen it. Forty-eight years I waited. It was worth it."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Sie sehen mehr als ich.",
+   "en": "You see more than I do."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Natürlich. Du schaust nur. Ich höre zu.",
+   "en": "Of course. You only look. I listen."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich schleif dir was. Einen Quarz, der so klingt wie das hier. Den trägst du, und dann denkst du an eine blinde alte Frau, die einmal alles gesehen hat.",
+   "en": "I'll grind you something. A quartz that sounds like this. You'll wear it, and then you'll think of a blind old woman who once saw everything."
+  }
+ ]
+}

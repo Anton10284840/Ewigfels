@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Morgenroth.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Morgenroth",
+   "en": "Magistra Morgenroth"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Treten Sie näher. Ich sehe Sie nicht, aber ich höre, dass Sie die Stufen gezählt haben. Zweihundertvier. Alle zählen beim ersten Mal.",
+   "en": "Come closer. I can't see you, but I can hear that you counted the steps. Two hundred and four. Everyone counts the first time."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Fragen Sie ruhig weiter. Die Nacht ist lang.",
+   "en": "Do keep asking. The night is long."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wie können Sie Sternkunde lehren, wenn Sie ...?",
+   "en": "How can you teach astronomy when you ...?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Wenn ich nichts sehe? Die Sterne singen. Sehr leise, sehr hoch. Wie Glas, das man mit nassem Finger reibt. Die Augen sind dabei eher im Weg.",
+   "en": "When I can't see? The stars sing. Very softly, very high. Like glass rubbed with a wet finger. Eyes rather get in the way."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Hören Sie mal. Dort. Der helle Ton im Osten. Das ist die Lerche. Ein Stern. Er singt seit dreitausend Jahren dasselbe Lied und hat sich noch nie verspielt.",
+   "en": "Listen. There. The bright tone in the east. That's the Lark. A star. It has sung the same song for three thousand years and never once played a wrong note."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Erzählen Sie mir von den Monden.",
+   "en": "Tell me about the moons."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ilse ist die Ruhige. Groß, silbern, sie singt in tiefen, langen Tönen. Morn ist die Unruhige. Klein, rot, schnell, sie stottert.",
+   "en": "Ilse is the calm one. Large, silver, she sings in deep, long tones. Morn is the restless one. Small, red, quick, she stutters."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Wenn beide voll sind, singen sie zusammen. Und dann sieht man auch, was darunter liegt. Was man lieber nicht sehen will.",
+   "en": "When both are full, they sing together. And then you also see what lies beneath. What you'd rather not see."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Hören Sie auch mich?",
+   "en": "Can you hear me too?"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ja. Seit dem Winter klingen Sie wie ein Stern, der zu nah ist. Das ist nicht schlimm. Es ist nur laut. Für mich.",
+   "en": "Yes. Since winter you've sounded like a star that's too close. That's not bad. It's just loud. For me."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Gute Nacht, Magistra.",
+   "en": "Good night, Magistra."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Gute Nacht. Und schauen Sie auf dem Rückweg nach oben. Einer von uns sollte es tun.",
+   "en": "Good night. And look up on your way back. One of us ought to."
+  }
+ ]
+}

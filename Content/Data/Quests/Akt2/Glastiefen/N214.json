@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Hohlstollen",
-    "en": "Hollowshaft"
+    "en": "Hollow Tunnel"
   },
   "summary": {
     "de": "In Hohlstollen blinzelt niemand mehr. Niemand schläft. Ein Mädchen blinzelt heimlich, wenn keiner hinsieht, und hat Angst, dass es jemand merkt.",
-    "en": "In Hollowshaft no one blinks any more. No one sleeps. A girl blinks in secret when no one is looking, and is afraid someone will notice."
+    "en": "In Hollow Tunnel no one blinks any more. No one sleeps. A girl blinks in secret when no one is looking, and is afraid someone will notice."
   },
   "dialogues": [
     "D_N214_Ella",
@@ -27,7 +27,7 @@
       "id": "s1_dorf",
       "text": {
         "de": "Geh über die Laternenbrücke nach Hohlstollen.",
-        "en": "Cross the lantern bridge to Hollowshaft."
+        "en": "Cross the lantern bridge to Hollow Tunnel."
       },
       "objectives": [
         {
@@ -190,7 +190,7 @@
       "id": "s4_nacht",
       "text": {
         "de": "Zum ersten Mal seit einem Jahr: Licht aus in Hohlstollen.",
-        "en": "For the first time in a year: lights out in Hollowshaft."
+        "en": "For the first time in a year: lights out in Hollow Tunnel."
       },
       "objectives": [
         {

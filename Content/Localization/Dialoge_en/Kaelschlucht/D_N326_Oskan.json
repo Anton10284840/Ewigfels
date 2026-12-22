@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N326_Oskan.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Brunnenwart Oskan",
+   "en": "Wellkeeper Oskan"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Sprich auf die rechte Seite. Die linke hört nur noch das Meer, und das ist weit weg.",
+   "en": "Speak into my right side. The left only hears the sea now, and that's far away."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Unter uns spielt eine Orgel. Seit zweitausend Jahren. Das Wasser treibt sie, und sie treibt das Wasser. Solange sie richtig klingt, fließt die Quelle.",
+   "en": "Beneath us an organ plays. For two thousand years. The water drives it, and it drives the water. As long as it sounds right, the spring flows."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Und jetzt klingt sie falsch?",
+   "en": "And now it sounds wrong?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Zwei Töne fehlen. Ein Loch im Gefüge. Seit die Leute in Grau hier durchgezogen sind. Sie haben zwei Pfeifen mitgenommen. Für ihre Pulssteine.",
+   "en": "Two notes are missing. A hole in the Weave. Ever since the people in grey came through. They took two pipes. For their pulse stones."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wie lange hält die Quelle noch?",
+   "en": "How long will the spring last?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Einen Monat. Vielleicht zwei. Dann ist Sela ein Wort, das man über Sand sagt.",
+   "en": "A month. Maybe two. Then Sela will be a word people say about sand."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "In Vor-Kael liegen noch Pfeifen. Die Sänger aus Sand bewachen sie. Bring mir zwei. Die gleiche Länge wie die da. Und dann stimmen wir sie zusammen.",
+   "en": "There are still pipes in Vor-Kael. The singers of sand guard them. Bring me two. The same length as that one there. And then we'll tune them together."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich höre, ob es stimmt. Mit dem rechten Ohr. Das linke würde lügen.",
+   "en": "I'll hear if it's right. With my right ear. The left one would lie."
+  }
+ ]
+}

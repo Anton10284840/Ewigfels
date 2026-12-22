@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M207_Corvin.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Corvin Hale",
+   "en": "Corvin Hale"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich hab euch gesucht. Drei Türme, zwei Keller und ein sehr beleidigter Teekessel.",
+   "en": "I've been looking for you. Three towers, two cellars and one very offended teakettle."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Kakao. Mit Schaumtier. Ich hab es selbst gesungen, deshalb sieht es aus wie eine Kartoffel.",
+   "en": "Cocoa. With a foam animal. I drew it myself, which is why it looks like a potato."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Danke.",
+   "en": "Thanks."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ich hab einen Bruder verloren. Nicht so. Aber auch an etwas, das ihn mir genommen hat. Man hört nie auf, die Briefe aufzumachen.",
+   "en": "I lost a brother. Not like this. But to something that took him from me too. You never stop opening the letters."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wie haben Sie es ausgehalten?",
+   "en": "How did you bear it?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Gar nicht. Ich hab nur gelernt, es zu tragen. Halten ist nicht festhalten. Hat mir jemand mal gesagt.",
+   "en": "I didn't. I just learned to carry it. Holding on isn't clinging. Someone told me that once."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was können wir tun?",
+   "en": "What can we do?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Heute? Kakao trinken. Morgen? Gute Frage. Ich stelle gute Fragen. Antworten sind nicht mein Fach.",
+   "en": "Today? Drink cocoa. Tomorrow? Good question. I ask good questions. Answers aren't my subject."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Übrigens. Ganz nebenbei. Die Stille Hand baut in den Glastiefen Kael-Quarz ab. Das sagt man sich jedenfalls im Lehrerzimmer.",
+   "en": "By the way. Just in passing. The Silent Hand is mining Kael quartz in Glassdeep. Or so they say in the staff room."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich sag das nur, weil ihr es sowieso herausfinden würdet. Und weil ihr es lieber von mir hören sollt als von den Lauschern.",
+   "en": "I'm only telling you because you'd find out anyway. And because you should hear it from me rather than from the Eavesdroppers."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Aber geht nicht hin. Das ist ein Befehl. Ein sehr leiser.",
+   "en": "But don't go there. That's an order. A very quiet one."
+  }
+ ]
+}

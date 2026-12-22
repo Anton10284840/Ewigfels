@@ -1,0 +1,113 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M201_Edda_Grotte.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hier unten hört uns niemand. Nur der Wels. Und der redet nicht.",
+   "en": "No one can hear us down here. Only the catfish. And he doesn't talk."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Setzen Sie sich. Augen zu. Hören Sie auf Ihren Herzschlag.",
+   "en": "Sit down. Close your eyes. Listen to your heartbeat."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Die Rune, die im Winter aus Ihnen kam, ist noch da. Er schläft. Wir wecken ihn heute ein kleines bisschen. Und dann legen Sie ihn wieder hin.",
+   "en": "The rune that came out of you in winter is still there. It's sleeping. Today we'll wake it just a little. And then you'll lay it back down."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was ist das für eine Rune?",
+   "en": "What kind of rune is it?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Später.",
+   "en": "Later."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Ich habe Angst davor.",
+   "en": "I'm afraid of it."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Gut. Wer keine Angst davor hat, sollte ihn nicht tragen.",
+   "en": "Good. Anyone who isn't afraid of it shouldn't carry it."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Augen schließen)",
+   "en": "(Close your eyes)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Gut.",
+   "en": "Good."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Atmen. Nicht festhalten. Halten. Das ist ein Unterschied. Festhalten tut weh. Halten trägt.",
+   "en": "Breathe. Don't clutch it. Hold it. There's a difference. Clutching hurts. Holding carries."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Gut.",
+   "en": "Good."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Haben Sie so etwas schon einmal gehört?",
+   "en": "Have you ever seen anything like this before?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "... Ja. Einmal.",
+   "en": "... Yes. Once."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Fragen Sie mich nicht wo. Noch nicht. Ich verspreche Ihnen, dass ich es Ihnen sage. Nur nicht heute.",
+   "en": "Don't ask me where. Not yet. I promise I'll tell you. Just not today."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Danke, Magistra.",
+   "en": "Thank you, Magistra."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Danken Sie mir, wenn es funktioniert.",
+   "en": "Thank me when it works."
+  }
+ ]
+}

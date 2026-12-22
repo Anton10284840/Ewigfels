@@ -44,8 +44,8 @@
           "kind": "cast",
           "target": "A_Tischlied",
           "text": {
-            "de": "Summe das Tischzauber mit",
-            "en": "Hum along to the Table Song"
+            "de": "Zeichne den Tischzauber mit",
+            "en": "Trace along with the Table Charm"
           }
         }
       ],
@@ -83,7 +83,7 @@
       "id": "s3_treppe",
       "text": {
         "de": "Dein Turmsprecher führt dich über die Runentreppe.",
-        "en": "Your tower speaker leads you across the Note Stair."
+        "en": "Your tower speaker leads you across the Rune Stair."
       },
       "objectives": [
         {
@@ -93,7 +93,7 @@
           "marker": "Notentreppe",
           "text": {
             "de": "Lauf die Zeichenfolge der Runentreppe",
-            "en": "Walk the melody of the Note Stair"
+            "en": "Walk the sigil sequence of the Rune Stair"
           }
         },
         {
@@ -102,8 +102,8 @@
           "target": "A_Turmmelodie",
           "marker": "Turmtuer",
           "text": {
-            "de": "Summe die Turmlicht an der Tür",
-            "en": "Hum the tower melody at the door"
+            "de": "Zeichne das Turmlicht an der Tür",
+            "en": "Draw the Towerlight at the door"
           }
         }
       ],

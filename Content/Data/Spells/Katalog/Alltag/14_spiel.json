@@ -7,7 +7,7 @@
    "heft": "spiel",
    "name": {
     "de": "Funkenballwurf",
-    "en": "Bellball Throw"
+    "en": "Sparkball Throw"
    },
    "grundton": "Strom",
    "wirkart": "schnippen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Wirft den Funkenball mit Drall (Funkenball-Sport)."
+    "de": "Wirft den Funkenball mit Drall (Funkenball-Sport).", "en": "Throws the sparkball with spin (sparkball sport)."
    },
    "learn": {
     "how": "unterricht",
@@ -28,7 +28,7 @@
    "heft": "spiel",
    "name": {
     "de": "Funkenballfang",
-    "en": "Bellball Catch"
+    "en": "Sparkball Catch"
    },
    "grundton": "Hall",
    "wirkart": "kreisen",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Fängt den Ball aus der Luft und hält ihn kurz fest."
+    "de": "Fängt den Ball aus der Luft und hält ihn kurz fest.", "en": "Catches the ball in mid-air and holds it for a moment."
    },
    "learn": {
     "how": "unterricht",
@@ -49,7 +49,7 @@
    "heft": "spiel",
    "name": {
     "de": "Torlicht",
-    "en": "Goal Bell"
+    "en": "Goal Light"
    },
    "grundton": "Hall",
    "wirkart": "pfeifen",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Lässt die Torlicht des Gegners klingen, wenn der Ball nah genug ist."
+    "de": "Lässt das Torlicht des Gegners aufleuchten, wenn der Ball nah genug ist.", "en": "Lights up the opponent's goal light when the ball gets close enough."
    },
    "learn": {
     "how": "unterricht",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Startet ein freundliches Übungsduell mit einem NPC."
+    "de": "Startet ein freundliches Übungsduell mit einem NPC.", "en": "Starts a friendly practice duel with an NPC."
    },
    "learn": {
     "how": "unterricht",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Wer zündet zuerst alle Kerzen der Strecke? (Minispiel)"
+    "de": "Wer zündet zuerst alle Kerzen der Strecke? (Minispiel)", "en": "Who lights all the candles on the course first? (minigame)"
    },
    "learn": {
     "how": "mitschueler",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Baut eine Murmelbahn aus Licht."
+    "de": "Baut eine Murmelbahn aus Licht.", "en": "Builds a marble run out of light."
    },
    "learn": {
     "how": "mitschueler",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Wer berührt wird, leuchtet: der nächste Fänger."
+    "de": "Wer berührt wird, leuchtet: der nächste Fänger.", "en": "Whoever gets touched glows: they're it next."
    },
    "learn": {
     "how": "mitschueler",
@@ -154,7 +154,7 @@
    "heft": "spiel",
    "name": {
     "de": "Versteckhauch",
-    "en": "Hide Breath"
+    "en": "Hiding Breath"
    },
    "grundton": "Hall",
    "wirkart": "pusten",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Du wirst in Verstecken unauffälliger (Verstecken-Spiel, kein Kampf)."
+    "de": "Du wirst in Verstecken unauffälliger (Verstecken-Spiel, kein Kampf).", "en": "You're harder to spot in hiding places (hide-and-seek, not combat)."
    },
    "learn": {
     "how": "mitschueler",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt kurz, wie die Würfel fallen werden (nicht immer ehrlich)."
+    "de": "Zeigt kurz, wie die Würfel fallen werden (nicht immer ehrlich).", "en": "Briefly shows how the dice will fall (not always honestly)."
    },
    "learn": {
     "how": "meister",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Treibt dein Laternenboot im Rennen an."
+    "de": "Treibt dein Laternenboot im Rennen an.", "en": "Speeds your lantern boat along in the race."
    },
    "learn": {
     "how": "fest",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Alle Kegel fallen in einer Spirale."
+    "de": "Alle Kegel fallen in einer Spirale.", "en": "All the skittles fall in a spiral."
    },
    "learn": {
     "how": "unterricht",

@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M206_Varga_Sperre.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Rektorin Varga",
+   "en": "Headmistress Varga"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Kesselbrunn wurde angegriffen. Hanne Brook ist tot. Sie hat sechs Kinder gerettet.",
+   "en": "Kettlewell has been attacked. Hanne Brook is dead. She saved six children."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ab heute ist Nocturna geschlossen. Niemand verlässt den Fels bis zum Frühling.",
+   "en": "As of today, Nocturna is closed. No one leaves the Rock until spring."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Die Kinder aus dem Warmen Ofen wohnen jetzt hier. Wer ihnen nicht hilft, hat mit mir zu tun.",
+   "en": "The children from the Warm Oven live here now. Anyone who doesn't help them will answer to me."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Für Hanne Brook.",
+   "en": "For Hanne Brook."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "(Die Hand heben, wie alle anderen)",
+   "en": "(Raise your hand, like everyone else)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Eine Kerze anzünden)",
+   "en": "(Light a candle)"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Gut.",
+   "en": "Good."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Geht schlafen. Morgen wird es schwer. Übermorgen auch.",
+   "en": "Go to bed. Tomorrow will be hard. The day after, too."
+  }
+ ]
+}

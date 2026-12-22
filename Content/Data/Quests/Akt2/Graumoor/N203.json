@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Seit Altwacht klebt etwas Graues an dir. Bruder Ilmo kann es abwaschen. Er braucht nur drei Dinge. Langsam erklärt.",
-    "en": "Since Altwacht something grey has clung to you. Brother Ilmo can wash it off. He only needs three things. Explained slowly."
+    "en": "Since Oldwatch something grey has clung to you. Brother Ilmo can wash it off. He only needs three things. Explained slowly."
   },
   "dialogues": [
     "D_N203_Ilmo",
@@ -78,7 +78,7 @@
           "marker": "Irrlichtsenke",
           "text": {
             "de": "Fang ein Irrlicht in der Irrlichtsenke",
-            "en": "Catch a will-o'-wisp in the Wisp Hollow"
+            "en": "Catch a will-o'-wisp in Wisp Hollow"
           }
         }
       ],
@@ -98,7 +98,7 @@
       "id": "s3a_frei",
       "text": {
         "de": "Du hast das Irrlicht freigelassen. Es war ein Kind aus Moorwinkel. Ilmo nimmt ein anderes, schwächeres.",
-        "en": "You let the wisp go. It was a child from Moorwinkel. Ilmo uses another, weaker one."
+        "en": "You let the wisp go. It was a child from Mirenook. Ilmo uses another, weaker one."
       },
       "objectives": [
         {
