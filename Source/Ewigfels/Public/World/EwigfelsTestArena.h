@@ -59,6 +59,9 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Arena")
 	void ClearEnemies();
 
+	/** Mission läuft: keine Wellen, Platz geräumt, Übungs-Lio weg. Danach beginnt die Pause vor der ersten Welle neu. */
+	void SetPaused(bool bInPaused);
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Arena")
 	TArray<FEwigfelsArenaWave> Waves;
 
@@ -102,5 +105,7 @@ private:
 
 	int32 NextWave = 0;
 	float WaveClearedTime = -1.f;
+	bool bPaused = false;
+	TWeakObjectPtr<class AEwigfelsTestNPC> TestLio;
 	FTimerHandle WaveTimer;
 };

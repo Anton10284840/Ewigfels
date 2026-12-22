@@ -74,6 +74,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Dialogue")
 	void EndDialogue();
 
+	/** Anderer Sprecher im selben Gespräch (Gruppen-Szene). Gilt ab dem nächsten Schnitt. */
+	void SetPartner(AActor* Partner);
+
 	/** Schnitt auf eine Einstellung. bOnPartner = auf das Gegenüber, sonst auf den Spieler. */
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Dialogue")
 	void SetShot(EEwigfelsDialogueShot Shot, bool bOnPartner);

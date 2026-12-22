@@ -11,6 +11,7 @@
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsComboComponent.h"
+#include "Dialogue/EwigfelsDialogueRunnerComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
@@ -86,6 +87,7 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	Caster = CreateDefaultSubobject<UEwigfelsSpellCasterComponent>(TEXT("Caster"));
 	LockOn = CreateDefaultSubobject<UEwigfelsLockOnComponent>(TEXT("LockOn"));
 	DialogueCamera = CreateDefaultSubobject<UEwigfelsDialogueCameraComponent>(TEXT("DialogueCamera"));
+	DialogueRunner = CreateDefaultSubobject<UEwigfelsDialogueRunnerComponent>(TEXT("DialogueRunner"));
 	Appearance = CreateDefaultSubobject<UEwigfelsAppearanceComponent>(TEXT("Appearance"));
 	Spellbook = CreateDefaultSubobject<UEwigfelsSpellbookComponent>(TEXT("Spellbook"));
 
@@ -298,6 +300,11 @@ void AEwigfelsCharacter::InputLookStick(const FInputActionValue& Value)
 
 void AEwigfelsCharacter::InputJump()
 {
+	if (DialogueRunner->IsActive())
+	{
+		DialogueRunner->Advance();
+		return;
+	}
 	if (bInputBlocked || !Combat->CanAct())
 	{
 		return;
@@ -431,6 +438,12 @@ void AEwigfelsCharacter::InputCastBasic()
 
 void AEwigfelsCharacter::CastSlot(int32 Slot)
 {
+	if (DialogueRunner->IsActive())
+	{
+		// Im Gespräch: Klick/RT = weiter, 1–6 = Antwort
+		Slot == 0 ? DialogueRunner->Advance() : DialogueRunner->Choose(Slot - 1);
+		return;
+	}
 	if (bInputBlocked || Combat->IsDead())
 	{
 		return;
@@ -449,6 +462,12 @@ void AEwigfelsCharacter::CastSlot(int32 Slot)
 
 void AEwigfelsCharacter::SelectSet(int32 SetIndex)
 {
+	if (DialogueRunner->IsActive())
+	{
+		// Steuerkreuz: oben/links = vorige Antwort, unten/rechts = nächste
+		DialogueRunner->MoveSelection(SetIndex == 0 || SetIndex == 3 ? -1 : 1);
+		return;
+	}
 	if (bInputBlocked || Combat->IsDead() || SetIndex == Caster->GetActiveSet())
 	{
 		return;
@@ -462,6 +481,11 @@ void AEwigfelsCharacter::InputSetCycle(const FInputActionValue& Value)
 	const float Axis = Value.Get<float>();
 	if (FMath::IsNearlyZero(Axis))
 	{
+		return;
+	}
+	if (DialogueRunner->IsActive())
+	{
+		DialogueRunner->MoveSelection(Axis > 0.f ? -1 : 1);
 		return;
 	}
 	// Rad nach oben = voriges Set, nach unten = nächstes (wie Waffenwechsel üblich)
@@ -612,6 +636,11 @@ void AEwigfelsCharacter::InputSwitchTarget(const FInputActionValue& Value)
 
 void AEwigfelsCharacter::InputInteract()
 {
+	if (DialogueRunner->IsActive())
+	{
+		DialogueRunner->Advance();
+		return;
+	}
 	if (DialogueCamera->IsDialogueActive())
 	{
 		DialogueCamera->Advance();

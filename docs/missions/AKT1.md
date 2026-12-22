@@ -36,8 +36,9 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 8. **Laternenkrähen** begrüßen das Boot, eine klaut die Papierkrone.
 9. **Aufstieg zum Tor** (312 Stufen, Lio zählt). Optional Laternen am Pfad entzünden.
 
-**Gegner:** keine. **Rätsel:** keins, nur Staunen.
-**Dialoge:** D_M101_Lio (Boot), D_M101_Hanne (Abschied).
+**Gegner:** nur freiwillig: 2 Pilzbrut am Waldweg zum Tor (22.12.2026 ergänzt, damit schon die erste Mission einen Kampf hat). **Rätsel:** keins, nur Staunen.
+**Dialoge:** D_M101_Lio (Boot), D_M101_Hanne (Abschied), D_M101_Edda (Tor).
+**Spielbare Fassung:** `Content/Data/World/Missionen/M101.json`. Noch nicht drin: Papierkrone, Laternenkrähen, Glockenwels, fahrendes Boot, echte Treppe (Waldweg statt 312 Stufen).
 **Cutscenes:** Nebel reißt auf (40 s), Glockenwels (15 s).
 **Belohnung:** 100 EP, Wollschal (Kosmetik, Hals), Siegel *Funkenschnipp*, `rel:Lio+5`.
 **Haken:** Am Tor wartet Edda. Sie schaut den Spieler eine Sekunde zu lang an und sagt nur: „Sie sind spät. Wie immer.“ („Wie immer?“ fragt Lio. Edda geht.)
