@@ -108,6 +108,20 @@ namespace
 		if (S == TEXT("self"))       { Out = EEwigfelsSpellDelivery::Self; return true; }
 		if (S == TEXT("beam"))       { Out = EEwigfelsSpellDelivery::Beam; return true; }
 		if (S == TEXT("ground"))     { Out = EEwigfelsSpellDelivery::Ground; return true; }
+		if (S == TEXT("object"))     { Out = EEwigfelsSpellDelivery::Object; return true; }
+		if (S == TEXT("ally"))       { Out = EEwigfelsSpellDelivery::Ally; return true; }
+		if (S == TEXT("touch"))      { Out = EEwigfelsSpellDelivery::Touch; return true; }
+		return false;
+	}
+
+	bool ParseSpellObject(const FString& S, EEwigfelsSpellObject& Out)
+	{
+		if (S == TEXT("wall"))   { Out = EEwigfelsSpellObject::Wall; return true; }
+		if (S == TEXT("ward"))   { Out = EEwigfelsSpellObject::Ward; return true; }
+		if (S == TEXT("mist"))   { Out = EEwigfelsSpellObject::Mist; return true; }
+		if (S == TEXT("lure"))   { Out = EEwigfelsSpellObject::Lure; return true; }
+		if (S == TEXT("double")) { Out = EEwigfelsSpellObject::Double; return true; }
+		if (S == TEXT("helper")) { Out = EEwigfelsSpellObject::Helper; return true; }
 		return false;
 	}
 
@@ -123,6 +137,16 @@ namespace
 		if (S == TEXT("lift"))             { Out = EEwigfelsSpellEffectType::Lift; return true; }
 		if (S == TEXT("slam"))             { Out = EEwigfelsSpellEffectType::Slam; return true; }
 		if (S == TEXT("interrupt"))        { Out = EEwigfelsSpellEffectType::Interrupt; return true; }
+		if (S == TEXT("blink"))            { Out = EEwigfelsSpellEffectType::Blink; return true; }
+		if (S == TEXT("link"))             { Out = EEwigfelsSpellEffectType::Link; return true; }
+		if (S == TEXT("levitate"))         { Out = EEwigfelsSpellEffectType::Levitate; return true; }
+		if (S == TEXT("repair"))           { Out = EEwigfelsSpellEffectType::Repair; return true; }
+		if (S == TEXT("unlock"))           { Out = EEwigfelsSpellEffectType::Unlock; return true; }
+		if (S == TEXT("resize"))           { Out = EEwigfelsSpellEffectType::Resize; return true; }
+		if (S == TEXT("memory"))           { Out = EEwigfelsSpellEffectType::Memory; return true; }
+		if (S == TEXT("rewind"))           { Out = EEwigfelsSpellEffectType::Rewind; return true; }
+		if (S == TEXT("transform"))        { Out = EEwigfelsSpellEffectType::Transform; return true; }
+		if (S == TEXT("calm"))             { Out = EEwigfelsSpellEffectType::Calm; return true; }
 		return false;
 	}
 
@@ -257,6 +281,18 @@ namespace
 		Del.Delay = FMath::Clamp(ReadFloat(D, TEXT("delay"), Del.Delay), 0.f, 5.f);
 		Del.Ticks = FMath::Clamp(ReadInt(D, TEXT("ticks"), Del.Ticks), 1, 40);
 		Del.TickInterval = FMath::Clamp(ReadFloat(D, TEXT("tick_interval"), Del.TickInterval), 0.05f, 5.f);
+		if (Del.Type == EEwigfelsSpellDelivery::Object)
+		{
+			FString Object;
+			if (!D->TryGetStringField(TEXT("object"), Object) || !ParseSpellObject(Object, Del.Object))
+			{
+				Ctx.Error(Where + TEXT(".delivery"), FString::Printf(TEXT("unbekanntes object '%s'"), *Object));
+			}
+			Del.Duration = FMath::Clamp(ReadFloat(D, TEXT("duration"), Del.Duration), 0.5f, 120.f);
+			Del.Count = FMath::Clamp(ReadInt(D, TEXT("count"), Del.Count), 1, 6);
+			Del.Creature = ReadSpellName(D, TEXT("creature"));
+			Del.Repels = ReadSpellName(D, TEXT("repels"));
+		}
 
 		ReadSpellEffects(S, TEXT("effects"), Where, Ctx, Out.Effects);
 		ReadSpellEffects(S, TEXT("on_parry"), Where, Ctx, Out.OnParry);
@@ -374,6 +410,15 @@ namespace
 		Out.Look = ReadSpellName(S, TEXT("look"));
 		Out.bBreaksOnDamage = ReadBool(S, TEXT("breaks_on_damage"), false);
 		Out.bReflectsProjectiles = ReadBool(S, TEXT("reflects_projectiles"), false);
+		Out.FallSpeed = FMath::Max(0.f, ReadFloat(S, TEXT("fall_speed"), 0.f));
+		Out.ClimbSpeed = FMath::Max(0.f, ReadFloat(S, TEXT("climb_speed"), 0.f));
+		Out.DamageTakenMultiplier = FMath::Clamp(ReadFloat(S, TEXT("damage_taken_mult"), 1.f), 0.f, 5.f);
+		Out.bHidden = ReadBool(S, TEXT("hidden"), false);
+		Out.bCalms = ReadBool(S, TEXT("calms"), false);
+		Out.bFlees = ReadBool(S, TEXT("flees"), false);
+		Out.AmbushMultiplier = FMath::Clamp(ReadFloat(S, TEXT("ambush_mult"), 1.f), 1.f, 10.f);
+		Out.RevealRadius = FMath::Max(0.f, ReadFloat(S, TEXT("reveal_radius"), 0.f));
+		Out.ShyFaction = ReadSpellName(S, TEXT("shy_faction"));
 		FString Hex;
 		if (S->TryGetStringField(TEXT("color"), Hex) && !EwigfelsSpells::ParseHexColor(Hex, Out.Color))
 		{

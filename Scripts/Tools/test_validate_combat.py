@@ -95,6 +95,22 @@ class CombatValidatorTest(unittest.TestCase):
         self.write([hieb, ansturm], creatures=[{**klein, "attack_range": 400}])
         self.assertIn("kommt nie dran", run(self.tmp)[1])
 
+    def test_phasen_und_aufgeben(self):
+        name = {"de": "G", "en": "G"}
+        boss = {"id": "B", "name": name, "behavior": "ranged", "attack_range": 1000, "preferred_range": 800, "spells": ["probe"],
+                "phases": [{"at": 0.6, "name": name, "summon": {"creature": "B2", "count": 2}}, {"at": 0.3, "name": name, "ward": "kraft"}],
+                "surrender": {"at": 0.1}}
+        helfer = {"id": "B2", "name": name, "behavior": "dummy"}
+        self.write([spell(kind="gegner")], creatures=[boss, helfer])
+        self.assertIn("0 Fehler, 0 Warnungen", run(self.tmp)[1])
+        kaputt = {**boss, "phases": [{"at": 0.3, "name": name, "spells": ["fehlt"]}, {"at": 0.6, "name": name, "summon": {"creature": "X"}}],
+                  "surrender": {"at": 0.5}, "on_death_spawn": {"creature": "B"}}
+        self.write([spell()], creatures=[kaputt])
+        out = run(self.tmp)[1]
+        for text in ("Zauber 'fehlt' gibt es nicht", "kleiner als in der Phase davor", "Gegner 'X' gibt es nicht",
+                     "unter der letzten Phase", "endlose Brut"):
+            self.assertIn(text, out)
+
     def test_anim_set_nur_aus_derselben_datei(self):
         g = {"id": "G1", "name": {"de": "G", "en": "G"}, "behavior": "dummy", "look": {"anim_set": "gideon"}}
         self.write([spell()], creatures=[g])

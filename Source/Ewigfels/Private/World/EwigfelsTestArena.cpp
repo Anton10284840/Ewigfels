@@ -3,6 +3,7 @@
 #include "World/EwigfelsTestArena.h"
 #include "Engine/StaticMeshActor.h"
 #include "World/EwigfelsTestNPC.h"
+#include "World/EwigfelsSpellProp.h"
 #include "World/EwigfelsThrowable.h"
 #include "Magic/EwigfelsSpellTypes.h"
 #include "World/EwigfelsMirror.h"
@@ -273,6 +274,7 @@ void AEwigfelsTestArena::SpawnStatic()
 	SpawnEnemy(TEXT("Uebungspuppe"), Base + FVector(-700.f, 250.f, 100.f), FRotator(0.f, 180.f, 0.f));
 
 	SpawnThrowables();
+	AEwigfelsSpellProp::SpawnShowcase(GetWorld(), Base);
 
 	// Lio auf dem Platz
 	FActorSpawnParameters Params;
@@ -306,8 +308,8 @@ void AEwigfelsTestArena::CheckWave()
 {
 	WaveEnemies.RemoveAll([](const TWeakObjectPtr<AActor>& A)
 	{
-		const UEwigfelsCombatComponent* C = UEwigfelsCombatComponent::Find(A.Get());
-		return !C || C->IsDead();
+		const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(A.Get());
+		return !Enemy || Enemy->IsDefeated();
 	});
 	const float Now = GetWorld()->GetTimeSeconds();
 	if (WaveEnemies.Num() > 0)

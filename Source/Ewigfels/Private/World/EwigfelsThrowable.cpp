@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "World/EwigfelsThrowable.h"
+#include "World/EwigfelsSpellTargetComponent.h"
 #include "Ewigfels.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
@@ -122,6 +123,11 @@ AEwigfelsThrowable::AEwigfelsThrowable()
 	Mesh->SetNotifyRigidBodyCollision(true);
 	Mesh->BodyInstance.bUseCCD = true;
 	Mesh->SetCanEverAffectNavigation(false);
+
+	SpellTarget = CreateDefaultSubobject<UEwigfelsSpellTargetComponent>(TEXT("SpellTarget"));
+	SpellTarget->bLevitates = true;
+	SpellTarget->bResizable = true;
+	SpellTarget->bRewindable = true;
 }
 
 void AEwigfelsThrowable::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -190,19 +196,10 @@ FVector AEwigfelsThrowable::ThrowVelocity(const FVector& From, const FVector& To
 	return Delta / Time + FVector(0.0, 0.0, 0.5f * Gravity * Time);
 }
 
-bool AEwigfelsThrowable::HandleSpell(AActor* Caster, const FEwigfelsSpellDef& Spell, const FVector& Direction, AActor* LockedTarget)
+FVector AEwigfelsThrowable::AimPoint(AActor* Caster, const FVector& Direction, AActor* LockedTarget)
 {
-	UWorld* World = Caster && Caster->HasAuthority() ? Caster->GetWorld() : nullptr;
-	const bool bForce = Spell.Category == EEwigfelsSpellCategory::Force;
-	const bool bAttack = Spell.Category == EEwigfelsSpellCategory::None || Spell.Category == EEwigfelsSpellCategory::Damage;
-	if (!World || (!bForce && !bAttack) || Spell.Delivery.Type == EEwigfelsSpellDelivery::Self || Spell.Delivery.Type == EEwigfelsSpellDelivery::Shield)
-	{
-		return false;
-	}
 	const FVector Eye = Caster->GetActorLocation();
 	const FVector Aim = Direction.GetSafeNormal();
-	const bool bPull = bForce && Spell.Effects.ContainsByPredicate([](const FEwigfelsSpellEffect& E) { return E.Type == EEwigfelsSpellEffectType::Pull; });
-
 	// Ziel: angepeilt, sonst der Nächste vor der Nase, sonst geradeaus
 	AActor* Target = LockedTarget;
 	if (!Target)
@@ -218,7 +215,39 @@ bool AEwigfelsThrowable::HandleSpell(AActor* Caster, const FEwigfelsSpellDef& Sp
 			}
 		}
 	}
-	const FVector Point = Target ? Target->GetActorLocation() : Eye + Aim * 1800.f;
+	return Target ? Target->GetActorLocation() : Eye + Aim * 1800.f;
+}
+
+bool AEwigfelsThrowable::ThrowHeld(AActor* Caster, const FVector& Direction, AActor* LockedTarget, FVector& OutPoint)
+{
+	for (TActorIterator<AEwigfelsThrowable> It(Caster->GetWorld()); It; ++It)
+	{
+		if (It->Holder == Caster && !It->bBroken)
+		{
+			OutPoint = It->GetActorLocation();
+			It->ThrowAt(Caster, AimPoint(Caster, Direction, LockedTarget));
+			return true;
+		}
+	}
+	return false;
+}
+
+bool AEwigfelsThrowable::HandleSpell(AActor* Caster, const FEwigfelsSpellDef& Spell, const FVector& Direction, AActor* LockedTarget)
+{
+	UWorld* World = Caster && Caster->HasAuthority() ? Caster->GetWorld() : nullptr;
+	const bool bForce = Spell.Category == EEwigfelsSpellCategory::Force;
+	const bool bAttack = Spell.Category == EEwigfelsSpellCategory::None || Spell.Category == EEwigfelsSpellCategory::Damage;
+	if (!World || (!bForce && !bAttack) || Spell.Delivery.Type == EEwigfelsSpellDelivery::Self
+		|| Spell.Delivery.Type == EEwigfelsSpellDelivery::Object || Spell.Delivery.Type == EEwigfelsSpellDelivery::Ally || Spell.Delivery.Type == EEwigfelsSpellDelivery::Touch
+		|| Spell.Delivery.Type == EEwigfelsSpellDelivery::Shield)
+	{
+		return false;
+	}
+	const FVector Eye = Caster->GetActorLocation();
+	const FVector Aim = Direction.GetSafeNormal();
+	const bool bPull = bForce && Spell.Effects.ContainsByPredicate([](const FEwigfelsSpellEffect& E) { return E.Type == EEwigfelsSpellEffectType::Pull; });
+
+	const FVector Point = AimPoint(Caster, Direction, LockedTarget);
 
 	AEwigfelsThrowable* Nearest = nullptr;
 	float NearestDist = FMath::Square(GrabRange);

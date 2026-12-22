@@ -8,6 +8,7 @@
 #include "AI/EwigfelsCreatureTypes.h"
 #include "EwigfelsEnemy.generated.h"
 
+class UEwigfelsBossComponent;
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
 class UEwigfelsPlaceholderBody;
@@ -43,6 +44,10 @@ public:
 	void SetHunting(bool bHunt) { bHunting = bHunt; }
 	bool IsHunting() const { return bHunting; }
 
+	/** Helfer aus einem Siegel (Belebung, Stummer Kreis): kämpft Seconds s für Summoner. Nur Server. */
+	static AEwigfelsEnemy* SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds);
+	AActor* GetMaster() const { return Master.Get(); }
+
 	const FEwigfelsCreatureDef* GetCreatureDef() const;
 
 	UEwigfelsCreatureBodyComponent* GetBody() const { return Body; }
@@ -61,6 +66,21 @@ public:
 
 	UEwigfelsCombatComponent* GetCombat() const { return Combat; }
 	UEwigfelsSpellCasterComponent* GetCaster() const { return Caster; }
+	UEwigfelsBossComponent* GetBoss() const { return Boss; }
+
+	/** Angriffe der laufenden Kampfphase (sonst die des Typs). */
+	const TArray<FName>& GetActiveSpells() const;
+
+	/** Hat aufgegeben: neutral, kniet. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
+	bool IsSurrendered() const;
+
+	/** Tot oder aufgegeben: für Wellen und Quests erledigt. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
+	bool IsDefeated() const;
+
+	/** Lokal, alle Maschinen: Platzhalter-Körper geht in die Knie (echte Figuren zeigen ihre Taumel-Pose). */
+	void PlaySurrenderPose();
 
 	/** Gerade am Ausholen (Vorwarnung). Für HUD und Animation. */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
@@ -80,6 +100,9 @@ public:
 
 	/** KI setzt das Ziel vor jedem Angriff. Nur Server, wird repliziert. */
 	void SetThreatTarget(AActor* NewTarget) { ThreatTarget = NewTarget; }
+
+	/** Scheut das Licht des Ziels: geht gebremst (Server, KI). */
+	void SetLightShy(bool bShy) { bLightShy = bShy; }
 
 	/** Lauf- oder Gehtempo setzen (Server, KI). */
 	void SetRunning(bool bRun);
@@ -102,6 +125,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI")
 	TObjectPtr<UEwigfelsCreatureBodyComponent> Body;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI")
+	TObjectPtr<UEwigfelsBossComponent> Boss;
 
 	virtual void NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation,
 		FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit) override;
@@ -137,6 +163,9 @@ private:
 
 	EEwigfelsSpellCategory StartWard = EEwigfelsSpellCategory::None;
 	bool bHunting = false;
+	bool bLightShy = false;
+	/** Nur Server: gesetzt bei Helfern. */
+	TWeakObjectPtr<AActor> Master;
 	bool bFlung = false;
 	bool bBounced = false;
 	FVector LastVelocity = FVector::ZeroVector;

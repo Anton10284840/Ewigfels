@@ -2,6 +2,10 @@
 
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
+#include "Magic/EwigfelsSpellObject.h"
+#include "Quest/EwigfelsQuestSubsystem.h"
+#include "UI/EwigfelsRuneLock.h"
+#include "World/EwigfelsSpellTargetComponent.h"
 #include "World/EwigfelsThrowable.h"
 #include "Magic/EwigfelsSpellProjectile.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
@@ -11,6 +15,7 @@
 #include "Ewigfels.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameInstance.h"
+#include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/GameStateBase.h"
@@ -664,9 +669,22 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	AActor* Owner = GetOwner();
 	UWorld* World = GetWorld();
 	const bool bChainEnd = ChainIndex + 1 >= Spell.Delivery.Chain;
+	LeaveStealth(Spell);
+	AEwigfelsSpellObject::HandleSpell(Owner, Spell, AimPoint);
 	if (UEwigfelsCombatComponent* Combat = GetCombat(); Combat && Combat->GetTeam() == EEwigfelsTeam::Player)
 	{
 		AEwigfelsThrowable::HandleSpell(Owner, Spell, Direction, PendingTarget.Get());
+		// Quest-Ziel {kind: cast, target: Katalog-Nummer oder id}
+		const APawn* Pawn = Cast<APawn>(Owner);
+		if (UEwigfelsQuestSubsystem* Quests = Pawn && Pawn->IsPlayerControlled() && World->GetGameInstance()
+			? World->GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
+		{
+			Quests->ReportEvent(TEXT("cast"), Spell.Id.ToString());
+			if (!Spell.CatalogId.IsNone())
+			{
+				Quests->ReportEvent(TEXT("cast"), Spell.CatalogId.ToString());
+			}
+		}
 	}
 
 	switch (Spell.Delivery.Type)
@@ -718,6 +736,37 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 		EwigfelsSpellEffects::ApplyEffects(Spell, Spell.Effects, Hit);
 		break;
 	}
+	case EEwigfelsSpellDelivery::Ally:
+	{
+		FEwigfelsSpellHit Hit;
+		Hit.Caster = Owner;
+		Hit.Target = EwigfelsSpellEffects::FindAlly(Owner, Direction, Spell.Delivery.Range);
+		Hit.Location = Hit.Target->GetActorLocation();
+		EwigfelsSpellEffects::ApplyEffects(Spell, Spell.Effects, Hit);
+		break;
+	}
+	case EEwigfelsSpellDelivery::Object:
+	{
+		const FVector Point = ResolveGroundPoint(Spell, AimPoint);
+		Multicast_GroundFx(Spell.Id, Point, -1);
+		AEwigfelsSpellObject::Place(Owner, Spell, Point);
+		for (AActor* Target : Spell.Effects.Num() ? EwigfelsSpellEffects::GatherSphere(Owner, Point + FVector(0.0, 0.0, 90.0), Spell.Delivery.Radius) : TArray<AActor*>())
+		{
+			FEwigfelsSpellHit Hit;
+			Hit.Caster = Owner;
+			Hit.Target = Target;
+			Hit.Location = Target->GetActorLocation();
+			EwigfelsSpellEffects::ApplyEffects(Spell, Spell.Effects, Hit);
+		}
+		break;
+	}
+	case EEwigfelsSpellDelivery::Touch:
+	{
+		FVector End;
+		const bool bHit = UEwigfelsSpellTargetComponent::Touch(Owner, Spell, Direction, PendingTarget.Get(), End);
+		Multicast_BeamFired(Spell.Id, Origin, End, -Direction, bHit, 0);
+		break;
+	}
 	case EEwigfelsSpellDelivery::Beam:
 	{
 		FVector End;
@@ -763,6 +812,56 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	}
 
 	Multicast_SpellReleased(Spell.Id, Origin, Direction);
+}
+
+void UEwigfelsSpellCasterComponent::StartLock(UEwigfelsSpellTargetComponent* Lock)
+{
+	OpenLock = Lock;
+	Client_OpenLock(Lock);
+}
+
+void UEwigfelsSpellCasterComponent::Client_OpenLock_Implementation(UEwigfelsSpellTargetComponent* Lock)
+{
+	const APawn* Pawn = Cast<APawn>(GetOwner());
+	const APlayerController* PC = Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr;
+	const ULocalPlayer* LP = PC ? PC->GetLocalPlayer() : nullptr;
+	if (UEwigfelsRuneLockSubsystem* Runes = LP ? LP->GetSubsystem<UEwigfelsRuneLockSubsystem>() : nullptr)
+	{
+		Runes->Open(this, Lock);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::Server_LockSolved_Implementation(UEwigfelsSpellTargetComponent* Lock)
+{
+	if (Lock && Lock == OpenLock.Get() && FVector::Dist(Lock->GetOwner()->GetActorLocation(), GetOwner()->GetActorLocation()) < 1500.f)
+	{
+		OpenLock.Reset();
+		Lock->Unlock();
+	}
+}
+
+void UEwigfelsSpellCasterComponent::LeaveStealth(const FEwigfelsSpellDef& Spell)
+{
+	UEwigfelsCombatComponent* Combat = GetCombat();
+	const FEwigfelsStatusDef* Veil = Combat && Spell.Delivery.Type != EEwigfelsSpellDelivery::Self && Spell.Delivery.Type != EEwigfelsSpellDelivery::Object && Spell.Delivery.Type != EEwigfelsSpellDelivery::Touch
+		? Combat->FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.bHidden; }) : nullptr;
+	if (Veil)
+	{
+		AmbushMultiplier = Veil->AmbushMultiplier;
+		AmbushUntil = GetWorld()->GetTimeSeconds() + 2.f; // so lange darf das Geschoss unterwegs sein
+		Combat->RemoveStatus(Veil->Id);
+	}
+}
+
+float UEwigfelsSpellCasterComponent::ConsumeAmbush()
+{
+	const float T = GetWorld()->GetTimeSeconds();
+	if (T > AmbushUntil)
+	{
+		return 1.f;
+	}
+	AmbushUntil = T; // alle Ziele desselben Schlags zählen noch, danach ist es vorbei
+	return AmbushMultiplier;
 }
 
 void UEwigfelsSpellCasterComponent::BounceBeam(const FEwigfelsSpellDef& Spell, AActor* FirstTarget, const TArray<AActor*>& AlreadyHit)

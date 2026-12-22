@@ -71,6 +71,52 @@ struct EWIGFELS_API FEwigfelsCreatureLook
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath ShieldMesh;
 };
 
+/** Gerufene Helfer: "summon": { "creature": "Novize", "count": 2, "bound": false }. */
+USTRUCT(BlueprintType)
+struct EWIGFELS_API FEwigfelsSummon
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FName Creature;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") int32 Count = 0;
+	/** Marionetten: fallen um, sobald ihr Meister besiegt ist. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bBound = false;
+};
+
+/** Kampfphase eines Bosses, beginnt bei At × Leben. */
+USTRUCT(BlueprintType)
+struct EWIGFELS_API FEwigfelsBossPhase
+{
+	GENERATED_BODY()
+
+	/** Lebensanteil 0–1. 1 = gleich zu Kampfbeginn. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float At = 0.5f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FText Name;
+	/** Ersetzt die Angriffe des Typs (leer = bleiben). Ab dem dritten: Spezialangriffe nach Abklingzeit. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FName> Spells;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float SpeedMultiplier = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None;
+	/** Umbruch am Anfang der Phase in s: unverwundbar und reglos. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float Invulnerable = 1.2f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsSummon Summon;
+};
+
+/** Aufgeben bei wenig Leben. */
+USTRUCT(BlueprintType)
+struct EWIGFELS_API FEwigfelsSurrender
+{
+	GENERATED_BODY()
+
+	/** Lebensanteil 0–1, 0 = gibt nie auf. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float At = 0.f;
+	/** 1 = immer (Treffer können ihn dann nicht mehr töten), sonst wird einmal je Gegner gewürfelt. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float Chance = 1.f;
+	/** Bleibt knien (Mission redet weiter), sonst verschwindet er nach ein paar Sekunden. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bStay = false;
+	/** Einblendung, leer = "<Name> gibt auf." */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FText Text;
+};
+
 /** Ein Gegner-/Kreaturtyp aus Content/Data/Creatures/*.json. */
 USTRUCT(BlueprintType)
 struct EWIGFELS_API FEwigfelsCreatureDef
@@ -91,10 +137,12 @@ struct EWIGFELS_API FEwigfelsCreatureDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float PreferredRange = 0.f;
 	/** Fernkämpfer: darunter wird zurückgewichen bzw. weggestoßen. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float FleeRange = 0.f;
-	/** Angriffe = Weisen aus Content/Data/Spells (Reihenfolge = Priorität, erste = Standardangriff). */
+	/** Angriffe = Weisen aus Content/Data/Spells (Reihenfolge = Priorität, erste = Standardangriff, ab dem dritten Spezialangriffe). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FName> Spells;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TMap<FName, float> ElementMultipliers;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float StaggerThreshold = 18.f;
+	/** Lässt sich mit Lockruf beruhigen. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bAnimal = false;
 	/** Turmschild nach vorn (Schildträger). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bGuard = false;
 	/** Weggerissener Turmschild ist nach so vielen Sekunden wieder da. */
@@ -102,6 +150,11 @@ struct EWIGFELS_API FEwigfelsCreatureDef
 	/** Farbschild beim Start (None = keiner). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsCreatureLook Look;
+	/** Kampfphasen, absteigend nach At. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FEwigfelsBossPhase> Phases;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsSurrender Surrender;
+	/** Platzt beim Tod in Brut. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsSummon OnDeathSpawn;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsAnimSet AnimSet;
 };
 

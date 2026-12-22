@@ -1,0 +1,198 @@
+{
+  "_doc": "Kernsiegel für Bewegung, Tarnung und Suche (Bausteine: Status-Felder fall_speed, climb_speed, hidden, reveal_radius und Effekt blink). Looks: Looks[] in EwigfelsSpellFxNeu.cpp, am PC mit Ewigfels.FX.Neu bauen.",
+  "statuses": [
+    {"id": "gliding", "name": {"de": "Schwebend", "en": "Gliding"}, "duration": 3, "fall_speed": 170, "color": "#A9D4FF", "look": "rings"},
+    {"id": "lantern", "name": {"de": "Laternenlicht", "en": "Lantern Light"}, "duration": 60, "reveal_radius": 900, "shy_faction": "Nachbild", "color": "#FFD27A", "look": "lantern"},
+    {"id": "tracing", "name": {"de": "Spurschein", "en": "Trace Light"}, "duration": 15, "reveal_radius": 3000, "color": "#CFE6FF", "look": "tint"},
+    {"id": "veiled", "name": {"de": "Getarnt", "en": "Veiled"}, "duration": 12, "hidden": true, "ambush_mult": 3, "move_speed_mult": 0.85, "breaks_on_damage": true, "color": "#8FFFB0", "look": "veil"},
+    {"id": "clinging", "name": {"de": "Haftend", "en": "Clinging"}, "duration": 5, "climb_speed": 300, "color": "#C9A0FF", "look": "tint"}
+  ],
+  "spells": [
+    {
+      "id": "gleitschleier",
+      "catalog_id": "K17",
+      "name": {"de": "Gleitschleier", "en": "Glide Veil"},
+      "incantation": "Velolevis",
+      "school": "Schutz",
+      "chord": ["Strom", "Hall", "Wachs"],
+      "unlock": "akt1",
+      "cost": 10,
+      "cooldown": 3.0,
+      "cast_time": 0.05,
+      "recovery": 0.15,
+      "hands": "one",
+      "description": {
+        "de": "Fängt jeden Sturz ab und lässt dich drei Sekunden sanft schweben. Auch mitten im Fall wirkbar.",
+        "en": "Catches any fall and lets you float gently for three seconds. Can be cast mid-fall."
+      },
+      "delivery": {"type": "self"},
+      "effects": [{"type": "status", "status": "gliding"}],
+      "vfx": {
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_gleitschleier.NS_gleitschleier",
+        "impact_niagara": "/Game/VFX/Neu/NS_gleitschleier_Impact.NS_gleitschleier_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_gleitschleier_Charge.NS_gleitschleier_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_gleitschleier_Release.NS_gleitschleier_Release"
+      },
+      "anim": {"gesture": "stiff"}
+    },
+    {
+      "id": "laternenlicht",
+      "catalog_id": "K41",
+      "name": {"de": "Laternenlicht", "en": "Lantern Light"},
+      "incantation": "Lucernicula",
+      "school": "Wandel",
+      "chord": ["Glut", "Hall", "Hall"],
+      "unlock": "akt1",
+      "cost": 10,
+      "cooldown": 2.0,
+      "cast_time": 0.3,
+      "recovery": 0.2,
+      "hands": "one",
+      "description": {
+        "de": "Eine Lichtkugel folgt dir. Sie zeigt verborgene Schrift und Spuren, und Blasslinge werden in ihrer Nähe langsam.",
+        "en": "An orb of light follows you. It reveals hidden writing and traces, and Pale Ones slow down near it."
+      },
+      "delivery": {"type": "self"},
+      "effects": [{"type": "status", "status": "lantern"}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_laternenlicht.NS_laternenlicht",
+        "impact_niagara": "/Game/VFX/Neu/NS_laternenlicht_Impact.NS_laternenlicht_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_laternenlicht_Charge.NS_laternenlicht_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_laternenlicht_Release.NS_laternenlicht_Release"
+      },
+      "anim": {"gesture": "lift"}
+    },
+    {
+      "id": "spurschein",
+      "catalog_id": "K42",
+      "name": {"de": "Spurschein", "en": "Trace Tone"},
+      "incantation": "Vestigilumen",
+      "school": "Wandel",
+      "chord": ["Hall", "Hall", "Grund"],
+      "unlock": "akt1",
+      "cost": 10,
+      "cooldown": 10.0,
+      "cast_time": 0.35,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Fünfzehn Sekunden lang leuchten Spuren, Fußabdrücke und Hinweise im weiten Umkreis auf.",
+        "en": "For fifteen seconds, traces, footprints and clues light up all around you."
+      },
+      "delivery": {"type": "self"},
+      "effects": [{"type": "status", "status": "tracing"}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_spurschein.NS_spurschein",
+        "impact_niagara": "/Game/VFX/Neu/NS_spurschein_Impact.NS_spurschein_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_spurschein_Charge.NS_spurschein_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_spurschein_Release.NS_spurschein_Release"
+      },
+      "anim": {"gesture": "rub"}
+    },
+    {
+      "id": "schattensiegel",
+      "catalog_id": "K45",
+      "name": {"de": "Schattensiegel", "en": "Shadow Air"},
+      "incantation": "Umbravelum",
+      "school": "Wandel",
+      "chord": ["Hall", "Firn", "Wachs"],
+      "unlock": "akt2",
+      "cost": 8,
+      "cooldown": 15.0,
+      "cast_time": 0.5,
+      "recovery": 0.3,
+      "hands": "two",
+      "description": {
+        "de": "Hüllt dich in einen Schleier. Gegner bemerken dich erst aus nächster Nähe. Dein erster Treffer daraus sitzt dreifach.",
+        "en": "Wraps you in a veil. Foes only notice you up close. Your first hit from hiding strikes three times as hard."
+      },
+      "delivery": {"type": "self"},
+      "effects": [{"type": "status", "status": "veiled"}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_schattensiegel.NS_schattensiegel",
+        "impact_niagara": "/Game/VFX/Neu/NS_schattensiegel_Impact.NS_schattensiegel_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_schattensiegel_Charge.NS_schattensiegel_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_schattensiegel_Release.NS_schattensiegel_Release"
+      },
+      "anim": {"gesture": "grab"}
+    },
+    {
+      "id": "kletterhauch",
+      "catalog_id": "K47",
+      "name": {"de": "Kletterhauch", "en": "Cling Breath"},
+      "incantation": "Haerehalitus",
+      "school": "Wandel",
+      "chord": ["Wachs", "Grund", "Strom"],
+      "unlock": "akt2",
+      "cost": 5,
+      "cooldown": 1.0,
+      "cast_time": 0.2,
+      "recovery": 0.15,
+      "hands": "two",
+      "description": {
+        "de": "Deine Hände haften an Wänden: Spring dagegen und lauf weiter, dann kletterst du hinauf.",
+        "en": "Your hands cling to walls: jump against one and keep moving to climb."
+      },
+      "delivery": {"type": "self"},
+      "effects": [{"type": "status", "status": "clinging"}],
+      "vfx": {
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_kletterhauch.NS_kletterhauch",
+        "impact_niagara": "/Game/VFX/Neu/NS_kletterhauch_Impact.NS_kletterhauch_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_kletterhauch_Charge.NS_kletterhauch_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_kletterhauch_Release.NS_kletterhauch_Release"
+      },
+      "anim": {"gesture": "rub"}
+    },
+    {
+      "id": "nachbildschritt",
+      "catalog_id": "K54",
+      "name": {"de": "Nachbildschritt", "en": "Afterhall Step"},
+      "incantation": "Vestigipassum",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt2",
+      "cost": 0,
+      "cooldown": 6.0,
+      "cast_time": 0.05,
+      "recovery": 0.15,
+      "hands": "one",
+      "description": {
+        "de": "Du zerfällst kurz zu Licht und stehst acht Meter weiter, auch hinter Gittern.",
+        "en": "You break into light for a moment and stand eight metres on, even behind bars."
+      },
+      "delivery": {"type": "self"},
+      "effects": [{"type": "blink", "amount": 800}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_nachbildschritt.NS_nachbildschritt",
+        "impact_niagara": "/Game/VFX/Neu/NS_nachbildschritt_Impact.NS_nachbildschritt_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_nachbildschritt_Charge.NS_nachbildschritt_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_nachbildschritt_Release.NS_nachbildschritt_Release"
+      },
+      "anim": {"gesture": "punch"}
+    }
+  ]
+}

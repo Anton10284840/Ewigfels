@@ -67,7 +67,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 27. 🤖 Region Kesselbrunn + Russgrube: Nebenquests N121–N126 und 15 Dialoge (PR #16)
 - [x] 28. 👤 PR #16 übernommen
 - [x] 29. 🤖 Kampfwerte der Akt-1-Gegner: 16 Gegner und Bosse mit je zwei eigenen Angriffen (22.12.)
-  - [ ] 🤝 Am PC anspielen und Werte nachstellen; Boss-Phasen und Aufgeben brauchen noch Code
+  - [ ] 🤝 Am PC anspielen und Werte nachstellen (Boss-Phasen und Aufgeben sind seit 22.12. im Code)
 
 ## E · Bilder und Grundsatzfragen
 

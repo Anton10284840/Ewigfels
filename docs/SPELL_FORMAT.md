@@ -61,6 +61,11 @@ Fehlt ein Niagara-System oder eine Montage, nimmt das Spiel einen Platzhalter (l
 | `shield` | `parry_window` 0.2, `block_atem_per_damage` 0.5, `block_damage_mult` 0.2, `radius` | Halten = blocken (kostet Atem pro Schaden), im Fenster nach dem Hochnehmen = Parade |
 | `self` | – | Wirkt nur auf die Zaubernde (Heilung, Atem) |
 | `ground` | `radius`, `range` (max. Abstand zum Zielpunkt), `delay` (0), `ticks` (1), `tick_interval` 0.5 | Fläche am Zielpunkt auf dem Boden: Vorwarnung sofort, nach `delay` s wirken die Effekte `ticks`-mal auf alle im Kreis (Funkenregen, Erdweise). Optik: `vfx.niagara` beim Wirken am Boden, `vfx.impact_niagara` bei jeder Wirkung |
+| `ally` | `range` | Wirkt auf den angepeilten Mitspieler oder Begleiter, sonst auf die Zaubernde (Schutzkreis) |
+| `touch` | `range` | Lichtfaden zum Ding im Blick (`UEwigfelsSpellTargetComponent`), sonst zum Gegner. Nur für `levitate`, `repair`, `unlock`, `resize`, `memory`, `rewind`, `transform` |
+| `object` | `object`, `duration`, `range` (0 = bei der Zaubernden), `radius`, `count`, `creature`, `repels` | Stellt etwas in die Welt (`AEwigfelsSpellObject`), je Zaubernde und Siegel nur eins. `effects` ist nicht nötig, wirkt sonst einmal auf Gegner im `radius` |
+
+`object`: `wall` (hält Geschosse und Figuren auf, `radius` = halbe Breite; Glut macht sie zur Feuerwand), `ward` (Fraktion `repels` kommt nicht hinein), `mist` (nimmt Gegnern die Sicht; Glut lässt ihn verdampfen und betäubt), `lure` (Gegner ohne Ziel in Hörweite `radius` gehen nachsehen), `double` (Lichtbild, auf das alle losgehen), `helper` (`count` Wesen vom Typ `creature` kämpfen mit).
 
 Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von Wänden ab, `bounce_mult` (1) = Schadensfaktor je Abprall (Prellschlag); `burst` (1) = Salve aus so vielen Geschossen, `burst_interval` 0.08 s Abstand, `spread` (0) Grad Streuung (Trommelfeuer). Jeder Schuss einer Salve zielt neu.
 
@@ -78,6 +83,14 @@ Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von W�
 | `lift` | `amount` (Höhe cm), `duration` | hebt das Ziel hoch und hält es in der Luft (Status `lifted`, Schweberinge) |
 | `slam` | `amount` (cm/s nach unten) | schmettert ein gehaltenes Ziel zu Boden; beim Aufprall wirkt `on_land` |
 | `interrupt` | `amount` (Taumeln in s), `status`, `duration` | bricht ein Siegel ab, die das Ziel gerade aufbaut; `status` wirkt nur, wenn wirklich etwas abgebrochen wurde (Gegenzeichen) |
+| `blink` | `amount` (cm) | versetzt das Ziel in Laufrichtung; Wände halten auf, Figuren und Actors mit dem Tag `Gitter` nicht (Nachbildschritt) |
+| `link` | `amount` (Anteil 0–1), `duration`, `status` | verbindet das Ziel mit dem nächsten Gegner in 10 m: Schaden springt anteilig über (Fesselkanon) |
+| `levitate`, `repair`, `unlock` | – | Fass/Kiste heben und werfen, Zerbrochenes ganz machen, Runenschloss öffnen |
+| `resize` | `duration` | Ding halb, beim nächsten Mal doppelt so groß |
+| `memory` | – | spielt die Erinnerung `MemoryId` aus `Content/Data/World/Erinnerungen.json` |
+| `rewind` | `amount` (Taumeln s), `duration` | Ding `duration` s wieder ganz oder zurück an seinen Platz; Gegner dorthin, wo er vor 5 s war |
+| `transform` | `amount` (höchstes Leben), `status`, `duration` | Status nur auf schwache Gegner, nie auf Bosse (Formwandel) |
+| `calm` | `status`, `duration` | Status nur auf Kreaturen mit `"animal": true` (Lockruf) |
 
 Jeder Effekt kann `"to_caster": true` bekommen: Er wirkt dann bei jedem Treffer auf die Zaubernde statt aufs Ziel (z. B. `restore_atem` beim dritten Stoß der Stoßkette).
 
@@ -100,6 +113,9 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - `cancels` hebt andere Status auf (Feuer taut Eis).
 - `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Runen über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
 - `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelschein, Status `mirrored`).
+- Bewegung und Tarnung: `fall_speed` (sinkt höchstens so schnell), `climb_speed` (haftet beim Sprung gegen eine Wand und klettert), `hidden` + `ambush_mult` (Gegner bemerken die Trägerin erst aus gut 2 m; endet beim ersten Zauber auf andere, der erste Treffer zählt `ambush_mult`-fach), `reveal_radius` (Actors mit `UEwigfelsRevealComponent` werden für diese Spielerin sichtbar), `shy_faction` (Wesen dieser Fraktion werden in ihrer Nähe langsam). Looks dazu: `lantern`, `veil`.
+- Verhalten: `calms` (sucht kein Ziel), `flees` (läuft weg, statt anzugreifen). Look `critter` (Hoppeltier statt der Figur).
+- Schutz: `damage_taken_mult` (0,2 = nur ein Fünftel Schaden), Look `shell`.
 - Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt). Von Akt-1-Gegnern: `spored` (Zaubern langsamer), `muted` (Zaubern halb so schnell, kein Atem zurück), `snared` (kaum laufen).
 
 ## 3. Start-Ausrüstung (`loadout`)
@@ -122,11 +138,25 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 
 - `id` ist zugleich das Quest-Ziel: `{"kind": "defeat", "target": "Fluchsaenger"}`.
 - Fernkämpfer: `flee_range` < `preferred_range` ≤ `attack_range` (prüft das Skript).
-- **Die KI nutzt genau zwei `spells`.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
+- **Die ersten zwei `spells` wählt die KI nach Entfernung.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
 - Große, langsame oder feststehende Bosse sind `ranged`: von weitem Geschoss oder Bodenfläche, aus der Nähe der Rundumschlag.
 - `anim_sets` gelten nur für die eigene Datei. `look.height` 0,4–3.
 - Dateien: `Phase3_Gegner.json` (Testarena), `Akt1_Gegner.json` (alle Gegner und Bosse aus Akt 1, Angriffe in `Spells/Akt1_Gegnerweisen.json`), `Akt2_Gegner.json` (ebenso für Akt 2). Das Prüfskript listet Quest-Gegner auf, die noch keine Werte haben.
-- Noch nicht im Code: Boss-Phasen, Aufgeben bei wenig Leben, Platzen in Brut, Marionetten.
+- Ab dem dritten Eintrag sind es **Spezialangriffe**: sobald nachgeladen, in Reichweite und in Sicht (`cooldown` mindestens 4).
+- **Boss-Phasen, Aufgeben, Brut** (`UEwigfelsBossComponent`), alles optional:
+
+```json
+"phases": [
+  { "at": 0.6, "name": {"de": "…", "en": "…"},           // beginnt bei 60 % Leben; 1.0 = zu Kampfbeginn
+    "spells": ["a", "b", "spezial"],                      // ersetzt spells (fehlt = bleibt)
+    "speed_mult": 1.2, "ward": "kraft",                   // Tempo, neuer Farbschild
+    "invulnerable": 1.2,                                  // Umbruch in s: reglos und unverwundbar
+    "summon": {"creature": "Novize", "count": 2, "bound": true} } ],   // bound = Marionette, fällt mit dem Meister
+"surrender": { "at": 0.15, "chance": 0.5, "stay": false, "text": {"de": "…", "en": "…"} },
+"on_death_spawn": { "creature": "Pilzbrut", "count": 5 }
+```
+
+  `at` fällt von Phase zu Phase, keine Phase lässt sich mit einem großen Treffer überspringen. `surrender` ohne `chance` gilt immer (der Gegner ist dann nicht tötbar), mit `chance` wird je Gegner gewürfelt. Aufgeben zählt als `defeat`; `stay` lässt ihn für die Mission knien, sonst ist er nach 9 s weg. Missionen können `Surrender()` auch direkt rufen.
 - Nahkämpfer greifen höchstens zu zweit gleichzeitig an (Kampf-Regie), die anderen kreisen.
 
 ## 5. Mehrspieler-Regel

@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "AI/EwigfelsCreatureAnim.h"
+#include "AI/EwigfelsEnemy.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Animation/AnimInstanceProxy.h"
@@ -107,12 +108,13 @@ namespace
 			}
 			float Target[UEwigfelsCreatureAnim::PoseCount] = { 0.f };
 			const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Character);
+			const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Character);
 			const FVector Local = Character->GetActorTransform().InverseTransformVectorNoScale(Move->Velocity);
 			if (Move->IsFalling() || Move->IsFlying())
 			{
 				Target[UEwigfelsCreatureAnim::Air] = 1.f;
 			}
-			else if (Combat && Combat->HasStatus(TEXT("stunned")))
+			else if ((Enemy && Enemy->IsSurrendered()) || (Combat && Combat->HasStatus(TEXT("stunned"))))
 			{
 				Target[UEwigfelsCreatureAnim::Stun] = 1.f;
 			}

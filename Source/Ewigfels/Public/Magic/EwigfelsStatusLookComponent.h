@@ -7,11 +7,13 @@
 #include "EwigfelsStatusLookComponent.generated.h"
 
 class UMaterialInstanceDynamic;
+class UPointLightComponent;
+class UPrimitiveComponent;
 class UStaticMeshComponent;
 
 /**
  * Zeigt Status am Ziel (Status.json "look"): "ice" Eisblock + Animation steht, "notes" kreisende Noten über dem Kopf,
- * "flames" flackernde Flammen, "rings" Schweberinge unter den Füßen. Neue Looks: hier einen Fall ergänzen.
+ * "flames" flackernde Flammen, "rings" Schweberinge unter den Füßen, "lantern" Lichtkugel, "veil" Tarnschleier, "critter" kleines Tier statt der Figur. Neue Looks: hier einen Fall ergänzen.
  *
  * Rein kosmetisch: läuft auf jeder Maschine lokal (nicht auf dem Dedicated Server) und folgt dem replizierten
  * Status-Array der Kampfkomponente (OnStatusesChanged). Wird von UEwigfelsCombatComponent selbst angehängt.
@@ -45,17 +47,22 @@ private:
 	{
 		FName Look;
 		TArray<FLookPiece> Pieces;
+		/** Nur "lantern". */
+		TObjectPtr<UPointLightComponent> Lamp;
 	};
 
 	void BuildLook(FLook& Look, const FLinearColor& Color);
 	void DestroyLook(FLook& Look);
 	void SetAnimsPaused(bool bPaused);
+	/** "critter": die eigentliche Figur verschwindet so lange. */
+	void SetBodyHidden(bool bHidden);
 	void GetBodySize(float& OutRadius, float& OutHalfHeight) const;
 
 	/** Hält die Teile am Leben (FLookPiece ist kein USTRUCT). */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UObject>> Keep;
 
+	TArray<TWeakObjectPtr<UPrimitiveComponent>> HiddenBody;
 	TArray<FLook> Looks;
 	float Age = 0.f;
 	bool bPausedAnims = false;
