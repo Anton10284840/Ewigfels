@@ -124,6 +124,8 @@ private:
 	void ApplyMorphs(USkeletalMeshComponent* Mesh, const FEwigfelsAppearance& Look) const;
 	void ApplyBodyParams(UMeshComponent* Mesh, const FEwigfelsAppearance& Look);
 	USkeletalMeshComponent* UpdateAttachedPiece(FName Key, const FSoftObjectPath& Asset, USkeletalMeshComponent* Body);
+	/** Haare, Brauen, Wimpern und Bart eines MetaHuman-Blueprints an den Kopf hängen (leer = alle entfernen). */
+	void UpdateGrooms(const FSoftObjectPath& MetaHuman, USkeletalMeshComponent* Head, bool bHideHair);
 	void UpdateRings(const FEwigfelsAppearance& Look, USkeletalMeshComponent* Body);
 	TArray<UMaterialInstanceDynamic*> GetMids(UMeshComponent* Mesh);
 	bool IsNearShopMirror(FName ShopId) const;
@@ -135,6 +137,10 @@ private:
 	/** Kopf/Kleidung/Haare/Bart/Brauen: Schlüssel = Slot bzw. "head", "hair", "beard", "brows". */
 	UPROPERTY(Transient)
 	TMap<FName, TObjectPtr<USkeletalMeshComponent>> Pieces;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<class UGroomComponent>> Grooms;
+	FSoftObjectPath GroomSource;
 
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UStaticMeshComponent>> RingComponents;

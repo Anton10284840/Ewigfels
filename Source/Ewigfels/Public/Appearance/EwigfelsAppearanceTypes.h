@@ -237,6 +237,8 @@ struct EWIGFELS_API FEwigfelsLookOption
 	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") FSoftObjectPath Asset;
 	/** Nur Köpfe: Morph-Target, mit dem Brauen, Bart und Brille der Kopfform folgen (geht auch im Gesichts-Mesh). */
 	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") FName Morph;
+	/** Nur Köpfe: MetaHuman-Blueprint, dessen Haare, Brauen, Wimpern und Bart der Kopf bekommt (statt der Haarkarten). */
+	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") FSoftObjectPath MetaHuman;
 	/** Nur Körper: Breite der ganzen Figur (1 = mittel). */
 	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") float Width = 1.f;
 	/** Nur Kopfbedeckung: Haar endet über dieser Höhe (cm in der Ruhepose, 0 = nie, -1 = Kapuze: nur Haar innerhalb der Kapuze). */
