@@ -2,8 +2,9 @@
 
 // Test-Befehl "Ewigfels.Test.Kampf [quit]": spielt Farbschild, Turmschild, Jonglieren, Wegschleudern, Aufstehen, Wurfobjekt
 // und Tod einmal durch. Bilder nach Saved/Screenshots/Kampf, Messwerte im Log unter "[Kampf-Test]". Nur Entwicklungs-Builds.
-// "Ewigfels.Test.Gefecht [quit]": alle Arena-Wellen gegen die echte Gegner-KI, die Figur zaubert von selbst die passende Farbe.
+// "Ewigfels.Test.Gefecht [quit] [boss=Id]": alle Arena-Wellen (oder nur dieser Boss) gegen die echte Gegner-KI, die Figur zaubert von selbst die passende Farbe.
 
+#include "AI/EwigfelsBossComponent.h"
 #include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemy.h"
 #include "AI/EwigfelsEnemyController.h"
@@ -250,6 +251,8 @@ namespace
 		FVector LastSpot = FVector::ZeroVector;
 		float LastHealth = 0.f;
 		bool bQuit = false;
+		int32 Phase = INDEX_NONE;
+		bool bGaveUp = false;
 	};
 
 	/** Alle 0,45 s ein Schlag: nächsten Gegner anschauen und passend zaubern; ist die Welle weg, kommt die nächste. */
@@ -332,6 +335,17 @@ namespace
 					*Near->GetActorLocation().ToCompactString(), *Near->GetLastMovementInputVector().ToCompactString());
 			}
 		}
+		for (TActorIterator<AEwigfelsEnemy> It(Hero->GetWorld()); It; ++It)
+		{
+			const UEwigfelsBossComponent* B = It->FindComponentByClass<UEwigfelsBossComponent>();
+			if (B && (B->GetPhaseIndex() != G->Phase || B->HasSurrendered() != G->bGaveUp) && It->GetCreatureDef() && It->GetCreatureDef()->Phases.Num() > 0)
+			{
+				G->Phase = B->GetPhaseIndex();
+				G->bGaveUp = B->HasSurrendered();
+				UE_LOG(LogTemp, Display, TEXT("[Gefecht] Boss Phase=%d aufgegeben=%d Leben=%.0f, Gegner=%d"), G->Phase, G->bGaveUp, It->GetCombat()->GetHealth(), Alive);
+				FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Screenshots/Kampf/boss_%d.png"), G->Phase), false, false);
+			}
+		}
 		if (G->Beat % 6 == 0)
 		{
 			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Screenshots/Kampf/g_%03d.png"), G->Beat), false, false);
@@ -340,7 +354,7 @@ namespace
 		}
 	}
 
-	void RunGefecht(UWorld* World, bool bQuit)
+	void RunGefecht(UWorld* World, bool bQuit, FName Boss)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
 		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
@@ -352,9 +366,9 @@ namespace
 		if (!Hero || !Arena || World->GetTimeSeconds() < 5.f)
 		{
 			FTimerHandle Retry;
-			World->GetTimerManager().SetTimer(Retry, FTimerDelegate::CreateLambda([Weak = TWeakObjectPtr<UWorld>(World), bQuit]()
+			World->GetTimerManager().SetTimer(Retry, FTimerDelegate::CreateLambda([Weak = TWeakObjectPtr<UWorld>(World), bQuit, Boss]()
 			{
-				if (Weak.IsValid()) { RunGefecht(Weak.Get(), bQuit); }
+				if (Weak.IsValid()) { RunGefecht(Weak.Get(), bQuit, Boss); }
 			}), 1.f, false);
 			return;
 		}
@@ -364,6 +378,13 @@ namespace
 			Creator->Confirm();
 		}
 		World->GetTimerManager().ClearAllTimersForObject(*Arena);
+		if (!Boss.IsNone())
+		{
+			FEwigfelsArenaWave Wave;
+			Wave.Creatures.Add(Boss);
+			Arena->ClearEnemies();
+			Arena->Waves = { Wave };
+		}
 		TSharedRef<FGefecht> G = MakeShared<FGefecht>();
 		G->Hero = Hero;
 		G->Arena = *Arena;
@@ -371,10 +392,15 @@ namespace
 		World->GetTimerManager().SetTimer(G->Timer, FTimerDelegate::CreateLambda([G]() { StepGefecht(G); }), 0.45f, true);
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs GGefechtTest(TEXT("Ewigfels.Test.Gefecht"), TEXT("Alle Arena-Wellen von selbst durchkaempfen [quit]"),
+	FAutoConsoleCommandWithWorldAndArgs GGefechtTest(TEXT("Ewigfels.Test.Gefecht"), TEXT("Alle Arena-Wellen oder einen Boss von selbst durchkaempfen [quit] [boss=Id]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			RunGefecht(World, Args.Contains(TEXT("quit")));
+			FName Boss;
+			for (const FString& A : Args)
+			{
+				if (A.StartsWith(TEXT("boss="))) { Boss = *A.RightChop(5); }
+			}
+			RunGefecht(World, Args.Contains(TEXT("quit")), Boss);
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),
