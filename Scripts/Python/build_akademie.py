@@ -624,6 +624,8 @@ class Bau:
                 if ab:
                     belegt.append((x, y, ab if g.get("sperrt") else 0))
                 t = self.rng.choice(teile)
+                if "Rock_Formation" in t and weg < 1600:   # breite Felsplatte: ragt sonst über den Weg
+                    continue
                 s = self.rng.uniform(*g["groesse"])
                 m = self.mesh(t)
                 z = self.boden(x, y) - g.get("versenkt", 0) * s
@@ -637,6 +639,28 @@ class Bau:
                 self.setze(t, x, y, z, self.rng.uniform(0, 360), s, gruppe="Wald")
                 n += 1
             log("%s: %d" % (g["name"], n))
+        self.felsen()
+
+    def felsen(self):
+        """Felsen im vorhandenen Wald nach ihrer echten Mitte aufsetzen (Scans haben den Drehpunkt bis 14 m daneben), Weg frei, kein Rand schwebt."""
+        ux = self.cfg["wald"]["ursprung_x"]
+        for a in self.eas.get_all_level_actors():
+            if TAG not in [str(t) for t in a.tags] or not isinstance(a, unreal.StaticMeshActor):
+                continue
+            m = a.static_mesh_component.static_mesh
+            if not m or not ("plFhY" in m.get_name() or "boulder" in m.get_name()) or "FelsFest" in [str(t) for t in a.tags]:
+                continue
+            o, e = a.get_actor_bounds(False)
+            soll = a.get_actor_location() if math.hypot(o.x - a.get_actor_location().x, o.y - a.get_actor_location().y) > max(e.x, e.y) else o
+            r = max(e.x, e.y)
+            weg = soll.y + 600 * math.sin((soll.x - ux) / 100 * 0.035)
+            y = soll.y + (0 if abs(weg) > r + 250 else (r + 250 - abs(weg)) * (1 if weg >= 0 else -1))
+            tief = min(self.boden(soll.x + e.x * 0.8 * math.cos(w), y + e.y * 0.8 * math.sin(w)) for w in [k * math.pi / 4 for k in range(8)])
+            z = tief - 0.3 * e.z   # Unterkante leicht im Boden
+            a.add_actor_world_offset(unreal.Vector(soll.x - o.x, y - o.y, z - (o.z - e.z)), False, False)
+            a.set_editor_property("tags", list(a.tags) + [unreal.Name("FelsFest")])   # beim nächsten Lauf nicht noch einmal schieben
+            if abs(soll.x - o.x) + abs(y - o.y) > 50:
+                log("Fels %s: %d %d nach %d %d" % (m.get_name()[:12], o.x, o.y, soll.x, y))
 
     def wege(self):
         """Wegfindung der Gegner: ein Volumen über dem Hof, das Netz baut sich beim Spielstart selbst."""
@@ -660,7 +684,7 @@ class Bau:
 
 
 def main():
-    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege", "schloss")] or ["material", "import", "hof"]
+    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege", "schloss", "felsen")] or ["material", "import", "hof"]
     if "material" in was:
         do_material()
     if "import" in was:
@@ -677,6 +701,11 @@ def main():
         bau.schloss()
         les.save_current_level()
         log("Schloss: %d Teile gesetzt" % bau.n)
+    elif "felsen" in was:
+        les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        les.load_level(MAP_PATH)
+        Bau().felsen()
+        les.save_current_level()
     elif "wege" in was:   # nur die Wegfindung nachrüsten
         les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
         les.load_level(MAP_PATH)

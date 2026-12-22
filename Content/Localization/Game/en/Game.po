@@ -1,0 +1,1832 @@
+# Game English translation.
+# Fill out your copyright notice in the Description page of Project Settings.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Game\n"
+"POT-Creation-Date: 2026-12-22 16:09\n"
+"PO-Revision-Date: 2026-12-22 16:09\n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Key:	@0001@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0001@"
+msgid "Magistra Vornholt"
+msgstr "Magistra Vornholt"
+
+#. Key:	@0002@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0002@"
+msgid "Lio"
+msgstr "Lio"
+
+#. Key:	@0003@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0003@"
+msgid "..."
+msgstr "..."
+
+#. Key:	@0004@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0004@"
+msgid "Sie sind spät. Wie immer."
+msgstr "You're late. As always."
+
+#. Key:	@0005@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0005@"
+msgid "Wie immer?"
+msgstr "As always?"
+
+#. Key:	@0001@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0001@"
+msgid "Hanne Brook"
+msgstr "Hanne Brook"
+
+#. Key:	@0002@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0002@"
+msgid "Kleine Fritzi"
+msgstr "Little Fritzi"
+
+#. Key:	@0003@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0003@"
+msgid "Gebt das Ding her. Fritzi, nicht reinbeißen, das ist Post."
+msgstr "Hand that thing over. Fritzi, don't bite it, that's post."
+
+#. Key:	@0004@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Kind"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0004@"
+msgid "Der glimmt!"
+msgstr "It's glowing!"
+
+#. Key:	@0005@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0005@"
+msgid "Glimmfalter glimmen. Das machen die so. Wie Glühwürmchen, nur mit Briefmarke."
+msgstr "Glimmermoths glimmer. That's what they do. Like fireflies, only with a stamp."
+
+#. Key:	@0006@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0006@"
+msgid "\"An das Kind im dritten Bett links, Waisenhaus Kesselbrunn. Die Akademie Nocturna lädt dich ein, zur Herbst-Ilse dein erstes Jahr bei uns zu beginnen.\""
+msgstr "“To the child in the third bed on the left, Kettlewell orphanage. Nocturna Academy invites you to begin your first year with us at Autumn Ilse.”"
+
+#. Key:	@0007@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0007@"
+msgid "... Das bist du. Dritte Bett links. Das bist eindeutig du."
+msgstr "... That's you. Third bed on the left. That is definitely you."
+
+#. Key:	@0008@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0008@"
+msgid "Das ist ein Streich. Von Bertram, oder?"
+msgstr "This is a prank. Bertram, right?"
+
+#. Key:	@0009@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0009@"
+msgid "Ich hab noch nie gezaubert."
+msgstr "I've never done magic in my life."
+
+#. Key:	@000a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@000a@"
+msgid "(Den Brief nehmen und lange anschauen)"
+msgstr "(Take the letter and stare at it for a long time)"
+
+#. Key:	@000b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@000b@"
+msgid "Bertram kann nicht mal seinen eigenen Namen schreiben. Das hier hat ein Siegel. Mit zwei Monden drauf."
+msgstr "Bertram can't even write his own name. This has a sigil on it. With two moons."
+
+#. Key:	@000c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@000c@"
+msgid "Du hast letzten Winter die Suppe zum Kochen gebracht, indem du sie angestarrt hast. Ich hab's gesehen. Ich hab nur nichts gesagt."
+msgstr "Last winter you brought the soup to the boil by staring at it. I saw. I just didn't say anything."
+
+#. Key:	@000d@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@000d@"
+msgid "Ja. Mir ging's auch so. Und ich musste ihn nur vorlesen."
+msgstr "Yes. I felt the same. And I only had to read it out."
+
+#. Key:	@000e@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@000e@"
+msgid "Unten steht: \"Das Boot legt bei Sonnenuntergang am Steg ab. Warme Kleidung empfohlen. Der Ilsensee ist ehrlich.\""
+msgstr "At the bottom it says: “The boat leaves the jetty at sunset. Warm clothing recommended. Lake Ilsen is honest.”"
+
+#. Key:	@000f@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Kind"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@000f@"
+msgid "Was heißt \"der See ist ehrlich\"?"
+msgstr "What does “the lake is honest” mean?"
+
+#. Key:	@0010@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0010@"
+msgid "Dass er kalt ist, Fritzi. Seen sind immer ehrlich."
+msgstr "That it's cold, Fritzi. Lakes are always honest."
+
+#. Key:	@0011@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0011@"
+msgid "Hier. Mein Schal. Der ist dir zu groß, also passt er genau. Du wächst schon rein."
+msgstr "Here. My scarf. It's too big for you, so it fits perfectly. You'll grow into it."
+
+#. Key:	@0012@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0012@"
+msgid "Danke, Hanne."
+msgstr "Thanks, Hanne."
+
+#. Key:	@0013@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0013@"
+msgid "Ich komm in den Ferien wieder."
+msgstr "I'll come back for the holidays."
+
+#. Key:	@0014@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0014@"
+msgid "Nicht danke sagen. Briefe schreiben. Einmal im Monat, sonst schick ich Fritzi."
+msgstr "Don't say thanks. Write letters. Once a month, or I'll send Fritzi."
+
+#. Key:	@0015@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0015@"
+msgid "Das will ich hoffen. Wer soll sonst die Dachrinne freimachen?"
+msgstr "I should hope so. Who else is going to clear the gutters?"
+
+#. Key:	@0016@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+#. InfoMetaData:	"Speaker" : "Hanne"
+#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
+msgctxt "D_M101_HanneStrings,@0016@"
+msgid "Und merk dir: Wer schnippen kann, kann zaubern. Du pfeifst schief. Aber laut."
+msgstr "And remember: if you can snap your fingers, you can do magic. You whistle off-key. But loudly."
+
+#. Key:	@0001@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0001@"
+msgid "Lio"
+msgstr "Lio"
+
+#. Key:	@0002@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0002@"
+msgid "Du"
+msgstr "You"
+
+#. Key:	@0003@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0003@"
+msgid "Du bist das neue Gesicht fürs Nebelboot, oder? Ich hab mit dem Fährmann gewettet, dass du umkippst, sobald du die Klippe siehst."
+msgstr "You're the new face for the mist boat, right? I bet the ferryman you'd keel over the moment you saw the cliff."
+
+#. Key:	@0004@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0004@"
+msgid "Fast. Das ist ja riesig."
+msgstr "Almost. It's enormous."
+
+#. Key:	@0005@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0005@"
+msgid "Ich kippe nicht so schnell um."
+msgstr "I don't keel over that easily."
+
+#. Key:	@0006@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0006@"
+msgid "(Schweigen und nicken)"
+msgstr "(Stay silent and nod)"
+
+#. Key:	@0007@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0007@"
+msgid "Warte, bis du die Treppe hochmusst. Dreihundertzwölf Stufen. Ich hab sie gezählt. Zweimal."
+msgstr "Wait till you have to climb the stairs. Three hundred and twelve steps. I counted. Twice."
+
+#. Key:	@0008@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0008@"
+msgid "Hm. Mutig. Oder hallköpfig. Wir finden's raus."
+msgstr "Hm. Brave. Or rune-addled. We'll find out."
+
+#. Key:	@0009@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@0009@"
+msgid "Auch gut. Ich red für zwei, das sagt jedenfalls meine Schwester."
+msgstr "That works too. I talk enough for two, or so my sister says."
+
+#. Key:	@000a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@000a@"
+msgid "... sagte sie. Egal."
+msgstr "... said. Whatever."
+
+#. Key:	@000b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@000b@"
+msgid "Ich bin Lio. Komm, bevor die Glocke schlägt, sonst steht die Rektorin wieder mit diesem Blick da."
+msgstr "I'm Lio. Come on, before the bell strikes, or the headmistress will be standing there with that look again."
+
+#. Key:	Surrender
+#. SourceLocation:	Source/Ewigfels/Private/AI/EwigfelsBossComponent.cpp(220)
+#: Source/Ewigfels/Private/AI/EwigfelsBossComponent.cpp(220)
+msgctxt "EwigfelsBoss,Surrender"
+msgid "{0} gibt auf."
+msgstr "{0} gives up."
+
+#. Key:	DefaultName
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(178)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(178)
+msgctxt "EwigfelsLook,DefaultName"
+msgid "Novize"
+msgstr "Novice"
+
+#. Key:	NoCatalog
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(216)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(216)
+msgctxt "EwigfelsLook,NoCatalog"
+msgid "Kein Katalog geladen."
+msgstr "No catalogue loaded."
+
+#. Key:	TooFar
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(234)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(234)
+msgctxt "EwigfelsLook,TooFar"
+msgid "Du bist zu weit vom Spiegel weg."
+msgstr "You're too far from the mirror."
+
+#. Key:	NoMoney
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(246)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(246)
+msgctxt "EwigfelsLook,NoMoney"
+msgid "Das kannst du dir noch nicht leisten."
+msgstr "You can't afford that yet."
+
+#. Key:	AlreadyCreated
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(835)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(835)
+msgctxt "EwigfelsLook,AlreadyCreated"
+msgid "Deine Figur steht schon. Änderungen gibt es jetzt in den Läden."
+msgstr "Your character is already set. You can change things in the shops now."
+
+#. Key:	NameShort
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(840)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(840)
+msgctxt "EwigfelsLook,NameShort"
+msgid "Der Name braucht mindestens {0} Zeichen."
+msgstr "Your name needs at least {0} characters."
+
+#. Key:	NoShop
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(849)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(849)
+msgctxt "EwigfelsLook,NoShop"
+msgid "Unbekannter Laden '{0}'."
+msgstr "Unknown shop '{0}'."
+
+#. Key:	NotCreated
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(854)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(854)
+msgctxt "EwigfelsLook,NotCreated"
+msgid "Erst die Figur erstellen."
+msgstr "Create your character first."
+
+#. Key:	NotHere
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(862)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(862)
+msgctxt "EwigfelsLook,NotHere"
+msgid "Das gibt es hier nicht ({0})."
+msgstr "That's not available here ({0})."
+
+#. Key:	Unknown
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(887)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(887)
+msgctxt "EwigfelsLook,Unknown"
+msgid "Unbekannte Auswahl '{0}'."
+msgstr "Unknown choice '{0}'."
+
+#. Key:	Locked
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(892)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceTypes.cpp(892)
+msgctxt "EwigfelsLook,Locked"
+msgid "„{0}“ ist noch nicht freigeschaltet."
+msgstr "\"{0}\" isn't unlocked yet."
+
+#. Key:	NoAtem
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1025)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1025)
+msgctxt "EwigfelsCharacter,NoAtem"
+msgid "Kein Atem"
+msgstr "Out of breath"
+
+#. Key:	Cooldown
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1028)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1028)
+msgctxt "EwigfelsCharacter,Cooldown"
+msgid "Siegel lädt noch"
+msgstr "Sigil still charging"
+
+#. Key:	CannotAct
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1031)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1031)
+msgctxt "EwigfelsCharacter,CannotAct"
+msgid "Gerade nicht möglich"
+msgstr "Not possible right now"
+
+#. Key:	Parry
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1083)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1083)
+msgctxt "EwigfelsCharacter,Parry"
+msgid "Reinschein!"
+msgstr "Pure Shine!"
+
+#. Key:	Dodged
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1103)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1103)
+msgctxt "EwigfelsCharacter,Dodged"
+msgid "Ausgewichen"
+msgstr "Dodged"
+
+#. Key:	Died
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1262)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1262)
+msgctxt "EwigfelsCharacter,Died"
+msgid "Du sinkst zu Boden …"
+msgstr "You sink to the ground …"
+
+#. Key:	NoAtemDodge
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(353)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(353)
+msgctxt "EwigfelsCharacter,NoAtemDodge"
+msgid "Kein Atem zum Ausweichen"
+msgstr "No breath to dodge"
+
+#. Key:	Finisher
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp(139)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp(139)
+msgctxt "EwigfelsCharacter,Finisher"
+msgid "Lichtbruch!"
+msgstr "Lightbreak!"
+
+#. Key:	FinisherEmpty
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp(33)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp(33)
+msgctxt "EwigfelsCharacter,FinisherEmpty"
+msgid "Finisher-Leiste noch nicht voll"
+msgstr "Finisher bar not full yet"
+
+#. Key:	FinisherNoTarget
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp(39)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacterFinisher.cpp(39)
+msgctxt "EwigfelsCharacter,FinisherNoTarget"
+msgid "Kein Gegner in Reichweite"
+msgstr "No enemy in range"
+
+#. Key:	Missing
+#. SourceLocation:	Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(66)
+#: Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(66)
+msgctxt "EwigfelsDialogueRunner,Missing"
+msgid "Gespräch fehlt noch (Dialog nicht importiert)"
+msgstr "Conversation missing (dialogue not imported)"
+
+#. Key:	CatControl
+#. SourceLocation:	Source/Ewigfels/Private/Magic/EwigfelsSpellTypes.cpp(446)
+#: Source/Ewigfels/Private/Magic/EwigfelsSpellTypes.cpp(446)
+msgctxt "EwigfelsSpells,CatControl"
+msgid "Kontrolle"
+msgstr "Control"
+
+#. Key:	CatForce
+#. SourceLocation:	Source/Ewigfels/Private/Magic/EwigfelsSpellTypes.cpp(447)
+#: Source/Ewigfels/Private/Magic/EwigfelsSpellTypes.cpp(447)
+msgctxt "EwigfelsSpells,CatForce"
+msgid "Kraft"
+msgstr "Power"
+
+#. Key:	CatDamage
+#. SourceLocation:	Source/Ewigfels/Private/Magic/EwigfelsSpellTypes.cpp(448)
+#: Source/Ewigfels/Private/Magic/EwigfelsSpellTypes.cpp(448)
+msgctxt "EwigfelsSpells,CatDamage"
+msgid "Schaden"
+msgstr "Damage"
+
+#. Key:	MustCreate
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(138)
+#: Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(138)
+msgctxt "EwigfelsCreator,MustCreate"
+msgid "Erst „Fertig“ drücken – ohne Figur geht es nicht los."
+msgstr "Press \"Done\" first – you can't set off without a character."
+
+#. Key:	Waiting
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(381)
+#: Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(381)
+msgctxt "EwigfelsCreator,Waiting"
+msgid "Einen Moment …"
+msgstr "One moment …"
+
+#. Key:	Welcome
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(408)
+#: Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(408)
+msgctxt "EwigfelsCreator,Welcome"
+msgid "Willkommen in Nocturna, {0}."
+msgstr "Welcome to Nocturna, {0}."
+
+#. Key:	Paid
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(409)
+#: Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(409)
+msgctxt "EwigfelsCreator,Paid"
+msgid "Steht dir gut! ({0} Kronen)"
+msgstr "Looks good on you! ({0} crowns)"
+
+#. Key:	Saved
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(409)
+#: Source/Ewigfels/Private/UI/EwigfelsCharacterCreator.cpp(409)
+msgctxt "EwigfelsCreator,Saved"
+msgid "Steht dir gut!"
+msgstr "Looks good on you!"
+
+#. Key:	Continue
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1013)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1013)
+msgctxt "EwigfelsHUD,Continue"
+msgid "weiter"
+msgstr "next"
+
+#. Key:	HelpHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1023)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1023)
+msgctxt "EwigfelsHUD,HelpHint"
+msgid "Steuerung"
+msgstr "Controls"
+
+#. Key:	HMove
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1028)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1028)
+msgctxt "EwigfelsHUD,HMove"
+msgid "Laufen"
+msgstr "Move"
+
+#. Key:	HJump
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1029)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1029)
+msgctxt "EwigfelsHUD,HJump"
+msgid "Springen"
+msgstr "Jump"
+
+#. Key:	HDodge
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1030)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1030)
+msgctxt "EwigfelsHUD,HDodge"
+msgid "Ausweichen"
+msgstr "Dodge"
+
+#. Key:	HCast
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1031)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1031)
+msgctxt "EwigfelsHUD,HCast"
+msgid "Funkenstoß"
+msgstr "Spark Burst"
+
+#. Key:	HShield
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1032)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1032)
+msgctxt "EwigfelsHUD,HShield"
+msgid "Schild (kurz vor Treffer = Konter)"
+msgstr "Shield (just before a hit = counter)"
+
+#. Key:	HQuick
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1033)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1033)
+msgctxt "EwigfelsHUD,HQuick"
+msgid "Siegel 1–6 wirken"
+msgstr "Cast Sigils 1–6"
+
+#. Key:	HSets
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1034)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1034)
+msgctxt "EwigfelsHUD,HSets"
+msgid "Zauber-Set wechseln"
+msgstr "Switch spell set"
+
+#. Key:	HBook
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1035)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1035)
+msgctxt "EwigfelsHUD,HBook"
+msgid "Zauberbuch: 4 Sets belegen"
+msgstr "Sigil Book: fill 4 sets"
+
+#. Key:	HLock
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1036)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1036)
+msgctxt "EwigfelsHUD,HLock"
+msgid "Ziel aufschalten"
+msgstr "Lock on target"
+
+#. Key:	HSwitch
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1037)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1037)
+msgctxt "EwigfelsHUD,HSwitch"
+msgid "Ziel wechseln"
+msgstr "Switch target"
+
+#. Key:	HFinisher
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1038)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1038)
+msgctxt "EwigfelsHUD,HFinisher"
+msgid "Finisher (Leiste voll)"
+msgstr "Finisher (bar full)"
+
+#. Key:	HTalk
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1039)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1039)
+msgctxt "EwigfelsHUD,HTalk"
+msgid "Sprechen"
+msgstr "Talk"
+
+#. Key:	HHide
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1040)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1040)
+msgctxt "EwigfelsHUD,HHide"
+msgid "Hilfe aus"
+msgstr "Hide help"
+
+#. Key:	HelpTitle
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1048)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1048)
+msgctxt "EwigfelsHUD,HelpTitle"
+msgid "Steuerung"
+msgstr "Controls"
+
+#. Key:	HTip
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1058)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1058)
+msgctxt "EwigfelsHUD,HTip"
+msgid "Tipp: einfrieren, dann Hammerglanz = Zerspringen"
+msgstr "Tip: freeze, then Hammer Gleam = Shatter"
+
+#. Key:	BookTitle
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1123)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1123)
+msgctxt "EwigfelsHUD,BookTitle"
+msgid "Zauberbuch"
+msgstr "Sigil Book"
+
+#. Key:	BookSub
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1124)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1124)
+msgctxt "EwigfelsHUD,BookSub"
+msgid "Belege 4 Sets mit je 6 Siegeln"
+msgstr "Fill 4 sets with 6 Sigils each"
+
+#. Key:	BookSet
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1143)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1143)
+msgctxt "EwigfelsHUD,BookSet"
+msgid "Set {0}"
+msgstr "Set {0}"
+
+#. Key:	BookActive
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1144)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1144)
+msgctxt "EwigfelsHUD,BookActive"
+msgid " (aktiv)"
+msgstr " (active)"
+
+#. Key:	Empty
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1180)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1180)
+msgctxt "EwigfelsHUD,Empty"
+msgid "leer"
+msgstr "empty"
+
+#. Key:	NoCards
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1268)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1268)
+msgctxt "EwigfelsHUD,NoCards"
+msgid "Noch keine Siegel gelernt – geh in den Unterricht!"
+msgstr "No Sigils learned yet – off to class!"
+
+#. Key:	BBrowse
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1278)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1278)
+msgctxt "EwigfelsHUD,BBrowse"
+msgid "blättern"
+msgstr "browse"
+
+#. Key:	BPut
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1278)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1278)
+msgctxt "EwigfelsHUD,BPut"
+msgid "auf Platz legen"
+msgstr "place in slot"
+
+#. Key:	BBack
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1279)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1279)
+msgctxt "EwigfelsHUD,BBack"
+msgid "zurück"
+msgstr "back"
+
+#. Key:	BDirect
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1279)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1279)
+msgctxt "EwigfelsHUD,BDirect"
+msgid "direkt auf Platz"
+msgstr "straight to slot"
+
+#. Key:	BClose
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1280)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1280)
+msgctxt "EwigfelsHUD,BClose"
+msgid "schließen"
+msgstr "close"
+
+#. Key:	BPick
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1280)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1280)
+msgctxt "EwigfelsHUD,BPick"
+msgid "Platz wählen"
+msgstr "Choose slot"
+
+#. Key:	BSet
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1280)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1280)
+msgctxt "EwigfelsHUD,BSet"
+msgid "Set wählen"
+msgstr "Choose set"
+
+#. Key:	BClose2
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1281)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(1281)
+msgctxt "EwigfelsHUD,BClose2"
+msgid "Buch zu"
+msgstr "Close book"
+
+#. Key:	Parried
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(161)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(161)
+msgctxt "EwigfelsHUD,Parried"
+msgid "Reinschein!"
+msgstr "Pure Shine!"
+
+#. Key:	Warded
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(175)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(175)
+msgctxt "EwigfelsHUD,Warded"
+msgid "Braucht {0}!"
+msgstr "Needs {0}!"
+
+#. Key:	Miss
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(185)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(185)
+msgctxt "EwigfelsHUD,Miss"
+msgid "Ausgewichen"
+msgstr "Dodged"
+
+#. Key:	NoPawn
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(368)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(368)
+msgctxt "EwigfelsHUD,NoPawn"
+msgid "Nocturna"
+msgstr "Nocturna"
+
+#. Key:	Life
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(454)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(454)
+msgctxt "EwigfelsHUD,Life"
+msgid "Leben"
+msgstr "Health"
+
+#. Key:	Again
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(528)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(528)
+msgctxt "EwigfelsHUD,Again"
+msgid "nochmal!"
+msgstr "again!"
+
+#. Key:	SetLabel
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(610)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(610)
+msgctxt "EwigfelsHUD,SetLabel"
+msgid "Set {0}"
+msgstr "Set {0}"
+
+#. Key:	LayerHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(616)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(616)
+msgctxt "EwigfelsHUD,LayerHint"
+msgid "halten"
+msgstr "hold"
+
+#. Key:	SetHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(616)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(616)
+msgctxt "EwigfelsHUD,SetHint"
+msgid "Set"
+msgstr "Set"
+
+#. Key:	ComboHits
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(792)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(792)
+msgctxt "EwigfelsHUD,ComboHits"
+msgid "Treffer"
+msgstr "Hits"
+
+#. Key:	ComboRank2
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(795)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(795)
+msgctxt "EwigfelsHUD,ComboRank2"
+msgid "Sturm"
+msgstr "Storm"
+
+#. Key:	ComboRank3
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(795)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(795)
+msgctxt "EwigfelsHUD,ComboRank3"
+msgid "Entfesselt"
+msgstr "Unleashed"
+
+#. Key:	ComboRank1
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(796)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(796)
+msgctxt "EwigfelsHUD,ComboRank1"
+msgid "Wirbel"
+msgstr "Vortex"
+
+#. Key:	FinisherReady
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(837)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(837)
+msgctxt "EwigfelsHUD,FinisherReady"
+msgid "Finisher bereit"
+msgstr "Finisher ready"
+
+#. Key:	Wip
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(152)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(152)
+msgctxt "EwigfelsHUDQuest,Wip"
+msgid "Diese Mission ist noch im Bau"
+msgstr "This mission is still under construction"
+
+#. Key:	Move
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(230)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(230)
+msgctxt "EwigfelsHUDQuest,Move"
+msgid "Laufen"
+msgstr "Move"
+
+#. Key:	Jump
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(231)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(231)
+msgctxt "EwigfelsHUDQuest,Jump"
+msgid "Springen"
+msgstr "Jump"
+
+#. Key:	Dodge
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(232)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(232)
+msgctxt "EwigfelsHUDQuest,Dodge"
+msgid "Ausweichen"
+msgstr "Dodge"
+
+#. Key:	Next
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(77)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(77)
+msgctxt "EwigfelsHUDQuest,Next"
+msgid "weiter"
+msgstr "next"
+
+#. Key:	Take
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(77)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(77)
+msgctxt "EwigfelsHUDQuest,Take"
+msgid "antworten"
+msgstr "reply"
+
+#. Key:	Browse
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(82)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDQuest.cpp(82)
+msgctxt "EwigfelsHUDQuest,Browse"
+msgid "wählen"
+msgstr "choose"
+
+#. Key:	Title
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsRuneLock.cpp(181)
+#: Source/Ewigfels/Private/UI/EwigfelsRuneLock.cpp(181)
+msgctxt "EwigfelsRuneLock,Title"
+msgid "Zeichne die Rune nach"
+msgstr "Trace the rune"
+
+#. Key:	Hint
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsRuneLock.cpp(211)
+#: Source/Ewigfels/Private/UI/EwigfelsRuneLock.cpp(211)
+msgctxt "EwigfelsRuneLock,Hint"
+msgid "Maus ziehen, WASD oder linker Stick"
+msgstr "Drag the mouse, WASD or left stick"
+
+#. Key:	SlotHeader
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1015)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1015)
+msgctxt "EwigfelsCreator,SlotHeader"
+msgid "Was möchtest du ändern?"
+msgstr "What would you like to change?"
+
+#. Key:	Dye1
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1029)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1029)
+msgctxt "EwigfelsCreator,Dye1"
+msgid "Farbe"
+msgstr "Colour"
+
+#. Key:	InfoHead
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(103)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(103)
+msgctxt "EwigfelsCreator,InfoHead"
+msgid "Such dir einen Kopf aus. Hautton und Augenfarbe passt du darunter an."
+msgstr "Pick a head. Adjust skin tone and eye colour below."
+
+#. Key:	Dye2
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1032)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1032)
+msgctxt "EwigfelsCreator,Dye2"
+msgid "Zweite Farbe"
+msgstr "Second colour"
+
+#. Key:	DyeAll
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1038)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1038)
+msgctxt "EwigfelsCreator,DyeAll"
+msgid "Diese Farben für alles"
+msgstr "Use these colours for everything"
+
+#. Key:	InfoHair
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(104)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(104)
+msgctxt "EwigfelsCreator,InfoHair"
+msgid "Frisur, Farbe, Brauen und Bart."
+msgstr "Hairstyle, colour, brows and beard."
+
+#. Key:	InfoBody
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(105)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(105)
+msgctxt "EwigfelsCreator,InfoBody"
+msgid "Wie bist du gebaut, und wie groß bist du?"
+msgstr "How are you built, and how tall are you?"
+
+#. Key:	Metal
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1059)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1059)
+msgctxt "EwigfelsCreator,Metal"
+msgid "Metall"
+msgstr "Metal"
+
+#. Key:	InfoMarks
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(106)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(106)
+msgctxt "EwigfelsCreator,InfoMarks"
+msgid "Sommersprossen, Narben, Schminke. Antippen schaltet an und aus."
+msgstr "Freckles, scars, make-up. Tap to switch on and off."
+
+#. Key:	Quartz
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1063)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1063)
+msgctxt "EwigfelsCreator,Quartz"
+msgid "Farbe deiner Magie"
+msgstr "Colour of your magic"
+
+#. Key:	InfoOutfit
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(107)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(107)
+msgctxt "EwigfelsCreator,InfoOutfit"
+msgid "Erst das Teil aussuchen, dann die Farbe."
+msgstr "Pick the item first, then the colour."
+
+#. Key:	Voice
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1070)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1070)
+msgctxt "EwigfelsCreator,Voice"
+msgid "Stimmlage"
+msgstr "Voice pitch"
+
+#. Key:	InfoRing
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(108)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(108)
+msgctxt "EwigfelsCreator,InfoRing"
+msgid "Ein Erbstück von zu Hause. Sein Quarz gibt deiner Magie die Farbe: Jeder Funke aus deinen Fingern leuchtet so."
+msgstr "An heirloom from home. Its quartz colours your magic: every spark from your fingers glows this way."
+
+#. Key:	NameHeader
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1083)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1083)
+msgctxt "EwigfelsCreator,NameHeader"
+msgid "Dein Name"
+msgstr "Your name"
+
+#. Key:	InfoVoice
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(109)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(109)
+msgctxt "EwigfelsCreator,InfoVoice"
+msgid "Du hörst sie beim Zaubern, Springen und bei Treffern. Antippen spielt sie vor."
+msgstr "You'll hear it when casting, jumping and taking hits. Tap to play it."
+
+#. Key:	NameHint
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1095)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1095)
+msgctxt "EwigfelsCreator,NameHint"
+msgid "Wie heißt du?"
+msgstr "What's your name?"
+
+#. Key:	InfoName
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(110)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(110)
+msgctxt "EwigfelsCreator,InfoName"
+msgid "Dein Name und wie andere von dir sprechen."
+msgstr "Your name and how others refer to you."
+
+#. Key:	DiceName
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1120)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1120)
+msgctxt "EwigfelsCreator,DiceName"
+msgid "Namen würfeln"
+msgstr "Roll a name"
+
+#. Key:	Pronouns
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1128)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1128)
+msgctxt "EwigfelsCreator,Pronouns"
+msgid "Wie sollen andere von dir sprechen?"
+msgstr "How should others refer to you?"
+
+#. Key:	PronEr
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1129)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1129)
+msgctxt "EwigfelsCreator,PronEr"
+msgid "er / ihm"
+msgstr "he / him"
+
+#. Key:	PronNeutral
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1129)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1129)
+msgctxt "EwigfelsCreator,PronNeutral"
+msgid "Nur mit Namen"
+msgstr "Name only"
+
+#. Key:	PronSie
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1129)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1129)
+msgctxt "EwigfelsCreator,PronSie"
+msgid "sie / ihr"
+msgstr "she / her"
+
+#. Key:	PronInfo
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1142)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1142)
+msgctxt "EwigfelsCreator,PronInfo"
+msgid "Die Anrede hängt nicht an Körper oder Stimme. Alles lässt sich frei kombinieren."
+msgstr "Pronouns aren't tied to body or voice. Mix and match freely."
+
+#. Key:	CreateInfo
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1145)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1145)
+msgctxt "EwigfelsCreator,CreateInfo"
+msgid "Keine Sorge: Kleidung, Haare und Schmuck änderst du später in den Läden von Velmark. Das Gesicht bei der Spiegelhexe im Raunwald."
+msgstr "Don't worry: you can change clothes, hair and jewellery later in the shops of Velmark. Your face at the Mirror Witch in Whisperwood."
+
+#. Key:	SlotGesicht
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(119)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(119)
+msgctxt "EwigfelsCreator,SlotGesicht"
+msgid "Gesicht"
+msgstr "Face"
+
+#. Key:	SlotKopf
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(119)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(119)
+msgctxt "EwigfelsCreator,SlotKopf"
+msgid "Hut"
+msgstr "Hat"
+
+#. Key:	SlotHals
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(120)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(120)
+msgctxt "EwigfelsCreator,SlotHals"
+msgid "Hals"
+msgstr "Neck"
+
+#. Key:	SlotOber
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(120)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(120)
+msgctxt "EwigfelsCreator,SlotOber"
+msgid "Oberteil"
+msgstr "Top"
+
+#. Key:	PriceNote
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1203)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(1203)
+msgctxt "EwigfelsCreator,PriceNote"
+msgid "+{0} Kronen"
+msgstr "+{0} crowns"
+
+#. Key:	SlotGuertel
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(121)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(121)
+msgctxt "EwigfelsCreator,SlotGuertel"
+msgid "Gürtel"
+msgstr "Belt"
+
+#. Key:	SlotUmhang
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(121)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(121)
+msgctxt "EwigfelsCreator,SlotUmhang"
+msgid "Umhang"
+msgstr "Cloak"
+
+#. Key:	SlotBeine
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(122)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(122)
+msgctxt "EwigfelsCreator,SlotBeine"
+msgid "Hose"
+msgstr "Trousers"
+
+#. Key:	SlotHand
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(122)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(122)
+msgctxt "EwigfelsCreator,SlotHand"
+msgid "Handschuhe"
+msgstr "Gloves"
+
+#. Key:	SlotSchuhe
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(123)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(123)
+msgctxt "EwigfelsCreator,SlotSchuhe"
+msgid "Schuhe"
+msgstr "Shoes"
+
+#. Key:	SlotTasche
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(123)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(123)
+msgctxt "EwigfelsCreator,SlotTasche"
+msgid "Tasche"
+msgstr "Bag"
+
+#. Key:	KindFreckles
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(130)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(130)
+msgctxt "EwigfelsCreator,KindFreckles"
+msgid "Sommersprossen & Male"
+msgstr "Freckles & moles"
+
+#. Key:	KindScar
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(131)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(131)
+msgctxt "EwigfelsCreator,KindScar"
+msgid "Narben"
+msgstr "Scars"
+
+#. Key:	KindMakeup
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(132)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(132)
+msgctxt "EwigfelsCreator,KindMakeup"
+msgid "Schminke"
+msgstr "Make-up"
+
+#. Key:	KindTattoo
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(133)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(133)
+msgctxt "EwigfelsCreator,KindTattoo"
+msgid "Tattoos"
+msgstr "Tattoos"
+
+#. Key:	KindPaint
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(134)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(134)
+msgctxt "EwigfelsCreator,KindPaint"
+msgid "Bemalung"
+msgstr "Face paint"
+
+#. Key:	KindRune
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(135)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(135)
+msgctxt "EwigfelsCreator,KindRune"
+msgid "Licht-Runen"
+msgstr "Light runes"
+
+#. Key:	TitleCreate
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(274)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(274)
+msgctxt "EwigfelsCreator,TitleCreate"
+msgid "Dein Spiegelbild"
+msgstr "Your reflection"
+
+#. Key:	TitleMirror
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(275)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(275)
+msgctxt "EwigfelsCreator,TitleMirror"
+msgid "Spiegel"
+msgstr "Mirror"
+
+#. Key:	SubCreate
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(277)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(277)
+msgctxt "EwigfelsCreator,SubCreate"
+msgid "Das Nebelboot schaukelt. Im dunklen Wasser siehst du dich so, wie Nocturna dich gleich sehen wird."
+msgstr "The mist boat rocks gently. In the dark water you see yourself as Nocturna is about to see you."
+
+#. Key:	SubShop
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(278)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(278)
+msgctxt "EwigfelsCreator,SubShop"
+msgid "Probier in Ruhe. Bezahlt wird erst beim Übernehmen."
+msgstr "Take your time. You only pay when you confirm."
+
+#. Key:	OrbitPad
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(345)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(345)
+msgctxt "EwigfelsCreator,OrbitPad"
+msgid "Rechter Stick: Figur drehen  ·  LT / RT: näher und weiter"
+msgstr "Right stick: rotate character  ·  LT / RT: zoom in and out"
+
+#. Key:	OrbitMouse
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(346)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(346)
+msgctxt "EwigfelsCreator,OrbitMouse"
+msgid "Maus ziehen: Figur drehen  ·  Mausrad: näher und weiter"
+msgstr "Drag mouse: rotate character  ·  Mouse wheel: zoom in and out"
+
+#. Key:	PadLB
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(403)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(403)
+msgctxt "EwigfelsCreator,PadLB"
+msgid "LB"
+msgstr "LB"
+
+#. Key:	PadRB
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(414)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(414)
+msgctxt "EwigfelsCreator,PadRB"
+msgid "RB"
+msgstr "RB"
+
+#. Key:	PadY
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(475)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(475)
+msgctxt "EwigfelsCreator,PadY"
+msgid "Y"
+msgstr "Y"
+
+#. Key:	Random
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(475)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(475)
+msgctxt "EwigfelsCreator,Random"
+msgid "Zufall"
+msgstr "Random"
+
+#. Key:	PadX
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(480)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(480)
+msgctxt "EwigfelsCreator,PadX"
+msgid "X"
+msgstr "X"
+
+#. Key:	Undo
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(480)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(480)
+msgctxt "EwigfelsCreator,Undo"
+msgid "Rückgängig"
+msgstr "Undo"
+
+#. Key:	Back
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(488)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(488)
+msgctxt "EwigfelsCreator,Back"
+msgid "‹ Zurück"
+msgstr "‹ Back"
+
+#. Key:	PadB
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(488)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(488)
+msgctxt "EwigfelsCreator,PadB"
+msgid "B"
+msgstr "B"
+
+#. Key:	Cancel
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(496)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(496)
+msgctxt "EwigfelsCreator,Cancel"
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. Key:	Next
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(505)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(505)
+msgctxt "EwigfelsCreator,Next"
+msgid "Weiter ›"
+msgstr "Next ›"
+
+#. Key:	PadStart
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(505)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(505)
+msgctxt "EwigfelsCreator,PadStart"
+msgid "Start"
+msgstr "Start"
+
+#. Key:	Apply
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(511)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(511)
+msgctxt "EwigfelsCreator,Apply"
+msgid "Übernehmen"
+msgstr "Confirm"
+
+#. Key:	Done
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(511)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(511)
+msgctxt "EwigfelsCreator,Done"
+msgid "Fertig!"
+msgstr "Done!"
+
+#. Key:	ReadyCreate
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(547)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(547)
+msgctxt "EwigfelsCreator,ReadyCreate"
+msgid "Bereit, {0}? Dann „Fertig!“"
+msgstr "Ready, {0}? Then hit \"Done!\""
+
+#. Key:	PriceItem
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(555)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(555)
+msgctxt "EwigfelsCreator,PriceItem"
+msgid "Preis: {0} × {1}"
+msgstr "Price: {0} × {1}"
+
+#. Key:	PriceCrowns
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(556)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(556)
+msgctxt "EwigfelsCreator,PriceCrowns"
+msgid "Preis: {0} Kronen"
+msgstr "Price: {0} crowns"
+
+#. Key:	PriceMoney
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(558)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(558)
+msgctxt "EwigfelsCreator,PriceMoney"
+msgid "{0}  ·  Du hast {1}"
+msgstr "{0}  ·  You have {1}"
+
+#. Key:	HintPick
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(579)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(579)
+msgctxt "EwigfelsCreator,HintPick"
+msgid "Wählen"
+msgstr "Select"
+
+#. Key:	PadA
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(579)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(579)
+msgctxt "EwigfelsCreator,PadA"
+msgid "A"
+msgstr "A"
+
+#. Key:	HintBack
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(580)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(580)
+msgctxt "EwigfelsCreator,HintBack"
+msgid "Zurück"
+msgstr "Back"
+
+#. Key:	HintTabs
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(581)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(581)
+msgctxt "EwigfelsCreator,HintTabs"
+msgid "Bereich"
+msgstr "Section"
+
+#. Key:	PadLBRB
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(581)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(581)
+msgctxt "EwigfelsCreator,PadLBRB"
+msgid "LB / RB"
+msgstr "LB / RB"
+
+#. Key:	KeyClick
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(584)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(584)
+msgctxt "EwigfelsCreator,KeyClick"
+msgid "Klick"
+msgstr "Click"
+
+#. Key:	KeyQE
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(585)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(585)
+msgctxt "EwigfelsCreator,KeyQE"
+msgid "Q / E"
+msgstr "Q / E"
+
+#. Key:	HintUndo
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(586)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(586)
+msgctxt "EwigfelsCreator,HintUndo"
+msgid "Rückgängig"
+msgstr "Undo"
+
+#. Key:	KeyUndo
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(586)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(586)
+msgctxt "EwigfelsCreator,KeyUndo"
+msgid "Strg+Z"
+msgstr "Ctrl+Z"
+
+#. Key:	KeyEsc
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(587)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(587)
+msgctxt "EwigfelsCreator,KeyEsc"
+msgid "Esc"
+msgstr "Esc"
+
+#. Key:	Heads
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(821)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(821)
+msgctxt "EwigfelsCreator,Heads"
+msgid "Kopf"
+msgstr "Head"
+
+#. Key:	Skin
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(854)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(854)
+msgctxt "EwigfelsCreator,Skin"
+msgid "Hautton"
+msgstr "Skin tone"
+
+#. Key:	Eyes
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(859)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(859)
+msgctxt "EwigfelsCreator,Eyes"
+msgid "Augenfarbe"
+msgstr "Eye colour"
+
+#. Key:	TabHead
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(86)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(86)
+msgctxt "EwigfelsCreator,TabHead"
+msgid "Kopf"
+msgstr "Head"
+
+#. Key:	TabHair
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(87)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(87)
+msgctxt "EwigfelsCreator,TabHair"
+msgid "Haare"
+msgstr "Hair"
+
+#. Key:	HairStyle
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(871)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(871)
+msgctxt "EwigfelsCreator,HairStyle"
+msgid "Frisur"
+msgstr "Hairstyle"
+
+#. Key:	HairColor
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(874)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(874)
+msgctxt "EwigfelsCreator,HairColor"
+msgid "Haarfarbe"
+msgstr "Hair colour"
+
+#. Key:	TabBody
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(88)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(88)
+msgctxt "EwigfelsCreator,TabBody"
+msgid "Statur"
+msgstr "Build"
+
+#. Key:	Brows
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(880)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(880)
+msgctxt "EwigfelsCreator,Brows"
+msgid "Augenbrauen"
+msgstr "Eyebrows"
+
+#. Key:	Beard
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(886)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(886)
+msgctxt "EwigfelsCreator,Beard"
+msgid "Bart"
+msgstr "Beard"
+
+#. Key:	TabMarks
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(89)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(89)
+msgctxt "EwigfelsCreator,TabMarks"
+msgid "Zeichen"
+msgstr "Marks"
+
+#. Key:	BodyType
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(895)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(895)
+msgctxt "EwigfelsCreator,BodyType"
+msgid "Körperbau"
+msgstr "Body type"
+
+#. Key:	TabOutfit
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(90)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(90)
+msgctxt "EwigfelsCreator,TabOutfit"
+msgid "Kleidung"
+msgstr "Clothing"
+
+#. Key:	Height
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(900)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(900)
+msgctxt "EwigfelsCreator,Height"
+msgid "Größe"
+msgstr "Height"
+
+#. Key:	Average
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(902)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(902)
+msgctxt "EwigfelsCreator,Average"
+msgid "Mittel"
+msgstr "Medium"
+
+#. Key:	Smaller
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(902)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(902)
+msgctxt "EwigfelsCreator,Smaller"
+msgid "Kleiner"
+msgstr "Shorter"
+
+#. Key:	Taller
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(902)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(902)
+msgctxt "EwigfelsCreator,Taller"
+msgid "Größer"
+msgstr "Taller"
+
+#. Key:	TabRing
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(91)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(91)
+msgctxt "EwigfelsCreator,TabRing"
+msgid "Ring"
+msgstr "Ring"
+
+#. Key:	Cm
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(910)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(910)
+msgctxt "EwigfelsCreator,Cm"
+msgid "{0} cm"
+msgstr "{0} cm"
+
+#. Key:	TabVoice
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(92)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(92)
+msgctxt "EwigfelsCreator,TabVoice"
+msgid "Stimme"
+msgstr "Voice"
+
+#. Key:	TabName
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(93)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(93)
+msgctxt "EwigfelsCreator,TabName"
+msgid "Name"
+msgstr "Name"
+
+#. Key:	NoMarks
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(978)
+#: Source/Ewigfels/Private/UI/SEwigfelsCreatorWidget.cpp(978)
+msgctxt "EwigfelsCreator,NoMarks"
+msgid "Hier gibt es gerade nichts zum Aussuchen."
+msgstr "Nothing to choose here right now."
+
+#. Key:	AimPad
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(139)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(139)
+msgctxt "EwigfelsTitle,AimPad"
+msgid "Zielhilfe mit Controller"
+msgstr "Aim assist with controller"
+
+#. Key:	AimMouse
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(140)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(140)
+msgctxt "EwigfelsTitle,AimMouse"
+msgid "Zielhilfe mit Maus"
+msgstr "Aim assist with mouse"
+
+#. Key:	LookPad
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(141)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(141)
+msgctxt "EwigfelsTitle,LookPad"
+msgid "Umsehen mit Controller"
+msgstr "Look speed with controller"
+
+#. Key:	LookMouse
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(142)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(142)
+msgctxt "EwigfelsTitle,LookMouse"
+msgid "Umsehen mit Maus"
+msgstr "Look speed with mouse"
+
+#. Key:	Accel
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(143)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(143)
+msgctxt "EwigfelsTitle,Accel"
+msgid "Kamera-Beschleunigung"
+msgstr "Camera acceleration"
+
+#. Key:	Follow
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(144)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(144)
+msgctxt "EwigfelsTitle,Follow"
+msgid "Folgekamera"
+msgstr "Follow camera"
+
+#. Key:	Back
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(149)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(149)
+msgctxt "EwigfelsTitle,Back"
+msgid "Zurück"
+msgstr "Back"
+
+#. Key:	Resume
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(154)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(154)
+msgctxt "EwigfelsTitle,Resume"
+msgid "Weiterspielen"
+msgstr "Resume"
+
+#. Key:	Settings
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(155)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(155)
+msgctxt "EwigfelsTitle,Settings"
+msgid "Einstellungen"
+msgstr "Settings"
+
+#. Key:	ToTitle
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(156)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(156)
+msgctxt "EwigfelsTitle,ToTitle"
+msgid "Zum Startbildschirm"
+msgstr "Back to title screen"
+
+#. Key:	Quit
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(157)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(157)
+msgctxt "EwigfelsTitle,Quit"
+msgid "Beenden"
+msgstr "Quit"
+
+#. Key:	Continue
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(164)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(164)
+msgctxt "EwigfelsTitle,Continue"
+msgid "Fortsetzen"
+msgstr "Continue"
+
+#. Key:	New
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(168)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(168)
+msgctxt "EwigfelsTitle,New"
+msgid "Neues Spiel"
+msgstr "New game"
+
+#. Key:	NewSure
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(168)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(168)
+msgctxt "EwigfelsTitle,NewSure"
+msgid "Wirklich neu beginnen?"
+msgstr "Really start over?"
+
+#. Key:	Practice
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(182)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(182)
+msgctxt "EwigfelsTitle,Practice"
+msgid "Übungshof"
+msgstr "Practice yard"
+
+#. Key:	PracticeNote
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(182)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(182)
+msgctxt "EwigfelsTitle,PracticeNote"
+msgid "Frei zaubern und kämpfen, ohne Geschichte"
+msgstr "Cast and fight freely, without the story"
+
+#. Key:	Off
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(260)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(260)
+msgctxt "EwigfelsTitle,Off"
+msgid "aus"
+msgstr "off"
+
+#. Key:	GameName
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(68)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(68)
+msgctxt "EwigfelsTitle,GameName"
+msgid "NOCTURNA"
+msgstr "NOCTURNA"
+
+#. Key:	Paused
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(68)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(68)
+msgctxt "EwigfelsTitle,Paused"
+msgid "PAUSE"
+msgstr "PAUSED"
+
+#. Key:	Loading
+#. SourceLocation:	Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(93)
+#: Source/Ewigfels/Private/UI/SEwigfelsTitleWidget.cpp(93)
+msgctxt "EwigfelsTitle,Loading"
+msgid "Zauber und Figuren werden geladen"
+msgstr "Loading spells and characters"
+
+#. Key:	Prompt
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMirror.cpp(62)
+#: Source/Ewigfels/Private/World/EwigfelsMirror.cpp(62)
+msgctxt "EwigfelsMirror,Prompt"
+msgid "In den Spiegel schauen ({0})"
+msgstr "Look in the mirror ({0})"
+
+#. Key:	Done
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
+msgctxt "EwigfelsMission,Done"
+msgid "Mission geschafft"
+msgstr "Mission complete"
+
+#. Key:	New
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(848)
+msgctxt "EwigfelsMission,New"
+msgid "Neue Mission"
+msgstr "New mission"
+
+#. Key:	Xp
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(852)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(852)
+msgctxt "EwigfelsMission,Xp"
+msgid "+{0} Erfahrung"
+msgstr "+{0} XP"
+
+#. Key:	Gold
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(853)
+msgctxt "EwigfelsMission,Gold"
+msgid "+{0} Gold"
+msgstr "+{0} gold"
+
+#. Key:	Wip
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(858)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(858)
+msgctxt "EwigfelsMission,Wip"
+msgid "Diese Mission ist noch im Bau"
+msgstr "This mission is still under construction"
+
+#. Key:	Talk
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(168)
+#: Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(168)
+msgctxt "EwigfelsStoryNPC,Talk"
+msgid "Mit {0} sprechen"
+msgstr "Talk to {0}"
+
+#. Key:	Lio
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(21)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(21)
+msgctxt "EwigfelsTestNPC,Lio"
+msgid "Lio"
+msgstr "Lio"
+
+#. Key:	Talk
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(49)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(49)
+msgctxt "EwigfelsTestNPC,Talk"
+msgid "Mit {0} sprechen"
+msgstr "Talk to {0}"
+
+#. Key:	Me
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(60)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(60)
+msgctxt "EwigfelsTestNPC,Me"
+msgid "Du"
+msgstr "You"
+
+#. Key:	L1
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(72)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(72)
+msgctxt "EwigfelsTestNPC,L1"
+msgid "Da bist du ja! Ich dachte schon, die Puppen hätten dich erwischt."
+msgstr "There you are! I thought the dummies had got you."
+
+#. Key:	L2
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(73)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(73)
+msgctxt "EwigfelsTestNPC,L2"
+msgid "Die Puppen? Die schlagen ja nicht mal zurück."
+msgstr "The dummies? They don't even hit back."
+
+#. Key:	L3
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(74)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(74)
+msgctxt "EwigfelsTestNPC,L3"
+msgid "Die nicht. Aber hinten am Tor warten Novizen der Stillen Hand. Und ein Fluchzeichner."
+msgstr "Not them. But at the gate, novices of the Silent Hand are waiting. And a Hexscribe."
+
+#. Key:	L4
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(75)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(75)
+msgctxt "EwigfelsTestNPC,L4"
+msgid "Wenn er zeichnet, wird dir kalt bis in die Fingerspitzen. Halt den Runenschild bereit."
+msgstr "When he draws, you go cold right to your fingertips. Keep your Rune Shield ready."
+
+#. Key:	L5
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(76)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(76)
+msgctxt "EwigfelsTestNPC,L5"
+msgid "Und wenn ich den Schild genau im richtigen Moment hebe?"
+msgstr "And if I raise the shield at exactly the right moment?"
+
+#. Key:	L6
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(77)
+#: Source/Ewigfels/Private/World/EwigfelsTestNPC.cpp(77)
+msgctxt "EwigfelsTestNPC,L6"
+msgid "Dann leuchtet er rein. Und dann gehört der Kampf dir."
+msgstr "Then it shines pure. And then the fight is yours."
+

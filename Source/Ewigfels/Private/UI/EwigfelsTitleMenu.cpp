@@ -301,6 +301,10 @@ void UEwigfelsTitleMenuSubsystem::Practice()
 		Save->BlockAutosave(PracticeBlock); // Üben überschreibt keinen Spielstand
 	}
 	Close();
+	if (AEwigfelsCharacter* Character = GetPC() ? Cast<AEwigfelsCharacter>(GetPC()->GetPawn()) : nullptr)
+	{
+		Character->SetHelpVisible(true); // in der Geschichte erklärt das Tutorial die Tasten
+	}
 	OpenCreator();
 }
 

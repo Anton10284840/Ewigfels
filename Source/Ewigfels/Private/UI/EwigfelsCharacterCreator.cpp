@@ -525,7 +525,7 @@ void UEwigfelsCreatorSubsystem::SpawnStage()
 	if (IsCreation() && World->GetNetMode() == NM_Standalone && World->GetMapName().EndsWith(TEXT("L_Benchmark_Hof")))
 	{
 		FHitResult Hit;
-		const FVector Spot(1500.f, -350.f, 0.f);
+		const FVector Spot(1500.f, -60.f, 0.f);
 		if (World->LineTraceSingleByChannel(Hit, Spot + FVector(0.f, 0.f, 400.f), Spot - FVector(0.f, 0.f, 400.f), ECC_Visibility))
 		{
 			const ACharacter* Figure = Cast<ACharacter>(Mover);
@@ -565,8 +565,8 @@ void UEwigfelsCreatorSubsystem::SpawnStage()
 		}
 		return Light;
 	};
-	KeyLight = MakeLight(Fwd * 170.f - Right * 120.f + FVector(0.f, 0.f, 90.f), FLinearColor(1.f, 0.88f, 0.72f), 9000.f);
-	RimLight = MakeLight(-Fwd * 140.f + Right * 110.f + FVector(0.f, 0.f, 120.f), FLinearColor(0.6f, 0.75f, 1.f), 7000.f);
+	KeyLight = MakeLight(Fwd * 170.f - Right * 120.f + FVector(0.f, 0.f, 90.f), FLinearColor(1.f, 0.88f, 0.72f), 4500.f);
+	RimLight = MakeLight(-Fwd * 140.f + Right * 110.f + FVector(0.f, 0.f, 120.f), FLinearColor(0.6f, 0.75f, 1.f), 4500.f);
 
 	UpdateCamera(true);
 	if (Camera)
@@ -604,8 +604,8 @@ void UEwigfelsCreatorSubsystem::UpdateCamera(bool bInstant)
 	}
 	const float HalfHeight = Owner->GetCapsuleComponent() ? Owner->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 88.f;
 	const bool bFace = CreatorIsFaceTab(CurrentTab);
-	// Kapselmitte = Hüfte; Kopf ≈ 80 % der halben Höhe darüber
-	const FVector Focus = Owner->GetActorLocation() + FVector(0.f, 0.f, bFace ? HalfHeight * 0.8f * Working.Height : HalfHeight * 0.05f);
+	// Kapselmitte = Hüfte; Gesicht ≈ 67 % der halben Höhe darüber
+	const FVector Focus = Owner->GetActorLocation() + FVector(0.f, 0.f, bFace ? HalfHeight * 0.67f * Working.Height : HalfHeight * 0.05f);
 	// Ganze Figur braucht mehr Bildwinkel statt mehr Abstand (sonst stünde die Kamera in kleinen Läden in der Wand)
 	const float Fov = bFace ? 32.f : 50.f;
 	Camera->GetCameraComponent()->SetFieldOfView(Fov);

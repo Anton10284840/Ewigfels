@@ -111,6 +111,7 @@ public:
 	FVector ComputeAimPoint() const;
 
 	bool IsHelpVisible() const { return bShowHelp; }
+	void SetHelpVisible(bool bVisible) { bShowHelp = bVisible; }
 
 	// --- Zauber-Sets und Eingabegerät (nur lokal, fürs HUD) ---
 
@@ -422,7 +423,7 @@ private:
 	bool bInputBlocked = false;
 	/** Stand vom letzten Bild: Esc darf das Pausenmenü öffnen. */
 	bool bMenuFree = false;
-	bool bShowHelp = true;
+	bool bShowHelp = false;
 	bool bSpellLayerHeld = false;
 	float LastSetSwitchTime = -100.f;
 	/** Seitlicher Mausweg seit dem letzten Zielwechsel (klingt ab). */

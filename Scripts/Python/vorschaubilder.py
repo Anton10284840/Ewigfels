@@ -11,8 +11,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 QUELLE, ZIEL = os.path.join(ROOT, "Saved", "Screenshots", "Katalog"), os.path.join(ROOT, "Saved", "Vorschau")
 MITTE = 853   # Figur steht in den rechten zwei Dritteln
 # Slot -> (Mitte y, Kantenlänge) bei 720 px Höhe
-SLOTS = {"kopf": (150, 170), "gesicht": (165, 130), "hals": (205, 170), "oberkoerper": (285, 250), "umhang": (380, 560), "guertel": (345, 190),
-         "handschuhe": (380, 330), "beine": (460, 300), "schuhe": (600, 180), "tasche": (370, 260)}
+SLOTS = {"kopf": (150, 170), "gesicht": (165, 130), "hals": (205, 170), "oberkoerper": (300, 270), "umhang": (380, 560), "guertel": (375, 220),
+         "handschuhe": (400, 330), "beine": (460, 300), "schuhe": (600, 180), "tasche": (370, 260)}
 
 
 def zuschneiden():
@@ -42,7 +42,7 @@ def zuschneiden():
         slot = slots.get(kennung)
         bild = Image.open(hinten if slot == "umhang" and os.path.exists(hinten) else os.path.join(QUELLE, f)).convert("RGB")
         s = bild.height / 720.0
-        y, k = SLOTS.get(slot, (330, 600)) if slot else (330, 600)
+        y, k = SLOTS.get(slot, (360, 600))
         bild.crop([int(v * s) for v in (MITTE - k / 2, y - k / 2, MITTE + k / 2, y + k / 2)]).resize((256, 256), Image.LANCZOS).save(os.path.join(ZIEL, "T_%s.png" % kennung))
         n += 1
     print("Vorschau: %d Bilder" % n)

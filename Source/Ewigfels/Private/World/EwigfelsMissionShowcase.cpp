@@ -7,6 +7,8 @@
 #include "UI/EwigfelsCharacterCreator.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionDirector.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -65,9 +67,14 @@ namespace
 			const bool bOk = Director->StartMission(T->Quest, Stage);
 			UE_LOG(LogTemp, Display, TEXT("[Mission-Test] Etappe %s gestartet=%d"), *Stage.ToString(), bOk);
 		}
+		else if (Beat == 7 && FParse::Param(FCommandLine::Get(), TEXT("MessGpu")))
+		{
+			GEngine->Exec(World, TEXT("ProfileGPU")); // Aufstellung landet im Log
+		}
 		else if (Beat == 9)
 		{
 			T->Frame = GFrameCounter;
+			if (FParse::Param(FCommandLine::Get(), TEXT("MessGpu"))) { GEngine->Exec(World, TEXT("csvprofile frames=100")); }
 		}
 		else if (Beat == 14)
 		{
