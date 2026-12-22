@@ -345,8 +345,10 @@ protected:
 	UFUNCTION()
 	void OnRep_Atem();
 
+public:
 	/** Schadensfaktor des Überraschungsangriffs, gilt nur für den ersten Treffer. Nur Server. */
 	float ConsumeAmbush();
+protected:
 
 private:
 	/** Wer aus der Tarnung angreift, wird sichtbar und schlägt einmal härter zu. */
