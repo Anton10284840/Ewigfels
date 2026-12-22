@@ -28,7 +28,7 @@ bool FEwigfelsLanguageTest::RunTest(const FString& Parameters)
 	const FString Lang = EwigfelsLanguage::Get();
 	TestTrue(TEXT("Sprache ist de oder en"), Lang == TEXT("de") || Lang == TEXT("en"));
 
-	TestEqual(TEXT("Einfacher Text"), EwigfelsLanguage::TextFromJson(ParseValue(TEXT("\"Hallo\""))).ToString(), FString(TEXT("Hallo")));
+	TestEqual(TEXT("Einfacher Text"), EwigfelsLanguage::TextFromJson(MakeShared<FJsonValueString>(TEXT("Hallo"))).ToString(), FString(TEXT("Hallo")));
 	TestEqual(TEXT("Nur de"), EwigfelsLanguage::TextFromJson(ParseValue(TEXT("{\"de\":\"Nur Deutsch\"}"))).ToString(), FString(TEXT("Nur Deutsch")));
 	TestTrue(TEXT("Leer bei null"), EwigfelsLanguage::TextFromJson(nullptr).IsEmpty());
 

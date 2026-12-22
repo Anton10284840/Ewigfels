@@ -10,7 +10,7 @@ set "ENGINE=%EWIGFELS_ENGINE%"
 if "%ENGINE%"=="" set "ENGINE=C:\Program Files\Epic Games\UE_5.8"
 set "CMD=%ENGINE%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 cd /d "%~dp0..\.."
-tasklist /FI "IMAGENAME eq UnrealEditor.exe" 2>nul | find /I "UnrealEditor.exe" >nul
+tasklist /FI "IMAGENAME eq UnrealEditor.exe" 2>nul | "%SystemRoot%\System32\find.exe" /I "UnrealEditor.exe" >nul
 if not errorlevel 1 (
   echo EDITOR OFFEN: bitte erst schliessen.
   exit /b 3
