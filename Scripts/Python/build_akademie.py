@@ -74,8 +74,8 @@ def do_import():
         if not m:
             continue
         ns = m.get_editor_property("nanite_settings")
-        ns.set_editor_property("enabled", "Regen" not in f)   # Nanite kann nicht durchsichtig
-        if any(k in f for k in ("Gras", "Efeu", "Laub")):   # dünne Blätter behalten in der Ferne ihre Fläche
+        ns.set_editor_property("enabled", not any(k in f for k in ("Regen", "Dampf")))   # Nanite kann nicht durchsichtig
+        if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Wiese", "Kuebel")):   # dünne Blätter behalten in der Ferne ihre Fläche
             try:
                 ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
             except Exception:
@@ -512,6 +512,19 @@ class Bau:
         for e in g["efeu"]:
             self.setze("Efeu_" + e[0], e[1], e[2], e[3], e[4], e[5] if len(e) > 5 else 1.0, gruppe="Efeu")
 
+    def schloss(self):
+        """Hochschloss hinter dem Westflügel: nur Kulisse, einzeln neu setzbar (Aufruf mit „schloss“)."""
+        for a in self.eas.get_all_level_actors():
+            if str(a.get_folder_path()) == FOLDER + "/Schloss":
+                self.eas.destroy_actor(a)
+        g = self.cfg["gebaeude"]
+        for seite in g["schloss_fluegel"]:
+            (x0, y0), (dx, dy) = seite["start"], seite["schritt"]
+            for i in range(seite["anzahl"]):
+                self.setze("Fluegel_" + "ABACABBC"[(i * 5 + seite["versatz"]) % 8], x0 + dx * i, y0 + dy * i, seite["z"], seite["yaw"], gruppe="Schloss")
+        for t in g["schloss"]:
+            self.setze(t["teil"], *t["ort"], yaw=t.get("yaw", 0), scale=t.get("groesse", 1.0), gruppe="Schloss")
+
     def im_beet(self, x, y, rand=0.0):
         b = self.cfg["beete"]
         ax, ay = abs(x), abs(y)
@@ -641,13 +654,13 @@ class Bau:
         for a in self.eas.get_all_level_actors():   # Spielstart auf dem Weg zum Brunnen, Blick zum Tor
             if isinstance(a, unreal.PlayerStart):
                 a.set_actor_location_and_rotation(unreal.Vector(-1650, 0, 110), unreal.Rotator(0, 0, 0), False, False)
-        for schritt in (self.gebaeude, self.pflaster, self.beete, self.requisiten, self.wald, self.wege):
+        for schritt in (self.gebaeude, self.schloss, self.pflaster, self.beete, self.requisiten, self.wald, self.wege):
             schritt()
         log("Hof: %d Teile gesetzt" % self.n)
 
 
 def main():
-    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege")] or ["material", "import", "hof"]
+    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege", "schloss")] or ["material", "import", "hof"]
     if "material" in was:
         do_material()
     if "import" in was:
@@ -657,6 +670,13 @@ def main():
         les.load_level(MAP_PATH)
         Bau().los()
         les.save_current_level()
+    elif "schloss" in was:
+        les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        les.load_level(MAP_PATH)
+        bau = Bau()
+        bau.schloss()
+        les.save_current_level()
+        log("Schloss: %d Teile gesetzt" % bau.n)
     elif "wege" in was:   # nur die Wegfindung nachrüsten
         les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
         les.load_level(MAP_PATH)

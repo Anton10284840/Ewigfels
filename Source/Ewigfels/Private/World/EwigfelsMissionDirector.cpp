@@ -37,6 +37,8 @@
 #include "Misc/Parse.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
+#include "UI/EwigfelsTitleMenu.h"
+#include "Engine/LocalPlayer.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsMission"
 
@@ -155,6 +157,16 @@ bool AEwigfelsMissionDirector::Boot()
 	if (GetPlayers().Num() == 0)
 	{
 		return false; // Figur kommt gleich; Laden braucht sie für Aussehen und Position
+	}
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const UEwigfelsTitleMenuSubsystem* Title = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsTitleMenuSubsystem>() : nullptr;
+	if (Title && Title->IsHoldingStory())
+	{
+		return false;
+	}
+	if (Title && Title->GetChoice() == EEwigfelsTitleChoice::Practice)
+	{
+		return true;
 	}
 	UEwigfelsQuestSubsystem* Quests = GetQuests();
 	UEwigfelsSaveSubsystem* Save = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsSaveSubsystem>() : nullptr;

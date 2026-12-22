@@ -60,7 +60,7 @@ public:
 
 	/** Neues Spiel: Weltstatus, Quests, Dialog-Variablen und Actor-Zustände leeren. */
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Save")
-	void StartNewGame();
+	void StartNewGame(bool bStartStory = true);
 
 	/** Autosave alle X Sekunden (0 = aus). Standard: 300 s. */
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Save")

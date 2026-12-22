@@ -71,10 +71,10 @@ void AEwigfelsTestNPC::Interact_Implementation(APawn* InstigatorPawn)
 	TArray<FEwigfelsDialogueLine> Lines;
 	Lines.Add(L(DisplayName, LOCTEXT("L1", "Da bist du ja! Ich dachte schon, die Puppen hätten dich erwischt."), true, 0.4f, TEXT("happy")));
 	Lines.Add(L(Me, LOCTEXT("L2", "Die Puppen? Die schlagen ja nicht mal zurück."), false, 0.3f));
-	Lines.Add(L(DisplayName, LOCTEXT("L3", "Die nicht. Aber hinten am Tor warten Novizen der Stillen Hand. Und ein Fluchsänger."), true, 0.5f, TEXT("worried")));
-	Lines.Add(L(DisplayName, LOCTEXT("L4", "Wenn er singt, wird dir kalt bis in die Fingerspitzen. Halt den Glockenschild bereit."), true, 0.85f, TEXT("scared")));
+	Lines.Add(L(DisplayName, LOCTEXT("L3", "Die nicht. Aber hinten am Tor warten Novizen der Stillen Hand. Und ein Fluchzeichner."), true, 0.5f, TEXT("worried")));
+	Lines.Add(L(DisplayName, LOCTEXT("L4", "Wenn er zeichnet, wird dir kalt bis in die Fingerspitzen. Halt den Runenschild bereit."), true, 0.85f, TEXT("scared")));
 	Lines.Add(L(Me, LOCTEXT("L5", "Und wenn ich den Schild genau im richtigen Moment hebe?"), false, 0.4f));
-	Lines.Add(L(DisplayName, LOCTEXT("L6", "Dann klingt er rein. Und dann gehört der Takt dir."), true, 0.8f, TEXT("happy")));
+	Lines.Add(L(DisplayName, LOCTEXT("L6", "Dann leuchtet er rein. Und dann gehört der Kampf dir."), true, 0.8f, TEXT("happy")));
 	Player->GetDialogueCamera()->BeginDialogue(this, Lines);
 }
 

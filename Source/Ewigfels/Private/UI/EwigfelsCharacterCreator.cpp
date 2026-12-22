@@ -520,6 +520,20 @@ void UEwigfelsCreatorSubsystem::SpawnStage()
 	{
 		return;
 	}
+	// Neue Figur im Akademie-Hof: vor das Schloss stellen, beim Schließen zurück (nur Einzelspieler)
+	AActor* Mover = T->GetOwner();
+	if (IsCreation() && World->GetNetMode() == NM_Standalone && World->GetMapName().EndsWith(TEXT("L_Benchmark_Hof")))
+	{
+		FHitResult Hit;
+		const FVector Spot(1500.f, -350.f, 0.f);
+		if (World->LineTraceSingleByChannel(Hit, Spot + FVector(0.f, 0.f, 400.f), Spot - FVector(0.f, 0.f, 400.f), ECC_Visibility))
+		{
+			const ACharacter* Figure = Cast<ACharacter>(Mover);
+			ReturnTo = Mover->GetActorTransform();
+			Mover->SetActorLocationAndRotation(Hit.ImpactPoint + FVector(0.f, 0.f, Figure ? Figure->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.f : 90.f),
+				FRotator(0.f, -8.f, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+		}
+	}
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	Params.ObjectFlags |= RF_Transient;
@@ -563,6 +577,11 @@ void UEwigfelsCreatorSubsystem::SpawnStage()
 
 void UEwigfelsCreatorSubsystem::DestroyStage()
 {
+	if (AActor* Owner = ReturnTo.IsSet() && Target.IsValid() ? Target->GetOwner() : nullptr)
+	{
+		Owner->SetActorTransform(ReturnTo.GetValue(), false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	ReturnTo.Reset();
 	for (AActor* Actor : TArray<AActor*>{ Camera.Get(), KeyLight.Get(), RimLight.Get() })
 	{
 		if (IsValid(Actor))

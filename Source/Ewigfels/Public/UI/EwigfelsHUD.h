@@ -111,6 +111,9 @@ private:
 	TArray<FFloatingNumber> Numbers;
 	FDelegateHandle HitHandle;
 	float UIScale = 1.f;
+	/** Fadenkreuz gleitet zum Ziel der Zielhilfe. */
+	FVector2D CrosshairShift = FVector2D::ZeroVector;
+	float CrosshairFocus = 0.f;
 	/** Nachlaufender Ring (zeigt kurz, wie viel gerade verloren ging). */
 	float GhostHealth = 1.f;
 	/** Zauber-Raute leuchtet weich auf, solange RB gehalten wird (0–1). */

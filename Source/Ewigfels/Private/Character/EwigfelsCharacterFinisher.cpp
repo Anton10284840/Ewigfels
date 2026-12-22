@@ -33,6 +33,12 @@ void AEwigfelsCharacter::InputFinisher()
 		ShowMessage(LOCTEXT("FinisherEmpty", "Finisher-Leiste noch nicht voll"), FLinearColor(0.85f, 0.75f, 1.f), 0.8f);
 		return;
 	}
+	if (!FindFinisherTarget())
+	{
+		// Leiste bleibt voll, der Server würde hier auch nichts tun
+		ShowMessage(LOCTEXT("FinisherNoTarget", "Kein Gegner in Reichweite"), FLinearColor(0.85f, 0.75f, 1.f), 0.8f);
+		return;
+	}
 	Server_Finisher();
 }
 

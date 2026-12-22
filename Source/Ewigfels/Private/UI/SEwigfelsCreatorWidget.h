@@ -51,9 +51,9 @@ public:
 		/** Klein unter dem Namen (Preis). */
 		FText Note;
 		FLinearColor Color = FLinearColor::White;
-		/** Bild (Vorschau) oder nullptr → farbiger Kreis mit Anfangsbuchstabe. */
+		/** Bild (Vorschau) oder nullptr → schlichte Textkachel. */
 		const FSlateBrush* Image = nullptr;
-		/** Kreis in dieser Farbe statt Buchstabe (Köpfe: Hautton, Metalle). */
+		/** Kreis in dieser Farbe statt Text (Köpfe: Hautton, Metalle). */
 		bool bSolidCircle = false;
 		TFunction<bool()> IsSelected;
 		TFunction<void()> OnPick;
@@ -68,7 +68,6 @@ private:
 	UEwigfelsCreatorSubsystem* C() const { return Creator.Get(); }
 
 	TSharedRef<SWidget> MakeTabBar();
-	TSharedRef<SWidget> MakeStepDots();
 	TSharedRef<SWidget> MakeBottomBar();
 	TSharedRef<SWidget> MakeHints();
 	void RebuildPanel();

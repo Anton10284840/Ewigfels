@@ -13,6 +13,7 @@ class USpringArmComponent;
 class UInputMappingContext;
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
+class UEwigfelsAimAssistComponent;
 class UEwigfelsLockOnComponent;
 class UEwigfelsPlaceholderBody;
 class UEwigfelsHandShieldComponent;
@@ -53,6 +54,9 @@ public:
 	virtual void PostInitializeComponents() override;
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	/** Alles Umsehen (C++, Blueprint, Beispielprojekt) läuft hier durch die Zielhilfe. */
+	virtual void AddControllerYawInput(float Val) override;
+	virtual void AddControllerPitchInput(float Val) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void NotifyControllerChanged() override;
 	virtual void Landed(const FHitResult& Hit) override;
@@ -66,6 +70,8 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsLockOnComponent* GetLockOn() const { return LockOn; }
+
+	UEwigfelsAimAssistComponent* GetAimAssist() const { return AimAssist; }
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsDialogueCameraComponent* GetDialogueCamera() const { return DialogueCamera; }
@@ -157,7 +163,7 @@ public:
 	float MouseSensitivity = 0.5f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
-	float GamepadLookRate = 150.f;
+	float GamepadLookRate = 165.f;
 
 	/** Lock-On: so viel seitlicher Mausweg (Look-Werte) in kurzer Zeit wechselt das Ziel. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
@@ -218,6 +224,9 @@ protected:
 	TObjectPtr<UEwigfelsLockOnComponent> LockOn;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsAimAssistComponent> AimAssist;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsDialogueCameraComponent> DialogueCamera;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
@@ -247,7 +256,6 @@ protected:
 	// Eingabe
 	void InputMove(const FInputActionValue& Value);
 	void InputLook(const FInputActionValue& Value);
-	void InputLookStick(const FInputActionValue& Value);
 	void InputJump();
 	void InputJumpReleased();
 	void InputSprint(const FInputActionValue& Value);
@@ -274,6 +282,7 @@ protected:
 	void InputInteract();
 	void InputToggleHelp();
 	void InputSpellbook();
+	void InputPauseMenu();
 	void InputAnyKey(FKey Key);
 	/** Maus-Look: Geräte-Erkennung und Zielwechsel per Ruck bei Lock-On. */
 	void InputLookMouseExtra(const FInputActionValue& Value);
@@ -364,6 +373,18 @@ private:
 	bool IsRollDirection(const FVector& Direction) const;
 	void UpdateRotationMode();
 	void UpdateCamera(float DeltaSeconds);
+	/** Umsehen mit dem Stick: Kurve, Anlauf, Glättung, Folgekamera. */
+	void UpdateLook(float DeltaSeconds);
+	FVector2D LookStick = FVector2D::ZeroVector;
+	FVector2D LookSmooth = FVector2D::ZeroVector;
+	float LookHeld = 0.f;
+	float NoLookTime = 0.f;
+	float CombatViewUntil = -1.f;
+	/** Nur eigenes Umsehen durchlassen, das des Blueprints verwerfen. */
+	bool bOwnLook = false;
+	/** true = Kamera des Blueprints (Game Animation Sample) statt der eigenen Schulterkamera. */
+	UPROPERTY(EditDefaultsOnly, Category = "Ewigfels|Camera")
+	bool bUseBlueprintCamera = false;
 	void DetectExternalCamera();
 	bool bExternalCamera = false;
 	/** Kurzer Kamerastoß über die Control Rotation (wirkt mit jeder Kamera, auch der des Samples). Nur lokal. */
@@ -399,6 +420,8 @@ private:
 
 	bool bStrafing = false;
 	bool bInputBlocked = false;
+	/** Stand vom letzten Bild: Esc darf das Pausenmenü öffnen. */
+	bool bMenuFree = false;
 	bool bShowHelp = true;
 	bool bSpellLayerHeld = false;
 	float LastSetSwitchTime = -100.f;
@@ -412,8 +435,8 @@ private:
 	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
 	bool bDodgeIsRoll = true;
 	float LocalCastPoseUntil = 0.f;
-	float DefaultArmLength = 340.f;
-	float DefaultFov = 80.f;
+	float DefaultArmLength = 310.f;
+	float DefaultFov = 70.f;
 	FVector DefaultSocketOffset = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> FocusedInteractable;
 	TSet<FName> TutorialSteps;

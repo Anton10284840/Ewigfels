@@ -4,6 +4,7 @@
 #include "AI/EwigfelsEnemy.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Character/EwigfelsCharacter.h"
+#include "Character/EwigfelsAimAssistComponent.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsComboComponent.h"
@@ -157,7 +158,7 @@ void AEwigfelsHUD::HandleHit(const FEwigfelsHitEvent& Event)
 	switch (Event.Result)
 	{
 	case EEwigfelsHitResult::Parried:
-		N.Text = LOCTEXT("Parried", "Reinklang!").ToString();
+		N.Text = LOCTEXT("Parried", "Reinschein!").ToString();
 		N.Color = FLinearColor(1.f, 0.96f, 0.6f);
 		N.Scale = 1.5f;
 		break;
@@ -640,17 +641,32 @@ void AEwigfelsHUD::DrawCrosshair(AEwigfelsCharacter* Player)
 	{
 		return;
 	}
-	const FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
+	FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
 	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
 	const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->BasicSpell);
-	const FLinearColor Tint = Spell ? Spell->Visual.GlowColor : HudGold;
+	FLinearColor Tint = Spell ? Spell->Visual.GlowColor : HudGold;
+	// Zielhilfe sichtbar machen: das Fadenkreuz gleitet auf den Gegner, den der Zauber treffen wird
+	const AActor* Aimed = Player->GetAimAssist()->GetTarget();
+	FVector2D Wish = FVector2D::ZeroVector;
+	if (Aimed)
+	{
+		const FVector Screen = Project(Aimed->GetActorLocation() + FVector(0.f, 0.f, 25.f));
+		Wish = Screen.Z > 0.f ? (FVector2D(Screen.X, Screen.Y) - C).GetClampedToMaxSize(S(560.f)) : Wish;
+		Tint = FLinearColor(1.f, 0.35f, 0.25f);
+	}
+	const float Dt = GetWorld()->GetDeltaSeconds();
+	CrosshairShift = FMath::Vector2DInterpTo(CrosshairShift, Wish, Dt, 14.f);
+	CrosshairFocus = FMath::FInterpTo(CrosshairFocus, Aimed ? 1.f : 0.f, Dt, 12.f);
+	C += CrosshairShift;
+	const float R = S(FMath::Lerp(11.f, 8.f, CrosshairFocus));
 	// Leuchtpunkt + vier feine Bögen
 	Glow(C, 0.f, S(8.f), Tint, 0.6f);
 	Disc(C, S(2.2f), FLinearColor(1.f, 1.f, 1.f, 0.95f));
 	for (int32 i = 0; i < 4; ++i)
 	{
 		const float F = i * 0.25f;
-		Ring(C, S(11.f), S(12.6f), F + 0.04f, F + 0.21f, FLinearColor(1.f, 1.f, 1.f, 0.6f), FLinearColor(1.f, 1.f, 1.f, 0.6f));
+		const FLinearColor Arc = FMath::Lerp(FLinearColor(1.f, 1.f, 1.f, 0.6f), FLinearColor(1.f, 0.45f, 0.35f, 0.95f), CrosshairFocus);
+		Ring(C, R, R + S(1.6f), F + 0.04f, F + 0.21f, Arc, Arc);
 	}
 }
 
@@ -1014,7 +1030,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		{ EAction::Dodge,        LOCTEXT("HDodge", "Ausweichen") },
 		{ EAction::Cast,         LOCTEXT("HCast", "Funkenstoß") },
 		{ EAction::Shield,       LOCTEXT("HShield", "Schild (kurz vor Treffer = Konter)") },
-		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Weise 1–6 wirken") },
+		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Siegel 1–6 wirken") },
 		{ EAction::Sets,         LOCTEXT("HSets", "Zauber-Set wechseln") },
 		{ EAction::Book,         LOCTEXT("HBook", "Zauberbuch: 4 Sets belegen") },
 		{ EAction::LockOn,       LOCTEXT("HLock", "Ziel aufschalten") },
@@ -1039,7 +1055,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		Text(Row.Label.ToString(), LabelX, RowY + S(2.f), HudSoft, Small(), 1.f);
 		RowY += RowH;
 	}
-	Text(LOCTEXT("HTip", "Tipp: einfrieren, dann Hammerton = Zerspringen").ToString(), Col, RowY + S(4.f), WithAlpha(HudAqua, 0.9f), Small(), 0.9f);
+	Text(LOCTEXT("HTip", "Tipp: einfrieren, dann Hammerglanz = Zerspringen").ToString(), Col, RowY + S(4.f), WithAlpha(HudAqua, 0.9f), Small(), 0.9f);
 }
 
 // --- Zauberbuch ----------------------------------------------------------
@@ -1105,7 +1121,7 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 
 	// Titel
 	TextC(LOCTEXT("BookTitle", "Zauberbuch").ToString(), CX, S(70.f), WithAlpha(HudGold, B), Large(), 1.6f);
-	TextC(LOCTEXT("BookSub", "Belege 4 Sets mit je 4 Weisen").ToString(), CX, S(112.f), WithAlpha(HudSoft, 0.85f * B), Medium(), 0.9f);
+	TextC(LOCTEXT("BookSub", "Belege 4 Sets mit je 6 Siegeln").ToString(), CX, S(112.f), WithAlpha(HudSoft, 0.85f * B), Medium(), 0.9f);
 
 	// Set-Reiter: Set 1–4, das bearbeitete leuchtet, das im Kampf aktive ist markiert
 	const int32 EditSet = Book->GetEditSet();
@@ -1249,7 +1265,7 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 	}
 	if (Cards.Num() == 0)
 	{
-		TextC(LOCTEXT("NoCards", "Noch keine Weisen gelernt – geh in den Unterricht!").ToString(), CX, CY, WithAlpha(HudSoft, B), Medium(), 1.f);
+		TextC(LOCTEXT("NoCards", "Noch keine Siegel gelernt – geh in den Unterricht!").ToString(), CX, CY, WithAlpha(HudSoft, B), Medium(), 1.f);
 	}
 	if (bOpen)
 	{

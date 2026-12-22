@@ -2,6 +2,37 @@
  "_info": "Aufbau des Akademie-Hofs (Scripts/Python/build_akademie.py). Orte in cm, Mitte = Brunnen, Tor im Osten (X+). Teile ohne Pfad = SM_Akad_<Name>.",
  "seed": 7,
  "gebaeude": {
+    "_schloss": "Hochschloss hinter dem Westflügel (Teile aus hochschloss_bauteile.py), nur Kulisse. Terrasse 1 = 22 m, Terrasse 2 = 44 m.",
+    "schloss_fluegel": [{"start": [-8600, -2250], "schritt": [0, 500], "anzahl": 10, "yaw": -90, "versatz": 2, "z": 2200}],
+    "schloss": [
+      {"teil": "Terrasse", "ort": [-6500, -6000, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-6500, -4000, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-6500, -2000, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-6500, 0, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-6500, 2000, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-6500, 4000, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-6500, 6000, 0], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-10500, -4000, 2200], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-10500, -2000, 2200], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-10500, 0, 2200], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-10500, 2000, 2200], "yaw": -90},
+      {"teil": "Terrasse", "ort": [-10500, 4000, 2200], "yaw": -90},
+      {"teil": "Halle", "ort": [-11700, -300, 4350], "yaw": -90},
+      {"teil": "Rundturm", "ort": [-12700, 1900, 4350], "yaw": 20, "groesse": 1.12},
+      {"teil": "Rundturm", "ort": [-12600, -4000, 4350], "yaw": 200, "groesse": 0.9},
+      {"teil": "Bruecke", "ort": [-12600, -2350, 4350], "yaw": 90},
+      {"teil": "Schlankturm", "ort": [-11300, 3900, 4350], "yaw": 40, "groesse": 1.05},
+      {"teil": "Schlankturm", "ort": [-7600, -5300, 2150], "yaw": 0, "groesse": 1.15},
+      {"teil": "Rundturm", "ort": [-8300, 5200, 2150], "yaw": 120, "groesse": 0.78},
+      {"teil": "Schlankturm", "ort": [-7300, 2700, 2150], "yaw": 70, "groesse": 0.8},
+      {"teil": "Schlankturm", "ort": [-7300, -2700, 2150], "yaw": 10, "groesse": 0.7},
+      {"teil": "Rundturm", "ort": [900, 6100, 0], "yaw": 300, "groesse": 0.85},
+      {"teil": "Schlankturm", "ort": [-1900, 5400, 0], "yaw": 0, "groesse": 1.1},
+      {"teil": "Schlankturm", "ort": [2700, -5500, 0], "yaw": 0, "groesse": 1.15},
+      {"teil": "Rundturm", "ort": [-900, -6300, 0], "yaw": 90, "groesse": 0.7},
+      {"teil": "Schlankturm", "ort": [4680, 1300, 0], "yaw": 0, "groesse": 0.8},
+      {"teil": "Schlankturm", "ort": [4680, -1300, 0], "yaw": 180, "groesse": 0.8}
+    ],
   "fluegel": [
    {
     "start": [

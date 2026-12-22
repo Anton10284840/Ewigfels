@@ -2,12 +2,19 @@
 
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Appearance/EwigfelsAppearanceSubsystem.h"
+#include "Engine/BlueprintGeneratedClass.h"
+#include "Engine/SCS_Node.h"
+#include "Engine/SimpleConstructionScript.h"
+#include "GroomAsset.h"
+#include "GroomBindingAsset.h"
+#include "GroomComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Ewigfels.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Save/EwigfelsSaveSubsystem.h"
 #include "UI/EwigfelsCharacterCreator.h"
+#include "UI/EwigfelsTitleMenu.h"
 #include "World/EwigfelsMirror.h"
 #include "WorldState/EwigfelsWorldStateSubsystem.h"
 #include "Components/CapsuleComponent.h"
@@ -155,6 +162,11 @@ void UEwigfelsAppearanceComponent::CheckStartup()
 	UEwigfelsCreatorSubsystem* Creator = LocalPlayer ? LocalPlayer->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr;
 	if (bOpenCreatorOnStart && Creator)
 	{
+		UEwigfelsTitleMenuSubsystem* Title = LocalPlayer->GetSubsystem<UEwigfelsTitleMenuSubsystem>();
+		if (Title && Title->OpenAtStart(this))
+		{
+			return; // Startbildschirm öffnet den Editor nach der Wahl
+		}
 		Creator->Open(this, NAME_None);
 		return;
 	}
@@ -399,6 +411,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 
 		// Fertiger Kopf: hat die Figur ein Gesichts-Kind (MetaHuman-Blueprint: "Face"), bekommt es das Kopf-Mesh,
 		// sonst hängt der Kopf als eigenes Teil am Körper. Ohne Asset bleibt alles, wie es ist.
+		USkeletalMeshComponent* HeadComp = nullptr;
 		const FSoftObjectPath HeadAsset = LookAssetOf(Catalog, EwigfelsLook::Cat::Face, Look.FaceA);
 		if (!HeadAsset.IsNull())
 		{
@@ -424,6 +437,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 			{
 				ApplyMorphs(HeadPiece, Look);
 				ApplyBodyParams(HeadPiece, Look);
+				HeadComp = HeadPiece;
 			}
 		}
 
@@ -442,10 +456,14 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		const FEwigfelsOutfitPiece* HeadWear = Look.FindPiece(TEXT("kopf"));
 		const FEwigfelsLookOption* HeadWearOption = HeadWear ? Catalog.Find(EwigfelsLook::Cat::Outfit, HeadWear->Item) : nullptr;
 		const float HairCut = HeadWearOption && HeadWearOption->HairCut != 0.f ? HeadWearOption->HairCut : 1000.f;
+		const FEwigfelsLookOption* HeadOption = Catalog.Find(EwigfelsLook::Cat::Face, Look.FaceA);
+		const FSoftObjectPath MetaHuman = HeadOption && HeadComp ? HeadOption->MetaHuman : FSoftObjectPath();
+		const bool bOwnHair = !MetaHuman.IsNull(); // MetaHuman-Kopf bringt sein eigenes Haar mit
+		UpdateGrooms(MetaHuman, HeadComp, HairCut < 1000.f);
 		const TPair<FName, FSoftObjectPath> HairParts[] = {
-			{ LookPieceHair, LookAssetOf(Catalog, EwigfelsLook::Cat::Hair, Look.HairStyle) },
-			{ LookPieceBeard, LookAssetOf(Catalog, EwigfelsLook::Cat::Beard, Look.Beard) },
-			{ LookPieceBrows, LookAssetOf(Catalog, EwigfelsLook::Cat::Brows, Look.Brows) } };
+			{ LookPieceHair, bOwnHair ? FSoftObjectPath() : LookAssetOf(Catalog, EwigfelsLook::Cat::Hair, Look.HairStyle) },
+			{ LookPieceBeard, bOwnHair ? FSoftObjectPath() : LookAssetOf(Catalog, EwigfelsLook::Cat::Beard, Look.Beard) },
+			{ LookPieceBrows, bOwnHair ? FSoftObjectPath() : LookAssetOf(Catalog, EwigfelsLook::Cat::Brows, Look.Brows) } };
 		for (const TPair<FName, FSoftObjectPath>& Part : HairParts)
 		{
 			if (USkeletalMeshComponent* Mesh = UpdateAttachedPiece(Part.Key, Part.Value, Body))
@@ -576,6 +594,53 @@ USkeletalMeshComponent* UEwigfelsAppearanceComponent::UpdateAttachedPiece(FName 
 	Comp->SetLeaderPoseComponent(Body);
 	Comp->SetVisibility(true);
 	return Comp;
+}
+
+void UEwigfelsAppearanceComponent::UpdateGrooms(const FSoftObjectPath& MetaHuman, USkeletalMeshComponent* Head, bool bHideHair)
+{
+	if (GroomSource != MetaHuman)
+	{
+		for (UGroomComponent* Groom : Grooms)
+		{
+			if (Groom)
+			{
+				Groom->DestroyComponent();
+			}
+		}
+		Grooms.Reset();
+		GroomSource = MetaHuman;
+		const UBlueprintGeneratedClass* Class = MetaHuman.IsNull() ? nullptr : Cast<UBlueprintGeneratedClass>(MetaHuman.TryLoad());
+		const USimpleConstructionScript* Script = Class ? Class->SimpleConstructionScript : nullptr;
+		if (Script && Head)
+		{
+			for (const USCS_Node* Node : Script->GetAllNodes())
+			{
+				const UGroomComponent* Template = Node ? Cast<UGroomComponent>(Node->ComponentTemplate) : nullptr;
+				if (!Template || !Template->GroomAsset)
+				{
+					continue;
+				}
+				UGroomComponent* Groom = NewObject<UGroomComponent>(GetOwner(), *FString::Printf(TEXT("Look_Groom_%s"), *Node->GetVariableName().ToString()));
+				Groom->SetupAttachment(Head);
+				Groom->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+				Groom->SetGroomAsset(Template->GroomAsset, Template->BindingAsset);
+				for (int32 i = 0; i < Template->OverrideMaterials.Num(); ++i)
+				{
+					Groom->SetMaterial(i, Template->OverrideMaterials[i]);
+				}
+				Groom->RegisterComponent();
+				Grooms.Add(Groom);
+			}
+		}
+	}
+	for (UGroomComponent* Groom : Grooms)
+	{
+		if (Groom)
+		{
+			// Unter Hut und Kapuze: Haupthaar weg, Brauen, Wimpern und Bart bleiben
+			Groom->SetVisibility(!bHideHair || !Groom->GetName().Contains(TEXT("Groom_Hair")));
+		}
+	}
 }
 
 void UEwigfelsAppearanceComponent::UpdateRings(const FEwigfelsAppearance& Look, USkeletalMeshComponent* Body)
