@@ -41,6 +41,12 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|NPC")
 	TObjectPtr<UEwigfelsPlaceholderBody> PlaceholderBody;
 
+	/** Echte Figur, solange kein eigenes Modell da ist; ohne Asset bleibt der Platzhalter. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|World")
+	TObjectPtr<class UEwigfelsCreatureBodyComponent> Body;
+
+	virtual void BeginPlay() override;
+
 private:
 	TWeakObjectPtr<APawn> TalkingTo;
 };

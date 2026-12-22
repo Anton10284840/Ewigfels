@@ -61,28 +61,41 @@ void UEwigfelsSpellbookComponent::CreateActions()
 	ActBack    = MakeMenuAction(this, TEXT("IA_Book_Back"));
 	ActClick   = MakeMenuAction(this, TEXT("IA_Book_Click"));
 	ActSwallow = MakeMenuAction(this, TEXT("IA_Book_Swallow"));
+	ActCardPrev = MakeMenuAction(this, TEXT("IA_Book_CardPrev"));
+	ActCardNext = MakeMenuAction(this, TEXT("IA_Book_CardNext"));
 
 	UInputMappingContext* C = MenuContext;
 	MapAll(C, ActLeft,  { EKeys::Gamepad_DPad_Left,  EKeys::Gamepad_LeftStick_Left,  EKeys::Left,  EKeys::A });
 	MapAll(C, ActRight, { EKeys::Gamepad_DPad_Right, EKeys::Gamepad_LeftStick_Right, EKeys::Right, EKeys::D });
 	MapAll(C, ActUp,    { EKeys::Gamepad_DPad_Up,    EKeys::Gamepad_LeftStick_Up,    EKeys::Up,    EKeys::W });
 	MapAll(C, ActDown,  { EKeys::Gamepad_DPad_Down,  EKeys::Gamepad_LeftStick_Down,  EKeys::Down,  EKeys::S });
-	MapAll(C, ActPrev,  { EKeys::Gamepad_LeftShoulder,  EKeys::MouseScrollUp });
-	MapAll(C, ActNext,  { EKeys::Gamepad_RightShoulder, EKeys::MouseScrollDown });
+	MapAll(C, ActPrev,  { EKeys::Gamepad_LeftShoulder,  EKeys::Q });
+	MapAll(C, ActNext,  { EKeys::Gamepad_RightShoulder, EKeys::E });
+	MapAll(C, ActCardPrev, { EKeys::MouseScrollUp });
+	MapAll(C, ActCardNext, { EKeys::MouseScrollDown });
 	MapAll(C, ActConfirm, { EKeys::Gamepad_FaceButton_Bottom, EKeys::Enter, EKeys::SpaceBar });
 	MapAll(C, ActBack,    { EKeys::Gamepad_FaceButton_Right, EKeys::Escape, EKeys::BackSpace, EKeys::RightMouseButton });
 	MapAll(C, ActClick,   { EKeys::LeftMouseButton });
 	// Alles andere, was im Spiel etwas tut, schlucken (Zaubern, Ausweichen, Laufen …)
 	MapAll(C, ActSwallow, { EKeys::Gamepad_RightTrigger, EKeys::Gamepad_LeftTrigger, EKeys::Gamepad_FaceButton_Left,
 		EKeys::Gamepad_FaceButton_Top, EKeys::Gamepad_LeftThumbstick, EKeys::Gamepad_RightThumbstick, EKeys::Gamepad_Left2D,
-		EKeys::Gamepad_Right2D, EKeys::Mouse2D, EKeys::MiddleMouseButton, EKeys::MouseWheelAxis, EKeys::E, EKeys::C, EKeys::Q,
-		EKeys::F, EKeys::Tab, EKeys::LeftShift, EKeys::LeftAlt, EKeys::Seven, EKeys::Eight });
+		EKeys::Gamepad_Right2D, EKeys::Mouse2D, EKeys::MiddleMouseButton, EKeys::MouseWheelAxis, EKeys::C,
+		EKeys::F, EKeys::Tab, EKeys::LeftShift, EKeys::LeftAlt, EKeys::H });
 	const FKey Numbers[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six };
-	for (int32 i = 0; i < UEwigfelsSpellCasterComponent::WheelSlotCount && i < static_cast<int32>(UE_ARRAY_COUNT(Numbers)); ++i)
+	static_assert(static_cast<int32>(UE_ARRAY_COUNT(Numbers)) == UEwigfelsSpellCasterComponent::SlotsPerSet, "eine Zahl pro Platz");
+	for (int32 i = 0; i < UEwigfelsSpellCasterComponent::SlotsPerSet; ++i)
 	{
 		UInputAction* Slot = MakeMenuAction(this, *FString::Printf(TEXT("IA_Book_Slot%d"), i + 1));
 		C->MapKey(Slot, Numbers[i]);
 		ActSlots.Add(Slot);
+	}
+	const FKey SetKeys[] = { EKeys::F1, EKeys::F2, EKeys::F3, EKeys::F4 };
+	static_assert(static_cast<int32>(UE_ARRAY_COUNT(SetKeys)) == UEwigfelsSpellCasterComponent::SetCount, "eine F-Taste pro Set");
+	for (int32 i = 0; i < UEwigfelsSpellCasterComponent::SetCount; ++i)
+	{
+		UInputAction* Set = MakeMenuAction(this, *FString::Printf(TEXT("IA_Book_Set%d"), i + 1));
+		C->MapKey(Set, SetKeys[i]);
+		ActSets.Add(Set);
 	}
 }
 
@@ -102,9 +115,15 @@ void UEwigfelsSpellbookComponent::BindInput(UEnhancedInputComponent* Input)
 	Input->BindAction(ActConfirm, ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputConfirm);
 	Input->BindAction(ActBack, ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputBack);
 	Input->BindAction(ActClick, ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputClick);
+	Input->BindAction(ActCardPrev, ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputCardPrev);
+	Input->BindAction(ActCardNext, ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputCardNext);
 	for (int32 i = 0; i < ActSlots.Num(); ++i)
 	{
 		Input->BindAction(ActSlots[i], ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputSlotKey, i + 1);
+	}
+	for (int32 i = 0; i < ActSets.Num(); ++i)
+	{
+		Input->BindAction(ActSets[i], ETriggerEvent::Started, this, &UEwigfelsSpellbookComponent::InputSetKey, i);
 	}
 }
 
@@ -155,7 +174,8 @@ void UEwigfelsSpellbookComponent::Open()
 	}
 	bOpen = true;
 	FocusRow = 0;
-	FocusSlot = FMath::Clamp(Character->GetSelectedSlot(), 1, UEwigfelsSpellCasterComponent::WheelSlotCount);
+	FocusSlot = 1;
+	EditSet = Character->GetCaster() ? Character->GetCaster()->GetActiveSet() : 0;
 	FocusCard = 0;
 	Character->SetGameplayInputBlocked(true);
 	SetMenuMode(true);
@@ -235,8 +255,9 @@ void UEwigfelsSpellbookComponent::TickComponent(float DeltaTime, ELevelTick Tick
 	FocusCard = NumCards > 0 ? FMath::Clamp(FocusCard, 0, NumCards - 1) : 0;
 }
 
-void UEwigfelsSpellbookComponent::SetHitRects(const TArray<FBox2D>& InSlotRects, const TArray<FBox2D>& InCardRects)
+void UEwigfelsSpellbookComponent::SetHitRects(const TArray<FBox2D>& InSetRects, const TArray<FBox2D>& InSlotRects, const TArray<FBox2D>& InCardRects)
 {
+	SetRects = InSetRects;
 	SlotRects = InSlotRects;
 	CardRects = InCardRects;
 }
@@ -294,17 +315,34 @@ void UEwigfelsSpellbookComponent::Move(int32 DX, int32 DY)
 	}
 	if (FocusRow == 0)
 	{
-		const int32 N = UEwigfelsSpellCasterComponent::WheelSlotCount;
+		const int32 N = UEwigfelsSpellCasterComponent::SlotsPerSet;
 		FocusSlot = ((FocusSlot - 1 + DX) % N + N) % N + 1;
 	}
 	else
 	{
-		const int32 NumCards = GetCards().Num();
-		if (NumCards > 0)
-		{
-			FocusCard = (FocusCard + DX + NumCards) % NumCards;
-		}
+		MoveCard(DX);
 	}
+}
+
+void UEwigfelsSpellbookComponent::MoveCard(int32 Delta)
+{
+	const int32 NumCards = GetCards().Num();
+	if (bOpen && NumCards > 0)
+	{
+		FocusRow = 1;
+		FocusCard = ((FocusCard + Delta) % NumCards + NumCards) % NumCards;
+	}
+}
+
+void UEwigfelsSpellbookComponent::SelectEditSet(int32 SetIndex)
+{
+	if (!bOpen)
+	{
+		return;
+	}
+	const int32 N = UEwigfelsSpellCasterComponent::SetCount;
+	EditSet = (SetIndex % N + N) % N;
+	FocusRow = 0;
 }
 
 void UEwigfelsSpellbookComponent::InputConfirm()
@@ -319,7 +357,7 @@ void UEwigfelsSpellbookComponent::InputConfirm()
 		FocusRow = 1;
 		if (const UEwigfelsSpellCasterComponent* Caster = GetCaster())
 		{
-			const int32 Index = GetCards().IndexOfByKey(Caster->GetSlotSpell(FocusSlot));
+			const int32 Index = GetCards().IndexOfByKey(Caster->GetSetSpell(EditSet, FocusSlot));
 			if (Index != INDEX_NONE)
 			{
 				FocusCard = Index;
@@ -354,6 +392,14 @@ void UEwigfelsSpellbookComponent::InputClick()
 		return;
 	}
 	const FVector2D Mouse(MX, MY);
+	for (int32 i = 0; i < SetRects.Num(); ++i)
+	{
+		if (SetRects[i].IsInside(Mouse))
+		{
+			SelectEditSet(i);
+			return;
+		}
+	}
 	for (int32 i = 0; i < SlotRects.Num(); ++i)
 	{
 		if (SlotRects[i].IsInside(Mouse))
@@ -400,7 +446,7 @@ void UEwigfelsSpellbookComponent::Assign(int32 Slot, int32 CardIndex)
 	{
 		return;
 	}
-	Caster->RequestSetWheelSlot(Slot, Cards[CardIndex]);
+	Caster->RequestSetSlot(EditSet, Slot, Cards[CardIndex]);
 	FlashSlot = Slot;
 	FlashTime = GetWorld() ? GetWorld()->GetRealTimeSeconds() : 0.f;
 }

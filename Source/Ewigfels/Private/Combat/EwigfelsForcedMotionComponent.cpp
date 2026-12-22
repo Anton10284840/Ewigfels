@@ -118,12 +118,36 @@ void UEwigfelsForcedMotionComponent::ExpectLanding(FName SpellId, AActor* Instig
 	SetComponentTickEnabled(true);
 }
 
+float UEwigfelsForcedMotionComponent::JuggleSpeed(int32 HitIndex)
+{
+	constexpr int32 MaxHits = 9;
+	return HitIndex < 0 || HitIndex >= MaxHits ? 0.f : 430.f * FMath::Pow(0.92f, static_cast<float>(HitIndex));
+}
+
+bool UEwigfelsForcedMotionComponent::Juggle(const FVector& Push)
+{
+	UCharacterMovementComponent* Move = GetMovement();
+	if (!Move || bHolding || !Move->IsFalling())
+	{
+		return false;
+	}
+	const float Up = JuggleSpeed(JuggleHits++);
+	bJuggled = true;
+	SetComponentTickEnabled(true);
+	if (Up <= 0.f)
+	{
+		return false;
+	}
+	Move->Velocity = Push.GetSafeNormal2D() * 90.f + FVector(0.f, 0.f, Up);
+	return true;
+}
+
 void UEwigfelsForcedMotionComponent::Release()
 {
 	const bool bWasHolding = bHolding;
 	bHolding = false;
 	bAwaitLanding = false;
-	SetComponentTickEnabled(false);
+	SetComponentTickEnabled(bJuggled);
 	if (bWasHolding)
 	{
 		if (UCharacterMovementComponent* Move = GetMovement())
@@ -165,6 +189,12 @@ void UEwigfelsForcedMotionComponent::TickComponent(float DeltaTime, ELevelTick T
 		return;
 	}
 
+	if (bJuggled && Move->IsMovingOnGround())
+	{
+		bJuggled = false;
+		JuggleHits = 0;
+	}
+
 	if (bAwaitLanding)
 	{
 		AwaitSince += DeltaTime;
@@ -178,12 +208,14 @@ void UEwigfelsForcedMotionComponent::TickComponent(float DeltaTime, ELevelTick T
 		}
 		return;
 	}
-	SetComponentTickEnabled(false);
+	SetComponentTickEnabled(bJuggled);
 }
 
 void UEwigfelsForcedMotionComponent::FireLanding()
 {
 	bAwaitLanding = false;
+	bJuggled = false;
+	JuggleHits = 0;
 	SetComponentTickEnabled(false);
 	AActor* Owner = GetOwner();
 	AActor* Instigator = MotionInstigator.Get();

@@ -403,7 +403,9 @@ void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spel
 	// Neuer Look (Ladephase vorhanden): Strahl und Mündungsblitz hängen an der Fingerspitze, Strahl-Anfang läuft mit der Hand mit
 	USceneComponent* HandComp = nullptr;
 	FName HandSocket;
-	const bool bAttach = !Spell.Visual.ChargeNiagara.IsNull() && FindHandSocket(Caster, EEwigfelsCastHand::Right, HandComp, HandSocket);
+	const bool bAttach = !Spell.Visual.ChargeNiagara.IsNull()
+		&& FindHandSocket(Caster, EwigfelsSpells::CastHandFor(Spell, ChainIndex) == EEwigfelsCastHand::Left ? EEwigfelsCastHand::Left : EEwigfelsCastHand::Right,
+			HandComp, HandSocket);
 	UNiagaraComponent* BeamComp = nullptr;
 	if (bAttach)
 	{

@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
+#include "Combat/EwigfelsCombatTypes.h"
 #include "EwigfelsCreatureTypes.generated.h"
 
 UENUM(BlueprintType)
@@ -15,6 +16,40 @@ enum class EEwigfelsCreatureBehavior : uint8
 	Ranged,
 	/** Übungspuppe: steht, greift nicht an, heilt sich. */
 	Dummy
+};
+
+/** Zauber-Clip und der Moment darin, in dem die Hand vorschnellt (s). */
+USTRUCT(BlueprintType)
+struct EWIGFELS_API FEwigfelsCastClip
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Clip;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float Release = 0.3f;
+};
+
+/** Bewegungen eines Skeletts (anim_sets in Content/Data/Creatures). */
+USTRUCT(BlueprintType)
+struct EWIGFELS_API FEwigfelsAnimSet
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Idle;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Fwd;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Bwd;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Left;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Right;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Air;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Stun;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath GetUp;
+	/** Treffer von vorn, hinten, links, rechts. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FSoftObjectPath> Hit;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FEwigfelsCastClip> Cast;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FEwigfelsCastClip> CastTwo;
+	/** Eigene Ragdoll-Körper; leer = die des Meshs. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Physics;
+	/** Tempo (cm/s), für das die Lauf-Clips gemacht sind. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float ClipSpeed = 480.f;
 };
 
 USTRUCT(BlueprintType)
@@ -30,6 +65,10 @@ struct EWIGFELS_API FEwigfelsCreatureLook
 	/** Optionales Skeletal Mesh (sonst Platzhalter-Körper). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Mesh;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftClassPath AnimClass;
+	/** Festes Mesh statt Figur (Übungspuppe). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath StaticMesh;
+	/** Turmschild, schwebt vor dem Träger. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath ShieldMesh;
 };
 
 /** Ein Gegner-/Kreaturtyp aus Content/Data/Creatures/*.json. */
@@ -56,7 +95,14 @@ struct EWIGFELS_API FEwigfelsCreatureDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FName> Spells;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TMap<FName, float> ElementMultipliers;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float StaggerThreshold = 18.f;
+	/** Turmschild nach vorn (Schildträger). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bGuard = false;
+	/** Weggerissener Turmschild ist nach so vielen Sekunden wieder da. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float GuardRestore = 7.f;
+	/** Farbschild beim Start (None = keiner). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsCreatureLook Look;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsAnimSet AnimSet;
 };
 
 namespace EwigfelsCreatures

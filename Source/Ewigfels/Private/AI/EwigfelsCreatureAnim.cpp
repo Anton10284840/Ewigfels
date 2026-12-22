@@ -1,0 +1,169 @@
+// Copyright Ewigfels. Alle Rechte vorbehalten.
+
+#include "AI/EwigfelsCreatureAnim.h"
+#include "Combat/EwigfelsCombatComponent.h"
+#include "Magic/EwigfelsSpellVisuals.h"
+#include "Animation/AnimInstanceProxy.h"
+#include "Animation/AnimNode_SequencePlayer.h"
+#include "Animation/AnimSequenceBase.h"
+#include "AnimNodes/AnimNode_MultiWayBlend.h"
+#include "AnimNodes/AnimNode_Slot.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+
+namespace
+{
+	/**
+	 * Slot ohne den Sequencer-Mischer am Ende: der verlangt ein Subsystem, das nur AnimBP-Klassen haben,
+	 * und stürzt bei einer reinen C++-Instanz ab.
+	 */
+	struct FCreatureSlot : public FAnimNode_Slot
+	{
+		virtual void Evaluate_AnyThread(FPoseContext& Output) override
+		{
+			if (WeightData.SlotNodeWeight <= ZERO_ANIMWEIGHT_THRESH)
+			{
+				Source.Evaluate(Output);
+				return;
+			}
+			FPoseContext SourceContext(Output);
+			if (WeightData.SourceWeight > ZERO_ANIMWEIGHT_THRESH)
+			{
+				Source.Evaluate(SourceContext);
+			}
+			const FAnimationPoseData SourcePose(SourceContext);
+			FAnimationPoseData OutputPose(Output);
+			Output.AnimInstanceProxy->SlotEvaluatePose(SlotName, SourcePose, WeightData.SourceWeight, OutputPose, WeightData.SlotNodeWeight, WeightData.TotalNodeWeight);
+		}
+	};
+
+	/** Knoten: 7 Clips → Mischer → Slot. */
+	struct FCreatureAnimProxy : public FAnimInstanceProxy
+	{
+		explicit FCreatureAnimProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance) {}
+
+		FAnimNode_SequencePlayer_Standalone Players[UEwigfelsCreatureAnim::PoseCount];
+		FAnimNode_MultiWayBlend Blend;
+		FCreatureSlot Slot;
+		float Weights[UEwigfelsCreatureAnim::PoseCount] = { 1.f };
+		bool bLinked = false;
+
+		void Link()
+		{
+			if (bLinked)
+			{
+				return;
+			}
+			bLinked = true;
+			for (int32 i = 0; i < UEwigfelsCreatureAnim::PoseCount; ++i)
+			{
+				Blend.AddPose();
+				if (i >= UEwigfelsCreatureAnim::Fwd && i <= UEwigfelsCreatureAnim::Right)
+				{
+					Players[i].SetGroupName(TEXT("Lauf")); // Schritte bleiben beim Richtungswechsel im Takt
+					Players[i].SetGroupMethod(EAnimSyncMethod::SyncGroup);
+				}
+			}
+			for (int32 i = 0; i < UEwigfelsCreatureAnim::PoseCount; ++i)
+			{
+				Blend.Poses[i].SetLinkNode(&Players[i]);
+			}
+			Blend.DesiredAlphas[0] = 1.f;
+			Slot.SlotName = TEXT("DefaultSlot");
+			Slot.Source.SetLinkNode(&Blend);
+		}
+
+		virtual void Initialize(UAnimInstance* Instance) override
+		{
+			Link();
+			FAnimInstanceProxy::Initialize(Instance);
+		}
+
+		virtual FAnimNode_Base* GetCustomRootNode() override { return &Slot; }
+
+		virtual void GetCustomNodes(TArray<FAnimNode_Base*>& OutNodes) override
+		{
+			for (FAnimNode_SequencePlayer_Standalone& P : Players)
+			{
+				OutNodes.Add(&P);
+			}
+			OutNodes.Add(&Blend);
+			OutNodes.Add(&Slot);
+		}
+
+		virtual void PreUpdate(UAnimInstance* Instance, float DeltaSeconds) override
+		{
+			FAnimInstanceProxy::PreUpdate(Instance, DeltaSeconds);
+			const UEwigfelsCreatureAnim* Anim = CastChecked<UEwigfelsCreatureAnim>(Instance);
+			for (int32 i = 0; i < UEwigfelsCreatureAnim::PoseCount; ++i)
+			{
+				Players[i].SetSequence(Anim->Clips.IsValidIndex(i) ? Anim->Clips[i] : nullptr);
+			}
+			const ACharacter* Character = Cast<ACharacter>(Instance->TryGetPawnOwner());
+			const UCharacterMovementComponent* Move = Character ? Character->GetCharacterMovement() : nullptr;
+			if (!Move)
+			{
+				return;
+			}
+			float Target[UEwigfelsCreatureAnim::PoseCount] = { 0.f };
+			const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Character);
+			const FVector Local = Character->GetActorTransform().InverseTransformVectorNoScale(Move->Velocity);
+			if (Move->IsFalling() || Move->IsFlying())
+			{
+				Target[UEwigfelsCreatureAnim::Air] = 1.f;
+			}
+			else if (Combat && Combat->HasStatus(TEXT("stunned")))
+			{
+				Target[UEwigfelsCreatureAnim::Stun] = 1.f;
+			}
+			else
+			{
+				UEwigfelsCreatureAnim::MoveWeights(FVector2D(Local.X, Local.Y), 160.f, Target);
+			}
+			const float Rate = FMath::Clamp(Local.Size2D() / FMath::Max(1.f, Anim->ClipSpeed), 0.45f, 1.7f);
+			for (int32 i = 0; i < UEwigfelsCreatureAnim::PoseCount; ++i)
+			{
+				Weights[i] = FMath::FInterpTo(Weights[i], Target[i], DeltaSeconds, 9.f);
+				Blend.DesiredAlphas[i] = Weights[i];
+				if (i >= UEwigfelsCreatureAnim::Fwd && i <= UEwigfelsCreatureAnim::Right)
+				{
+					Players[i].SetPlayRate(Rate);
+				}
+			}
+		}
+	};
+}
+
+FAnimInstanceProxy* UEwigfelsCreatureAnim::CreateAnimInstanceProxy()
+{
+	return new FCreatureAnimProxy(this);
+}
+
+void UEwigfelsCreatureAnim::SetClips(const FEwigfelsAnimSet& Set)
+{
+	Clips.Reset();
+	for (const FSoftObjectPath& Path : { Set.Idle, Set.Fwd, Set.Bwd, Set.Left, Set.Right, Set.Air, Set.Stun })
+	{
+		UAnimSequenceBase* Clip = Cast<UAnimSequenceBase>(EwigfelsSpellVisuals::LoadIfExists(Path));
+		Clips.Add(Clip ? Clip : (Clips.Num() > 0 ? Clips[0].Get() : nullptr));
+	}
+	ClipSpeed = Set.ClipSpeed;
+}
+
+void UEwigfelsCreatureAnim::MoveWeights(const FVector2D& V, float FullSpeed, float OutWeights[PoseCount])
+{
+	for (int32 i = 0; i < PoseCount; ++i)
+	{
+		OutWeights[i] = 0.f;
+	}
+	const float Speed = V.Size();
+	const float Moving = FMath::Clamp(Speed / FMath::Max(1.f, FullSpeed), 0.f, 1.f);
+	OutWeights[Idle] = 1.f - Moving;
+	if (Speed < 1.f)
+	{
+		return;
+	}
+	const float Sum = FMath::Abs(V.X) + FMath::Abs(V.Y);
+	OutWeights[V.X >= 0.f ? Fwd : Bwd] = Moving * FMath::Abs(V.X) / Sum;
+	OutWeights[V.Y >= 0.f ? Right : Left] = Moving * FMath::Abs(V.Y) / Sum;
+}

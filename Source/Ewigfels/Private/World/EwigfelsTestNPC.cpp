@@ -1,11 +1,13 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "World/EwigfelsTestNPC.h"
+#include "AI/EwigfelsCreatureBodyComponent.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Character/EwigfelsCharacter.h"
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Engine/GameInstance.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsTestNPC"
@@ -25,6 +27,21 @@ AEwigfelsTestNPC::AEwigfelsTestNPC()
 	PlaceholderBody->SetupAttachment(RootComponent);
 	// Lio: Turm-Farben grünlich-warm, kein Kapuzenträger (CHARACTER_BIBLE: offen, neugierig)
 	PlaceholderBody->SetLook(FLinearColor(0.08f, 0.16f, 0.1f), FLinearColor(0.55f, 1.f, 0.6f), FLinearColor(0.85f, 1.f, 0.85f), 0.96f, false);
+	Body = CreateDefaultSubobject<UEwigfelsCreatureBodyComponent>(TEXT("Body"));
+}
+
+void AEwigfelsTestNPC::BeginPlay()
+{
+	// Bewegungen der Novizen, eigene Figur; vor Super, damit der Platzhalter sich gar nicht erst aufbaut
+	const UEwigfelsCreatureSubsystem* Creatures = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsCreatureSubsystem>() : nullptr;
+	if (const FEwigfelsCreatureDef* Novize = Creatures ? Creatures->FindCreature(TEXT("Novize")) : nullptr)
+	{
+		FEwigfelsCreatureDef Lio = *Novize;
+		Lio.Look.Height = 0.97f;
+		Lio.Look.Mesh = FSoftObjectPath(TEXT("/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon.Gideon"));
+		Body->Build(Lio);
+	}
+	Super::BeginPlay();
 }
 
 FText AEwigfelsTestNPC::GetInteractPrompt_Implementation() const

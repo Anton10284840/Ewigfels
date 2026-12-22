@@ -135,6 +135,7 @@
     },
     {
       "id": "reinklang_konter",
+      "category": "alle",
       "catalog_id": "K13",
       "_doc": "Konter nach gelungener Parade von K13 Glockenschild, keine eigene Weise.",
       "name": {
@@ -190,6 +191,7 @@
     },
     {
       "id": "hammerton",
+      "category": "kraft",
       "catalog_id": "K02",
       "name": {
         "de": "Hammerton",
@@ -256,6 +258,7 @@
     },
     {
       "id": "glutweise",
+      "category": "schaden",
       "catalog_id": "K25",
       "name": {
         "de": "Glutweise",
@@ -323,6 +326,7 @@
     },
     {
       "id": "frostweise",
+      "category": "kontrolle",
       "catalog_id": "K26",
       "name": {
         "de": "Frostweise",
@@ -385,11 +389,9 @@
   "loadout": [
     "funkenstoss",
     "glockenschild",
-    "hammerton",
-    "frostweise",
-    "haltelied",
-    "ziehklang",
-    "glutweise",
-    "sturmweise"
+    "haltelied", "ziehklang", "hammerton", "glutweise", "frostweise", "donnerkeil",
+    "glutpeitsche", "wiegenlied", "paukenschlag", "sturmweise", "felsfaust", "splitterchor",
+    "wirbelflut", "windstoss", "bassbrecher", "hagelchor", "trommelfeuer", "prellschlag",
+    "spiegelklang", "gegenklang", "flutweise", "funkenregen", "erdweise", "pfeilnote"
   ]
 }

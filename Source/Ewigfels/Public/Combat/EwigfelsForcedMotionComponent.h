@@ -37,6 +37,12 @@ public:
 	/** Nach einem Stoß: beim nächsten Bodenkontakt on_land der Weise auslösen. Nur Server. */
 	void ExpectLanding(FName SpellId, AActor* Instigator);
 
+	/** Treffer in der Luft: hält das Ziel oben, jedes Mal etwas weniger. false = zu oft, fällt. Nur Server. */
+	bool Juggle(const FVector& Push);
+
+	/** Reine Rechenfunktion (getestet): Aufwärts-Tempo beim n-ten Lufttreffer (ab 0). */
+	static float JuggleSpeed(int32 HitIndex);
+
 	/** Lässt los (Status weg, Tod, Arena-Neustart). */
 	void Release();
 
@@ -54,6 +60,8 @@ private:
 	UCharacterMovementComponent* GetMovement() const;
 	void FireLanding();
 
+	int32 JuggleHits = 0;
+	bool bJuggled = false;
 	bool bHolding = false;
 	bool bAwaitLanding = false;
 	float Elapsed = 0.f;
