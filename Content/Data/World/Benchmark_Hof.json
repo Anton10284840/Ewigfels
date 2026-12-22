@@ -5,6 +5,7 @@
     "_schloss": "Hochschloss hinter dem Westflügel (Teile aus hochschloss_bauteile.py), nur Kulisse. Terrasse 1 = 22 m, Terrasse 2 = 44 m.",
     "schloss_fluegel": [{"start": [-8600, -2250], "schritt": [0, 500], "anzahl": 10, "yaw": -90, "versatz": 2, "z": 2200}],
     "schloss": [
+      {"teil": "Fels", "ort": [0, 0, 0], "yaw": 0}, {"teil": "Waldfels", "ort": [4800, 0, 0], "yaw": 0},
       {"teil": "Terrasse", "ort": [-6500, -6000, 0], "yaw": -90},
       {"teil": "Terrasse", "ort": [-6500, -4000, 0], "yaw": -90},
       {"teil": "Terrasse", "ort": [-6500, -2000, 0], "yaw": -90},

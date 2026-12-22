@@ -525,7 +525,7 @@ void UEwigfelsCreatorSubsystem::SpawnStage()
 	if (IsCreation() && World->GetNetMode() == NM_Standalone && World->GetMapName().EndsWith(TEXT("L_Benchmark_Hof")))
 	{
 		FHitResult Hit;
-		const FVector Spot(1500.f, -350.f, 0.f);
+		const FVector Spot(1500.f, -60.f, 0.f);
 		if (World->LineTraceSingleByChannel(Hit, Spot + FVector(0.f, 0.f, 400.f), Spot - FVector(0.f, 0.f, 400.f), ECC_Visibility))
 		{
 			const ACharacter* Figure = Cast<ACharacter>(Mover);

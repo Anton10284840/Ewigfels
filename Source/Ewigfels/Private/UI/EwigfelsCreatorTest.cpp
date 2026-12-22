@@ -105,7 +105,7 @@ namespace EwigfelsCreatorTest
 	}
 
 	// Jedes Katalogteil einmal anziehen: Köpfe und Frisuren nah (vorn und seitlich), Kleidung ganz (vorn und hinten)
-	struct FCatalogShot { FName Category; FName Slot; FName Id; float Yaw; };
+	struct FCatalogShot { FName Category; FName Slot; FName Id; float Yaw; FColor Skin; bool bSkin; };
 
 	void RunCatalog(UWorld* World, bool bQuit, FString Filter, int32 Tries = 0)
 	{
@@ -134,8 +134,8 @@ namespace EwigfelsCreatorTest
 			for (const FEwigfelsLookOption& O : Sub->GetCatalog().GetOptions(Category))
 			{
 				if (Parts.Num() && !Parts.ContainsByPredicate([&O](const FString& Part) { return O.Id.ToString().Contains(Part); })) { continue; }
-				Shots.Add({ Category, O.Slot, O.Id, 0.f });
-				if (SecondYaw != 0.f) { Shots.Add({ Category, O.Slot, O.Id, SecondYaw }); }
+				Shots.Add({ Category, O.Slot, O.Id, 0.f, O.Tint, O.bHasTint });
+				if (SecondYaw != 0.f) { Shots.Add({ Category, O.Slot, O.Id, SecondYaw, O.Tint, O.bHasTint }); }
 			}
 		};
 		AddAll(TEXT("face"), 0.f);
@@ -157,9 +157,9 @@ namespace EwigfelsCreatorTest
 				Weak->Edit([&Shot, bOutfit](FEwigfelsAppearance& Look)
 				{
 					if (bOutfit) { Look.FindOrAddPiece(Shot.Slot).Item = Shot.Id; }
-					else if (Shot.Category == TEXT("face")) { Look.FaceA = Look.FaceB = Shot.Id; }
+					else if (Shot.Category == TEXT("face")) { Look.FaceA = Look.FaceB = Shot.Id; if (Shot.bSkin) { Look.SkinColor = Shot.Skin; } }
 					else if (Shot.Category == TEXT("beard")) { Look.Beard = Shot.Id; }
-					else if (Shot.Category == TEXT("brows")) { Look.Brows = Shot.Id; }
+					else if (Shot.Category == TEXT("brows")) { Look.Beard = TEXT("bart_keiner"); Look.Brows = Shot.Id; }
 					else { Look.HairStyle = Shot.Id; }
 				});
 			}), T, false);
