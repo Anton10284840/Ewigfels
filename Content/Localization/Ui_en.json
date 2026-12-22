@@ -780,6 +780,82 @@
   {
    "de": "Maus ziehen, WASD oder linker Stick",
    "en": "Drag the mouse, WASD or left stick"
+  },
+  {
+   "de": "Zielhilfe mit Controller",
+   "en": "Aim assist with controller"
+  },
+  {
+   "de": "Zielhilfe mit Maus",
+   "en": "Aim assist with mouse"
+  },
+  {
+   "de": "Umsehen mit Controller",
+   "en": "Look speed with controller"
+  },
+  {
+   "de": "Umsehen mit Maus",
+   "en": "Look speed with mouse"
+  },
+  {
+   "de": "Kamera-Beschleunigung",
+   "en": "Camera acceleration"
+  },
+  {
+   "de": "Folgekamera",
+   "en": "Follow camera"
+  },
+  {
+   "de": "Weiterspielen",
+   "en": "Resume"
+  },
+  {
+   "de": "Einstellungen",
+   "en": "Settings"
+  },
+  {
+   "de": "Zum Startbildschirm",
+   "en": "Back to title screen"
+  },
+  {
+   "de": "Beenden",
+   "en": "Quit"
+  },
+  {
+   "de": "Fortsetzen",
+   "en": "Continue"
+  },
+  {
+   "de": "Neues Spiel",
+   "en": "New game"
+  },
+  {
+   "de": "Wirklich neu beginnen?",
+   "en": "Really start over?"
+  },
+  {
+   "de": "Übungshof",
+   "en": "Practice yard"
+  },
+  {
+   "de": "Frei zaubern und kämpfen, ohne Geschichte",
+   "en": "Cast and fight freely, without the story"
+  },
+  {
+   "de": "aus",
+   "en": "off"
+  },
+  {
+   "de": "NOCTURNA",
+   "en": "NOCTURNA"
+  },
+  {
+   "de": "PAUSE",
+   "en": "PAUSED"
+  },
+  {
+   "de": "Zauber und Figuren werden geladen",
+   "en": "Loading spells and characters"
   }
  ]
 }

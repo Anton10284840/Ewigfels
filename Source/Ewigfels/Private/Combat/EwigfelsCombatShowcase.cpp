@@ -278,7 +278,7 @@ namespace
 		for (TActorIterator<AEwigfelsEnemy> It(Hero->GetWorld()); It; ++It)
 		{
 			const FEwigfelsCreatureDef* Def = It->GetCreatureDef();
-			if (It->GetCombat()->IsDead() || !Def || Def->Spells.Num() == 0)
+			if (It->IsDefeated() || !Def || Def->Spells.Num() == 0)
 			{
 				continue;
 			}

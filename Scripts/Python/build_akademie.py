@@ -624,6 +624,8 @@ class Bau:
                 if ab:
                     belegt.append((x, y, ab if g.get("sperrt") else 0))
                 t = self.rng.choice(teile)
+                if "Rock_Formation" in t and weg < 1600:   # breite Felsplatte: ragt sonst über den Weg
+                    continue
                 s = self.rng.uniform(*g["groesse"])
                 m = self.mesh(t)
                 z = self.boden(x, y) - g.get("versenkt", 0) * s
@@ -637,6 +639,27 @@ class Bau:
                 self.setze(t, x, y, z, self.rng.uniform(0, 360), s, gruppe="Wald")
                 n += 1
             log("%s: %d" % (g["name"], n))
+
+    def felsen(self):
+        """Breite Felsplatten im vorhandenen Wald: weg vom Pfad, sonst so tief, dass kein Rand schwebt."""
+        for a in self.eas.get_all_level_actors():
+            if TAG not in [str(t) for t in a.tags] or not isinstance(a, unreal.StaticMeshActor):
+                continue
+            m = a.static_mesh_component.static_mesh
+            if not m or "plFhY" not in m.get_name():
+                continue
+            o, e = a.get_actor_bounds(False)
+            ux = self.cfg["wald"]["ursprung_x"]
+            weg = abs(o.y + 600 * math.sin((o.x - ux) / 100 * 0.035))
+            if weg < max(e.x, e.y) + 250:
+                log("Fels weg: %d %d (Weg %d, Radius %d)" % (o.x, o.y, weg, max(e.x, e.y)))
+                self.eas.destroy_actor(a)
+                continue
+            tief = min(self.boden(o.x + e.x * 0.8 * math.cos(w), o.y + e.y * 0.8 * math.sin(w)) for w in [k * math.pi / 4 for k in range(8)])
+            rand = o.z - e.z * 0.6   # so hoch liegt der Plattenrand etwa
+            if rand > tief:
+                a.add_actor_world_offset(unreal.Vector(0, 0, tief - rand), False, False)
+                log("Fels gesenkt um %d" % (rand - tief))
 
     def wege(self):
         """Wegfindung der Gegner: ein Volumen über dem Hof, das Netz baut sich beim Spielstart selbst."""
@@ -660,7 +683,7 @@ class Bau:
 
 
 def main():
-    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege", "schloss")] or ["material", "import", "hof"]
+    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege", "schloss", "felsen")] or ["material", "import", "hof"]
     if "material" in was:
         do_material()
     if "import" in was:
@@ -677,6 +700,11 @@ def main():
         bau.schloss()
         les.save_current_level()
         log("Schloss: %d Teile gesetzt" % bau.n)
+    elif "felsen" in was:
+        les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        les.load_level(MAP_PATH)
+        Bau().felsen()
+        les.save_current_level()
     elif "wege" in was:   # nur die Wegfindung nachrüsten
         les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
         les.load_level(MAP_PATH)

@@ -50,11 +50,15 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Bilder generiert | ⬜ | beim Nutzer (ca. 40–60 min), danach Key-Frames wählen |
 | Missionsdesign-Dokumente | ✅ | alle 50 Missionen + 5 Story-Bosse in docs/missions/ (27.11.2026); Akt 1 komplett als JSON + SUDS, Stimmen-Leitfaden docs/DIALOG_STIMMEN.md |
 
-## Zwischenstand 22.12.2026: Zielen, Startbildschirm, Hochschloss (noch nicht fertig geprüft)
+## 22.12.2026: Zielen, Startbildschirm, Hochschloss, Kesselbrunn
 
-- Gebaut, 33/33 Tests grün vor den letzten Änderungen: Zielhilfe (Maus und Controller), eigene Schulterkamera und Umsehen nach Hogwarts Legacy (Tempo, Abstand, Glättung geschätzt), Vorladen der Effekte, Startbildschirm mit Pausenmenü (Esc) und Einstellungen, ruhigerer Charakter-Editor, Hochschloss (`hochschloss_bauteile.py`, dann `build_akademie.py import schloss`).
-- Offen: Burgfelsen prüfen (Schloss schwebte vom See aus), 29 Bilder/s am See (Ursache unbekannt), Vorschaubilder im Editor (`vorschaubilder.py`), Bildrate Hof und Kampf messen, neue Texte ins Englische, Dorf Kesselbrunn in Unreal aufbauen, Spielgefühl von Hand testen.
-- Assets (Karte, Meshes, Vorschaubilder) liegen nur lokal im Ordner Ewigfels-runen und lassen sich mit den Skripten neu erzeugen.
+- Zielhilfe (Maus und Controller), eigene Schulterkamera und Umsehen nach Hogwarts Legacy (Tempo, Abstand, Glättung geschätzt; Regler in den Einstellungen). Spielgefühl noch von Hand testen.
+- Startbildschirm und Pausenmenü (Esc), ruhigerer Charakter-Editor mit echten Vorschaubildern (`Ewigfels.Test.Katalog`, dann `vorschaubilder.py` normal und im Editor).
+- Hochschloss auf Burgfelsen: `hochschloss_bauteile.py`, dann `build_akademie.py import schloss`; `felsen` senkt schwebende Felsplatten im Wald.
+- Bildrate: Megaplant-Bäume sind Skelett-Meshes und tickten alle (30 ms). `UEwigfelsScenerySubsystem` legt sie still. 1280x720: See 28 -> 140, Waldtor 46 -> 81, Kampf im Hof 126, Kesselbrunn 118 Bilder/s. Übrige Hänger im Kampftest sind nur dessen Screenshots.
+- Kesselbrunn in Unreal gebaut (Karte L_Kesselbrunn, Licht abend); Nachtbilder offen.
+- Offen: realistische Köpfe (Epic-Anmeldung), Mission einmal von Hand durchspielen.
+- Assets liegen nur lokal und lassen sich mit den Skripten neu erzeugen.
 
 ## Systeme
 
