@@ -542,11 +542,12 @@ class Schrank:
         h = self.hemd
         arm = F.anteil(h, "upperarm", "lowerarm", "hand")
         x = h.kopie().aufblasen(0.016)
+        x.v += x.normalen() * (0.009 * stufe(x.v[:, 1], -0.02, 0.05) * (1 - np.clip(F.anteil(x, "lowerarm", "hand"), 0, 1)))[:, None]   # hinten Platz für den Taschenriemen
         x = x.ohne(self._offen(x, lambda z: 0.045 + 0.04 * stufe(z, 1.0, 1.40)))
         x = x.ohne(np.where(np.abs(x.v[:, 0]) < 0.15, x.v[:, 2] - 1.43, -1))
         for s in "lr":
             x = self.buendchen(x, s, S2, 0.07, 0.006)
-        schoss = self.rock(0.96, 0.24, 0.13, mat=S1, offen=0.52, off=0.028, reihen=22, n=120, stark=0.62)
+        schoss = self.rock(0.96, 0.24, 0.13, mat=S1, offen=0.52, off=0.042, reihen=22, n=120, stark=0.62)
         kr = self.kragen(0.07, 0.024, 0.03, S2, offen=0.65)
         return plus(x, schoss, kr, *self._saum(x, S3, 0.0035), *self._saum(schoss, S3, 0.0035)), 0.005
 

@@ -2,6 +2,7 @@
 
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Appearance/EwigfelsAppearanceSubsystem.h"
+#include "Combat/EwigfelsCombatComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Ewigfels.h"
 #include "Magic/EwigfelsSpellVisuals.h"
@@ -179,6 +180,14 @@ void UEwigfelsAppearanceComponent::RequestChange(const FEwigfelsAppearance& NewL
 	else
 	{
 		Server_RequestChange(NewLook, ShopId);
+	}
+}
+
+void UEwigfelsAppearanceComponent::Server_SetAtMirror_Implementation(bool bAtMirror, FName ShopId)
+{
+	if (UEwigfelsCombatComponent* Combat = GetOwner() ? GetOwner()->FindComponentByClass<UEwigfelsCombatComponent>() : nullptr)
+	{
+		Combat->SetSafe(bAtMirror && (ShopId.IsNone() ? !IsCreated() : IsNearShopMirror(ShopId)));
 	}
 }
 

@@ -137,7 +137,7 @@ KAPPE = RAUSCH + """
 float s = UV.x; float fein = R.n(float3(P.xy * 22, P.z * 6)), gross = R.f(P / 2.5);
 float3 c = HairColor * lerp(0.35, 0.8, fein);
 float n = frac(52.9829189 * frac(dot(SP.xy, float2(0.06711056, 0.00583715))) + 0.618 * fmod(FI, 8));
-Aout = P.z > HutSchnitt ? 0 : saturate(s * Dichte * lerp(0.7, 1.25, gross) + (fein - 0.5) * 0.9 * (1 - s * 0.6)) - (n - 0.5) * 0.6;
+Aout = (HutSchnitt >= 0 && P.z > HutSchnitt) ? 0 : saturate(s * Dichte * lerp(0.7, 1.25, gross) + (fein - 0.5) * 0.9 * (1 - s * 0.6)) - (n - 0.5) * 0.6;
 return saturate(c);
 """
 
@@ -267,6 +267,9 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
     inst("Metall", leder, {"Art": 1}, {"Tint": (.78, .52, .22)})
     inst("Haut_Kopf", haut)
     inst("Haut_Koerper", haut, None, None, {"Farbe": tex(KELLAN + "/Body/Textures/T_Body_BaseColor"), "Normal": tex(KELLAN + "/Body/Textures/T_Body_Normal")})
+    kappe = unreal.load_asset(MAT + "/M_Figur_Kappe")
+    inst("Stoppeln", kappe, {"Dichte": .30})
+    inst("Flaum", kappe, {"Dichte": .20})
     log("Materialien fertig")
 
 
@@ -323,6 +326,8 @@ def bau_import():
                 mi = ak.load(MAT + "/MI_Figur_Haut_Koerper")
             elif name.startswith("Stoff") and n.split("SK_")[-1].split("_")[0] in ("umhang",):
                 mi = ak.load(MAT + "/MI_Figur_" + name.replace("Stoff", "Wind"))
+            elif name == "Kappe" and n in ("bart_flaum", "bart_dreitage"):
+                mi = ak.load(MAT + "/MI_Figur_" + ("Flaum" if n == "bart_flaum" else "Stoppeln"))
             else:
                 mi = ak.load(MAT + "/" + EIGEN.get(name, "MI_Figur_" + name))
             s.material_interface = mi

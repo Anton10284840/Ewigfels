@@ -103,6 +103,10 @@ public:
 	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
 	float ShopMirrorRange = 800.f;
 
+	/** Spiegel offen/zu melden: solange ist die Figur vor Gegnern sicher (Server prüft Erst-Erstellung oder Nähe zum Spiegel). */
+	UFUNCTION(Server, Reliable)
+	void Server_SetAtMirror(bool bAtMirror, FName ShopId);
+
 protected:
 	UFUNCTION()
 	void OnRep_Appearance();

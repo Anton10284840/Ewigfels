@@ -104,6 +104,7 @@ bool UEwigfelsCreatorSubsystem::Open(UEwigfelsAppearanceComponent* InTarget, FNa
 	{
 		Character->SetGameplayInputBlocked(true);
 	}
+	InTarget->Server_SetAtMirror(true, ShopId);
 	if (PC->GetHUD())
 	{
 		PC->GetHUD()->bShowHUD = false;
@@ -150,6 +151,7 @@ void UEwigfelsCreatorSubsystem::Close()
 	{
 		T->OnChangeResult.RemoveDynamic(this, &UEwigfelsCreatorSubsystem::HandleChangeResult);
 		T->OnAppearanceReplaced.RemoveDynamic(this, &UEwigfelsCreatorSubsystem::HandleAppearanceApplied);
+		T->Server_SetAtMirror(false, ShopId);
 		if (AEwigfelsCharacter* Character = Cast<AEwigfelsCharacter>(T->GetOwner()))
 		{
 			Character->SetGameplayInputBlocked(false);

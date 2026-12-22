@@ -279,6 +279,8 @@ class Friseur:
         ri[:, 0] += np.sign(p[:, 0] - x0) * 1.3 * vorn
         ri[:, 1] += 1.15 * vorn
         k = self.wachsen(p, ri, l * self.r.uniform(.86, 1.08, n) + 0.05 * stufe(p[:, 2], 1.6, 1.69), 18, 0.62, 0.005 + 0.013 * np.linspace(0, 1, n), 0.018)
+        for _ in range(int(60 * l)):   # Knicke an Kragen und Kapuze ausziehen, Wurzel bleibt
+            k[:, 3:-1] += 0.5 * ((k[:, 2:-2] + k[:, 4:]) / 2 - k[:, 3:-1])
         return plus(self.kappe(dick=0.004), self.karten(k, 0.021, 0.0012, 3, spitz=.4))
 
     def haar_lang_glatt(self):
