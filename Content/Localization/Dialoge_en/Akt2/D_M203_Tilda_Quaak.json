@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M203_Tilda_Quaak.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Tilda Morn",
+   "en": "Tilda Morn"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sie verbeugen sich. Alle. Vor Herrn Quaak.",
+   "en": "They're bowing. All of them. To Mr Croak."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Hunderte. Hört ihr? Sie quaken seinen Namen.",
+   "en": "Hundreds. Do you hear? They're croaking his name."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Tilda, ist Herr Quaak ... ein König?",
+   "en": "Tilda, is Mr Croak ... a king?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Natürlich ist er ein König. Ich hab's immer gesagt.",
+   "en": "Of course he's a king. I always said so."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "... Ich hab gesagt, er ist ein Prinz. Das ist fast dasselbe.",
+   "en": "... I said he was a prince. That's almost the same."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ich glaube, er hat Heimweh.",
+   "en": "I think he's homesick."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Er sagt, er bleibt bei mir. Er sagt, Könige können überall wohnen. Er sagt, das Bett in Moosgrund ist besser als jeder Seerosenthron.",
+   "en": "He says he's staying with me. He says kings can live anywhere. He says the bed in Mossdeep is better than any lily-pad throne."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Er sagt, er kommt jeden Sommer zu Besuch. Mit mir. Wegen der Regierungsgeschäfte.",
+   "en": "He says he'll visit every summer. With me. On royal business."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Er sagt tschüss. Zu ihnen. Nicht zu mir. Zu mir sagt er nie tschüss.",
+   "en": "He's saying goodbye. To them. Not to me. He never says goodbye to me."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Die Frösche hier sind sehr ... vornehm. Herr Quaak hätte sie gemocht. Er wäre gern mitgekommen.",
+   "en": "The frogs here are very ... refined. Mr Croak would have liked them. He'd have loved to come along."
+  }
+ ]
+}

@@ -14,8 +14,8 @@
     "en": "Brandheim"
   },
   "summary": {
-    "de": "Das dritte Jahr ist ein Reisejahr. Edda bringt dich dorthin, wo alles angefangen hat: in die Stadt ohne Ton.",
-    "en": "The third year is a year of travel. Edda takes you to where it all began: the town without sound."
+    "de": "Das dritte Jahr ist ein Reisejahr. Edda bringt dich dorthin, wo alles angefangen hat: in die Stadt ohne Farbe.",
+    "en": "The third year is a year of travel. Edda takes you to where it all began: the town without colour."
   },
   "dialogues": [
     "D_M301_Edda_Reise",
@@ -27,7 +27,7 @@
       "id": "s1_reise",
       "text": {
         "de": "Reis mit Edda über Kesselbrunn nach Osten.",
-        "en": "Travel east with Edda by way of Kesselbrunn."
+        "en": "Travel east with Edda by way of Kettlewell."
       },
       "objectives": [
         {
@@ -37,7 +37,7 @@
           "marker": "Marktbrunnen",
           "text": {
             "de": "Mach Halt in Kesselbrunn",
-            "en": "Stop in Kesselbrunn"
+            "en": "Stop in Kettlewell"
           }
         },
         {
@@ -72,7 +72,7 @@
       "id": "s2_zaun",
       "text": {
         "de": "Alte Kollegiumszäune, verrostete Bannleuchten. Dahinter: Brandheim.",
-        "en": "Old Collegium fences, rusted ban bells. Behind them: Brandheim."
+        "en": "Old Collegium fences, rusted ban lamps. Behind them: Brandheim."
       },
       "objectives": [
         {
@@ -127,7 +127,7 @@
           "optional": true,
           "text": {
             "de": "Blasslinge (oder schleich vorbei)",
-            "en": "Silent Ones (or sneak past)"
+            "en": "Pallings (or sneak past)"
           }
         }
       ],
@@ -141,7 +141,7 @@
       "id": "s4_labor",
       "text": {
         "de": "Ein Kreis aus geborstenen Bannleuchten auf dem Marktplatz. Hier war das Labor. Hier redet Edda.",
-        "en": "A ring of shattered ban bells on the market square. This was the laboratory. Here Edda talks."
+        "en": "A ring of shattered ban lamps on the market square. This was the laboratory. Here Edda talks."
       },
       "objectives": [
         {
@@ -198,7 +198,7 @@
           "marker": "Brandheim_Werkstatt",
           "text": {
             "de": "Sieh dir das Siegel an der Wand an",
-            "en": "Look at the melody on the wall"
+            "en": "Look at the sigil on the wall"
           }
         },
         {

@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N314_Gidi.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Gidi",
+   "en": "Gidi"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Da.",
+   "en": "There."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "(Er zeigt auf den Schnee. Stiefelspuren. Daneben: Schleifspuren. Und drei Paar ganz kleine Pfoten.)",
+   "en": "(He points at the snow. Boot prints. Next to them: drag marks. And three pairs of tiny paws.)"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wilderer?",
+   "en": "Poachers?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Drei Mann. Ein Käfig. Schwer. Sie gehen Richtung Pass.",
+   "en": "Three men. One cage. Heavy. Heading for the pass."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was sind das für Pfoten?",
+   "en": "What are those paw prints?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Firnwolf. Welpen. Drei.",
+   "en": "Rime wolf. Pups. Three."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die Mutter sucht sie. Die ganze Nacht hat sie geheult. Wenn sie die Welpen nicht findet, holt der Fürst sich die Herde.",
+   "en": "The mother's looking for them. Howled all night. If she doesn't find the pups, the Rime Prince takes the herd."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und wenn sie jemanden mit den Welpen findet, denkt sie, das ist der Dieb.",
+   "en": "And if she finds someone with the pups, she'll think they're the thief."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Dann bringen wir sie langsam zurück.",
+   "en": "Then we'll bring them back slowly."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Langsam. Nicht rennen. Nicht in die Augen schauen. Sie riechen dich vorher.",
+   "en": "Slowly. Don't run. Don't look her in the eye. She'll smell you first."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Was passiert mit den Welpen in Aurenburg?",
+   "en": "What happens to the pups in Aurenburg?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Pelz. Oder Käfig im Garten von einem Reichen. Beides nicht gut.",
+   "en": "Fur. Or a cage in some rich man's garden. Neither is good."
+  }
+ ]
+}

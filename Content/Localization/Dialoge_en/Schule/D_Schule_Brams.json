@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Brams.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magister Brams",
+   "en": "Magister Brams"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "AH! DER NEUE JAHRGANG! Gut. Verzeihung. Gut. Ich bin zu laut. Dreißig Jahre Glockengießerei. Das Ohr ist nicht mehr, was es war.",
+   "en": "AH! THE NEW YEAR GROUP! Good. Sorry. Good. I'm too loud. Thirty years of bell-founding. The ear isn't what it was."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "NOCH WAS? Verzeihung. Noch was?",
+   "en": "ANYTHING ELSE? Sorry. Anything else?"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was lernt man bei Ihnen?",
+   "en": "What do you teach?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Schlagsiegel! Hammerglanz, Prellschlag, Kegelstoß. Licht, das zuschlägt. Wie ein Glockenklöppel, nur mit Fingern.",
+   "en": "Strike Sigils! Hammer Gleam, Ricochet Strike, Skittle Shove. Light that hits back. Like a bell clapper, only with fingers."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Wichtigste Regel: Ein guter Schlag ist nicht der härteste. Ein guter Schlag trifft die richtige Stelle. Jede Glocke hat eine. Jeder Gegner auch.",
+   "en": "Most important rule: a good strike isn't the hardest one. A good strike hits the right spot. Every bell has one. So does every opponent."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Warum haben Sie aufgehört, Glocken zu gießen?",
+   "en": "Why did you stop casting bells?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Weil ich eine gegossen hab, die zu gut war. Sie hängt heute in Aurenburg. Das Kollegium benutzt sie als Bannleuchte. Sie bringt Leute zum Schweigen.",
+   "en": "Because I cast one that was too good. It hangs in Aurenburg today. The Collegium uses it as a ban lantern. It silences people."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Glocken sollen rufen, nicht schweigen machen. Seitdem bringe ich lieber Kindern das Rufen bei.",
+   "en": "Bells should call out, not silence. Since then I'd rather teach children to call out."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Ihr Stuhl hat neulich gesungen.",
+   "en": "Your chair sang the other day."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "HA! Der Stuhl! Ich hab mich so erschrocken, dass ich zwei Töne höher gesprochen hab! Eine Quietschrune, sauber gezeichnet. Wer immer das war ...",
+   "en": "HA! The chair! I got such a fright I spoke two notes higher! A squeak rune, neatly drawn. Whoever did that ..."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "... bekommt eine Zwei in Schlagsiegel. Für Präzision. Und eine Strafarbeit. Für Frechheit.",
+   "en": "... gets a B in Strike Sigils. For precision. And detention. For cheek."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Danke, Magister.",
+   "en": "Thank you, Magister."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "GERN! Verzeihung. Gern.",
+   "en": "MY PLEASURE! Sorry. My pleasure."
+  }
+ ]
+}

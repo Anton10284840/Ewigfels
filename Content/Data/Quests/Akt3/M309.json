@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Die Wahrheit über die Ur-Rune",
-    "en": "The Truth about the Urtone"
+    "en": "The Truth about the First Rune"
   },
   "summary": {
     "de": "Nym nimmt dich mit ins Nachbild und zeigt dir alles. Was vor 2000 Jahren geschah. Und was in Brandheim geschah.",
-    "en": "Nym takes you into the echo realm and shows you everything. What happened 2000 years ago. And what happened in Brandheim."
+    "en": "Nym takes you into the Afterimage and shows you everything. What happened 2000 years ago. And what happened in Brandheim."
   },
   "dialogues": [
     "D_M309_Nym",
@@ -45,7 +45,7 @@
           "target": "Vision_Verstummen",
           "text": {
             "de": "Sieh das Erlöschen durch Nymraels Augen",
-            "en": "See the Silencing through Nymrael's eyes"
+            "en": "See the Extinguishing through Nymrael's eyes"
           }
         }
       ],
@@ -78,7 +78,7 @@
           "target": "K58",
           "text": {
             "de": "Wirk Rückschein zum ersten Mal",
-            "en": "Cast Returning Sound for the first time"
+            "en": "Cast Backglow for the first time"
           }
         }
       ],

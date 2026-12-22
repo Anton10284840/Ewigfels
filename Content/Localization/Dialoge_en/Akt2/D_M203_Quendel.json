@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M203_Quendel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mutter Quendel",
+   "en": "Mother Quendel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Va'el shor tan. Na'el ve.",
+   "en": "Va'el shor tan. Na'el ve."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Hahaha! Gesichter macht ihr! Das war Kael, Kinder. Heißt: Ihr seid spät, und ihr habt nasse Füße. Beides stimmt.",
+   "en": "Hahaha! The faces on you! That was Kael, children. It means: you're late, and your feet are wet. Both true."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Und du. Komm her. Lass dich anhören.",
+   "en": "And you. Come here. Let me have a listen."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "... Hm. Du klingst wie jemand, dem ich seit sechzig Jahren nicht antworte.",
+   "en": "... Hm. You sound like someone I haven't answered in sixty years."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Was heißt das?",
+   "en": "What does that mean?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Dass ich alt bin und rede, wenn ich nicht soll. Rauch? Nein? Ist auch besser so.",
+   "en": "That I'm old and I talk when I shouldn't. Smoke? No? Just as well."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Wir suchen einen Händler im grauen Mantel.",
+   "en": "We're looking for a trader in a grey coat."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Den kenn ich. Den kennt jedes Kind hier. Er kauft ihnen Kael-Splitter ab, für Bonbons. Erst die Arbeit, dann die Bonbons.",
+   "en": "I know him. Every child here knows him. He buys Kael shards off them, for sweets. Work first, then sweets."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Sie sprechen Kael? Niemand spricht Kael.",
+   "en": "You speak Kael? Nobody speaks Kael."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Niemand außer mir und den Steinen. Und die Steine reden selten.",
+   "en": "Nobody but me and the stones. And the stones rarely talk."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Erst hilfst du mir. Ein Aderknoten am Westrand ist krank. Er leuchtet falsch. Wir zeichnen ihn zurück. Drei Runen. Du hältst die Grundrune. Den tiefsten.",
+   "en": "First you help me. A vein knot on the western edge is sick. It glows wrong. We redraw it. Three runes. You hold the Prime Rune. The deepest one."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Den kannst du. Das hör ich.",
+   "en": "You can do it. I can hear it."
+  }
+ ]
+}

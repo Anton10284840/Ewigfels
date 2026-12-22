@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N213_Grimm.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Grimm Glanz",
+   "en": "Grimm Glanz"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Laternen! Linsen! Licht für jede Lebenslage! Kommen Sie, schauen Sie, staunen Sie!",
+   "en": "Lanterns! Lenses! Light for every occasion! Come and look, come and marvel!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ah, Akademie! Für Akademie-Leute hab ich was ganz Besonderes. Etwas, das es noch nicht gibt.",
+   "en": "Ah, Academy! For Academy folk I've got something very special. Something that doesn't exist yet."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Etwas, das es noch nicht gibt, kann man nicht kaufen.",
+   "en": "You can't buy something that doesn't exist yet."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Noch nicht! Darum brauch ich Sie. Ich hab den Plan. Ich hab nur keine Hände, die in einen See tauchen.",
+   "en": "Not yet! That's why I need you. I've got the plan. I just haven't got hands that dive into lakes."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Was soll das sein?",
+   "en": "What's it supposed to be?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Die Laterne, die nie ausgeht. Dreißig Jahre Planung. Hier, schauen Sie. Nein, nicht da, das ist die Einkaufsliste.",
+   "en": "The lantern that never goes out. Thirty years of planning. Here, look. No, not there, that's the shopping list."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Drei Teile. Ein Kristall vom Wal, der fällt ihm ab wie uns die Haare. Ein Funke, der nie kalt wird, Glutdachs oder Glutwurzel. Und Prismas Schliff, niemand sonst kann das.",
+   "en": "Three parts. A crystal from the whale, they fall off him like our hair does. A spark that never goes cold, ember badger or emberroot. And Prisma's cut, no one else can do it."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Und wenn sie fertig ist, verkaufen wir sie. Für ein Vermögen. Für ... für ...",
+   "en": "And once it's done, we sell it. For a fortune. To ... to ..."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Für wen?",
+   "en": "To whom?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Für ... ach, verflixt. Jetzt leuchte ich schon wieder. Ich weiß es nicht. Ich wollte sie nur bauen. Das Verkaufen klingt erwachsener.",
+   "en": "To ... oh, blast it. Now I'm glowing again. I don't know. I just wanted to build it. Selling sounds more grown-up."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Für ein Vermögen, klar.",
+   "en": "For a fortune, sure."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Genau! ... Na ja. Halbes Vermögen. Wir teilen. Ich bin ja kein Unmensch.",
+   "en": "Exactly! ... Well. Half a fortune. We'll split it. I'm not a monster."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Also? Abgemacht? Hand drauf, Licht drauf!",
+   "en": "So? Deal? Shake on it, shine on it!"
+  }
+ ]
+}

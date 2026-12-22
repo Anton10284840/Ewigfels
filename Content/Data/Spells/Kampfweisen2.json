@@ -7,7 +7,7 @@
       "catalog_id": "K03",
       "name": {
         "de": "Splitterglanz",
-        "en": "Shard Choir"
+        "en": "Shard Gleam"
       },
       "incantation": "Vitrifulgor",
       "school": "Schlag",
@@ -59,7 +59,7 @@
       },
       "description": {
         "de": "Fächer aus Quarzsplittern nach vorn: auf kurze Distanz stark, zerschneidet gefrorene Ziele (×2).",
-        "en": "Fan of shards forward: strong at short range, cuts frozen targets (×2)."
+        "en": "A fan of quartz shards forward: strong at short range, slices frozen targets (×2)."
       }
     },
     {
@@ -68,7 +68,7 @@
       "catalog_id": "K10",
       "name": {
         "de": "Schwerbrecher",
-        "en": "Bass Breaker"
+        "en": "Heavy Breaker"
       },
       "incantation": "Gravifrangor",
       "school": "Schlag",
@@ -114,7 +114,7 @@
       },
       "description": {
         "de": "Stampfen: Bodenwelle rundum, wirft alle Gegner hoch in die Luft. Danach Funkenstoß in der Luft = Jonglieren.",
-        "en": "Stomp: circular ground wave throws all foes high into the air, then sparks in mid-air like juggling."
+        "en": "Stomp: a ground wave all around hurls every foe high into the air. Follow with Spark Burst in mid-air = Juggle."
       }
     },
     {
@@ -169,7 +169,7 @@
       },
       "description": {
         "de": "Rundumschlag: stößt alle Umzingelnden weit weg. Rettung, wenn man umstellt ist.",
-        "en": "Circumstrike: knocks all surrounding foes far away. Lifeline when surrounded."
+        "en": "Spin attack: knocks everyone surrounding you far away. A lifesaver when you're boxed in."
       }
     },
     {
@@ -178,7 +178,7 @@
       "catalog_id": "K16",
       "name": {
         "de": "Schlummerlicht",
-        "en": "Lullaby"
+        "en": "Slumberlight"
       },
       "incantation": "Somnilux",
       "school": "Schutz",
@@ -220,7 +220,7 @@
       },
       "description": {
         "de": "Sanfte Lichtwolke nach vorn: Gegner schlafen 8 s ein. Ein Treffer weckt sie, der erste Treffer zählt dreifach.",
-        "en": "Gentle soundcloud forward: foes fall asleep for 8s. One hit wakes them, first hit counts triple."
+        "en": "A gentle cloud of light forward: foes fall asleep for 8 s. One hit wakes them, but the first hit counts triple."
       }
     },
     {
@@ -228,7 +228,7 @@
       "catalog_id": "K18",
       "name": {
         "de": "Atemwende",
-        "en": "Breath Turn"
+        "en": "Second Breath"
       },
       "incantation": "Respiravita",
       "school": "Schutz",
@@ -272,7 +272,7 @@
       },
       "description": {
         "de": "Hand auf die Brust, tief durchatmen: heilt 35 Leben und füllt 50 Atem.",
-        "en": "Hand on chest, deep breath: heals 35 HP and fills 50 Breath."
+        "en": "Hand on chest, deep breath: heals 35 Health and restores 50 Breath."
       }
     },
     {
@@ -328,7 +328,7 @@
       },
       "description": {
         "de": "Kräftige Böe nach vorn: schiebt Gegner weit weg, löscht Brennen, bläst Nebel fort.",
-        "en": "Strong gust forward: pushes foes away, extinguishes Burning, blows Mist away."
+        "en": "A strong gust forward: pushes foes far back, puts out Burning, blows mist away."
       }
     },
     {
@@ -337,7 +337,7 @@
       "catalog_id": "K29",
       "name": {
         "de": "Flutsiegel",
-        "en": "Flood Air"
+        "en": "Flood Sigil"
       },
       "incantation": "Undasignum",
       "school": "Elementar",
@@ -389,7 +389,7 @@
       },
       "description": {
         "de": "Wasserschwall: macht nass (löscht Brennen). Nasse Ziele: Sturmsiegel doppelt, Frostsiegel friert sofort.",
-        "en": "Wall of water: makes wet (extinguishes Burning). Wet targets: Storm Air doubles, Frost Air freezes instantly."
+        "en": "Surge of water: makes targets wet (puts out Burning). Wet targets: Storm Sigil deals double, Frost Sigil freezes instantly."
       }
     },
     {
@@ -398,7 +398,7 @@
       "catalog_id": "K35",
       "name": {
         "de": "Hagelglanz",
-        "en": "Hail Choir"
+        "en": "Hail Gleam"
       },
       "incantation": "Grandifulgor",
       "school": "Elementar",
@@ -451,7 +451,7 @@
       },
       "description": {
         "de": "Hagelkugel, die über dem Ziel zerplatzt: Hagel auf die Fläche, alle werden unterkühlt (3× = gefroren).",
-        "en": "Iceball explodes over target: hail on the area, all become chilled (3× = frozen)."
+        "en": "A hailstone that bursts above the target: hail over the area, everyone gets chilled (3× = frozen)."
       }
     },
     {
@@ -578,7 +578,7 @@
       },
       "description": {
         "de": "Strudel um dich: zieht alle Gegner zu dir heran und macht sie nass. Danach Prallring oder Sturmsiegel.",
-        "en": "Whirlpool around you: pulls all foes to you and makes them wet. Then drumbeat or storm air."
+        "en": "Whirlpool around you: pulls every foe in close and makes them wet. Follow with Rebound Ring or Storm Sigil."
       }
     },
     {
@@ -646,7 +646,7 @@
       },
       "description": {
         "de": "Reißt einen Felsbrocken aus dem Boden und schleudert ihn: wuchtiger Treffer, wirft um.",
-        "en": "Tears a rock from the ground and throws it: heavy hit, knocks around."
+        "en": "Rips a boulder out of the ground and hurls it: a crushing hit that knocks foes down."
       }
     },
     {
@@ -713,7 +713,7 @@
       },
       "description": {
         "de": "Feuerpeitsche: schnalzt nach vorn, holt das Ziel heran und setzt es in Brand.",
-        "en": "Fire whip: snaps forward, pulls target closer, and sets it ablaze."
+        "en": "Fire whip: cracks forward, drags the target in and sets it ablaze."
       }
     }
   ]

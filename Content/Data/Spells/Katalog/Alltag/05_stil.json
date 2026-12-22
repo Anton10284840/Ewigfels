@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Haare leuchten leicht in deiner Magiefarbe."
+    "de": "Deine Haare leuchten leicht in deiner Magiefarbe.", "en": "Your hair glows faintly in your magic colour."
    },
    "learn": {
     "how": "meister",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Farbige Strähnen, frei wählbar, bis du sie wegwischst."
+    "de": "Farbige Strähnen, frei wählbar, bis du sie wegwischst.", "en": "Coloured streaks of your choice, until you wipe them away."
    },
    "learn": {
     "how": "meister",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Glatte Haare werden lockig."
+    "de": "Glatte Haare werden lockig.", "en": "Straight hair turns curly."
    },
    "learn": {
     "how": "meister",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Lockige Haare werden glatt."
+    "de": "Lockige Haare werden glatt.", "en": "Curly hair turns straight."
    },
    "learn": {
     "how": "meister",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "In deinen Augen funkeln kleine Lichter."
+    "de": "In deinen Augen funkeln kleine Lichter.", "en": "Little lights twinkle in your eyes."
    },
    "learn": {
     "how": "meister",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Sommersprossen werden zu kleinen Sternchen."
+    "de": "Deine Sommersprossen werden zu kleinen Sternchen.", "en": "Your freckles turn into tiny stars."
    },
    "learn": {
     "how": "meister",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Frische, rote Wangen wie nach einem Winterspaziergang."
+    "de": "Frische, rote Wangen wie nach einem Winterspaziergang.", "en": "Fresh, rosy cheeks like after a winter walk."
    },
    "learn": {
     "how": "meister",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Fingernägel glänzen wie Perlmutt oder in Turmfarbe."
+    "de": "Fingernägel glänzen wie Perlmutt oder in Turmfarbe.", "en": "Fingernails shine like mother-of-pearl or in your tower colour."
    },
    "learn": {
     "how": "meister",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Dein Umhang weht dramatisch, auch ohne Wind."
+    "de": "Dein Umhang weht dramatisch, auch ohne Wind.", "en": "Your cloak billows dramatically, even without wind."
    },
    "learn": {
     "how": "mitschueler",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Der Saum deiner Kleidung glitzert."
+    "de": "Der Saum deiner Kleidung glitzert.", "en": "The hem of your clothes glitters."
    },
    "learn": {
     "how": "meister",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Bei jedem Schritt fallen kleine Blüten."
+    "de": "Bei jedem Schritt fallen kleine Blüten.", "en": "Little blossoms fall with every step."
    },
    "learn": {
     "how": "meister",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Kleidung wird für eine Stunde tiefschwarz mit Sternen."
+    "de": "Deine Kleidung wird für eine Stunde tiefschwarz mit Sternen.", "en": "Your clothes turn pitch black with stars for an hour."
    },
    "learn": {
     "how": "mitschueler",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Funken bekommen eine andere Farbe als die deiner Ringe."
+    "de": "Deine Funken bekommen eine andere Farbe als die deiner Ringe.", "en": "Your sparks take on a different colour from your rings."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Eine Krone aus Seifenblasen schwebt über deinem Kopf."
+    "de": "Eine Krone aus Seifenblasen schwebt über deinem Kopf.", "en": "A crown of soap bubbles floats above your head."
    },
    "learn": {
     "how": "meister",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Eine Schleppe aus Nebel folgt dir."
+    "de": "Eine Schleppe aus Nebel folgt dir.", "en": "A train of mist follows you."
    },
    "learn": {
     "how": "mitschueler",
@@ -330,7 +330,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein paar bunte Blätter kreisen langsam um dich."
+    "de": "Ein paar bunte Blätter kreisen langsam um dich.", "en": "A few colourful leaves slowly circle around you."
    },
    "learn": {
     "how": "meister",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Schneeflocken glitzern in deinen Haaren."
+    "de": "Schneeflocken glitzern in deinen Haaren.", "en": "Snowflakes glitter in your hair."
    },
    "learn": {
     "how": "meister",
@@ -372,7 +372,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein leuchtendes Zeichen auf Haut oder Kleidung (verblasst nach einem Tag)."
+    "de": "Ein leuchtendes Zeichen auf Haut oder Kleidung (verblasst nach einem Tag).", "en": "A glowing sign on skin or clothing (fades after a day)."
    },
    "learn": {
     "how": "meister",
@@ -393,7 +393,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Schritte klingen wie kleine Glöckchen."
+    "de": "Deine Schritte klingen wie kleine Glöckchen.", "en": "Your footsteps sound like tiny bells."
    },
    "learn": {
     "how": "meister",
@@ -414,7 +414,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Stiefel spiegeln wie frisch poliert."
+    "de": "Stiefel spiegeln wie frisch poliert.", "en": "Boots gleam as if freshly polished."
    },
    "learn": {
     "how": "meister",
@@ -435,7 +435,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Die Feder an deinem Hut wechselt Farbe und Form."
+    "de": "Die Feder an deinem Hut wechselt Farbe und Form.", "en": "The feather on your hat changes colour and shape."
    },
    "learn": {
     "how": "meister",
@@ -456,7 +456,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Das Muster eines Kleidungsstücks wechselt (Karo, Streifen, Sterne)."
+    "de": "Das Muster eines Kleidungsstücks wechselt (Karo, Streifen, Sterne).", "en": "The pattern of a garment changes (checks, stripes, stars)."
    },
    "learn": {
     "how": "meister",
@@ -477,7 +477,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Der Kragen stellt sich auf, der Schal bindet sich schick."
+    "de": "Der Kragen stellt sich auf, der Schal bindet sich schick.", "en": "Your collar stands up and your scarf ties itself smartly."
    },
    "learn": {
     "how": "mitschueler",
@@ -498,7 +498,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Funkenregen beim Verbeugen vor dem Duell."
+    "de": "Ein Funkenregen beim Verbeugen vor dem Duell.", "en": "A shower of sparks as you bow before a duel."
    },
    "learn": {
     "how": "mitschueler",
@@ -511,7 +511,7 @@
    "heft": "stil",
    "name": {
     "de": "Ringschein",
-    "en": "Ring Chime"
+    "en": "Ring Glow"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -519,7 +519,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Runenringe leuchten beim Gestikulieren sanft wie Glas."
+    "de": "Deine Runenringe leuchten beim Gestikulieren sanft wie Glas.", "en": "Your Rune Rings glow softly like glass as you gesture."
    },
    "learn": {
     "how": "meister",

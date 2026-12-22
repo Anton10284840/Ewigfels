@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M105_Morchel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Großmutter Morchel",
+   "en": "Granny Morchel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Kinderchen! Kommt rein, kommt rein, der Kopf geht unter dem Hutrand durch, wenn man sich bückt. Bücken!",
+   "en": "Little ones! Come in, come in, your head clears the cap brim if you duck. Duck!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich hab Pilzsuppe, Pilzbrot und Pilzkuchen. Und für die, die keine Pilze mögen ... hab ich auch Pilze.",
+   "en": "I've got mushroom soup, mushroom bread and mushroom cake. And for those who don't like mushrooms ... I've got mushrooms too."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ach, aber ihr kommt zur schlechten Zeit. Die Pilzbrut ist in meiner Vorratskammer. Kleines Gewimmel, frisst alles, was nicht wegläuft. Und meine Vorräte laufen nicht weg.",
+   "en": "Oh, but you've come at a bad time. The Sporelings have got into my larder. Little swarming things, eat anything that doesn't run away. And my provisions don't run away."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wir kümmern uns drum.",
+   "en": "We'll take care of it."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ach, du liebes Kind. Nimm Glut. Die Sporen mögen keine Wärme. Ich auch nicht, aber ich bin älter.",
+   "en": "Oh, you dear child. Use Ember. The spores don't like heat. Neither do I, but I'm older."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Sind die gefährlich?",
+   "en": "Are they dangerous?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Einzeln? Wie ein Floh. Zusammen? Wie zwanzig Flöhe mit Hunger. Und die Mutter ist so groß wie ein Fass.",
+   "en": "One on its own? Like a flea. All together? Like twenty hungry fleas. And the mother's as big as a barrel."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und Kinderchen ... wenn ihr nachher am Waldrand lang geht, schaut nicht zu lange nach Westen. Da liegt Krähenhain.",
+   "en": "And little ones ... when you walk along the forest edge later, don't look west for too long. That's where Crowgrove lies."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Da hängen Puppen in den Bäumen. Und manchmal ... manchmal hängen sie anders als am Tag davor.",
+   "en": "There are dolls hanging in the trees there. And sometimes ... sometimes they hang differently than the day before."
+  }
+ ]
+}

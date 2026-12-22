@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Du und deine Begleiter sprecht so leise, dass euch niemand hört."
+    "de": "Du und deine Begleiter sprecht so leise, dass euch niemand hört.", "en": "You and your companions speak so softly that no one can hear you."
    },
    "learn": {
     "how": "meister",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Eine Wasseroberfläche zeigt, was darunter liegt."
+    "de": "Eine Wasseroberfläche zeigt, was darunter liegt.", "en": "A water surface shows what lies beneath it."
    },
    "learn": {
     "how": "meister",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Eine Puppe läuft ein paar Schritte (harmlos, nach der Befreiung von Krähenhain)."
+    "de": "Eine Puppe läuft ein paar Schritte (harmlos, nach der Befreiung von Krähenhain).", "en": "A puppet walks a few steps (harmless, after Crowgrove is freed)."
    },
    "learn": {
     "how": "meister",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Zieht einen Gegenstand an einem unsichtbaren Faden."
+    "de": "Zieht einen Gegenstand an einem unsichtbaren Faden.", "en": "Pulls an object along on an invisible string."
    },
    "learn": {
     "how": "meister",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Eine Puppe spricht ein paar freundliche Worte."
+    "de": "Eine Puppe spricht ein paar freundliche Worte.", "en": "A puppet says a few friendly words."
    },
    "learn": {
     "how": "meister",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Runenringe glänzen wie neu (Bonus beim Handel)."
+    "de": "Runenringe glänzen wie neu (Bonus beim Handel).", "en": "Rune Rings shine like new (trading bonus)."
    },
    "learn": {
     "how": "meister",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Hört, welchen Grundrune ein Quarz hat (Ringe bauen)."
+    "de": "Hört, welchen Grundrune ein Quarz hat (Ringe bauen).", "en": "Reveals which Prime Rune a quartz carries (ring crafting)."
    },
    "learn": {
     "how": "meister",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Duft nach frischem Brot, alle Leute werden freundlicher."
+    "de": "Duft nach frischem Brot, alle Leute werden freundlicher.", "en": "The smell of fresh bread makes everyone friendlier."
    },
    "learn": {
     "how": "meister",
@@ -175,7 +175,7 @@
    "heft": "meister",
    "name": {
     "de": "Hefezauber",
-    "en": "Yeast Song"
+    "en": "Yeast Charm"
    },
    "grundton": "Wachs",
    "wirkart": "summen",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Teig geht in Sekunden auf."
+    "de": "Teig geht in Sekunden auf.", "en": "Dough rises in seconds."
    },
    "learn": {
     "how": "meister",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Ein Becken Wasser wird angenehm heiß (Rast-Bonus)."
+    "de": "Ein Becken Wasser wird angenehm heiß (Rast-Bonus).", "en": "A pool of water turns pleasantly hot (rest bonus)."
    },
    "learn": {
     "how": "meister",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Eine Dampfwolke wie über den heißen Quellen (Sichtschutz, Wellness)."
+    "de": "Eine Dampfwolke wie über den heißen Quellen (Sichtschutz, Wellness).", "en": "A cloud of steam like the one over the hot springs (cover, wellness)."
    },
    "learn": {
     "how": "meister",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Stück Butter, perfekt gekühlt, fliegt auf den Pfannkuchen."
+    "de": "Ein Stück Butter, perfekt gekühlt, fliegt auf den Pfannkuchen.", "en": "A pat of butter, perfectly chilled, flies onto the pancake."
    },
    "learn": {
     "how": "meister",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Grubenponys und Bergkatzen folgen dir."
+    "de": "Grubenponys und Bergkatzen folgen dir.", "en": "Pit ponies and mountain cats follow you."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Du sinkst im Moor nicht ein."
+    "de": "Du sinkst im Moor nicht ein.", "en": "You don't sink into the bog."
    },
    "learn": {
     "how": "meister",
@@ -309,7 +309,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "Fängt ein Irrlicht in einer Flasche (Licht, Rätsel)."
+    "de": "Fängt ein Irrlicht in einer Flasche (Licht, Rätsel).", "en": "Catches a will-o'-the-wisp in a bottle (light, puzzles)."
    },
    "learn": {
     "how": "meister",
@@ -330,7 +330,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Ein hoher Sprung wie ein Frosch (Moor-Wege)."
+    "de": "Ein hoher Sprung wie ein Frosch (Moor-Wege).", "en": "A high leap like a frog's (bog paths)."
    },
    "learn": {
     "how": "meister",
@@ -351,7 +351,7 @@
    "unlock": 2,
    "cost": 3,
    "description": {
-    "de": "Du verschmilzt mit Schilf und hohem Gras."
+    "de": "Du verschmilzt mit Schilf und hohem Gras.", "en": "You blend in with reeds and tall grass."
    },
    "learn": {
     "how": "meister",
@@ -372,7 +372,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "Fernziele werden kurz näher herangeholt (Zoom)."
+    "de": "Fernziele werden kurz näher herangeholt (Zoom).", "en": "Distant targets are briefly brought closer (zoom)."
    },
    "learn": {
     "how": "meister",
@@ -393,7 +393,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Lockt Wild an eine Stelle."
+    "de": "Lockt Wild an eine Stelle.", "en": "Lures game to a spot."
    },
    "learn": {
     "how": "meister",
@@ -406,7 +406,7 @@
    "heft": "meister",
    "name": {
     "de": "Kristallschein",
-    "en": "Crystal Chime"
+    "en": "Crystal Gleam"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -414,7 +414,7 @@
    "unlock": 2,
    "cost": 3,
    "description": {
-    "de": "Ein Kristall glimmt und zeigt seinen Wert."
+    "de": "Ein Kristall glimmt und zeigt seinen Wert.", "en": "A crystal glimmers and shows its value."
    },
    "learn": {
     "how": "meister",
@@ -435,7 +435,7 @@
    "unlock": 2,
    "cost": 3,
    "description": {
-    "de": "Ein Edelstein bekommt einen perfekten Schliff."
+    "de": "Ein Edelstein bekommt einen perfekten Schliff.", "en": "A gemstone gets a perfect cut."
    },
    "learn": {
     "how": "meister",
@@ -456,7 +456,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "Ein Lichtstrahl teilt sich in Regenbogenfarben (Lichträtsel)."
+    "de": "Ein Lichtstrahl teilt sich in Regenbogenfarben (Lichträtsel).", "en": "A beam of light splits into rainbow colours (light puzzle)."
    },
    "learn": {
     "how": "meister",
@@ -477,7 +477,7 @@
    "unlock": 2,
    "cost": 4,
    "description": {
-    "de": "Ein kleiner Kristall wächst als Deko oder Trittstein."
+    "de": "Ein kleiner Kristall wächst als Deko oder Trittstein.", "en": "A small crystal grows as decoration or a stepping stone."
    },
    "learn": {
     "how": "meister",
@@ -498,7 +498,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Weckt Leute aus Trance (nach Hohlstollen eine Gruselhilfe)."
+    "de": "Weckt Leute aus Trance (nach Hohlstollen eine Gruselhilfe).", "en": "Wakes people from a trance (a spooky aid after Hollow Tunnel)."
    },
    "learn": {
     "how": "meister",
@@ -519,7 +519,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "Zeigt Gänge, die hinter Geröll weitergehen."
+    "de": "Zeigt Gänge, die hinter Geröll weitergehen.", "en": "Reveals passages that continue behind rubble."
    },
    "learn": {
     "how": "meister",
@@ -532,7 +532,7 @@
    "heft": "meister",
    "name": {
     "de": "Gischtlauf",
-    "en": "Spray Run"
+    "en": "Surf Run"
    },
    "grundton": "Quell",
    "wirkart": "streichen",
@@ -540,7 +540,7 @@
    "unlock": 3,
    "cost": 5,
    "description": {
-    "de": "Ein paar Schritte über Wellen laufen."
+    "de": "Ein paar Schritte über Wellen laufen.", "en": "Run a few steps across the waves."
    },
    "learn": {
     "how": "meister",
@@ -561,7 +561,7 @@
    "unlock": 3,
    "cost": 4,
    "description": {
-    "de": "Ein Tau knotet sich bombenfest."
+    "de": "Ein Tau knotet sich bombenfest.", "en": "A rope ties itself rock-solid."
    },
    "learn": {
     "how": "meister",
@@ -574,7 +574,7 @@
    "heft": "meister",
    "name": {
     "de": "Spurensiegel",
-    "en": "Evidence Seal"
+    "en": "Evidence Sigil"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -582,7 +582,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Eine Spur bleibt sichtbar, bis der Fall gelöst ist."
+    "de": "Eine Spur bleibt sichtbar, bis der Fall gelöst ist.", "en": "A trace stays visible until the case is solved."
    },
    "learn": {
     "how": "meister",
@@ -603,7 +603,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Eine Stimme klingt schief, wenn jemand lügt (manchmal)."
+    "de": "Eine Stimme klingt schief, wenn jemand lügt (manchmal).", "en": "A voice sounds off-key when someone is lying (sometimes)."
    },
    "learn": {
     "how": "meister",
@@ -624,7 +624,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Puder zeigt Fingerabdrücke auf Gegenständen."
+    "de": "Puder zeigt Fingerabdrücke auf Gegenständen.", "en": "Powder reveals fingerprints on objects."
    },
    "learn": {
     "how": "meister",
@@ -645,7 +645,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Doppelt so lange unter Wasser bleiben."
+    "de": "Doppelt so lange unter Wasser bleiben.", "en": "Stay underwater twice as long."
    },
    "learn": {
     "how": "meister",
@@ -658,7 +658,7 @@
    "heft": "meister",
    "name": {
     "de": "Leuchtruf unter Wasser",
-    "en": "Underwater Bell"
+    "en": "Underwater Beacon"
    },
    "grundton": "Hall",
    "wirkart": "pfeifen",
@@ -666,7 +666,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Zeigt ertrunkene Glocken und Wracks am Meeresgrund."
+    "de": "Zeigt ertrunkene Glocken und Wracks am Meeresgrund.", "en": "Reveals sunken bells and wrecks on the seabed."
    },
    "learn": {
     "how": "meister",
@@ -687,7 +687,7 @@
    "unlock": 3,
    "cost": 5,
    "description": {
-    "de": "Dein Schlitten wird schneller."
+    "de": "Dein Schlitten wird schneller.", "en": "Your sled goes faster."
    },
    "learn": {
     "how": "meister",
@@ -700,7 +700,7 @@
    "heft": "meister",
    "name": {
     "de": "Käseschein",
-    "en": "Cheese Tone"
+    "en": "Cheese Gleam"
    },
    "grundton": "Grund",
    "wirkart": "tippen",
@@ -708,7 +708,7 @@
    "unlock": 3,
    "cost": 4,
    "description": {
-    "de": "Käse reift in einer Nacht."
+    "de": "Käse reift in einer Nacht.", "en": "Cheese ripens overnight."
    },
    "learn": {
     "how": "meister",
@@ -729,7 +729,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Warnt vor Lawinen und brüchigem Eis."
+    "de": "Warnt vor Lawinen und brüchigem Eis.", "en": "Warns of avalanches and brittle ice."
    },
    "learn": {
     "how": "meister",
@@ -750,7 +750,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Deine Schritte machen keinen Laut (Schleichen)."
+    "de": "Deine Schritte machen keinen Laut (Schleichen).", "en": "Your steps make no sound (sneaking)."
    },
    "learn": {
     "how": "meister",
@@ -763,7 +763,7 @@
    "heft": "meister",
    "name": {
     "de": "Atemstille",
-    "en": "Breath Stillness"
+    "en": "Still Breath"
    },
    "grundton": "Firn",
    "wirkart": "summen",
@@ -771,7 +771,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Senkt deine Nachbild-Belastung beim Meditieren schneller."
+    "de": "Senkt deine Nachbild-Belastung beim Meditieren schneller.", "en": "Lowers your Afterimage burden faster while meditating."
    },
    "learn": {
     "how": "meister",
@@ -792,7 +792,7 @@
    "unlock": 3,
    "cost": 6,
    "description": {
-    "de": "Eine Glocke, deren Ton Lawinen beruhigt."
+    "de": "Eine Glocke, deren Ton Lawinen beruhigt.", "en": "A bell whose toll calms avalanches."
    },
    "learn": {
     "how": "meister",
@@ -813,7 +813,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Bilder aus Eis auf Fenstern und Wänden."
+    "de": "Bilder aus Eis auf Fenstern und Wänden.", "en": "Pictures of ice on windows and walls."
    },
    "learn": {
     "how": "meister",
@@ -834,7 +834,7 @@
    "unlock": 3,
    "cost": 6,
    "description": {
-    "de": "Taut eingefrorene Dinge (und Menschen in Frostwacht) sanft auf."
+    "de": "Taut eingefrorene Dinge (und Menschen in Frostwacht) sanft auf.", "en": "Gently thaws frozen things (and people in Frostwatch)."
    },
    "learn": {
     "how": "meister",
@@ -847,7 +847,7 @@
    "heft": "meister",
    "name": {
     "de": "Feuertanzschritt",
-    "en": "Fire Step"
+    "en": "Fire Dance Step"
    },
    "grundton": "Glut",
    "wirkart": "tanzen",
@@ -855,7 +855,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Deine Schritte hinterlassen kurz glühende Abdrücke."
+    "de": "Deine Schritte hinterlassen kurz glühende Abdrücke.", "en": "Your steps briefly leave glowing prints."
    },
    "learn": {
     "how": "meister",
@@ -876,7 +876,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Die Wüstenhitze macht dir nichts aus."
+    "de": "Die Wüstenhitze macht dir nichts aus.", "en": "The desert heat doesn't bother you."
    },
    "learn": {
     "how": "meister",
@@ -897,7 +897,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Sand zeigt ein Bild der Zukunft. Liegt meistens falsch, manchmal nicht."
+    "de": "Sand zeigt ein Bild der Zukunft. Liegt meistens falsch, manchmal nicht.", "en": "Sand shows a picture of the future. Usually wrong, but not always."
    },
    "learn": {
     "how": "meister",
@@ -918,7 +918,7 @@
    "unlock": 3,
    "cost": 6,
    "description": {
-    "de": "Sand verfestigt sich zu Stufen an einer Düne."
+    "de": "Sand verfestigt sich zu Stufen an einer Düne.", "en": "Sand hardens into steps on a dune."
    },
    "learn": {
     "how": "meister",
@@ -939,7 +939,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Ein Drachen steigt sofort in den Himmel."
+    "de": "Ein Drachen steigt sofort in den Himmel.", "en": "A kite soars into the sky instantly."
    },
    "learn": {
     "how": "meister",
@@ -960,7 +960,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Kurzer Sprung von Wolke zu Wolke (nur auf den Treibenden Inseln)."
+    "de": "Kurzer Sprung von Wolke zu Wolke (nur auf den Treibenden Inseln).", "en": "A quick hop from cloud to cloud (only on the Drifting Isles)."
    },
    "learn": {
     "how": "meister",
@@ -981,7 +981,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Ein Gegenstand fällt 10 s lang nach oben."
+    "de": "Ein Gegenstand fällt 10 s lang nach oben.", "en": "An object falls upwards for 10 s."
    },
    "learn": {
     "how": "meister",
@@ -1002,7 +1002,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Deine Tasse schwebt immer neben dir."
+    "de": "Deine Tasse schwebt immer neben dir.", "en": "Your cup always floats beside you."
    },
    "learn": {
     "how": "meister",
@@ -1023,7 +1023,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Alles im Raum hüpft einmal kurz hoch."
+    "de": "Alles im Raum hüpft einmal kurz hoch.", "en": "Everything in the room hops up for a moment."
    },
    "learn": {
     "how": "meister",
@@ -1036,7 +1036,7 @@
    "heft": "meister",
    "name": {
     "de": "Jonglierschein",
-    "en": "Juggling Tone"
+    "en": "Juggling Gleam"
    },
    "grundton": "Strom",
    "wirkart": "kreisen",
@@ -1044,7 +1044,7 @@
    "unlock": 4,
    "cost": 5,
    "description": {
-    "de": "Drei bis sieben Gegenstände jonglieren sich selbst."
+    "de": "Drei bis sieben Gegenstände jonglieren sich selbst.", "en": "Three to seven objects juggle themselves."
    },
    "learn": {
     "how": "meister",
@@ -1065,7 +1065,7 @@
    "unlock": 4,
    "cost": 4,
    "description": {
-    "de": "Aus einem Hut kommt etwas Unerwartetes (zufällig: Taube, Blumen, Socke)."
+    "de": "Aus einem Hut kommt etwas Unerwartetes (zufällig: Taube, Blumen, Socke).", "en": "Something unexpected comes out of a hat (random: dove, flowers, sock)."
    },
    "learn": {
     "how": "meister",
@@ -1086,7 +1086,7 @@
    "unlock": 4,
    "cost": 4,
    "description": {
-    "de": "Flugblätter verteilen sich über einen ganzen Platz."
+    "de": "Flugblätter verteilen sich über einen ganzen Platz.", "en": "Leaflets scatter across an entire square."
    },
    "learn": {
     "how": "meister",
@@ -1099,7 +1099,7 @@
    "heft": "meister",
    "name": {
     "de": "Runenstörer",
-    "en": "Bell Jammer"
+    "en": "Rune Jammer"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -1107,7 +1107,7 @@
    "unlock": 4,
    "cost": 3,
    "description": {
-    "de": "Eine Bannleuchte des Kollegiums glimmt 30 s falsch (Sabotage)."
+    "de": "Eine Bannleuchte des Kollegiums glimmt 30 s falsch (Sabotage).", "en": "One of the Collegium's ban lanterns glimmers wrong for 30 s (sabotage)."
    },
    "learn": {
     "how": "meister",

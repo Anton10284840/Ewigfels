@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N126_Ambros.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ambros Kettler",
+   "en": "Ambros Kettler"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ah! Da ist ja meine Lieblingslaterne. Glimmt noch ein bisschen schief, aber das gibt sich mit der Zeit.",
+   "en": "Ah! There's my favourite lantern. Still glowing a bit crooked, but that'll sort itself out in time."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Wie geht's den Ringen? Flackern sie noch? ... Nein, nein, gut. War nur eine Frage. Alte Männer fragen viel.",
+   "en": "How are the rings? Still flickering? ... No, no, good. Just a question. Old men ask a lot."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ich brauch einen Quarz. Einen besonderen. Er wächst nur in der Vorhalle der Alten Mine, da, wo das Gestein noch warm ist.",
+   "en": "I need a quartz. A special one. It only grows in the entrance hall of the Old Mine, where the rock is still warm."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wofür brauchen Sie ihn?",
+   "en": "What do you need it for?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Für einen Ring. Einen besonderen Ring. Für ... später. Für jemanden. Fragen klingen manchmal schöner als Antworten, weißt du.",
+   "en": "For a ring. A special ring. For ... later. For someone. Questions sometimes sound nicer than answers, you know."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was ist so besonders an ihm?",
+   "en": "What's so special about it?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Er leuchtet zurück, wenn man ihn anleuchtet. Die meisten Quarze glimmen. Dieser antwortet. Wie ein Fenster im Nebel.",
+   "en": "It glows back when you shine light on it. Most quartz just glimmers. This one answers. Like a window in the fog."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Leuchte die Adern an. Der richtige antwortet. Und bring ihn mir, ohne ihn zu lange anzusehen. Quarze, die man zu lange ansieht, werden eitel.",
+   "en": "Shine light on the veins. The right one answers. And bring it to me without looking at it too long. Quartz that's looked at too long gets vain."
+  }
+ ]
+}

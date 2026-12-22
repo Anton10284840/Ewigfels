@@ -9,7 +9,7 @@ Lotte: Was darf's sein?
     [if {quest.N104} == 2]
     Lotte: In Stillwasser haben sie gestern bis drei Uhr nachts gebrüllt. Lautfest nennen sie das. Agnes hat gewonnen. Mit Abstand.
     [elseif {quest.M106} == 2]
-    Lotte: Das Ilsenlicht war das schönste seit Jahren. Und irgendwer von euch hat ein Boot zum Singen gebracht. Ganz Uferlicht redet davon.
+    Lotte: Das Ilsenlicht war das schönste seit Jahren. Und irgendwer von euch hat ein ganzes Boot zum Leuchten gebracht. Ganz Uferlicht redet davon.
     [else]
     Lotte: Bodo hat einer Möwe den Krieg erklärt. Die Möwe gewinnt. Und im Südschilf schwimmen wieder Boote allein. Das passiert vorm Ilsenlicht immer.
     [endif]

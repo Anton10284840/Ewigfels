@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_Dorf_Hanne.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hanne Brook",
+   "en": "Hanne Brook"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Du schon wieder. Hast du Hunger? Du hast Hunger. Setz dich.",
+   "en": "You again. Are you hungry? You're hungry. Sit down."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Was ist?",
+   "en": "What is it?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wie geht's den Kindern?",
+   "en": "How are the kids?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Bastian will zur Akademie. Lene redet mit Lampen. Kalle hat einen Stein, der angeblich spricht. Tom und Tim haben sich wieder vertauscht. Normal also.",
+   "en": "Bastian wants to go to the Academy. Lene talks to lamps. Kalle has a stone that supposedly speaks. Tom and Tim have swapped places again. So, normal."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Erzähl mal, wie ich als Kind war.",
+   "en": "Tell me what I was like as a kid."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Laut. Neugierig. Hast jeden Abend gefragt, warum die Sterne nicht runterfallen. Ich hab gesagt: Weil sie sich festhalten. Hast du mir geglaubt. Bis du neun warst.",
+   "en": "Loud. Curious. Asked every evening why the stars don't fall down. I said: because they're holding on tight. And you believed me. Until you were nine."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Lene ist wieder bei ihrem Vater.",
+   "en": "Lene's back with her father."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich weiß. Sie besucht uns trotzdem jeden Tag. Sagt, sie muss nach den Lampen schauen.",
+   "en": "I know. She still visits us every day. Says she has to check on the lamps."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Gut gemacht, Kind. ... Hab ich nicht gesagt.",
+   "en": "Well done, child. ... I never said that."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Ich muss los, Hanne.",
+   "en": "I have to go, Hanne."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Schal an. Der ist nicht zur Deko.",
+   "en": "Scarf on. It's not for decoration."
+  }
+ ]
+}

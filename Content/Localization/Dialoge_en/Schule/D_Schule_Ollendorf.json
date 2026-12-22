@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Ollendorf.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magister Ollendorf",
+   "en": "Magister Ollendorf"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Oh! Oh, Sie haben mich erschreckt. Mein Hut ist jetzt ein Igel. Das passiert. Er beruhigt sich gleich.",
+   "en": "Oh! Oh, you startled me. My hat's a hedgehog now. That happens. It'll calm down in a moment."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ähm, kann ich sonst noch helfen?",
+   "en": "Um, can I help with anything else?"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Warum verwandelt sich Ihr Hut?",
+   "en": "Why does your hat transform?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ach, eine Jugendsünde. Ich hab mit vierzehn versucht, ihn in einen Hut zu verwandeln, der immer passt. Jetzt passt er sich an. An meine Gefühle. Leider.",
+   "en": "Oh, a youthful folly. At fourteen I tried to turn it into a hat that always fits. Now it adapts. To my feelings. Unfortunately."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Wenn er ein Blumentopf wird, bin ich verlegen. Wenn er ein Igel wird, erschrocken. Und wenn er eine Krone wird ... das ist noch nie passiert. Ich warte.",
+   "en": "When it becomes a flowerpot, I'm embarrassed. When it becomes a hedgehog, startled. And when it becomes a crown ... that's never happened. I'm waiting."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Warum laufen Ihre Tische weg?",
+   "en": "Why do your desks run away?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Weil sie sich langweilen! Das ist eigentlich ein Kompliment an die Tische. Sie haben Geschmack. Ich arbeite an meinem Unterricht. Wirklich.",
+   "en": "Because they're bored! It's actually a compliment to the desks. They have taste. I'm working on my lessons. Really."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Was ist Wandelkunde eigentlich?",
+   "en": "What actually is Changecraft?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Die Kunst, Dingen zu erklären, dass sie etwas anderes sein könnten. Freundlich. Ein Knopf will keine Maus sein. Aber wenn man ihn nett fragt ...",
+   "en": "The art of explaining to things that they could be something else. Kindly. A button doesn't want to be a mouse. But if you ask it nicely ..."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Dann ist er eine Maus. Eine kleine. Mit Löchern. Aber eine Maus.",
+   "en": "Then it's a mouse. A small one. With holes. But a mouse."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Auf Wiedersehen, Magister.",
+   "en": "Goodbye, Magister."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Auf Wiedersehen! Sehen Sie, der Hut ist jetzt ein Strohhut. Das heißt, ich bin zufrieden.",
+   "en": "Goodbye! Look, the hat's a straw hat now. That means I'm content."
+  }
+ ]
+}

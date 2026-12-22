@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_Dorf_Agnes.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Agnes",
+   "en": "Agnes"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "DA BIST DU JA! Komm her! Ich hab heute schon gesungen, gelacht, gebrüllt und meinen Nachbarn beschimpft. Vor dem Frühstück!",
+   "en": "THERE YOU ARE! Come here! Today I've already sung, laughed, bellowed and told off my neighbour. Before breakfast!"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Was willst du wissen? Frag ruhig. Ich rede jetzt. Viel.",
+   "en": "What do you want to know? Go on, ask. I talk now. A lot."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Bringen Sie mir ein Flüstersiegel bei?",
+   "en": "Will you teach me a Whisper Sigil?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ausgerechnet ich! Vierzig Jahre geflüstert, jetzt bin ich Meisterin darin. Das Leben ist ein Witz, Kind. Ein guter.",
+   "en": "Me of all people! Forty years of whispering, and now I'm a master at it. Life's a joke, child. A good one."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Flüsterschritt, Wisperwand, Leisezug. Für Leute, die nicht gehört werden wollen. Du wirst sie brauchen. Glaub mir.",
+   "en": "Whisperstep, Hushwall, Softdraw. For people who don't want to be heard. You'll need them. Trust me."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Wie geht es Senta?",
+   "en": "How's Senta?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Sie läutet jeden Abend die Festglocke. Für Konrad. Danach trinkt sie Tee mit mir. Sie lächelt jetzt auch mit den Augen. Manchmal.",
+   "en": "She rings the festival bell every evening. For Konrad. Afterwards she has tea with me. She smiles with her eyes now too. Sometimes."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Weg. Im Raunwald, sagen die Leute. Ich wünsch ihr, dass sie irgendwann zurückkommt. Und weint. Das hat ihr gefehlt.",
+   "en": "Gone. Into Whisperwood, people say. I hope she comes back some day. And cries. That's what she was missing."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Was machen die Wäscherinnen?",
+   "en": "What are the washerwomen up to?"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Eine Färberei! Das alte Festtischtuch hängt jetzt als Fahne überm Dorf. Und sie streiten in Farben statt im Kanon. Herrlich.",
+   "en": "A dye works! The old festival tablecloth now hangs as a flag over the village. And they argue in colours instead of in rounds. Glorious."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Ich muss los, Agnes.",
+   "en": "I have to go, Agnes."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Dann geh! Aber LAUT! Ich will dich bis zum Uferweg hören!",
+   "en": "Then go! But LOUDLY! I want to hear you all the way to the Shore Path!"
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Psst. Du schon wieder. Gut. Leise reinkommen.",
+   "en": "Shh. You again. Good. Come in quietly."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "(schreibt auf die Tafel: NOCH NICHT VORBEI.)",
+   "en": "(writes on the board: NOT OVER YET.)"
+  }
+ ]
+}

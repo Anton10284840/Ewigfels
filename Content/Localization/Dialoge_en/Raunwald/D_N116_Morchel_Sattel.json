@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N116_Morchel_Sattel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Großmutter Morchel",
+   "en": "Granny Morchel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Bei beiden Monden! Du reitest ihn! Du sitzt auf dem Ding, das meinen Besen gefressen hat!",
+   "en": "By both moons! You're riding him! You're sitting on the thing that ate my broom!"
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Sein Hang war voller Wildererfallen. Er hatte Hunger.",
+   "en": "His slope was full of poachers' traps. He was hungry."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Fallen. Am Moosbock-Hang. Wer macht denn so was? ... Ach, du armes, haariges Vieh.",
+   "en": "Traps. On the mossbuck slope. Who does a thing like that? ... Oh, you poor, hairy beast."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Darf ich vorstellen: dein neuer Gärtner.",
+   "en": "May I introduce: your new gardener."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Gärtner! Ha! Na, auf seinem Rücken wächst ja schon mehr als in meinem Beet.",
+   "en": "Gardener! Ha! Well, there's more growing on his back than in my bed."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Warte. Nicht weglaufen. Beide nicht.",
+   "en": "Wait. Don't run off. Neither of you."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Hier. Ein Sattel aus Pilzleder. Hat meinem Mann gehört. Der ist auch immer auf Sachen geritten, die er nicht reiten sollte.",
+   "en": "Here. A saddle of mushroom leather. Belonged to my husband. He was always riding things he shouldn't have, too."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und du, Bock, kriegst ab jetzt jeden Sonntag eine Handvoll Waldmeister. Aber aus der Hand. Nicht aus dem Beet. Verstanden?",
+   "en": "And you, buck, get a handful of woodruff every Sunday from now on. But from my hand. Not from the bed. Understood?"
+  }
+ ]
+}

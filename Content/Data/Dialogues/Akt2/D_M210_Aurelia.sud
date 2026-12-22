@@ -4,7 +4,7 @@
 ===
 [if {flag.Draeger_Alarm}]
 [event emotion `neutral`]
-Aurelia: Mein Handschuh ist mir runtergefallen. Genau, als die Glocke sauer klang. Dräger hat sich umgedreht. Zufall.
+Aurelia: Mein Handschuh ist mir runtergefallen. Genau, als die Glocke sauer flackerte. Dräger hat sich umgedreht. Zufall.
 Aurelia: Ich lasse nie etwas fallen. Nie.
 [else]
 Aurelia: Du hast gut geantwortet. Nicht gelogen und nichts gesagt. Das ist eine Kunst. Mein Vater kann das. Ich dachte, nur er.

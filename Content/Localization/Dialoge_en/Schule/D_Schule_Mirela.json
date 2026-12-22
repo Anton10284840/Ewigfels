@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Mirela.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mirela Sandor",
+   "en": "Mirela Sandor"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hallo. Du stehst auf einem Lichtspur. Nicht schlimm. Er ist nur ein Lachen von 581. Es kitzelt ein bisschen.",
+   "en": "Hello. You're standing on a Lightmark. It's fine. It's only a laugh from 581. It tickles a bit."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich hör dir zu.",
+   "en": "I'm listening."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was sind Lichtspuren?",
+   "en": "What are Lightmarks?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Wenn jemand etwas fühlt, ganz stark, und es laut sagt, dann bleibt manchmal ein Abdruck. Wie ein Fußabdruck im Schnee. Nur aus Licht.",
+   "en": "When someone feels something, really strongly, and says it out loud, sometimes an imprint stays behind. Like a footprint in the snow. Only made of light."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Der hier sagt \"Ich hab bestanden!\" Seit zweihundert Jahren. Ich finde, er hat es verdient, dass ihm jemand zuhört.",
+   "en": "This one says \"I passed!\" It has for two hundred years. I think it deserves someone to listen."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Wie viele hast du gesammelt?",
+   "en": "How many have you collected?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Einundvierzig. Mein Lieblingsnachschein sagt \"Ich liebe dich, Mathilda\" im Kreuzgang. Mathilda hat nie geantwortet. Ich antworte ihm manchmal. Damit er nicht so allein ist.",
+   "en": "Forty-one. My favourite one says \"I love you, Mathilda\" in the cloister. Mathilda never answered. Sometimes I answer it. So it's not so alone."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Der Lichtspur aus Brandheim ...",
+   "en": "The Lightmark from Brandheim ..."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Das Schlummerlicht. Ja. Ich sehe es manchmal nachts leuchten, obwohl ich weit weg bin.",
+   "en": "Slumberlight. Yes. Sometimes I see it glowing at night, even though I'm far away."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Er flackert wie du. Nicht die Farbe. Die Art, wie er zittert. Ich weiß nicht, was das heißt. Ich wollte es dir nur sagen.",
+   "en": "It flickers like you. Not the colour. The way it trembles. I don't know what that means. I just wanted to tell you."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Bis bald, Mirela.",
+   "en": "See you soon, Mirela."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Bis bald. Ich sehe, wenn du kommst. Du leuchtest anders als die anderen.",
+   "en": "See you soon. I can see when you're coming. You glow differently from the others."
+  }
+ ]
+}

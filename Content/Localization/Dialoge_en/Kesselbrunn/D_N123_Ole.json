@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N123_Ole.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ole Butterfass",
+   "en": "Ole Butterfass"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Na, Akademie! Pfannkuchen? Ich wette, du fängst ihn nicht. Hoch damit!",
+   "en": "Well, Academy! Pancake? Bet you can't catch it. Up it goes!"
+  },
+  {
+   "line": 6,
+   "kind": "choice",
+   "de": "Hedda sagt, du hast ihr Rezept gestohlen.",
+   "en": "Hedda says you stole her recipe."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Gestohlen? Ich? Das Zimtschnecken-Rezept?",
+   "en": "Stole? Me? The cinnamon bun recipe?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "... Ich hab es. Aber ich hab es nicht gestohlen. Ich hab es geerbt.",
+   "en": "... I have it. But I didn't steal it. I inherited it."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Den Pfannkuchen fangen)",
+   "en": "(Catch the pancake)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Gefangen! Gut. Wer fängt, darf fragen. Also frag.",
+   "en": "Caught it! Good. Whoever catches gets to ask. So ask."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ach, wegen Hedda. Ich hab's mir gedacht. Wartet, ich hol was.",
+   "en": "Ah, this is about Hedda. I thought so. Wait, I'll fetch something."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Hier. Eine Abschrift, so alt wie ich. Von Heddas Oma, Greta. An meinen Opa. Die beiden haben sich mal sehr gemocht.",
+   "en": "Here. A copy, as old as I am. From Hedda's grandma, Greta. To my grandpa. Those two were very fond of each other once."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Schau auf die Rückseite. Aber nicht weitersagen. Na gut, sag's weiter. Ich wette, Hedda weiß es nicht.",
+   "en": "Look at the back. But don't tell anyone. Oh, fine, tell everyone. Bet Hedda doesn't know."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ihr Original hab ich nie gesehen. Wenn es weg ist, such da, wo Kinder Sachen verschleppen. Unter Steinen. Kinder lieben Steine.",
+   "en": "I never saw her original. If it's gone, look where children drag things off to. Under stones. Children love stones."
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M106_Lio_Laterne.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Man schreibt was drauf. Einen Wunsch. Oder einen Namen. Dann fliegt sie über den See, und die Monde lesen es.",
+   "en": "You write something on it. A wish. Or a name. Then it flies across the lake and the moons read it."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sagt man. Die Monde haben bestimmt Besseres zu tun.",
+   "en": "So they say. I'm sure the moons have better things to do."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "... Ich schreib trotzdem was drauf.",
+   "en": "... I'm writing something anyway."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "\"Mara.\"",
+   "en": "“Mara.”"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Was schreibst du drauf?",
+   "en": "What are you writing on yours?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "\"Zuhause.\"",
+   "en": "“Home.”"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Hm. Das ist ein guter. Das ist sogar ein sehr guter.",
+   "en": "Hm. That's a good one. That's actually a really good one."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "\"Lio soll seine Schwester finden.\"",
+   "en": "“Lio should find his sister.”"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Du Spiegelkopf. Jetzt muss ich so tun, als hätte ich Rauch im Auge.",
+   "en": "... You daft mirror-head. Now I have to pretend I've got smoke in my eye."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Ich schreib nichts. Ich lass sie einfach fliegen.",
+   "en": "I'm not writing anything. I'll just let it fly."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Auch gut. Dann darf sie selbst entscheiden, wo sie hinwill.",
+   "en": "That works too. Then it gets to decide for itself where it wants to go."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Da gehen sie. Schau mal, wie viele. Das ist ... das ist das Schönste, was ich je ...",
+   "en": "There they go. Look how many. That's ... that's the most beautiful thing I've ever ..."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Wieso ist deine so ... grau?",
+   "en": "Why is yours so ... grey?"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "... Ach, jetzt ist sie wieder normal. Hab ich mir eingebildet. Zu viel Funkensaft.",
+   "en": "... Oh, now it's normal again. Must have imagined it. Too much Sparkjuice."
+  }
+ ]
+}

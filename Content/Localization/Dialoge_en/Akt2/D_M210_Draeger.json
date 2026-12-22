@@ -1,0 +1,137 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M210_Draeger.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Großinquisitor Dräger",
+   "en": "Grand Inquisitor Dräger"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Setzen Sie sich. Die Glocke über Ihnen ist eine Lichtkrone. Sie mag keine Lügen. Ich auch nicht. Wir haben viel gemeinsam.",
+   "en": "Sit down. The bell above you is a Light Crown. It doesn't like lies. Neither do I. We have a lot in common."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Waren Sie während der Wintersperre in den Glastiefen?",
+   "en": "Were you in Glassdeep during the winter closure?"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Ich war dort, wo meine Freunde mich gebraucht haben.",
+   "en": "I was where my friends needed me."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Eine schöne Antwort. Und eine wahre, sagt die Glocke. Leider keine nützliche.",
+   "en": "A lovely answer. And a true one, says the bell. Sadly, not a useful one."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Nein.",
+   "en": "No."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Hören Sie das? Sauer. Wie Milch im Sommer.",
+   "en": "Do you hear that? Sour. Like milk in summer."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ja. Wir haben Bergleute aus dem Zwang befreit.",
+   "en": "Yes. We freed miners from the compulsion."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ehrlich. Gefährlich ehrlich. Ich notiere mir das.",
+   "en": "Honest. Dangerously honest. I'll make a note of that."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Haben Sie jemals eine Rune gewirkt, die nicht in den Lehrbüchern steht?",
+   "en": "Have you ever woven a rune that isn't in the textbooks?"
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Jedes Zeichen, das ich wirke, kommt aus mir. Wie bei allen.",
+   "en": "Every sign I weave comes from within me. Same as everyone."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Hm. Die Glocke ist zufrieden. Ich nicht. Das ist mein Beruf.",
+   "en": "Hm. The bell is satisfied. I am not. That's my job."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Nie.",
+   "en": "Never."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Sauer. Schon wieder.",
+   "en": "Sour. Again."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Ich habe im Wald einmal die Kontrolle verloren. Ich weiß nicht, warum.",
+   "en": "I lost control once, in the forest. I don't know why."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Varn. Der manipulierte Ausbilder. Ja, ich habe den Bericht. Die Glocke sagt, Sie sagen die Wahrheit. Interessant.",
+   "en": "Varn. The tampered-with instructor. Yes, I have the report. The bell says you're telling the truth. Interesting."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Letzte Frage. Kennen Sie den Namen Brandheim?",
+   "en": "Last question. Do you know the name Brandheim?"
+  },
+  {
+   "line": 27,
+   "kind": "choice",
+   "de": "Ich habe ihn gehört. Ich weiß nicht, was er bedeutet.",
+   "en": "I've heard it. I don't know what it means."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "... Wahr. Gut für Sie. Dann bleibt es dabei.",
+   "en": "... True. Good for you. Then that's where we'll leave it."
+  },
+  {
+   "line": 30,
+   "kind": "choice",
+   "de": "Nein.",
+   "en": "No."
+  },
+  {
+   "line": 32,
+   "kind": "line",
+   "de": "Oh. Oh, das war sehr sauer.",
+   "en": "Oh. Oh, that was very sour."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Danke. Sie dürfen gehen. Vorerst.",
+   "en": "Thank you. You may go. For now."
+  }
+ ]
+}

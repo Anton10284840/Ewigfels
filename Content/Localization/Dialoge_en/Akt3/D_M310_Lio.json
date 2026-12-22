@@ -1,0 +1,149 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M310_Lio.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Mara Vandermeer",
+   "en": "Mara Vandermeer"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "(Er kniet neben ihr. Lange. Dann löst er den Netzknoten aus ihrer Haarsträhne und steckt ihn ein.)",
+   "en": "(He kneels beside her. For a long time. Then he unpicks the net knot from her lock of hair and pockets it.)"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Lio ...",
+   "en": "Lio ..."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "(Er sieht dich nicht an.)",
+   "en": "(He doesn't look at you.)"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Es musste sein.",
+   "en": "It had to be done."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "(Er steht auf.)",
+   "en": "(He stands up.)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "(Er dreht sich um und geht. Allein. Richtung Oase. Er sieht sich nicht ein einziges Mal um.)",
+   "en": "(He turns and walks away. Alone. Towards the oasis. He doesn't look back even once.)"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Sie ist da. Sie ist wirklich da. Ich hab die ganze Zeit Angst, dass ich gleich aufwache.",
+   "en": "She's here. She's really here. I keep being scared I'm about to wake up."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Du wachst nicht auf. Du schnarchst nur gleich wieder. Das hast du immer.",
+   "en": "You're not waking up. You're just about to start snoring again. You always do."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Was jetzt, Mara?",
+   "en": "What now, Mara?"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Jetzt fahre ich nach Hause. Und sehe Mama in die Augen. Das ist schwerer als jeder Kampf.",
+   "en": "Now I go home. And look Mum in the eye. That's harder than any fight."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Willkommen zurück.",
+   "en": "Welcome back."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Zurück ist ein großes Wort. Sagen wir: unterwegs.",
+   "en": "Back is a big word. Let's say: on the way."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Der Lichtlose wird merken, dass ich fehle. Bald. Ich weiß Dinge, die ihr wissen müsst.",
+   "en": "The Lightless will notice I'm missing. Soon. I know things you need to know."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Später. Erst fliegen wir. Du nimmst den Dünenschreiter. Der mag dich, hab ich gesehen.",
+   "en": "Later. First we fly. You take the Dune Strider. It likes you, I've seen it."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Danke. Dafür, dass du ihr die Hand hingehalten hast. Ich hätte mich das nie getraut.",
+   "en": "Thank you. For holding out your hand to her. I'd never have dared."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Sie lebt. Das ist gut. Oder? Das ist gut.",
+   "en": "She's alive. That's good. Right? That's good."
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Warum fühlt es sich dann so an, als hätte ich sie noch mal verloren?",
+   "en": "So why does it feel like I've lost her all over again?"
+  },
+  {
+   "line": 35,
+   "kind": "choice",
+   "de": "Du hast sie nicht verloren. Sie weiß jetzt, dass du sie suchst.",
+   "en": "You haven't lost her. She knows you're looking for her now."
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "Das wusste sie vorher auch. Sie wollte nur nicht gefunden werden.",
+   "en": "She knew that before, too. She just didn't want to be found."
+  },
+  {
+   "line": 38,
+   "kind": "choice",
+   "de": "Es war die richtige Entscheidung.",
+   "en": "It was the right decision."
+  },
+  {
+   "line": 39,
+   "kind": "line",
+   "de": "Kann sein. Ich weiß es nicht. Frag mich in einem Jahr.",
+   "en": "Maybe. I don't know. Ask me in a year."
+  },
+  {
+   "line": 40,
+   "kind": "line",
+   "de": "Lass uns fliegen. Ich will nach Hause. Ich will nichts mehr hören. Nur Wind.",
+   "en": "Let's fly. I want to go home. I don't want to hear anything else. Just wind."
+  }
+ ]
+}

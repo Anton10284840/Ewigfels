@@ -58,6 +58,8 @@ compile_commands.json
 !/Content/Localization/**/*.po
 !/Content/Localization/**/*.manifest
 !/Content/Localization/**/*.archive
+!/Content/Localization/Dialoge_en/**/*.json
+!/Content/Localization/Ui_en.json
 
 # --- Concept Art / Rohdaten: nur Doku + Workflows ins Repo ---
 /art/**

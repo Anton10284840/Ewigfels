@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N201_Zwillinge.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Fips",
+   "en": "Fips"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Fino",
+   "en": "Fino"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du! Du bist in meinem Team!",
+   "en": "You! You're on my team!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Nein, in meinem! Ich hab zuerst geguckt!",
+   "en": "No, mine! I looked first!"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Gucken zählt nicht. Zeigen zählt. Ich hab gezeigt.",
+   "en": "Looking doesn't count. Pointing counts. I pointed."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Worum geht's überhaupt?",
+   "en": "What's this all about anyway?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ums Froschrennen! Einmal über alle Stege, quer durch Stelzenheim. Wer gewinnt, ist Froschmeister. Für ein Jahr.",
+   "en": "The frog race! Once across all the jetties, right through Stiltstead. Whoever wins is Frog Champion. For a year."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich war's letztes Jahr.",
+   "en": "I won last year."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Weil mein Frosch geniest hat!",
+   "en": "Because my frog sneezed!"
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Ich helfe beiden.",
+   "en": "I'll help you both."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Das geht nicht. Das ist wie zwei Köpfe auf einem Hut.",
+   "en": "You can't. That's like two heads under one hat."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Das sagt Oma immer. Keiner weiß, was es heißt.",
+   "en": "Granny always says that. Nobody knows what it means."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Wie bringt man Frösche zum Laufen?",
+   "en": "How do you get frogs to run?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Man singt. Das Lauflied. Quak-quak-hopp, quak-quak-hopp. Dann rennen sie.",
+   "en": "You sing. The running song. Croak-croak-hop, croak-croak-hop. Then they race."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Meiner rennt in letzter Zeit nicht. Aber das ist Taktik.",
+   "en": "Mine hasn't been running lately. But that's tactics."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Probier's aus. Sing einem vor. Du wirst sehen, meiner ist schneller.",
+   "en": "Try it. Sing to one. You'll see, mine's faster."
+  }
+ ]
+}

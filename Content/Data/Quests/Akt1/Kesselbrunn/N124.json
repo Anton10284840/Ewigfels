@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Lenes Vater arbeitet in der Russgrube und kommt seit drei Monaten nicht nach Hause. Im Rauch über dem Hang sieht man Gesichter.",
-    "en": "Lene's father works in Russgrube and hasn't come home for three months. Faces show in the smoke above the slope."
+    "en": "Lene's father works in the Soot Pit and hasn't come home for three months. Faces show in the smoke above the slope."
   },
   "dialogues": [
     "D_N124_Lene",
@@ -63,7 +63,7 @@
           "marker": "Russgrube_Gasse",
           "text": {
             "de": "Erreich die Russgrube",
-            "en": "Reach Russgrube"
+            "en": "Reach the Soot Pit"
           }
         },
         {
@@ -131,7 +131,7 @@
       "id": "s4_akte",
       "text": {
         "de": "Egon spricht von drei Briefen an die Zunft. Wenn es sie gibt, liegen sie im Zunfthaus von Kesselbrunn.",
-        "en": "Egon speaks of three letters to the guild. If they exist, they're in Kesselbrunn's guild hall."
+        "en": "Egon speaks of three letters to the guild. If they exist, they're in Kettlewell's guild hall."
       },
       "objectives": [
         {

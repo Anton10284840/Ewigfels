@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N112_Waldkinder.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hutzel",
+   "en": "Hutzel"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Mira",
+   "en": "Mira"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Pfiff",
+   "en": "Pfiff"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Heute ist Reigennacht. Der große. Einmal im Jahr. Und die Motten sind weg.",
+   "en": "Tonight's Round-Dance Night. The big one. Once a year. And the moths are gone."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Alle dreihundertzwölf. Ich hab sie Namen gegeben. Na gut, zwölf. Der Rest heißt Gerhard.",
+   "en": "All three hundred and twelve. I gave them names. Well, twelve of them. The rest are called Gerhard."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Gerhard!",
+   "en": "Gerhard!"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wohin sind sie geflogen?",
+   "en": "Where did they fly off to?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Nach Westen. Da, wo wir nicht hin dürfen.",
+   "en": "West. Where we're not allowed to go."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Vielleicht kommen sie von allein zurück.",
+   "en": "Maybe they'll come back on their own."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Nein. Sie fliegen einer Musik nach. Man hört sie nachts. Eine Spieluhr.",
+   "en": "No. They're following music. You can hear it at night. A music box."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Das Lied ist unser Lied. Das Pilzhausen-Lied. Aber falsch. Als hätte es jemand verkehrt rum gelernt.",
+   "en": "The tune is our tune. The Shroomstead song. But wrong. Like someone learned it backwards."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Gruselig!",
+   "en": "Creepy!"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Wenn wir das richtige Lied lauter singen als das falsche, kommen sie vielleicht zurück. Aber wir sind nur drei. Und Pfiff kann nur ein Wort.",
+   "en": "If we sing the right song louder than the wrong one, maybe they'll come back. But there's only three of us. And Pfiff only knows one word."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Gerhard!",
+   "en": "Gerhard!"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Hilfst du uns? Du kannst doch Lockruf. Wir singen, du lockst. Und wir gehen nicht rein. Versprochen. Bis zum Dornpfad und keinen Schritt weiter.",
+   "en": "Will you help us? You know Beckon, don't you? We sing, you lure. And we won't go in. Promise. Up to the Thorn Path and not one step further."
+  }
+ ]
+}

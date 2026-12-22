@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Eine Pflanze sagt dir, was ihr fehlt (Wasser, Licht, Liebe)."
+    "de": "Eine Pflanze sagt dir, was ihr fehlt (Wasser, Licht, Liebe).", "en": "A plant tells you what it needs (water, light, love)."
    },
    "learn": {
     "how": "meister",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Unkraut zieht sich beleidigt zurück."
+    "de": "Unkraut zieht sich beleidigt zurück.", "en": "Weeds retreat, deeply offended."
    },
    "learn": {
     "how": "meister",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Samen fliegen und pflanzen sich ins Beet."
+    "de": "Samen fliegen und pflanzen sich ins Beet.", "en": "Seeds fly off and plant themselves in the bed."
    },
    "learn": {
     "how": "meister",
@@ -70,7 +70,7 @@
    "heft": "natur",
    "name": {
     "de": "Gießkreis",
-    "en": "Watering Ring"
+    "en": "Watering Circle"
    },
    "grundton": "Quell",
    "wirkart": "kreisen",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Ein feiner Regen gießt das ganze Beet."
+    "de": "Ein feiner Regen gießt das ganze Beet.", "en": "A fine rain waters the whole bed."
    },
    "learn": {
     "how": "meister",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Eine Frucht wird sofort reif."
+    "de": "Eine Frucht wird sofort reif.", "en": "A fruit ripens instantly."
    },
    "learn": {
     "how": "meister",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Pilz leuchtet die ganze Nacht."
+    "de": "Ein Pilz leuchtet die ganze Nacht.", "en": "A mushroom glows all night long."
    },
    "learn": {
     "how": "meister",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Ein Kreis aus Pilzen wächst, in dem man ausruhen kann (Rast-Bonus)."
+    "de": "Ein Kreis aus Pilzen wächst, in dem man ausruhen kann (Rast-Bonus).", "en": "A ring of mushrooms grows where you can rest (rest bonus)."
    },
    "learn": {
     "how": "meister",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Leuchtende Sporen zeigen den Weg durch den Raunwald."
+    "de": "Leuchtende Sporen zeigen den Weg durch den Raunwald.", "en": "Glowing spores light the way through Whisperwood."
    },
    "learn": {
     "how": "meister",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein alter Baum erzählt, was er gesehen hat (Hinweise, Lore)."
+    "de": "Ein alter Baum erzählt, was er gesehen hat (Hinweise, Lore).", "en": "An old tree tells you what it has seen (hints, lore)."
    },
    "learn": {
     "how": "meister",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Weiches Moos wächst als Bett zum Rasten."
+    "de": "Weiches Moos wächst als Bett zum Rasten.", "en": "Soft moss grows into a bed for resting."
    },
    "learn": {
     "how": "meister",
@@ -225,7 +225,7 @@
    "unlock": 2,
    "cost": 2,
    "description": {
-    "de": "Spürt Aderquellen in der Nähe."
+    "de": "Spürt Aderquellen in der Nähe.", "en": "Senses vein springs nearby."
    },
    "learn": {
     "how": "meister",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Färbt Blumen in jeder Farbe (Farbstoff-Handwerk)."
+    "de": "Färbt Blumen in jeder Farbe (Farbstoff-Handwerk).", "en": "Dyes flowers any colour (dye crafting)."
    },
    "learn": {
     "how": "meister",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Seltene Kräuter in der Nähe leuchten kurz auf."
+    "de": "Seltene Kräuter in der Nähe leuchten kurz auf.", "en": "Rare herbs nearby briefly light up."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Wurzeln bilden ein paar Stufen an einem Hang."
+    "de": "Wurzeln bilden ein paar Stufen an einem Hang.", "en": "Roots form a few steps on a slope."
    },
    "learn": {
     "how": "meister",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Tropfen Honig aus einer Blüte (Kochzutat)."
+    "de": "Ein Tropfen Honig aus einer Blüte (Kochzutat).", "en": "A drop of honey from a blossom (cooking ingredient)."
    },
    "learn": {
     "how": "meister",

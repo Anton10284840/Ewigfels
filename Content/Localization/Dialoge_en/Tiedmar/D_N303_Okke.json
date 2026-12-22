@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N303_Okke.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Smutje Okke",
+   "en": "Okke the Cook"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Achterknoten. Palstek. Webeleinstek. Wenn das Seil reißt, bin ich weg. Also knot ich. Den ganzen Tag.",
+   "en": "Figure eight. Bowline. Clove hitch. If the rope snaps, I'm gone. So I tie knots. All day long."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Sie waren auf der Heringskönigin?",
+   "en": "You were on the Herring Queen?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Smutje. Koch. Ich war an Land in der Nacht, Zwiebeln kaufen. Zwiebeln! Hab überlebt wegen Zwiebeln.",
+   "en": "Ship's cook. I was ashore that night, buying onions. Onions! Survived because of onions."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was war in den Kisten am Strand?",
+   "en": "What was in the crates on the beach?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Hering. ... Na gut. Quarz. Kael-Quarz aus der Wüste. Kauft das Kollegium für Gold und verbietet es für alle anderen. Wir haben es billiger verkauft. Das mochten sie nicht.",
+   "en": "Herring. ... Oh, fine. Quartz. Kael quartz from the desert. The Collegium buys it for gold and bans it for everyone else. We sold it cheaper. They didn't like that."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Sie haben uns in der Bucht gestellt. Ein Kollegiumsschiff. Kein Wort, keine Warnung. Ein Bannsiegel, und die Heringskönigin war ein Stein.",
+   "en": "They cornered us in the bay. A Collegium ship. Not a word, no warning. One Binding Sigil, and the Herring Queen was a stone."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Jorgen hat sich an die Glocke geklammert. Die ganze Nacht. Am Morgen hat er losgelassen, und die Glocke ist gesunken. Weit weg. Bis ins Hafenbecken hat die Strömung sie getragen.",
+   "en": "Jorgen clung to the bell. All night long. In the morning he let go, and the bell sank. Far off. The current carried it all the way into the harbour basin."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Wenn er die Glocke wiederhätte ... vielleicht hört er dann auf. Ist nur so ein Gedanke von einem alten Koch.",
+   "en": "If he had the bell back ... maybe he'd stop. Just a thought from an old cook."
+  }
+ ]
+}

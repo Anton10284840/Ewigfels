@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M105_Lio_Fuchs.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Oh! Du! Gut. Sehr gut. Ich hab nämlich einen Pilz gefunden, der genauso aussieht wie der Pilz von vorhin.",
+   "en": "Oh! You! Good. Very good. Because I've found a mushroom that looks exactly like the mushroom from earlier."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Und noch einen. Und noch einen. Der Raunwald hat sehr viele identische Pilze.",
+   "en": "And another. And another. Whisperwood has a lot of identical mushrooms."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Lio, das ist derselbe Pilz.",
+   "en": "Lio, that's the same mushroom."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Nein. Unmöglich. Der hier hat ... na gut, das ist derselbe Pilz.",
+   "en": "No. Impossible. This one has ... fine, it's the same mushroom."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wie bist du hier gelandet?",
+   "en": "How did you end up here?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Da war ein Fuchs! So ein silberner, ganz flauschig. Er hat mich angeguckt, als würde er was wissen.",
+   "en": "There was a fox! A silver one, super fluffy. It looked at me like it knew something."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Er wusste was. Nämlich, wie man Leute verarscht.",
+   "en": "It did know something. Namely, how to make a fool of people."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Ich hab dich drei Mal vorbeilaufen sehen.",
+   "en": "I saw you walk past three times."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "DREI Mal? Und du hast nichts gesagt?",
+   "en": "THREE times? And you didn't say anything?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "... Okay, das hätt ich auch gemacht.",
+   "en": "... Okay, I'd have done the same."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Da! Da ist er wieder! Der kichert. Füchse können nicht kichern. Der kichert!",
+   "en": "There! There it is again! It's giggling. Foxes can't giggle. It's giggling!"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Weißt du was, Fuchs? Du hast gewonnen. Ich geh jetzt zurück. Mit Begleitung. Mit kluger Begleitung. Und du bekommst nie, nie wieder Pausenbrot von mir.",
+   "en": "You know what, fox? You win. I'm going back now. With company. Clever company. And you're never, ever getting my lunch again."
+  }
+ ]
+}

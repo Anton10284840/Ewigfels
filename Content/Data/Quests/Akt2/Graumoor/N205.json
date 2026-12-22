@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Die Moorkönigin",
-    "en": "The Moor Queen"
+    "en": "The Bog Queen"
   },
   "summary": {
     "de": "Etwas Riesiges schlägt gegen die Pfähle von Stelzenheim. Die Irrlichter am Königinnenteich sind so hell wie nie.",
-    "en": "Something huge is striking Stelzenheim's stilts. The wisps at the Queen's Pond are brighter than ever."
+    "en": "Something huge is striking Stiltstead's stilts. The wisps at the Queen's Pond are brighter than ever."
   },
   "dialogues": [
     "D_N205_Quendel"
@@ -25,7 +25,7 @@
       "id": "s1_angriff",
       "text": {
         "de": "Verteidige Stelzenheim.",
-        "en": "Defend Stelzenheim."
+        "en": "Defend Stiltstead."
       },
       "objectives": [
         {
@@ -36,7 +36,7 @@
           "marker": "Stelzenheim",
           "text": {
             "de": "Halte die Pfähle mit Ankerhalt, bis die Königin abtaucht",
-            "en": "Hold the stilts with Anchorhold until the queen dives"
+            "en": "Hold the stilts with Anchor Hold until the queen dives"
           }
         },
         {
@@ -100,7 +100,7 @@
       "id": "s3a_heilen",
       "text": {
         "de": "Die Königin ist krank, nicht böse. Halt die Irrlichter fern, während Quendel zeichnet.",
-        "en": "The queen is sick, not evil. Keep the wisps away while Quendel sings."
+        "en": "The queen is sick, not evil. Keep the wisps away while Quendel traces her sigil."
       },
       "objectives": [
         {
@@ -109,7 +109,7 @@
           "target": "Koenigin_Gesundsingen",
           "text": {
             "de": "Schütz Quendel, bis ihr Siegel fertig ist",
-            "en": "Protect Quendel until her song is done"
+            "en": "Protect Quendel until her sigil is done"
           }
         }
       ],
@@ -136,7 +136,7 @@
           "marker": "Koeniginnenteich",
           "text": {
             "de": "Vertreib die Moorkönigin",
-            "en": "Drive off the Moor Queen"
+            "en": "Drive off the Bog Queen"
           }
         }
       ],

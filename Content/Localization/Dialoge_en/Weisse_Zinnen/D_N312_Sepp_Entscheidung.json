@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N312_Sepp_Entscheidung.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Sepp Almer",
+   "en": "Sepp Almer"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Eine Ader? Aus dem Stein, den die Leute in Grau suchen? In meinem Keller?",
+   "en": "A vein? Of the stone the people in grey are after? In my cellar?"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Und die Wölfe? Stimmt. Seit drei Wochen kein einziger Wolf am Dorf. Ich dachte, die haben Ferien.",
+   "en": "And the wolves? True enough. Not one wolf near the village in three weeks. I thought they were on holiday."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Lassen Sie die Ader. Glimmkäse und keine Wölfe.",
+   "en": "Leave the vein. Glowing cheese and no wolves."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Glimmkäse. Das klingt gut. Das schreib ich auf das Schild. „Der einzige Käse, der zurückleuchtet.“",
+   "en": "Glowing cheese. Sounds good. I'll put that on the sign. “The only cheese that glows back.”"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Aber wenn die in Grau kommen, sag ich, das ist nur Schimmel.",
+   "en": "But if the ones in grey show up, I'll say it's just mould."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Verschließen Sie sie. Sonst kommt die Stille Hand.",
+   "en": "Seal it up. Otherwise the Silent Hand will come."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Hm. Du hast recht. Die Wölfe haben wir hundert Jahre ausgehalten. Die in Grau nicht mal eine Woche.",
+   "en": "Hm. You're right. We put up with the wolves for a hundred years. The ones in grey we wouldn't stand for a week."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Hier, nimm Gold. Und ein Stück vom letzten Glimmkäse. Für die Erinnerung.",
+   "en": "Here, take some gold. And a piece of the last glowing cheese. Something to remember us by."
+  }
+ ]
+}

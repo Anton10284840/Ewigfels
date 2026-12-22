@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Zinnadler-Rennen",
-    "en": "Pinnacle Eagle Race"
+    "en": "Spire Eagle Race"
   },
   "summary": {
     "de": "Falk Gratner hat noch nie verloren. Er sagt das jedem. Auf deiner Sturmschwinge könntest du das ändern.",
@@ -50,7 +50,7 @@
       "id": "s2_rennen",
       "text": {
         "de": "Das Rennen über die Zinnen.",
-        "en": "The race over the pinnacles."
+        "en": "The race over the spires."
       },
       "objectives": [
         {

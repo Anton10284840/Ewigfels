@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M207_Edda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nein.",
+   "en": "No."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sie wollen in die Glastiefen. Ich sehe es Ihnen an. Und Herrn Vandermeer auch.",
+   "en": "You want to go to Glassdeep. I can see it on your face. And on Mr Vandermeer's too."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Lios Schwester ist dort. Wir müssen zu ihr.",
+   "en": "Lio's sister is there. We have to get to her."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Mara Vandermeer hat gewählt, wo sie ist. Sie nicht. Noch nicht.",
+   "en": "Mara Vandermeer chose where she is. You haven't. Not yet."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Sie können uns nicht aufhalten.",
+   "en": "You can't stop us."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Doch. Ich kann. Ich habe es schon bei Leuten getan, die mächtiger waren als Sie.",
+   "en": "Oh, I can. I've done it to people far more powerful than you."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Es hat mir keine Freude gemacht.",
+   "en": "I took no pleasure in it."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Was wissen Sie, das wir nicht wissen?",
+   "en": "What do you know that we don't?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Viel. Und ich trage es seit fünfzehn Jahren, damit Sie es nicht tragen müssen.",
+   "en": "A great deal. And I've carried it for fifteen years so that you don't have to."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Der Bootssteg wird bewacht. Von Meister Grell. Persönlich.",
+   "en": "The jetty is guarded. By Master Grell. In person."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Gute Nacht.",
+   "en": "Good night."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N301_Pelle.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Pelle",
+   "en": "Pelle"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du da! Akademie! Kannst du fliegen? Nein? Klettern? Gut genug.",
+   "en": "You there! Academy! Can you fly? No? Climb? Good enough."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Gustav hat das Zunftsiegel geklaut. Das große, goldene. Ida Brack hat es fünf Minuten auf den Tisch gelegt. Fünf Minuten!",
+   "en": "Gustav nicked the guild seal. The big golden one. Ida Brack put it on the table for five minutes. Five minutes!"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wer ist Gustav?",
+   "en": "Who's Gustav?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Die Möwe. Die größte Möwe von Tiedmar. Sie hat mal einem Kapitän die Pfeife aus dem Mund geklaut. Beim Rauchen!",
+   "en": "The gull. The biggest gull in Tiedmar. She once nicked a captain's pipe right out of his mouth. While he was smoking!"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Warum holst du es nicht selbst?",
+   "en": "Why don't you get it yourself?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Weil Gustav mich kennt. Wenn sie mich sieht, fliegt sie extra hoch. Dich kennt sie noch nicht.",
+   "en": "Because Gustav knows me. When she sees me, she flies extra high on purpose. She doesn't know you yet."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Sie fliegt immer über die Dächer zum Kranberg. Da oben hat sie ihr Nest. Voller Zeug. Glänzendes Zeug.",
+   "en": "She always flies over the rooftops to Crane Hill. That's where her nest is. Full of stuff. Shiny stuff."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Und Ida hat gesagt, wer das Siegel findet, kriegt einen Finderlohn. Ich hab's zuerst gesehen. Nur so.",
+   "en": "And Ida said whoever finds the seal gets a reward. I saw it first. Just saying."
+  }
+ ]
+}

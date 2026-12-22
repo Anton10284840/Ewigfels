@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Heddas Zimtschnecken-Rezept ist verschwunden. Sie hat einen Verdacht: Ole aus Uferlicht, der Pfannkuchenkönig.",
-    "en": "Hedda's cinnamon bun recipe has vanished. She has a suspect: Ole from Uferlicht, the pancake king."
+    "en": "Hedda's cinnamon bun recipe has vanished. She has a suspect: Ole from Shorelight, the pancake king."
   },
   "dialogues": [
     "D_N123_Hedda",
@@ -61,7 +61,7 @@
       "id": "s2_ole",
       "text": {
         "de": "Fahr nach Uferlicht und stell Ole zur Rede. Höflich. Er wirft Pfannkuchen.",
-        "en": "Go to Uferlicht and confront Ole. Politely. He throws pancakes."
+        "en": "Go to Shorelight and confront Ole. Politely. He throws pancakes."
       },
       "objectives": [
         {

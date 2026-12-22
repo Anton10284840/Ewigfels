@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N313_Hanni.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hanni",
+   "en": "Hanni"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nicht anfassen. Den Arm. Der ist noch kalt. Wenn man ihn anfasst, tut's weh.",
+   "en": "Don't touch it. The arm. It's still cold. It hurts when you touch it."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich bin Hanni. Aus Frostwacht. Ich war im Eis. Ich hab mich rausgekämpft. Mit dem rechten Arm. Drei Tage.",
+   "en": "I'm Hanni. From Frostwatch. I was in the ice. I fought my way out. With my right arm. Three days."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was ist in Frostwacht passiert?",
+   "en": "What happened in Frostwatch?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Reifhild. Die Hirtin. Sie hat gesagt: Bleibt. Ganz freundlich. Und dann war alles Eis. Alle. Mama. Papa. Der Pfarrer.",
+   "en": "Reifhild. The shepherdess. She said: Stay. Really friendly. And then everything was ice. Everyone. Mum. Dad. The priest."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wie geht es dir?",
+   "en": "How are you doing?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Kalt. Und wütend. Wütend ist gut. Wütend hält warm.",
+   "en": "Cold. And angry. Angry is good. Angry keeps you warm."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Sie sind noch da drin. Sie leben. Sie gucken. Sie hören alles. Ich hab Mama gehört, als ich gegangen bin. Sie hat gesagt: Lauf.",
+   "en": "They're still in there. They're alive. They're watching. They hear everything. I heard Mum when I left. She said: Run."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Reifhild hat die Tür für mich offen gelassen. Sie hat gesagt, ich bin undankbar. Aber sie hat nicht abgeschlossen.",
+   "en": "Reifhild left the door open for me. She said I was ungrateful. But she didn't lock it."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ich hole sie da raus.",
+   "en": "I'll get them out of there."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Versprich nichts. Mach's einfach.",
+   "en": "Don't promise. Just do it."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Warum macht Reifhild das?",
+   "en": "Why is Reifhild doing this?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ihre Kinder sind in der Lawine gestorben. Alle drei. Da war ich noch klein. Seitdem hat sie Angst, wenn jemand weggeht.",
+   "en": "Her children died in the avalanche. All three. I was little back then. Ever since, she's scared whenever someone leaves."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M210_Edda_Steg.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Setzen Sie sich. Das Wasser ist ruhig heute. Selten.",
+   "en": "Sit down. The water is calm today. That's rare."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mara Vandermeer hat ein Wort zu Ihnen gesagt. Ein Ortsname.",
+   "en": "Mara Vandermeer said a word to you. The name of a place."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Brandheim. Was ist Brandheim?",
+   "en": "Brandheim. What is Brandheim?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ein Ort, an dem ich einmal zu spät kam.",
+   "en": "A place where I once arrived too late."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Sie wussten es die ganze Zeit.",
+   "en": "You knew all along."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ja.",
+   "en": "Yes."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Schweigen)",
+   "en": "(Silence)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Danke. Dass Sie nicht fragen. Das ist schwerer, als zu fragen.",
+   "en": "Thank you. For not asking. That's harder than asking."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Nächstes Jahr zeige ich es Ihnen. Brandheim. Ich gehe mit Ihnen hin.",
+   "en": "Next year I'll show it to you. Brandheim. I'll go there with you."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich verspreche es.",
+   "en": "I promise."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Dann dürfen Sie mich hassen.",
+   "en": "Then you may hate me."
+  }
+ ]
+}

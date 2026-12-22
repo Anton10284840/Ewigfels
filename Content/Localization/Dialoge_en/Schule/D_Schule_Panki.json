@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Panki.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Panki Holler",
+   "en": "Panki Holler"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Du! Genau dich hab ich gebraucht! Halt mal das hier. Nein, nicht da anfassen, das ist heiß. Und das auch. Eigentlich alles.",
+   "en": "You! You're exactly who I needed! Hold this. No, don't touch it there, that's hot. And that. Everything, really."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Noch was? Schnell, bevor's raucht.",
+   "en": "Anything else? Quick, before it starts smoking."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was baust du da?",
+   "en": "What are you building?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Eine Badewanne, die fliegt! Stell dir vor: Du badest, und gleichzeitig reist du. Warum hat das noch niemand erfunden?",
+   "en": "A flying bathtub! Imagine: you're having a bath and travelling at the same time. Why has nobody invented that yet?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Okay, es haben's schon vier Leute versucht. Aber die hatten keinen Leichtschein-Motor mit Glut-Nachbrenner.",
+   "en": "Okay, four people have tried it already. But they didn't have a Feather Shine engine with an Ember afterburner."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Funktioniert irgendwas davon?",
+   "en": "Does any of it actually work?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Alles funktioniert! Nur nicht immer in die Richtung, die ich will. Das ist ein Unterschied.",
+   "en": "It all works! Just not always in the direction I want. That's a difference."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Warum bist du in Aschenhain?",
+   "en": "Why are you in Ashgrove?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Weil mein Opa Köhler war. Und weil Aschenhain-Leute nicht aufhören, wenn was kaputtgeht. Bei mir geht ständig was kaputt. Also passt das perfekt.",
+   "en": "Because my grandpa was a charcoal burner. And because Ashgrove folk don't quit when something breaks. With me something's always breaking. So it's a perfect fit."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Ich muss los.",
+   "en": "I have to go."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Komm zum Testflug! Freitag, über dem See! Bring ein Handtuch mit. Nicht wegen der Badewanne. Wegen dem See.",
+   "en": "Come to the test flight! Friday, over the lake! Bring a towel. Not because of the bathtub. Because of the lake."
+  }
+ ]
+}

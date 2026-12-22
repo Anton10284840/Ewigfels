@@ -15,14 +15,14 @@
   },
   "summary": {
     "de": "Dem Küchenkreis zittern die Finger, und ohne Runen fällt das Abendessen vom Himmel. Jemand muss das Tischzauber vorzeichnen. Schön groß.",
-    "en": "The kitchen choir is hoarse, and without singing dinner falls out of the sky. Someone has to start the Table Song. Loudly."
+    "en": "The kitchen circle's fingers are trembling, and without runes dinner falls out of the sky. Someone has to trace the Table Charm. Nice and big."
   },
   "stages": [
     {
       "id": "s1_heiser",
       "text": {
         "de": "Hilf Mutter Gundel: Honigtee für den Küchenkreis und dann selbst zeichnen.",
-        "en": "Help Mother Gundel: honey for the choir, then sing yourself."
+        "en": "Help Mother Gundel: honey tea for the kitchen circle, then trace it yourself."
       },
       "objectives": [
         {
@@ -42,7 +42,7 @@
           "marker": "Grosse_Halle",
           "text": {
             "de": "Zeichne das Tischzauber vor der ganzen Halle (Rhythmus)",
-            "en": "Lead the Table Song in front of the whole hall (rhythm)"
+            "en": "Trace the Table Charm in front of the whole hall (rhythm)"
           }
         }
       ],

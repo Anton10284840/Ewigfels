@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Deine Laterne steigt sanft auf und schwebt über den See."
+    "de": "Deine Laterne steigt sanft auf und schwebt über den See.", "en": "Your lantern rises gently and floats out over the lake."
    },
    "learn": {
     "how": "fest",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Papierboot leuchtet und fährt allein über das Wasser."
+    "de": "Ein Papierboot leuchtet und fährt allein über das Wasser.", "en": "A paper boat glows and sails across the water on its own."
    },
    "learn": {
     "how": "fest",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Funke steigt hoch und zerplatzt in deiner Turmfarbe."
+    "de": "Ein Funke steigt hoch und zerplatzt in deiner Turmfarbe.", "en": "A spark shoots up and bursts in your tower's colour."
    },
    "learn": {
     "how": "fest",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Kleines Feuerwerk in Blumenform."
+    "de": "Kleines Feuerwerk in Blumenform.", "en": "A small firework shaped like a flower."
    },
    "learn": {
     "how": "fest",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Kürbis bekommt ein leuchtendes Gesicht, das dir nachschaut."
+    "de": "Ein Kürbis bekommt ein leuchtendes Gesicht, das dir nachschaut.", "en": "A pumpkin gets a glowing face that watches you go."
    },
    "learn": {
     "how": "fest",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Schneebälle formen sich von selbst und stapeln sich."
+    "de": "Schneebälle formen sich von selbst und stapeln sich.", "en": "Snowballs shape themselves and stack up."
    },
    "learn": {
     "how": "fest",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Aus einem Eisblock wird eine Figur (Wettbewerb an der Firnnacht)."
+    "de": "Aus einem Eisblock wird eine Figur (Wettbewerb an der Firnnacht).", "en": "A block of ice becomes a figure (contest on Rimenight)."
    },
    "learn": {
     "how": "fest",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Dein Schneeengel leuchtet die ganze Nacht."
+    "de": "Dein Schneeengel leuchtet die ganze Nacht.", "en": "Your snow angel glows all night long."
    },
    "learn": {
     "how": "fest",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Baum funkelt mit Eiskristallen."
+    "de": "Ein Baum funkelt mit Eiskristallen.", "en": "A tree sparkles with ice crystals."
    },
    "learn": {
     "how": "fest",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Blüten regnen über einen Platz."
+    "de": "Blüten regnen über einen Platz.", "en": "Blossoms rain down over a square."
    },
    "learn": {
     "how": "fest",
@@ -217,7 +217,7 @@
    "heft": "fest",
    "name": {
     "de": "Kranzflechten",
-    "en": "Wreath Weave"
+    "en": "Wreath Braid"
    },
    "grundton": "Wachs",
    "wirkart": "kreisen",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Blumen flechten sich zu einem Kranz."
+    "de": "Blumen flechten sich zu einem Kranz.", "en": "Flowers braid themselves into a wreath."
    },
    "learn": {
     "how": "fest",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Hunderte Schmetterlinge steigen auf."
+    "de": "Hunderte Schmetterlinge steigen auf.", "en": "Hundreds of butterflies take flight."
    },
    "learn": {
     "how": "fest",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Bänder flechten sich von selbst um den Festbaum."
+    "de": "Bänder flechten sich von selbst um den Festbaum.", "en": "Ribbons wind themselves around the festival tree."
    },
    "learn": {
     "how": "fest",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Silberne Tropfen fallen in der Doppelnacht."
+    "de": "Silberne Tropfen fallen in der Doppelnacht.", "en": "Silver drops fall on the Double Night."
    },
    "learn": {
     "how": "fest",
@@ -301,7 +301,7 @@
    "heft": "fest",
    "name": {
     "de": "Jahresgefüge",
-    "en": "Year Chord"
+    "en": "Year Weave"
    },
    "grundton": "Hall",
    "wirkart": "singen",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Alle Schüler eines Turms zeichnen gemeinsam, die Turmglocke antwortet."
+    "de": "Alle Schüler eines Turms zeichnen gemeinsam, die Turmglocke antwortet.", "en": "All the students of a tower draw together, and the tower bell answers."
    },
    "learn": {
     "how": "fest",
@@ -330,7 +330,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Der Pfannkuchen fliegt bis aufs Dach (Wettbewerb in Uferlicht)."
+    "de": "Der Pfannkuchen fliegt bis aufs Dach (Wettbewerb in Uferlicht).", "en": "The pancake flies all the way onto the roof (contest in Shorelight)."
    },
    "learn": {
     "how": "meister",
@@ -343,7 +343,7 @@
    "heft": "fest",
    "name": {
     "de": "Mottenreigen",
-    "en": "Moth Round"
+    "en": "Moth Dance"
    },
    "grundton": "Hall",
    "wirkart": "tanzen",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Glimmermotten tanzen in deinem Takt (Pilzhausen)."
+    "de": "Glimmermotten tanzen in deinem Takt (Pilzhausen).", "en": "Glimmer moths dance to your rhythm (Shroomstead)."
    },
    "learn": {
     "how": "meister",
@@ -364,7 +364,7 @@
    "heft": "fest",
    "name": {
     "de": "Froschdirigat",
-    "en": "Frog Conducting"
+    "en": "Frog Conductor"
    },
    "grundton": "Wachs",
    "wirkart": "spielen",
@@ -372,7 +372,7 @@
    "unlock": 2,
    "cost": 5,
    "description": {
-    "de": "Du dirigierst den Frösche-Chor von Stelzenheim."
+    "de": "Du dirigierst den Frösche-Chor von Stelzenheim.", "en": "You conduct the frog choir of Stiltstead."
    },
    "learn": {
     "how": "meister",
@@ -393,7 +393,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Stampfen im Takt: die ganze Kneipe stampft mit."
+    "de": "Stampfen im Takt: die ganze Kneipe stampft mit.", "en": "Stomp to the beat: the whole tavern stomps along."
    },
    "learn": {
     "how": "meister",
@@ -414,7 +414,7 @@
    "unlock": 3,
    "cost": 2,
    "description": {
-    "de": "Ein Wirbel aus bunten Gewürzen beim Tanz in Sela."
+    "de": "Ein Wirbel aus bunten Gewürzen beim Tanz in Sela.", "en": "A swirl of colourful spices during the dance in Sela."
    },
    "learn": {
     "how": "meister",

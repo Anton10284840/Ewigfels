@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N106_Tammo.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Tammo",
+   "en": "Tammo"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Hey! Du bist zurück. Nach dem Winter dachten alle, die Akademie macht zu.",
+   "en": "Hey! You're back. After the winter everyone thought the Academy was closing."
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Wir haben ein Problem. Eine Robbe. Eine große, grau mit weißen Flecken. Sie zerreißt jede Nacht die Netze in der Nordbucht.",
+   "en": "We've got a problem. A seal. A big one, grey with white spots. Every night she rips up the nets in North Bay."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Robben im Ilsensee? Ich dachte, die gibt's nur am Meer.",
+   "en": "Seals in Lake Ilsen? I thought they only lived by the sea."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Gischtrobben schwimmen den Fluss hoch, wenn der Winter hart ist. Ist ewig nicht passiert.",
+   "en": "Spray seals swim up the river when the winter's hard. Hasn't happened in ages."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was wollen die Fischer machen?",
+   "en": "What are the fishermen going to do?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Bodo will sie mit Lärmkesseln vertreiben. Oder schlimmer. Er brüllt das jedem ins Gesicht.",
+   "en": "Bodo wants to scare her off with noise kettles. Or worse. He bellows it in everyone's face."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Aber das ist komisch. Sie frisst die Fische nicht. Sie reißt nur die Netze auf. Immer dieselben.",
+   "en": "But it's weird. She doesn't eat the fish. She just tears the nets open. Always the same ones."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich glaub, sie sucht was. Schau sie dir an. Nachts, an der Nordbucht. Leise, sonst haut sie ab.",
+   "en": "I think she's looking for something. Go and have a look at her. At night, in North Bay. Quietly, or she'll bolt."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M101_Lio.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du bist das neue Gesicht fürs Nebelboot, oder? Ich hab mit dem Fährmann gewettet, dass du umkippst, sobald du die Klippe siehst.",
+   "en": "You're the new face for the mist boat, right? I bet the ferryman you'd keel over the moment you saw the cliff."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Fast. Das ist ja riesig.",
+   "en": "Almost. It's enormous."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Warte, bis du die Treppe hochmusst. Dreihundertzwölf Stufen. Ich hab sie gezählt. Zweimal.",
+   "en": "Wait till you have to climb the stairs. Three hundred and twelve steps. I counted. Twice."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ich kippe nicht so schnell um.",
+   "en": "I don't keel over that easily."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Hm. Mutig. Oder hallköpfig. Wir finden's raus.",
+   "en": "Hm. Brave. Or rune-addled. We'll find out."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "(Schweigen und nicken)",
+   "en": "(Stay silent and nod)"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Auch gut. Ich red für zwei, das sagt jedenfalls meine Schwester.",
+   "en": "That works too. I talk enough for two, or so my sister says."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "... sagte sie. Egal.",
+   "en": "... said. Whatever."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ich bin Lio. Komm, bevor die Glocke schlägt, sonst steht die Rektorin wieder mit diesem Blick da.",
+   "en": "I'm Lio. Come on, before the bell strikes, or the headmistress will be standing there with that look again."
+  }
+ ]
+}

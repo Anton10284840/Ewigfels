@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M208_Aurelia.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ihr seid laut. Zwei Leute, ein Boot, und ihr klingt wie eine Blaskapelle.",
+   "en": "You're loud. Two people, one boat, and you sound like a brass band."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Was machst DU hier?",
+   "en": "What are YOU doing here?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Neugier. Ich will sehen, wo ihr hingeht. Ich hab ein Recht darauf, wenn ihr mich danach wieder für etwas verantwortlich macht.",
+   "en": "Curiosity. I want to see where you're going. I've got a right to, if you're going to blame me for something afterwards."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Komm mit.",
+   "en": "Come with us."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ich hatte nicht vor zu fragen. Rutsch rüber.",
+   "en": "I wasn't planning to ask. Budge up."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Das ist gefährlich, Aurelia.",
+   "en": "This is dangerous, Aurelia."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Ich weiß. Deshalb komm ich mit. Ich bin besser im Duell als ihr beide zusammen.",
+   "en": "I know. That's why I'm coming. I'm better at duelling than the two of you put together."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das war keine Angeberei. Das war eine Feststellung.",
+   "en": "That wasn't bragging. That was a statement of fact."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Super. Jetzt sind wir eine Blaskapelle mit Lichtlose.",
+   "en": "Great. Now we're a brass band with a Lightless."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich bin keine Lichtlose. Sag das nie wieder.",
+   "en": "I am not a Lightless. Never say that again."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "(Am Fenster des Silberquell-Turms bewegt sich ein Vorhang. Dann ist er wieder still.)",
+   "en": "(At the window of Silverspring Tower, a curtain moves. Then it is still again.)"
+  }
+ ]
+}

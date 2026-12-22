@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N204_Quendel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mutter Quendel",
+   "en": "Mother Quendel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Du warst in Moorwinkel. Ich rieche die Fäden an dir.",
+   "en": "You've been to Mirenook. I can smell the threads on you."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Agathe. Ja. Ich weiß, wer sie ist.",
+   "en": "Agathe. Yes. I know who she is."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Sie war Ihre beste Freundin.",
+   "en": "She was your best friend."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Woher ... ach. Die Zeichnung. Die hab ich mit neun gemalt. Zwei Mädchen Hand in Hand. Ich hab sie nie weggeworfen.",
+   "en": "How ... ah. The drawing. I drew that when I was nine. Two girls hand in hand. I never threw it away."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Sie haben sie verstoßen.",
+   "en": "You cast her out."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich hab als Letzte Ja gesagt. Ich hab gedacht, wenn ich Nein sage, verstoßen sie uns beide.",
+   "en": "I was the last to say yes. I thought if I said no, they'd cast us both out."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Feige. So heißt das. Ich bin alt genug, das Wort zu sagen.",
+   "en": "Cowardly. That's the word for it. I'm old enough to say it."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Gehen Sie zu ihr. Sagen Sie es ihr selbst.",
+   "en": "Go to her. Tell her yourself."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Die Hüter hören auf dich. Seit Altwacht, seit der Ader. Wenn du sagst, sie gehört zurück, dann gehört sie zurück.",
+   "en": "The Wardens listen to you. Since Oldwatch, since the vein. If you say she belongs back, then she belongs back."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Gut. Gut. Fünfzig Jahre zu spät. Aber Moor ist geduldig.",
+   "en": "Good. Good. Fifty years too late. But the moor is patient."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Ich gehe allein.",
+   "en": "I'll go alone."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Dann geh. Und sei nicht grausam zu ihr. Das war ich schon.",
+   "en": "Then go. And don't be cruel to her. I've done that already."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Die Hüter würden sie nicht zurücknehmen. Nicht auf mein Wort. Und auf deins noch nicht. Sie kennen dich zu wenig.",
+   "en": "The Wardens wouldn't take her back. Not on my word. And not yet on yours. They hardly know you."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Hilf ihnen. Dann hören sie dir zu. Oder geh allein. Aber sei nicht grausam zu ihr.",
+   "en": "Help them. Then they'll listen to you. Or go alone. But don't be cruel to her."
+  }
+ ]
+}

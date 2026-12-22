@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Glastiefen",
-    "en": "The Glass Depths"
+    "en": "Glassdeep"
   },
   "summary": {
     "de": "Heimlich los, über den unbewachten Steg. In den Glastiefen bricht die Stille Hand Kael-Quarz. Und Mara ist dort.",
-    "en": "Off in secret, over the unguarded jetty. In the Glass Depths the Silent Hand is breaking Kael quartz. And Mara is there."
+    "en": "Off in secret, over the unguarded jetty. In Glassdeep the Silent Hand is breaking Kael quartz. And Mara is there."
   },
   "dialogues": [
     "D_M208_Lio",
@@ -124,7 +124,7 @@
           "count": 3,
           "text": {
             "de": "Bau Lichtbrücken aus gespiegelten Runen",
-            "en": "Build light bridges from mirrored tones"
+            "en": "Build light bridges from mirrored runes"
           }
         }
       ],
@@ -171,7 +171,7 @@
       "id": "s5_mine",
       "text": {
         "de": "Bergleute aus Hohlstollen brechen Quarz unter Pulsstein-Zwang. Befrei sie, ohne sie zu verletzen.",
-        "en": "Miners from Hohlstollen are breaking quartz under beat-stone control. Free them without hurting them."
+        "en": "Miners from Hollow Tunnel are breaking quartz under pulse-stone control. Free them without hurting them."
       },
       "objectives": [
         {
@@ -181,7 +181,7 @@
           "count": 5,
           "text": {
             "de": "Zerschlag die Pulssteine der Bergleute",
-            "en": "Shatter the miners' beat stones"
+            "en": "Shatter the miners' pulse stones"
           }
         },
         {

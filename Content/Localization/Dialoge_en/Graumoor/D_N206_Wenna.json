@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N206_Wenna.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Wenna Bult",
+   "en": "Wenna Bult"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Halt still. Nein, schau mich an. So. Gleich fertig.",
+   "en": "Hold still. No, look at me. Like that. Nearly done."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Siehst du? Das bist du. Die Nase hab ich etwas netter gemacht. Bitte.",
+   "en": "See? That's you. I made the nose a bit nicer. You're welcome."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Danke ... glaube ich.",
+   "en": "Thanks ... I think."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Gern. Die Nase war kostenlos.",
+   "en": "My pleasure. The nose was free."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was ist heute Abend los?",
+   "en": "What's happening tonight?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Nebelnacht! Alle Laternen aus, der Nebel kommt rein, und man findet seine Leute nur über ihr Lied.",
+   "en": "Mist Night! All the lanterns out, the mist rolls in, and you can only find your people by their song."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Jeder hat ein Lied, weißt du. Das, was man summt, wenn man nicht nachdenkt. Deine Freunde auch. Hör hin, dann findest du sie.",
+   "en": "Everyone has a song, you know. The one you hum when you're not thinking. Your friends too. Listen, and you'll find them."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Und wenn du jemanden hörst, den du nicht kennst: geh hin. In der Nebelnacht ist jeder eingeladen.",
+   "en": "And if you hear someone you don't know: go to them. On Mist Night everyone's invited."
+  }
+ ]
+}

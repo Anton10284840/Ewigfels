@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N202_Seline.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Seline",
+   "en": "Seline"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Akademie. Gut, dass du da bist. Ich sag das nicht oft.",
+   "en": "Academy. Good that you're here. I don't say that often."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Am Birkenhain fehlen Mooslinge. Zwölf in einer Woche. Und drei Stelzreiher. Stelzreiher lassen sich nicht fangen. Außer man weiß, wie.",
+   "en": "Mosslings are going missing at Birch Grove. Twelve in a week. And three stilt herons. Stilt herons can't be caught. Unless you know how."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wilderer?",
+   "en": "Poachers?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Wilderer. Aber keine gewöhnlichen. Die lassen das Fell liegen und nehmen das Tier. Lebend.",
+   "en": "Poachers. But not the usual kind. They leave the pelt and take the animal. Alive."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was wollen sie mit lebenden Tieren?",
+   "en": "What do they want with live animals?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Das frag ich mich auch. Und die Antwort wird mir nicht gefallen.",
+   "en": "I'm asking myself the same. And I won't like the answer."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich hab Käfigspuren gefunden. Tief, schwer. Mit Eisen beschlagen. Folg ihnen. Ich komm mit.",
+   "en": "I found cage tracks. Deep, heavy. Iron-shod. Follow them. I'm coming with you."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Und wenn Hunde dabei sind: nicht töten. Schlummerlicht. Die Hunde können nichts dafür.",
+   "en": "And if there are dogs: don't kill them. Slumberlight. The dogs aren't to blame."
+  }
+ ]
+}

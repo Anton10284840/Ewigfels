@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M208_Lio.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Der Steg war leer. Grell war nicht da. Grell ist IMMER da. Grell schläft im Stehen am Steg, das weiß jeder.",
+   "en": "The jetty was empty. Grell wasn't there. Grell is ALWAYS there. Grell sleeps standing up at the jetty, everyone knows that."
+  },
+  {
+   "line": 6,
+   "kind": "choice",
+   "de": "Vielleicht wollte Grell, dass wir gehen.",
+   "en": "Maybe Grell wanted us to go."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Grell? Uns helfen? ... Ja. Das wär typisch. Uns anschreien und dann die Tür aufmachen.",
+   "en": "Grell? Helping us? ... Yeah. That'd be just like him. Yell at us and then open the door."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Glück gehabt.",
+   "en": "Lucky us."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Glück. Ja. Ich hab noch nie Glück gehabt. Vielleicht fängt es heute an.",
+   "en": "Luck. Yeah. I've never had any luck. Maybe it starts today."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Wenn wir sie finden. Was sag ich zu ihr? Ich hab mir hundert Sätze überlegt. Alle blöd.",
+   "en": "When we find her. What do I say to her? I've thought up a hundred lines. All stupid."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Sag ihr das Lied. Die drei Töne.",
+   "en": "Tell her the song. The three notes."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das Lied. Ja. Das versteht sie. Wörter versteht sie nicht mehr, glaub ich. Aber das Lied.",
+   "en": "The song. Yeah. She'll understand that. I don't think she understands words any more. But the song."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Sag einfach ihren Namen.",
+   "en": "Just say her name."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Mara. Einfach Mara. Okay. Das krieg ich hin. Wahrscheinlich.",
+   "en": "Mara. Just Mara. Okay. I can do that. Probably."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Und jetzt rudere schneller. Ich will nicht, dass Edda aufwacht und merkt, dass zwei Betten leer sind. Und ein Boot fehlt. Und meine Mundharmonika. Die nehm ich mit.",
+   "en": "And now row faster. I don't want Edda waking up and noticing two beds are empty. And a boat's missing. And my harmonica. I'm taking that with me."
+  }
+ ]
+}

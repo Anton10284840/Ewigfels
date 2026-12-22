@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_Dorf_Lotte.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lotte Krabbe",
+   "en": "Lotte Krabbe"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Na, Schatz von der Akademie! Hungrig? Müde? Pleite? Ich hab für alles was.",
+   "en": "Well, if it isn't my darling from the Academy! Hungry? Tired? Broke? I've got something for all of it."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Was darf's sein?",
+   "en": "What'll it be?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was gibt's Neues?",
+   "en": "What's new?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "In Stillwasser haben sie gestern bis drei Uhr nachts gebrüllt. Lautfest nennen sie das. Agnes hat gewonnen. Mit Abstand.",
+   "en": "Over in Stillwater they were bellowing till three in the morning yesterday. Loudfest, they call it. Agnes won. By a mile."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Das Ilsenlicht war das schönste seit Jahren. Und irgendwer von euch hat ein ganzes Boot zum Leuchten gebracht. Ganz Uferlicht redet davon.",
+   "en": "The Ilsenlight was the loveliest in years. And one of you lot got a whole boat glowing. All of Shorelight's talking about it."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Bodo hat einer Möwe den Krieg erklärt. Die Möwe gewinnt. Und im Südschilf schwimmen wieder Boote allein. Das passiert vorm Ilsenlicht immer.",
+   "en": "Bodo has declared war on a seagull. The seagull's winning. And down in the South Reeds, boats are drifting off on their own again. Always happens before the Ilsenlight."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ein Zimmer für die Nacht.",
+   "en": "A room for the night."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Oben links, das mit dem Seeblick. Das Bett quietscht in Dur. Gut für die Träume.",
+   "en": "Upstairs on the left, the one with the lake view. The bed squeaks in a major key. Good for dreaming."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Spielen wir Würfel?",
+   "en": "Fancy a game of dice?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Immer. Aber ich warne dich: Ich verlier nur, wenn ich will. Und ich will nie.",
+   "en": "Always. But I'm warning you: I only lose when I want to. And I never want to."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Bereust du's? Dass wir ihn losgelassen haben?",
+   "en": "Any regrets? That we let him go?"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Den Wels? Nee. Manchmal brummt er abends unterm Steg. Ich glaub, er sagt danke. Oder er hat Hunger.",
+   "en": "The catfish? Nah. Some evenings he hums under the jetty. I reckon he's saying thanks. Or he's peckish."
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "Tschüss, Lotte.",
+   "en": "Bye, Lotte."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Komm bald wieder. Und bring Hunger mit!",
+   "en": "Come back soon. And bring your appetite!"
+  }
+ ]
+}

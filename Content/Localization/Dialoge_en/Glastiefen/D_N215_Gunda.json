@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N215_Gunda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Bergfrau Gunda Schacht",
+   "en": "Minewoman Gunda Schacht"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Läuten.",
+   "en": "Ring."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "(Die Glocke am Tor läuten)",
+   "en": "(Ring the bell at the gate)"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Gut. Wer läutet, kommt wieder raus. So ist das hier.",
+   "en": "Good. Whoever rings comes back out. That's how it is here."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Warum?",
+   "en": "Why?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Damit der Berg weiß, dass du da bist. Er zählt mit.",
+   "en": "So the mountain knows you're there. It keeps count."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Hörst du das? Das Beben.",
+   "en": "Do you hear that? The tremor."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das ist der Wal. Vierzig Jahre hör ich ihn singen. So hat er nie geklungen. Das ist kein Lied. Das ist Schmerz.",
+   "en": "That's the whale. Forty years I've heard him sing. He's never sounded like this. That's no song. That's pain."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Was ist mit ihm?",
+   "en": "What's wrong with him?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Seit die Leute in Schwarz unten graben, schreit er. Ich glaub, sie haben ihm was getan.",
+   "en": "Ever since the people in black started digging down there, he's been screaming. I think they did something to him."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich sehe nach ihm.",
+   "en": "I'll check on him."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Dann spring über die Inseln. Nicht ins Wasser fallen. Das Wasser ist kalt genug, um zu vergessen, wie man schwimmt.",
+   "en": "Then jump across the islands. Don't fall in the water. It's cold enough to make you forget how to swim."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Und tu ihm nicht weh, wenn's geht. Er hat diese Höhle geleuchtet, bevor es uns gab.",
+   "en": "And don't hurt him, if you can help it. He lit this cave before any of us existed."
+  }
+ ]
+}

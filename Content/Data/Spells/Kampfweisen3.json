@@ -7,7 +7,7 @@
       "catalog_id": "K05",
       "name": {
         "de": "Prellschlag",
-        "en": "Ricochet Note"
+        "en": "Ricochet Strike"
       },
       "incantation": "Resililux",
       "school": "Schlag",
@@ -58,7 +58,7 @@
       },
       "description": {
         "de": "Lichtball, der bis zu dreimal von Wänden abprallt. Jeder Abprall macht ihn 20 % stärker.",
-        "en": "Sound orb bounces up to three times off walls. Each bounce makes it 20% stronger."
+        "en": "A ball of light that bounces off walls up to three times. Each bounce makes it 20% stronger."
       }
     },
     {
@@ -67,7 +67,7 @@
       "catalog_id": "K07",
       "name": {
         "de": "Lichtpfeil",
-        "en": "Arrow Note"
+        "en": "Light Arrow"
       },
       "incantation": "Sagittalux",
       "school": "Schlag",
@@ -119,7 +119,7 @@
       },
       "description": {
         "de": "Gespannter Fernschuss, sehr schnell und präzise, durchschlägt ein Ziel und betäubt 1 s.",
-        "en": "Tense long-range shot, very fast and precise, pierces a target and stuns for 1s."
+        "en": "A drawn long-range shot, very fast and precise; pierces one target and stuns for 1 s."
       }
     },
     {
@@ -128,7 +128,7 @@
       "catalog_id": "K08",
       "name": {
         "de": "Trommelfeuer",
-        "en": "Drumfire"
+        "en": "Barrage"
       },
       "incantation": "Crebrilux",
       "school": "Schlag",
@@ -181,8 +181,8 @@
         "gesture": "twitch"
       },
       "description": {
-        "de": "Salve aus acht kleinen Trommelschlägen, gut gegen Schwärme.",
-        "en": "Burst of eight small drum strikes, good against swarms."
+        "de": "Salve aus acht kleinen Lichtschlägen, gut gegen Schwärme.",
+        "en": "A volley of eight small bolts of light, good against swarms."
       }
     },
     {
@@ -191,7 +191,7 @@
       "catalog_id": "K09",
       "name": {
         "de": "Stoßkette",
-        "en": "Strike Cadence"
+        "en": "Strike Chain"
       },
       "incantation": "Catenictus",
       "school": "Schlag",
@@ -247,7 +247,7 @@
       },
       "description": {
         "de": "Drei Handstöße im Takt, jeder mit eigenem Schein. Der dritte schleudert weg und gibt Atem zurück.",
-        "en": "Three rhythmic hand thrusts, each with its own tone. The third throws foes away and returns Breath."
+        "en": "Three palm strikes in rhythm, each with its own glow. The third hurls the foe away and gives back Breath."
       }
     },
     {
@@ -255,7 +255,7 @@
       "catalog_id": "K14",
       "name": {
         "de": "Spiegelschein",
-        "en": "Mirror Tone"
+        "en": "Mirror Shine"
       },
       "incantation": "Speculalux",
       "school": "Schutz",
@@ -296,7 +296,7 @@
       },
       "description": {
         "de": "Deine Hand wird zum Spiegel: 2 s lang prallen alle feindlichen Geschosse zu ihrem Absender zurück.",
-        "en": "Your hand becomes a mirror: all enemy projectiles bounce back to their caster for 2s."
+        "en": "Your hand becomes a mirror: for 2 s, all enemy projectiles bounce back to whoever cast them."
       }
     },
     {
@@ -305,7 +305,7 @@
       "catalog_id": "K20",
       "name": {
         "de": "Gegenzeichen",
-        "en": "Counter Tone"
+        "en": "Countersign"
       },
       "incantation": "Contrasignum",
       "school": "Schutz",
@@ -355,7 +355,7 @@
       },
       "description": {
         "de": "Scharfer Gegenton: unterbricht ein gegnerisches Siegel im Aufbau. Wer unterbrochen wird, ist 2 s betäubt.",
-        "en": "Sharp counter-tone: interrupts an enemy spell cast. The interrupted foe is stunned for 2s."
+        "en": "A sharp counter-mark: interrupts an enemy sigil as it's being drawn. Whoever is interrupted is stunned for 2 s."
       }
     },
     {
@@ -406,7 +406,7 @@
       },
       "description": {
         "de": "Lautlose Blase von 4 m: alles außer dir bewegt sich 3 s in Zeitlupe.",
-        "en": "Silent 4m bubble: everything but you moves in slow motion for 3s."
+        "en": "A soundless 4 m bubble: everything except you moves in slow motion for 3 s."
       }
     },
     {
@@ -455,7 +455,7 @@
       },
       "description": {
         "de": "Eisbahn unter deinen Füßen: 3 s schnelles Gleiten.",
-        "en": "Ice path beneath your feet: glide quickly for 3s."
+        "en": "An ice track beneath your feet: 3 s of fast gliding."
       }
     },
     {
@@ -515,7 +515,7 @@
       },
       "description": {
         "de": "Glutregen auf eine Fläche am Zielpunkt, zündet alles an, was darin steht.",
-        "en": "Ember rain on target-point area, ignites everything within."
+        "en": "A rain of embers on an area at the target point, setting fire to everything in it."
       }
     },
     {
@@ -524,7 +524,7 @@
       "catalog_id": "K33",
       "name": {
         "de": "Erdweise",
-        "en": "Earth Air"
+        "en": "Earth Sigil"
       },
       "incantation": "Terrasurgo",
       "school": "Elementar",
@@ -575,7 +575,7 @@
       },
       "description": {
         "de": "Felsdorn schießt am Zielpunkt aus dem Boden und schleudert Gegner hoch.",
-        "en": "Rock spurts from ground at target-point, launching foes upward."
+        "en": "A rock spike shoots out of the ground at the target point and flings foes into the air."
       }
     }
   ]
