@@ -85,7 +85,7 @@ desktop.ini
 ~$*
 *.tmp
 
-# --- Lokale KI: Protokolle (Scripts/Tools/Lokal-Plan-Abarbeiten.cmd) ---
+# --- Lokale KI: Protokolle (Scripts/Tools/Lokal-Plan-Live.cmd) ---
 .lokal/
 
 # --- Graphify: erzeugter Wissensgraph (lokal neu bauen) ---

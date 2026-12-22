@@ -380,6 +380,8 @@ bool EwigfelsLook::ParseCatalogJson(const FString& JsonText, const FString& Sour
 			Option.Slot = LookReadFName(Obj, TEXT("slot"));
 			Option.Kind = LookReadFName(Obj, TEXT("kind"));
 			Option.Morph = LookReadFName(Obj, TEXT("morph"));
+			Obj->TryGetNumberField(TEXT("width"), Option.Width);
+			Obj->TryGetNumberField(TEXT("hair_cut"), Option.HairCut);
 			Option.DisplayName = LookReadName(Obj);
 			FString Asset;
 			if (Obj->TryGetStringField(TEXT("asset"), Asset) && !Asset.IsEmpty())

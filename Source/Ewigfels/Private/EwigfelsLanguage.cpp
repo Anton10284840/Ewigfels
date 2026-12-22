@@ -98,8 +98,13 @@ void EwigfelsLanguage::ApplyStartup()
 	}
 	FString Saved;
 	const bool bHasChoice = GConfig->GetString(TEXT("Internationalization"), TEXT("Culture"), Saved, GGameUserSettingsIni) && !Saved.IsEmpty();
-	const FString System = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName();
-	if (!bHasChoice && !System.Equals(TEXT("de"), ESearchCase::IgnoreCase) && !System.Equals(TEXT("en"), ESearchCase::IgnoreCase))
+	// Sprache des Betriebssystems, nicht die aktuelle: ohne fertige de-Übersetzungsdatei fiele die Engine sonst auf Englisch
+	const FString System = FInternationalization::Get().GetDefaultLanguage()->GetTwoLetterISOLanguageName();
+	if (!bHasChoice && System.Equals(TEXT("de"), ESearchCase::IgnoreCase))
+	{
+		Set(TEXT("de"), false);
+	}
+	else if (!bHasChoice && !System.Equals(TEXT("de"), ESearchCase::IgnoreCase) && !System.Equals(TEXT("en"), ESearchCase::IgnoreCase))
 	{
 		// Französisch, Spanisch … → Englisch statt Deutsch (nicht speichern, Spieler wählt selbst)
 		Set(TEXT("en"), false);

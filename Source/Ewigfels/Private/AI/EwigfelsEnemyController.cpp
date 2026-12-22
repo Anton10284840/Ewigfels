@@ -84,7 +84,7 @@ void AEwigfelsEnemyController::UpdateTarget()
 	AActor* Current = Target.Get();
 	const UEwigfelsCombatComponent* CurrentCombat = UEwigfelsCombatComponent::Find(Current);
 	float CurrentDist = FLT_MAX;
-	if (Current && CurrentCombat && !CurrentCombat->IsDead())
+	if (Current && CurrentCombat && !CurrentCombat->IsDead() && !CurrentCombat->IsSafe())
 	{
 		CurrentDist = FVector::Dist(Loc, Current->GetActorLocation());
 		if (CurrentDist > Radius * 1.4f)
