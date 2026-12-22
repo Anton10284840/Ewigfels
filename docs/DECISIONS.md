@@ -2,6 +2,7 @@
 
 Format: **Datum – Thema:** Entscheidung (Grund). Ausführlich steht es meist in GDD/PROGRESS.
 
+- **03.12.2026 – Sprachen:** Spiel komplett Deutsch + Englisch, ein Sprachschalter (UE-Kultur) für UI, SUDS und JSON; Zauberworte gleich; sprechende Ortsnamen englisch, Personennamen bleiben; Übersetzung erst nach dem Runen-Umbau, macht die lokale KI (docs/LOCALIZATION.md).
 - **02.12.2026 – Kampfsystem:** Belegung künftig 4 Sets × 4 Slots (ersetzt 6er-Rad); eigenes Zaubersystem bleibt (kein GAS); Kategorie-Farbe bestimmt den Look, Akkord-Farben nur noch als Funken; Schild/Ausweichen brechen jede Weise ab.
 - **03.12.2026 – Zauber-Belegung (ersetzt „4 Sets × 4 Slots“ in der Zeile darüber):** 6 Weisen gleichzeitig ausgerüstet und sofort wirkbar (PC 1–6, Controller Schultertaste + Tasten), 4 Sets mit je 6 Slots; Kombos zwischen verschiedenen Weisen geben Bonus.
 - **02.12.2026 – Magie-Thema:** „Runen und Licht“ statt Musik; Handlung bleibt, Begriffe wechseln (Stimmringe → Runenringe, Akkord → Gefüge, Urton → Ur-Rune). Umbau per lokaler KI; bis er auf main ist, stehen in Code und Doku noch die alten Begriffe.

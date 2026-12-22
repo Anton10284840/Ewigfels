@@ -82,6 +82,7 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | 6 Weisen pro Set (4 × 6, PC 1–6, Controller RB + Y/B/A/X/RT/LT), Luftkombo-Bonus, Finisher „Lichtbruch“ (G / Y) | ✅ | ⬜ Build | ⬜ im Spiel prüfen |
 | Questlog/HUD/Lademenü-UI | ⬜ Phase 5 | | |
 | Format-Doku | ✅ docs/QUEST_FORMAT.md | | |
+| Sprachen DE + EN: ein Schalter für UI/SUDS/JSON, Polyglot-JSON-Texte, Lokalisierungs-Pipeline, `lokalisierung.py` (Prüfen + Übersetzen mit lokaler KI), Glossar (docs/LOCALIZATION.md) | ✅ | ✅ PC 22.12. · ⬜ Übersetzung nach Runen-Umbau | ✅ `Ewigfels.Language` grün, Sammeln läuft (189 Texte) |
 
 ## Quests (geschätzte Spielzeit geschrieben: 63,8 Std. · Ziel ~100 Std. · Missionsdesign aller 50 Hauptmissionen: docs/missions/)
 
