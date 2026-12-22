@@ -129,6 +129,16 @@ void AEwigfelsEnemyController::UpdateTarget()
 		{
 			continue;
 		}
+		if (const AActor* Master = Self->GetMaster())
+		{
+			// Helfer lassen Übungspuppen stehen und laufen niemandem bis ans Ende der Karte nach
+			const AEwigfelsEnemy* Foe = Cast<AEwigfelsEnemy>(Candidate);
+			const FEwigfelsCreatureDef* FoeDef = Foe ? Foe->GetCreatureDef() : nullptr;
+			if ((FoeDef && FoeDef->Behavior == EEwigfelsCreatureBehavior::Dummy) || FVector::Dist(Master->GetActorLocation(), Candidate->GetActorLocation()) > 3000.f)
+			{
+				continue;
+			}
+		}
 		const float Dist = FVector::Dist(Loc, Candidate->GetActorLocation());
 		if ((Combat->IsHidden() && Dist > HiddenNoticeRadius) || AEwigfelsSpellObject::IsInMist(GetWorld(), Loc, Candidate->GetActorLocation()))
 		{

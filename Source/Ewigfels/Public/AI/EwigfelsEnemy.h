@@ -44,8 +44,9 @@ public:
 	void SetHunting(bool bHunt) { bHunting = bHunt; }
 	bool IsHunting() const { return bHunting; }
 
-	/** Helfer aus einem Siegel (Belebung, Stummer Kreis): kämpft Seconds s für Summoner. Nur Server. */
-	static AEwigfelsEnemy* SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds);
+	/** Helfer aus einem Siegel (Belebung, Stummer Kreis) oder Begleiter: kämpft Seconds s für Summoner (0 = bleibt). Nur Server. */
+	static AEwigfelsEnemy* SpawnHelper(AActor* Summoner, FName Creature, const FTransform& At, float Seconds,
+		TSubclassOf<AEwigfelsEnemy> Class = nullptr, TFunctionRef<void(AEwigfelsEnemy*)> Prepare = [](AEwigfelsEnemy*) {});
 	AActor* GetMaster() const { return Master.Get(); }
 
 	const FEwigfelsCreatureDef* GetCreatureDef() const;

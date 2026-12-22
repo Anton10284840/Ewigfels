@@ -2,6 +2,14 @@
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
   {
+   "de": "Lio kämpft im Übungshof mit: ja",
+   "en": "Lio fights in the training yard: yes"
+  },
+  {
+   "de": "Lio kämpft im Übungshof mit: nein",
+   "en": "Lio fights in the training yard: no"
+  },
+  {
    "de": "Novize",
    "en": "Novice"
   },

@@ -1,0 +1,36 @@
+{
+ "_doc": "Begleiter (AEwigfelsCompanion). creature = Kampfwerte in Creatures/Helfer.json. look_from = Missions-Figur, deren Aussehen er trägt. Zurufe: höchstens 60 Zeichen je Sprache.",
+ "companions": [
+  {
+   "id": "Lio", "creature": "Begleiter_Lio", "look_from": {"mission": "M101", "npc": "Lio"},
+   "barks": {
+    "start": [
+     {"de": "Die gehören zur Hälfte mir!", "en": "Half of those are mine!"},
+     {"de": "Oh nein. Oh doch. Los geht’s!", "en": "Oh no. Oh yes. Here we go!"},
+     {"de": "Bleib dicht bei mir, ja? Bitte?", "en": "Stay close to me, yes? Please?"}
+    ],
+    "kill": [
+     {"de": "Hast du das gesehen? Sag, du hast’s gesehen!", "en": "Did you see that? Say you saw that!"},
+     {"de": "Einer weniger. Ich zähl mit!", "en": "One less. I’m counting!"},
+     {"de": "Das erzähl ich heute beim Abendessen.", "en": "I’m telling everyone about this at dinner."}
+    ],
+    "player_low": [
+     {"de": "Du siehst schlecht aus. Geh hinter mich!", "en": "You look awful. Get behind me!"},
+     {"de": "Hey! Nicht umfallen, hörst du?", "en": "Hey! No falling over, you hear me?"}
+    ],
+    "down": [
+     {"de": "Bin gleich wieder da. Nur kurz … sitzen.", "en": "Back in a moment. Just … sitting down."},
+     {"de": "Autsch. Mach du mal kurz weiter.", "en": "Ouch. You take over for a bit."}
+    ],
+    "up": [
+     {"de": "So. Wo waren wir?", "en": "Right. Where were we?"},
+     {"de": "Ich steh wieder! Glaub ich.", "en": "I’m up again! I think."}
+    ],
+    "won": [
+     {"de": "Wir sind ein ziemlich gutes Team, oder?", "en": "We make a pretty good team, don’t we?"},
+     {"de": "Puh. Hast du noch was zu essen dabei?", "en": "Phew. Got anything to eat on you?"}
+    ]
+   }
+  }
+ ]
+}

@@ -8,7 +8,7 @@
     {
       "id": "leichtschein",
       "catalog_id": "K39",
-      "name": {"de": "Leichtschein", "en": "Light Tone"},
+      "name": {"de": "Leichtschein", "en": "Feather Shine"},
       "incantation": "Levilumen",
       "school": "Wandel",
       "chord": ["Hall", "Strom", "Quell"],
@@ -39,7 +39,7 @@
     {
       "id": "wiederschein",
       "catalog_id": "K40",
-      "name": {"de": "Wiederschein", "en": "Re-Tone"},
+      "name": {"de": "Wiederschein", "en": "Mending Shine"},
       "incantation": "Reintegris",
       "school": "Wandel",
       "chord": ["Hall", "Wachs", "Quell"],
@@ -70,7 +70,7 @@
     {
       "id": "klinkenzauber",
       "catalog_id": "K43",
-      "name": {"de": "Klinkenzauber", "en": "Latch Song"},
+      "name": {"de": "Klinkenzauber", "en": "Latch Charm"},
       "incantation": "Clavisigna",
       "school": "Wandel",
       "chord": ["Grund", "Grund", "Strom"],
@@ -101,7 +101,7 @@
     {
       "id": "lockruf",
       "catalog_id": "K44",
-      "name": {"de": "Lockruf", "en": "Calling Song"},
+      "name": {"de": "Lockruf", "en": "Beckon"},
       "incantation": "Venivoca",
       "school": "Wandel",
       "chord": ["Wachs", "Wachs", "Strom"],
@@ -132,7 +132,7 @@
     {
       "id": "schrumpfschein",
       "catalog_id": "K49",
-      "name": {"de": "Schrumpfschein", "en": "Shrink Tone"},
+      "name": {"de": "Schrumpfschein", "en": "Shrink Shine"},
       "incantation": "Minimaximus",
       "school": "Wandel",
       "chord": ["Wachs", "Firn", "Grund"],
@@ -225,7 +225,7 @@
     {
       "id": "rueckschein",
       "catalog_id": "K58",
-      "name": {"de": "Rückschein", "en": "Rewind"},
+      "name": {"de": "Rückschein", "en": "Backglow"},
       "incantation": "Retrotempus",
       "school": "Ur",
       "chord": ["Urton", "Urton", "Urton"],

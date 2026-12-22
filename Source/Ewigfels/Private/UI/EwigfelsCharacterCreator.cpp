@@ -605,7 +605,7 @@ void UEwigfelsCreatorSubsystem::UpdateCamera(bool bInstant)
 	const float HalfHeight = Owner->GetCapsuleComponent() ? Owner->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 88.f;
 	const bool bFace = CreatorIsFaceTab(CurrentTab);
 	// Kapselmitte = Hüfte; Gesicht ≈ 67 % der halben Höhe darüber
-	const FVector Focus = Owner->GetActorLocation() + FVector(0.f, 0.f, bFace ? HalfHeight * 0.67f * Working.Height : HalfHeight * 0.05f);
+	const FVector Focus = Owner->GetActorLocation() + FVector(0.f, 0.f, bFace ? HalfHeight * (1.67f * Working.Height - 1.f) : HalfHeight * 0.05f);
 	// Ganze Figur braucht mehr Bildwinkel statt mehr Abstand (sonst stünde die Kamera in kleinen Läden in der Wand)
 	const float Fov = bFace ? 32.f : 50.f;
 	Camera->GetCameraComponent()->SetFieldOfView(Fov);

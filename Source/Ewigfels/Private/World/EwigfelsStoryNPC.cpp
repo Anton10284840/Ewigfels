@@ -89,7 +89,7 @@ void AEwigfelsStoryNPC::BeginPlay()
 	Super::BeginPlay();
 	if (Def && HasAuthority())
 	{
-		ApplyLook(*Def);
+		DressAs(*Def, this, Appearance);
 	}
 }
 
@@ -125,11 +125,11 @@ void AEwigfelsStoryNPC::BuildBody(const FEwigfelsMissionNpc& Def)
 	}
 }
 
-void AEwigfelsStoryNPC::ApplyLook(const FEwigfelsMissionNpc& Def)
+void AEwigfelsStoryNPC::DressAs(const FEwigfelsMissionNpc& Def, const ACharacter* Figure, UEwigfelsAppearanceComponent* Appearance)
 {
-	const UGameInstance* GI = GetGameInstance();
+	const UGameInstance* GI = Figure->GetGameInstance();
 	const UEwigfelsAppearanceSubsystem* Looks = GI ? GI->GetSubsystem<UEwigfelsAppearanceSubsystem>() : nullptr;
-	const USkeletalMeshComponent* Skel = GetMesh();
+	const USkeletalMeshComponent* Skel = Figure->GetMesh();
 	if (!Looks || (Skel->GetSkeletalMeshAsset() && Skel->GetSkeletalMeshAsset()->GetPathName().Contains(TEXT("Paragon"))))
 	{
 		return; // Ersatzkörper hat ein anderes Skelett: keine Köpfe und Kleider dranhängen

@@ -400,6 +400,7 @@ void AEwigfelsHUD::DrawHUD()
 		DrawSpellbook(Player);
 	}
 	DrawMessage(Player);
+	DrawBark(Player);
 }
 
 // --- Lebens-Amulett ------------------------------------------------------
@@ -687,6 +688,11 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 		const float Dist = FVector::Dist(Enemy->GetActorLocation(), Player->GetActorLocation());
 		const bool bIsLocked = Enemy == Locked;
 		const bool bRecentlyHit = WorldNow - Enemy->GetLastHitTime() < 4.f;
+		const bool bFriend = Combat->GetTeam() == EEwigfelsTeam::Player; // Begleiter und Helfer: grüner Balken, nur wenn getroffen
+		if (bFriend && !bRecentlyHit)
+		{
+			continue;
+		}
 		if (Dist > 3000.f || (!bIsLocked && !bRecentlyHit && !Enemy->IsTelegraphing() && Dist > 1200.f))
 		{
 			continue;
@@ -703,7 +709,7 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 		RoundRect(X - S(2.f), Screen.Y - S(2.f), W + S(4.f), H + S(4.f), H, FLinearColor(0.03f, 0.01f, 0.06f, 0.8f));
 		if (Frac > 0.f)
 		{
-			RoundRect(X, Screen.Y, FMath::Max(H, W * Frac), H, H * 0.5f, FLinearColor(0.85f, 0.2f, 0.45f));
+			RoundRect(X, Screen.Y, FMath::Max(H, W * Frac), H, H * 0.5f, bFriend ? FLinearColor(0.25f, 0.8f, 0.5f) : FLinearColor(0.85f, 0.2f, 0.45f));
 			DrawRect(FLinearColor(1.f, 1.f, 1.f, 0.2f), X + H * 0.5f, Screen.Y + S(1.f), FMath::Max(0.f, W * Frac - H), H * 0.3f);
 		}
 		// Farbschild: Balken-Rahmen und Schildperle in der Farbe, die ihn bricht
@@ -741,7 +747,7 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 			DotX += S(13.f);
 		}
 		// Vorwarnung: pulsierendes Ausrufezeichen
-		if (Enemy->IsTelegraphing())
+		if (Enemy->IsTelegraphing() && !bFriend)
 		{
 			const FVector2D P(Screen.X, Screen.Y - S(bIsLocked ? 44.f : 30.f));
 			const bool bRed = Enemy->IsThreatUnblockable();
@@ -849,7 +855,7 @@ void AEwigfelsHUD::DrawThreatWarning(AEwigfelsCharacter* Player)
 	{
 		const AEwigfelsEnemy* Enemy = *It;
 		const UEwigfelsCombatComponent* Combat = Enemy->GetCombat();
-		if (!Enemy->IsTelegraphing() || !Combat || Combat->IsDead())
+		if (!Enemy->IsTelegraphing() || !Combat || Combat->IsDead() || Combat->GetTeam() == EEwigfelsTeam::Player)
 		{
 			continue;
 		}
@@ -960,6 +966,25 @@ void AEwigfelsHUD::DrawMessage(AEwigfelsCharacter* Player)
 		Color.A = Alpha;
 		TextC(Msg.ToString(), P.X, P.Y, Color, Large(), 1.3f);
 	}
+}
+
+void AEwigfelsHUD::DrawBark(const AEwigfelsCharacter* Player)
+{
+	FText Speaker, Line;
+	float Alpha = 0.f;
+	if (!Player->GetBark(Speaker, Line, Alpha))
+	{
+		return;
+	}
+	const FString Who = Speaker.ToString() + TEXT(":  ");
+	const FString What = Line.ToString();
+	const float WhoW = TextW(Who, Medium(), 1.05f);
+	const float W = WhoW + TextW(What, Medium(), 1.05f);
+	const float X = (Canvas->ClipX - W) * 0.5f;
+	const float Y = Canvas->ClipY * 0.86f;
+	RoundRect(X - S(18.f), Y - S(9.f), W + S(36.f), S(40.f), S(20.f), FLinearColor(0.03f, 0.01f, 0.06f, 0.6f * Alpha));
+	Text(Who, X, Y, WithAlpha(HudGold, Alpha), Medium(), 1.05f);
+	Text(What, X + WhoW, Y, FLinearColor(1.f, 1.f, 1.f, Alpha), Medium(), 1.05f);
 }
 
 void AEwigfelsHUD::DrawInteractPrompt(AEwigfelsCharacter* Player)

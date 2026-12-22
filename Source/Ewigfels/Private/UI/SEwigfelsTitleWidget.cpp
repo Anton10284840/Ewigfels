@@ -142,6 +142,10 @@ void SEwigfelsTitleWidget::Rebuild()
 		AddSlider(LOCTEXT("LookMouse", "Umsehen mit Maus"), S->LookSpeedMouse, 0.5f, 2.f);
 		AddSlider(LOCTEXT("Accel", "Kamera-Beschleunigung"), S->CameraAcceleration, 0.f, 1.5f);
 		AddSlider(LOCTEXT("Follow", "Folgekamera"), S->FollowCameraSpeed, 0.f, 1.5f);
+		AddEntry(TAttribute<FText>::CreateLambda([S]()
+		{
+			return S->bCompanion ? LOCTEXT("CompanionOn", "Lio kämpft im Übungshof mit: ja") : LOCTEXT("CompanionOff", "Lio kämpft im Übungshof mit: nein");
+		}), FText::GetEmpty(), [S]() { S->bCompanion = !S->bCompanion; });
 		AddEntry(TAttribute<FText>::CreateLambda([]()
 		{
 			return EwigfelsLanguage::Get() == TEXT("en") ? FText::AsCultureInvariant(TEXT("Language: English")) : FText::AsCultureInvariant(TEXT("Sprache: Deutsch"));
