@@ -190,11 +190,6 @@ void UEwigfelsCreatureBodyComponent::StartRagdoll(const FVector& Velocity, bool 
 	RagTime = 0.f;
 	if (bStart)
 	{
-		// Schmuck ohne Gewicht bleibt an seinem Knochen, sonst meldet die Physik Masse 0
-		for (const TCHAR* Bone : { TEXT("outer_ring_base"), TEXT("portal_ring"), TEXT("portal"), TEXT("faceAttach") })
-		{
-			Mesh->TermBodiesBelow(Bone);
-		}
 		// Komponente bleibt an der Kapsel, nur die Knochen fallen frei
 		Mesh->PhysicsTransformUpdateMode = EPhysicsTransformUpdateMode::ComponentTransformIsKinematic;
 		Mesh->SetCollisionObjectType(ECC_PhysicsBody);
@@ -364,6 +359,7 @@ void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick T
 		return;
 	}
 	RagTime += DeltaTime;
+
 	if (Rag == ERag::Air || Rag == ERag::Down)
 	{
 		// Körper folgt der Kapsel (die ist auf allen Rechnern gleich), ohne sichtbares Reißen
