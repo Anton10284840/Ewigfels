@@ -57,7 +57,7 @@ Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** z
 |---|---|---|---|
 | **Hanne Brook** | Waisenhausleiterin | trocken, warm unter der Schale, tut so, als wäre ihr alles egal | Briefe, Erinnerungen, Quest N121; stirbt in M206 |
 | **Hedda** | Bäckerin | lacht laut, backt bei Kummer doppelt, hat ein Geheimrezept | Essen (Buffs), Quest N123 |
-| **Jupp** | Straßenmusikant, Meister für Musiksiegel | herzlich, derb, „Wer lernen will, gibt erst was zurück.“ | Siegelbuch, Musiksiegel (M104, S114) |
+| **Jupp** | Straßenmusikant, Meister für Lichtsiegel | herzlich, derb, „Wer lernen will, gibt erst was zurück.“ | Siegelbuch, Lichtsiegel (M104, S114) |
 | **Ambros Kettler** | Ringschmied | brummig, gemütlich, Musik-Metaphern | Runenringe, Quarze, Gravuren; Quest N126 |
 | **Frieda Dampf** | Bademeisterin | spricht nur in Temperaturen („Heute bin ich 38 Grad gelaunt.“) | Rast im Quellbad, Quest N122 |
 | **Barbier Fridolin Kamm** | Barbier | erzählt Witze beim Schneiden, schneidet schief, wenn er lacht | Frisuren, Haarfarbe, Bart |
@@ -141,7 +141,7 @@ Egon ging fort und kam als Schattenweber zurück. Er webt den Rauch der Schmelze
 | N123 | **Heddas Geheimrezept** | Hedda | M104 | 25 min | Heddas Zimtschnecken-Rezept ist weg. Verdacht: Ole aus Uferlicht (Pfannkuchen-Rivalität) | Ole hat es nicht gestohlen. Er hat seit 40 Jahren eine Abschrift, von Heddas Großmutter an seinen Großvater, mit einem Liebesbrief auf der Rückseite. Das Original hat Kalle für seine Steinsammlung als Unterlage genommen. Entscheidung: Brief zeigen (Hedda und Ole backen zusammen beim Pfannkuchenfest) oder schweigen. | Rezept Zimtschnecke (Buff), Ole + Hedda Doppelstand (S112) |
 | N124 | **Die Rauchgesichter** | Lene | M104 | 50 min | Russgrube befreien (§3.4) | Gerechtigkeit oder Kampf; Pfennig zur Rede stellen oder ihn laufen lassen | Russgrube befreit, Kuno als Steiger, `rep:Zuenfte+10` (Gerechtigkeit) |
 | N125 | **Der Schmelzer** | Kuno | N124, M107 | 45 min | Alte Mine: Lava-Kanäle mit Hebeln umleiten, Rußgesichter als Ablenkung, Regionsboss Schmelzer | Bei Gerechtigkeit schaltet Egon den Schmelzer mitten im Kampf ab (Phase 2 entfällt, aber man muss ihn eine Minute schützen). Sonst: voller Kampf, mit Frost kühlen, Kern im Bauch. | Ring „Glutherz“, Kodex, Quellen wieder heiß |
-| N126 | **Der summende Quarz** | Ambros | M104 | 25 min | Ambros braucht einen seltenen Quarz aus der Alten Mine (Eingang vor N125 nur Vorhalle) | Der Quarz summt sechs Töne. Der Spieler kennt sie nicht, aber Ambros wird blass und steckt ihn weg. „Falscher Quarz. Klingt wie eine Glocke in Watte.“ Er gibt einen anderen, besseren. (Saat für M408, Schlummerlicht der Eltern.) | Runenring-Quarz „Bernsteinglut“, Gravur gratis |
+| N126 | **Der glimmende Quarz** | Ambros | M104 | 25 min | Ambros braucht einen seltenen Quarz aus der Alten Mine (Eingang vor N125 nur Vorhalle) | Der Quarz glimmt sechs Runen. Der Spieler kennt sie nicht, aber Ambros wird blass und steckt ihn weg. „Falscher Quarz. Klingt wie eine Glocke in Watte.“ Er gibt einen anderen, besseren. (Saat für M408, Schlummerlicht der Eltern.) | Runenring-Quarz „Bernsteinglut“, Gravur gratis |
 
 **Reihenfolge-Empfehlung:** N122 führt organisch zu N124. N125 nach N124. N126 jederzeit, aber am stärksten nach M104 (Ambros hat das Flackern gesehen).
 
@@ -152,7 +152,7 @@ Egon ging fort und kam als Schattenweber zurück. Er webt den Rauch der Schmelze
 | Schrein | Ort | Mechanik | Lösung (kurz) | Lohn |
 |---|---|---|---|---|
 | **Quellorgel** | Quellbad | Dampfpfeifen in fünf Höhen | mit Quell- und Glut-Siegel Becken heizen und kühlen, bis die Pfeifen Jupps Melodie spielen | Atem-Kristall |
-| **Lorenbahn** | Russgrube (nach Befreiung) | Weichen-Rätsel mit Klangschaltern | Loren so lenken, dass alle zwölf Lampen am Förderturm Erz bekommen | Runenring-Quarz (Grubengold) |
+| **Lorenbahn** | Russgrube (nach Befreiung) | Weichen-Rätsel mit Lichtschaltern | Loren so lenken, dass alle zwölf Lampen am Förderturm Erz bekommen | Runenring-Quarz (Grubengold) |
 | **Glockenbalken** | Waldhang über dem Dorf | Balken-Waage, auf der Glocken hängen | Glocken durch Töne leichter und schwerer machen (*Hallweite*, *Dämpfer*) | Kael-Inschrift (Questreihe „Stimmen aus Stein“) |
 
 ## 6. Sammelobjekte

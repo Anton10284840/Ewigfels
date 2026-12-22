@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Alle Schüler eines Turms singen gemeinsam, die Turmglocke antwortet."
+    "de": "Alle Schüler eines Turms zeichnen gemeinsam, die Turmglocke antwortet."
    },
    "learn": {
     "how": "fest",

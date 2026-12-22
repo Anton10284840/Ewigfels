@@ -118,7 +118,7 @@ Fläche: ca. 4 × 4 km (Kern des Akt-1-Gebiets, GDD §15). Der See ist 2,6 km la
 
 Vor 40 Jahren war Stillwasser das lauteste Dorf am See: Glockengießer, Musikanten, das Sommerfest mit Lampions bis Uferlicht. In der Festnacht ruderte **Konrad Grau** hinaus, um die Festglocke auf der Glockeninsel zu läuten, und kenterte im Nebel. Er rief um Hilfe. Das Dorf sang so laut, dass niemand ihn hörte. Nur Hinnerk hörte einen Ruf und dachte, es sei ein Scherz.
 
-Seine Frau **Senta** stand am nächsten Morgen am Ufer. Sie war Wirkerin, eine gute. Sie lernte von einem fahrenden Runenbrecher, wie man Stimmen verstimmt, und legte einen Fluch über das Dorf: **Wer laut ist, verliert seine Stimme.** Das Wasser stieg, weil der See den Ton des Dorfs nicht mehr trug (Lore: Seen in Velmark halten durch Klang ihren Pegel). Seitdem ist Stillwasser still.
+Seine Frau **Senta** stand am nächsten Morgen am Ufer. Sie war Wirkerin, eine gute. Sie lernte von einem fahrenden Runenbrecher, wie man Zeichen verzerrt, und legte einen Fluch über das Dorf: **Wer laut ist, verliert seine Stimme.** Das Wasser stieg, weil der See das Muster des Dorfs nicht mehr trug (Lore: Seen in Velmark halten durch Licht ihren Pegel). Seitdem ist Stillwasser still.
 
 Senta ist keine Bestie. Sie glaubt, sie beschützt das Dorf davor, noch einmal jemanden zu überhören. Sie hat sich selbst auch verflucht: Sie hat seit 40 Jahren nicht mehr laut geweint.
 
@@ -134,7 +134,7 @@ Senta ist keine Bestie. Sie glaubt, sie beschützt das Dorf davor, noch einmal j
 
 **Zwei Wege:**
 - **Erlösung (empfohlen, kein Kampf):** Konrads letzten Ruf finden. Er ist als Echo auf der Glockeninsel gefangen (Seelenecho erst ab Akt 2, darum in Akt 1: Mirelas Lichtspur-Glas aus S111 fängt den Ruf ein, oder später mit Seelenecho). Senta den Ruf vorspielen. Sie hört ihn zum ersten Mal. Sie weint, laut. Der Fluch bricht.
-- **Kampf:** Senta Grau als Mini-Boss (Fluchzeichnerin-Elite, singt Wellen aus dem See, Stimme-Raub). Danach ergibt sie sich und flieht in den Raunwald. Der Fluch bricht, aber das Dorf trauert und der Spiegel bleibt (das Fest im Wasser bleibt sichtbar, man hört jetzt aber leise die Musik).
+- **Kampf:** Senta Grau als Mini-Boss (Fluchzeichnerin-Elite, zeichnet Wellen aus dem See, Stimme-Raub). Danach ergibt sie sich und flieht in den Raunwald. Der Fluch bricht, aber das Dorf trauert und der Spiegel bleibt (das Fest im Wasser bleibt sichtbar, man hört jetzt aber leise die Musik).
 
 **Nach der Befreiung (sichtbare Belohnung, GDD §14):**
 - Die Tücher fallen von den Glocken. Ganz Stillwasser läutet gleichzeitig, man hört es in Nocturna. Die Lichtkrone der Akademie antwortet.

@@ -12,7 +12,7 @@ Ich habe überall mit der **Empfehlung** weitergearbeitet. Wenn du anders entsch
 ### E1 – Name der Akademie ✅ entschieden
 
 **Nocturna** (lat. „die Nächtliche“, sprich nok-TUR-na). Vom Nutzer am 26.11.2026 gewählt, ist auch der **Spieltitel**.
-Lore: Der Ewige Fels, auf dem die Akademie steht, summt am lautesten nachts unter den beiden Monden. Darum nannten die Gründer die Schule nach der Nacht.
+Lore: Der Ewige Fels, auf dem die Akademie steht, glimmt am lautesten nachts unter den beiden Monden. Darum nannten die Gründer die Schule nach der Nacht.
 Projekt-, Repo-, Ordner- und Code-Namen bleiben `Ewigfels` (Umbenennung würde Build und Pfade brechen).
 Verworfen: Ewigfels, Stimmhorn, Ilsenhall, Hallwacht, Glockenklippe, Echospire, Hollowbell, Altisonus, Sonarium, Vox Nox, Cantus Altus, Alta Cantata, Sonora Aurora, Resona, Canora, Sonora.
 
@@ -20,7 +20,7 @@ Verworfen: Ewigfels, Stimmhorn, Ilsenhall, Hallwacht, Glockenklippe, Echospire, 
 
 | Option | Kern | Vorteil | Nachteil |
 |---|---|---|---|
-| **A: Runenlicht (Klangmagie)** ⭐ Empfehlung | Magie ist Klang. Zauber („Siegel“) sind Gefüge aus Grundrunen, gespielt mit den Fingern (wie Tasten auf einem Akkordeon). Die verbotene alte Magie ist der **Ur-Rune**, der Ton unter allen Tönen: er löscht und schreibt Wirklichkeit um. | Sehr eigenständig, klar von anderen Zaubererwelten getrennt. Gibt Audio, VFX und Animation ein gemeinsames Leitmotiv. Dein Akkordeon wird Teil der Welt (Gefüge = Zauber, Soundtrack-Leitmotive = Siegel). | Ungewohnt. Muss in Audio sauber umgesetzt werden, sonst wirkt es nur wie ein Name. |
+| **A: Runenlicht (Lichtmagie)** ⭐ Empfehlung | Magie ist Licht. Zauber („Siegel“) sind Gefüge aus Grundrunen, gezeichnet mit den Fingern (wie Muster auf einem Akkordeon). Die verbotene alte Magie ist die **Ur-Rune**, das Zeichen unter allen Zeichen: es löscht und schreibt Wirklichkeit um. | Sehr eigenständig, klar von anderen Zaubererwelten getrennt. Gibt Licht, VFX und Animation ein gemeinsames Leitmotiv. Dein Akkordeon wird Teil der Welt (Gefüge = Zauber, Soundtrack-Leitmotive = Siegel). | Ungewohnt. Muss in Licht sauber umgesetzt werden, sonst wirkt es nur wie ein Name. |
 | B: Erinnerungsmagie | Magie ist das Gedächtnis der Welt. Verboten: Erinnerungen umschreiben. | Starke Story-Twists möglich. | Kampf-Zauber wirken aufgesetzt, schwer zu visualisieren. |
 | C: Klassisches Mana über Kraftlinien | Energie aus Linien im Boden, Elemente. | Leicht verständlich, einfach zu bauen. | Generisch, sieht aus wie jedes andere Fantasy-RPG. |
 
@@ -49,7 +49,7 @@ Koop für 2–4 Spieler (Listen-Server: ein Spieler ist Gastgeber). Jetzt noch n
 5. **Kein „der Spieler“.** Code fragt nie nach Spieler 0; Gegner wählen ihr Ziel aus allen Spielern, Quests zählen für die Gruppe.
 6. **Rein lokales** (Kamera, HUD, Dialogkamera, Zeitlupe) bleibt lokal und wird im Koop nicht angewendet, wo es andere stören würde (z. B. Zeitlupe nur allein).
 
-### E6 – Ton ✅ entschieden (Nutzer, 26.11.2026)
+### E6 – Licht ✅ entschieden (Nutzer, 26.11.2026)
 
 **Verspielt und zum Eintauchen, mit dunklen, gruseligen Gegnern.** Die Welt soll Spaß machen und einladen (bunte Märkte, freundliche Dörfer, Tiere, Läden, Feste), der Kontrast sind echte Gruselorte und Schwarzmagier, gegen die man kämpft. Siehe ART_BIBLE §1 und §2.1.
 
@@ -93,11 +93,11 @@ Wunsch: Hunderte Zauber, lernbar im Unterricht oder bei Meistern, ohne Pflicht z
 | Sprache | Deutsch + Englisch (Text), Platzhalter-Sprachausgabe per TTS |
 | Altersfreigabe-Ziel | USK 12 / PEGI 12 (Fantasy-Gewalt, kein Blut, dunkle Themen) |
 
-**Ein-Satz-Pitch:** Du kommst als Neuling an eine Zauberakademie auf einem singenden Felsen, und in dir erwacht die Ur-Rune, die verbotene Magie, die eine Zivilisation ausgelöscht hat und die jetzt ein Orden haben will, der die Welt für immer zum Schweigen bringen möchte.
+**Ein-Satz-Pitch:** Du kommst als Neuling an eine Zauberakademie auf einem glimmenden Felsen, und in dir erwacht die Ur-Rune, die verbotene Magie, die eine Zivilisation ausgelöscht hat und die jetzt ein Orden haben will, der die Welt für immer zum Erlöschen bringen möchte.
 
 ## 2. Design-Säulen
 
-1. **Magie, die man hört und spürt.** Jeder Zauber ist ein Gefüge: eigener Klang, eigene Geste, eigene Lichtfarbe. Kampf hat Rhythmus (perfektes Parieren = „Reinschein“).
+1. **Magie, die man sieht und spürt.** Jeder Zauber ist ein Gefüge: eigenes Leuchten, eigene Geste, eigene Lichtfarbe. Kampf hat Rhythmus (perfektes Parieren = „Reinschein“).
 2. **Eine Akademie, die lebt und sich verändert.** Fünf Jahre, Feste, Unterricht, Zerstörung, Wiederaufbau. Der Hub ist das Herz des Spiels.
 3. **Entscheidungen mit Gewicht.** Mindestens 6 große Entscheidungen verändern Figuren (Tod/Abwendung), Fraktionen und Regionen. 4 Enden.
 4. **Cinematic-Look in Echtzeit.** Lieber eine Szene perfekt als zehn halb fertig (Art Bible).
@@ -153,7 +153,7 @@ Kernsiegel nach Schule (✦ = schon in Version 0.1 dabei, Name und Funktion unve
 | **Wandel** | 14 | Leichtschein ✦, Wiederschein ✦, Laternenlicht, Spurschein, Klinkenzauber, Lockruf, Schattensiegel ✦, Wachsschein ✦, Kletterhauch, Echoköder, Schrumpfschein, Formwandel ✦, Spiegelbild, Belebung |
 | **Ur (verboten)** | 8 | Verstummen ✦, Nachbildschritt ✦, Seelenecho ✦, Farbraub, Entzeichen ✦, Rückschein, Stummer Kreis, Grundrune ✦ |
 
-**Gefüge-Darstellung:** Jedes Kernsiegel hat drei Grundrunen (STORY_BIBLE §3.2), jedes Gefüge kommt nur einmal vor (das Prüfskript achtet darauf). Im Kodex und im HUD als drei kleine farbige Noten sichtbar. Siegel mit gemeinsamem Grundrune haben schnellere Übergänge (Combo-Fenster +0,3 s). So entsteht eine Lernkurve, ohne dass der Spieler Musik können muss.
+**Gefüge-Darstellung:** Jedes Kernsiegel hat drei Grundrunen (STORY_BIBLE §3.2), jedes Gefüge kommt nur einmal vor (das Prüfskript achtet darauf). Im Kodex und im HUD als drei kleine farbige Runen sichtbar. Siegel mit gemeinsamem Grundrune haben schnellere Übergänge (Combo-Fenster +0,3 s). So entsteht eine Lernkurve, ohne dass der Spieler Zeichen auswendig können muss.
 
 ### 4.3 Status-Effekte
 
@@ -219,7 +219,7 @@ Ausführlich (Verhalten, Fähigkeiten, Schwächen, Grusel-Regeln, 10 Gruseldorf-
 | 4 | Quests | JSON, Bedingungen, Verzweigung, Flags | 2 | Quest |
 | 5 | Dialoge | Verzweigung, Skill-/Ruf-Checks, Emotions-Tags, Kamera | 2 | Dialogue |
 | 6 | Entscheidungen | globale Flags, Beziehungswerte (−100…+100), Ruf bei 3 Fraktionen | 2 | Quest |
-| 7 | Inventar & Ausrüstung | 10 Kleidungsslots + 4 Runenringe + Handschuhe (siehe §13), Transmog, Seltenheit: Gewöhnlich, Gestimmt, Rein, Meisterhaft, Uralt | 2/5 | Core |
+| 7 | Inventar & Ausrüstung | 10 Kleidungsslots + 4 Runenringe + Handschuhe (siehe §13), Transmog, Seltenheit: Gewöhnlich, Geprägt, Rein, Meisterhaft, Uralt | 2/5 | Core |
 | 8 | Crafting | Tränke (Minispiel: Hitze + Rühr-Rhythmus), Pflanzenbeete im Turm, Runenringe schmieden und verbessern bei Ambros Kettler | 5 | Core |
 | 9 | Progression | Level 1–40, Talentbaum je Schule (5 Bäume × 12 Talente), Siegel über Unterricht, Meister, Mitschüler, Kreaturen, Feste, Probieren (WEISEN §4) | 3/5 | Magic |
 | 10 | Begleiter | 1 aktiver Begleiter (Lio, Aurelia ab Akt 2, Nell in Tiedmar, Fink in Aurenburg), eigene Kampf-KI, Kommentare | 5 | AI |
@@ -243,7 +243,7 @@ Drei Fraktionen (Ruf −100 bis +100, Stufen: Feind, Misstrauisch, Neutral, Gesc
 
 ### 7.2 Unterrichts-Minispiele
 
-Tränkekunde (Rhythmus-Rühren + Hitze), Wandelkunde (Formen nachzeichnen, Knopf-zu-Maus), Sternkunde (Sternbilder und Mondphasen einstellen, Teleskop, nur nachts), Kreaturenkunde (füttern, beruhigen per Summen), Runenkunde (Gefüge-Gehörtraining, Basis für neue Siegel), Schlagsiegel (Zielwerfen auf Glocken, Kegelbahn), Elementarkunde (Elemente kombinieren, Kerzenrennen), Schutzsiegel und Duellkunde (Parier-Rhythmus, Arena-Übungskämpfe). Jede Stunde 5–10 min, endet mit einem Siegel. Lehrkräfte, Stundenplan, Funkenball, Nachsitzen: [AKT1_SCHULLEBEN §5](AKT1_SCHULLEBEN.md#5-unterricht).
+Tränkekunde (Rhythmus-Rühren + Hitze), Wandelkunde (Formen nachzeichnen, Knopf-zu-Maus), Sternkunde (Sternbilder und Mondphasen einstellen, Teleskop, nur nachts), Kreaturenkunde (füttern, beruhigen per Summen), Runenkunde (Gefüge-Training, Basis für neue Siegel), Schlagsiegel (Zielwerfen auf Glocken, Kegelbahn), Elementarkunde (Elemente kombinieren, Kerzenrennen), Schutzsiegel und Duellkunde (Parier-Rhythmus, Arena-Übungskämpfe). Jede Stunde 5–10 min, endet mit einem Siegel. Lehrkräfte, Stundenplan, Funkenball, Nachsitzen: [AKT1_SCHULLEBEN §5](AKT1_SCHULLEBEN.md#5-unterricht).
 
 ## 8. Steuerung (Standardbelegung)
 
@@ -315,7 +315,7 @@ Ziel: **Jeder Spielercharakter sieht anders aus, bis ins kleinste Detail.** Der 
 |---|---|---|
 | **Schneiderei** | 10 Kleidungsslots: Kopf, Gesicht (Brille, Maske), Hals (Schal, Kette), Oberkörper, Umhang/Mantel, Gürtel, Handschuhe, Beine, Schuhe, Tasche. Jedes Teil mit 3 Farbzonen (frei färbbar mit Farbstoffen), Muster (Karo, Streifen, Stickerei), Material (Wolle, Leder, Samt, Leinen) | Kesselbrunn, Tiedmar, Aurenburg (je eigene Mode) |
 | **Barbier & Haarstube** | Frisur (40+ Grooms), Haarfarbe inkl. Strähnen und Verlauf, Bart, Augenbrauen, Wimpern | Kesselbrunn, Tiedmar, Aurenburg |
-| **Tätowierer & Malerin** | Tattoos (Körper + Gesicht, Position, Größe, Farbe), Narben, Sommersprossen, Schminke, Kriegsbemalung, leuchtende Klang-Runen (ab Akt 3) | Tiedmar, Kaelschlucht |
+| **Tätowierer & Malerin** | Tattoos (Körper + Gesicht, Position, Größe, Farbe), Narben, Sommersprossen, Schminke, Kriegsbemalung, leuchtende Licht-Runen (ab Akt 3) | Tiedmar, Kaelschlucht |
 | **Ringschmied** (Ambros Kettler) | 4 Runenringe: Metall, Quarzfarbe (= Farbe der Magie!), Gravur. Werte + Optik | Kesselbrunn |
 | **Handschuhmacher** | Handschuhe, Armreife, Fingerkappen | Aurenburg |
 | **Spiegelhexe** (freundliche Hexe im Raunwald) | Gesicht nachträglich ändern (Regler wie beim Start), Augenfarbe, Stimme | Raunwald, gegen Kräuter |

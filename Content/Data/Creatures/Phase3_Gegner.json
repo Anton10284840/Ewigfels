@@ -79,7 +79,7 @@
       "id": "Fluchsaenger",
       "name": {
         "de": "Fluchzeichner",
-        "en": "Hexsinger"
+        "en": "Hexscribe"
       },
       "faction": "Missklinger",
       "behavior": "ranged",

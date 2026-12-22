@@ -27,7 +27,7 @@ Wunsch: *Hunderte Zaubersprüche, die man im Unterricht oder bei Meistern lernt.
 
 ## 2. Zaubern ohne Sprüche: die Wirkarten
 
-Niemand muss in Nocturna Zauberworte rufen. Magie ist Klang aus den Fingern (STORY_BIBLE §3.3), und Klang kann man auf viele Arten machen. Jede **Wirkart** ist eine Körperbewegung mit einer festen Bedeutung, die jeder Spieler nach kurzer Zeit versteht.
+Niemand muss in Nocturna Zauberworte rufen. Magie ist Licht aus den Fingern (STORY_BIBLE §3.3), und Licht kann man auf viele Arten machen. Jede **Wirkart** ist eine Körperbewegung mit einer festen Bedeutung, die jeder Spieler nach kurzer Zeit versteht.
 
 | Wirkart | Bewegung | Wirkt auf | Gefühl | Steuerung (Alltagsrad) |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ Alle anderen Alltagssiegel sind **Varianten**: eine Grundform, die jemand verfei
 |---|---|---|
 | **Unterricht** | 101 | Stundenplan in der Akademie. Jede Stunde ist ein kurzes Minispiel (GDD §7.2). Wer sie besteht, lernt ein Siegel. Pro Fach 7 Alltagssiegel + Kernsiegel. Wer gut ist, bekommt Bonusaufgaben („Lass drei Kerzen gleichzeitig schweben“). |
 | **Meister in der Welt** | 167 | 36 Meisterinnen und Meister: Bäckerin, Straßenmusikant, Kapitänin, Spiegelhexe, Puppenmacher, Drachenfliegerin. Jeder will vorher etwas (Brötchen ausliefern, eine Melodie nachspielen, ein Gruseldorf befreien). Danach lehrt er sein **Siegelbuch** mit 2–8 Siegel. |
-| **Mitschüler** | 47 | Lio (Streiche, Mundharmonika), Aurelia (Stil, Duelle), Ruven und der Geheimclub „Die Schiefen Töne“, Panki (Basteln), Mirela (Echos), Tilda (Tiere). Freundschaft schaltet frei. |
+| **Mitschüler** | 47 | Lio (Streiche, Mundharmonika), Aurelia (Stil, Duelle), Ruven und der Geheimclub „Die Krummen Linien“, Panki (Basteln), Mirela (Echos), Tilda (Tiere). Freundschaft schaltet frei. |
 | **Selbst entdecken** | 49 | Probier-Modus (§3.2). |
 | **Kael und Nym** | 19 | Rätselschreine, Kael-Echos, Träume von Nym. Uralt, rätselhaft, manchmal leicht unheimlich. |
 | **Feste** | 16 | nur während Ilsenlicht, Firnnacht, Wachsfest, Doppelnacht oder Dorffesten. Wer ein Fest verpasst, lernt das Siegel im nächsten Jahr. |
@@ -79,7 +79,7 @@ Freischalten im Code: Weltstatus-Flag `flag:Weise_<ID>=1` (z. B. `Weise_K39`), d
 - **Kernsiegel:** wie bisher 4 Siegel auf dem Schnellwahl-Ring, bis zu 4 Ringe (16 Plätze), Wahlrad (GDD §8).
 - **Alltagsrad** (Taste `G` halten / Gamepad Steuerkreuz unten halten): 8 Lieblings-Alltagssiegel, frei belegbar.
 - **Kontext-Vorschlag:** Schaut man auf ein Ding und hält `E`, schlägt das Spiel bis zu 3 bekannte Alltagssiegel vor, die darauf wirken (Kerze → Funkenschnipp, Tropfenschnipp, Farbtausch). So geht bei Hunderten Siegel nichts verloren.
-- **Siegelbuch** (Menü): alle Siegel nach Heft, Grundrune oder Lehrer sortierbar, mit kleiner Zeichnung, Gefüge-Noten, wer sie gelehrt hat, und einem Feld „Was ich damit gemacht habe“ (Statistik: „47 Kerzen angezündet“). Fehlende Siegel sind als Umriss mit Hinweis sichtbar („Eine Bäckerin in Kesselbrunn singt beim Kneten …“).
+- **Siegelbuch** (Menü): alle Siegel nach Heft, Grundrune oder Lehrer sortierbar, mit kleiner Zeichnung, Gefüge-Runen, wer sie gelehrt hat, und einem Feld „Was ich damit gemacht habe“ (Statistik: „47 Kerzen angezündet“). Fehlende Siegel sind als Umriss mit Hinweis sichtbar („Eine Bäckerin in Kesselbrunn singt beim Kneten …“).
 - **Sammelziele:** Turm-Abzeichen für 50, 100, 200, 300, 430 Siegel; jedes Heft voll = Titel und Kleidungsstück (z. B. „Streichkönig“ + Schellen-Mütze).
 
 ## 6. Koop-Siegel (2–4 Spieler, Koop kommt später)
@@ -90,7 +90,7 @@ Koop wird vorbereitet, aber noch nicht gebaut. Die Koop-Siegel sind so gestaltet
 |---|---|---|
 | **Duette** (2) | Zwiegesang, Kettenfeuer, Brückensiegel, Schleuderwurf, Spiegelpaar, Tandemgleiten, Wechselatem, Rufschein | Zwei Hälften ergeben ein Ganzes: Kuppel aus zwei Schilden, Lichtbrücke über eine Schlucht, Mitspieler weit werfen |
 | **Dreirune** (3) | Dreirune, Kreiswacht | Jeder spielt eine Grundrune, das Gefüge bestimmt die Wirkung: ein eigener Baukasten für Gruppen (84 Gefüge, 12 benannte Meistergefüge) |
-| **Vierrune** (4) | Vierrune, Runenkreis | ein großer Chor-Moment pro Kampf, Akademie-Glocken läuten |
+| **Vierrune** (4) | Vierrune, Runenkreis | ein großer Kreis-Moment pro Kampf, Akademie-Glocken läuten |
 
 Dazu kommen Kernsiegel mit Mitspieler-Bonus: *Schutzkreis* (Schild auf Mitspieler), *Zielfunke* (Ziel für alle markieren), *Haltesiegel + Sturmsiegel* zweier Spieler ergeben einen Kettenstrom. Technik: Das Zaubersystem ist server-autoritativ gebaut (GDD E5/E11), Koop-Siegel werden normale Siegel mit „Partner-Fenster“ (2 s, in denen der zweite Spieler einsteigen muss).
 

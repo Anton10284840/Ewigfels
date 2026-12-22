@@ -21,7 +21,7 @@
     {
       "id": "s1_streiche",
       "text": {
-        "de": "Drei Streiche, eine Nacht. Wähle aus der Liste der Schiefen Töne.",
+        "de": "Drei Streiche, eine Nacht. Wähle aus der Liste der Krummen Linien.",
         "en": "Three pranks, one night. Choose from the Off-Key Notes' list."
       },
       "objectives": [
@@ -41,7 +41,7 @@
           "target": "Ottilie_Nicht_Erwischt",
           "optional": true,
           "text": {
-            "de": "Bleib die ganze Nacht unentdeckt (Bonus-Ton für den Turm)",
+            "de": "Bleib die ganze Nacht unentdeckt (Bonus-Rune für den Turm)",
             "en": "Stay unseen all night (bonus note for your tower)"
           }
         }

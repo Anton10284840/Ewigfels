@@ -63,7 +63,7 @@ Hafenstadt an einer Steilküste im Westen, ca. 3 × 2 km plus Küste. Häuser in
 | **Knut Brand** | Vorsänger der Shantys | heiser, seit er bei Ebbe am Watt war | Shanty-Texte (Sammelobjekt) |
 | **Pelle** | Hafenjunge, 9 | rennt barfuß über Dächer, kennt jede Möwe | Quest N301 |
 | **Olga** | Fischhändlerin (M302) | lügt aus Angst, dann nie wieder | Fisch, Gerüchte |
-| **Meisterin Tjorven** | Tätowiererin | zeichnet Wellen auf jede Haut | Tattoos, leuchtende Klang-Runen |
+| **Meisterin Tjorven** | Tätowiererin | zeichnet Wellen auf jede Haut | Tattoos, leuchtende Licht-Runen |
 
 ### 2.2 Was man in Möwenkai tut
 

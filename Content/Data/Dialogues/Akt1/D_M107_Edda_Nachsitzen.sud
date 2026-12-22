@@ -18,10 +18,10 @@ Edda: Was haben Sie in der Stummen Kammer gesucht?
     Edda: Niemand schleicht nachts an Ottilie vorbei, um nur zu gucken. Nicht einmal Herr Vandermeer.
     Lio: Ich wäre beleidigt, wenn das nicht stimmen würde.
 [if {flag.Saw_KaelBook} > 0]
-    Edda: Herr Staub hat mir heute Morgen ein Buch gebracht. Es lag offen auf dem Pult der Kammer. Es summt.
+    Edda: Herr Staub hat mir heute Morgen ein Buch gebracht. Es lag offen auf dem Pult der Kammer. Es glimmt.
     [event camera `closeup`]
     Edda: Haben Sie es angefasst?
-      * Ja. Es hat ... im Takt meines Herzens gesummt.
+      * Ja. Es hat ... im Puls meines Herzens geglimmt.
         [event emotion `shocked`]
         Edda: ...
         Edda: Manche Bücher lesen zurück. Fassen Sie es nicht noch einmal an.

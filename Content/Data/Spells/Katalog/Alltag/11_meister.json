@@ -1107,7 +1107,7 @@
    "unlock": 4,
    "cost": 3,
    "description": {
-    "de": "Eine Bannleuchte des Kollegiums klingt 30 s falsch (Sabotage)."
+    "de": "Eine Bannleuchte des Kollegiums glimmt 30 s falsch (Sabotage)."
    },
    "learn": {
     "how": "meister",

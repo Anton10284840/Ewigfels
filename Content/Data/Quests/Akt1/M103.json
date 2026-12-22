@@ -10,7 +10,7 @@
     "quest:M102"
   ],
   "title": {
-    "de": "Der erste Ton",
+    "de": "Die erste Rune",
     "en": "The First Note"
   },
   "summary": {
@@ -45,7 +45,7 @@
           "kind": "cast",
           "target": "K_Stimmgabel",
           "text": {
-            "de": "Ordne die Töne mit der Runengriffel zu",
+            "de": "Ordne die Runen mit dem Runengriffel zu",
             "en": "Match the tones with the tuning fork"
           }
         }

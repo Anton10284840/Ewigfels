@@ -16,7 +16,7 @@ Moodboard-Prompts: `Scripts/ComfyUI/prompts/moodboards.json` · Ablauf: [`Script
 2. **Luft ist sichtbar.** Fast immer etwas Nebel/Dunst, Staub im Licht, Lichtstrahlen. Tiefe entsteht durch Atmosphäre.
 3. **Oberflächen haben Geschichte.** Nichts ist neu: Moos in Fugen, Wachsflecken, abgegriffenes Holz, Ruß über Fackeln, Wasserlaufspuren.
 4. **Magie ist die hellste Farbe im Bild.** Umgebung bleibt eher entsättigt und dunkel, Magie darf strahlen. So „teuer“ wirkt sie.
-5. **Klang wird sichtbar.** Magie hat Wellen, Ringe, schwingende Partikel, Verzerrung wie Hitzeflimmern im Takt (Leitmotiv Runenlicht).
+5. **Magie wird sichtbar.** Magie hat Wellen, Ringe, schwingende Partikel, Verzerrung wie Hitzeflimmern im Puls (Leitmotiv Runenlicht).
 
 ### 1.2 Was wir nicht machen
 
@@ -145,8 +145,8 @@ Jedes Siegel hat vier Teile: **Cast** (an den Fingerspitzen: kleine Lichtfäden 
 |---|---|
 | Grundgeste | Licht sammelt sich an den Fingerspitzen (10 kleine Emitter an `fx_tip_*`), Lichtfäden zwischen den Fingern beim Greifen, Ringe glimmen in Quarzfarbe |
 | Schlagsiegel | scharfe Splitter, Schockwellen-Distortion, Funken |
-| Schutzsiegel | Glockenform, Hexagon-Muster aus Schallwellen, silberweiß |
-| Elementar | echte Elemente (Feuer, Eis, Blitz, Wasser, Stein) mit Klang-Ringen verwoben |
+| Schutzsiegel | Glockenform, Hexagon-Muster aus Lichtstrahlen, silberweiß |
+| Elementar | echte Elemente (Feuer, Eis, Blitz, Wasser, Stein) mit Zeichen-Ringen verwoben |
 | Wandelsiegel | grüne/goldene Ranken-Linien, Partikel, die Formen nachzeichnen |
 | Ursiegel | **Negativ:** Farbe wird aus der Umgebung gesaugt (lokales Post-Process-Volume), schwarze Kerne mit weißem Rand, Ton fällt weg |
 

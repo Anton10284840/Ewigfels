@@ -519,7 +519,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Deine Runenringe klingen beim Gestikulieren leise wie Glas."
+    "de": "Deine Runenringe leuchten beim Gestikulieren sanft wie Glas."
    },
    "learn": {
     "how": "meister",

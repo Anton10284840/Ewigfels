@@ -4,7 +4,7 @@ Stand: 26.11.2026 · Phase 1 · Version 0.1
 Lore, Weltgeschichte, Zeitlinie, Magieregeln, Fraktionen, Beziehungen, Aktstruktur, Missionsliste, Entscheidungen, Enden.
 Figurenblätter: [CHARACTER_BIBLE](CHARACTER_BIBLE.md). Spielmechanik der Magie: [GDD §4](GDD.md#4-magiesystem-spielmechanik).
 
-Grundregel für alle Texte: **eigene Welt, eigene Begriffe.** Keine Latein-Zaubersprüche, keine Begriffe aus bekannten Zaubererwelten. Unsere Sprache der Magie ist **Musik und altes Deutsch**, die alte Zivilisation spricht **Kael** (eigene Kunstsprache, §3.5).
+Grundregel für alle Texte: **eigene Welt, eigene Begriffe.** Keine Latein-Zaubersprüche, keine Begriffe aus bekannten Zaubererwelten. Unsere Sprache der Magie ist **Licht und altes Deutsch**, die alte Zivilisation spricht **Kael** (eigene Kunstsprache, §3.5).
 
 ---
 
@@ -26,15 +26,15 @@ Velmark ist ein Kontinent aus Hochland, Wäldern und rauer Küste, technisch ung
 
 | Zeit | Ereignis |
 |---|---|
-| ~3000 v. E. | **Die Kael** besiedeln das heutige Kaelschlucht-Becken, damals fruchtbar. Sie entdecken, dass die Welt auf einer Grundrune schwingt, und lernen, ihn zu hören. |
-| ~2200 v. E. | Blütezeit. Die Kael „singen“ Inseln in den Himmel (heute: die Treibenden Inseln) und legen die **Adern** in Stimmung: Kraftlinien, die Klang durch das Land tragen. |
-| ~1200 v. E. | **Das Erlöschen.** Die Hohe Zeichnerin **Nymrael** versucht mit der Ur-Rune, den Tod umzuschreiben. Der Ton bricht. Das Becken verdorrt zur Wüste, das Volk der Kael verschwindet in den **Nachbild**, die Welt aus allem, was ungeschehen gemacht wurde. Nymrael bleibt dort gefangen (heute: „Nym“, die Echofrau). |
+| ~3000 v. E. | **Die Kael** besiedeln das heutige Kaelschlucht-Becken, damals fruchtbar. Sie entdecken, dass die Welt auf einer Grundrune glimmt, und lernen, ihn zu sehen. |
+| ~2200 v. E. | Blütezeit. Die Kael „zeichnen“ Inseln in den Himmel (heute: die Treibenden Inseln) und legen die **Adern** in Prägung: Kraftlinien, die Licht durch das Land tragen. |
+| ~1200 v. E. | **Das Erlöschen.** Die Hohe Zeichnerin **Nymrael** versucht mit der Ur-Rune, den Tod umzuschreiben. Das Zeichen bricht. Das Becken verdorrt zur Wüste, das Volk der Kael verschwindet in das **Nachbild**, die Welt aus allem, was ungeschehen gemacht wurde. Nymrael bleibt dort gefangen (heute: „Nym“, die Echofrau). |
 | 1200–0 v. E. | Zersplitterte Reiche. Die **Siegelkriege**: Wirker-Fürsten kämpfen um Aderknoten. |
-| 0 n. E. | Die Freien Zünfte und die Hüter der Adern errichten auf dem **Ewigen Fels**, einem summenden Felsen auf dem größten Aderknoten am Ilsensee, eine neutrale Schule: **Nocturna** („die Nächtliche“, weil der Fels nachts unter den Monden am lautesten summt). Ein Ort, an dem Runenwirker lernen, statt zu kämpfen. |
+| 0 n. E. | Die Freien Zünfte und die Hüter der Adern errichten auf dem **Ewigen Fels**, einem glimmenden Felsen auf dem größten Aderknoten am Ilsensee, eine neutrale Schule: **Nocturna** („die Nächtliche“, weil der Fels nachts unter den Monden am lautesten glimmt). Ein Ort, an dem Runenwirker lernen, statt zu kämpfen. |
 | 402 n. E. | Nocturna bekommt seine vier Türme. Jeder Turm wird von einer anderen Gruppe gestiftet (§5). |
 | 655 n. E. | Gründung des **Hohen Kollegiums** in Aurenburg. Ende der Siegelkriege. Das Kollegium regiert Velmark als Rat der Magister. |
 | 661 n. E. | **Edikt der Verhüllung:** Forschung an der Ur-Rune wird bei Verbannung verboten. Kael-Artefakte gehören dem Kollegium. |
-| 789 n. E. | **Die Nacht von Brandheim.** Ein geheimes Kollegiums-Experiment unter Leitung von Magistra **Edda Vornholt** und Magister **Ruprecht von Stauffen** versucht, die Ur-Rune kontrolliert zu nutzen (als Energiequelle). In einer Doppelnacht bricht der Ton. Die Stadt Brandheim wird binnen Sekunden „ungeschehen“: Häuser stehen noch, aber farblos, und 3000 Menschen sind verschwunden. Überlebende: ein Säugling (der **Spieler**) und ein 19-jähriger Wirker-Student, **Theodric Vaal**, der seine Familie verliert. Das Kollegium vertuscht alles als „Aderbrand“. |
+| 789 n. E. | **Die Nacht von Brandheim.** Ein geheimes Kollegiums-Experiment unter Leitung von Magistra **Edda Vornholt** und Magister **Ruprecht von Stauffen** versucht, die Ur-Rune kontrolliert zu nutzen (als Energiequelle). In einer Doppelnacht bricht die Rune. Die Stadt Brandheim wird binnen Sekunden „ungeschehen“: Häuser stehen noch, aber farblos, und 3000 Menschen sind verschwunden. Überlebende: ein Säugling (der **Spieler**) und ein 19-jähriger Wirker-Student, **Theodric Vaal**, der seine Familie verliert. Das Kollegium vertuscht alles als „Aderbrand“. |
 | 790–805 n. E. | Theodric wird zum **Lichtlosen** und gründet im Verborgenen **die Stille Hand**. Er hält Magie selbst für die Ursache allen Unglücks. |
 | 800 n. E. | Edda verlässt das Kollegium und wird Lehrerin in Nocturna. Sie sucht seit Jahren das Kind aus Brandheim. |
 | 812 n. E. | **Spielbeginn.** Der Spieler (15) kommt als Spätberufener nach Nocturna. Er/sie wuchs in einem Waisenhaus in Kesselbrunn auf und weiß nichts von Brandheim. |
@@ -48,7 +48,7 @@ Velmark ist ein Kontinent aus Hochland, Wäldern und rauer Küste, technisch ung
 2. **Jedes Siegel braucht Atem, Hände und eine Grundrune.** Der Atem ist die Kraft des Wirkers, die Finger ziehen die Linien (jeder Finger eine), die Grundrune bestimmt, was geschieht.
 3. **Kein Zeichen verlischt ganz.** Was gewirkt wird, hinterlässt eine Spur. Darum gibt es Folgen. (Die Kael wussten: Was ungeschehen gemacht wird, verschwindet nicht, es fällt ins Nachbild.)
 
-**Die Ur-Rune bricht das dritte Gesetz scheinbar.** Sie ist die Rune unter allen Runen. Wer sie zeichnet, braucht weder Fingerspiel noch Grundrune: Sie nimmt der Welt etwas weg (Licht, Farbe, Erinnerung, Existenz). Das Weggenommene landet im Nachbild. Darum wird die Welt um einen Ur-Rune-Wirker herum dunkler und grauer.
+**Die Ur-Rune bricht das dritte Gesetz scheinbar.** Sie ist die Rune unter allen Runen. Wer sie zeichnet, braucht weder Fingerspiel noch Grundrune: Sie nimmt der Welt etwas weg (Licht, Farbe, Erinnerung, Existenz). Das Weggenommene landet im Nachbild. Darum wird die Welt um eine Ur-Rune-Wirker herum dunkler und grauer.
 
 ### 3.2 Die sieben Grundrunen
 
@@ -132,12 +132,12 @@ Jede Region hat mindestens ein fröhliches und ein unheimliches Dorf (Design-Reg
 ## 5. Nocturna – Akademie
 
 - **Gründung:** 0 n. E. durch Zünfte und Hüter als neutrale Schule. Grundsatz über dem Tor: *„Hier lernt man sehen, bevor man zeichnet.“*
-- **Architektur:** Romanisch-gotischer Kern (Große Halle, Kreuzgang) aus grauem Granit auf dem Fels, jüngere Türme in hellem Kalkstein mit Kupferdächern (grün patiniert). Überall Lichtarchitektur: Runenlichtkammern, Glockenstühle, Röhren, durch die der Fels summt.
+- **Architektur:** Romanisch-gotischer Kern (Große Halle, Kreuzgang) aus grauem Granit auf dem Fels, jüngere Türme in hellem Kalkstein mit Kupferdächern (grün patiniert). Überall Lichtarchitektur: Runenlichtkammern, Glockenstühle, Röhren, durch die der Fels glimmt.
 - **Die vier Türme** (= Häuser, Details in CHARACTER_BIBLE §3): Aschenhain (Ost), Silberquell (Nord), Sturmkamm (West), Moosgrund (Süd).
 - **Bereiche:** Große Halle mit hängender Lichtkrone · 4 Turm-Gemeinschaftsräume · Bibliothek „Das Auge“ mit verbotener Abteilung „Die Dunkle Kammer“ · 8 Klassenräume (Runenkunde, Schlagsiegel, Schutzsiegel, Elementarkunde, Wandelkunde, Tränkekunde, Kreaturenkunde, Sternkunde) + Duellsaal · Gewächshäuser · Kreaturen-Gehege am See · Observatorium auf dem Nordturm · Kerker (alte Gefängnisse der Siegelkriege) · Glockenturm · 3 Innenhöfe · Bootssteg · **mind. 15 Geheimgänge** (Liste in Phase 5).
 - **Veränderung:** Akt 1 Herbstfest „Ilsenlicht“ · Akt 2 Wintersperre nach Angriff · Akt 3 Turnier · Akt 4 Angriff, Westflügel und Glockenturm zerstört · Akt 5 Wiederaufbau (abhängig von Entscheidungen).
 - **Lehrkräfte in Akt 1:** Edda Vornholt (Runenkunde), Haldor Brams (Schlagsiegel), Tobiah Grell (Schutzsiegel, Duellkunde), Bruni Kesselmayr (Elementarkunde, Tränke; geht nach Akt 1 in den Ruhestand, darum kommt in Akt 2 Corvin Hale), Pim Ollendorf (Wandelkunde), Saphira Lindqvist (Kreaturenkunde), Ilka Morgenroth (Sternkunde). Dazu Mutter Gundel (Küche), Herr Staub (Bibliothek), Gärtnerin Rosa.
-- **Die Akademie lebt:** die launische Lichtkrone der Großen Halle, sprechende Teekessel in jedem Turm (Kessel Klaus und seine Brüder), Ottilie die wandelnde Laterne als Nachtwache, die Runentreppe, die Lauscher in den Wänden (Gerüchte), Lichtspuren (leuchtende Echos früherer Schüler), Glimmfalter als Post, der Speisefluss, der Sessel Barnabas, der Glockenwels im See, die Turmlichter statt Passwörtern, der Funkenwettstreit der Türme, Funkenball als Sport, der geheime Streich-Club „Die Schiefen Töne“. Alles dazu, inkl. 15 Geheimgängen, Tagesablauf und Jahreskreis: [AKT1_SCHULLEBEN.md](AKT1_SCHULLEBEN.md).
+- **Die Akademie lebt:** die launische Lichtkrone der Großen Halle, sprechende Teekessel in jedem Turm (Kessel Klaus und seine Brüder), Ottilie die wandelnde Laterne als Nachtwache, die Runentreppe, die Lauscher in den Wänden (Gerüchte), Lichtspuren (leuchtende Echos früherer Schüler), Glimmfalter als Post, der Speisefluss, der Sessel Barnabas, der Glockenwels im See, die Turmlichter statt Passwörtern, der Funkenwettstreit der Türme, Funkenball als Sport, der geheime Streich-Club „Die Krummen Linien“. Alles dazu, inkl. 15 Geheimgängen, Tagesablauf und Jahreskreis: [AKT1_SCHULLEBEN.md](AKT1_SCHULLEBEN.md).
 - **Feste im ersten Jahr:** Willkommensabend · Ilsenlicht (Herbst) · Firnnacht (Winter) · Wachsfest (Frühling) · Siegelprobe (Prüfungen) · Doppelnacht (Jahresende).
 
 ## 6. Fraktionen
@@ -152,7 +152,7 @@ Jede Region hat mindestens ein fröhliches und ein unheimliches Dorf (Design-Reg
 
 ### 6.1 Runenbrecher (Schwarzmagier)
 
-Im Volksmund „Schwarzmagier“. Wirker, die Siegel **absichtlich verstimmen**: Ihre Magie klingt schief, sie verflucht, lähmt, macht Menschen zu Marionetten. Sie herrschen über abgelegene Dörfer durch Angst. Sie sind **nicht** die Stille Hand (die will alle Magie beenden), sondern deren Gegenteil: Sie wollen Magie ohne Grenzen und ohne Gewissen. Ab Akt 3 versucht die Stille Hand, Runenbrecher als Beweis zu benutzen, dass Magie böse ist.
+Im Volksmund „Schwarzmagier“. Wirker, die Siegel **absichtlich verzerren**: Ihre Magie leuchtet krumm, sie verflucht, lähmt, macht Menschen zu Marionetten. Sie herrschen über abgelegene Dörfer durch Angst. Sie sind **nicht** die Stille Hand (die will alle Magie beenden), sondern deren Gegenteil: Sie wollen Magie ohne Grenzen und ohne Gewissen. Ab Akt 3 versucht die Stille Hand, Runenbrecher als Beweis zu benutzen, dass Magie böse ist.
 Gegner-Typen: GDD §5.1. Optik: ART_BIBLE §2.1.
 
 **Untergrund (Teil der Zünfte-Questreihe):** **Die Grauen Finken**, Widerstand in Aurenburgs Senke gegen das Kollegium, Anführer **Fink**.
@@ -172,7 +172,7 @@ Gegner-Typen: GDD §5.1. Optik: ART_BIBLE §2.1.
    (Verräter, Akt 4)                    ▲ beide Brandheim-Überlebende
                                         │
  Nym (Nachbild) ── kennt die Ur-Rune ── spricht zum Spieler in Träumen
- Ambros Kettler ── stimmt die Ringe; kannte die Eltern des Spielers
+ Ambros Kettler ── prägt die Ringe; kannte die Eltern des Spielers
  Tobiah Grell, Saphira Lindqvist ── Lehrkräfte, Schutzfiguren (einer kann in Akt 4 sterben)
  Nell Tiedemann (Tiedmar) · Fink (Aurenburg) · Mutter Quendel (Hüter) ── Verbündete der Regionen
 ```
@@ -192,14 +192,14 @@ Missionsdesign (Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entsche
 | ID | Mission | Inhalt |
 |---|---|---|
 | M101 | Das Boot über den Ilsensee 🎬 | Charakter-Editor. Ein Glimmfalter mit der Einladung flattert ins Waisenhaus von Kesselbrunn (Kinder jagen ihn durch den Schlafsaal). Ankunft bei Nebel, Treffen mit Lio im Boot, der Glockenwels taucht neben dem Boot auf, erster Blick auf Nocturna, Laternenkrähen begrüßen das Boot. Erstes Schnippen: *Funkenschnipp* zündet die Bootslaterne. Tutorial Bewegung. |
-| M102 | Die Turmwahl | Willkommensabend in der Großen Halle: Speisefluss, Tischzauber, die Lichtkrone summt. Gespräche mit den vier Turmsprechern, Wahl des Turms. Führung über die Runentreppe (falscher Ton = Rutsche), erste Turmlicht, Kessel Klaus, eigenes Turmzimmer. Nachts der erste Blick auf Ottilie. |
-| M103 | Der erste Ton | Runenkunde bei Edda: die drei Gesetze, *Runengriffel*, erste Kernsiegel **Leichtschein** (Federn, dann Ollendorfs entlaufene Tische), danach **Probier-Modus**: die erste selbst entdeckte Grundform. Nachmittags Duellsaal-Tutorial bei Grell (Runenschild, Reinschein). Abends zeigt Lio seinen ersten Streich (*Kitzelschein*). |
-| M104 | Deine ersten Ringe | Bootsausflug nach Kesselbrunn: Markt, Bäckerin Hedda, Jupp mit dem Akkordeon (erster **Meister**: Bedingung erfüllen, Siegelbuch lernen). Ambros Kettler stimmt die ersten Runenringe, die Ringfarbe färbt ab jetzt die Magie. Er erkennt etwas und schweigt. Markt-Tutorial, Barbier und Schneiderin (Personalisierung). |
+| M102 | Die Turmwahl | Willkommensabend in der Großen Halle: Speisefluss, Tischzauber, die Lichtkrone glimmt. Gespräche mit den vier Turmsprechern, Wahl des Turms. Führung über die Runentreppe (krumme Linie = Rutsche), erste Turmlicht, Kessel Klaus, eigenes Turmzimmer. Nachts der erste Blick auf Ottilie. |
+| M103 | Die erste Rune | Runenkunde bei Edda: die drei Gesetze, *Runengriffel*, erste Kernsiegel **Leichtschein** (Federn, dann Ollendorfs entlaufene Tische), danach **Probier-Modus**: die erste selbst entdeckte Grundform. Nachmittags Duellsaal-Tutorial bei Grell (Runenschild, Reinschein). Abends zeigt Lio seinen ersten Streich (*Kitzelschein*). |
+| M104 | Deine ersten Ringe | Bootsausflug nach Kesselbrunn: Markt, Bäckerin Hedda, Jupp mit dem Akkordeon (erster **Meister**: Bedingung erfüllen, Siegelbuch lernen). Ambros Kettler prägt die ersten Runenringe, die Ringfarbe färbt ab jetzt die Magie. Er erkennt etwas und schweigt. Markt-Tutorial, Barbier und Schneiderin (Personalisierung). |
 | M105 | Das Flüstern im Raunwald | Kreaturenkunde-Ausflug mit Saphira (*Schlummerlicht*, *Lockruf*), Glimmermotten-Wiese, Lio verirrt sich und folgt einem Nebelfuchs im Kreis, Pilzhausen und Großmutter Morchel, erste Kämpfe (Pilzbrut), Hüter-Begegnung. Am Waldrand der erste Blick auf Krähenhain (Gruselkontrast). |
 | M106 | Ilsenlicht 🎬 | Herbstfest: Laternen auf dem See, Laternenregatta, Kürbisgrinsen, Festsiegel, die Stillen Wächter tanzen. Aurelia fordert zum Duell (Sieg oder faires Verlieren öffnet später ihre Stilsiegel). In der Nacht der erste Traum von Nym. |
-| M107 | Die Dunkle Kammer | Nachts mit Lio unterwegs: an Ottilie vorbei, über den Flüsterkorridor, Hilfe von den Schiefen Tönen (Klinkenzauber), durch den Bücherschlund in die verbotene Bibliotheksabteilung. Ein Kael-Buch reagiert auf den Spieler. Ottilie erwischt beide auf dem Rückweg: Nachsitzen bei Edda, die zu lange auf das Buch schaut. |
+| M107 | Die Dunkle Kammer | Nachts mit Lio unterwegs: an Ottilie vorbei, über den Flüsterkorridor, Hilfe von den Krummen Linien (Klinkenzauber), durch den Bücherschlund in die verbotene Bibliotheksabteilung. Ein Kael-Buch reagiert auf den Spieler. Ottilie erwischt beide auf dem Rückweg: Nachsitzen bei Edda, die zu lange auf das Buch schaut. |
 | M108 | Erwachen 🎬 | Winter. Wald-Training mit Ausbilder Varn, der manipuliert ist. Die Ur-Rune bricht aus dem Spieler heraus (Verstummen): Der Raunwald wird für einen Moment farblos und still. Story-Boss 1. Der Musterbruch des Akts. |
-| M109 | Was hast du getan? | Folgen: Edda deckt den Spieler. Die Lauscher tragen Gerüchte durch die Akademie, die Lichtkrone klingt schief, Mitschüler weichen aus. Die Freunde halten dagegen: Firnnacht, Schneeballschlacht, Eis-Funkenball, Kakao am Kamin. Erste Spur der Stillen Hand (schwarzer Handschuh bei Varn). |
+| M109 | Was hast du getan? | Folgen: Edda deckt den Spieler. Die Lauscher tragen Gerüchte durch die Akademie, die Lichtkrone zeigt ein verzerrtes Muster, Mitschüler weichen aus. Die Freunde halten dagegen: Firnnacht, Schneeballschlacht, Eis-Funkenball, Kakao am Kamin. Erste Spur der Stillen Hand (schwarzer Handschuh bei Varn). |
 | M110 | Die Doppelnacht ⚖ | Jahresende nach der Siegelprobe: Funkenwettstreit, Jahresgefüge der Türme, Mondtau. Danach spricht Nym. **Entscheidung 1:** Edda die Wahrheit sagen oder die Kraft verbergen. |
 
 **Akt 2 – Schatten im Inneren (Jahr 2, 813/814)**
@@ -257,7 +257,7 @@ Missionsdesign (Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entsche
 | M504 | Das Haus, das es nicht gibt | Die Erinnerung des Spielers an seine Eltern in Brandheim. Starke Emotions-Szene. |
 | M505 | Nymrael ⚖ | **Entscheidung 6:** Nym befreien (sie will zurück in die Welt) oder sie binden (ihre Kraft nutzen, um das Nachbild zu verschließen). |
 | M506 | Die gefangenen Schüler | Befreiung, Kampf im schwebenden Brandheim. |
-| M507 | Der Chor der Stillen Hand | Großer Kampf, Verbündete (nach Entscheidungen) treten auf. |
+| M507 | Der Kreis der Stillen Hand | Großer Kampf, Verbündete (nach Entscheidungen) treten auf. |
 | M508 | Der Lichtlose | Story-Boss 5, Phase 1–2 in der Welt (Aurenburg-Glockenturm), Phase 3 im Nachbild. |
 | M509 | Die Grundrune 🎬 | Finale Wahl der Endung (abhängig von Flags, siehe §9). |
 | M510 | Epilog: Das nächste Jahr | Rückkehr nach Nocturna, Varianten je nach Entscheidungen, Abschlussfeier. |
@@ -279,9 +279,9 @@ Dazu laufende Werte: **Nachbild-Belastung** des Spielers (Summe über das Spiel)
 
 | Ende | Bedingung | Inhalt |
 |---|---|---|
-| **A: Neue Stimmung** (bestes Ende) | Nachbild-Belastung < 50 %, mind. 2 Fraktionen ≥ Geschätzt, `E6_BindNym` oder Nym-Beziehung hoch | Der Spieler spielt die Ur-Rune nicht zum Löschen, sondern stimmt die Adern neu. Magie bleibt, wird aber sanfter. Das Nachbild schließt sich, Brandheim bekommt seine Farbe zurück (die Verschwundenen nicht). |
+| **A: Neue Stimmung** (bestes Ende) | Nachbild-Belastung < 50 %, mind. 2 Fraktionen ≥ Geschätzt, `E6_BindNym` oder Nym-Beziehung hoch | Der Spieler spielt die Ur-Rune nicht zum Löschen, sondern prägt die Adern neu. Magie bleibt, wird aber sanfter. Das Nachbild schließt sich, Brandheim bekommt seine Farbe zurück (die Verschwundenen nicht). |
 | **B: Die Stille** | Spieler gibt dem Lichtlosen nach (Dialogoption im Finale) oder Verbündete fehlen | Alle Magie verstummt. Nocturna wird eine gewöhnliche Schule. Bittersüß: kein Brandheim mehr, aber auch kein Ilsenlicht. |
-| **C: Der Erste Ton** (dunkles Ende) | Nachbild-Belastung > 75 % und Wahl im Finale | Der Spieler nimmt die Macht selbst, schreibt das Kollegium „um“ und regiert Velmark. Freunde wenden sich ab. |
+| **C: Die Erste Rune** (dunkles Ende) | Nachbild-Belastung > 75 % und Wahl im Finale | Der Spieler nimmt die Macht selbst, schreibt das Kollegium „um“ und regiert Velmark. Freunde wenden sich ab. |
 | **D: Das Opfer** | `E6_FreeNym` und hohe Lio- oder Aurelia-Beziehung | Der Spieler (oder bei sehr hoher Beziehung: Lio/Aurelia an seiner Stelle, wählbar) bleibt im Nachbild, um ihn von innen zu verschließen. Nym kehrt zurück. |
 
 **Epilog-Bausteine** (kombiniert nach Flags, je 20–40 s Standbild + Erzählerstimme): Nocturna (wiederaufgebaut/Ruine/Denkmal) · Lio & Mara · Aurelia (Kanzlerin, Exil, Lehrerin) · Edda (Strafe, Ruhe, Tod im Finale) · Graumoor · Aurenburg · Hüter · Zünfte · Kreaturen-Schutzgebiet · Turnierchampion · Tiedmar-Fall · Kael-Entschlüsselung.
@@ -305,4 +305,4 @@ Dazu laufende Werte: **Nachbild-Belastung** des Spielers (Summe über das Spiel)
 - Dialoge: natürlich, knapp, mit Humor in der Freundesgruppe, ernst und leise bei den Erwachsenen. Keine Pathos-Monologe ohne Grund.
 - Lehrkräfte siezen Schüler, Schüler duzen sich. Der Lichtlose siezt immer (höflich, kalt).
 - Kein Fluchen über „verdammt“ hinaus. Eigene Ausrufe: „Bei beiden Monden!“, „Stimm dich ab!“ (= beruhig dich), „Spiegelkopf“ (= Dummkopf).
-- Englische Fassung: Begriffe übersetzen (Siegel = *Air* (wie eine Melodie, nicht „Weave“) / Runenring = *Tuning Ring* / Nachbild = *The Afterimage* / Ur-Rune = *The Undertone* / Stille Hand = *The Silent Hand*). Glossar in Phase 2 als String Table.
+- Englische Fassung: Begriffe übersetzen (Siegel = *Air* (wie ein Muster, nicht „Weave“) / Runenring = *Tuning Ring* / Nachbild = *The Afterimage* / Ur-Rune = *The Undertone* / Stille Hand = *The Silent Hand*). Glossar in Phase 2 als String Table.

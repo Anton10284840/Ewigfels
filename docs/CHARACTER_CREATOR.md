@@ -15,7 +15,7 @@ Reihenfolge = Schritte der geführten Erstellung:
 | 1 | Kopf | 12 fertige Köpfe (alle Hauttöne, jeder bringt seinen Hautton mit), darunter Hautton (12 Tupfer) und Augenfarbe (12 Tupfer) | Spiegelhexe (Raunwald) |
 | 2 | Haare | 10 Frisuren am Start (+6 im Laden), Haarfarbe, Brauen, Bart | Barbier & Haarstube |
 | 3 | Statur | 3 Körperbauten, Größe in 3 Stufen (kleiner · mittel · größer) | Spiegelhexe |
-| 4 | Zeichen | Sommersprossen, Muttermal, Narben, Lidstrich, Lippenfarbe, Rouge (antippen = an/aus, bis 8); im Laden Tattoos, Bemalung; ab Akt 3 leuchtende Klang-Runen | Tätowierer & Malerin |
+| 4 | Zeichen | Sommersprossen, Muttermal, Narben, Lidstrich, Lippenfarbe, Rouge (antippen = an/aus, bis 8); im Laden Tattoos, Bemalung; ab Akt 3 leuchtende Licht-Runen | Tätowierer & Malerin |
 | 5 | Kleidung | erst das Teil (10 Slots: Hut, Gesicht, Hals, Oberteil, Umhang, Gürtel, Handschuhe, Hose, Schuhe, Tasche), dann Farbe + zweite Farbe, „Diese Farben für alles“. 23 Stücke am Start, 11 im Laden, Uniform + Turm-Umhang über die Story | Schneiderei (alles), Handschuhmacher (Handschuhe), Turmzimmer-Spiegel (nur umfärben, gratis) |
 | 6 | Ring | Metall + **Farbe deiner Magie** (Quarz, der Ring ist ein Erbstück von zu Hause) | Ringschmied Ambros |
 | 7 | Stimme | hell / mittel / tief, antippen spielt sie vor | Spiegelhexe |

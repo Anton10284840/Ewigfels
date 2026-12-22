@@ -92,7 +92,7 @@
           "target": "Notentreppe_Melodie",
           "marker": "Notentreppe",
           "text": {
-            "de": "Lauf die Melodie der Runentreppe",
+            "de": "Lauf die Zeichenfolge der Runentreppe",
             "en": "Walk the melody of the Note Stair"
           }
         },

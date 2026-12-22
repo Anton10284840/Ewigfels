@@ -8,24 +8,24 @@ Story-Bosse: [missions/BOSSE.md](missions/BOSSE.md).
 
 ## 1. Grusel-Regeln (gelten für alle dunklen Gegner)
 
-Nocturna ist verspielt. Darum muss der Grusel **echt** sein, sonst wirkt er wie Kostüm. Unsere Welt ist aus Klang gemacht, also ist unser Grusel vor allem **Klang, der fehlt oder falsch ist**.
+Nocturna ist verspielt. Darum muss der Grusel **echt** sein, sonst wirkt er wie Kostüm. Unsere Welt ist aus Mustern gemacht, also ist unser Grusel vor allem **ein Muster, das fehlt oder falsch ist**.
 
 1. **Hören vor Sehen.** Jeder dunkle Gegner kündigt sich zuerst über den Ton an (Tabelle „Erkennung“). Wer gut zuhört, ist vorgewarnt. Kopfhörer lohnen sich.
 2. **Stille ist die Warnung.** Bei Stille-Hand- und Nachbild-Gegnern wird zuerst die Umgebung leiser: Vögel, Wind, Musik dünnen aus. Das ist unheimlicher als jedes Brüllen.
-3. **Schief ist böse.** Runenbrecher klingen verstimmt: Ihre Siegel sind einen Viertelton daneben, ihre Melodien kippen. Das Ohr merkt es, bevor der Kopf es versteht.
+3. **Schief ist böse.** Runenbrecher leuchten verzerrt: Ihre Siegel sind eine krumme Linie daneben, ihre Muster kippen. Das Auge merkt es, bevor der Kopf es versteht.
 4. **Kein Schreck ohne Vorwarnung.** Keine billigen Jumpscares. Grusel entsteht aus Erwartung: Die Puppe hat sich bewegt, als man nicht hinsah. Ausnahme: maximal ein echter Schreckmoment pro Gruseldorf, gut vorbereitet.
 5. **Menschen, keine Monster.** Runenbrecher und Stille Hand sind Menschen mit Gründen. Viele ergeben sich bei wenig Leben (`surrender`), manche kann man befreien oder überreden. Nur Nachbild-Wesen und Konstrukte kämpfen bis zum Ende.
 6. **Opfer sind keine Gegner.** Marionetten-Dorfbewohner, Bergleute unter Pulsstein-Zwang und verzauberte Tiere werden **nicht** getötet: Man löst den Zauber (Faden kappen, Stein zerschlagen, Schlummerlicht). Wer es trotzdem tut, verliert Ruf und das Dorf erinnert sich.
 7. **Grusel-Regler** in den Optionen (Barrierefreiheit): „Voll“, „Mild“ (keine Gesichter im Rauch, Puppen ohne Augen, Echos leiser), „Ruhig“ (Grusel nur angedeutet). Das Gameplay bleibt gleich.
 
-**Klang-Erkennungszeichen der vier dunklen Gruppen**
+**Muster-Erkennungszeichen der vier dunklen Gruppen**
 
 | Gruppe | Man hört zuerst … | Man sieht zuerst … |
 |---|---|---|
 | Stille Hand | ein Metronom-Ticken, dann verstummen Vögel im Umkreis | schwarze Handschuhe, synchrone Schritte |
-| Runenbrecher | eine bekannte Melodie, die schief wird (Kinderlied, Tischzauber) | Fäden, Puppen, verriegelte Fenster, zu breite Lächeln |
-| Nachbild-Wesen | Töne, die rückwärts laufen; das eigene Echo kommt zu spät | Farbe verschwindet, Licht kommt von unten |
-| Kael-Konstrukte | tiefes Summen in Stein, Saiten, die sich spannen | Glas und Stein, der atmet |
+| Runenbrecher | eine bekannte Zeichenfolge, die schief wird (Kinderlied, Tischzauber) | Fäden, Puppen, verriegelte Fenster, zu breite Lächeln |
+| Nachbild-Wesen | Runen, die rückwärts laufen; das eigene Leuchten kommt zu spät | Farbe verschwindet, Licht kommt von unten |
+| Kael-Konstrukte | tiefes Glimmen in Stein, Linien, die sich spannen | Glas und Stein, der atmet |
 
 ---
 
@@ -35,19 +35,19 @@ Spalten: **Akt** = ab wann · **Verhalten** = was die KI tut (StateTree, GDD §5
 
 ### 2.1 Stille Hand (Orden, Akt 1–5)
 
-Ziel: Magie verstummen lassen. Kämpfen diszipliniert, im Takt, gemeinsam. Waffen: Stäbe, Klingen, **Pulssteine** (schwarze Steine mit Metronomzeiger, verstummen Siegel).
+Ziel: Magie erlöschen lassen. Kämpfen diszipliniert, im Puls, gemeinsam. Waffen: Stäbe, Klingen, **Pulssteine** (schwarze Steine mit Metronomzeiger, erlöschen Siegel).
 
 | ID | Name | Akt | Aussehen | Verhalten | Fähigkeiten | Schwäche | Grusel |
 |---|---|---|---|---|---|---|---|
 | `Novize` | Novize | 1 | graue Kutte, Kapuze, schwarzer Handschuh rechts, Gesicht halb verhüllt | Nahkampf in Gruppen, greift auf Befehl des Löschers an, ergibt sich bei 15 % Leben | Hieb, Ansturm, wirft Pulsstein-Splitter (verstummt 2 s) | Glanz (Runenschild-Konter), allein schwach | Sie sprechen nie. Sie zählen. |
 | `Schweiger` | Schweiger | 2 | schwarze Kutte, Mund mit Leder verbunden, Arme voller Pulsstein-Ringe | Nahkampf, sucht den Wirker mit der meisten Magie (Spieler), drängt in die Ecke | **Verstummen-Griff** (packt, das nächste Siegel schlägt fehl), Schweigekegel, Rammstoß | Strom (springt über die Ringe), Abstand halten | Im Umkreis von 8 m wird der Ton dumpf, auch die Musik |
 | `Taktgeber` | Löscher | 2 | Mantel mit Metronom auf der Brust, Schwarzer Griffel | hält Abstand, **synchronisiert** alle Verbündeten: sie greifen exakt gleichzeitig an | Taktbefehl (4 Schläge, auf 4 alle), Lichtpfeil, Takt-Schild für Verbündete | laute Siegel auf Schlag 3 bringt die ganze Gruppe aus dem Takt; zuerst ausschalten | Das Ticken wird lauter, je näher man kommt |
-| `Choralist` | Schatten | 2 | weiße Halbmaske ohne Mund, langer Talar | hinten, singt Verbündete stärker, flieht vor Nahkampf | Stärkungskreis (+30 % Schaden Verbündete), Stiller Chor (Feld, in dem Siegel doppelt Atem kosten), Heilsummen | Unterbrechen (jeder Treffer bricht den Gesang), Glut | Sein Gesang ist schön. Das macht es schlimmer. |
+| `Choralist` | Schatten | 2 | weiße Halbmaske ohne Mund, langer Talar | hinten, zeichnet Verbündete stärker, flieht vor Nahkampf | Stärkungskreis (+30 % Schaden Verbündete), Stiller Kreis (Feld, in dem Siegel doppelt Atem kosten), Heilglimmen | Unterbrechen (jeder Treffer bricht das Muster), Glut | Sein Muster ist schön. Das macht es schlimmer. |
 | `Dirigentenwache` | Dirigentenwache | 3 | schwarze Plattenrüstung mit Runenlinien, Turmschild aus Pulsstein | Elite, schützt Schatten, blockt Siegel frontal | Schildwall (frontal immun), Schildstoß, Verstummen-Welle (Kreis 6 m) | von hinten, Leichtschein hebt das Schild an, Grund-Siegel brechen den Stand | Steht still, bis man sich bewegt |
 
 ### 2.2 Runenbrecher (Schwarzmagier, Gruseldörfer, Akt 1–5)
 
-Wirker, die Siegel absichtlich **verstimmen**. Sie herrschen durch Angst über abgelegene Dörfer. Erkennungszeichen: Eine Melodie, die schief wird. Jeder Gruseldorf-Herrscher ist eine Variante dieser fünf Typen (Liste §3).
+Wirker, die Siegel absichtlich **verzerren**. Sie herrschen durch Angst über abgelegene Dörfer. Erkennungszeichen: Eine Zeichenfolge, die krumme Linien zieht. Jeder Gruseldorf-Herrscher ist eine Variante dieser fünf Typen (Liste §3).
 
 | ID | Name | Akt | Aussehen | Verhalten | Fähigkeiten | Schwäche | Grusel |
 |---|---|---|---|---|---|---|---|
@@ -143,7 +143,7 @@ Je einer pro Region, am Ende des großen Dungeons. Jeder Boss hat 2–3 Phasen u
 | Weiße Zinnen | **Firnfürst** (Alpha-Firnwolf + Lawine) | Rudel, Alpha koordiniert | Lawinen auslösen oder ablenken (Sturmsiegel) | Eisgeweih brechen | Ja: Welpen aus der Questreihe zurückbringen, er zieht ab | 3 |
 | Kaelschlucht | **Der Letzte Sänger** (Kael-Konstrukt) | spielt Gefüge vor, Spieler spielt Gegengefüge | Kanon (zweistimmig) | Stille-Phase (nur Echoköder) | Nein, aber er ergibt sich und lehrt eine Kael-Siegel | 3 |
 | Treibende Inseln | **Sturmrochen** | Luftkampf auf dem Reittier, Blitzbahnen ausweichen | Wolkenrochen-Schwarm | Sturz durch die Wolkendecke, Sturzflug-Treffer | Ja: Gewitterquarz aus seiner Stirn ziehen, er wird friedlich | 4 |
-| Aurenburg | **Großinquisitor Halmar Dräger** (Kollegium) | Bannschilde, wechselt Grundrune | Bannleuchten-Turm (Glocken stimmen) | Ursiegel brechen den letzten Bann (kostet Ruf Kollegium) | Er ergibt sich bei 10 % (nur bei `E5_Uprising` als Pflichtboss) | 4 |
+| Aurenburg | **Großinquisitor Halmar Dräger** (Kollegium) | Bannschilde, wechselt Grundrune | Bannleuchten-Turm (Runen prägen) | Ursiegel brechen den letzten Bann (kostet Ruf Kollegium) | Er ergibt sich bei 10 % (nur bei `E5_Uprising` als Pflichtboss) | 4 |
 
 ---
 

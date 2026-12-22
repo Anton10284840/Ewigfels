@@ -149,12 +149,12 @@
         },
         {
           "id": "stiller_chor",
-          "de": "Stiller Chor (Siegel kosten doppelt)",
+          "de": "Stiller Kreis (Siegel kosten doppelt)",
           "en": "Silent choir (airs cost double)"
         },
         {
           "id": "heilsummen",
-          "de": "Heilsummen",
+          "de": "Heilglimmen",
           "en": "Healing hum"
         }
       ],
@@ -209,7 +209,7 @@
       "id": "Fluchsaenger",
       "name": {
         "de": "Fluchzeichner",
-        "en": "Hexsinger"
+        "en": "Hexscribe"
       },
       "group": "Missklinger",
       "act": 1,

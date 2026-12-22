@@ -12,7 +12,7 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 | M504 | Das Haus, das es nicht gibt | 45 min | Nachbild-Brandheim | – | Eltern |
 | M505 | Nymrael ⚖ | 45 min | Nyms Kammer | – | Entscheidung 6 |
 | M506 | Die gefangenen Schüler | 55 min | schwebendes Brandheim | Stille Hand | Befreiung |
-| M507 | Der Chor der Stillen Hand | 60 min | Aurenburg + Brandheim | Großschlacht | Verbündete |
+| M507 | Der Kreis der Stillen Hand | 60 min | Aurenburg + Brandheim | Großschlacht | Verbündete |
 | M508 | Der Lichtlose | 60 min | Aurenburg-Glockenturm, Nachbild | Endboss | 3 Phasen |
 | M509 | Die Grundrune 🎬 | 30 min | Nachbild | – | Ende wählen |
 | M510 | Epilog: Das nächste Jahr | 40 min | Nocturna | – | Abschlussfeier |
@@ -42,14 +42,14 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 **Ablauf**
 1. **Der Übergang:** Quendel (oder Nym-Echo) singt den Weg frei, der Spieler spielt die Ur-Rune bewusst. Die Welt kippt: Licht kommt von unten, Schatten sind hell, Ton läuft rückwärts.
 2. **Neue Gesetze (Tutorial ohne Text):**
-   - Siegel klingen rückwärts und wirken umgekehrt: *Funkenschnipp* macht kalt, *Runenschild* zieht an statt abzuwehren. Nur Glanz-Siegel und die Ur-Rune funktionieren normal.
+   - Siegel leuchten rückwärts und wirken umgekehrt: *Funkenschnipp* macht kalt, *Runenschild* zieht an statt abzuwehren. Nur Glanz-Siegel und die Ur-Rune funktionieren normal.
    - Was man ungeschehen macht, kommt hier zurück: Zerstörte Brücken in der Welt sind hier heil.
    - Der Spieler sieht sein eigenes Nachbild-Schatten, der Bewegungen um eine Sekunde verzögert nachmacht (Rätsel: Schatten auf Platten stellen).
 3. **Schwebende Trümmer:** Häuser aus Brandheim, Kael-Tempel, verlorene Schiffe, Ollendorfs Hut von 790.
 4. **Leerkreis:** Schwarm aus verlorenen Stimmen, der Siegel verschluckt. Kampf nur mit Glanz-Siegel und Rückschein.
 
 **Gegner:** Leerkreis, Blasslinge, Splitterwandler.
-**Rätsel:** Schatten-Platten, rückwärts klingende Siegel nutzen.
+**Rätsel:** Schatten-Platten, rückwärts leuchtende Siegel nutzen.
 **Cutscenes:** Übergang (60 s).
 **Belohnung:** 800 EP, Nachbild-Karte.
 
@@ -59,8 +59,8 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 
 **Ablauf**
 1. **Echo-Vor-Kael:** Die Kael leben hier als Echos, wiederholen seit 2000 Jahren ihren letzten Tag.
-2. **Drei Prüfungen** der Kael-Älteren (je ein Siegel der Kael: Chor, Stille, Erinnerung):
-   - **Chor:** eine Koop-Siegel mit Verbündeten wirken (allein: mit Kael-Echos als Partner).
+2. **Drei Prüfungen** der Kael-Älteren (je ein Siegel der Kael: Kreis, Stille, Erinnerung):
+   - **Kreis:** ein Koop-Siegel mit Verbündeten wirken (allein: mit Kael-Echos als Partner).
    - **Stille:** eine ganze Straße durchqueren, ohne einen Ton zu machen, während die Echos um Hilfe rufen.
    - **Erinnerung:** ein Kael-Kind findet seine Mutter nicht. Der Spieler hilft mit Seelenecho. (Spiegelt Nymraels Verlust.)
 3. **Die Kael-Strophe:** Wer alle Prüfungen besteht und Quendels Strophe kennt (oder die Questreihe „Stimmen aus Stein“ abgeschlossen hat), lernt die **zweite Strophe der Grundrune**. Ohne sie ist Ende A nicht möglich.
@@ -91,12 +91,12 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 **Ziel:** Die letzte große Entscheidung vor dem Finale. Mitleid gegen Sicherheit.
 
 **Ablauf**
-1. **Nyms Kammer:** Ein umgedrehter Turm, in dem Nym seit 2000 Jahren gefangen ist. Ihre Fesseln sind Töne, die sie selbst gespielt hat.
-2. **Nym ohne Maske:** Sie gibt alles zu, ohne Ausreden. Sie hat Brandheim nicht verursacht, aber den Ton zum Kind gelenkt. Sie will zurück in die Welt, alt werden, sterben dürfen.
+1. **Nyms Kammer:** Ein umgedrehter Turm, in dem Nym seit 2000 Jahren gefangen ist. Ihre Fesseln sind Runen, die sie selbst gezeichnet hat.
+2. **Nym ohne Maske:** Sie gibt alles zu, ohne Ausreden. Sie hat Brandheim nicht verursacht, aber das Zeichen zum Kind gelenkt. Sie will zurück in die Welt, alt werden, sterben dürfen.
 3. **Die Wahl hängt am Finale:** Wird sie befreit, bleibt das Nachbild offen (sie ist der Riegel). Wird sie gebunden, wird sie zum Schloss, mit dem man das Nachbild verschließen kann, und verlischt dabei.
 4. **Entscheidung 6:**
-   - `E6_FreeNym`: Der Spieler löst die Töne. Nym fällt zum ersten Mal auf den Boden, statt zu schweben, und lacht. Sie kämpft im Finale mit. Ende D möglich, Ende A schwieriger (braucht hohe Nym-Beziehung).
-   - `E6_BindNym`: Der Spieler stimmt ihre Töne zu einem Schloss. Nym nickt. „Das ist gerecht.“ Sie verlischt langsam bis M509. Ende A leichter möglich.
+   - `E6_FreeNym`: Der Spieler löst die Runen. Nym fällt zum ersten Mal auf den Boden, statt zu schweben, und lacht. Sie kämpft im Finale mit. Ende D möglich, Ende A schwieriger (braucht hohe Nym-Beziehung).
+   - `E6_BindNym`: Der Spieler prägt ihre Runen zu einem Schloss. Nym nickt. „Das ist gerecht.“ Sie verlischt langsam bis M509. Ende A leichter möglich.
 
 **Dialoge:** D_M505_Nym (lang, ruhig).
 **Belohnung:** 600 EP, Flags E6.
@@ -109,13 +109,13 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 1. **Schwebendes Brandheim:** Die Stille Hand hat Teile der Stadt zwischen Welt und Nachbild gehoben. Plattformen, Ketten, Glocken.
 2. **Zwölf Schüler** in Pulsstein-Käfigen auf verschiedenen Inseln. Jeder Käfig ein kleines Rätsel (Pulsstein im richtigen Moment zerschlagen, Ketten mit Leichtschein lösen, Wachen synchron ausschalten).
 3. Wer gerettet ist, hilft: Wim baut mit *Wachsschein* Brücken, Panki repariert mit Bastelsiegeln eine Gondel, Mirela findet mit Lichtspurenn versteckte Wege.
-4. **Zeitdruck:** Die Glocken der Stillen Hand stimmen sich ein (Ton wird höher). Wer zu langsam ist, rettet nicht alle (fehlende Schüler kommen im Epilog nicht vor, aber niemand stirbt: Sie werden in M508 befreit, wenn der Lichtlose fällt).
+4. **Zeitdruck:** Die Glocken der Stillen Hand prägen sich ein (Zeichen wird heller). Wer zu langsam ist, rettet nicht alle (fehlende Schüler kommen im Epilog nicht vor, aber niemand stirbt: Sie werden in M508 befreit, wenn der Lichtlose fällt).
 
 **Gegner:** Novizen, Löscher, Dirigentenwachen, Splitterwandler.
 **Rätsel:** 12 Käfige.
 **Belohnung:** 900 EP, `flag:Students_Saved` (Anzahl 0–12).
 
-## M507 – Der Chor der Stillen Hand
+## M507 – Der Kreis der Stillen Hand
 
 **Ziel:** Die große Schlacht. Jede Entscheidung des Spiels zahlt sich aus.
 
@@ -123,7 +123,7 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 1. **Zwei Schauplätze gleichzeitig:** Die Stille Hand marschiert auf Aurenburg (der Lichtlose will die Bannleuchten der Hauptstadt als zweiten Runenlichtkörper), während der Spieler in Brandheim die Haupt-Runenlichtglocke angreift.
 2. **Verbündete erscheinen** (je nach Flags): Hüter über das Moor (`E2_KeyKeepers`), Ediktwachen unter Aurelia (`E5_Negotiate`) oder Graue Finken (`E5_Uprising`), Zünfte mit Nell, Mara mit abtrünnigen Novizen (`E3_MaraRedeemed`), die Stillen Wächter aus Nocturna, Kreaturen aus dem Schutzgebiet (Questreihe „Arche“), Kael-Echos (`flag:Kael_Song`), Nym (`E6_FreeNym`).
 3. **Spielerisch:** Zwischen drei Fronten wechseln (Sturmschwinge), jede Front braucht Hilfe. Mehr Verbündete = mehr Fronten halten sich allein.
-4. **Schatten-Chor:** Hundert Stimmen der Stillen Hand singen gemeinsam ein Verstummen-Feld, das langsam alle Siegel löscht. Der Spieler muss die vier Chorführer ausschalten.
+4. **Schatten-Kreis:** Hundert Schatten der Stillen Hand zeichnen gemeinsam ein Verstummen-Feld, das langsam alle Siegel löscht. Der Spieler muss die vier Kreisführer ausschalten.
 5. **Ende:** Die Runenlichtglocke in Brandheim zerbricht. Aber der Lichtlose ist schon in Aurenburg, auf dem Glockenturm.
 
 **Gegner:** alle Stille-Hand-Typen, Leerkreis.
@@ -137,8 +137,8 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 1. **Aurenburg-Glockenturm, Doppelnacht.** Unter dem Turm kämpfen die Verbündeten.
 2. **Story-Boss: Der Lichtlose** (Details: [BOSSE.md](BOSSE.md#5-der-dirigent-theodric-vaal-akt-5)). Phase 1 und 2 auf dem Turm. Am Ende von Phase 2 spielt er die Ur-Rune mit allen Bannleuchten. Der Turm, die Stadt, der Himmel werden farblos.
 3. **Phase 3 im Nachbild:** Spieler und Lichtlose fallen ins Nachbild, auf eine Insel aus Brandheim. Hier spielt er nicht mehr gegen den Spieler, sondern um ihn herum: Er versucht, den Spieler als Saite zu benutzen.
-4. **Gegengefüge:** Das Schlummerlicht (Brandheim-Quarz) gegen die Ur-Rune des Lichtlosen. Jeder Verbündete, der am Lagerfeuer war, gibt eine Stimme dazu (sichtbar: ihre Farben in der Melodie).
-5. **Der Lichtlose bricht:** Sein Glasquarz zerspringt. Die Stimmen seiner Familie sind frei, sie klingen einen Moment über dem Nachbild. Er sitzt still.
+4. **Gegengefüge:** Das Schlummerlicht (Brandheim-Quarz) gegen die Ur-Rune des Lichtlosen. Jeder Verbündete, der am Lagerfeuer war, gibt eine Stimme dazu (sichtbar: ihre Farben in der Zeichenfolge).
+5. **Der Lichtlose bricht:** Sein Glasquarz zerspringt. Die Stimmen seiner Familie sind frei, sie leuchten einen Moment über dem Nachbild. Er sitzt still.
 6. **Wahl in Dialog:** Den Lichtlosen verschonen (`flag:Vaal_Spared`) oder nicht. Nur verschonen öffnet die Szene, in der er im Ende A in Stille lebt.
 
 **Belohnung:** 2000 EP.
@@ -153,9 +153,9 @@ Alle Verbündeten, die noch leben und dem Spieler vertrauen, tauchen auf. Wer fe
 
 | Ende | Was der Spieler spielt | Bedingungen |
 |---|---|---|
-| **A: Neue Stimmung** | Ur-Rune + Schlummerlicht + Kael-Strophe an allen Aderknoten | NachbildLoad < 50, mind. 2 Fraktionen ≥ Geschätzt, `Has_AderMap`, `Kael_Song`, und `E6_BindNym` oder `rel:Nym>=60` |
+| **A: Neue Prägung** | Ur-Rune + Schlummerlicht + Kael-Siegel an allen Aderknoten | NachbildLoad < 50, mind. 2 Fraktionen ≥ Geschätzt, `Has_AderMap`, `Kael_Song`, und `E6_BindNym` oder `rel:Nym>=60` |
 | **B: Die Stille** | Den Ur-Rune des Lichtlosen zu Ende | immer möglich (Dialogoption „Er hatte recht“), automatisch wenn zu wenige Verbündete (< 2 Ally-Flags) |
-| **C: Der Erste Ton** | Ur-Rune für sich selbst, die Welt nach eigenem Willen | NachbildLoad > 75 |
+| **C: Die Erste Rune** | Ur-Rune für sich selbst, die Welt nach eigenem Willen | NachbildLoad > 75 |
 | **D: Das Opfer** | Ur-Rune nach innen, im Nachbild bleiben und von innen verschließen | `E6_FreeNym` und (`rel:Lio>=60` oder `rel:Aurelia>=60`); bei Werten ≥ 80 bietet sich Lio/Aurelia an, an Stelle des Spielers zu bleiben (wählbar) |
 
 3. **Cutscene je Ende** (90–120 s), dann Epilog.

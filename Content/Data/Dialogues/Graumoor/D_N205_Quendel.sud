@@ -6,7 +6,7 @@
 Quendel: Halt die Pfähle! Ankerhalt! Bei allen Fröschen, halt sie fest!
 Quendel: Das ist sie. Die Königin. Seit dreihundert Jahren im Teich. Sie kommt nie raus. Nie.
 [if {flag.E2_KeyKeepers}]
-Quendel: Sie ist krank. Das Bohren bei Altwacht. Der Ton hat sie vergiftet. Sie greift nicht an, sie sucht Hilfe. Wie ein Kind, das an die Tür schlägt.
+Quendel: Sie ist krank. Das Bohren bei Altwacht. Die Rune hat sie vergiftet. Sie greift nicht an, sie sucht Hilfe. Wie ein Kind, das an die Tür schlägt.
 Quendel: Bring mich zum Teich. Lösch die Irrlichter, sie fressen ihre Kraft. Dann sing ich sie gesund.
 [else]
 [event emotion `angry`]

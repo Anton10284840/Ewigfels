@@ -1,4 +1,4 @@
-# M309 – Der längste Nym-Dialog. Im Nachbild, nach der Vision. Die Ur-Rune stimmt um statt zu löschen. Nym hat die Ur-Rune in Brandheim zum Spieler gelenkt. Wahl: wütend, dankbar, schweigen (rel:Nym).
+# M309 – Der längste Nym-Dialog. Im Nachbild, nach der Vision. Die Ur-Rune prägt um statt zu löschen. Nym hat die Ur-Rune in Brandheim zum Spieler gelenkt. Wahl: wütend, dankbar, schweigen (rel:Nym).
 ===
 [set SpeakerName.Nym "Nym"]
 ===
@@ -7,9 +7,9 @@ Nym: Jetzt hast du es gesehen. Mit meinen Augen. *... meinen Augen ...*
 [event camera `close`]
 [event emotion `sad`]
 Nym: Sie hieß Elin. Sie war vier. Sie hatte Fieber, drei Nächte lang. In der vierten hat sie aufgehört zu atmen. *... aufgehört ...*
-Nym: Ich war die Hohe Zeichnerin der Kael. Ich konnte Flüsse umlenken. Ich konnte Steine zum Blühen singen. Und ich konnte nichts tun. *... nichts tun ...*
-Nym: Also habe ich den Ton gespielt, den niemand spielen darf. Gegen den Tod. Gegen alles, was ihn möglich macht.
-Nym: Der Ton ist gebrochen. Mein Volk ist ins Nachbild gefallen. Das Becken ist verdorrt. Elin ist trotzdem tot geblieben. *... tot geblieben ...*
+Nym: Ich war die Hohe Zeichnerin der Kael. Ich konnte Flüsse umlenken. Ich konnte Steine zum Blühen bringen. Und ich konnte nichts tun. *... nichts tun ...*
+Nym: Also habe ich die Rune gezeichnet, die niemand zeichnen darf. Gegen den Tod. Gegen alles, was ihn möglich macht.
+Nym: Die Rune ist gebrochen. Mein Volk ist ins Nachbild gefallen. Das Becken ist verdorrt. Elin ist trotzdem tot geblieben. *... tot geblieben ...*
   * Das tut mir leid.
     Nym: Zweitausend Jahre hat das niemand gesagt. Danke. *... danke ...*
   * Du hast ein ganzes Volk ausgelöscht.
@@ -17,11 +17,11 @@ Nym: Der Ton ist gebrochen. Mein Volk ist ins Nachbild gefallen. Das Becken ist 
 [event emotion `neutral`]
 Nym: Aber hör, was ich in zweitausend Jahren gelernt habe. Hör gut zu. *... hör zu ...*
 Nym: Die Ur-Rune löscht nicht. Das glauben alle. Das Kollegium. Die Stille Hand. Vaal. *... Vaal ...*
-Nym: Die Ur-Rune stimmt um. Er nimmt die Welt, wie sie klingt, und stimmt sie neu.
-Nym: Ich habe ihn gegen etwas gespielt. Voller Angst. Darum hat er alles gegen sich gestimmt. Darum ist alles verstummt. *... verstummt ...*
+Nym: Die Ur-Rune prägt um. Sie nimmt die Welt, wie sie leuchtet, und prägt sie neu.
+Nym: Ich habe sie gegen etwas gezeichnet. Voller Angst. Darum hat sie alles gegen sich geprägt. Darum ist alles erloschen. *... erloschen ...*
 Nym: Wer ihn für etwas spielt, kann die Welt neu stimmen. Ohne etwas wegzunehmen. *... ohne wegzunehmen ...*
   * Für etwas? Für was?
-    Nym: Für eine Melodie, an der du hängst. Für Menschen. Das kann ich dir nicht sagen. Das musst du wissen, wenn es so weit ist.
+    Nym: Für ein Siegel, an dem du hängst. Für Menschen. Das kann ich dir nicht sagen. Das musst du wissen, wenn es so weit ist.
   * Und warum kannst du es dann nicht selbst?
     Nym: Weil ich nur noch Angst bin. Zweitausend Jahre Angst. Ich kann ihn nicht mehr für etwas spielen. *... nicht mehr ...*
 [event camera `closeup`]
@@ -30,7 +30,7 @@ Nym: Ich muss dir noch etwas sagen. Das Schwerste.
 Nym: In der Nacht von Brandheim hat das Kollegium die Ur-Rune gerufen. Er ist gebrochen, wie bei mir. Er wollte alles verschlucken.
 Nym: Ich habe ihn gehört. Von hier unten. Und ich habe ihn umgelenkt. Weg von der Stadt. In ein einziges kleines Herz. *... ein kleines Herz ...*
 Nym: In dich.
-Nym: Du warst das Einzige, das nicht stumm wurde. Du hast gesungen. Ein Lied aus sechs Tönen. Das Lied deiner Mutter. *... deiner Mutter ...*
+Nym: Du warst das Einzige, das nicht stumm wurde. Du hast gezeichnet. Ein Siegel aus sechs Runen. Das Siegel deiner Mutter. *... deiner Mutter ...
 Nym: Ich habe dich vorhergehört. Lange vorher. Ich wusste, du würdest es halten können. Ich wusste nicht, wie schwer es sein würde.
 Nym: Du bist kein Fehler. Du bist eine Runengriffel. *... Runengriffel ...*
   * Du hast mir das angetan. Du hast mich ausgesucht, ohne zu fragen.

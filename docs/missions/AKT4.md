@@ -27,7 +27,7 @@ Die Akademie wird in M406 angegriffen und verändert sich danach sichtbar (zerst
 1. **Flug** auf der Sturmschwinge über die Wolkendecke (Höhenlimit, Windströme als Autobahnen).
 2. **Windnest:** Inseldorf an Ketten. Kinder fliegen mit Drachen, die sie selbst steuern. Der Älteste, **Ansgar Lenz**, kennt einen Kael-Ort: das **Himmelstor** (*myr kor*).
 3. **Inselrätsel:** Drei Inseln müssen mit *Leichtschein* und Windsiegel in eine Linie gebracht werden, damit sich ein Weg aus Licht bildet.
-4. **Das Himmelstor:** Ein Kael-Observatorium. An der Decke: eine Karte aller **Adern** Velmarks als Runenlinien. Die Kael haben die Welt **gestimmt** wie ein Instrument. Wer die Ur-Rune an den sieben großen Aderknoten gleichzeitig spielt, kann alles neu stimmen (**Grundlage für Ende A**). `flag:Has_AderMap=1`
+4. **Das Himmelstor:** Ein Kael-Observatorium. An der Decke: eine Karte aller **Adern** Velmarks als Runenlinien. Die Kael haben die Welt **geprägt** wie ein Instrument. Wer die Ur-Rune an den sieben großen Aderknoten gleichzeitig zeichnet, kann alles neu prägen (**Grundlage für Ende A**). `flag:Has_AderMap=1`
 5. **Sturmrochen** (Regionsboss, optional jetzt, Pflicht später) kreist um die Insel.
 
 **Gegner:** Wolkenrochen-Schwarm, Runenwächter.
@@ -59,8 +59,8 @@ Die Akademie wird in M406 angegriffen und verändert sich danach sichtbar (zerst
 **Ablauf**
 1. **Die Senke:** Elendsviertel unter dem Marmor. Sperrstunde, Ediktwachen, Kinder ohne Siegel (Magie ist hier verboten ohne Lizenz).
 2. **Spur des Flugblatts:** Kreide-Finken an Wänden führen durch die Gassen (Spurrätsel).
-3. **Fink:** Der Anführer der **Grauen Finken** sitzt verkehrt auf einem Stuhl und rezitiert. Er zeigt, was das Kollegium verschweigt: Kinder, deren Siegel „zur Sicherheit“ abgestimmt wurden, Familien, die nach Brandheim „umgesiedelt“ wurden und nie ankamen.
-4. **Befreiung:** Gemeinsam ein Lizenzbüro überfallen, Akten verbrennen, die Kinder aus der „Stimmprüfung“ holen.
+3. **Fink:** Der Anführer der **Grauen Finken** sitzt verkehrt auf einem Stuhl und rezitiert. Er zeigt, was das Kollegium verschweigt: Kinder, deren Siegel „zur Sicherheit“ geprägt wurden, Familien, die nach Brandheim „umgesiedelt“ wurden und nie ankamen.
+4. **Befreiung:** Gemeinsam ein Lizenzbüro überfallen, Akten verbrennen, die Kinder aus der „Siegelprüfung“ holen.
 5. Der Spieler bemerkt (falls `rel:Aurelia>=40`, sonst nur Kamera): Fink hat Aurelias Nase und Kinn.
 
 **Gegner:** Ediktwachen, Bannmagier.
@@ -102,7 +102,7 @@ Die Akademie wird in M406 angegriffen und verändert sich danach sichtbar (zerst
 **Gegner:** keine.
 **Dialoge:** D_M405_Corvin, D_M405_Grell.
 **Belohnung:** 500 EP, Kernsiegel *Belebung*.
-**Haken:** Die Lichtkrone in der Großen Halle hängt still. Zum ersten Mal in tausend Jahren summt sie nicht.
+**Haken:** Die Lichtkrone in der Großen Halle hängt still. Zum ersten Mal in tausend Jahren glimmt sie nicht.
 
 ## M406 – Die Nacht der Glocken 🎬⚖
 
@@ -175,7 +175,7 @@ Die Akademie wird in M406 angegriffen und verändert sich danach sichtbar (zerst
 
 **Ablauf**
 1. **Alle Glocken Velmarks verstummen** gleichzeitig, mitten am Tag. Auch die in Aurenburg, auch die Lichtkrone (falls gestohlen: sie läutet von irgendwo).
-2. **Der Lichtlose** erscheint als Projektion aus Klang über dem Ilsensee und über Aurenburg zugleich. Höflich, leise, alle hören ihn.
+2. **Der Lichtlose** erscheint als Projektion aus Licht über dem Ilsensee und über Aurenburg zugleich. Höflich, leise, alle hören ihn.
 3. **Die Botschaft:** Er hat die gefangenen Schüler aus der Nacht der Glocken (12 Kinder, darunter Wim, falls `E4_ChaseCorvin`, sonst Mirela und Panki). Er bringt sie nach Brandheim. Er verlangt den Spieler. Freiwillig. „Ich brauche Sie nicht gefesselt. Ich brauche Sie überzeugt.“
 4. **Persönlicher Teil:** Er spricht direkt zum Spieler und erzählt von seiner Familie: Mutter, Vater, zwei Schwestern, ein Hund. Er öffnet den Glasquarz am Hals, man hört sie lachen. Dann schließt er ihn.
 5. **Entschluss:** Der Spieler sagt zu (immer). Die Frage ist nur, mit wem er geht. Rückkehr nach Nocturna, Lagerfeuer-Vorbereitung für Akt 5.

@@ -43,7 +43,7 @@ Neue Regionen: **Graumoor**, **Glastiefen**. Neue Lehrkraft: **Corvin Hale**. Ne
 **Ablauf**
 1. Lio will nicht warten: „Wenn die Leute mit dem Handschuh Varn umgedreht haben, können sie jeden umdrehen.“ Gemeinsam Varns Hütte am Waldrand durchsuchen (Varn ist in Kur in Kesselbrunn).
 2. **Spuren:** Varns Notizbuch hat seit dem Frühjahr nur noch Striche im immer gleichen Takt. Eine Quittung eines „Moorhändlers“ für „einen Ruhestein gegen Schlaflosigkeit“.
-3. **Kesselbrunn:** Varn befragen. Er ist freundlich, verwirrt, schämt sich. Mit Geduld (Dialog, kein Druck) erinnert er sich: ein Händler mit grauem Mantel, der Stein „summte so angenehm still“. Der Händler kam aus Graumoor.
+3. **Kesselbrunn:** Varn befragen. Er ist freundlich, verwirrt, schämt sich. Mit Geduld (Dialog, kein Druck) erinnert er sich: ein Händler mit grauem Mantel, der Stein „glimmte so angenehm still“. Der Händler kam aus Graumoor.
 4. **Die abgebrannte Scheune** (Haken aus M110): Der Bauer erzählt von Fremden, die nachts den Boden „abgehört“ haben. Unter der Asche: ein Bohrloch bis auf die Ader.
 5. **Wilderer** am Rückweg: Sie fangen Mooslinge in Käfigen. Kampf oder schleichend die Käfige öffnen. (Anstoß Questreihe „Die Arche am See“ mit Saphira.)
 6. **Erlaubnis:** Grell spricht mit Varga. Offiziell: „Exkursion Kreaturenkunde nach Graumoor“, Saphira begleitet (sie wollte ohnehin zu den Hütern).
@@ -62,12 +62,12 @@ Neue Regionen: **Graumoor**, **Glastiefen**. Neue Lehrkraft: **Corvin Hale**. Ne
 1. **Reise** per Boot und Fuß. Das Moor ist grau, aber nicht tot: Frösche singen zweistimmig, Stelzreiher stehen im Nebel.
 2. **Stelzenheim:** Pfahldorf der Hüter. Großer Moment für Tilda, falls S108 gemacht: **Herr Quaak** wird von hunderten Fröschen begrüßt. Er ist der Froschkönig von Stelzenheim. Tilda: „Ich hab's immer gesagt!“ (Sie hat das Gegenteil gesagt.)
 3. **Mutter Quendel** empfängt den Spieler, lacht mit Goldzahn, pustet Pfeifenrauch und sagt auf Kael etwas, das niemand versteht. Dann auf Deutsch: „Du klingst wie jemand, dem ich seit sechzig Jahren nicht antworte.“
-4. **Die kranke Ader:** Mit Quendel und zwei Hütern einen Aderknoten „zurückzeichnen“ (Rhythmus-Minispiel, drei Stimmen, Spieler hält die Grundrune). Moorlicht-Unken greifen den Knoten an.
+4. **Die kranke Ader:** Mit Quendel und zwei Hütern einen Aderknoten „zurückzeichnen“ (Rhythmus-Minispiel, drei Runen, Spieler hält die Grundrune). Moorlicht-Unken greifen den Knoten an.
 5. **Der Moorhändler:** Quendel kennt ihn. Er kauft Kael-Splitter von Kindern und verschwindet nach Altwacht, wo „graue Männer graben“.
 6. **Abend:** Frösche-Chor-Fest in Stelzenheim, Tanzen auf schwankenden Stegen.
 
 **Gegner:** Moorlicht-Unken (locken mit Lichtern, springen aus dem Nebel).
-**Rätsel:** Aderknoten-Gesang, Nebel-Navigation über Tonquellen.
+**Rätsel:** Aderknoten-Siegel, Nebel-Navigation über Tonquellen.
 **Dialoge:** D_M203_Quendel, D_M203_Tilda_Quaak, D_M203_Saphira.
 **Belohnung:** 350 EP, Stelzenheim als Schnellreisepunkt, Hüter-Siegel *Rankenstrich*-Variante, `rep:Hueter+10`.
 **Haken:** Nachts singt Quendel allein am Steg auf Kael. Aus dem Nebel antwortet eine Frauenstimme. Quendel hört auf und weint.
@@ -79,8 +79,8 @@ Neue Regionen: **Graumoor**, **Glastiefen**. Neue Lehrkraft: **Corvin Hale**. Ne
 **Ablauf**
 1. **Die Festung** aus den Siegelkriegen liegt halb im Moor versunken. Die Stille Hand gräbt im Keller. Eingang: Schleichen über eingestürzte Türme oder Frontalangriff am Tor.
 2. **Drei Flügel** mit je einem Rätsel: Zeichenfolge an alten Wachglocken, Wasserstand senken, Spiegel-Licht durch Schießscharten.
-3. **Die Grabung:** Novizen und Schweiger bewachen ein Loch, aus dem Licht von unten kommt. Ein Schatten singt die Gruppe stark.
-4. **Der Kael-Schlüssel:** Ein faustgroßer **Runenstein**, der einen Ton hält, ohne zu verklingen.
+3. **Die Grabung:** Novizen und Schweiger bewachen ein Loch, aus dem Licht von unten kommt. Ein Schatten zeichnet die Gruppe stark.
+4. **Der Kael-Schlüssel:** Ein faustgroßer **Runenstein**, der eine Rune hält, ohne zu erlöschen.
 5. **Erster Nachbildschritt:** Beim Greifen bricht der Boden. Der Spieler fällt **ins Nachbild** (dünner Ort). Alles ist farblos, Licht von unten, Ton läuft rückwärts. Die Festung steht dort heil, wie vor 800 Jahren. **Blasslinge** ziehen den Ton aus der Luft. Nym flüstert den Weg (Echo-Hinweise). Rückweg über einen Riss.
 6. Zurück in der Welt: Saphira und Lio haben gesucht, nur zwei Minuten vergangen, für den Spieler fühlte es sich an wie eine Stunde.
 
@@ -154,7 +154,7 @@ Neue Regionen: **Graumoor**, **Glastiefen**. Neue Lehrkraft: **Corvin Hale**. Ne
 5. **Die Mine:** Die Stille Hand zwingt Bergleute aus Hohlstollen, Kael-Quarz zu brechen. Daraus werden **Pulssteine**. Befreien (Schleichen oder Kampf).
 
 **Gegner:** Glasnattern, Novizen, Löscher, Bergleute unter Pulsstein-Zwang (nicht töten, Stein zerschlagen).
-**Rätsel:** Kristall-Runenlicht (Töne in Kristallen spiegeln, um Brücken aus Licht zu bauen), Seelenecho-Spur.
+**Rätsel:** Kristall-Runenlicht (Runen in Kristallen spiegeln, um Brücken aus Licht zu bauen), Seelenecho-Spur.
 **Dialoge:** D_M208_Lio, D_M208_Aurelia (optional), D_M208_KaelEcho.
 **Belohnung:** 450 EP, Kernsiegel *Seelenecho*, Funkelgrund-Schnellreise, Glutdachs-Spur (Sidequest).
 **Haken:** Im Seelenecho der Mine hört der Spieler eine Stimme, die Befehle zählt: „Eins. Zwei. Drei. Vier.“ Lio erstarrt. „Das ist ihr Takt.“
@@ -182,7 +182,7 @@ Neue Regionen: **Graumoor**, **Glastiefen**. Neue Lehrkraft: **Corvin Hale**. Ne
 **Ablauf**
 1. **Das Kollegium inspiziert Nocturna** (wegen des Angriffs und des Ausflugs in die Glastiefen). Großinquisitor **Halmar Dräger** mit Bannleuchten, die auf Ur-Rune reagieren. Jeder Schüler wird „angehört“.
 2. **Schleichteil:** Vor der Anhörung muss der Spieler Maras Metronom und die Notizen über Brandheim aus seinem Turmzimmer bringen, während Ediktwachen die Türme durchsuchen (Geheimgänge nutzen).
-3. **Die Anhörung (Dialog-Duell):** Dräger stellt Fragen. Die **Lichtkrone** hängt über dem Raum und klingt sauer bei Lügen. Der Spieler muss die Wahrheit so sagen, dass sie nichts verrät (Wortwahl-Rätsel). Ein Fehler lässt die Bannleuchten anschlagen.
+3. **Die Anhörung (Dialog-Duell):** Dräger stellt Fragen. Die **Lichtkrone** hängt über dem Raum und flackert sauer bei Lügen. Der Spieler muss die Wahrheit so sagen, dass sie nichts verrät (Wortwahl-Rätsel). Ein Fehler lässt die Bannleuchten anschlagen.
 4. **Aurelia** ist als Kanzlerstochter Zeugin. Wenn die Bannleuchten anschlagen, lässt sie absichtlich ihren Duellhandschuh fallen, die Glocke ist abgelenkt. Später: „Ich weiß, was du bist. Ich hab's in der Mine gesehen. Ich sag's nicht. Frag nicht, warum.“
 5. **Corvin** steht während der Inspektion hinter Dräger und macht Notizen. (Er misst.)
 6. **Ende des Jahres:** Edda kommt zum Spieler auf den Steg. Sie weiß, dass er Brandheim gehört hat. „Nächstes Jahr zeige ich es dir. Ich verspreche es. Dann darfst du mich hassen.“

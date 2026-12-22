@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Leuchtende Noten in die Luft schreiben, die sich selbst abspielen. Eigene Melodien speichern."
+    "de": "Leuchtende Zeichen in die Luft schreiben, die sich selbst abspielen. Eigene Siegel speichern."
    },
    "learn": {
     "how": "unterricht",
@@ -69,7 +69,7 @@
    "kind": "alltag",
    "heft": "unterricht",
    "name": {
-    "de": "Klangfarbe",
+    "de": "Lichtfarbe",
     "en": "Tone Colour"
    },
    "grundton": "Strom",

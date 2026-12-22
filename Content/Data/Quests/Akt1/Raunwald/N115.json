@@ -102,7 +102,7 @@
     {
       "id": "s3_wurzelvater",
       "text": {
-        "de": "Der Wurzelvater erwacht. Brenn ihn frei oder sing ihn gesund.",
+        "de": "Der Wurzelvater erwacht. Brenn ihn frei oder zeichne ihn gesund.",
         "en": "The Root Father awakens. Burn him free or sing him healthy."
       },
       "objectives": [
@@ -112,7 +112,7 @@
           "target": "flag:Wurzelvater_Decided",
           "marker": "Wurzelherz",
           "text": {
-            "de": "Leg seinen Kern mit Zugstrahl frei oder heile ihn mit Schlummerlicht und Selines Gesang",
+            "de": "Leg seinen Kern mit Zugstrahl frei oder heile ihn mit Schlummerlicht und Selines Siegel",
             "en": "Expose his core with Pullchime or heal him with Lullaby and Seline's song"
           }
         }

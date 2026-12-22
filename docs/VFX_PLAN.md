@@ -29,10 +29,10 @@ Spielen. Jedes Siegel hat ihre eigene Wirkung, Farbe und Geste. Eigenes Design, 
 | ziehklang (Trahiradius) | NS_ziehklang (Beam) | Ruhiges, pulsierendes Lichtband (Ribbon) mit wandernden Notenringen zum Wirker hin. |
 | frostweise (Gelusignum) | NS_frostweise, _Impact | Eislanze mit Frostnebel-Schweif und glitzernden Kristallsplittern; Einschlag: Eissplitter-Burst, Reif am Boden. |
 | glutweise (Ardesignum) | NS_glutweise, _Impact | Glutkugel mit Flammen-Schweif, Funken und Hitzeflimmern; Einschlag: Flammenstoß + Glutfunken + Rauch. |
-| hammerton (Malleofulgor) | NS_hammerton | Kegel-Druckwelle: verzerrte Luft, Staub vom Boden, goldene Klangbögen nach vorn. |
+| hammerton (Malleofulgor) | NS_hammerton | Kegel-Druckwelle: verzerrte Luft, Staub vom Boden, goldene Lichtbögen nach vorn. |
 | paukenschlag (Orbiplausus) | NS_paukenschlag | Klatschen: Ring-Schockwelle am Boden, Staubring, kurze Lichtringe in die Höhe. |
 | haltelied (Tenesignum) | NS_haltelied, _Impact | Geschoss = schwebende Notenringe; hält das Ziel mit kreisenden Lichtringen. Aufprall (Cadesignum): Bodenriss-Staubwelle. |
-| glockenschild (Signimurus) | NS_glockenschild | Glockenförmige, schimmernde Kuppel (Fresnel), wandernde Klangwellen bei Treffern. |
+| glockenschild (Signimurus) | NS_glockenschild | Glockenförmige, schimmernde Kuppel (Fresnel), wandernde Lichtwellen bei Treffern. |
 | reinklang_konter (Purilux) | NS_reinklang_konter, _Impact | Heller, reiner Lichtpfeil, weißgoldener Blitz beim Einschlag. |
 
 ## Reihenfolge

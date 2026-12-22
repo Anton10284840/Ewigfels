@@ -63,11 +63,11 @@ Wüste im Südosten, ca. 5 × 3 km. Rote und ockerfarbene Dünen, darin ein tief
 | **Liyan** | Tänzerin, 17 | tanzt beim Reden, kann nicht still stehen | Tanz-Minispiel, Quest N324 |
 | **Brunnenwart Oskan** | Hüter der Quelle | uralt, taub auf einem Ohr, hört mit dem anderen alles | Quest N326 |
 | **Kemi** | Saffas Enkel, 10 | sammelt Steine mit Zeichen, will Kael-Gelehrter werden | Quest N323 |
-| **Malerin Dunja** | Tätowiererin | malt Klang-Runen auf die Haut, die bei Siegeln leuchten | Tattoos, leuchtende Runen, Henna-Muster |
+| **Malerin Dunja** | Tätowiererin | malt Licht-Runen auf die Haut, die bei Siegeln leuchten | Tattoos, leuchtende Runen, Henna-Muster |
 
 ### 2.2 Was man in Sela tut
 
-- **Läden:** Gewürze (Tränke), Teppiche und Lampen (Turmzimmer), Wüstenmode (Tücher, Sandalen, Kopftuch), Malerin Dunja (leuchtende Klang-Runen, ab Akt 3), Karawanserei (Dünenschreiter-Ausrüstung).
+- **Läden:** Gewürze (Tränke), Teppiche und Lampen (Turmzimmer), Wüstenmode (Tücher, Sandalen, Kopftuch), Malerin Dunja (leuchtende Licht-Runen, ab Akt 3), Karawanserei (Dünenschreiter-Ausrüstung).
 - **Minispiele:** Tanz (Rhythmus mit Klatschen), Feilschen (Ton der Stimme treffen, zu hoch = zu gierig), Dünenrennen (ab N321), Sternenlesen (Sternbilder nachfahren, Kael-Sagen).
 - **Feste:** **Nacht der Lampen** (tausend Lampen auf dem Teich, für jeden, der in der Wüste verschwunden ist), **Regenfest** (nur nach N324: Es hat geregnet, und das feiert man jedes Jahr).
 
@@ -133,7 +133,7 @@ Als die Stille Hand durch die Wüste zog, gab ein Novize ihm einen Pulsstein: �
 | N323 | **Die Runenschildkröte** | Kemi | M307 | 25 min | Kemi hat eine riesige alte Schildkröte gefunden, auf deren Panzer Kael-Zeichen wachsen | Sie ist hungrig und schwach. Füttern (Wüstenblüten aus der Echoschlucht), dann liest sie still vor (der Panzer leuchtet). Kemi schreibt ab. Eine Strophe über ein Kind, das Elin hieß | Kodex „Panzerstrophe“, Kael-Wörterbuch, Kemi als Kael-Schüler |
 | N324 | **Der Tanz von Sela** | Liyan | M307 | 30 min | Liyan übt einen alten Tanz für die Nacht der Lampen und braucht einen Partner | Der Tanz ist ein Kael-Regenritual. Wenn man ihn richtig tanzt (Rhythmus, drei Teile), regnet es zum ersten Mal seit 40 Jahren. Ganz Sela tanzt im Regen | Tanzschritt (Emote), Regenfest freigeschaltet |
 | N325 | **Der Letzte Sänger** | Saffa | M308 | 45 min | In der Lichthalle von Vor-Kael ist ein Kael-Konstrukt erwacht, Karawanen trauen sich nicht mehr durch die Schlucht | Regionsboss (Gefüge, Kanon, Stille). Er ergibt sich und lehrt eine Kael-Siegel. Er ist der letzte von sieben Sängern, die Nymraels Volk für Totenlieder gebaut hat | Kael-Siegel *Totenlied*, Kodex „Die sieben Sänger“ |
-| N326 | **Die Wasserorgel** | Brunnenwart Oskan | M307 | 25 min | Die Quelle von Sela wird schwächer | Unter dem Brunnenhaus spielt eine Kael-Wasserorgel. Die Stille Hand hat beim Durchzug zwei Pfeifen gestohlen (für Pulssteine). Ersatz aus Vor-Kael holen und die Orgel neu stimmen (Rhythmus) | Ring „Quellton“, Atem-Kristall |
+| N326 | **Die Wasserorgel** | Brunnenwart Oskan | M307 | 25 min | Die Quelle von Sela wird schwächer | Unter dem Brunnenhaus spielt eine Kael-Wasserorgel. Die Stille Hand hat beim Durchzug zwei Pfeifen gestohlen (für Pulssteine). Ersatz aus Vor-Kael holen und die Orgel neu prägen (Rhythmus) | Ring „Quellton“, Atem-Kristall |
 
 **Reihenfolge-Empfehlung:** N321 zuerst (Dünenschreiter macht die Wüste viel leichter). N326 vor N324. N325 nach M308.
 

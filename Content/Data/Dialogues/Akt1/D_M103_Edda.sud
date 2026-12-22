@@ -7,18 +7,18 @@
 [event camera `wide`]
 Edda: Setzen. Hände auf den Tisch. Nicht auf den Nachbarn, Herr Vandermeer.
 Edda: Drei Gesetze. Wer sie heute nicht lernt, lernt sie später schmerzhaft.
-Edda: Erstens: Alles schwingt. Zweitens: Jedes Siegel braucht Atem, Hände und eine Grundrune. Drittens: Kein Klang verschwindet.
-Lio: Und was passiert mit dem Klang, wenn er nicht verschwindet?
+Edda: Erstens: Alles trägt ein Muster. Zweitens: Jedes Siegel braucht Atem, Hände und eine Grundrune. Drittens: Kein Zeichen verlischt ganz.
+Lio: Und was passiert mit dem Zeichen, wenn es nicht verschwindet?
 [event emotion `thoughtful`]
-Edda: Er hallt nach. Irgendwo. Darum denkt man nach, bevor man spielt.
+Edda: Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet.
 Edda: Sie da. Spätberufen, nicht wahr? Nehmen Sie die Runengriffel. Schlagen Sie sie an. Und sagen Sie mir, welcher Grundrune das ist.
-  * Firn. Er klingt kalt und hell.
+  * Firn. Er leuchtet kalt und hell.
     [event emotion `neutral`]
     Edda: Richtig. Woher wissen Sie das?
     Edda: ... Gleichgültig. Weiter.
   * Keine Ahnung. Glut?
     Edda: Falsch. Aber Sie haben geraten, statt zu schweigen. Das ist ein Anfang.
-  * Er klingt wie ... Wasser, das gefriert.
+  * Er leuchtet wie ... Wasser, das gefriert.
     Edda: Firn. Hübsch formuliert. Nächstes Mal bitte nur der Name.
 [event quest.objective `M103`, `o_stimmgabel`]
 Edda: Nun: Leichtschein. Drei Grundrunen. Strom, Glanz, Wachs. Mit diesem Siegel heben Sie eine Feder an. Nur eine Feder. Nicht den Tisch.

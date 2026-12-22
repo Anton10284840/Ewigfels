@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Fängt einen Lichtspur in einem Glas (Sammelobjekt, spielt ihn ab)."
+    "de": "Fängt eine Lichtspur in einem Glas (Sammelobjekt, zeigt sie wieder)."
    },
    "learn": {
     "how": "mitschueler",

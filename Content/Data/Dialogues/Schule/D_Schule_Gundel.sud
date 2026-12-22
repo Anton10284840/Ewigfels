@@ -10,7 +10,7 @@ Gundel: Noch was, Schatz?
     Gundel: Gesungen, mein Schatz. Der Küchenkreis hält sie in der Luft. Zwölf Stimmen, drei Grundrunen, und keiner darf husten. Einmal hat Gerhard gehustet. Wir haben es nie wieder Suppe genannt. Wir nannten es Regen.
     [goto themen]
   * Was gibt's heute?
-    Gundel: Kesselbrunner Knödel, Rotkraut und für Nachtisch Pfannkuchen mit Ilsenbeeren. Und Kakao mit Schaumtier, aber nur, wenn das Tischzauber ordentlich gesummt wird.
+    Gundel: Kesselbrunner Knödel, Rotkraut und für Nachtisch Pfannkuchen mit Ilsenbeeren. Und Kakao mit Schaumtier, aber nur, wenn das Tischzauber ordentlich gezeichnet wird.
     [goto themen]
   [if {quest.M108} == 2]
   * Die anderen reden über mich.

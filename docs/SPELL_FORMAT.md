@@ -98,7 +98,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 
 - Erneutes Setzen verlängert und zählt Stapel hoch. Bei `escalate_at` Stapeln wird daraus `escalate_to` (3× Unterkühlt = Gefroren).
 - `cancels` hebt andere Status auf (Feuer taut Eis).
-- `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Noten über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
+- `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Runen über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
 - `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelschein, Status `mirrored`).
 - Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt).
 
@@ -109,7 +109,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 ## 4. Gegner (`creatures[]` in `Content/Data/Creatures/`)
 
 ```json
-{ "id": "Fluchsaenger", "name": {"de": "Fluchzeichner", "en": "Hexsinger"},
+{ "id": "Fluchsaenger", "name": {"de": "Fluchzeichner", "en": "Hexscribe"},
   "faction": "Runenbrecher", "behavior": "ranged",      // melee | ranged | dummy
   "health": 60, "walk_speed": 240, "run_speed": 420,
   "aggro_radius": 3200, "attack_range": 2200, "preferred_range": 1300, "flee_range": 420,

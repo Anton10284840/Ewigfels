@@ -206,11 +206,11 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 
 | | |
 |---|---|
-| Alter / Rolle / Fraktion | 71 · Ringschmied, stimmt Runenringe, handelt mit Quarzen · Freie Zünfte |
+| Alter / Rolle / Fraktion | 71 · Ringschmied, prägt Runenringe, handelt mit Quarzen · Freie Zünfte |
 | Persönlichkeit | gemütlich, schlitzohrig, redet in Musik-Metaphern, spielt Bandoneon in der Werkstatt (Akkordeon-Leitmotiv!) |
 | Ziel | in Ruhe arbeiten. Und das Versprechen halten, das er den Eltern des Spielers gab. |
 | Geheimnis | kannte die Eltern des Spielers (beide Instrumentenbauer in Brandheim) und hat Edda den Säugling abgenommen; das Waisenhaus war seine Idee |
-| Bogen | A1 stimmt die ersten Ringe · A2 sein Laden brennt beim Angriff · A3 baut den Meisterring · A4 schmiedet den „Brandheim-Quarz“ aus dem Instrument der Eltern · A5 spielt im Epilog bei der Feier |
+| Bogen | A1 prägt die ersten Ringe · A2 sein Laden brennt beim Angriff · A3 baut den Meisterring · A4 schmiedet den „Brandheim-Quarz“ aus dem Instrument der Eltern · A5 spielt im Epilog bei der Feier |
 | Aussehen | rundes, rotwangiges Gesicht, weißer, buschiger Schnurrbart, Brille auf der Nasenspitze, Glatze mit weißem Haarkranz. Helle, warme Haut. 165 cm, rundlich. |
 | Kleidung / Palette | Lederschürze, Hemdsärmel, Ärmelschoner, Lupen an einer Stirnbrille · Braun, Leder, Dunkelrot |
 | MetaHuman | Preset: alter Mann, rundes Gesicht, helle Haut · Blend: Nase knolliger, Wangen voll · Skin: hell-warm, Rötung Wangen/Nase, Falten hoch · Eyes: blau · Hair: Haarkranz weiß, großer Schnurrbart · Body: klein, rundlich |
@@ -296,7 +296,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 
 **Neu aus dem Missionsdesign (docs/missions/, 27.11.2026):** Wim Hasel (11, Erstklässler ab Akt 2, Schützling des Spielers, Angst vor Wasser) · Jorin und Elise (Eltern des Spielers, Instrumentenbauer in Brandheim, nur als Echo in M504; Nachname = im Editor wählbar, Standard Harlander) · Magister Lorenz Feil (Kollegiumsgesandter, M205) · Seline (junge Hüterin, Wurzelläuferin, M105) · Schatten Benedikt Raue (Kapitän der *Schweigenden Möwe*, M303) · Olga (Fischhändlerin, Tiedmar) · Ansgar Lenz (Ältester von Windnest) · Hedda (Bäckerin) und Jupp (Akkordeonspieler) in Kesselbrunn · Großmutter Morchel (Pilzhausen) · der Fährmann (spricht nur in Wetterberichten).
 
-**Neu für den Akt-1-Schulvibe (E10, ohne volles Blatt):** Lehrkräfte Haldor Brams (Schlagsiegel), Bruni Kesselmayr (Elementar/Tränke in Akt 1), Pim Ollendorf (Wandelkunde), Ilka Morgenroth (Sternkunde) · Personal Mutter Gundel (Küche), Herr Fennimore Staub (Bibliothek), Gärtnerin Rosa Dornbusch · Mitschüler Pankraz „Panki“ Holler, Mirela Sandor, Tilda Morn (mit Frosch Herr Quaak), Ruven Falk (Die Schiefen Töne) · lebendige Dinge: Ottilie (wandelnde Laterne), Kessel Klaus und Brüder (Teekessel), Sessel Barnabas, die Lichtkrone · 36 Meister in der Welt (Liste mit Ort und Bedingung: `Content/Data/Spells/Katalog/Lehrer.json`, Übersicht in WEISEN_KATALOG §5). Beschreibungen: AKT1_SCHULLEBEN.md §3 und §7.
+**Neu für den Akt-1-Schulvibe (E10, ohne volles Blatt):** Lehrkräfte Haldor Brams (Schlagsiegel), Bruni Kesselmayr (Elementar/Tränke in Akt 1), Pim Ollendorf (Wandelkunde), Ilka Morgenroth (Sternkunde) · Personal Mutter Gundel (Küche), Herr Fennimore Staub (Bibliothek), Gärtnerin Rosa Dornbusch · Mitschüler Pankraz „Panki“ Holler, Mirela Sandor, Tilda Morn (mit Frosch Herr Quaak), Ruven Falk (Die Krummen Linien) · lebendige Dinge: Ottilie (wandelnde Laterne), Kessel Klaus und Brüder (Teekessel), Sessel Barnabas, die Lichtkrone · 36 Meister in der Welt (Liste mit Ort und Bedingung: `Content/Data/Spells/Katalog/Lehrer.json`, Übersicht in WEISEN_KATALOG §5). Beschreibungen: AKT1_SCHULLEBEN.md §3 und §7.
 
 ## 5. NPCs und Crowds
 

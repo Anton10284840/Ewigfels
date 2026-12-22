@@ -57,7 +57,7 @@ Stand: 27.11.2026 · Grundregeln Kampf: [GDD §5](../GDD.md#5-kampf). Regionsbos
 | 3 „Stille“ | 35–0 % | Der Wächter hört auf zu spielen. Völlige Stille. Er greift nur an, wenn der Spieler einen Ton macht. | Antwortschlag auf jeden Ton (riesiger Faustschlag dorthin, wo der Ton herkam) | **Echoköder** werfen: Er schlägt auf den Köder, Spieler schleicht zum Kern und trifft lautlos (Schattensiegel, Nahangriff ohne Siegel). 4 Treffer. |
 
 **Begleiter (Lio):** spielt in Phase 3 auf der Mundharmonika an der anderen Seite als Lockvogel, wenn der Spieler ihn darum bittet (Befehl-Taste).
-**Koop-Mechanik:** Phase 1 und 2: Jeder Spieler spielt einen Ton des Gegengefüges (drei Spieler = ein Gefüge gleichzeitig = doppelter Schaden). Phase 3: Spieler wechseln sich als Lockvogel ab.
+**Koop-Mechanik:** Phase 1 und 2: Jeder Spieler zeichnet eine Rune des Gegengefüges (drei Spieler = ein Gefüge gleichzeitig = doppelter Schaden). Phase 3: Spieler wechseln sich als Lockvogel ab.
 **Nach dem Kampf:** Der Wächter kniet und legt die Hand auf den Boden. Kein Tod, er wird still. Optional: Seelenecho an ihm hören (Kodex, sein Erbauer war Nymraels Lehrling).
 
 ## 4. Corvin Hale (Akt 4)
@@ -87,9 +87,9 @@ Stand: 27.11.2026 · Grundregeln Kampf: [GDD §5](../GDD.md#5-kampf). Regionsbos
 | Phase | Leben | Was passiert | Angriffe | Wie man gewinnt |
 |---|---|---|---|---|
 | 1 „Ouvertüre“ | 100–70 % | Er dirigiert. Jede Geste des Schwarzer Griffels ist ein Angriff, das Muster wird angezeigt wie eine Partitur (Ton + Geste). | Abwärtsstrich (Schallklinge vertikal), Kreis (Ring aus Stille, der sich zusammenzieht), Fermate (Zeit hält 1 s an, nur Reinschein bricht sie) | Muster lesen, Reinschein auf die Fermate. Nach jedem Muster ist er 2 s offen. |
-| 2 „Tutti“ | 70–40 % | Er läutet die Bannleuchten. Jede Glocke ist ein eigener Angreifer (Schallkegel). Er selbst schwebt über der Glocke. | Glocken-Salve (4 Kegel, Lücken finden), Stummer Kreis (alle Siegel aus 3 s), Verstummen-Regen (graue Flecken am Boden) | **Glocken zum Schweigen bringen:** jede Glocke mit Gegenzeichen stimmen (4 Stück). Danach fällt er auf die Plattform. Am Ende spielt er die Ur-Rune → Übergang. |
+| 2 „Tutti“ | 70–40 % | Er läutet die Bannleuchten. Jede Glocke ist ein eigener Angreifer (Schallkegel). Er selbst schwebt über der Glocke. | Glocken-Salve (4 Kegel, Lücken finden), Stummer Kreis (alle Siegel aus 3 s), Verstummen-Regen (graue Flecken am Boden) | **Glocken zum Schweigen bringen:** jede Glocke mit Gegenzeichen prägen (4 Stück). Danach fällt er auf die Plattform. Am Ende spielt er die Ur-Rune → Übergang. |
 | 3 „Saite“ | 40–0 % | Nachbild. Er kämpft nicht mehr gegen, sondern **mit** dem Spieler: Er zieht an der Ur-Rune des Spielers wie an einer Saite. Die Atemleiste des Spielers wird zur Ur-Rune-Leiste. | Saitenzug (Spieler wird zu ihm gezogen, gegenhalten mit Atem), Farbraub (Welt um den Spieler wird weiß), Echo der Familie (Stimmen aus dem Quarz lenken ab: Bildschirm-Effekt, kurz keine Eingabe) | **Schlummerlicht** spielen (Brandheim-Quarz, neue Taste in dieser Phase). Jede Strophe = ein Treffer. Jeder Verbündete vom Lagerfeuer (`Ally_*`) singt mit und verstärkt eine Strophe. Ohne Verbündete: schwerer, aber machbar. 4 Strophen, dann zerspringt sein Glasquarz. |
 
 **Verbündete im Kampf:** In Phase 1–2 hält die Schlacht unter dem Turm (sichtbar, hörbar). In Phase 3 erscheinen die Verbündeten als farbige Lichter im Nachbild.
-**Koop-Mechanik:** Phase 2: Zwei Glocken müssen gleichzeitig gestimmt werden, sonst läuten sie sich gegenseitig wieder an. Phase 3: Jeder Spieler singt eine andere Strophe, zusammen ergibt sich der vollständige Gegengefüge (Musik wird mehrstimmig).
+**Koop-Mechanik:** Phase 2: Zwei Glocken müssen gleichzeitig geprägt werden, sonst läuten sie sich gegenseitig wieder an. Phase 3: Jeder Spieler zeichnet eine andere Strophe, zusammen ergibt sich der vollständige Gegengefüge (Musik wird mehrstimmig).
 **Nach dem Kampf:** Er sitzt still im Nachbild. Er sagt den einzigen lauten Satz des Spiels: „Ich wollte nur, dass es aufhört.“ Wahl: verschonen oder nicht (M508).

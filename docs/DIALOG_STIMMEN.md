@@ -35,7 +35,7 @@ Dialoge liegen in `Content/Data/Dialogues/`: `Akt1/` (Missionen), `Schule/` (fre
 | **Mirela** | leise, sachlich über unheimliche Dinge, sehr lieb | „Du stehst auf einem Lichtspur.“ · erzählt Echos wie Freunde | gruselig sein wollen (sie ist es aus Versehen) |
 | **Panki** | begeistert, technisch, optimistisch | „Theoretisch.“ · sagt Unfälle als Feature an | aufgeben |
 | **Tilda** | ernst, stur, kindlich-würdevoll | übersetzt Herrn Quaak („Er sagt tschüss.“) | zugeben, dass Herr Quaak ein Frosch ist |
-| **Ruven** | lässig, elegant, Geschäftston | „Ihr habt mich nie gesehen.“ · Regeln der Schiefen Töne | gemein sein |
+| **Ruven** | lässig, elegant, Geschäftston | „Ihr habt mich nie gesehen.“ · Regeln der Krummen Linien | gemein sein |
 | **Hanne** | trocken, warm unter der Schale | tut so, als wäre ihr alles egal | weinen (vor Kindern) |
 | **Jupp** | herzlich, derb, Musikantensprüche | Meisterregel: „Wer lernen will, gibt erst was zurück.“ | ohne Gegenleistung lehren |
 | **Mutter Gundel** | resolut, nennt alle „Schatz“ | Essen als Trost („Ein Knödel extra.“) | Leute hungrig gehen lassen |

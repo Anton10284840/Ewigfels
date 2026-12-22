@@ -188,3 +188,5 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Fink | Widerstand | ✅ | ⬜ | ⬜ | ⬜ |
 | Mara Vandermeer | Taktgeberin | ✅ | ⬜ | ⬜ | ⬜ |
 | Mutter Quendel | Hüter | ✅ | ⬜ | ⬜ | ⬜ |
+
+- **22.12.2026 – Runen-Umbau fertig:** Magie ist überall Licht und Zeichen. Teil 2: lokale KI hat 1.197 Textstellen vorgeschlagen, jede einzeln geprüft, 253 übernommen. Echte Musik (Jupps Akkordeon, Shantys, Kristallwal, Soundtrack) bleibt. 27/27 Tests, alle Prüfskripte 0 Fehler.

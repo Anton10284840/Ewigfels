@@ -8,7 +8,7 @@ Quest-Daten: `Content/Data/Quests/Akt1/M101.json` … `M110.json`. Dialoge: `Con
 |---|---|---|---|---|---|
 | M101 | Das Boot über den Ilsensee 🎬 | 45 min | Kesselbrunn, Ilsensee | Funkenschnipp | – |
 | M102 | Die Turmwahl | 50 min | Nocturna | Tischzauber, Turmlicht | – |
-| M103 | Der erste Ton | 50 min | Nocturna | Runengriffel, Leichtschein, Runenschild, 1 Grundform | Übungspuppen |
+| M103 | Die erste Rune | 50 min | Nocturna | Runengriffel, Leichtschein, Runenschild, 1 Grundform | Übungspuppen |
 | M104 | Deine ersten Ringe | 50 min | Kesselbrunn | Jupps Siegelbuch | – |
 | M105 | Das Flüstern im Raunwald | 55 min | Raunwald, Pilzhausen | Schlummerlicht, Lockruf | Pilzbrut |
 | M106 | Ilsenlicht 🎬 | 55 min | Ilsensee, Uferlicht | Festsiegel | Duell Aurelia |
@@ -47,27 +47,27 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Ziel:** Zugehörigkeit. Der Spieler wählt seinen Turm selbst und hat am Ende ein Zuhause.
 
 **Ablauf**
-1. **Willkommensabend, Große Halle.** Speisefluss: Teller schweben in einem Band, Mutter Gundels Küchenkreis singt. Alle summen das **Tischzauber** (erste Siegel ohne Kampf, Rhythmus-Eingabe). Die Lichtkrone summt zufrieden.
+1. **Willkommensabend, Große Halle.** Speisefluss: Teller schweben in einem Band, Mutter Gundels Küchenkreis zeichnet. Alle zeichnen das **Tischzauber** (erste Siegel ohne Kampf, Rhythmus-Eingabe). Die Lichtkrone glimmt zufrieden.
 2. **Rektorin Varga** begrüßt die Neuen mit dem Satz über dem Tor: „Hier lernt man sehen, bevor man zeichnet.“ Die Glocke brummt bestätigend.
 3. **Vier Turmsprecher** (je ein kurzes Gespräch, Reihenfolge frei): Greta (Aschenhain) umarmt zu fest, Jonte (Silberquell) liest beim Reden, Fenja (Sturmkamm) will um alles wetten, Hannes (Moosgrund) verteilt Rosinenschnecken. Jeder stellt eine Frage, die Antwort färbt die Empfehlung, die Wahl bleibt frei.
 4. **Aurelia** steht schon fest bei Silberquell und sagt über den Spieler laut genug: „Spätberufene. Das Kollegium nennt das Notaufnahme.“ Lio flüstert: „Ich mag sie jetzt schon nicht.“
 5. **Die Wahl:** Der Spieler legt die Hand auf die Glocke seines Turms. Sie gibt einen neuen Ton dazu. `flag:Tower_<Name>`.
-6. **Führung über die Runentreppe:** Der Turmsprecher zeigt, wie man die Melodie läuft. Ein falscher Ton macht die Treppe zur Rutsche (gewollt beim ersten Mal, alle lachen).
-7. **Turmlicht** summen, die Tür öffnet sich. **Kessel Klaus** (bzw. sein Bruder im gewählten Turm) begrüßt mit Dialekt.
+6. **Führung über die Runentreppe:** Der Turmsprecher zeigt, wie man die Zeichenfolge läuft. Ein falsches Zeichen macht die Treppe zur Rutsche (gewollt beim ersten Mal, alle lachen).
+7. **Turmlicht** glimmen, die Tür öffnet sich. **Kessel Klaus** (bzw. sein Bruder im gewählten Turm) begrüßt mit Dialekt.
 8. **Turmzimmer:** Blick auf den See. Uniform liegt auf dem Bett (`flag:Look_Uniform`).
 9. **Nacht:** Wer aus dem Fenster schaut, sieht **Ottilie**, die Laterne auf Messingbeinen, die singend den Hof abläuft.
 
-**Gegner:** keine. **Rätsel:** Runentreppe (Melodie aus 4 Tönen nachlaufen).
+**Gegner:** keine. **Rätsel:** Runentreppe (Zeichenfolge aus 4 Runen nachlaufen).
 **Dialoge:** D_M102_Turmsprecher (alle vier in einer Datei), D_M102_KesselKlaus.
 **Belohnung:** 150 EP, Uniform + Turmschal, Siegel *Tischzauber* und *Turmlicht*, Turmzimmer.
 **Haken:** Auf dem Kissen liegt ein Glimmfalter ohne Absender: „Willkommen zu Hause.“ (Er ist von Edda. Das erfährt der Spieler in Akt 3.)
 
-## M103 – Der erste Ton
+## M103 – Die erste Rune
 
 **Ziel:** Das Magiesystem lernen, spielerisch. Erste Kernsiegel, erster Probier-Moment, erstes Kampf-Tutorial.
 
 **Ablauf**
-1. **Runenkunde bei Edda.** Die drei Gesetze („Alles schwingt. Jedes Siegel braucht Atem, Hände und eine Grundrune. Kein Klang verschwindet.“). Minispiel: Runengriffel anschlagen, Töne den Grundrunen zuordnen.
+1. **Runenkunde bei Edda.** Die drei Gesetze („Alles trägt ein Muster. Jedes Siegel braucht Atem, Hände und eine Grundrune. Kein Zeichen verlischt ganz.“). Minispiel: Runengriffel anschlagen, Runen den Grundrunen zuordnen.
 2. **Leichtschein:** Erst Federn schweben lassen, dann laufen **Ollendorfs Tische** aus der Wandelstube nebenan herein (er hat sich in der Tür geirrt). Mit *Leichtschein* die Tische einfangen und zurücktragen. Ollendorfs Hut wird vor Peinlichkeit zum Blumentopf.
 3. **Probier-Modus:** Edda lässt die Klasse „einfach irgendwas“ greifen. Der Spieler kombiniert frei eine Grundrune und eine Wirkart und entdeckt seine erste **Grundform** (welche, ist frei). Edda: „Das stand nicht im Lehrplan. Gut.“
 4. **Nachmittag, Duellsaal bei Grell.** Runenschild, Parieren im Takt (Reinschein), Ausweichen. Gegner: Übungspuppen, die mit Sandsäcken werfen. Grell knurrt bei jedem Treffer, lobt nie, nickt einmal.
@@ -76,7 +76,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 
 **Gegner:** Übungspuppen (3 Wellen). **Rätsel:** Tische einfangen (Physik mit Leichtschein).
 **Dialoge:** D_M103_Edda (Unterricht), D_M103_Grell (Duellsaal), D_M103_Lio (Abend).
-**Belohnung:** 200 EP, Siegel *Runengriffel*, *Leichtschein*, *Runenschild*, 1 Grundform, Ton für den Turm bei Bestnote.
+**Belohnung:** 200 EP, Siegel *Runengriffel*, *Leichtschein*, *Runenschild*, 1 Grundform, Rune für den Turm bei Bestnote.
 **Haken:** Beim Probieren flackert die Kerze des Spielers kurz grau. Niemand merkt es außer Edda.
 
 ## M104 – Deine ersten Ringe
@@ -86,8 +86,8 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Ablauf**
 1. **Bootsausflug** mit Lio nach Kesselbrunn (Freizeit-Erlaubnis von Varga). Der Spieler ist hier aufgewachsen: Leute erkennen ihn, Bäckerin **Hedda** schenkt eine Zimtschnecke, die Waisenkinder rennen hinterher.
 2. **Markt-Tutorial:** Kaufen, Verkaufen, Gerüchte. Barbier und Schneiderin zeigen die Personalisierung (Spiegel, Farbstoffe).
-3. **Jupp mit dem Akkordeon** spielt auf dem Platz. Er ist der erste **Meister**: Er lehrt nur, wer ihm ein Lied zurückspielt (Rhythmus-Minispiel). Lohn: Siegelbuch (3 Musiksiegel).
-4. **Ambros Kettler, Ringschmiede.** Werkstatt voller Quarze und tickender Stimmgeräte. Er klopft gegen die Finger des Spielers wie gegen eine Glocke, misst, summt. Dann **stimmt er den ersten Ring**: Der Spieler wählt Metall und Quarzfarbe, das ist ab jetzt die Farbe seiner Magie.
+3. **Jupp mit dem Akkordeon** spielt auf dem Platz. Er ist der erste **Meister**: Er lehrt nur, wer ihm ein Lied zurückspielt (Rhythmus-Minispiel). Lohn: Siegelbuch (3 Lichtsiegel).
+4. **Ambros Kettler, Ringschmiede.** Werkstatt voller Quarze und tickender Stimmgeräte. Er klopft gegen die Finger des Spielers wie gegen eine Glocke, misst, glimmt. Dann **prägt er den ersten Ring**: Der Spieler wählt Metall und Quarzfarbe, das ist ab jetzt die Farbe seiner Magie.
 5. **Der Moment:** Beim Stimmen flackert der Quarz für einen Herzschlag **violett-weiß**. Ambros lässt fast die Zange fallen. Er lacht es weg („Billigquarz aus Tiedmar“) und schenkt dem Spieler einen zweiten Ring „für den Weg“.
 6. Während der Spieler den Spiegel testet, spielt Ambros auf seinem Bandoneon eine kurze Melodie aus sechs Tönen, bricht ab, schaut aus dem Fenster. (**Das Schlummerlicht.** Wer will, kann fragen, die Antwort: „Altes Lied. Hab vergessen, wie's weitergeht.“)
 7. **Rückweg:** Lio kauft heimlich eine Mundharmonika-Zunge für seine Schwester, „falls sie wiederkommt“. Erstes ernstes Gespräch über Mara.
@@ -108,7 +108,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 3. **Lio verirrt sich:** Er folgt einem **Nebelfuchs**, der ihn im Kreis führt. Der Spieler folgt Spuren (Spurschein), findet Lio, der zum dritten Mal am selben Pilz vorbeiläuft und schwört, es seien drei verschiedene Pilze.
 4. **Pilzhausen:** Häuser in Riesenpilzen, Großmutter **Morchel** bewirtet die Klasse. Kinder zeigen den Mottenreigen.
 5. **Erste Kämpfe:** Ein **Pilzbrut**-Schwarm überfällt die Vorratskammer von Pilzhausen. Kampf mit *Runenschild*, *Funkenschnipp* (Glut zerstört Sporen) und den Grundformen.
-6. **Hüter-Begegnung:** Eine Hüterin (Seline, junge Wurzelläuferin) taucht auf, bedankt sich knapp und warnt Saphira: „Die Ader unter dem Hain klingt falsch. Seit dem Frühjahr.“
+6. **Hüter-Begegnung:** Eine Hüterin (Seline, junge Wurzelläuferin) taucht auf, bedankt sich knapp und warnt Saphira: „Die Ader unter dem Hain leuchtet falsch. Seit dem Frühjahr.“
 7. **Waldrand, Rückweg:** Hinter den Bäumen sieht man **Krähenhain**: Puppen in allen Ästen, kein Vogel singt. Eine Puppe dreht langsam den Kopf. Saphira: „Da gehen wir nicht hin. Nicht heute.“ (Region-Quest, siehe Region Raunwald.)
 
 **Gegner:** Pilzbrut (Schwarm, 3 Wellen), Pilzbrut-Mutter (Mini-Boss, platzt in Sporenwolken).
@@ -145,9 +145,9 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 1. Der Spieler zeichnet das Kael-Zeichen aus dem Raureif ab. Lio: „Sowas steht nur in der Stummen Kammer. Da kommt keiner rein.“ Pause. „Also heute Nacht?“
 2. **Nach der Sperrstunde:** An Ottilie vorbeischleichen (sie singt, man hört sie kommen; Licht = gesehen). Die Runentreppe muss leise gelaufen werden.
 3. **Flüsterkorridor:** Die Lauscher tratschen über jeden, der vorbeigeht. Lio muss sich auf die Zunge beißen, als ein Lauscher seinen Gesang kritisiert.
-4. **Die Schiefen Töne helfen:** Ruven Falk sitzt im Kreuzgang und verlangt einen Gefallen (Brams' Stuhl mit einer *Quietschnote* präparieren), dafür lehrt er das **Klinkenzauber**.
-5. **Bücherschlund:** In der Bibliothek ein verlorenes Buch zurück ins Regal K stellen (es versteckt sich, Mini-Jagd), Klinkenzauber singen, das Regal schluckt die beiden.
-6. **Die Dunkle Kammer:** Kein Ton dringt hinein, die Schritte sind lautlos. Bücher mit Ketten. Ein Kael-Buch, **das Buch der Vorhörung**, beginnt zu summen, als der Spieler es berührt: im Rhythmus seines Herzschlags. Auf einer Seite steht das Zeichen *nym* und daneben ein Zeichen, das noch niemand übersetzt hat.
+4. **Die Krummen Linien helfen:** Ruven Falk sitzt im Kreuzgang und verlangt einen Gefallen (Brams' Stuhl mit einer *Quietschnote* präparieren), dafür lehrt er das **Klinkenzauber**.
+5. **Bücherschlund:** In der Bibliothek ein verlorenes Buch zurück ins Regal K stellen (es versteckt sich, Mini-Jagd), Klinkenzauber zeichnen, das Regal schluckt die beiden.
+6. **Die Dunkle Kammer:** Kein Ton dringt hinein, die Schritte sind lautlos. Bücher mit Ketten. Ein Kael-Buch, **das Buch der Vorhörung**, beginnt zu glimmen, als der Spieler es berührt: im Rhythmus seines Herzschlags. Auf einer Seite steht das Zeichen *nym* und daneben ein Zeichen, das noch niemand übersetzt hat.
 7. **Rückweg:** Ottilie erwischt beide auf der Runentreppe und zetert durch drei Stockwerke. Nachsitzen bei Edda: 50 Glimmfalter falten.
 8. **Nachsitzen:** Edda fragt, was die beiden gesucht haben. Wenn der Spieler das Buch erwähnt, schaut sie lange darauf (sie hat es auf dem Tisch, Herr Staub hat es ihr gebracht), dann schließt sie es. „Manche Bücher lesen zurück.“
 
@@ -166,10 +166,10 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Ablauf**
 1. **Winterübung:** Spurensuche im Schnee, Feuer machen mit Glut-Grundform, Eis prüfen. Varn trennt die Gruppe: Spieler und Lio gehen den „Nordpfad“.
 2. Unterwegs wird es still. Kein Vogel. Der Schnee knirscht nicht mehr. Lio macht Witze, die immer leiser werden.
-3. **Falle:** Varn wartet an einer Lichtung, wo die Ader unter dem Hain falsch klingt (Hinweis aus M105). Er wirft einen **Pulsstein** (schwarzer Stein mit Metronomzeiger) in den Schnee. Ein Verstummen-Feld legt sich über die Lichtung: **Die Siegel des Spielers funktionieren nicht mehr.**
+3. **Falle:** Varn wartet an einer Lichtung, wo die Ader unter dem Hain falsch leuchtet (Hinweis aus M105). Er wirft einen **Pulsstein** (schwarzer Stein mit Metronomzeiger) in den Schnee. Ein Verstummen-Feld legt sich über die Lichtung: **Die Siegel des Spielers funktionieren nicht mehr.**
 4. **Story-Boss Varn, Phase 1:** Varn kämpft mit Schweigesiegeln und einem Holzspeer. Er greift nicht den Spieler an, sondern Lio. Er sagt dabei in fremdem Takt: „Zeig es. Zeig es. Zeig es.“ (Details: [BOSSE.md](BOSSE.md#1-ausbilder-varn-akt-1)).
 5. **Phase 2:** Lio wird getroffen und fällt in den Schnee. Der Spieler hat kein Siegel, nur Ausweichen und Schild. Das Herz pocht (Rumble/Ton).
-6. **Der Bruch (Cutscene):** Die Finger des Spielers krampfen sich zur Faust. Kein Ton. Dann ein tiefer Ton unter allen Tönen. In einem Ring von 200 m verliert der Raunwald seine Farbe. Schnee wird grau, Vögel fallen lautlos von den Ästen und fliegen benommen weiter, das Feuer im Lager erlischt ohne Rauch. Varns Pulsstein zerspringt, Varn bricht zusammen.
+6. **Der Bruch (Cutscene):** Die Finger des Spielers krampfen sich zur Faust. Kein Laut. Dann ein tiefes Leuchten unter allen Runen. In einem Ring von 200 m verliert der Raunwald seine Farbe. Schnee wird grau, Vögel fallen lautlos von den Ästen und fliegen benommen weiter, das Feuer im Lager erlischt ohne Rauch. Varns Pulsstein zerspringt, Varn bricht zusammen.
 7. **Stille.** Dann kommt die Farbe langsam zurück, von außen nach innen. Lio hustet, lebt, sieht den Spieler an und sagt nichts. Zum ersten Mal sagt Lio nichts.
 8. **Edda** kommt durch den Wald gerannt (sie ist der Klasse gefolgt). Sie sieht den grauen Ring, kniet sich zum Spieler, legt ihm ihren Mantel um und sagt leise: „Nicht sprechen. Das war ich. Hörst du? Das war ich.“
 
@@ -185,10 +185,10 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Ziel:** Folgen spüren, Einsamkeit, dann Freundschaft als Antwort. Und die erste Spur des Feindes.
 
 **Ablauf**
-1. **Gerüchte:** Die Lauscher tragen es durch die Akademie. Jedes Mal anders: „Es hat den Wald verbrannt.“ „Es hat Varn verflucht.“ „Es kann Leute verschwinden lassen.“ Die **Lichtkrone klingt schief**, sobald der Spieler die Halle betritt. Mitschüler weichen aus, Aurelia setzt sich demonstrativ an einen anderen Tisch.
+1. **Gerüchte:** Die Lauscher tragen es durch die Akademie. Jedes Mal anders: „Es hat den Wald verbrannt.“ „Es hat Varn verflucht.“ „Es kann Leute verschwinden lassen.“ Die **Lichtkrone zeigt ein verzerrtes Muster**, sobald der Spieler die Halle betritt. Mitschüler weichen aus, Aurelia setzt sich demonstrativ an einen anderen Tisch.
 2. **Edda deckt den Spieler:** Offiziell war es ein „Aderbruch“, den Edda gebannt hat. Varga glaubt es nicht und lässt es trotzdem so stehen.
 3. **Lio** meidet den Spieler zwei Tage. Dann klopft er nachts ans Turmzimmer, mit zwei Tassen Kakao (Schaumtier obenauf): „Du hast mich gerettet. Ich hab nur nicht gewusst, wie man danke sagt zu jemandem, der den Wald grau macht.“ (Wichtigster Lio-Dialog des Akts.)
-4. **Firnnacht:** Die Freunde holen den Spieler zurück: Schneeballschlacht der Türme mit Frostsiegeln, Eisfiguren-Wettbewerb (Panki baut einen Eisdrachen, der sofort umfällt), **Eis-Funkenball** auf dem See, Kakao am Kamin. Wer mitmacht, hört die Lichtkrone wieder normal klingen.
+4. **Firnnacht:** Die Freunde holen den Spieler zurück: Schneeballschlacht der Türme mit Frostsiegeln, Eisfiguren-Wettbewerb (Panki baut einen Eisdrachen, der sofort umfällt), **Eis-Funkenball** auf dem See, Kakao am Kamin. Wer mitmacht, sieht die Lichtkrone wieder normal leuchten.
 5. **Spur:** Mit Lio und Mirela in den Krankenflügel schleichen. In Varns Sachen: ein **schwarzer Handschuh** (Zeichen der Stillen Hand) und ein Splitter des Pulssteins mit einem winzigen Prüfsiegel des Kollegiums (Laborzeichen, das in Akt 4 Corvin zugeordnet wird).
 6. **Grell** erwischt sie. Statt Strafe sieht er den Handschuh, wird grau im Gesicht und nimmt ihn an sich: „Das bleibt unter uns. Ich kenne diese Leute.“
 
@@ -203,10 +203,10 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Ziel:** Das Jahr feiern, dann die erste große Entscheidung.
 
 **Ablauf**
-1. **Nach der Siegelprobe:** Zeugnisse (Kosmetik), der **Funkenwettstreit** wird gezählt. Der Turm mit den meisten Tönen spielt den **Jahresgefüge**, die ganze Halle singt mit. (Hat der Spieler-Turm gewonnen, spielt er die Melodiestimme.)
+1. **Nach der Siegelprobe:** Zeugnisse (Kosmetik), der **Funkenwettstreit** wird gezählt. Der Turm mit den meisten Runen zeigt das **Jahresgefüge**, die ganze Halle zeichnet mit. (Hat der Spieler-Turm gewonnen, zeichnet er die erste Linie.)
 2. **Mondtau:** Nur in Doppelnächten fällt Tau, der leuchtet. Mit Lio, Mirela, Panki, Tilda auf dem Dach des Nordturms (Geheimgang 4) Tau sammeln, Wünsche flüstern.
 3. **Krumme-Linien-Finale:** Feuerwerk aus allen Kaminen (falls im Club: Spieler zündet den letzten Kamin).
-4. **Nym spricht:** Im Bett. Der Traum ist diesmal klar. Licht von unten, schwebende Häuser, ein Kinderwagen ohne Kind. Nym sagt den Namen des Spielers und einen Satz: „Du bist nicht falsch gestimmt. Du bist zu früh.“ (`flag:Nym_Spoke`)
+4. **Nym spricht:** Im Bett. Der Traum ist diesmal klar. Licht von unten, schwebende Häuser, ein Kinderwagen ohne Kind. Nym sagt den Namen des Spielers und einen Satz: „Du bist nicht falsch geprägt. Du bist zu früh.“ (`flag:Nym_Spoke`)
 5. **Edda** wartet morgens um fünf vor dem Turm (Dialog D_M110_Edda). **Entscheidung 1:** Ihr die Wahrheit über die Stimme sagen oder die Kraft verbergen.
 6. **Abschied in die Ferien:** Das Boot fährt zurück über den See. Lio spielt auf der Mundharmonika das Lied, das er „für Mara“ übt. Der Fährmann: „Herbst kommt früh dieses Jahr.“
 

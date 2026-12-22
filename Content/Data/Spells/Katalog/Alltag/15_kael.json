@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "„Der Ton ist Leben“: Ein Pflänzchen wächst aus nacktem Stein."
+    "de": "„Die Rune ist Leben“: Ein Pflänzchen wächst aus nacktem Stein."
    },
    "learn": {
     "how": "kael",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "„Echo-Ton“: Du hörst, was an diesem Ort zuletzt gesagt wurde."
+    "de": "„Echo-Zeichen“: Du siehst, was an diesem Ort zuletzt gesagt wurde."
    },
    "learn": {
     "how": "kael",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "„Die Gesänge“: Alte Inschriften singen, wenn du sie berührst."
+    "de": "„Die Siegel“: Alte Inschriften zeichnen, wenn du sie berührst."
    },
    "learn": {
     "how": "kael",
@@ -225,7 +225,7 @@
    "unlock": 2,
    "cost": 6,
    "description": {
-    "de": "„Ton des Volkes“: Ein Kael-Echo singt mit dir und zeigt dir eine verlorene Erinnerung."
+    "de": "„Zeichen des Volkes“: Ein Kael-Echo zeichnet mit dir und zeigt dir eine verlorene Erinnerung."
    },
    "learn": {
     "how": "kael",
@@ -288,7 +288,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "„Stille-Ton“: Für einen Herzschlag hörst du die Ur-Rune, ohne ihn zu spielen. Nachbild +1."
+    "de": "„Stille-Rune“: Für einen Herzschlag siehst du die Ur-Rune, ohne sie zu zeichnen. Nachbild +1."
    },
    "learn": {
     "how": "kael",

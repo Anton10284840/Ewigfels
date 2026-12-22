@@ -58,6 +58,7 @@ WORDS = [
     ("Weisenheft", "Siegelbuch"), ("Glockenballwurf", "Funkenballwurf"), ("Glockenballfang", "Funkenballfang"),
     ("Glockenball", "Funkenball"), ("Glockenwettstreit", "Funkenwettstreit"), ("Glockenstörer", "Runenstörer"),
     ("Bannglocke", "Bannleuchte"), ("Turmmelodien", "Turmlichter"), ("Turmmelodie", "Turmlicht"),
+    ("Schiefen Tönen", "Krummen Linien"), ("Schiefen Töne", "Krummen Linien"), ("Schiefer Töne", "Krummer Linien"),
     ("Schiefe Töne", "Krumme Linien"), ("Schiefe-Töne", "Krumme-Linien"),
     ("Klangwirker", "Runenwirker"), ("Klangkunde", "Runenkunde"), ("Klangtürme", "Runentürme"),
     ("Klangturm", "Runenturm"), ("Klangwächter", "Runenwächter"), ("Klangwaechter", "Runenwaechter"),

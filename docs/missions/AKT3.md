@@ -24,14 +24,14 @@ Das Jahr ist ein „Reisejahr“: Nocturna schickt Drittklässler auf Studienrei
 **Ziel:** Die Herkunft des Spielers. Eddas Schuld. Der erste Blick auf den Gegner als Mensch.
 
 **Ablauf**
-1. **Reise mit Edda** über Kesselbrunn nach Osten. Wiederaufbau in Kesselbrunn (Ambros' neue Werkstatt, Wims Brief aus der Akademie). Edda redet unterwegs fast nichts. Einmal summt sie das Schlummerlicht, bricht ab.
+1. **Reise mit Edda** über Kesselbrunn nach Osten. Wiederaufbau in Kesselbrunn (Ambros' neue Werkstatt, Wims Brief aus der Akademie). Edda redet unterwegs fast nichts. Einmal zeichnet sie das Schlummerlicht, bricht ab.
 2. **Die Sperrzone:** Alte Kollegiumszäune, verrostete Bannleuchten. Dahinter: **Brandheim**. Häuser stehen, aber farblos wie Bleistiftzeichnungen. Kein Ton. Die Schritte klingen, als ginge man auf Watte.
 3. **Durch die Stadt:** Markt mit farblosen Äpfeln, ein Karussell, das sich lautlos dreht, Wäsche an Leinen. Mit *Seelenecho* hört man Bruchstücke vom letzten Abend: Kinder, die lachen, ein Hund, ein Streit über den Preis von Kerzen. Dann nichts.
 4. **Blasslinge** (dünner Ort): Sie saugen den Ton aus der Umgebung. Kampf oder Schleichen durch Stille.
 5. **Das Labor** auf dem Marktplatz: Ein Kreis aus geborstenen Bannleuchten. Hier gesteht Edda (Dialog D_M301_Edda, Text variiert):
    - `E1_TrustEdda`: Sie erzählt alles, ruhig, ohne sich zu schonen. Dass sie das Experiment leitete. Dass Ruprecht es befahl. Dass sie einen Säugling aus einer Werkstatt trug und ihn Ambros gab. „Ich habe dich nicht gerettet. Ich habe dich übrig gelassen.“
    - `E1_HidePower`: Sie erzählt es, aber der Spieler hat den Brief von T. V. und kann sie mit Lücken konfrontieren. Es wird ein Streit. Sie gibt alles zu, weil sie nicht mehr kann.
-6. **Die Werkstatt:** Ein Instrumentenbauer-Laden. An der Wand ist eine Melodie aus sechs Tönen eingeschnitzt: **das Schlummerlicht**. Ein halbfertiges Bandoneon ohne Quarz. (Ambros hat den Quarz. Payoff Akt 4.)
+6. **Die Werkstatt:** Ein Instrumentenbauer-Laden. An der Wand ist ein Siegel aus sechs Runen eingeschnitzt: **das Schlummerlicht**. Ein halbfertiges Bandoneon ohne Quarz. (Ambros hat den Quarz. Payoff Akt 4.)
 7. **Nacht im Lager, Traum (Cutscene):** Der Spieler steht im Traum-Brandheim, in Farbe, lebendig, am letzten Abend. Ein Mann in Schwarz steht auf dem Marktplatz, sieht ihn an. **Theodric Vaal.** Höflich: „Sie waren ein Jahr alt. Ich war neunzehn. Wir haben beide alles verloren, aber nur einer von uns weiß, wer schuld ist. Ich lade Sie nicht ein, sich mir anzuschließen. Ich lade Sie ein, zuzuhören.“ Er hebt den Schwarzer Griffel, die Farbe läuft aus der Stadt.
 
 **Gegner:** Blasslinge, Echohunde.
@@ -131,7 +131,7 @@ Das Jahr ist ein „Reisejahr“: Nocturna schickt Drittklässler auf Studienrei
 **Ablauf**
 1. **Flug in die Wüste.** Oase **Sela**: Karawanen, Gewürzmarkt, Tänzer. Gegenpol: **Sandgrab** am Rand, wo Stimmen aus dem Sand flüstern (Region-Quest).
 2. **Durch den Canyon:** Der **Dünengräber** hört Schritte. Über Felsen springen, schleichen, Stille halten. Der Dünenschreiter (Reittier) wird hier gesehen (Sidequest zum Zähmen).
-3. **Vor-Kael:** Ruinenstadt mit Runentürmen. Drei Türme müssen gestimmt werden, damit das Tor zum Grab öffnet (Gefüge-Rätsel: jeder Turm ein Grundrune, der Wind spielt sie).
+3. **Vor-Kael:** Ruinenstadt mit Runentürmen. Drei Türme müssen geprägt werden, damit das Tor zum Grab öffnet (Gefüge-Rätsel: jeder Turm eine Grundrune, der Wind spielt sie).
 4. **Kael-Inschriften** sammeln (Questreihe „Stimmen aus Stein“). Eine Runenschildkröte trägt eine ganze Strophe auf dem Panzer.
 5. Die Stille Hand ist schon da: Ihr Lager am Grabeingang ist leer, die Leute in Pulsstein-Trance gegangen, hinein.
 
@@ -149,7 +149,7 @@ Das Jahr ist ein „Reisejahr“: Nocturna schickt Drittklässler auf Studienrei
 1. **Das Grab Nymraels:** Hallen wie das Innere eines Instruments. Gänge aus gespannten Steinsaiten.
 2. **Drei Kammern** mit Kael-Rätseln: Echo-Labyrinth (blind, nur Ton), Zeitplatten (Nachbildschritt zwischen zwei Zuständen derselben Kammer), Licht von unten (Spiegel im Nachbild).
 3. Die Stille Hand liegt in der Vorkammer, die Leute schlafen in Trance. Der Wächter hat sie nicht getötet, nur „angehalten“.
-4. **Story-Boss: Der Wächter von Kael** (Details: [BOSSE.md](BOSSE.md#3-der-waechter-von-kael-akt-3)). Er prüft, ob der Spieler würdig ist, die Ur-Rune zu hören. Er spielt Gefüge vor, der Spieler muss mit Gegengefügen antworten (Kampf + Rhythmus).
+4. **Story-Boss: Der Wächter von Kael** (Details: [BOSSE.md](BOSSE.md#3-der-waechter-von-kael-akt-3)). Er prüft, ob der Spieler würdig ist, die Ur-Rune zu sehen. Er spielt Gefüge vor, der Spieler muss mit Gegengefügen antworten (Kampf + Rhythmus).
 5. Der Wächter kniet und öffnet die letzte Kammer. In der Mitte: ein leerer Sarkophag aus Glas.
 
 **Gegner:** Runenwächter, Scherbengolems, Story-Boss Wächter.
@@ -163,9 +163,9 @@ Das Jahr ist ein „Reisejahr“: Nocturna schickt Drittklässler auf Studienrei
 
 **Ablauf**
 1. **Nym nimmt den Spieler ins Nachbild** (sicher, sie hält ihn). Licht von unten, Vor-Kael schwebt in Stücken.
-2. **Die Vision (Cutscene, spielbar):** Der Spieler sieht das Erlöschen vor 2000 Jahren durch Nymraels Augen. Ihr Kind ist gestorben. Sie spielt die Ur-Rune, um den Tod ungeschehen zu machen. Der Ton bricht. Die Kael fallen ins Nachbild, das Becken verdorrt.
-3. **Die Wahrheit:** Nym erklärt: Die Ur-Rune löscht nicht. Er **stimmt um**. Sie hat ihn falsch gespielt, voller Angst, gegen etwas. Wer ihn **für** etwas spielt, kann die Welt neu stimmen, ohne etwas wegzunehmen. Darum brauchte sie einen Menschen, der beides in sich trägt: Ur-Rune und eine Melodie, an der er hängt.
-4. **Das Geständnis:** Nym hat den Spieler „vorhergehört“. In der Nacht von Brandheim hat sie den brechenden Ur-Rune zu einem Säugling gelenkt, damit er nicht alles auslöscht. „Du warst das Einzige, das nicht stumm wurde. Du hast gesungen. Ein Lied aus sechs Tönen.“
+2. **Die Vision (Cutscene, spielbar):** Der Spieler sieht das Erlöschen vor 2000 Jahren durch Nymraels Augen. Ihr Kind ist gestorben. Sie zeichnet die Ur-Rune, um den Tod ungeschehen zu machen. Die Rune bricht. Die Kael fallen ins Nachbild, das Becken verdorrt.
+3. **Die Wahrheit:** Nym erklärt: Die Ur-Rune löscht nicht. Er **prägt um**. Sie hat ihn falsch gezeichnet, voller Angst, gegen etwas. Wer ihn **für** etwas zeichnet, kann die Welt neu prägen, ohne etwas wegzunehmen. Darum brauchte sie einen Menschen, der beides in sich trägt: Ur-Rune und ein Siegel, an dem er hängt.
+4. **Das Geständnis:** Nym hat den Spieler „vorhergehört“. In der Nacht von Brandheim hat sie den brechenden Ur-Rune zu einem Säugling gelenkt, damit er nicht alles auslöscht. „Du warst das Einzige, das nicht erlosch. Du hast gezeichnet. Ein Siegel aus sechs Runen.“
 5. **Der Spieler ist kein Fehler, sondern eine Runengriffel.** Dialogwahl: wütend sein, dankbar sein, schweigen (beeinflusst `rel:Nym`).
 6. **Zurück in der Welt:** Lio hat drei Stunden am Sarkophag gewartet und Proviant gegessen. „Und? Bist du jetzt ein Gott?“
 

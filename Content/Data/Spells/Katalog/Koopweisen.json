@@ -71,7 +71,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Spieler an beiden Seiten einer Schlucht singen eine Lichtbrücke, die 20 s hält."
+    "de": "Zwei Spieler an beiden Seiten einer Schlucht zeichnen eine Lichtbrücke, die 20 s hält."
    },
    "learn": {
     "how": "meister",
@@ -233,7 +233,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Drei Spieler spielen je eine Grundrune. Der fertige Gefüge löst eine starke Flächenweise aus, die von den drei Tönen abhängt (z. B. Glut+Strom+Glanz = Feuersturm, Firn+Quell+Grund = Gletscherwelle)."
+    "de": "Drei Spieler spielen je eine Grundrune. Der fertige Gefüge löst eine starke Flächenweise aus, die von den drei Runen abhängt (z. B. Glut+Strom+Glanz = Feuersturm, Firn+Quell+Grund = Gletscherwelle)."
    },
    "learn": {
     "how": "unterricht",
@@ -287,7 +287,7 @@
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Vier Spieler bilden einen Chor: 6 s lang verdoppeln sich alle Siegel der Gruppe."
+    "de": "Vier Spieler bilden einen Kreis: 6 s lang verdoppeln sich alle Siegel der Gruppe."
    },
    "learn": {
     "how": "unterricht",

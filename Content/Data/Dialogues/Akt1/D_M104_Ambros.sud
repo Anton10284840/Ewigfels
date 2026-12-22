@@ -1,11 +1,11 @@
-# M104 – Ambros Kettler stimmt den ersten Ring. Der Quarz flackert violett. Er weiß Bescheid und schweigt.
-# Faden: das Schlummerlicht (6 Töne). Siehe docs/missions/README.md §3.
+# M104 – Ambros Kettler prägt den ersten Ring. Der Quarz flackert violett. Er weiß Bescheid und schweigt.
+# Faden: das Schlummerlicht (6 Runen). Siehe docs/missions/README.md §3.
 ===
 [set SpeakerName.Ambros "Ambros Kettler"]
 ===
 [event emotion `happy`]
 Ambros: Na, wer stört mich denn beim ... ach. Ach so. Du.
-Ambros: Komm rein, komm rein. Fass nichts an, was tickt. Und nichts, was summt. Eigentlich fass gar nichts an.
+Ambros: Komm rein, komm rein. Fass nichts an, was tickt. Und nichts, was glimmt. Eigentlich fass gar nichts an.
 Ambros: Erste Ringe, hm? Zeig mal die Hände.
 [event camera `closeup`]
 Ambros: Hm. Hmhm. Gute Finger. Lang. Da passt ein Gefüge rein. Mal klopfen.
@@ -16,12 +16,12 @@ Ambros: Metall? Silber ist kühl, Messing ist warm, Kupfer ist ehrlich, Eisen is
   * Messing.
     Ambros: Messing. Warm wie Jupps Akkordeon. Gute Wahl.
   * Kupfer.
-    Ambros: Kupfer. Nimmt jeden Ton an und gibt ihn ehrlich zurück.
+    Ambros: Kupfer. Nimmt jede Rune an und gibt sie ehrlich zurück.
   * Eisen.
     Ambros: Eisen. Hält, was man ihm sagt. Auch wenn man's sich anders überlegt.
 Ambros: Und jetzt der Quarz. Der entscheidet, welche Farbe deine Magie hat. Für immer. Na ja. Bis du einen neuen kaufst.
 [event emotion `surprised`]
-Ambros: Jetzt halt still, ich stimm ihn auf dich ...
+Ambros: Jetzt halt still, ich präg ihn auf dich ...
 [event camera `extreme_closeup`]
 Ambros: ...
 Ambros: ... Billigquarz. Aus Tiedmar. Flackert manchmal. Hab ich dir gar nicht gesehen. Nichts passiert.
@@ -38,9 +38,9 @@ Ambros: Nein, keine Widerrede. Alte Männer schenken gern. Das hält uns jung.
 Ambros: Geh ruhig zum Spiegel, probier aus. Ich spiel solange was.
 [event emotion `thoughtful`]
 Ambros: ...
-  * Was war das für eine Melodie?
+  * Was war das für ein Siegel?
     [set flag.Asked_Lullaby true]
-    Ambros: Altes Lied. Hab vergessen, wie's weitergeht. Ist schon lange her, dass ich's gehört hab.
+    Ambros: Altes Siegel. Hab vergessen, wie's weitergeht. Ist schon lange her, dass ich's gesehen hab.
     Ambros: Komm wieder, wenn die Ringe drücken. Oder einfach so.
   * (Nichts sagen)
     Ambros: Na los, ab mit dir. Die Boote warten nicht auf alte Männer.

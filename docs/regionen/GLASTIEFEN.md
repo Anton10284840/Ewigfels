@@ -146,7 +146,7 @@ Lidlos weiß nicht, wofür die Stille Hand den Quarz braucht. Er will es nicht w
 
 | Was | Anzahl | Wo | Lore |
 |---|---|---|---|
-| **Kael-Splitter** | 15 | in Wänden, nur mit Seelenecho sichtbar | Bruchstücke von Kael-Liedern, alle zusammen = eine Strophe (Bezug Ende A) |
+| **Kael-Splitter** | 15 | in Wänden, nur mit Seelenecho sichtbar | Bruchstücke von Kael-Siegeln, alle zusammen = eine Strophe (Bezug Ende A) |
 | **Echolieder** | 8 | Schächte, Seen | neue Melodien für das Echolied-Minispiel |
 | **Lichtspuren** | 5 | Echobrunnen, Kristallsee, Werkstatt Lidlos, Kael-Halle, Lichtraum | zählen für S111 |
 

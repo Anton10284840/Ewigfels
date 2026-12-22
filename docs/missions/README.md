@@ -17,9 +17,9 @@ Jede Mission hat dieselben Felder wie im Master-Prompt verlangt: **Ziel, Ablauf,
 
 ## 1. Die Geschichte in fünf Sätzen
 
-1. **Akt 1:** Ein Waisenkind kommt an die schönste Schule der Welt, findet Freunde und entdeckt, dass in ihm ein verbotener Ton schläft, der die Welt farblos macht.
+1. **Akt 1:** Ein Waisenkind kommt an die schönste Schule der Welt, findet Freunde und entdeckt, dass in ihm eine verbotene Rune schläft, die die Welt farblos macht.
 2. **Akt 2:** Eine Sekte, die alle Magie beenden will, jagt das Kind, und unter ihren Kämpfern ist die verschollene Schwester seines besten Freundes.
-3. **Akt 3:** Auf einer Reise durch Velmark erfährt es, dass seine Lehrerin seine Heimatstadt ausgelöscht hat und dass der verbotene Ton nicht nur löschen, sondern auch **neu stimmen** kann.
+3. **Akt 3:** Auf einer Reise durch Velmark erfährt es, dass seine Lehrerin seine Heimatstadt ausgelöscht hat und dass die verbotene Rune nicht nur löschen, sondern auch **neu prägen** kann.
 4. **Akt 4:** Der liebste Lehrer der Schule öffnet dem Feind die Tore, die Akademie brennt, und das Kollegium zeigt sein wahres Gesicht.
 5. **Akt 5:** Im Nachbild, der Welt alles Ungeschehenen, entscheidet der Spieler, ob die Magie bleibt, verstummt oder ihm allein gehört.
 
@@ -30,7 +30,7 @@ Jede Mission hat dieselben Felder wie im Master-Prompt verlangt: **Ziel, Ablauf,
 
 | Akt | Große Wendung | Wo vorbereitet | Wo aufgelöst |
 |---|---|---|---|
-| 1 | Im Spieler schläft der **Ur-Rune** | Kael-Buch summt seinen Herzschlag (M107), Ambros' Quarz flackert violett (M104), Träume von Nym (M106) | M108 Erwachen |
+| 1 | Im Spieler schläft die **Ur-Rune** | Kael-Buch glimmt seinen Herzschlag (M107), Ambros' Quarz flackert violett (M104), Träume von Nym (M106) | M108 Erwachen |
 | 2 | Die vermisste **Mara** kämpft für die Stille Hand und weiß, wer der Spieler ist | Lio redet über seine Schwester ab M101, Netzknoten-Armband, schwarzer Handschuh (M109) | M207, M209 |
 | 3 | **Edda** hat Brandheim ausgelöscht · die Ur-Rune kann **neu stimmen** · der Spieler wurde von Nym „vorhergehört“ | Edda starrt auf das Buch (M107), Mirelas Brandheim-Lichtspur (S111), Grells Albträume | M301, M309 |
 | 4 | **Corvin** ist Verräter und Halbbruder des Lichtlosen · der **Kanzler** hat Brandheim unterschrieben · **Fink** ist Aurelias Halbbruder | Corvin auf dem Ilsenlicht (M106), sein Interesse an „Messungen“, Varns Pulsstein (M109) | M404, M406, M407 |
@@ -42,10 +42,10 @@ Damit Wendungen sich verdient anfühlen, wird jede vorher **mindestens zweimal**
 
 | Faden | Andeutung 1 | Andeutung 2 | Auflösung |
 |---|---|---|---|
-| **Das Schlummerlicht** (Leitmotiv der Eltern, 6 Töne) | M104 Ambros spielt es auf dem Bandoneon und bricht ab | S111 Mirelas Lichtspur aus Brandheim summt es | M504 die Mutter singt es im Nachbild · im Finale wird es zum Gegengefüge gegen die Ur-Rune |
+| **Das Schlummerlicht** (Leitmotiv der Eltern, 6 Runen) | M104 Ambros spielt es auf dem Bandoneon und bricht ab | S111 Mirelas Lichtspur aus Brandheim zeichnet es | M504 die Mutter zeichnet es im Nachbild · im Finale wird es zum Gegengefüge gegen die Ur-Rune |
 | **Der violette Schimmer** | M104 Ringquarz flackert violett | M106 Laterne des Spielers brennt einen Moment farblos | M108 Verstummen |
 | **Corvin** | M106 charmanter Gast im Gefolge des Kanzlers, fragt nach dem „Spätberufenen“ | M109 Pulsstein in Varns Tasche trägt ein Kollegiums-Prüfsiegel aus Corvins Labor | M406 Verrat, M407 Geständnis |
-| **Die Lichtkrone** | Akt 1 hat sie Launen, klingt bei Lügen sauer | M210 sie klingt bei der Inspektion schief, als der Spieler lügt | M406 der Feind will sie stehlen, sie ist der größte Runenlichtkörper Velmarks |
+| **Die Lichtkrone** | Akt 1 hat sie Launen, flackert bei Lügen | M210 sie leuchtet bei der Inspektion krumm, als der Spieler lügt | M406 der Feind will sie stehlen, sie ist der größte Runenlichtkörper Velmarks |
 | **Nyms Stimme** | M106 erster Traum, nur Echo | M110 spricht den Namen des Spielers | M309 zeigt die Wahrheit, M505 Entscheidung 6 |
 | **Grell und Brandheim** | M103 bricht beim Wort „Sperrzone“ ab | M304 erzählt als Turnierrichter von „einem Befehl, den ich nie wieder befolge“ | M406 opfert sich (E4 = Halle) |
 | **Fink** | M402 Flugblatt mit Reim über den Kanzler | M403 trägt Aurelias Nase und Kinn | Questreihe „Graue Finken“ Teil 6 |
