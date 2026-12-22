@@ -60,7 +60,7 @@ bool UEwigfelsCombatComponent::AreHostile(const AActor* A, const AActor* B)
 {
 	const UEwigfelsCombatComponent* CA = Find(A);
 	const UEwigfelsCombatComponent* CB = Find(B);
-	if (!CA || !CB || A == B)
+	if (!CA || !CB || A == B || CA->bSafe || CB->bSafe)
 	{
 		return false;
 	}
@@ -96,7 +96,7 @@ const FEwigfelsStatusDef* UEwigfelsCombatComponent::StatusDef(FName Id) const
 EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Info)
 {
 	AActor* Owner = GetOwner();
-	if (!Owner || !Owner->HasAuthority() || bDead || Info.Amount <= 0.f)
+	if (!Owner || !Owner->HasAuthority() || bDead || bSafe || Info.Amount <= 0.f)
 	{
 		return EEwigfelsHitResult::Ignored;
 	}

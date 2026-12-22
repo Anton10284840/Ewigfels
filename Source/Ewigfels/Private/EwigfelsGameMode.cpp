@@ -13,7 +13,7 @@
 
 AEwigfelsGameMode::AEwigfelsGameMode()
 {
-	StartupMessage = TEXT("Nocturna: Phase 3 – Testarena (F1 = Steuerung)");
+	StartupMessage = TEXT("Nocturna: Phase 3 – Testarena (H = Hilfe)");
 	DefaultPawnClass = AEwigfelsCharacter::StaticClass();
 	HUDClass = AEwigfelsHUD::StaticClass();
 }
@@ -67,8 +67,4 @@ void AEwigfelsGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 	UE_LOG(LogEwigfels, Log, TEXT("%s"), *StartupMessage);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 8.0f, FColor(255, 196, 92), StartupMessage);
-	}
 }

@@ -145,6 +145,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	static bool AreHostile(const AActor* A, const AActor* B);
 
+	/** Nur Server: Figur steht am Spiegel (Charakter-Editor, Laden). Gegner lassen sie in Ruhe, Treffer zählen nicht. */
+	void SetSafe(bool bInSafe) { bSafe = bInSafe; }
+	bool IsSafe() const { return bSafe; }
+
 	static UEwigfelsCombatComponent* Find(const AActor* Actor);
 
 	/** Server-Weltzeit (gleich auf allen Maschinen), Basis aller Ablaufzeiten. */
@@ -235,6 +239,7 @@ private:
 	EEwigfelsTeam Team = EEwigfelsTeam::Neutral;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Dead)
+	bool bSafe = false;
 	bool bDead = false;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Statuses)

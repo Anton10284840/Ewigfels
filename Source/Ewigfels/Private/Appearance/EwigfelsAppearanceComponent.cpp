@@ -2,6 +2,7 @@
 
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Appearance/EwigfelsAppearanceSubsystem.h"
+#include "Combat/EwigfelsCombatComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Ewigfels.h"
 #include "Magic/EwigfelsSpellVisuals.h"
@@ -29,6 +30,7 @@
 
 namespace
 {
+	const FName LookPieceHead(TEXT("head"));
 	const FName LookPieceHair(TEXT("hair"));
 	const FName LookPieceBeard(TEXT("beard"));
 	const FName LookPieceBrows(TEXT("brows"));
@@ -178,6 +180,14 @@ void UEwigfelsAppearanceComponent::RequestChange(const FEwigfelsAppearance& NewL
 	else
 	{
 		Server_RequestChange(NewLook, ShopId);
+	}
+}
+
+void UEwigfelsAppearanceComponent::Server_SetAtMirror_Implementation(bool bAtMirror, FName ShopId)
+{
+	if (UEwigfelsCombatComponent* Combat = GetOwner() ? GetOwner()->FindComponentByClass<UEwigfelsCombatComponent>() : nullptr)
+	{
+		Combat->SetSafe(bAtMirror && (ShopId.IsNone() ? !IsCreated() : IsNearShopMirror(ShopId)));
 	}
 }
 
@@ -370,20 +380,54 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		{
 			if (Body->GetSkeletalMeshAsset() != BodyAsset)
 			{
+				Body->EmptyOverrideMaterials(); // sonst bleiben die Materialien des alten Netzes hängen
 				Body->SetSkeletalMeshAsset(BodyAsset);
 			}
 		}
 		if (Body->GetSkeletalMeshAsset())
 		{
-			Body->SetRelativeScale3D(BaseMeshScale * Look.Height);
+			const FEwigfelsLookOption* BodyOption = Catalog.Find(EwigfelsLook::Cat::Body, Look.BodyType);
+			const float Width = BodyOption ? BodyOption->Width : 1.f;
+			Body->SetRelativeScale3D(BaseMeshScale * Look.Height * FVector(Width, Width, 1.f));
 		}
 
 		ApplyMorphs(Body, Look);
 		ApplyBodyParams(Body, Look);
 
-		// Kinder des Körpers, die nicht von uns stammen (z. B. MetaHuman-Gesicht): Morphs + Haut/Augen
 		TArray<USceneComponent*> Children;
 		Body->GetChildrenComponents(false, Children);
+
+		// Fertiger Kopf: hat die Figur ein Gesichts-Kind (MetaHuman-Blueprint: "Face"), bekommt es das Kopf-Mesh,
+		// sonst hängt der Kopf als eigenes Teil am Körper. Ohne Asset bleibt alles, wie es ist.
+		const FSoftObjectPath HeadAsset = LookAssetOf(Catalog, EwigfelsLook::Cat::Face, Look.FaceA);
+		if (!HeadAsset.IsNull())
+		{
+			USkeletalMeshComponent* FaceComp = nullptr;
+			for (USceneComponent* Child : Children)
+			{
+				USkeletalMeshComponent* ChildMesh = Cast<USkeletalMeshComponent>(Child);
+				if (ChildMesh && !Pieces.FindKey(ChildMesh) && ChildMesh->GetName().Contains(TEXT("Face")))
+				{
+					FaceComp = ChildMesh;
+					break;
+				}
+			}
+			if (FaceComp)
+			{
+				USkeletalMesh* HeadMesh = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(HeadAsset));
+				if (HeadMesh && FaceComp->GetSkeletalMeshAsset() != HeadMesh)
+				{
+					FaceComp->SetSkeletalMeshAsset(HeadMesh);
+				}
+			}
+			else if (USkeletalMeshComponent* HeadPiece = UpdateAttachedPiece(LookPieceHead, HeadAsset, Body))
+			{
+				ApplyMorphs(HeadPiece, Look);
+				ApplyBodyParams(HeadPiece, Look);
+			}
+		}
+
+		// Kinder des Körpers, die nicht von uns stammen (z. B. MetaHuman-Gesicht): Morphs + Haut/Augen
 		for (USceneComponent* Child : Children)
 		{
 			USkeletalMeshComponent* ChildMesh = Cast<USkeletalMeshComponent>(Child);
@@ -394,7 +438,10 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 			}
 		}
 
-		// Haare, Bart, Brauen
+		// Haare, Bart, Brauen. Unter Hut und Kapuze endet das Haar an der Hutkante.
+		const FEwigfelsOutfitPiece* HeadWear = Look.FindPiece(TEXT("kopf"));
+		const FEwigfelsLookOption* HeadWearOption = HeadWear ? Catalog.Find(EwigfelsLook::Cat::Outfit, HeadWear->Item) : nullptr;
+		const float HairCut = HeadWearOption && HeadWearOption->HairCut != 0.f ? HeadWearOption->HairCut : 1000.f;
 		const TPair<FName, FSoftObjectPath> HairParts[] = {
 			{ LookPieceHair, LookAssetOf(Catalog, EwigfelsLook::Cat::Hair, Look.HairStyle) },
 			{ LookPieceBeard, LookAssetOf(Catalog, EwigfelsLook::Cat::Beard, Look.Beard) },
@@ -407,6 +454,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 				{
 					Mid->SetVectorParameterValue(TEXT("HairColor"), LookLin(Look.HairColor));
 					Mid->SetVectorParameterValue(TEXT("HairTipColor"), LookLin(Look.HairTipColor));
+					Mid->SetScalarParameterValue(TEXT("HutSchnitt"), Part.Key == LookPieceHair ? HairCut : 1000.f);
 				}
 				ApplyMorphs(Mesh, Look);
 			}
@@ -422,6 +470,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 					Mid->SetVectorParameterValue(TEXT("Dye1"), LookLin(Piece.Color1));
 					Mid->SetVectorParameterValue(TEXT("Dye2"), LookLin(Piece.Color2));
 					Mid->SetVectorParameterValue(TEXT("Dye3"), LookLin(Piece.Color3));
+					Mid->SetVectorParameterValue(TEXT("MagicColor"), Look.GetMagicColor());
 					Mid->SetScalarParameterValue(TEXT("PatternIndex"), static_cast<float>(FMath::Max(0, LookIndexOf(Catalog, EwigfelsLook::Cat::Pattern, Piece.Pattern))));
 					Mid->SetScalarParameterValue(TEXT("FabricIndex"), static_cast<float>(FMath::Max(0, LookIndexOf(Catalog, EwigfelsLook::Cat::Fabric, Piece.Fabric))));
 				}
@@ -445,7 +494,7 @@ void UEwigfelsAppearanceComponent::ApplyMorphs(USkeletalMeshComponent* Mesh, con
 	}
 	const FEwigfelsLookCatalog& Catalog = Sub->GetCatalog();
 
-	// Grundgesichter: Preset_02 … Preset_08 sind Morphs relativ zu Gesicht 1
+	// Optional: Köpfe als Morph-Targets statt eigener Meshes (heute leer, alle Köpfe sind eigene Meshes)
 	for (const FEwigfelsLookOption& Face : Catalog.GetOptions(EwigfelsLook::Cat::Face))
 	{
 		if (Face.Morph.IsNone())
@@ -521,6 +570,7 @@ USkeletalMeshComponent* UEwigfelsAppearanceComponent::UpdateAttachedPiece(FName 
 	}
 	if (Comp->GetSkeletalMeshAsset() != Mesh)
 	{
+		Comp->EmptyOverrideMaterials();
 		Comp->SetSkeletalMeshAsset(Mesh);
 	}
 	Comp->SetLeaderPoseComponent(Body);
