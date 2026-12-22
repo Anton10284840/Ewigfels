@@ -124,6 +124,10 @@ Zum schnellen Testen ohne Editor: in `Config/DefaultGame.ini` unter `[/Script/Ew
 
 `Ewigfels.Look.Catalog`, `.Sanitize`, `.Rules`, `.RandomAndCode`, `.ServerChecks` (Automation, `Scripts/Tools/Test-Ewigfels.ps1`) und `validate_appearance.py`.
 
+`Ewigfels.Test.Katalog [quit] [nur=lang+bart_]` zieht jedes Katalogteil einmal an und speichert Bilder nach `Saved/Screenshots/Katalog` (nur Entwicklungs-Builds).
+
+**Sicher am Spiegel:** Solange der Editor bei der ersten Erstellung oder ein Laden-Spiegel offen ist, greifen Gegner nicht an und Treffer zählen nicht (Server prüft).
+
 ## 7. Offen (spätere Phasen)
 
 - Magiefarbe aus dem Stimmring in die Weisen-Effekte geben (Platzhalter-Hände zeigen sie schon). Kommt, wenn Phase 3 gebaut und getestet ist.
