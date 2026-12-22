@@ -736,6 +736,50 @@
   {
    "de": "Kein Gegner in Reichweite",
    "en": "No enemy in range"
+  },
+  {
+   "de": "Gespräch fehlt noch (Dialog nicht importiert)",
+   "en": "Conversation missing (dialogue not imported)"
+  },
+  {
+   "de": "antworten",
+   "en": "reply"
+  },
+  {
+   "de": "wählen",
+   "en": "choose"
+  },
+  {
+   "de": "Diese Mission ist noch im Bau",
+   "en": "This mission is still under construction"
+  },
+  {
+   "de": "Mission geschafft",
+   "en": "Mission complete"
+  },
+  {
+   "de": "Neue Mission",
+   "en": "New mission"
+  },
+  {
+   "de": "+{0} Erfahrung",
+   "en": "+{0} XP"
+  },
+  {
+   "de": "+{0} Gold",
+   "en": "+{0} gold"
+  },
+  {
+   "de": "{0} gibt auf.",
+   "en": "{0} gives up."
+  },
+  {
+   "de": "Zeichne die Rune nach",
+   "en": "Trace the rune"
+  },
+  {
+   "de": "Maus ziehen, WASD oder linker Stick",
+   "en": "Drag the mouse, WASD or left stick"
   }
  ]
 }
