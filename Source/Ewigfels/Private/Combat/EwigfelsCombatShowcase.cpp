@@ -5,6 +5,7 @@
 // "Ewigfels.Test.Gefecht [quit] [boss=Id]": alle Arena-Wellen (oder nur dieser Boss) gegen die echte Gegner-KI, die Figur zaubert von selbst die passende Farbe.
 
 #include "AI/EwigfelsBossComponent.h"
+#include "Blueprint/AIBlueprintHelperLibrary.h"
 #include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemy.h"
 #include "AI/EwigfelsEnemyController.h"
@@ -24,6 +25,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
 #include "TimerManager.h"
 #include "UnrealClient.h"
@@ -245,6 +247,7 @@ namespace
 		TWeakObjectPtr<AEwigfelsTestArena> Arena;
 		FTimerHandle Timer;
 		int32 Beat = 0;
+		int32 MaxBeat = 500; // kürzer mit -GefechtSchlaege=
 		int32 Wave = 0;
 		int32 Hurt = 0;
 		int32 Still = 0;
@@ -289,7 +292,7 @@ namespace
 			}
 		}
 		const bool bDone = !Near && G->Wave >= Arena->Waves.Num();
-		if (bDone || G->Beat > 500 || G->Still > 45)
+		if (bDone || G->Beat > G->MaxBeat || G->Still > 45)
 		{
 			UE_LOG(LogTemp, Display, TEXT("[Gefecht] fertig: %d Wellen, %d Schlaege, %d Treffer eingesteckt, geschafft=%d"), G->Wave, G->Beat, G->Hurt, bDone);
 			Hero->GetWorldTimerManager().ClearTimer(G->Timer);
@@ -312,6 +315,12 @@ namespace
 		const EEwigfelsSpellCategory Need = Foe->GetWard() != EEwigfelsSpellCategory::None ? Foe->GetWard() : (Foe->IsGuardUp() ? EEwigfelsSpellCategory::Force : EEwigfelsSpellCategory::None);
 		const TCHAR* Spell = Need == EEwigfelsSpellCategory::Control ? TEXT("haltelied") : Need == EEwigfelsSpellCategory::Force ? TEXT("ziehklang")
 			: Need == EEwigfelsSpellCategory::Damage ? (To.Size() < 800.f ? TEXT("glutweise") : TEXT("donnerkeil")) : G->Beat % 7 == 0 ? TEXT("hammerton") : TEXT("funkenstoss");
+		// Fernkämpfer halten Abstand: hinterhergehen, sonst endet der Kampf nie
+		if (AController* C = Hero->GetController())
+		{
+			if (To.Size() > 1700.f) { UAIBlueprintHelperLibrary::SimpleMoveToActor(C, Near); }
+			else { C->StopMovement(); }
+		}
 		if (To.Size() < 2200.f)
 		{
 			Hero->GetCaster()->RestoreAtem(500.f);
@@ -389,6 +398,7 @@ namespace
 		G->Hero = Hero;
 		G->Arena = *Arena;
 		G->bQuit = bQuit;
+		FParse::Value(FCommandLine::Get(), TEXT("GefechtSchlaege="), G->MaxBeat);
 		World->GetTimerManager().SetTimer(G->Timer, FTimerDelegate::CreateLambda([G]() { StepGefecht(G); }), 0.45f, true);
 	}
 

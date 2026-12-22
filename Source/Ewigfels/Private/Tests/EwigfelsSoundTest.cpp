@@ -3,6 +3,7 @@
 // Klang.json: jeder Grundton der Weisen hat Klänge, alle fest eingebauten Namen gibt es, Böden finden ihre Schritte.
 
 #include "Misc/AutomationTest.h"
+#include "World/EwigfelsScenerySubsystem.h"
 #include "World/EwigfelsSound.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -36,6 +37,12 @@ bool FEwigfelsSoundTest::RunTest(const FString& Parameters)
 	FEwigfelsSoundData Broken;
 	FString Error;
 	TestFalse(TEXT("unbekannte Gruppe wird abgelehnt"), FEwigfelsSoundData::Parse(TEXT("{\"sounds\":{\"X\":{\"group\":\"quatsch\"}}}"), Broken, Error));
+	// Durch Gras, Laub und Efeu läuft man hindurch, an Mauern und Beeten nicht
+	TestTrue(TEXT("Gras ist weich"), UEwigfelsScenerySubsystem::IsSoftPlant(TEXT("SM_Akad_Gras_A")));
+	TestTrue(TEXT("Efeu ist weich"), UEwigfelsScenerySubsystem::IsSoftPlant(TEXT("SM_Akad_Efeu_B")));
+	TestFalse(TEXT("Beet trägt"), UEwigfelsScenerySubsystem::IsSoftPlant(TEXT("SM_Akad_Beet")));
+	TestFalse(TEXT("Mauer hält"), UEwigfelsScenerySubsystem::IsSoftPlant(TEXT("SM_Akad_Mauer")));
+
 	return true;
 }
 
