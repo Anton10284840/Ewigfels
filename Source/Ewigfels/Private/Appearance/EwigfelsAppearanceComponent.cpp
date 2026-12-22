@@ -371,12 +371,15 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		{
 			if (Body->GetSkeletalMeshAsset() != BodyAsset)
 			{
+				Body->EmptyOverrideMaterials(); // sonst bleiben die Materialien des alten Netzes hängen
 				Body->SetSkeletalMeshAsset(BodyAsset);
 			}
 		}
 		if (Body->GetSkeletalMeshAsset())
 		{
-			Body->SetRelativeScale3D(BaseMeshScale * Look.Height);
+			const FEwigfelsLookOption* BodyOption = Catalog.Find(EwigfelsLook::Cat::Body, Look.BodyType);
+			const float Width = BodyOption ? BodyOption->Width : 1.f;
+			Body->SetRelativeScale3D(BaseMeshScale * Look.Height * FVector(Width, Width, 1.f));
 		}
 
 		ApplyMorphs(Body, Look);
@@ -426,7 +429,10 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 			}
 		}
 
-		// Haare, Bart, Brauen
+		// Haare, Bart, Brauen. Unter Hut und Kapuze endet das Haar an der Hutkante.
+		const FEwigfelsOutfitPiece* HeadWear = Look.FindPiece(TEXT("kopf"));
+		const FEwigfelsLookOption* HeadWearOption = HeadWear ? Catalog.Find(EwigfelsLook::Cat::Outfit, HeadWear->Item) : nullptr;
+		const float HairCut = HeadWearOption && HeadWearOption->HairCut != 0.f ? HeadWearOption->HairCut : 1000.f;
 		const TPair<FName, FSoftObjectPath> HairParts[] = {
 			{ LookPieceHair, LookAssetOf(Catalog, EwigfelsLook::Cat::Hair, Look.HairStyle) },
 			{ LookPieceBeard, LookAssetOf(Catalog, EwigfelsLook::Cat::Beard, Look.Beard) },
@@ -439,6 +445,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 				{
 					Mid->SetVectorParameterValue(TEXT("HairColor"), LookLin(Look.HairColor));
 					Mid->SetVectorParameterValue(TEXT("HairTipColor"), LookLin(Look.HairTipColor));
+					Mid->SetScalarParameterValue(TEXT("HutSchnitt"), Part.Key == LookPieceHair ? HairCut : 1000.f);
 				}
 				ApplyMorphs(Mesh, Look);
 			}
@@ -454,6 +461,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 					Mid->SetVectorParameterValue(TEXT("Dye1"), LookLin(Piece.Color1));
 					Mid->SetVectorParameterValue(TEXT("Dye2"), LookLin(Piece.Color2));
 					Mid->SetVectorParameterValue(TEXT("Dye3"), LookLin(Piece.Color3));
+					Mid->SetVectorParameterValue(TEXT("MagicColor"), Look.GetMagicColor());
 					Mid->SetScalarParameterValue(TEXT("PatternIndex"), static_cast<float>(FMath::Max(0, LookIndexOf(Catalog, EwigfelsLook::Cat::Pattern, Piece.Pattern))));
 					Mid->SetScalarParameterValue(TEXT("FabricIndex"), static_cast<float>(FMath::Max(0, LookIndexOf(Catalog, EwigfelsLook::Cat::Fabric, Piece.Fabric))));
 				}
@@ -553,6 +561,7 @@ USkeletalMeshComponent* UEwigfelsAppearanceComponent::UpdateAttachedPiece(FName 
 	}
 	if (Comp->GetSkeletalMeshAsset() != Mesh)
 	{
+		Comp->EmptyOverrideMaterials();
 		Comp->SetSkeletalMeshAsset(Mesh);
 	}
 	Comp->SetLeaderPoseComponent(Body);

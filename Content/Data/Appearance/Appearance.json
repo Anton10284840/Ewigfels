@@ -28,7 +28,8 @@
     "en": "Slender"
    },
    "asset": "/Game/Characters/Player/Body/SK_Body_Schmal.SK_Body_Schmal",
-   "unlock": "start"
+   "unlock": "start",
+   "width": 0.955
   },
   {
    "id": "koerper_mittel",
@@ -46,7 +47,8 @@
     "en": "Sturdy"
    },
    "asset": "/Game/Characters/Player/Body/SK_Body_Kraeftig.SK_Body_Kraeftig",
-   "unlock": "start"
+   "unlock": "start",
+   "width": 1.055
   }
  ],
  "heads": [
@@ -58,7 +60,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_01.SK_Kopf_01",
    "skin": "#F6DCC8",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_01"
   },
   {
    "id": "kopf_02",
@@ -68,7 +71,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_02.SK_Kopf_02",
    "skin": "#EFC9AE",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_02"
   },
   {
    "id": "kopf_03",
@@ -78,7 +82,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_03.SK_Kopf_03",
    "skin": "#E3B28F",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_03"
   },
   {
    "id": "kopf_04",
@@ -88,7 +93,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_04.SK_Kopf_04",
    "skin": "#D49E78",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_04"
   },
   {
    "id": "kopf_05",
@@ -98,7 +104,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_05.SK_Kopf_05",
    "skin": "#C08560",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_05"
   },
   {
    "id": "kopf_06",
@@ -108,7 +115,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_06.SK_Kopf_06",
    "skin": "#A86E4A",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_06"
   },
   {
    "id": "kopf_07",
@@ -118,7 +126,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_07.SK_Kopf_07",
    "skin": "#8E5A3B",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_07"
   },
   {
    "id": "kopf_08",
@@ -128,7 +137,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_08.SK_Kopf_08",
    "skin": "#74472D",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_08"
   },
   {
    "id": "kopf_09",
@@ -138,7 +148,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_09.SK_Kopf_09",
    "skin": "#5B3622",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_09"
   },
   {
    "id": "kopf_10",
@@ -148,7 +159,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_10.SK_Kopf_10",
    "skin": "#432719",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_10"
   },
   {
    "id": "kopf_11",
@@ -158,7 +170,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_11.SK_Kopf_11",
    "skin": "#F2D5C4",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_11"
   },
   {
    "id": "kopf_12",
@@ -168,7 +181,8 @@
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_12.SK_Kopf_12",
    "skin": "#C9967A",
-   "unlock": "start"
+   "unlock": "start",
+   "morph": "kopf_12"
   }
  ],
  "palettes": {
@@ -726,7 +740,8 @@
     "en": "Travel cap"
    },
    "asset": "/Game/Characters/Player/Outfit/SK_kopf_reisemuetze.SK_kopf_reisemuetze",
-   "unlock": "start"
+   "unlock": "start",
+   "hair_cut": 163.0
   },
   {
    "id": "kopf_kapuze",
@@ -736,7 +751,8 @@
     "en": "Hood"
    },
    "asset": "/Game/Characters/Player/Outfit/SK_kopf_kapuze.SK_kopf_kapuze",
-   "unlock": "start"
+   "unlock": "start",
+   "hair_cut": -1
   },
   {
    "id": "kopf_spitzhut",
@@ -747,7 +763,8 @@
    },
    "asset": "/Game/Characters/Player/Outfit/SK_kopf_spitzhut.SK_kopf_spitzhut",
    "unlock": "shop",
-   "price": 80
+   "price": 80,
+   "hair_cut": 162.5
   },
   {
    "id": "kopf_federhut",
@@ -758,7 +775,8 @@
    },
    "asset": "/Game/Characters/Player/Outfit/SK_kopf_federhut.SK_kopf_federhut",
    "unlock": "shop",
-   "price": 95
+   "price": 95,
+   "hair_cut": 162.5
   },
   {
    "id": "gesicht_nichts",

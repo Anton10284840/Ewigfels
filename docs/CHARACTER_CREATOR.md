@@ -69,6 +69,9 @@ Kopf, Haare und Zeichen zoomen automatisch aufs Gesicht.
 | `slot` | nur Kleidung: einer der 10 Slots |
 | `kind` | nur Male: `freckles`, `scar`, `makeup`, `tattoo`, `paint`, `rune` |
 | `skin` | nur Köpfe: passender Hautton `#RRGGBB` (wird beim Wählen des Kopfs gesetzt) |
+| `width` | nur Staturen: Körperbreite (1 = normal) |
+| `hair_cut` | nur Hüte: Haar über dieser Höhe (cm) ausblenden, `-1` = Kapuze (nur Haar innerhalb bleibt), `0` = nie |
+| `morph` | nur Köpfe: Morph-Name, damit Bart und Brauen der Kopfform folgen |
 | `color` | Kachelfarbe, z. B. bei Ring-Metallen |
 | `thumb` | Vorschaubild der Kachel (optional, sonst `/Game/UI/Creator/Thumbs/T_<id>`) |
 
@@ -96,7 +99,9 @@ Nach jeder Änderung: `python Scripts/Tools/validate_appearance.py` (läuft auch
 | Stimmringe | `/Game/Characters/Player/Rings/SM_Stimmring`, Sockets `ring_01_r`, `ring_02_r`, `ring_01_l`, `ring_02_l`, Parameter `Quartz`, `MetalIndex` | Sockets am Hand-Skelett anlegen |
 | Stimmproben | `/Game/Characters/Player/Voice/VS_{Hell,Mittel,Tief}` | Piper/Thorsten (Lizenz in docs/KI_LIZENZEN.md) |
 
-Solange diese Assets fehlen, färbt die Komponente den Platzhalter-Körper: Robe = Umhang/Oberteil-Hauptfarbe, leuchtende Hände = Quarzfarbe, Augen = Augenfarbe, Größe und Kapuze stimmen auch.
+**So entstehen die Teile (Assets liegen nicht in Git):** `Scripts/Blender/figur_kleidung.py` und `figur_kopf.py` (Hilfen in `figur_basis.py`) schreiben die FBX nach `Saved/Figur`, `Scripts/Python/build_figur.py` importiert sie im Editor und baut die Materialien. Die Körperform kommt aus dem installierten MetaHuman. Es fehlen noch Stimmring-Mesh, Male-Texturen und Stimmproben.
+
+Solange Assets fehlen, färbt die Komponente den Platzhalter-Körper: Robe = Umhang/Oberteil-Hauptfarbe, leuchtende Hände = Quarzfarbe, Augen = Augenfarbe, Größe und Kapuze stimmen auch.
 
 **Warum fertige Köpfe:** Ein MetaHuman-Gesicht kann im Spiel nicht frei neu gerechnet werden. Fertige Köpfe sind einfacher zu bedienen (Wunsch des Nutzers), sehen immer gut aus und behalten die volle Mimik des Gesichts-Rigs.
 
@@ -125,4 +130,4 @@ Zum schnellen Testen ohne Editor: in `Config/DefaultGame.ini` unter `[/Script/Ew
 - Bezahlen: `UEwigfelsAppearanceSubsystem::PaymentHandler`/`MoneyQuery` ans Inventar hängen (Phase 5). Bis dahin ist alles gratis (Log-Hinweis).
 - Besitz: Gekaufte Kleidung landet später im Inventar; Turmzimmer + Transmog + 5 Optik-Sets (GDD §13) bauen darauf auf.
 - Vorschaubilder für alle Kacheln (Foto-Skript im Editor).
-- Assets aus §4 bauen (Phase 5), Köpfe + Startkleidung zuerst.
+- Aus §4 fehlen noch: Stimmring-Mesh, Male-Texturen, Stimmproben. Umhänge haben noch keine Stoffphysik.
