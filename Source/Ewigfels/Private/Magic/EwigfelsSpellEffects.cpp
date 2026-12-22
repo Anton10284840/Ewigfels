@@ -168,6 +168,46 @@ TArray<AActor*> EwigfelsSpellEffects::TraceBeam(AActor* Caster, const FVector& O
 	return Out;
 }
 
+bool EwigfelsSpellEffects::Blink(ACharacter* Character, float Distance)
+{
+	UCharacterMovementComponent* Move = Character ? Character->GetCharacterMovement() : nullptr;
+	if (!Move || Distance <= 0.f)
+	{
+		return false;
+	}
+	const FVector Input = Move->GetCurrentAcceleration().GetSafeNormal2D();
+	const FVector Dir = Input.IsNearlyZero() ? Character->GetActorForwardVector() : Input;
+	const FVector From = Character->GetActorLocation();
+
+	// Wände halten auf, Figuren und alles mit dem Tag "Gitter" nicht
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsBlink), false, Character);
+	float Reach = Distance;
+	for (int32 Tries = 0; Tries < 12; ++Tries)
+	{
+		FHitResult Hit;
+		if (!Character->GetWorld()->SweepSingleByChannel(Hit, From, From + Dir * Distance, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(18.f), Params))
+		{
+			break;
+		}
+		AActor* Blocker = Hit.GetActor();
+		if (Blocker && (Blocker->IsA<APawn>() || Blocker->ActorHasTag(TEXT("Gitter"))))
+		{
+			Params.AddIgnoredActor(Blocker);
+			continue;
+		}
+		Reach = FMath::Max(0.f, Hit.Distance - 45.f);
+		break;
+	}
+	for (; Reach >= 100.f; Reach -= 60.f)
+	{
+		if (Character->TeleportTo(From + Dir * Reach + FVector(0.0, 0.0, 6.0), Character->GetActorRotation()))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 float EwigfelsSpellEffects::AirComboMultiplier(const AActor* Target, const AActor* Caster, FName SpellId)
 {
 	if (!Target || Target == Caster)
@@ -247,6 +287,8 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 				bool bConsume = false;
 				FEwigfelsDamageInfo Info;
 				Info.Amount = ComputeDamage(Effect, Combat, bConsume) * Hit.DamageScale * EwigfelsSpellEffects::AirComboMultiplier(Target, Hit.Caster, Spell.Id);
+				UEwigfelsSpellCasterComponent* Attacking = Hit.Caster && Hit.Caster != Target ? Hit.Caster->FindComponentByClass<UEwigfelsSpellCasterComponent>() : nullptr;
+				Info.Amount *= Attacking ? Attacking->ConsumeAmbush() : 1.f;
 				Info.Element = Effect.Element;
 				Info.Instigator = Hit.Caster;
 				Info.Source = Spell.Id;
@@ -346,6 +388,10 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 					Combat->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
 				}
 			}
+			break;
+
+		case EEwigfelsSpellEffectType::Blink:
+			EwigfelsSpellEffects::Blink(Cast<ACharacter>(Target), Effect.Amount);
 			break;
 
 		case EEwigfelsSpellEffectType::StaggerAttacker:

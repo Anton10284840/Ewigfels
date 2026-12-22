@@ -664,6 +664,7 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	AActor* Owner = GetOwner();
 	UWorld* World = GetWorld();
 	const bool bChainEnd = ChainIndex + 1 >= Spell.Delivery.Chain;
+	LeaveStealth(Spell);
 	if (UEwigfelsCombatComponent* Combat = GetCombat(); Combat && Combat->GetTeam() == EEwigfelsTeam::Player)
 	{
 		AEwigfelsThrowable::HandleSpell(Owner, Spell, Direction, PendingTarget.Get());
@@ -763,6 +764,30 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	}
 
 	Multicast_SpellReleased(Spell.Id, Origin, Direction);
+}
+
+void UEwigfelsSpellCasterComponent::LeaveStealth(const FEwigfelsSpellDef& Spell)
+{
+	UEwigfelsCombatComponent* Combat = GetCombat();
+	const FEwigfelsStatusDef* Veil = Combat && Spell.Delivery.Type != EEwigfelsSpellDelivery::Self
+		? Combat->FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.bHidden; }) : nullptr;
+	if (Veil)
+	{
+		AmbushMultiplier = Veil->AmbushMultiplier;
+		AmbushUntil = GetWorld()->GetTimeSeconds() + 2.f; // so lange darf das Geschoss unterwegs sein
+		Combat->RemoveStatus(Veil->Id);
+	}
+}
+
+float UEwigfelsSpellCasterComponent::ConsumeAmbush()
+{
+	const float T = GetWorld()->GetTimeSeconds();
+	if (T > AmbushUntil)
+	{
+		return 1.f;
+	}
+	AmbushUntil = T; // alle Ziele desselben Schlags zählen noch, danach ist es vorbei
+	return AmbushMultiplier;
 }
 
 void UEwigfelsSpellCasterComponent::BounceBeam(const FEwigfelsSpellDef& Spell, AActor* FirstTarget, const TArray<AActor*>& AlreadyHit)

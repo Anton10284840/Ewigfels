@@ -78,6 +78,7 @@ Zusatz für `projectile`: `wall_bounces` (0) = so oft prallt das Geschoss von W�
 | `lift` | `amount` (Höhe cm), `duration` | hebt das Ziel hoch und hält es in der Luft (Status `lifted`, Schweberinge) |
 | `slam` | `amount` (cm/s nach unten) | schmettert ein gehaltenes Ziel zu Boden; beim Aufprall wirkt `on_land` |
 | `interrupt` | `amount` (Taumeln in s), `status`, `duration` | bricht ein Siegel ab, die das Ziel gerade aufbaut; `status` wirkt nur, wenn wirklich etwas abgebrochen wurde (Gegenzeichen) |
+| `blink` | `amount` (cm) | versetzt das Ziel in Laufrichtung; Wände halten auf, Figuren und Actors mit dem Tag `Gitter` nicht (Nachbildschritt) |
 
 Jeder Effekt kann `"to_caster": true` bekommen: Er wirkt dann bei jedem Treffer auf die Zaubernde statt aufs Ziel (z. B. `restore_atem` beim dritten Stoß der Stoßkette).
 
@@ -100,6 +101,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - `cancels` hebt andere Status auf (Feuer taut Eis).
 - `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Runen über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
 - `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelschein, Status `mirrored`).
+- Bewegung und Tarnung: `fall_speed` (sinkt höchstens so schnell), `climb_speed` (haftet beim Sprung gegen eine Wand und klettert), `hidden` + `ambush_mult` (Gegner bemerken die Trägerin erst aus gut 2 m; endet beim ersten Zauber auf andere, der erste Treffer zählt `ambush_mult`-fach), `reveal_radius` (Actors mit `UEwigfelsRevealComponent` werden für diese Spielerin sichtbar), `shy_faction` (Wesen dieser Fraktion werden in ihrer Nähe langsam). Looks dazu: `lantern`, `veil`.
 - Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt). Von Akt-1-Gegnern: `spored` (Zaubern langsamer), `muted` (Zaubern halb so schnell, kein Atem zurück), `snared` (kaum laufen).
 
 ## 3. Start-Ausrüstung (`loadout`)

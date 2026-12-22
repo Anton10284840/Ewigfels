@@ -29,10 +29,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 TONES = {"Glut", "Firn", "Strom", "Quell", "Grund", "Wachs", "Hall", "Urton"}
 DELIVERIES = {"projectile", "beam", "cone", "shield", "area", "self", "ground"}
-EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt"}
+EFFECTS = {"damage", "status", "knockback", "pull", "restore_atem", "heal", "stagger_attacker", "lift", "slam", "interrupt", "blink"}
 GESTURES = {"flick", "punch", "stiff", "clap", "lift", "slam", "grab", "rub", "twitch"}
 BEAM_STYLES = {"bolt", "tether"}
-STATUS_LOOKS = {"ice", "notes", "flames", "rings", "tint"}
+STATUS_LOOKS = {"ice", "notes", "flames", "rings", "lantern", "veil", "tint"}
 # Zauberworte, die nach fremden Marken klingen (CLAUDE.md: eigenständige Welt) – nie verwenden
 FORBIDDEN_WORDS = {"accio", "incendio", "glacius", "levioso", "leviosa", "depulso", "confringo", "stupefy", "expelliarmus",
                    "petrificus", "lumos", "nox", "protego", "reducto", "bombarda", "flipendo", "diffindo", "descendo",
@@ -45,6 +45,9 @@ SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "ch
 CREATURE_FIELDS = {"id", "name", "faction", "behavior", "health", "walk_speed", "run_speed", "aggro_radius", "attack_range",
                    "preferred_range", "flee_range", "spells", "element_mult", "stagger_threshold", "guard", "guard_restore", "ward",
                    "look", "phases", "surrender", "on_death_spawn"}
+STATUS_FIELDS = {"id", "name", "duration", "damage_per_second", "move_speed_mult", "action_speed_mult", "atem_regen_mult",
+                 "stops_actions", "cancels", "escalate_at", "escalate_to", "color", "look", "breaks_on_damage", "reflects_projectiles",
+                 "fall_speed", "climb_speed", "hidden", "ambush_mult", "reveal_radius", "shy_faction"}
 PHASE_FIELDS = {"at", "name", "spells", "speed_mult", "ward", "invulnerable", "summon"}
 CATEGORIES = {"kontrolle", "kraft", "schaden", "alle"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
@@ -164,7 +167,7 @@ def check_effects(rep, where, effects, statuses, field):
         if t not in EFFECTS:
             rep.error(w, f"unbekannter Effekt-Typ '{t}' (erlaubt: {', '.join(sorted(EFFECTS))})")
             continue
-        if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam"):
+        if t in ("damage", "knockback", "pull", "restore_atem", "heal", "lift", "slam", "blink"):
             if num(rep, w, e, "amount", 0, 8000) in (None, 0) and not (t == "knockback" and e.get("up")):
                 rep.warn(w, f"{t} ohne amount wirkt nicht")
         if t == "damage" and e.get("element") and e["element"] not in TONES:
@@ -345,6 +348,17 @@ def check_status(rep, sid, where, st, statuses):
     num(rep, where, st, "damage_per_second", 0, 100)
     num(rep, where, st, "move_speed_mult", 0, 2)
     num(rep, where, st, "action_speed_mult", 0.05, 2)
+    num(rep, where, st, "fall_speed", 20, 1000)
+    num(rep, where, st, "climb_speed", 20, 1000)
+    num(rep, where, st, "ambush_mult", 1, 10)
+    num(rep, where, st, "reveal_radius", 100, 10000)
+    if "hidden" in st and not isinstance(st["hidden"], bool):
+        rep.error(where, "hidden muss true oder false sein")
+    if "ambush_mult" in st and not st.get("hidden"):
+        rep.error(where, "ambush_mult braucht hidden: true")
+    for k in set(st) - STATUS_FIELDS:
+        if not k.startswith("_"):
+            rep.warn(where, f"unbekanntes Feld '{k}'")
     check_color(rep, where + " color", st.get("color"))
     if "reflects_projectiles" in st and not isinstance(st["reflects_projectiles"], bool):
         rep.error(where, "reflects_projectiles muss true oder false sein")

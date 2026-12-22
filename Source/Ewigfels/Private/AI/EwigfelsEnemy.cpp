@@ -289,7 +289,7 @@ void AEwigfelsEnemy::SetRunning(bool bRun)
 		// Status wirken auch auf Gegner (Unterkühlt, Zeitlupe aus dem Stillpunkt …)
 		const float StatusMult = Combat ? Combat->GetMoveSpeedMultiplier() : 1.f;
 		const FEwigfelsBossPhase* Phase = Boss->GetPhase();
-		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult * (Phase ? Phase->SpeedMultiplier : 1.f);
+		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult * (Phase ? Phase->SpeedMultiplier : 1.f) * (bLightShy ? 0.5f : 1.f);
 	}
 }
 

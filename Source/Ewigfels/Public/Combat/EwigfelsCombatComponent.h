@@ -124,12 +124,25 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	TArray<FEwigfelsActiveStatus> GetActiveStatuses() const { return ActiveStatuses; }
 
+	int32 GetActiveStatusCount() const { return ActiveStatuses.Num(); }
+
 	/** Produkt der Bewegungs-Multiplikatoren aller Status (Gefroren = 0). */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetMoveSpeedMultiplier() const;
 
 	/** Trägt einen Status mit reflects_projectiles (Spiegelklang)? Dann prallen feindliche Geschosse zurück. */
 	bool ReflectsProjectiles() const;
+
+	/** Erster aktiver Status, dessen Definition Test besteht (Tarnung, Schweben …). nullptr = keiner. */
+	const FEwigfelsStatusDef* FindStatusWhere(TFunctionRef<bool(const FEwigfelsStatusDef&)> Test) const;
+
+	/** Getarnt (Schattensiegel). */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
+	bool IsHidden() const;
+
+	/** Umkreis, in dem Verborgenes sichtbar wird (0 = keiner). */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
+	float GetRevealRadius() const;
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetActionSpeedMultiplier() const;

@@ -510,6 +510,35 @@ bool UEwigfelsCombatComponent::ReflectsProjectiles() const
 	return false;
 }
 
+const FEwigfelsStatusDef* UEwigfelsCombatComponent::FindStatusWhere(TFunctionRef<bool(const FEwigfelsStatusDef&)> Test) const
+{
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* Def = StatusDef(S.Id);
+		if (Def && Test(*Def))
+		{
+			return Def;
+		}
+	}
+	return nullptr;
+}
+
+bool UEwigfelsCombatComponent::IsHidden() const
+{
+	return FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.bHidden; }) != nullptr;
+}
+
+float UEwigfelsCombatComponent::GetRevealRadius() const
+{
+	float Best = 0.f;
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* Def = StatusDef(S.Id);
+		Best = FMath::Max(Best, Def ? Def->RevealRadius : 0.f);
+	}
+	return Best;
+}
+
 float UEwigfelsCombatComponent::GetActionSpeedMultiplier() const
 {
 	float Mult = 1.f;

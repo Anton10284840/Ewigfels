@@ -345,7 +345,12 @@ protected:
 	UFUNCTION()
 	void OnRep_Atem();
 
+	/** Schadensfaktor des Überraschungsangriffs, gilt nur für den ersten Treffer. Nur Server. */
+	float ConsumeAmbush();
+
 private:
+	/** Wer aus der Tarnung angreift, wird sichtbar und schlägt einmal härter zu. */
+	void LeaveStealth(const FEwigfelsSpellDef& Spell);
 	void ApplyHitStop(AActor* Target, float Seconds);
 	bool TryRecast(const FEwigfelsSpellDef& Spell);
 	void BounceBeam(const FEwigfelsSpellDef& Spell, AActor* FirstTarget, const TArray<AActor*>& AlreadyHit);
@@ -414,6 +419,8 @@ private:
 	EEwigfelsCastHand PendingHand = EEwigfelsCastHand::Right;
 	TArray<TWeakObjectPtr<AActor>> RecastTargets;
 	float LastSpendTime = -100.f;
+	float AmbushMultiplier = 1.f;
+	float AmbushUntil = -1.f;
 
 	// Lokal
 	TWeakObjectPtr<AActor> AimTarget;

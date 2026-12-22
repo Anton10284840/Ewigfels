@@ -19,6 +19,10 @@ namespace
 {
 	constexpr float AlertDuration = 0.45f;
 	constexpr float OrbitRadius = 420.f;
+	/** Getarnte Ziele bemerkt ein Gegner erst so nah. */
+	constexpr float HiddenNoticeRadius = 240.f;
+	/** So weit reicht das Licht, das Nachbild-Wesen scheuen. */
+	constexpr float ShyRadius = 700.f;
 }
 
 AEwigfelsEnemyController::AEwigfelsEnemyController()
@@ -88,7 +92,7 @@ void AEwigfelsEnemyController::UpdateTarget()
 	if (Current && CurrentCombat && !CurrentCombat->IsDead() && !CurrentCombat->IsSafe())
 	{
 		CurrentDist = FVector::Dist(Loc, Current->GetActorLocation());
-		if (CurrentDist > Radius * 1.4f)
+		if (CurrentDist > (CurrentCombat->IsHidden() ? HiddenNoticeRadius * 1.5f : Radius * 1.4f))
 		{
 			Current = nullptr;
 			CurrentDist = FLT_MAX;
@@ -115,6 +119,10 @@ void AEwigfelsEnemyController::UpdateTarget()
 			continue;
 		}
 		const float Dist = FVector::Dist(Loc, Candidate->GetActorLocation());
+		if (Combat->IsHidden() && Dist > HiddenNoticeRadius)
+		{
+			continue;
+		}
 		// Nur wechseln, wenn deutlich näher (verhindert Hin-und-Her im Koop)
 		const float Threshold = Candidate == Current ? Dist : Dist + 250.f;
 		if (Dist <= Radius && Threshold < BestDist && (Self->IsHunting() || HasLineOfSight(Candidate)))
@@ -352,6 +360,10 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 		}
 		SetState(EEwigfelsEnemyState::Engage);
 	}
+
+	const UEwigfelsCombatComponent* GoalCombat = UEwigfelsCombatComponent::Find(Goal);
+	Self->SetLightShy(GoalCombat && !Def->Faction.IsNone() && FVector::Dist(Self->GetActorLocation(), Goal->GetActorLocation()) < ShyRadius
+		&& GoalCombat->FindStatusWhere([Def](const FEwigfelsStatusDef& Status) { return Status.ShyFaction == Def->Faction; }));
 
 	SetEngagedRotation(true);
 	if (Def->Behavior == EEwigfelsCreatureBehavior::Melee)

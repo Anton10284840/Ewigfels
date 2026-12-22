@@ -97,6 +97,9 @@ public:
 	/** KI setzt das Ziel vor jedem Angriff. Nur Server, wird repliziert. */
 	void SetThreatTarget(AActor* NewTarget) { ThreatTarget = NewTarget; }
 
+	/** Scheut das Licht des Ziels: geht gebremst (Server, KI). */
+	void SetLightShy(bool bShy) { bLightShy = bShy; }
+
 	/** Lauf- oder Gehtempo setzen (Server, KI). */
 	void SetRunning(bool bRun);
 
@@ -156,6 +159,7 @@ private:
 
 	EEwigfelsSpellCategory StartWard = EEwigfelsSpellCategory::None;
 	bool bHunting = false;
+	bool bLightShy = false;
 	bool bFlung = false;
 	bool bBounced = false;
 	FVector LastVelocity = FVector::ZeroVector;

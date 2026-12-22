@@ -57,7 +57,9 @@ enum class EEwigfelsSpellEffectType : uint8
 	/** Schmettert das Ziel mit Amount cm/s zu Boden; beim Aufprall wirken on_land (Haltelied, zweiter Druck). */
 	Slam,
 	/** Unterbricht eine Weise im Aufbau (Ziel taumelt Amount s). Nur wenn wirklich unterbrochen: Status/Duration (Gegenklang). */
-	Interrupt
+	Interrupt,
+	/** Versetzt das Ziel Amount cm weit in Laufrichtung, auch durch Gitter (Nachbildschritt). */
+	Blink
 };
 
 /** Bonus, wenn das Ziel einen Status trägt: "bonus": { "if_status": "frozen", "mult": 2.5, "consume": true } */
@@ -449,7 +451,7 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FLinearColor Color = FLinearColor::White;
 
-	/** Look am Ziel: "ice" (Eisblock, Animation steht), "notes" (kreisende Noten), "flames", "rings" (Schweberinge), "tint". */
+	/** Look am Ziel: "ice" (Eisblock, Animation steht), "notes" (kreisende Noten), "flames", "rings" (Schweberinge), "lantern" (Lichtkugel), "veil" (Schleier), "tint". */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FName Look;
 
@@ -460,6 +462,30 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	/** Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück (Spiegelklang). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	bool bReflectsProjectiles = false;
+
+	/** > 0: Sinkt höchstens so schnell (cm/s) – sanft schweben (Gleitschleier). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float FallSpeed = 0.f;
+
+	/** > 0: In der Luft an Wände gedrückt klettert die Figur mit diesem Tempo (Kletterhauch). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float ClimbSpeed = 0.f;
+
+	/** Getarnt: Gegner bemerken die Trägerin nur aus nächster Nähe. Endet beim ersten eigenen Zauber auf andere (Schattensiegel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bHidden = false;
+
+	/** Schadensfaktor für den ersten Treffer aus der Tarnung. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float AmbushMultiplier = 1.f;
+
+	/** > 0: Macht verborgene Schrift und Spuren in diesem Umkreis sichtbar (Laternenlicht, Spurschein). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float RevealRadius = 0.f;
+
+	/** Wesen dieser Fraktion scheuen die Trägerin und werden in ihrer Nähe langsam. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FName ShyFaction;
 };
 
 namespace EwigfelsSpells

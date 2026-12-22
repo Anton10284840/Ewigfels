@@ -123,6 +123,7 @@ namespace
 		if (S == TEXT("lift"))             { Out = EEwigfelsSpellEffectType::Lift; return true; }
 		if (S == TEXT("slam"))             { Out = EEwigfelsSpellEffectType::Slam; return true; }
 		if (S == TEXT("interrupt"))        { Out = EEwigfelsSpellEffectType::Interrupt; return true; }
+		if (S == TEXT("blink"))            { Out = EEwigfelsSpellEffectType::Blink; return true; }
 		return false;
 	}
 
@@ -374,6 +375,12 @@ namespace
 		Out.Look = ReadSpellName(S, TEXT("look"));
 		Out.bBreaksOnDamage = ReadBool(S, TEXT("breaks_on_damage"), false);
 		Out.bReflectsProjectiles = ReadBool(S, TEXT("reflects_projectiles"), false);
+		Out.FallSpeed = FMath::Max(0.f, ReadFloat(S, TEXT("fall_speed"), 0.f));
+		Out.ClimbSpeed = FMath::Max(0.f, ReadFloat(S, TEXT("climb_speed"), 0.f));
+		Out.bHidden = ReadBool(S, TEXT("hidden"), false);
+		Out.AmbushMultiplier = FMath::Clamp(ReadFloat(S, TEXT("ambush_mult"), 1.f), 1.f, 10.f);
+		Out.RevealRadius = FMath::Max(0.f, ReadFloat(S, TEXT("reveal_radius"), 0.f));
+		Out.ShyFaction = ReadSpellName(S, TEXT("shy_faction"));
 		FString Hex;
 		if (S->TryGetStringField(TEXT("color"), Hex) && !EwigfelsSpells::ParseHexColor(Hex, Out.Color))
 		{
