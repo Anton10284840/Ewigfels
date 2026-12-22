@@ -41,9 +41,12 @@ namespace
 FString EwigfelsLanguage::Get()
 {
 #if WITH_EDITOR
-	if (GIsEditor && FTextLocalizationManager::Get().IsGameLocalizationPreviewEnabled())
+	if (GIsEditor)
 	{
-		return Normalize(FTextLocalizationManager::Get().GetConfiguredGameLocalizationPreviewLanguage());
+		// Editor: Spieltexte sind Deutsch (Ausgangssprache), außer die Vorschau-Spielsprache ist an.
+		// Die Editor-Sprache (oft Englisch) zählt nicht.
+		FTextLocalizationManager& Loc = FTextLocalizationManager::Get();
+		return Loc.IsGameLocalizationPreviewEnabled() ? Normalize(Loc.GetConfiguredGameLocalizationPreviewLanguage()) : FString(NativeLang);
 	}
 #endif
 	return Normalize(FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName());
