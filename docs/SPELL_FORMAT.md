@@ -100,7 +100,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - `cancels` hebt andere Status auf (Feuer taut Eis).
 - `look`: wie der Status am Ziel aussieht – `ice` (Eisblock, Animation bleibt stehen), `notes` (kreisende Runen über dem Kopf), `flames` (flackernde Flammen), `rings` (Schweberinge), `tint` (nur Farbe im HUD). Farbe = `color`.
 - `reflects_projectiles: true`: Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück, sie gehören dann ihr (Spiegelschein, Status `mirrored`).
-- Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt).
+- Vorhanden: `burning` (flames), `chilled`, `frozen` (ice), `wet`, `stunned` (notes), `cursed`, `lifted` (rings, von `lift` gesetzt). Von Akt-1-Gegnern: `spored` (Zaubern langsamer), `muted` (Zaubern halb so schnell, kein Atem zurück), `snared` (kaum laufen).
 
 ## 3. Start-Ausrüstung (`loadout`)
 
@@ -122,6 +122,11 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 
 - `id` ist zugleich das Quest-Ziel: `{"kind": "defeat", "target": "Fluchsaenger"}`.
 - Fernkämpfer: `flee_range` < `preferred_range` ≤ `attack_range` (prüft das Skript).
+- **Die KI nutzt genau zwei `spells`.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
+- Große, langsame oder feststehende Bosse sind `ranged`: von weitem Geschoss oder Bodenfläche, aus der Nähe der Rundumschlag.
+- `anim_sets` gelten nur für die eigene Datei. `look.height` 0,4–3.
+- Dateien: `Phase3_Gegner.json` (Testarena), `Akt1_Gegner.json` (alle Gegner und Bosse aus Akt 1, Angriffe in `Spells/Akt1_Gegnerweisen.json`). Das Prüfskript listet Quest-Gegner auf, die noch keine Werte haben.
+- Noch nicht im Code: Boss-Phasen, Aufgeben bei wenig Leben, Platzen in Brut, Marionetten.
 - Nahkämpfer greifen höchstens zu zweit gleichzeitig an (Kampf-Regie), die anderen kreisen.
 
 ## 5. Mehrspieler-Regel

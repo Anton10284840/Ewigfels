@@ -190,3 +190,4 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Mutter Quendel | Hüter | ✅ | ⬜ | ⬜ | ⬜ |
 
 - **22.12.2026 – Runen-Umbau fertig:** Magie ist überall Licht und Zeichen. Teil 2: 1.197 Textstellen geprüft: 253 Vorschläge der lokalen KI übernommen, 42 selbst umgeschrieben, der Rest ist echte Musik oder normales Geräusch. Englische Texte der geänderten Stellen sind noch alt (kommt mit der Übersetzung). Echte Musik (Jupps Akkordeon, Shantys, Kristallwal, Soundtrack) bleibt. 27/27 Tests, alle Prüfskripte 0 Fehler.
+- **22.12.2026 – Kampfwerte Akt 1 (TODO 29):** 16 Gegner und Bosse in `Content/Data/Creatures/Akt1_Gegner.json`, 32 Angriffe und 3 neue Status in `Spells/Akt1_Gegnerweisen.json`. `validate_combat.py` prüft jetzt auch Reichweiten, `anim_sets` je Datei und Quest-Gegner ohne Werte. Nur mit den Prüfskripten getestet, noch nicht im Spiel. Offen: Boss-Phasen, Aufgeben, Akt 2 und 3.
