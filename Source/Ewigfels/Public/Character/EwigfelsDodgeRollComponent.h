@@ -19,6 +19,7 @@ class EWIGFELS_API UEwigfelsDodgeRollComponent : public UActorComponent
 public:
 	UEwigfelsDodgeRollComponent();
 
+	virtual void BeginPlay() override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	/** Rolle in Weltrichtung Direction (flach), Dauer in Sekunden. Body = sichtbarer Körper (Mesh oder Platzhalter). */
@@ -50,6 +51,10 @@ public:
 	float Tuck = 0.45f;
 
 private:
+	/** Ab Spielstart geladen, damit die erste Rolle nicht ruckelt. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UObject>> PreloadedMontages;
+
 	void RestoreBody();
 
 	UPROPERTY(Transient)

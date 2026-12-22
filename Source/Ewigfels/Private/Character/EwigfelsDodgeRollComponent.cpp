@@ -13,6 +13,19 @@ UEwigfelsDodgeRollComponent::UEwigfelsDodgeRollComponent()
 	SetIsReplicatedByDefault(false);
 }
 
+void UEwigfelsDodgeRollComponent::BeginPlay()
+{
+	Super::BeginPlay();
+	if (GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	for (const FSoftObjectPath& Path : {MontageForward, MontageBackward, MontageLeft, MontageRight})
+	{
+		PreloadedMontages.Add(EwigfelsSpellVisuals::LoadIfExists(Path));
+	}
+}
+
 void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body, bool bRoll)
 {
 	ACharacter* Character = Cast<ACharacter>(GetOwner());
@@ -50,8 +63,9 @@ void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDur
 	}
 	if (Montage)
 	{
-		// Montage auf die Rollzeit strecken
-		Character->PlayAnimMontage(Montage, Montage->GetPlayLength() / Duration);
+		// Montage auf die Rollzeit strecken; der Schritt darf danach kurz ausfedern (Bewegung ist dann schon vorbei)
+		const float PlayTime = bRoll ? Duration * 1.1f : Duration * 1.4f;
+		Character->PlayAnimMontage(Montage, Montage->GetPlayLength() / PlayTime);
 		return;
 	}
 

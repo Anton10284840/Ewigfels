@@ -41,8 +41,9 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 12a. 🤝 Handy per Live Link mit Unreal verbinden: Gesicht kommt live an (Pixel per USB als Webcam + Live-Link-Quelle „MetaHuman (Video)“)
 - [ ] 13. 🟨 🤝 Blitz aus den Fingern, Zauber mit eigener Wirkung, magische Landung, Foto-Look (PR #15, am PC grün gebaut)
   - [x] 🤖 Fingergesten aus Gideon (9 Gesten), Zauberrad mit 6 Plätzen, Zauberbuch zum Wählen, bunte Kampf-Anzeige (Controller + Maus)
+  - [x] 🤖 Rolle, Ausweichschritte, Schild-Haltepose, Grundangriff rechts/links im Wechsel (22.12.)
   - [ ] 🤝 Am PC bauen und Zauberrad/Zauberbuch anschauen
-- [ ] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte)
+- [x] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte)
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
 - [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 02.12.: 32 von 60 Kernweisen spielbar (Gruppe 3 in `Kampfweisen3.json`)

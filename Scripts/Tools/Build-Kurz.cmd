@@ -9,7 +9,7 @@ setlocal
 set "ENGINE=%EWIGFELS_ENGINE%"
 if "%ENGINE%"=="" set "ENGINE=C:\Program Files\Epic Games\UE_5.8"
 cd /d "%~dp0..\.."
-tasklist /FI "IMAGENAME eq UnrealEditor.exe" 2>nul | find /I "UnrealEditor.exe" >nul
+tasklist /FI "IMAGENAME eq UnrealEditor.exe" 2>nul | "%SystemRoot%\System32\find.exe" /I "UnrealEditor.exe" >nul
 if not errorlevel 1 (
   echo EDITOR OFFEN: Build uebersprungen. Schritt mit "Build offen" markieren.
   exit /b 3

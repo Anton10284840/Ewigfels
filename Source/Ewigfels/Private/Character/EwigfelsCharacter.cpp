@@ -387,9 +387,7 @@ void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction, bool bRoll)
 	}
 	USceneComponent* Body = (GetMesh() && GetMesh()->GetSkeletalMeshAsset()) ? static_cast<USceneComponent*>(GetMesh()) : PlaceholderBody.Get();
 	DodgeRoll->PlayRoll(Direction, bRoll ? DodgeDuration : SidestepDuration, Body, bRoll);
-	// Kurzer Lichtschweif am Boden
-	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation() - FVector(0.f, 0.f, 70.f), Direction.Rotation(),
-		FLinearColor(0.6f, 0.75f, 1.f), FVector(0.3f, 0.3f, 0.05f), FVector(2.5f, 0.6f, 0.05f), 0.3f, 1500.f, 300.f);
+	// Bewusst ohne Lichtblitz: die Scheibe am Boden überstrahlte die Figur
 }
 
 void AEwigfelsCharacter::StartDodge(const FVector& Direction, bool bRoll)
@@ -839,7 +837,15 @@ void AEwigfelsCharacter::PlaySpellMontage(FName SpellId, uint8 ChainIndex)
 	if (!Montage)
 	{
 		const FName Gesture = bRecast ? FName(TEXT("slam")) : Spell->Visual.Gesture;
-		Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(EwigfelsSpells::GestureMontagePath(Gesture)));
+		if (!bRecast && EwigfelsSpells::CastHandFor(*Spell, ChainIndex) == EEwigfelsCastHand::Left)
+		{
+			// Gespiegelte Geste (create_left_gestures.py), fehlt sie: normale rechte Geste
+			Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(EwigfelsSpells::GestureMontagePath(FName(*(Gesture.ToString() + TEXT("_L"))))));
+		}
+		if (!Montage)
+		{
+			Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(EwigfelsSpells::GestureMontagePath(Gesture)));
+		}
 	}
 	if (Montage)
 	{
@@ -934,6 +940,20 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 			UEwigfelsHandShieldComponent::ProtectColor, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
 	}
 	HandShield->SetShieldUp(bUp && !ShieldFx);
+
+	// Linke Hand nach vorn halten, solange der Schild steht (Montage bleibt auf ihrer letzten Pose stehen)
+	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (UAnimMontage* Hold = Anim ? Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(ShieldHoldMontage)) : nullptr)
+	{
+		if (bUp)
+		{
+			PlayAnimMontage(Hold);
+		}
+		else if (Anim->Montage_IsActive(Hold))
+		{
+			Anim->Montage_Stop(0.2f, Hold);
+		}
+	}
 }
 
 void AEwigfelsCharacter::HandleParried(AActor* Attacker, FVector Location)

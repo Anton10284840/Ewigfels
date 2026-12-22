@@ -103,6 +103,7 @@ namespace EwigfelsSpellTest
 				At(T + 0.3f + 0.27f, [Id]() { SpellShot(Id.ToString() + TEXT("_4_Einschlag")); });
 				// Kette: 2. und 3. Schlag im Kettenfenster (0,7 s nach dem Auslösen)
 				At(T + 0.85f, [Weak]() { if (Weak.IsValid()) { Weak->TestCastSlot(0); } });
+				At(T + 0.85f + 0.2f, [Id]() { SpellShot(Id.ToString() + TEXT("_6_Kette2")); }); // linke Hand
 				At(T + 1.4f, [Weak]() { if (Weak.IsValid()) { Weak->TestCastSlot(0); } });
 				At(T + 1.4f + 0.2f, [Id]() { SpellShot(Id.ToString() + TEXT("_6_Kette3")); });
 				At(T + 1.4f + 0.3f, [Id]() { SpellShot(Id.ToString() + TEXT("_6_Kette3b")); });

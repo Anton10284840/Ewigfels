@@ -7,7 +7,9 @@ Ordner mit den FBX-Dateien: Umgebungsvariable EWIGFELS_MIXAMO_DIR (Standard: %US
 Macht:
   1. FBX importieren nach /Game/Animations/Combat/Mixamo (erste Datei mit Figur legt Mixamo-Skelett an)
   2. IK Rig Mixamo + Retargeter Mixamo -> UEFN, Animationen umzielen
-  3. Montagen im DefaultSlot (ganzer Körper): AM_Rolle_Vor (Rolle), AM_Rolle_Links/Rechts/Zurueck (Ausweichschritt)
+  3. Hüft-Weg aus den Animationen nehmen (Mixamo ist nicht "In Place"): die Strecke macht die Spielfigur selbst,
+     sonst läuft der Körper der Kapsel davon und springt am Ende zurück. Körper dabei über dem Boden halten.
+  4. Montagen im DefaultSlot (ganzer Körper): AM_Rolle_Vor (Rolle), AM_Rolle_Links/Rechts/Zurueck (Ausweichschritt)
 Zuordnung nach Dateiname: "roll" -> Vor, "left" -> Links, "right" -> Rechts, "back" -> Zurueck. Pro Richtung zählt
 "Standing Dodge *" vor "Dodging *", sonst die neueste Datei.
 """
@@ -24,6 +26,8 @@ IMP_DIR = OUT_DIR + "/Mixamo"
 RTG_DIR = OUT_DIR + "/Retarget"
 SLOT = "DefaultSlot"
 # Richtung -> Montagename, Stichwörter im Dateinamen (klein geschrieben)
+TRIM = {"Vor": (0.03, 1.13), "Links": (0.08, 0.88), "Rechts": (0.05, 0.85), "Zurueck": (0.14, 1.0)}  # Sekunden im Clip
+MIN_Z = 13.0  # tiefster erlaubter Punkt von Hüfte/Kopf über dem Boden (cm)
 DIRECTIONS = [("Vor", ("roll",)), ("Links", ("left",)), ("Rechts", ("right",)), ("Zurueck", ("back",))]
 
 eal = unreal.EditorAssetLibrary
@@ -103,6 +107,10 @@ def import_all(chosen):
                 skeleton = a.get_editor_property("skeleton")
             elif isinstance(a, unreal.AnimSequence):
                 anims[direction] = a
+        if direction not in anims:  # erneuter Import meldet die Animation der Figur-Datei nicht mit
+            again = "%s/Mixamo_%s_Anim" % (IMP_DIR, direction)
+            if eal.does_asset_exist(again):
+                anims[direction] = unreal.load_asset(again)
     if not mesh:
         raise RuntimeError("Keine Figur in den FBX-Dateien gefunden (Rolle mit 'With Skin' laden)")
     return mesh, anims
@@ -147,6 +155,46 @@ def retarget(rtg, src_mesh, target_mesh, anims):
     return out
 
 
+def make_in_place(clip):
+    """Waagerechten Weg der Hüfte entfernen. Idempotent, weil die Clips vorher frisch umgezielt wurden."""
+    ape, local, world = unreal.AnimPoseExtensions, unreal.AnimPoseSpaces.LOCAL, unreal.AnimPoseSpaces.WORLD
+    n = unreal.AnimationLibrary.get_num_frames(clip) + 1
+    opts = unreal.AnimPoseEvaluationOptions()
+    pos, rot, scl, start = [], [], [], None
+    for i in range(n):
+        pose = ape.get_anim_pose_at_frame(clip, i, opts)
+        root = ape.get_bone_pose(pose, "root", world)
+        t = ape.get_bone_pose(pose, "pelvis", local)
+        w = ape.get_bone_pose(pose, "pelvis", world).translation
+        start = start or unreal.Vector(w.x, w.y, 0.0)
+        low = min(w.z, ape.get_bone_pose(pose, "head", world).translation.z)
+        target = unreal.Vector(start.x, start.y, w.z + max(0.0, MIN_Z - low))
+        pos.append(unreal.MathLibrary.inverse_transform_location(root, target))
+        rot.append(t.rotation)
+        scl.append(t.scale3d)
+    ctl = clip.get_editor_property("controller")
+    ctl.open_bracket(unreal.Text("In Place"), False)
+    ok = ctl.set_bone_track_keys("pelvis", pos, rot, scl, False)
+    ctl.close_bracket(False)
+    eal.save_loaded_asset(clip)
+    log("%s in place: %s, %d Bilder" % (clip.get_name(), ok, n))
+
+
+def trim(clip, start, end):
+    """Clip auf [start, end] kürzen (Montagen übernehmen die Länge der Quelle, siehe create_gesture_montages.py)."""
+    if clip.get_play_length() < end - start + 0.05:
+        return
+    lib, fn = unreal.AnimationLibrary, unreal.FrameNumber
+    ctl = clip.get_editor_property("controller")
+    total = lib.get_num_frames(clip)
+    f0, f1 = lib.get_frame_at_time(clip, start), min(lib.get_frame_at_time(clip, end), total)
+    if f1 < total:
+        ctl.resize_in_frames(fn(f1), fn(f1), fn(total), True)
+    if f0 > 0:
+        ctl.resize_in_frames(fn(f1 - f0), fn(0), fn(f0), True)
+    eal.save_loaded_asset(clip)
+
+
 def make_montage(direction, clip, target_mesh):
     name = "AM_Rolle_" + direction
     path = "%s/%s" % (OUT_DIR, name)
@@ -187,6 +235,8 @@ def main():
         rtg, target_mesh = build_retargeter(src_mesh)
         clips = retarget(rtg, src_mesh, target_mesh, anims)
         for direction, clip in clips.items():
+            make_in_place(clip)
+            trim(clip, *TRIM[direction])
             make_montage(direction, clip, target_mesh)
         log("Fertig: %s" % sorted(clips))
     except Exception:

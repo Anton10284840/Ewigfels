@@ -445,6 +445,15 @@ void EwigfelsSpells::ChordPalette(const TArray<FName>& Chord, FLinearColor& OutC
 	OutSpark = Chord.Num() > 2 ? ChordNoteColor(Chord[2]) : OutGlow;
 }
 
+EEwigfelsCastHand EwigfelsSpells::CastHandFor(const FEwigfelsSpellDef& Spell, uint8 ChainIndex)
+{
+	if (Spell.bTwoHanded)
+	{
+		return EEwigfelsCastHand::Both;
+	}
+	return Spell.Delivery.Chain > 1 && ChainIndex % 2 == 1 ? EEwigfelsCastHand::Left : EEwigfelsCastHand::Right;
+}
+
 FSoftObjectPath EwigfelsSpells::GestureMontagePath(FName Gesture)
 {
 	if (Gesture.IsNone())

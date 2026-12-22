@@ -193,6 +193,86 @@ namespace EwigfelsInputTest
 		});
 	}
 
+	/** Ausweichen: Rolle nach vorn, Schritte zurück/links/rechts (simuliert), Bilderserie nach Saved/Screenshots/Ausweichen. */
+	void RunDodge(UWorld* World, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Char = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!Char || World->GetTimeSeconds() < 5.f)
+		{
+			if (World)
+			{
+				FTimerHandle Retry;
+				TWeakObjectPtr<UWorld> WeakWorld(World);
+				World->GetTimerManager().SetTimer(Retry, FTimerDelegate::CreateLambda([WeakWorld, bQuit]()
+				{
+					if (WeakWorld.IsValid()) { RunDodge(WeakWorld.Get(), bQuit); }
+				}), 1.f, false);
+			}
+			return;
+		}
+		if (ULocalPlayer* LP = PC->GetLocalPlayer())
+		{
+			if (UEwigfelsCreatorSubsystem* Creator = LP->GetSubsystem<UEwigfelsCreatorSubsystem>(); Creator && Creator->IsOpen())
+			{
+				Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+				Creator->Confirm();
+			}
+		}
+		TWeakObjectPtr<AEwigfelsCharacter> Weak(Char);
+		TWeakObjectPtr<APlayerController> WeakPC(PC);
+		FTimerManager& Timers = World->GetTimerManager();
+		auto At = [&Timers](float Seconds, TFunction<void()> Fn)
+		{
+			FTimerHandle Handle;
+			Timers.SetTimer(Handle, FTimerDelegate::CreateLambda(MoveTemp(Fn)), Seconds, false);
+		};
+		const TPair<FKey, const TCHAR*> Moves[] = {
+			{EKeys::W, TEXT("Vor")}, {EKeys::S, TEXT("Zurueck")}, {EKeys::A, TEXT("Links")}, {EKeys::D, TEXT("Rechts")}};
+		// Das erste Bild ruckelt immer (Speicher wird angelegt), darum eins vorweg
+		At(0.5f, []() { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Screenshots/Ausweichen/0_Start.png"), false, false); });
+		float T = 2.f;
+		for (const TPair<FKey, const TCHAR*>& Move : Moves)
+		{
+			const FKey Dir = Move.Key;
+			const FString Name = Move.Value;
+			At(T, [WeakPC, Dir]() { Key(WeakPC.Get(), Dir, IE_Pressed); });
+			At(T + 0.06f, [WeakPC, Weak, Name]()
+			{
+				Report(Weak.Get(), *(Name + TEXT(" vorher")));
+				Key(WeakPC.Get(), EKeys::C, IE_Pressed);
+			});
+			At(T + 0.12f, [WeakPC, Dir]() { Key(WeakPC.Get(), EKeys::C, IE_Released); Key(WeakPC.Get(), Dir, IE_Released); });
+			for (int32 i = 0; i < 8; ++i)
+			{
+				At(T + 0.1f + i * 0.09f, [Weak, Name, i]()
+				{
+					const AEwigfelsCharacter* C = Weak.Get();
+					if (!C || !C->GetMesh()) { return; }
+					Report(Weak.Get(), *FString::Printf(TEXT("%s_%d"), *Name, i));
+					// Abstand Hüfte–Kapsel: muss klein bleiben, sonst läuft die Animation der Figur davon
+					const FVector Off = C->GetMesh()->GetSocketLocation(TEXT("pelvis")) - C->GetActorLocation();
+					UE_LOG(LogTemp, Display, TEXT("[Ausweich-Test] %s_%d Huefte-Abstand=%.0f Ort=%s"), *Name, i, Off.Size2D(), *C->GetActorLocation().ToCompactString());
+					FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Screenshots/Ausweichen") / FString::Printf(TEXT("%s_%d.png"), *Name, i), false, false);
+				});
+			}
+			T += 3.f;
+		}
+		At(T, [bQuit]()
+		{
+			UE_LOG(LogTemp, Display, TEXT("[Ausweich-Test] fertig"));
+			if (bQuit) { FPlatformMisc::RequestExit(false); }
+		});
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GTestDodge(
+		TEXT("Ewigfels.Test.Ausweichen"),
+		TEXT("Rolle und Ausweichschritte per simulierter Tasten, Bilder nach Saved/Screenshots/Ausweichen (quit = danach beenden)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			RunDodge(World, Args.Contains(TEXT("quit")));
+		}));
+
 	FAutoConsoleCommandWithWorldAndArgs GTestShield(
 		TEXT("Ewigfels.Test.Schild"),
 		TEXT("Schild per simulierter rechter Maustaste halten, Screenshots nach Saved/Screenshots/Schild (quit = danach beenden)"),

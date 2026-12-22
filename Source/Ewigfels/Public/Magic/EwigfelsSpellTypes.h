@@ -478,4 +478,7 @@ namespace EwigfelsSpells
 
 	/** Rückfall-Montage einer Geste: /Game/Animations/Magic/Gesten/AM_Geste_<Gesture>. Leer bei None. */
 	EWIGFELS_API FSoftObjectPath GestureMontagePath(FName Gesture);
+
+	/** Hand eines Kettenglieds: Ketten wechseln rechts–links–rechts, sonst rechts; zweihändige Weisen beide. */
+	EWIGFELS_API EEwigfelsCastHand CastHandFor(const FEwigfelsSpellDef& Spell, uint8 ChainIndex);
 }

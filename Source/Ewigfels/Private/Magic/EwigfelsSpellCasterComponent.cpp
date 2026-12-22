@@ -99,7 +99,7 @@ void UEwigfelsSpellCasterComponent::HandleOwnCastStarted(FName SpellId, uint8 Ch
 {
 	if (const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId))
 	{
-		EwigfelsSpellVisuals::PlayCharge(GetOwner(), *Spell, Spell->bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right, CastTime);
+		EwigfelsSpellVisuals::PlayCharge(GetOwner(), *Spell, EwigfelsSpells::CastHandFor(*Spell, ChainIndex), CastTime);
 	}
 }
 
@@ -485,13 +485,13 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName S
 	CastState.ChainIndex = Chain;
 	CastState.Serial++;
 
-	const FVector Origin = GetCastOrigin(Spell->bTwoHanded);
+	PendingHand = EwigfelsSpells::CastHandFor(*Spell, Chain);
+	const FVector Origin = GetCastOriginForHand(PendingHand);
 	if (FVector::DistSquared(Origin, AimPoint) > FMath::Square(MaxAimDistance))
 	{
 		AimPoint = Origin + (AimPoint - Origin).GetSafeNormal() * MaxAimDistance;
 	}
 	PendingSpell = SpellId;
-	PendingHand = Spell->bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right;
 	PendingAimPoint = AimPoint;
 	PendingTarget = Target;
 
@@ -910,7 +910,7 @@ void UEwigfelsSpellCasterComponent::Multicast_BeamFired_Implementation(FName Spe
 	if (const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId))
 	{
 		// Start lokal an den Fingern neu bestimmen: auf Clients steht die Hand minimal anders als auf dem Server
-		const FVector LocalStart = GetOwner() ? GetCastOrigin(Spell->bTwoHanded) : FVector(Start);
+		const FVector LocalStart = GetOwner() ? GetCastOriginForHand(EwigfelsSpells::CastHandFor(*Spell, ChainIndex)) : FVector(Start);
 		const FVector From = FVector::DistSquared(LocalStart, Start) < FMath::Square(80.f) ? LocalStart : FVector(Start);
 		EwigfelsSpellVisuals::PlayBeam(GetWorld(), *Spell, From, End, Normal, bHitTarget, ChainIndex, GetOwner());
 		OnBeamFired.Broadcast(SpellId, From, End, bHitTarget, ChainIndex);

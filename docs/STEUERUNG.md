@@ -50,3 +50,5 @@ Solange das Buch offen ist, schluckt ein eigener Eingabe-Kontext (Priorität 100
 - Zauberbuch-Menü: `UI/EwigfelsSpellbookComponent.cpp`
 - Zeichnen (Amulett, Zauber-Raute, Warnsymbol, Buch, Tasten-Symbole): `UI/EwigfelsHUD.cpp`
 - Belegung ändern: `UEwigfelsSpellCasterComponent::RequestSetSlot(Set, Platz, Weise)` / `RequestSelectSet` → Server-RPC
+
+Grundangriff: Die Kette wechselt rechts–links–rechts (`AM_Geste_flick`, `AM_Geste_flick_L`). Beim Schild bleibt die linke Hand vorn (`AM_Schild_Halten`). Beide baut `Scripts/Python/create_left_gestures.py`. Bildtest: `Ewigfels.Test.Ausweichen`, `Ewigfels.Test.Schild`, `Ewigfels.Test.Weisen funkenstoss bilder`.

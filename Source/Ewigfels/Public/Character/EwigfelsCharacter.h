@@ -163,18 +163,18 @@ public:
 	float DodgeDistance = 500.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeDuration = 0.4f;
+	float DodgeDuration = 0.55f;
 
 	/** Ausweichschritt (zur Seite/zurück): kürzer und schneller als die Rolle nach vorn. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float SidestepDistance = 330.f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float SidestepDuration = 0.26f;
+	float SidestepDuration = 0.3f;
 
 	/** Unverwundbar ab Beginn des Ausweichens (i-Frames). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float DodgeInvulnerability = 0.32f;
+	float DodgeInvulnerability = 0.4f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeAtemCost = 12.f;
@@ -336,6 +336,10 @@ protected:
 
 	UFUNCTION()
 	void HandleImpactFx(FName SpellId, FVector Location, FVector Normal, bool bBig);
+
+	/** Haltepose der linken Hand beim Schild (create_left_gestures.py); fehlt sie, bleibt die normale Haltung. */
+	UPROPERTY(EditDefaultsOnly, Category = "Ewigfels|Magic")
+	FSoftObjectPath ShieldHoldMontage = FSoftObjectPath(TEXT("/Game/Animations/Magic/Gesten/AM_Schild_Halten.AM_Schild_Halten"));
 
 	/** Montage für die Abfang-Geste beim Fallen (optional, sonst nur Licht und Klangring). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Look")
