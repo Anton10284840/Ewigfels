@@ -9,6 +9,8 @@
 #include "Magic/EwigfelsSpellObject.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "Magic/EwigfelsSpellTypes.h"
+#include "UI/EwigfelsRuneLock.h"
+#include "World/EwigfelsSpellTargetComponent.h"
 #include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -123,6 +125,47 @@ bool FEwigfelsKernWeltTest::RunTest(const FString& Parameters)
 	Player->ApplyStatus(TEXT("guarded"), 0.f, nullptr);
 	Player->ApplyDamage(Hit);
 	TestEqual(TEXT("Schutzkreis lässt ein Fünftel durch"), Player->GetHealth(), 980.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsKernWandelTest, "Ewigfels.Combat.KernsiegelWandel",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsKernWandelTest::RunTest(const FString& Parameters)
+{
+	FKernTestGame Game;
+	const UEwigfelsSpellSubsystem* Spells = Game.GameInstance->GetSubsystem<UEwigfelsSpellSubsystem>();
+	for (const TCHAR* Id : { TEXT("leichtschein"), TEXT("wiederschein"), TEXT("klinkenzauber"), TEXT("schrumpfschein"), TEXT("formwandel"), TEXT("seelenecho"), TEXT("rueckschein") })
+	{
+		const FEwigfelsSpellDef* Spell = Spells->FindSpell(Id);
+		TestTrue(FString::Printf(TEXT("%s ist ein touch-Siegel"), Id), Spell && Spell->Delivery.Type == EEwigfelsSpellDelivery::Touch && Spell->Effects.Num() == 1);
+	}
+	const FEwigfelsMemoryDef* Memory = FEwigfelsMemoryDef::Find(TEXT("Arena_Erste_Stunde"));
+	TestTrue(TEXT("Erinnerung geladen"), Memory && Memory->Lines.Num() == 3 && Memory->Figures.Num() == 2);
+
+	// Rune: zusammenhängend, kein Punkt doppelt, gleicher Seed = gleiche Rune
+	for (int32 Seed = 0; Seed < 40; ++Seed)
+	{
+		FEwigfelsRunePuzzle Rune;
+		Rune.Make(Seed, 9);
+		TestEqual(TEXT("9 Striche"), Rune.Path.Num(), 10);
+		TestEqual(TEXT("kein Punkt doppelt"), TSet<FIntPoint>(Rune.Path).Num(), 10);
+		FEwigfelsRunePuzzle Again;
+		Again.Make(Seed, 9);
+		TestTrue(TEXT("gleiche Rune"), Again.Path == Rune.Path);
+		for (int32 i = 1; i < Rune.Path.Num(); ++i)
+		{
+			TestTrue(TEXT("Strich passt"), Again.Stroke(Rune.Path[i] - Rune.Path[i - 1]));
+		}
+		TestTrue(TEXT("offen"), Again.IsSolved());
+	}
+	FEwigfelsRunePuzzle Wrong;
+	Wrong.Make(1, 5);
+	for (int32 i = 0; i < FEwigfelsRunePuzzle::MaxMistakes; ++i)
+	{
+		TestFalse(TEXT("falscher Strich"), Wrong.Stroke(FIntPoint(5, 5)));
+	}
+	TestTrue(TEXT("nach drei Fehlern zu"), Wrong.IsFailed());
 	return true;
 }
 

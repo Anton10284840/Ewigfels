@@ -42,7 +42,9 @@ enum class EEwigfelsSpellDelivery : uint8
 	/** Stellt am Zielpunkt etwas in die Welt, das Duration s bleibt (Lichtwand, Nebel, Köder, Doppelgänger, Helfer). */
 	Object,
 	/** Wirkt auf den angepeilten Verbündeten, sonst auf den Wirker selbst (Schutzkreis). */
-	Ally
+	Ally,
+	/** Lichtfaden zum angepeilten Ding (UEwigfelsSpellTargetComponent), sonst zum angepeilten Gegner. */
+	Touch
 };
 
 /** Was delivery "object" hinstellt. */
@@ -83,7 +85,25 @@ enum class EEwigfelsSpellEffectType : uint8
 	/** Versetzt das Ziel Amount cm weit in Laufrichtung, auch durch Gitter (Nachbildschritt). */
 	Blink,
 	/** Verbindet das Ziel Duration s mit dem nächsten Gegner: Anteil Amount jedes Schadens springt über (Fesselkanon). */
-	Link
+	Link,
+	// Auf Dinge (UEwigfelsSpellTargetComponent):
+	/** Hebt Fass oder Kiste auf, beim zweiten Mal Wurf (Leichtschein). */
+	Levitate,
+	/** Macht Zerbrochenes ganz (Wiederschein). */
+	Repair,
+	/** Öffnet das Runenschloss: Rune nachzeichnen (Klinkenzauber). */
+	Unlock,
+	/** Duration s halb, beim nächsten Mal doppelt so groß (Schrumpfschein). */
+	Resize,
+	/** Spielt die Erinnerung des Ortes ab (Seelenecho). */
+	Memory,
+	/** Ding: Duration s wieder ganz bzw. zurück an seinen Platz. Gegner: zurück, wo er vor 5 s war, taumelt Amount s (Rückschein). */
+	Rewind,
+	// Auf Figuren:
+	/** Gegner bis Amount Leben bekommt Status (harmloses Tier), Bosse nie (Formwandel). */
+	Transform,
+	/** Status nur für Tiere (creature animal) (Lockruf). */
+	Calm
 };
 
 /** Bonus, wenn das Ziel einen Status trägt: "bonus": { "if_status": "frozen", "mult": 2.5, "consume": true } */
@@ -491,7 +511,7 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FLinearColor Color = FLinearColor::White;
 
-	/** Look am Ziel: "ice" (Eisblock, Animation steht), "notes" (kreisende Noten), "flames", "rings" (Schweberinge), "lantern" (Lichtkugel), "veil" (Schleier), "shell" (Schutzhülle), "tint". */
+	/** Look am Ziel: "ice" (Eisblock, Animation steht), "notes" (kreisende Noten), "flames", "rings" (Schweberinge), "lantern" (Lichtkugel), "veil" (Schleier), "shell" (Schutzhülle), "critter" (kleines Tier statt der Figur), "tint". */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FName Look;
 
@@ -514,6 +534,14 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	/** Faktor auf erlittenen Schaden (Schutzkreis 0,2 = ein Fünftel). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float DamageTakenMultiplier = 1.f;
+
+	/** Greift nicht an und sucht kein Ziel (Lockruf). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bCalms = false;
+
+	/** Läuft vor Feinden davon, statt anzugreifen (Formwandel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bFlees = false;
 
 	/** Getarnt: Gegner bemerken die Trägerin nur aus nächster Nähe. Endet beim ersten eigenen Zauber auf andere (Schattensiegel). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
