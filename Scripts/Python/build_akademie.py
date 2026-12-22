@@ -639,27 +639,28 @@ class Bau:
                 self.setze(t, x, y, z, self.rng.uniform(0, 360), s, gruppe="Wald")
                 n += 1
             log("%s: %d" % (g["name"], n))
+        self.felsen()
 
     def felsen(self):
-        """Breite Felsplatten im vorhandenen Wald: weg vom Pfad, sonst so tief, dass kein Rand schwebt."""
+        """Felsen im vorhandenen Wald nach ihrer echten Mitte aufsetzen (Scans haben den Drehpunkt bis 14 m daneben), Weg frei, kein Rand schwebt."""
+        ux = self.cfg["wald"]["ursprung_x"]
         for a in self.eas.get_all_level_actors():
             if TAG not in [str(t) for t in a.tags] or not isinstance(a, unreal.StaticMeshActor):
                 continue
             m = a.static_mesh_component.static_mesh
-            if not m or "plFhY" not in m.get_name():
+            if not m or not ("plFhY" in m.get_name() or "boulder" in m.get_name()) or "FelsFest" in [str(t) for t in a.tags]:
                 continue
             o, e = a.get_actor_bounds(False)
-            ux = self.cfg["wald"]["ursprung_x"]
-            weg = abs(o.y + 600 * math.sin((o.x - ux) / 100 * 0.035))
-            if weg < max(e.x, e.y) + 250:
-                log("Fels weg: %d %d (Weg %d, Radius %d)" % (o.x, o.y, weg, max(e.x, e.y)))
-                self.eas.destroy_actor(a)
-                continue
-            tief = min(self.boden(o.x + e.x * 0.8 * math.cos(w), o.y + e.y * 0.8 * math.sin(w)) for w in [k * math.pi / 4 for k in range(8)])
-            rand = o.z - e.z * 0.6   # so hoch liegt der Plattenrand etwa
-            if rand > tief:
-                a.add_actor_world_offset(unreal.Vector(0, 0, tief - rand), False, False)
-                log("Fels gesenkt um %d" % (rand - tief))
+            soll = a.get_actor_location() if math.hypot(o.x - a.get_actor_location().x, o.y - a.get_actor_location().y) > max(e.x, e.y) else o
+            r = max(e.x, e.y)
+            weg = soll.y + 600 * math.sin((soll.x - ux) / 100 * 0.035)
+            y = soll.y + (0 if abs(weg) > r + 250 else (r + 250 - abs(weg)) * (1 if weg >= 0 else -1))
+            tief = min(self.boden(soll.x + e.x * 0.8 * math.cos(w), y + e.y * 0.8 * math.sin(w)) for w in [k * math.pi / 4 for k in range(8)])
+            z = tief - 0.3 * e.z   # Unterkante leicht im Boden
+            a.add_actor_world_offset(unreal.Vector(soll.x - o.x, y - o.y, z - (o.z - e.z)), False, False)
+            a.set_editor_property("tags", list(a.tags) + [unreal.Name("FelsFest")])   # beim nächsten Lauf nicht noch einmal schieben
+            if abs(soll.x - o.x) + abs(y - o.y) > 50:
+                log("Fels %s: %d %d nach %d %d" % (m.get_name()[:12], o.x, o.y, soll.x, y))
 
     def wege(self):
         """Wegfindung der Gegner: ein Volumen über dem Hof, das Netz baut sich beim Spielstart selbst."""
