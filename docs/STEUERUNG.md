@@ -8,8 +8,8 @@ Die Anzeige wechselt die Tasten-Symbole automatisch auf das zuletzt benutzte Ger
 | Laufen / Sprinten | linker Stick / L3 | WASD / Shift |
 | Springen / Ausweichen | A / B | Leertaste / C (Alt) |
 | Funkenstoß (Basis, 3er-Kette) | RT | linke Maus |
-| Schild (kurz vor Treffer = Reinklang-Konter) | LT halten | rechte Maus halten |
-| **Weise 1–6 des aktiven Sets** | RB halten + Y / B / A / X / RT / LT | 1 / 2 / 3 / 4 / 5 / 6 |
+| Schild (kurz vor Treffer = Reinschein-Konter) | LT halten | rechte Maus halten |
+| **Siegel 1–6 des aktiven Sets** | RB halten + Y / B / A / X / RT / LT | 1 / 2 / 3 / 4 / 5 / 6 |
 | **Zauber-Set wechseln** (4 Sets) | Steuerkreuz oben / rechts / unten / links = Set 1–4 | F1–F4 oder Mausrad |
 | **Zauberbuch** (4 Sets aus allen gelernten belegen) | Menü-Taste | B |
 | Ziel aufschalten | R3 | Tab oder Mausrad-Klick |
@@ -26,7 +26,7 @@ Holt ein Gegner gegen dich aus, erscheint über deinem Kopf ein Symbol mit Ring,
 - **Orange „!“** = blockbar → Schild (darunter die passende Taste).
 - **Rot „!!“** = nicht blockbar → ausweichen.
 - Mehrere Angriffe gleichzeitig: „x2“ daneben und kurze Zeitlupe (nur Einzelspiel).
-Schild und Ausweichen gehen immer, auch mitten im Zaubern (die Weise wird abgebrochen).
+Schild und Ausweichen gehen immer, auch mitten im Zaubern (das Siegel wird abgebrochen).
 Der Schild ist ein blaues Licht-Sechseck vor dir, gespannt aus der linken Hand; er blitzt bei jedem Block auf, bei der Parade hell.
 Ausweichen: nach vorn = Rolle, zur Seite/zurück (oder ohne Richtung) = schneller Ausweichschritt, der Blick bleibt beim Gegner. Animationen: `/Game/Animations/Combat/AM_Rolle_Vor` (Rolle) und `AM_Rolle_Zurueck|Links|Rechts` (Schritte) – fehlen sie, bewegt sich der Körper selbst.
 
@@ -35,21 +35,21 @@ Rechts zählt die Kombo jeden Treffer. Wirst du ungeblockt getroffen oder triffs
 Ab 10 / 25 / 50 Treffern steigt die Stufe (Wirbel x1,5 / Sturm x2 / Entfesselt x3) und die Finisher-Leiste lädt schneller.
 Die Leiste sind 3 Bogen-Segmente oben am Lebens-Amulett; Treffer, Siege und perfekte Paraden laden sie.
 
-Finisher: **G** / Controller **Y**, sobald ein Segment voll ist (verbraucht alle vollen Segmente). Zauber-Kombo: Gegner, den eine andere Weise hochhält, nimmt ×1,5 Schaden, Gegner in der Luft ×1,25.
+Finisher: **G** / Controller **Y**, sobald ein Segment voll ist (verbraucht alle vollen Segmente). Zauber-Kombo: Gegner, den ein anderes Siegel hochhält, nimmt ×1,5 Schaden, Gegner in der Luft ×1,25.
 
 ## Farbschilde, Turmschild, Jonglieren, Werfen
-Jede Weise hat eine Art, zu sehen am Rand der Kugel: **gelb = Kontrolle**, **violett = Kraft**, **rot = Schaden**. Der Konter und der Finisher brechen alles.
-- **Farbschild:** leuchtende Hülle um den Gegner. Nur eine Weise derselben Farbe bricht sie, alles andere prallt ab („Braucht Kraft!“). Bricht sie, taumelt er kurz.
+Jedes Siegel hat eine Art, zu sehen am Rand der Kugel: **gelb = Kontrolle**, **violett = Kraft**, **rot = Schaden**. Der Konter und der Finisher brechen alles.
+- **Farbschild:** leuchtende Hülle um den Gegner. Nur ein Siegel derselben Farbe bricht sie, alles andere prallt ab („Braucht Kraft!“). Bricht sie, taumelt er kurz.
 - **Turmschild (Schildträger):** schützt nur nach vorn. Kraft reißt ihn weg, nach 7 Sekunden hat er ihn wieder. Oder von hinten treffen; beim Ausholen ist die Deckung offen.
-- **Jonglieren:** Gegner in die Luft bringen, dann mit Grundangriffen und Schadensweisen oben halten (bis zu 9 Treffer). Kraft schleudert ihn weg; gegen Wände und andere Gegner tut es extra weh.
-- **Werfen:** Ziehklang auf ein Fass oder eine Kiste: schwebt neben dir, der nächste Angriff wirft es. Windstoß, Hammerton und andere Kraftweisen schleudern es sofort. Zählt als Kraft.
+- **Jonglieren:** Gegner in die Luft bringen, dann mit Grundangriffen und Schadenssiegel oben halten (bis zu 9 Treffer). Kraft schleudert ihn weg; gegen Wände und andere Gegner tut es extra weh.
+- **Werfen:** Zugstrahl auf ein Fass oder eine Kiste: schwebt neben dir, der nächste Angriff wirft es. Windstoß, Hammerglanz und andere Kraftsiegel schleudern es sofort. Zählt als Kraft.
 Daten: `"category"` in `Content/Data/Spells`, `guard`/`ward` in `Content/Data/Creatures`, `Content/Data/World/Wurfobjekte.json`, Wellen mit Farbschild als `"Novize@kraft"` in der Testarena. Bildtest: `Ewigfels.Test.Kampf`.
 
 ## Zauberbuch
 Ganz oben 4 Set-Reiter (wechseln: LB/RB, Q/E, F1–F4 oder anklicken), darunter die 6 Plätze des Sets,
-unten alle gelernten Weisen als große Karten (Karussell, Mausrad blättert).
-Platz wählen (A / Klick), dann Karte wählen (A / Klick) = Weise liegt auf dem Platz; liegt sie im selben Set schon woanders,
-tauschen die Plätze. Dieselbe Weise darf in mehreren Sets liegen. Tastatur: über einer Karte 1–6 drücken. Zurück: B / Esc / rechte Maus.
+unten alle gelernten Siegel als große Karten (Karussell, Mausrad blättert).
+Platz wählen (A / Klick), dann Karte wählen (A / Klick) = Siegel liegt auf dem Platz; liegt sie im selben Set schon woanders,
+tauschen die Plätze. Dieselbe Siegel darf in mehreren Sets liegen. Tastatur: über einer Karte 1–6 drücken. Zurück: B / Esc / rechte Maus.
 Solange das Buch offen ist, schluckt ein eigener Eingabe-Kontext (Priorität 100) alle Spieltasten.
 
 ## Code

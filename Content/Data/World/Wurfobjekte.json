@@ -1,5 +1,5 @@
 {
- "_doc": "Gegenstände, die Kraftweisen heranziehen und auf Gegner werfen. half_height in cm = Mitte bis Boden. arena: Plätze in Testarena und Akademie-Hof, relativ zur Arena-Mitte, am Boden.",
+ "_doc": "Gegenstände, die Kraftsiegel heranziehen und auf Gegner werfen. half_height in cm = Mitte bis Boden. arena: Plätze in Testarena und Akademie-Hof, relativ zur Arena-Mitte, am Boden.",
  "objects": [
   {
    "id": "Fass",

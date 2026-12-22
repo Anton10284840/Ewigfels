@@ -1,7 +1,7 @@
 # Lokalisierung: Deutsch + Englisch
 
 Ziel: das ganze Spiel (UI, Dialoge, Quests, Siegel, Gegner, Läden) auf Deutsch **und** Englisch, umschaltbar im Spiel.
-Ausgangssprache ist Deutsch. Zauberworte (Scintivox, Fulminor …) sind in beiden Sprachen gleich.
+Ausgangssprache ist Deutsch. Zauberworte (Scintilux, Fulminor …) sind in beiden Sprachen gleich.
 
 ## 1. Eine Sprache für alles
 
