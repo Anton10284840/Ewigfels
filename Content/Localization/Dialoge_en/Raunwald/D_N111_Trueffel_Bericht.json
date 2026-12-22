@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N111_Trueffel_Bericht.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Trüffel",
+   "en": "Trüffel"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Und? Hast du ihn? Ist er in deiner Tasche? Darf ich?",
+   "en": "Well? Have you got him? Is he in your bag? Can I?"
+  },
+  {
+   "line": 6,
+   "kind": "choice",
+   "de": "Er führt die Leute im Kreis, damit sie nicht nach Krähenhain laufen.",
+   "en": "He leads people in circles so they don't wander into Crowgrove."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Oh. Dann ist er gar kein Schlingel. Dann ist er ... ein Wachfuchs.",
+   "en": "Oh. Then he's not a rascal at all. Then he's ... a guard fox."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Er ist kein Haustier, Trüffel. Er hat eine Aufgabe.",
+   "en": "He's not a pet, Trüffel. He has a job."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Eine Aufgabe? Füchse haben Aufgaben?",
+   "en": "A job? Foxes have jobs?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "... Ich hab keine Aufgabe. Ich hab Knöpfe.",
+   "en": "... I don't have a job. I have buttons."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Dann zähmen wir ihn nicht. Dann bringen wir ihm nur manchmal was. Wurst. Oder Knöpfe. Füchse mögen bestimmt Knöpfe.",
+   "en": "Then we won't tame him. We'll just bring him things sometimes. Sausage. Or buttons. Foxes must like buttons."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Hier, der zweitglänzendste. Du hast ihn verdient. Und sag dem Fuchs, ich hab nie über ihn gelacht. Nur über den Holzhändler.",
+   "en": "Here, the second-shiniest. You've earned it. And tell the fox I never laughed at him. Only at the timber trader."
+  }
+ ]
+}

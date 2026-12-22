@@ -1,0 +1,143 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M109_Grell_Handschuh.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Meister Grell",
+   "en": "Master Grell"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Mirela Sandor",
+   "en": "Mirela Sandor"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Drei Schüler. Nachts. Im Krankenflügel. In den Sachen eines Kranken.",
+   "en": "Three students. At night. In the infirmary. Going through a patient's belongings."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich hoffe für Sie, Sie haben eine sehr gute Erklärung.",
+   "en": "For your sake, I hope you have a very good explanation."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Varn wurde manipuliert. Wir haben Beweise.",
+   "en": "Varn was tampered with. We have proof."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Beweise. Zeigen.",
+   "en": "Proof. Show me."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Wir wollten nur helfen.",
+   "en": "We only wanted to help."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Helfen. Nachts. Mit Taschenlampen aus Laternenkrähen. Zeigen Sie, was Sie da haben.",
+   "en": "Help. At night. With torches made of lantern crows. Show me what you've got there."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Einen Handschuh, Meister Grell. Und einen Splitter.",
+   "en": "A glove, Master Grell. And a splinter."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Geben Sie mir das.",
+   "en": "Give that to me."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Was ist das? Meister Grell? Sie sind ganz ...",
+   "en": "What is it? Master Grell? You've gone all ..."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Schwarzer Handschuh. Rechte Hand. Ich kenne diese Leute.",
+   "en": "Black glove. Right hand. I know these people."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Hören Sie mir gut zu. Alle drei. Das bleibt unter uns. Keine Lauscher, keine Glimmfalter, keine Heldengeschichten im Gemeinschaftsraum.",
+   "en": "Listen to me carefully. All three of you. This stays between us. No Listeners, no Glimmermoths, no hero stories in the common room."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Wer sind die?",
+   "en": "Who are they?"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Leute, die keine Lieder mögen. Mehr müssen Sie heute nicht wissen.",
+   "en": "People who don't like light. That's all you need to know today."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Sagen Sie es der Rektorin?",
+   "en": "Will you tell the Headmistress?"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Das ist meine Sache.",
+   "en": "That's my business."
+  },
+  {
+   "line": 27,
+   "kind": "choice",
+   "de": "Und unsere Strafe?",
+   "en": "And our punishment?"
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "... Ihre Strafe ist, dass Sie jetzt schlafen gehen und nachts nicht mehr allein rumlaufen. Das ist eine harte Strafe. Glauben Sie mir.",
+   "en": "... Your punishment is that you go to bed now and stop wandering about alone at night. That is a harsh punishment. Believe me."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Und Sie. Im Wald. Gut gemacht. Mit dem Jungen. Damals.",
+   "en": "And you. In the forest. Well done. With the boy. Back then."
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Jetzt raus.",
+   "en": "Now out."
+  }
+ ]
+}

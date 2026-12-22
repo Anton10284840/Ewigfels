@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Ysras Karawane hat einen jungen Dünenschreiter verloren. Draußen im Dünenmeer. Wo der Gräber wohnt.",
-    "en": "Ysra's caravan has lost a young dune strider. Out in the sea of dunes. Where the digger lives."
+    "en": "Ysra's caravan has lost a young dune strider. Out in the Dune Sea. Where the digger lives."
   },
   "dialogues": [
     "D_N321_Ysra",
@@ -50,7 +50,7 @@
       "id": "s2_duenen",
       "text": {
         "de": "Im Dünenmeer jagt ein Dünengräber den jungen Schreiter.",
-        "en": "Out in the dunes a dune digger is hunting the young strider."
+        "en": "Out in the Dune Sea a dune digger is hunting the young strider."
       },
       "objectives": [
         {
@@ -60,7 +60,7 @@
           "marker": "Duenenmeer",
           "text": {
             "de": "Folg der Spur ins Dünenmeer",
-            "en": "Follow the trail into the dunes"
+            "en": "Follow the trail into the Dune Sea"
           }
         },
         {
@@ -102,7 +102,7 @@
           "marker": "Oase_Sela",
           "text": {
             "de": "Gewinn das Rennen um die Oase",
-            "en": "Win the race around the oasis"
+            "en": "Win the race to the oasis"
           }
         }
       ],

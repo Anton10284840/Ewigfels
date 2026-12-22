@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N101_Wenke_Bericht.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Kapitänin Wenke Haff",
+   "en": "Captain Wenke Haff"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Nachtwache gehabt? Du siehst aus wie Nebel mit Augen.",
+   "en": "Been on night watch? You look like fog with eyes."
+  },
+  {
+   "line": 6,
+   "kind": "choice",
+   "de": "Ein Boot ist allein zur Glockeninsel gefahren.",
+   "en": "A boat sailed off to Bell Isle on its own."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Zur Insel. Hm.",
+   "en": "To the isle. Hm."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Deine Boote sind verflucht.",
+   "en": "Your boats are cursed."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Meine Boote sind nicht verflucht. Meine Boote sind sentimental. Wohin?",
+   "en": "My boats aren't cursed. My boats are sentimental. Where to?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "... Zur Glockeninsel. Hm.",
+   "en": "... To Bell Isle. Hm."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Da hing mal eine Glocke. Die Festglocke von Stillwasser. Sie ist versunken, in der Nacht, als Konrad Grau nicht zurückkam.",
+   "en": "There used to be a bell there. Stillwater's festival bell. It sank the night Konrad Grau didn't come back."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Seitdem fahren manche Boote dahin. Als würden sie warten, dass jemand läutet.",
+   "en": "Ever since, some boats go out there. As if they're waiting for someone to ring it."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wetterlage: Südschilf, dauerhaft Nebel, Stimmung flüsternd. Frag Oma Fenna, wenn du mehr willst. Oder geh hin. Aber leise.",
+   "en": "Conditions: South Reeds, persistent fog, mood whispery. Ask Granny Fenna if you want more. Or go yourself. But quietly."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Gute Arbeit, übrigens. Das Ruderboot gehört dir. Bei Ostwind schöpfen.",
+   "en": "Good work, by the way. The rowing boat's yours. Bail in an east wind."
+  }
+ ]
+}

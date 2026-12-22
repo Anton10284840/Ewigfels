@@ -3,139 +3,139 @@
  "teachers": [
   {
    "id": "edda",
-   "name": "Magistra Edda Vornholt",
-   "role": "Lehrerin Klangkunde und Kael",
-   "place": "Nocturna, Klangkunde-Saal",
+   "name": {"de": "Magistra Edda Vornholt", "en": "Magistra Edda Vornholt"},
+   "role": {"de": "Lehrerin Klangkunde und Kael", "en": "Teacher of Runelore and Kael"},
+   "place": {"de": "Nocturna, Klangkunde-Saal", "en": "Nocturna, Runelore Hall"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Klangkunde",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "brams",
-   "name": "Magister Haldor Brams",
-   "role": "Lehrer Schlagweisen, früher Glockengießer, spricht immer etwas zu laut",
-   "place": "Nocturna, Schlaghof",
+   "name": {"de": "Magister Haldor Brams", "en": "Magister Haldor Brams"},
+   "role": {"de": "Lehrer Schlagweisen, früher Glockengießer, spricht immer etwas zu laut", "en": "Teacher of Battle Sigils, former bell-founder, always talks a little too loudly"},
+   "place": {"de": "Nocturna, Schlaghof", "en": "Nocturna, Strike Yard"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Schlagweisen",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "grell",
-   "name": "Meister Tobiah Grell",
-   "role": "Lehrer Schutzweisen und Duellkunde",
-   "place": "Nocturna, Duellsaal",
+   "name": {"de": "Meister Tobiah Grell", "en": "Master Tobiah Grell"},
+   "role": {"de": "Lehrer Schutzweisen und Duellkunde", "en": "Teacher of Ward Sigils and Duelling"},
+   "place": {"de": "Nocturna, Duellsaal", "en": "Nocturna, Duelling Hall"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Schutzweisen, Duellkunde",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "kesselmayr",
-   "name": "Dozentin Brunhilde „Bruni“ Kesselmayr",
-   "role": "Lehrerin Elementarkunde und Tränke in Akt 1, lacht über jeden explodierten Kessel, geht nach Akt 1 in den Ruhestand (darum kommt Corvin)",
-   "place": "Nocturna, Kesselkeller",
+   "name": {"de": "Dozentin Brunhilde „Bruni“ Kesselmayr", "en": "Lecturer Brunhilde “Bruni” Kesselmayr"},
+   "role": {"de": "Lehrerin Elementarkunde und Tränke in Akt 1, lacht über jeden explodierten Kessel, geht nach Akt 1 in den Ruhestand (darum kommt Corvin)", "en": "Teacher of Elementals and Potions in Act 1, laughs at every exploding cauldron, retires after Act 1 (hence Corvin)"},
+   "place": {"de": "Nocturna, Kesselkeller", "en": "Nocturna, Cauldron Cellar"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Elementarkunde, Tränkekunde",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "corvin",
-   "name": "Magister Corvin Hale",
-   "role": "Lehrer Elementarkunde und Tränke ab Akt 2",
-   "place": "Nocturna, Kesselkeller",
+   "name": {"de": "Magister Corvin Hale", "en": "Magister Corvin Hale"},
+   "role": {"de": "Lehrer Elementarkunde und Tränke ab Akt 2", "en": "Teacher of Elementals and Potions from Act 2"},
+   "place": {"de": "Nocturna, Kesselkeller", "en": "Nocturna, Cauldron Cellar"},
    "region": "Ilsensee",
    "act": 2,
    "teaches": "Elementarkunde, Tränkekunde",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "ollendorf",
-   "name": "Magister Pim Ollendorf",
-   "role": "Lehrer Wandelkunde, winzig und rund, sein Hut verwandelt sich ständig von selbst, seine Tische sind lebendig",
-   "place": "Nocturna, Wandelstube",
+   "name": {"de": "Magister Pim Ollendorf", "en": "Magister Pim Ollendorf"},
+   "role": {"de": "Lehrer Wandelkunde, winzig und rund, sein Hut verwandelt sich ständig von selbst, seine Tische sind lebendig", "en": "Teacher of Changecraft, tiny and round, his hat keeps transforming on its own, his desks are alive"},
+   "place": {"de": "Nocturna, Wandelstube", "en": "Nocturna, Transformation Room"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Wandelkunde",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "saphira",
-   "name": "Dozentin Saphira Lindqvist",
-   "role": "Lehrerin Kreaturenkunde",
-   "place": "Nocturna, Gehege am See",
+   "name": {"de": "Dozentin Saphira Lindqvist", "en": "Lecturer Saphira Lindqvist"},
+   "role": {"de": "Lehrerin Kreaturenkunde", "en": "Teacher of Creature Studies"},
+   "place": {"de": "Nocturna, Gehege am See", "en": "Nocturna, Lakeside Enclosure"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Kreaturenkunde",
-   "condition": "Unterricht besuchen"
+   "condition": {"de": "Unterricht besuchen", "en": "Attend class"}
   },
   {
    "id": "morgenroth",
-   "name": "Magistra Ilka Morgenroth",
-   "role": "Lehrerin Sternkunde, fast blind, „hört“ die Sterne, schläft tagsüber im Observatorium",
-   "place": "Nocturna, Observatorium",
+   "name": {"de": "Magistra Ilka Morgenroth", "en": "Magistra Ilka Morgenroth"},
+   "role": {"de": "Lehrerin Sternkunde, fast blind, „hört“ die Sterne, schläft tagsüber im Observatorium", "en": "Teacher of Astronomy, nearly blind, “hears” the stars, sleeps in the observatory by day"},
+   "place": {"de": "Nocturna, Observatorium", "en": "Nocturna, Observatory"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Sternkunde",
-   "condition": "Unterricht besuchen (nur nachts)"
+   "condition": {"de": "Unterricht besuchen (nur nachts)", "en": "Attend class (night only)"}
   },
   {
    "id": "varga",
-   "name": "Rektorin Ysolde Varga",
-   "role": "Leitung der Akademie",
-   "place": "Nocturna, Rektorat",
+   "name": {"de": "Rektorin Ysolde Varga", "en": "Rector Ysolde Varga"},
+   "role": {"de": "Leitung der Akademie", "en": "Head of the Academy"},
+   "place": {"de": "Nocturna, Rektorat", "en": "Nocturna, Rector's Office"},
    "region": "Ilsensee",
    "act": 4,
    "teaches": "Sonderunterricht",
-   "condition": "Ruf „geschätzt“ bei der Akademie"
+   "condition": {"de": "Ruf „geschätzt“ bei der Akademie", "en": "Reputation “Valued” with the Academy"}
   },
   {
    "id": "gundel",
-   "name": "Mutter Gundel Mehlstaub",
-   "role": "Köchin der Großen Halle, dirigiert den Küchenchor mit einem Holzlöffel",
-   "place": "Nocturna, Küche",
+   "name": {"de": "Mutter Gundel Mehlstaub", "en": "Mother Gundel Mehlstaub"},
+   "role": {"de": "Köchin der Großen Halle, dirigiert den Küchenchor mit einem Holzlöffel", "en": "Cook of the Great Hall, conducts the kitchen choir with a wooden spoon"},
+   "place": {"de": "Nocturna, Küche", "en": "Nocturna, Kitchen"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Küchenweisen",
-   "condition": "beim Küchendienst (Nachsitzen) helfen"
+   "condition": {"de": "beim Küchendienst (Nachsitzen) helfen", "en": "Help with kitchen duty (detention)"}
   },
   {
    "id": "staub",
-   "name": "Herr Fennimore Staub",
-   "role": "Bibliothekar im „Gehör“, spricht nur im Flüsterton, kennt jedes Buch am Klang",
-   "place": "Nocturna, Bibliothek",
+   "name": {"de": "Herr Fennimore Staub", "en": "Mr Fennimore Staub"},
+   "role": {"de": "Bibliothekar im „Gehör“, spricht nur im Flüsterton, kennt jedes Buch am Klang", "en": "Librarian of the “Hush”, speaks only in whispers, knows every book by its glow"},
+   "place": {"de": "Nocturna, Bibliothek", "en": "Nocturna, Library"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Leseweisen",
-   "condition": "3 verlorene Bücher zurückbringen"
+   "condition": {"de": "3 verlorene Bücher zurückbringen", "en": "Return 3 lost books"}
   },
   {
    "id": "kessel_klaus",
-   "name": "Kessel Klaus",
-   "role": "sprechender Teekessel in jedem Turm-Gemeinschaftsraum (vier Brüder, je mit eigenem Dialekt), pfeift, wenn er beleidigt ist",
-   "place": "Nocturna, Turmräume",
+   "name": {"de": "Kessel Klaus", "en": "Kettle Klaus"},
+   "role": {"de": "sprechender Teekessel in jedem Turm-Gemeinschaftsraum (vier Brüder, je mit eigenem Dialekt), pfeift, wenn er beleidigt ist", "en": "Talking teakettle in every tower common room (four brothers, each with his own dialect), whistles when offended"},
+   "place": {"de": "Nocturna, Turmräume", "en": "Nocturna, Tower Rooms"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Turmweisen",
-   "condition": "ihm jeden Abend Tee machen lassen (Beziehung)"
+   "condition": {"de": "ihm jeden Abend Tee machen lassen (Beziehung)", "en": "Let him make you tea every evening (relationship)"}
   },
   {
    "id": "ottilie",
-   "name": "Ottilie, die wandelnde Laterne",
-   "role": "grantige lebendige Laterne auf Messingbeinchen, bewacht nachts die Gänge und singt die Sperrstunde",
-   "place": "Nocturna, Gänge bei Nacht",
+   "name": {"de": "Ottilie, die wandelnde Laterne", "en": "Ottilie, the Walking Lantern"},
+   "role": {"de": "grantige lebendige Laterne auf Messingbeinchen, bewacht nachts die Gänge und singt die Sperrstunde", "en": "Grumpy living lantern on little brass legs, guards the corridors at night and sings out the curfew"},
+   "place": {"de": "Nocturna, Gänge bei Nacht", "en": "Nocturna, Corridors at Night"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Lichtweisen",
-   "condition": "3-mal von ihr erwischt werden und ihr danach Lampenöl schenken"
+   "condition": {"de": "3-mal von ihr erwischt werden und ihr danach Lampenöl schenken", "en": "Get caught by her 3 times, then give her lamp oil"}
   },
   {
    "id": "rosa",
-   "name": "Gärtnerin Rosa Dornbusch",
-   "role": "pflegt die Gewächshäuser, redet mit Pflanzen, die antworten",
-   "place": "Nocturna, Gewächshäuser",
+   "name": {"de": "Gärtnerin Rosa Dornbusch", "en": "Gardener Rosa Dornbusch"},
+   "role": {"de": "pflegt die Gewächshäuser, redet mit Pflanzen, die antworten", "en": "Tends the greenhouses, talks to plants that answer back"},
+   "place": {"de": "Nocturna, Gewächshäuser", "en": "Nocturna, Greenhouses"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Gartenweisen",
@@ -143,8 +143,8 @@
   },
   {
    "id": "lio",
-   "name": "Lio Vandermeer",
-   "role": "bester Freund, Streichkönig, spielt Mundharmonika",
+   "name": {"de": "Lio Vandermeer", "en": "Lio Vandermeer"},
+   "role": {"de": "bester Freund, Streichkönig, spielt Mundharmonika", "en": "Best friend, prank king, plays the harmonica"},
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
@@ -153,48 +153,48 @@
   },
   {
    "id": "aurelia",
-   "name": "Aurelia von Stauffen",
-   "role": "Rivalin, beste Duellantin",
+   "name": {"de": "Aurelia von Stauffen", "en": "Aurelia von Stauffen"},
+   "role": {"de": "Rivalin, beste Duellantin", "en": "Rival, best duellist"},
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Stilweisen, Duellkniffe",
-   "condition": "ihr Duell beim Ilsenlicht (M106) gewinnen oder fair verlieren"
+   "condition": {"de": "ihr Duell beim Ilsenlicht (M106) gewinnen oder fair verlieren", "en": "Win or lose fairly in her duel at Ilsenlight (M106)"}
   },
   {
    "id": "ruven",
-   "name": "Ruven Falk",
-   "role": "Schüler im 4. Jahr, Anführer des geheimen Streich-Clubs „Die Schiefen Töne“",
-   "place": "Nocturna, geheimes Clubzimmer hinter der Notentreppe",
+   "name": {"de": "Ruven Falk", "en": "Ruven Falk"},
+   "role": {"de": "Schüler im 4. Jahr, Anführer des geheimen Streich-Clubs „Die Schiefen Töne“", "en": "Fourth-year student, leader of the secret prank club “The Crooked Runes”"},
+   "place": {"de": "Nocturna, geheimes Clubzimmer hinter der Notentreppe", "en": "Nocturna, secret club room behind the Rune Stairs"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Streichweisen",
-   "condition": "Aufnahmeprüfung des Clubs (S106)"
+   "condition": {"de": "Aufnahmeprüfung des Clubs (S106)", "en": "Pass the club's entrance trial (S106)"}
   },
   {
    "id": "panki",
-   "name": "Pankraz „Panki“ Holler",
-   "role": "Mitschüler (Aschenhain), Erfinder, will eine fliegende Badewanne bauen",
+   "name": {"de": "Pankraz „Panki“ Holler", "en": "Pankraz “Panki” Holler"},
+   "role": {"de": "Mitschüler (Aschenhain), Erfinder, will eine fliegende Badewanne bauen", "en": "Classmate (Ashgrove), inventor, wants to build a flying bathtub"},
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Bastelweisen",
-   "condition": "bei seinen Erfindungen helfen"
+   "condition": {"de": "bei seinen Erfindungen helfen", "en": "Help with his inventions"}
   },
   {
    "id": "mirela",
-   "name": "Mirela Sandor",
-   "role": "Mitschülerin (Silberquell), sammelt Nachklänge (Echo-Abdrücke früherer Schüler), etwas unheimlich, sehr lieb",
+   "name": {"de": "Mirela Sandor", "en": "Mirela Sandor"},
+   "role": {"de": "Mitschülerin (Silberquell), sammelt Nachklänge (Echo-Abdrücke früherer Schüler), etwas unheimlich, sehr lieb", "en": "Classmate (Silverspring), collects Afterglows (light imprints of former students), a bit creepy, very sweet"},
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Echoweisen",
-   "condition": "ihr Nachklänge zeigen"
+   "condition": {"de": "ihr Nachklänge zeigen", "en": "Show her Afterglows"}
   },
   {
    "id": "tilda",
-   "name": "Tilda Morn",
-   "role": "Mitschülerin (Moosgrund), trägt einen Frosch namens Herr Quaak, der angeblich ein verzauberter Prinz ist",
+   "name": {"de": "Tilda Morn", "en": "Tilda Morn"},
+   "role": {"de": "Mitschülerin (Moosgrund), trägt einen Frosch namens Herr Quaak, der angeblich ein verzauberter Prinz ist", "en": "Classmate (Mossdeep), carries a frog called Mr Croak who is supposedly an enchanted prince"},
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
@@ -203,208 +203,208 @@
   },
   {
    "id": "wenke",
-   "name": "Kapitänin Wenke Haff",
-   "role": "Fischerin in Uferlicht, baut die Laternenboote",
+   "name": {"de": "Kapitänin Wenke Haff", "en": "Captain Wenke Haff"},
+   "role": {"de": "Fischerin in Uferlicht, baut die Laternenboote", "en": "Fisherwoman in Shorelight, builds the lantern boats"},
    "place": "Uferlicht",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Wasserweisen, Reiseweisen",
-   "condition": "beim Laternenboot-Bau helfen"
+   "condition": {"de": "beim Laternenboot-Bau helfen", "en": "Help build the lantern boats"}
   },
   {
    "id": "ole",
-   "name": "Ole Butterfass",
-   "role": "Pfannkuchenbäcker in Uferlicht, wirft Pfannkuchen bis aufs Dach",
+   "name": {"de": "Ole Butterfass", "en": "Ole Butterfass"},
+   "role": {"de": "Pfannkuchenbäcker in Uferlicht, wirft Pfannkuchen bis aufs Dach", "en": "Pancake baker in Shorelight, flips pancakes up onto the roof"},
    "place": "Uferlicht",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Backweisen",
-   "condition": "Pfannkuchenfest gewinnen"
+   "condition": {"de": "Pfannkuchenfest gewinnen", "en": "Win the Pancake Festival"}
   },
   {
    "id": "agnes",
-   "name": "Flüsterfrau Agnes",
-   "role": "Älteste von Stillwasser, spricht nach der Befreiung wieder laut",
-   "place": "Stillwasser (nach Befreiung)",
+   "name": {"de": "Flüsterfrau Agnes", "en": "Whisperwoman Agnes"},
+   "role": {"de": "Älteste von Stillwasser, spricht nach der Befreiung wieder laut", "en": "Elder of Stillwater, speaks aloud again after the liberation"},
+   "place": {"de": "Stillwasser (nach Befreiung)", "en": "Stillwater (after liberation)"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Flüsterweisen",
-   "condition": "Stillwasser befreien"
+   "condition": {"de": "Stillwasser befreien", "en": "Liberate Stillwater"}
   },
   {
    "id": "morchel",
-   "name": "Großmutter Morchel",
-   "role": "Älteste von Pilzhausen, wohnt im größten Pilz",
+   "name": {"de": "Großmutter Morchel", "en": "Granny Morchel"},
+   "role": {"de": "Älteste von Pilzhausen, wohnt im größten Pilz", "en": "Elder of Shroomstead, lives in the biggest mushroom"},
    "place": "Pilzhausen",
    "region": "Raunwald",
    "act": 1,
    "teaches": "Pilz- und Waldweisen",
-   "condition": "5 Glimmermotten für den Mottenreigen anlocken"
+   "condition": {"de": "5 Glimmermotten für den Mottenreigen anlocken", "en": "Lure 5 glimmer moths for the Moth Dance"}
   },
   {
    "id": "spiegelhexe",
-   "name": "Die Spiegelhexe Wilma",
-   "role": "freundliche Hexe im Raunwald, will Kräuter statt Geld",
-   "place": "Raunwald, Spiegelhütte",
+   "name": {"de": "Die Spiegelhexe Wilma", "en": "Wilma the Mirror Witch"},
+   "role": {"de": "freundliche Hexe im Raunwald, will Kräuter statt Geld", "en": "Friendly witch in Whisperwood, wants herbs instead of money"},
+   "place": {"de": "Raunwald, Spiegelhütte", "en": "Whisperwood, Mirror Hut"},
    "region": "Raunwald",
    "act": 1,
    "teaches": "Stilweisen",
-   "condition": "Kräuter bringen"
+   "condition": {"de": "Kräuter bringen", "en": "Bring herbs"}
   },
   {
    "id": "puppenmacher",
-   "name": "Puppenmacher Edwin Faden",
-   "role": "einziger Mensch in Krähenhain, der kein Diener der Missklinger war",
-   "place": "Krähenhain (nach Befreiung)",
+   "name": {"de": "Puppenmacher Edwin Faden", "en": "Puppet-maker Edwin Faden"},
+   "role": {"de": "einziger Mensch in Krähenhain, der kein Diener der Missklinger war", "en": "The only person in Crowgrove who never served the Dimmers"},
+   "place": {"de": "Krähenhain (nach Befreiung)", "en": "Crowgrove (after liberation)"},
    "region": "Raunwald",
    "act": 1,
    "teaches": "Puppenweisen",
-   "condition": "Krähenhain befreien"
+   "condition": {"de": "Krähenhain befreien", "en": "Liberate Crowgrove"}
   },
   {
    "id": "ambros",
-   "name": "Ambros Kettler",
-   "role": "Ringschmied in Kesselbrunn",
-   "place": "Kesselbrunn, Werkstatt",
+   "name": {"de": "Ambros Kettler", "en": "Ambros Kettler"},
+   "role": {"de": "Ringschmied in Kesselbrunn", "en": "Ringsmith in Kettlewell"},
+   "place": {"de": "Kesselbrunn, Werkstatt", "en": "Kettlewell, Workshop"},
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Ringweisen",
-   "condition": "erste Stimmringe stimmen lassen (M104)"
+   "condition": {"de": "erste Stimmringe stimmen lassen (M104)", "en": "Have your first Rune Rings attuned (M104)"}
   },
   {
    "id": "hedda",
-   "name": "Bäckerin Hedda Krume",
-   "role": "Kesselbrunner Bäckerin, singt beim Kneten",
-   "place": "Kesselbrunn, Markt",
+   "name": {"de": "Bäckerin Hedda Krume", "en": "Baker Hedda Krume"},
+   "role": {"de": "Kesselbrunner Bäckerin, singt beim Kneten", "en": "Kettlewell baker, sings while kneading"},
+   "place": {"de": "Kesselbrunn, Markt", "en": "Kettlewell, Market"},
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Backweisen",
-   "condition": "Brötchen ausliefern"
+   "condition": {"de": "Brötchen ausliefern", "en": "Deliver bread rolls"}
   },
   {
    "id": "jupp",
-   "name": "Jupp Quetschkommode",
-   "role": "Straßenmusikant mit Akkordeon auf dem Kesselbrunner Markt",
-   "place": "Kesselbrunn, Brunnenplatz",
+   "name": {"de": "Jupp Quetschkommode", "en": "Jupp Squeezebox"},
+   "role": {"de": "Straßenmusikant mit Akkordeon auf dem Kesselbrunner Markt", "en": "Street musician with an accordion at the Kettlewell market"},
+   "place": {"de": "Kesselbrunn, Brunnenplatz", "en": "Kettlewell, Fountain Square"},
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Musikweisen",
-   "condition": "ihm eine Melodie nachspielen"
+   "condition": {"de": "ihm eine Melodie nachspielen", "en": "Play a tune back to him"}
   },
   {
    "id": "barbier",
-   "name": "Fritzi Locke",
-   "role": "Barbier und Haarstube in Kesselbrunn",
+   "name": {"de": "Fritzi Locke", "en": "Fritzi Locke"},
+   "role": {"de": "Barbier und Haarstube in Kesselbrunn", "en": "Barber and hair parlour in Kettlewell"},
    "place": "Kesselbrunn",
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Stilweisen",
-   "condition": "Kundschaft (einmal Frisur kaufen)"
+   "condition": {"de": "Kundschaft (einmal Frisur kaufen)", "en": "Customer (buy a hairstyle once)"}
   },
   {
    "id": "schneiderin",
-   "name": "Agathe Saum",
-   "role": "Schneiderin in Kesselbrunn",
+   "name": {"de": "Agathe Saum", "en": "Agathe Saum"},
+   "role": {"de": "Schneiderin in Kesselbrunn", "en": "Tailor in Kettlewell"},
    "place": "Kesselbrunn",
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Stilweisen",
-   "condition": "Kundschaft (ein Kleidungsstück kaufen)"
+   "condition": {"de": "Kundschaft (ein Kleidungsstück kaufen)", "en": "Customer (buy one piece of clothing)"}
   },
   {
    "id": "badewirtin",
-   "name": "Badewirtin Frieda Dampf",
-   "role": "betreibt die heißen Quellen",
-   "place": "Kesselbrunn, Quellbad",
+   "name": {"de": "Badewirtin Frieda Dampf", "en": "Bathkeeper Frieda Dampf"},
+   "role": {"de": "betreibt die heißen Quellen", "en": "Runs the hot springs"},
+   "place": {"de": "Kesselbrunn, Quellbad", "en": "Kettlewell, Spring Bath"},
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Quellweisen",
-   "condition": "Quellbad besuchen"
+   "condition": {"de": "Quellbad besuchen", "en": "Visit the spring bath"}
   },
   {
    "id": "steiger_ruß",
-   "name": "Steiger Konrad",
-   "role": "letzter Bergmann von Russgrube",
-   "place": "Russgrube (nach Befreiung)",
+   "name": {"de": "Steiger Konrad", "en": "Pit Foreman Konrad"},
+   "role": {"de": "letzter Bergmann von Russgrube", "en": "Last miner of Soot Pit"},
+   "place": {"de": "Russgrube (nach Befreiung)", "en": "Soot Pit (after liberation)"},
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Bergweisen",
-   "condition": "Russgrube befreien"
+   "condition": {"de": "Russgrube befreien", "en": "Liberate Soot Pit"}
   },
   {
    "id": "mirli",
-   "name": "Fahrende Händlerin Mirli",
-   "role": "zieht mit einem Wagen voller Glöckchen durch ganz Velmark",
-   "place": "wechselnd (jede Region)",
+   "name": {"de": "Fahrende Händlerin Mirli", "en": "Travelling Trader Mirli"},
+   "role": {"de": "zieht mit einem Wagen voller Glöckchen durch ganz Velmark", "en": "Travels all over Velmark with a cart full of little bells"},
+   "place": {"de": "wechselnd (jede Region)", "en": "Changing (every region)"},
    "region": "Velmark",
    "act": 1,
    "teaches": "Reiseweisen",
-   "condition": "bei ihr einkaufen"
+   "condition": {"de": "bei ihr einkaufen", "en": "Shop with her"}
   },
   {
    "id": "quendel",
-   "name": "Mutter Quendel",
-   "role": "Älteste der Hüter der Adern",
+   "name": {"de": "Mutter Quendel", "en": "Mother Quendel"},
+   "role": {"de": "Älteste der Hüter der Adern", "en": "Eldest of the Keepers of the Veins"},
    "place": "Stelzenheim",
    "region": "Graumoor",
    "act": 2,
    "teaches": "Hüterweisen",
-   "condition": "Ruf „geschätzt“ bei den Hütern"
+   "condition": {"de": "Ruf „geschätzt“ bei den Hütern", "en": "Reputation “Valued” with the Keepers"}
   },
   {
    "id": "unkenrufer",
-   "name": "Bertram Unkenrufer",
-   "role": "Dirigent des Frösche-Chors in Stelzenheim",
+   "name": {"de": "Bertram Unkenrufer", "en": "Bertram Toadcaller"},
+   "role": {"de": "Dirigent des Frösche-Chors in Stelzenheim", "en": "Conductor of the frog choir in Stiltstead"},
    "place": "Stelzenheim",
    "region": "Graumoor",
    "act": 2,
    "teaches": "Sumpfweisen",
-   "condition": "Frösche-Chor-Fest dirigieren"
+   "condition": {"de": "Frösche-Chor-Fest dirigieren", "en": "Conduct the Frog Choir Festival"}
   },
   {
    "id": "rieke",
-   "name": "Schilfjägerin Rieke",
-   "role": "Jägerin im Graumoor, trifft eine Libelle auf 50 m",
+   "name": {"de": "Schilfjägerin Rieke", "en": "Reed Hunter Rieke"},
+   "role": {"de": "Jägerin im Graumoor, trifft eine Libelle auf 50 m", "en": "Hunter in Greymoor, can hit a dragonfly at 50 m"},
    "place": "Graumoor",
    "region": "Graumoor",
    "act": 2,
    "teaches": "Jagdweisen",
-   "condition": "Moorlicht-Unke jagen"
+   "condition": {"de": "Moorlicht-Unke jagen", "en": "Hunt the bog-light toad"}
   },
   {
    "id": "mina",
-   "name": "Mina Funkel",
-   "role": "Kristallschleiferin in Funkelgrund",
+   "name": {"de": "Mina Funkel", "en": "Mina Funkel"},
+   "role": {"de": "Kristallschleiferin in Funkelgrund", "en": "Crystal cutter in Sparkledeep"},
    "place": "Funkelgrund",
    "region": "Glastiefen",
    "act": 2,
    "teaches": "Kristallweisen",
-   "condition": "Kristall schleifen (Minispiel)"
+   "condition": {"de": "Kristall schleifen (Minispiel)", "en": "Cut a crystal (minigame)"}
   },
   {
    "id": "anselm",
-   "name": "Bergmann Anselm",
-   "role": "blinzelt nach der Befreiung wieder",
-   "place": "Hohlstollen (nach Befreiung)",
+   "name": {"de": "Bergmann Anselm", "en": "Miner Anselm"},
+   "role": {"de": "blinzelt nach der Befreiung wieder", "en": "Blinks again after the liberation"},
+   "place": {"de": "Hohlstollen (nach Befreiung)", "en": "Hollow Tunnel (after liberation)"},
    "region": "Glastiefen",
    "act": 2,
    "teaches": "Höhlenweisen",
-   "condition": "Hohlstollen befreien"
+   "condition": {"de": "Hohlstollen befreien", "en": "Liberate Hollow Tunnel"}
   },
   {
    "id": "lotte",
-   "name": "Lotte Tau",
-   "role": "Shanty-Sängerin am Möwenkai",
+   "name": {"de": "Lotte Tau", "en": "Lotte Tau"},
+   "role": {"de": "Shanty-Sängerin am Möwenkai", "en": "Shanty singer at Gull Quay"},
    "place": "Möwenkai",
    "region": "Tiedmar",
    "act": 3,
    "teaches": "Seeweisen, Musikweisen",
-   "condition": "Shanty-Abend mitsingen"
+   "condition": {"de": "Shanty-Abend mitsingen", "en": "Join in a shanty night"}
   },
   {
    "id": "nell",
-   "name": "Nell Tiedemann",
-   "role": "Ermittlerin in Tiedmar",
+   "name": {"de": "Nell Tiedemann", "en": "Nell Tiedemann"},
+   "role": {"de": "Ermittlerin in Tiedmar", "en": "Investigator in Tiedmar"},
    "place": "Tiedmar",
    "region": "Tiedmar",
    "act": 3,
@@ -413,29 +413,29 @@
   },
   {
    "id": "smilla",
-   "name": "Glockentaucherin Smilla",
-   "role": "holt ertrunkene Glocken aus dem Meer",
-   "place": "Ebbgrund (nach Befreiung)",
+   "name": {"de": "Glockentaucherin Smilla", "en": "Bell Diver Smilla"},
+   "role": {"de": "holt ertrunkene Glocken aus dem Meer", "en": "Recovers drowned bells from the sea"},
+   "place": {"de": "Ebbgrund (nach Befreiung)", "en": "Ebbhollow (after liberation)"},
    "region": "Tiedmar",
    "act": 3,
    "teaches": "Tauchweisen",
-   "condition": "Ebbgrund befreien"
+   "condition": {"de": "Ebbgrund befreien", "en": "Liberate Ebbhollow"}
   },
   {
    "id": "jorin",
-   "name": "Hirte Jorin",
-   "role": "Hirte und Schlittenbauer in Firnhütten",
+   "name": {"de": "Hirte Jorin", "en": "Shepherd Jorin"},
+   "role": {"de": "Hirte und Schlittenbauer in Firnhütten", "en": "Shepherd and sled builder in Rimehuts"},
    "place": "Firnhütten",
    "region": "Weiße Zinnen",
    "act": 3,
    "teaches": "Bergweisen",
-   "condition": "Schlittenrennen fahren"
+   "condition": {"de": "Schlittenrennen fahren", "en": "Race in the sled race"}
   },
   {
    "id": "bruder_stumm",
-   "name": "Bruder Stumm",
-   "role": "Abt der Schweigemönche",
-   "place": "Kloster der Schweigemönche",
+   "name": {"de": "Bruder Stumm", "en": "Brother Mute"},
+   "role": {"de": "Abt der Schweigemönche", "en": "Abbot of the Silent Monks"},
+   "place": {"de": "Kloster der Schweigemönche", "en": "Monastery of the Silent Monks"},
    "region": "Weiße Zinnen",
    "act": 3,
    "teaches": "Stilleweisen",
@@ -443,69 +443,69 @@
   },
   {
    "id": "eismalerin",
-   "name": "Eismalerin Ylva",
-   "role": "taute als Erste in Frostwacht auf",
-   "place": "Frostwacht (nach Befreiung)",
+   "name": {"de": "Eismalerin Ylva", "en": "Ice Painter Ylva"},
+   "role": {"de": "taute als Erste in Frostwacht auf", "en": "The first to thaw in Frostwatch"},
+   "place": {"de": "Frostwacht (nach Befreiung)", "en": "Frostwatch (after liberation)"},
    "region": "Weiße Zinnen",
    "act": 3,
    "teaches": "Eisweisen",
-   "condition": "Frostwacht befreien"
+   "condition": {"de": "Frostwacht befreien", "en": "Liberate Frostwatch"}
   },
   {
    "id": "seraya",
    "name": "Seraya",
-   "role": "Feuertänzerin der Karawanen in der Oase Sela",
-   "place": "Oase Sela",
+   "role": {"de": "Feuertänzerin der Karawanen in der Oase Sela", "en": "Fire dancer of the caravans at Sela Oasis"},
+   "place": {"de": "Oase Sela", "en": "Sela Oasis"},
    "region": "Kaelschlucht",
    "act": 3,
    "teaches": "Tanzweisen",
-   "condition": "beim Tanz mithalten (Rhythmus-Minispiel)"
+   "condition": {"de": "beim Tanz mithalten (Rhythmus-Minispiel)", "en": "Keep up with the dance (rhythm minigame)"}
   },
   {
    "id": "sandleserin",
-   "name": "Sandleserin Oma Zirra",
-   "role": "liest die Zukunft im Sand, liegt meistens falsch",
-   "place": "Sandgrab (nach Befreiung)",
+   "name": {"de": "Sandleserin Oma Zirra", "en": "Sand Reader Granny Zirra"},
+   "role": {"de": "liest die Zukunft im Sand, liegt meistens falsch", "en": "Reads the future in the sand, is usually wrong"},
+   "place": {"de": "Sandgrab (nach Befreiung)", "en": "Sandgrave (after liberation)"},
    "region": "Kaelschlucht",
    "act": 3,
    "teaches": "Sandweisen",
-   "condition": "Sandgrab befreien"
+   "condition": {"de": "Sandgrab befreien", "en": "Liberate Sandgrave"}
   },
   {
    "id": "kiki",
-   "name": "Kiki Wolkenbruch",
-   "role": "Drachenfliegerin, 12 Jahre alt, schneller als alle Erwachsenen",
+   "name": {"de": "Kiki Wolkenbruch", "en": "Kiki Cloudburst"},
+   "role": {"de": "Drachenfliegerin, 12 Jahre alt, schneller als alle Erwachsenen", "en": "Kite flyer, 12 years old, faster than all the grown-ups"},
    "place": "Windnest",
    "region": "Treibende Inseln",
    "act": 4,
    "teaches": "Windweisen",
-   "condition": "Drachenrennen gewinnen"
+   "condition": {"de": "Drachenrennen gewinnen", "en": "Win the kite race"}
   },
   {
    "id": "purzel",
-   "name": "Professor Purzel",
-   "role": "Sonderling auf Leerfall, lebt kopfüber",
+   "name": {"de": "Professor Purzel", "en": "Professor Tumble"},
+   "role": {"de": "Sonderling auf Leerfall, lebt kopfüber", "en": "Oddball on Upfall, lives upside down"},
    "place": "Leerfall",
    "region": "Treibende Inseln",
    "act": 4,
    "teaches": "Schwereweisen",
-   "condition": "ihm seine Tasse zurückbringen (fällt nach oben)"
+   "condition": {"de": "ihm seine Tasse zurückbringen (fällt nach oben)", "en": "Bring back his cup (it falls upwards)"}
   },
   {
    "id": "zappo",
-   "name": "Gaukler Zappo",
-   "role": "Straßenkünstler in der Gauklergasse",
-   "place": "Aurenburg, Gauklergasse",
+   "name": {"de": "Gaukler Zappo", "en": "Juggler Zappo"},
+   "role": {"de": "Straßenkünstler in der Gauklergasse", "en": "Street performer in Jugglers' Lane"},
+   "place": {"de": "Aurenburg, Gauklergasse", "en": "Aurenburg, Jugglers' Lane"},
    "region": "Aurenburg",
    "act": 4,
    "teaches": "Gauklerweisen",
-   "condition": "eine Vorstellung mitspielen"
+   "condition": {"de": "eine Vorstellung mitspielen", "en": "Take part in a performance"}
   },
   {
    "id": "fink",
    "name": "Fink",
-   "role": "Anführer der Grauen Finken",
-   "place": "Aurenburg, Senke",
+   "role": {"de": "Anführer der Grauen Finken", "en": "Leader of the Grey Finches"},
+   "place": {"de": "Aurenburg, Senke", "en": "Aurenburg, the Hollow"},
    "region": "Aurenburg",
    "act": 4,
    "teaches": "Widerstandsweisen",
@@ -514,8 +514,8 @@
   {
    "id": "nym",
    "name": "Nym",
-   "role": "Stimme aus dem Nachhall",
-   "place": "Träume, Nachhall",
+   "role": {"de": "Stimme aus dem Nachhall", "en": "Voice from the Afterimage"},
+   "place": {"de": "Träume, Nachhall", "en": "Dreams, the Afterimage"},
    "region": "Nachhall",
    "act": 1,
    "teaches": "Urweisen",
@@ -524,27 +524,27 @@
   {
    "id": "schrein",
    "name": "Rätselschreine",
-   "role": "Kael-Schreine überall in Velmark",
+   "role": {"de": "Kael-Schreine überall in Velmark", "en": "Kael shrines all over Velmark"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
    "teaches": "Kael-Fragmente",
-   "condition": "Schrein lösen"
+   "condition": {"de": "Schrein lösen", "en": "Solve a shrine"}
   },
   {
    "id": "echos",
    "name": "Kael-Echos",
-   "role": "Echos der verlorenen Kael",
-   "place": "Nachhall, dünne Orte",
+   "role": {"de": "Echos der verlorenen Kael", "en": "Echoes of the lost Kael"},
+   "place": {"de": "Nachhall, dünne Orte", "en": "The Afterimage, thin places"},
    "region": "Nachhall",
    "act": 2,
    "teaches": "Kael-Fragmente",
-   "condition": "Prüfung eines Echos bestehen"
+   "condition": {"de": "Prüfung eines Echos bestehen", "en": "Pass an Echo's trial"}
   },
   {
    "id": "bibliothek",
    "name": "Liedblätter",
-   "role": "versteckte Notenblätter, Bücher, Zettel (Bibliothek, Stumme Kammer, Welt)",
+   "role": {"de": "versteckte Notenblätter, Bücher, Zettel (Bibliothek, Stumme Kammer, Welt)", "en": "Hidden rune sheets, books, notes (Library, Mute Chamber, world)"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
@@ -554,17 +554,17 @@
   {
    "id": "kreatur",
    "name": "Kreaturen",
-   "role": "Tiere, die dir ihr Lied vorsingen, wenn sie dir vertrauen",
+   "role": {"de": "Tiere, die dir ihr Lied vorsingen, wenn sie dir vertrauen", "en": "Animals that show you their light-sign once they trust you"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
    "teaches": "Tierlieder",
-   "condition": "Tier beruhigen, füttern oder retten"
+   "condition": {"de": "Tier beruhigen, füttern oder retten", "en": "Calm, feed or rescue an animal"}
   },
   {
    "id": "probieren",
-   "name": "Selbst entdecken",
-   "role": "frei Grundton und Wirkart kombinieren (Probier-Modus)",
+   "name": {"de": "Selbst entdecken", "en": "Discover Yourself"},
+   "role": {"de": "frei Grundton und Wirkart kombinieren (Probier-Modus)", "en": "Freely combine Prime Rune and effect type (experiment mode)"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
@@ -573,43 +573,43 @@
   },
   {
    "id": "ilsenlicht",
-   "name": "Ilsenlicht (Herbstfest)",
+   "name": {"de": "Ilsenlicht (Herbstfest)", "en": "Ilsenlight (Autumn Festival)"},
    "role": "Fest",
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Festweisen",
-   "condition": "am Fest teilnehmen: Laternenfest auf dem Ilsensee, M106"
+   "condition": {"de": "am Fest teilnehmen: Laternenfest auf dem Ilsensee, M106", "en": "Join the festival: lantern festival on Lake Ilsen, M106"}
   },
   {
    "id": "firnnacht",
-   "name": "Firnnacht (Winterfest)",
+   "name": {"de": "Firnnacht (Winterfest)", "en": "Rimenight (Winter Festival)"},
    "role": "Fest",
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Festweisen",
-   "condition": "am Fest teilnehmen: erster Frost: Schneeballschlacht und Eisfiguren im Innenhof"
+   "condition": {"de": "am Fest teilnehmen: erster Frost: Schneeballschlacht und Eisfiguren im Innenhof", "en": "Join the festival: first frost: snowball fight and ice sculptures in the courtyard"}
   },
   {
    "id": "wachsfest",
-   "name": "Wachsfest (Frühlingsfest)",
+   "name": {"de": "Wachsfest (Frühlingsfest)", "en": "Growth Festival (Spring Festival)"},
    "role": "Fest",
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Festweisen",
-   "condition": "am Fest teilnehmen: Blütenfest in den Gewächshäusern und am Seeufer"
+   "condition": {"de": "am Fest teilnehmen: Blütenfest in den Gewächshäusern und am Seeufer", "en": "Join the festival: blossom festival in the greenhouses and on the lakeshore"}
   },
   {
    "id": "doppelnacht",
-   "name": "Doppelnacht (Jahresende)",
+   "name": {"de": "Doppelnacht (Jahresende)", "en": "Double Night (Year's End)"},
    "role": "Fest",
    "place": "Nocturna",
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Festweisen",
-   "condition": "am Fest teilnehmen: beide Monde voll, Jahresakkord der Türme, M110"
+   "condition": {"de": "am Fest teilnehmen: beide Monde voll, Jahresakkord der Türme, M110", "en": "Join the festival: both moons full, the towers' Year Weave, M110"}
   }
  ]
 }

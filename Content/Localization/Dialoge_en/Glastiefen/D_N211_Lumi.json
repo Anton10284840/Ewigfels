@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N211_Lumi.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lumi",
+   "en": "Lumi"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Kiko",
+   "en": "Kiko"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Psst! Nicht so laut. Sonst erschrickt er.",
+   "en": "Shh! Not so loud. You'll scare him."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Da unten ist niemand. Das ist ein Echo. Ein E-cho. Das hab ich ihr schon hundertmal gesagt.",
+   "en": "There's no one down there. It's an echo. An ec-ho. I've told her a hundred times."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ein Echo singt dasselbe zurück. Er singt aber was anderes! Andere Wörter. Komische Wörter.",
+   "en": "An echo sings the same thing back. But he sings something different! Different words. Funny words."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Sing mir vor, was er singt.",
+   "en": "Sing me what he sings."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "La, mi, la ... und dann sagt er „Kael-a, Kael-o“. Das kenn ich nicht. Das hab ich nicht erfunden.",
+   "en": "La, mi, la ... and then he says “Kael-a, Kael-o”. I don't know that. I didn't make it up."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "... Das hat sie wirklich nicht erfunden. Sie kann nicht mal „Kristall“ richtig schreiben.",
+   "en": "... She really didn't make that up. She can't even spell “crystal” properly."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Vielleicht hat Kiko recht.",
+   "en": "Maybe Kiko's right."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Du auch? Dann sing doch selber rein. Dann hörst du es.",
+   "en": "You too? Then sing in there yourself. Then you'll hear it."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Ich glaube dir.",
+   "en": "I believe you."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Echt? Du bist die erste große Person, die das sagt.",
+   "en": "Really? You're the first grown-up who's ever said that."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Sing mit mir. Erst ich, dann du, dann warten wir.",
+   "en": "Sing with me. Me first, then you, then we wait."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Und wenn er antwortet, bist du ganz still. Versprochen?",
+   "en": "And if he answers, you stay really quiet. Promise?"
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Versprochen.",
+   "en": "Promise."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Gut. Auf drei. Eins, zwei ...",
+   "en": "Good. On three. One, two ..."
+  }
+ ]
+}

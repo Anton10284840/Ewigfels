@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N306_Joost.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Joost Vandermeer",
+   "en": "Joost Vandermeer"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Setz dich, setz dich. Siehst du das Netz? Das ist das Familiennetz. Jeder Vandermeer hat einen Knoten drin. Seit zweihundert Jahren.",
+   "en": "Sit down, sit down. See the net? That's the family net. Every Vandermeer has a knot in it. For two hundred years."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Hier ist meiner. Da Marits. Da Lios, ganz krumm, den hat er mit vier geknotet.",
+   "en": "Here's mine. There's Marit's. There's Lio's, all crooked, he tied it when he was four."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Der ist nicht krumm. Der ist künstlerisch.",
+   "en": "It's not crooked. It's artistic."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Und hier ... hier wäre Maras. Sie hat ihn nie geknotet. Sie wollte immer, wenn sie sechzehn ist. Sie war vierzehn, als sie ging.",
+   "en": "And here ... here would be Mara's. She never tied it. She always wanted to, when she turned sixteen. She was fourteen when she left."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Ich hab es nie gekonnt. Ihn für sie zu knoten. Das wäre, als ob ich aufgebe.",
+   "en": "I could never do it. Tie it for her. It would be like giving up."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Knoten wir ihn zusammen. Nicht als Abschied. Als Platzhalter.",
+   "en": "Let's tie it together. Not as a goodbye. As a placeholder."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ein Platzhalter. Ja. So, dass sie ihn später selbst festziehen kann.",
+   "en": "A placeholder. Yes. So she can pull it tight herself later."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich halte das Ende. Du ziehst, Papa. Und du zeigst uns, wo.",
+   "en": "I'll hold the end. You pull, Dad. And you show us where."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Vielleicht sollte Lio ihn knoten.",
+   "en": "Maybe Lio should tie it."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ich? ... Okay. Aber nur, wenn ihr helft. Allein wird der wieder künstlerisch.",
+   "en": "Me? ... Okay. But only if you help. On my own it'll go artistic again."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Gut. Hand drauf. Drei Hände, ein Knoten. So machen wir das in Tiedmar.",
+   "en": "Good. Hands on it. Three hands, one knot. That's how we do it in Tiedmar."
+  }
+ ]
+}

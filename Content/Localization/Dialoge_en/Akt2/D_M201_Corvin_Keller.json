@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M201_Corvin_Keller.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Corvin Hale",
+   "en": "Corvin Hale"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Bleiben Sie noch einen Moment? Die Kessel müssen abkühlen. Ich auch.",
+   "en": "Will you stay a moment longer? The kettles need to cool down. So do I."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ihre Kerze. Vorhin. Sie hat kurz grau geflackert.",
+   "en": "Your candle. Earlier. It flickered grey for a second."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich hab nichts gesehen. Wirklich. Meine Augen sind schlecht, vor allem für Dinge, die mich nichts angehen.",
+   "en": "I didn't see anything. Really. My eyes are bad, especially for things that are none of my business."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was haben Sie gesehen?",
+   "en": "What did you see?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Eine Kerze, die einen schlechten Tag hatte. Das passiert. Ich hab auch schlechte Tage. Dann flackere ich auch.",
+   "en": "A candle having a bad day. It happens. I have bad days too. Then I flicker as well."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Bitte sagen Sie es niemandem.",
+   "en": "Please don't tell anyone."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Wem sollte ich es sagen? Dem Kollegium? Die hören mir nicht mal zu, wenn ich nach dem Gehalt frage.",
+   "en": "Who would I tell? The Collegium? They don't even listen when I ask about my salary."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Schweigen)",
+   "en": "(Stay silent)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Kluge Antwort. Die klügste, die es gibt.",
+   "en": "Clever answer. The cleverest there is."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Hören Sie. Wenn Sie mal reden wollen, über Kerzen oder Kessel oder sonst was: Mein Keller ist warm, und ich habe Kakao. Kein Funkensaft. Versprochen.",
+   "en": "Listen. If you ever want to talk, about candles or kettles or anything else: my cellar is warm and I have cocoa. No Sparkjuice. Promise."
+  }
+ ]
+}

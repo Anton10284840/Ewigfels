@@ -91,7 +91,7 @@
       "id": "Taktgeber",
       "name": {
         "de": "Löscher",
-        "en": "Timekeeper"
+        "en": "Snuffer"
       },
       "group": "StilleHand",
       "act": 2,
@@ -130,7 +130,7 @@
       "id": "Choralist",
       "name": {
         "de": "Schatten",
-        "en": "Choralist"
+        "en": "Shade"
       },
       "group": "StilleHand",
       "act": 2,
@@ -169,7 +169,7 @@
       "id": "Dirigentenwache",
       "name": {
         "de": "Dirigentenwache",
-        "en": "Conductor's Guard"
+        "en": "Lightless Guard"
       },
       "group": "StilleHand",
       "act": 3,
@@ -478,7 +478,7 @@
       "id": "Schmugglerwirker",
       "name": {
         "de": "Schmugglerwirker",
-        "en": "Smuggler Caster"
+        "en": "Smuggler Wright"
       },
       "group": "Wilderer",
       "act": 3,
@@ -710,7 +710,7 @@
       "id": "Firnfuchs_Takt",
       "name": {
         "de": "Manipulierter Firnfuchs",
-        "en": "Entranced Frost Fox"
+        "en": "Entranced Rime Fox"
       },
       "group": "Kreatur",
       "act": 1,
@@ -833,7 +833,7 @@
       "id": "Firnwolf",
       "name": {
         "de": "Firnwolf",
-        "en": "Firn Wolf"
+        "en": "Rime Wolf"
       },
       "group": "Kreatur",
       "act": 3,
@@ -869,7 +869,7 @@
       "id": "Klangwaechter",
       "name": {
         "de": "Runenwächter",
-        "en": "Sound Warden"
+        "en": "Rune Warden"
       },
       "group": "KaelKonstrukt",
       "act": 2,
@@ -973,7 +973,7 @@
       "id": "Stummling",
       "name": {
         "de": "Blassling",
-        "en": "Muteling"
+        "en": "Palling"
       },
       "group": "Nachhall",
       "act": 2,
@@ -1039,7 +1039,7 @@
       "id": "Leerchor",
       "name": {
         "de": "Leerkreis",
-        "en": "Void Choir"
+        "en": "Void Circle"
       },
       "group": "Nachhall",
       "act": 4,
@@ -1109,7 +1109,7 @@
   "village_lords": [
     {
       "id": "Senta_Grau",
-      "name": "Witwe Senta Grau",
+      "name": {"de": "Witwe Senta Grau", "en": "Widow Senta Grau"},
       "type": "Fluchsaenger",
       "village": "Stillwasser",
       "region": "Ilsensee",
@@ -1120,7 +1120,7 @@
     },
     {
       "id": "Mauritz_Knochenfeld",
-      "name": "Mauritz Knochenfeld",
+      "name": {"de": "Mauritz Knochenfeld", "en": "Mauritz Knochenfeld"},
       "type": "Knochenpfeifer",
       "village": "Kraehenhain",
       "region": "Raunwald",
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "Egon_Russ",
-      "name": "Egon Ruß, der Rauchschmied",
+      "name": {"de": "Egon Ruß, der Rauchschmied", "en": "Egon Russ, the Smoke Smith"},
       "type": "Schattenweber",
       "village": "Russgrube",
       "region": "Kesselbrunn",
@@ -1142,7 +1142,7 @@
     },
     {
       "id": "Agathe_Dornfeld",
-      "name": "Agathe Dornfeld",
+      "name": {"de": "Agathe Dornfeld", "en": "Agathe Dornfeld"},
       "type": "Hexenmutter",
       "village": "Moorwinkel",
       "region": "Graumoor",
@@ -1153,7 +1153,7 @@
     },
     {
       "id": "Meister_Lidlos",
-      "name": "Meister Lidlos",
+      "name": {"de": "Meister Lidlos", "en": "Master Lidlos"},
       "type": "Puppenmeister",
       "village": "Hohlstollen",
       "region": "Glastiefen",
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "Jorgen_Moor",
-      "name": "Kapitän Jorgen Moor",
+      "name": {"de": "Kapitän Jorgen Moor", "en": "Captain Jorgen Moor"},
       "type": "Fluchsaenger",
       "village": "Ebbgrund",
       "region": "Tiedmar",
@@ -1186,7 +1186,7 @@
     },
     {
       "id": "Sandfluesterer",
-      "name": "Der Sandflüsterer",
+      "name": {"de": "Der Sandflüsterer", "en": "The Sand Whisperer"},
       "type": "Schattenweber",
       "village": "Sandgrab",
       "region": "Kaelschlucht",
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "Der_Umgekehrte",
-      "name": "Der Umgekehrte",
+      "name": {"de": "Der Umgekehrte", "en": "The Inverted One"},
       "type": "Hexenmutter",
       "village": "Leerfall",
       "region": "Treibende_Inseln",
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "Lorenzo_Fadenweis",
-      "name": "Lorenzo Fadenweis",
+      "name": {"de": "Lorenzo Fadenweis", "en": "Lorenzo Fadenweis"},
       "type": "Puppenmeister",
       "village": "Senke",
       "region": "Aurenburg",
@@ -1317,7 +1317,7 @@
       "id": "Boss_Firnfuerst",
       "name": {
         "de": "Firnfürst",
-        "en": "Firn Prince"
+        "en": "Rime Prince"
       },
       "kind": "region",
       "region": "Weisse_Zinnen",
@@ -1396,7 +1396,7 @@
       "id": "Mara_Taktgeberin",
       "name": {
         "de": "Mara Vandermeer, die Löscherin",
-        "en": "Mara Vandermeer, the Timekeeper"
+        "en": "Mara Vandermeer, the Snuffer"
       },
       "kind": "story",
       "region": "Glastiefen",
@@ -1444,7 +1444,7 @@
       "id": "Boss_Dirigent",
       "name": {
         "de": "Der Lichtlose",
-        "en": "The Conductor"
+        "en": "The Lightless"
       },
       "kind": "story",
       "region": "Aurenburg",

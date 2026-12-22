@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Kesselmayr.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Dozentin Kesselmayr",
+   "en": "Lecturer Kesselmayr"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hach, Kind, du hast Ruß an der Nase. Nein, andere Seite. Nein, die andere andere. Lass, das sieht gut aus.",
+   "en": "Oh, child, you've got soot on your nose. No, other side. No, the other other side. Leave it, it suits you."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Noch eine Frage, Rußnäschen?",
+   "en": "Another question, Sootynose?"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Warum explodieren hier so viele Kessel?",
+   "en": "Why do so many cauldrons explode here?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Weil ihr lernt! Ein Kessel, der nie explodiert, hat nie was Neues gekocht.",
+   "en": "Because you're learning! A cauldron that never explodes has never cooked anything new."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Mein erster ist 762 explodiert. Ich war zwölf. Meine Augenbrauen sind bis heute schief nachgewachsen. Schau. Schief. Wunderbar.",
+   "en": "My first one exploded in 762. I was twelve. My eyebrows grew back crooked and they still are. Look. Crooked. Wonderful."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was ist das Wichtigste beim Brauen?",
+   "en": "What's the most important thing in brewing?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Rhythmus. Rühren ist wie Tanzen. Dreimal links, einmal rechts, und nie, nie gegen den Takt. Der Trank merkt das. Tränke sind beleidigt sehr schnell.",
+   "en": "Rhythm. Stirring is like dancing. Three times left, once right, and never, ever against the beat. The potion notices. Potions take offence very quickly."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Stimmt es, dass Sie bald aufhören?",
+   "en": "Is it true you're retiring soon?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Nach diesem Jahr, mein Kind. Ich will Bienen halten. Bienen explodieren nicht. Meistens.",
+   "en": "After this year, my child. I want to keep bees. Bees don't explode. Mostly."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Es kommt ein Junger nach mir, hab ich gehört. Aus dem Kollegium. Hoffentlich lacht er auch, wenn's knallt. Wer nicht lacht, wenn's knallt, sollte keine Kinder unterrichten.",
+   "en": "A young one's coming after me, I hear. From the Collegium. I hope he laughs too when things go bang. Anyone who doesn't laugh when things go bang shouldn't teach children."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Bis bald!",
+   "en": "See you soon!"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Bis bald, Rußnäschen!",
+   "en": "See you soon, Sootynose!"
+  }
+ ]
+}

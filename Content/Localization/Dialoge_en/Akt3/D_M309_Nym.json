@@ -1,0 +1,227 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M309_Nym.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Nym",
+   "en": "Nym"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Jetzt hast du es gesehen. Mit meinen Augen. *... meinen Augen ...*",
+   "en": "Now you have seen it. Through my eyes. *... my eyes ...*"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Sie hieß Elin. Sie war vier. Sie hatte Fieber, drei Nächte lang. In der vierten hat sie aufgehört zu atmen. *... aufgehört ...*",
+   "en": "Her name was Elin. She was four. She had a fever, three nights long. On the fourth, she stopped breathing. *... stopped ...*"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ich war die Hohe Zeichnerin der Kael. Ich konnte Flüsse umlenken. Ich konnte Steine zum Blühen bringen. Und ich konnte nichts tun. *... nichts tun ...*",
+   "en": "I was the High Scribe of the Kael. I could turn rivers aside. I could make stones bloom. And I could do nothing. *... nothing ...*"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Also habe ich die Rune gezeichnet, die niemand zeichnen darf. Gegen den Tod. Gegen alles, was ihn möglich macht.",
+   "en": "So I drew the rune no one may draw. Against death. Against everything that makes it possible."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Die Rune ist gebrochen. Mein Volk ist ins Nachbild gefallen. Das Becken ist verdorrt. Elin ist trotzdem tot geblieben. *... tot geblieben ...*",
+   "en": "The rune broke. My people fell into the Afterimage. The basin withered. And Elin stayed dead all the same. *... stayed dead ...*"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Das tut mir leid.",
+   "en": "I'm sorry."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Zweitausend Jahre hat das niemand gesagt. Danke. *... danke ...*",
+   "en": "For two thousand years, no one has said that. Thank you. *... thank you ...*"
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Du hast ein ganzes Volk ausgelöscht.",
+   "en": "You wiped out an entire people."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ja. Ich trage jeden von ihnen. Du hast sie gehört, in den Steinen. Das sind sie. *... das sind sie ...*",
+   "en": "Yes. I carry every one of them. You heard them, in the stones. That is them. *... that is them ...*"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Aber hör, was ich in zweitausend Jahren gelernt habe. Hör gut zu. *... hör zu ...*",
+   "en": "But hear what I have learned in two thousand years. Listen closely. *... listen ...*"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Die Ur-Rune löscht nicht. Das glauben alle. Das Kollegium. Die Stille Hand. Vaal. *... Vaal ...*",
+   "en": "The First Rune does not erase. Everyone believes it does. The Collegium. The Silent Hand. Vaal. *... Vaal ...*"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Die Ur-Rune prägt um. Sie nimmt die Welt, wie sie leuchtet, und prägt sie neu.",
+   "en": "The First Rune reshapes. It takes the world as it shines and stamps it anew."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ich habe sie gegen etwas gezeichnet. Voller Angst. Darum hat sie alles gegen sich geprägt. Darum ist alles erloschen. *... erloschen ...*",
+   "en": "I drew it against something. Full of fear. So it shaped everything against itself. So everything went dark. *... went dark ...*"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Wer ihn für etwas spielt, kann die Welt neu stimmen. Ohne etwas wegzunehmen. *... ohne wegzunehmen ...*",
+   "en": "Whoever draws it for something can reshape the world. Without taking anything away. *... without taking away ...*"
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Für etwas? Für was?",
+   "en": "For something? For what?"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Für ein Siegel, an dem du hängst. Für Menschen. Das kann ich dir nicht sagen. Das musst du wissen, wenn es so weit ist.",
+   "en": "For a sigil you hold dear. For people. I cannot tell you. You must know it when the time comes."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Und warum kannst du es dann nicht selbst?",
+   "en": "Then why can't you do it yourself?"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Weil ich nur noch Angst bin. Zweitausend Jahre Angst. Ich kann ihn nicht mehr für etwas spielen. *... nicht mehr ...*",
+   "en": "Because I am nothing but fear now. Two thousand years of fear. I can no longer draw it for anything. *... no longer ...*"
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Ich muss dir noch etwas sagen. Das Schwerste.",
+   "en": "There is one more thing I must tell you. The hardest."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "In der Nacht von Brandheim hat das Kollegium die Ur-Rune gerufen. Er ist gebrochen, wie bei mir. Er wollte alles verschlucken.",
+   "en": "On the night of Brandheim, the Collegium called on the First Rune. It broke, as it did for me. It wanted to swallow everything."
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Ich habe ihn gehört. Von hier unten. Und ich habe ihn umgelenkt. Weg von der Stadt. In ein einziges kleines Herz. *... ein kleines Herz ...*",
+   "en": "I heard it. From down here. And I turned it aside. Away from the town. Into one single small heart. *... one small heart ...*"
+  },
+  {
+   "line": 32,
+   "kind": "line",
+   "de": "In dich.",
+   "en": "Into you."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Du warst das Einzige, das nicht stumm wurde. Du hast gezeichnet. Ein Siegel aus sechs Runen. Das Siegel deiner Mutter. *... deiner Mutter ...",
+   "en": "You were the only thing that did not fall silent. You drew. A sigil of six runes. Your mother's sigil. *... your mother's ..."
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Ich habe dich vorhergehört. Lange vorher. Ich wusste, du würdest es halten können. Ich wusste nicht, wie schwer es sein würde.",
+   "en": "I heard you coming. Long before. I knew you would be able to hold it. I did not know how heavy it would be."
+  },
+  {
+   "line": 35,
+   "kind": "line",
+   "de": "Du bist kein Fehler. Du bist eine Runengriffel. *... Runengriffel ...*",
+   "en": "You are not a mistake. You are a Rune Stylus. *... Rune Stylus ...*"
+  },
+  {
+   "line": 36,
+   "kind": "choice",
+   "de": "Du hast mir das angetan. Du hast mich ausgesucht, ohne zu fragen.",
+   "en": "You did this to me. You chose me without asking."
+  },
+  {
+   "line": 38,
+   "kind": "line",
+   "de": "Ja. Ich habe nicht gefragt. Ein Säugling kann nicht antworten. Ich hätte es trotzdem nicht tun dürfen. *... nicht dürfen ...*",
+   "en": "Yes. I did not ask. A baby cannot answer. I still should not have done it. *... should not have ...*"
+  },
+  {
+   "line": 39,
+   "kind": "line",
+   "de": "Sei wütend. Du hast das Recht dazu. Ich bin trotzdem da, wenn du mich rufst.",
+   "en": "Be angry. You have every right. I will still be here when you call me."
+  },
+  {
+   "line": 41,
+   "kind": "choice",
+   "de": "Ohne dich wäre Brandheim ganz verschwunden. Und ich mit.",
+   "en": "Without you, Brandheim would have vanished completely. And me with it."
+  },
+  {
+   "line": 43,
+   "kind": "line",
+   "de": "Du bist freundlicher zu mir, als ich es verdiene. *... verdiene ...*",
+   "en": "You are kinder to me than I deserve. *... deserve ...*"
+  },
+  {
+   "line": 44,
+   "kind": "line",
+   "de": "Dann lass uns zusammen etwas gutmachen. Ich habe so lange darauf gewartet, das sagen zu dürfen.",
+   "en": "Then let us set something right together. I have waited so long to be allowed to say that."
+  },
+  {
+   "line": 46,
+   "kind": "choice",
+   "de": "(Schweigen)",
+   "en": "(Stay silent)"
+  },
+  {
+   "line": 47,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 48,
+   "kind": "line",
+   "de": "Schweigen ist auch eine Antwort. Die Mönche wussten das. Ich warte, bis du eine andere hast. *... ich warte ...*",
+   "en": "Silence is an answer too. The monks knew that. I will wait until you have another. *... I will wait ...*"
+  },
+  {
+   "line": 51,
+   "kind": "line",
+   "de": "Ein Siegel schenke ich dir noch. Rückschein. Sie holt zurück, was verklungen ist. Nur ein bisschen. Nur für einen Atemzug. Übe sie. Du wirst sie brauchen.",
+   "en": "One more sigil I give you. Backglow. It brings back what has faded. Only a little. Only for a breath. Practise it. You will need it."
+  },
+  {
+   "line": 52,
+   "kind": "line",
+   "de": "Und jetzt geh. Dein Freund hat Hunger. Ich höre ihn bis hier unten. *... bis hier unten ...*",
+   "en": "And now go. Your friend is hungry. I can hear him all the way down here. *... all the way down here ...*"
+  }
+ ]
+}

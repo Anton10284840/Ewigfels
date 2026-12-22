@@ -6,18 +6,18 @@
    "kind": "koop",
    "name": {
     "de": "Zwiegesang",
-    "en": "Duet Ward"
+    "en": "Twin Ward"
    },
    "unlock": 1,
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Reinschein eines Spielers gibt beiden Atem zurück."
+     "de": "Reinschein eines Spielers gibt beiden Atem zurück.", "en": "One player's Pure Shine restores Breath to both."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Runenschilde nebeneinander verschmelzen zu einer Kuppel, die beide schützt."
+    "de": "Zwei Runenschilde nebeneinander verschmelzen zu einer Kuppel, die beide schützt.", "en": "Two rune shields side by side merge into a dome that protects both players."
    },
    "learn": {
     "how": "unterricht",
@@ -33,18 +33,18 @@
    "kind": "koop",
    "name": {
     "de": "Kettenfeuer",
-    "en": "Canon Fire"
+    "en": "Chain Fire"
    },
    "unlock": 1,
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Ein Taktfehler setzt den Bonus zurück."
+     "de": "Ein Taktfehler setzt den Bonus zurück.", "en": "Missing the beat resets the bonus."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Abwechselnd Funkenstoß im Takt: jeder Treffer im Rhythmus steigert den Schaden beider Spieler (bis +50 %)."
+    "de": "Abwechselnd Funkenstoß im Takt: jeder Treffer im Rhythmus steigert den Schaden beider Spieler (bis +50 %).", "en": "Alternate Spark Bursts in rhythm: each on-beat hit raises both players' damage (up to +50 %)."
    },
    "learn": {
     "how": "unterricht",
@@ -60,18 +60,18 @@
    "kind": "koop",
    "name": {
     "de": "Brückensiegel",
-    "en": "Bridge Song"
+    "en": "Bridge Sigil"
    },
    "unlock": 1,
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Rätsel, die man allein mit Leichtschein + Wiederschein lösen muss, gehen zu zweit schneller."
+     "de": "Rätsel, die man allein mit Leichtschein + Wiederschein lösen muss, gehen zu zweit schneller.", "en": "Puzzles you must solve alone with Feather Shine + Mending Shine go faster as a pair."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Spieler an beiden Seiten einer Schlucht zeichnen eine Lichtbrücke, die 20 s hält."
+    "de": "Zwei Spieler an beiden Seiten einer Schlucht zeichnen eine Lichtbrücke, die 20 s hält.", "en": "Two players on either side of a gorge draw a bridge of light that lasts 20 s."
    },
    "learn": {
     "how": "meister",
@@ -93,12 +93,12 @@
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Mitspieler werfen = sehr weite Sprünge zu Geheimverstecken."
+     "de": "Mitspieler werfen = sehr weite Sprünge zu Geheimverstecken.", "en": "Throwing teammates = huge leaps to secret hideouts."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Einer hebt mit Leichtschein einen Gegenstand (oder Mitspieler!), der andere schießt ihn mit Windstoß weit weg."
+    "de": "Einer hebt mit Leichtschein einen Gegenstand (oder Mitspieler!), der andere schießt ihn mit Windstoß weit weg.", "en": "One player lifts an object (or a teammate!) with Feather Shine, the other launches it far away with Gust."
    },
    "learn": {
     "how": "mitschueler",
@@ -120,12 +120,12 @@
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Rätsel mit Lichtstrahlen in Ruinen."
+     "de": "Rätsel mit Lichtstrahlen in Ruinen.", "en": "Light-beam puzzles in ruins."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Spiegelscheine werfen einen Strahl hin und her: jeder Abprall wird stärker, am Ende trifft er alle Gegner auf der Linie."
+    "de": "Zwei Spiegelscheine werfen einen Strahl hin und her: jeder Abprall wird stärker, am Ende trifft er alle Gegner auf der Linie.", "en": "Two Mirror Gleams bounce a beam back and forth: every rebound grows stronger, and at the end it hits every enemy in its path."
    },
    "learn": {
     "how": "unterricht",
@@ -147,12 +147,12 @@
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Im Einzelspiel: mit Lio (Story) oder Reittier-Partner."
+     "de": "Im Einzelspiel: mit Lio (Story) oder Reittier-Partner.", "en": "In single-player: with Lio (story) or a mount partner."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Zwei Spieler halten sich an den Händen und gleiten doppelt so weit."
+    "de": "Zwei Spieler halten sich an den Händen und gleiten doppelt so weit.", "en": "Two players hold hands and glide twice as far."
    },
    "learn": {
     "how": "unterricht",
@@ -174,12 +174,12 @@
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Rettung vor dem Niederschlag, Heiler-Rolle im Koop."
+     "de": "Rettung vor dem Niederschlag, Heiler-Rolle im Koop.", "en": "Saves allies from being knocked down; healer role in co-op."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Ein Spieler gibt dem anderen Atem ab (1:1)."
+    "de": "Ein Spieler gibt dem anderen Atem ab (1:1).", "en": "One player gives Breath to the other (1:1)."
    },
    "learn": {
     "how": "meister",
@@ -195,18 +195,18 @@
    "kind": "koop",
    "name": {
     "de": "Rufschein",
-    "en": "Rally Tone"
+    "en": "Rally Light"
    },
    "unlock": 1,
    "koop": {
     "min_players": 2,
     "bonus": {
-     "de": "Im Einzelspiel hebt Lio dich so einmal pro Kampf auf."
+     "de": "Im Einzelspiel hebt Lio dich so einmal pro Kampf auf.", "en": "In single-player, Lio picks you up this way once per fight."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Hebt einen niedergeschlagenen Mitspieler wieder auf (Wiederbeleben)."
+    "de": "Hebt einen niedergeschlagenen Mitspieler wieder auf (Wiederbeleben).", "en": "Lifts a downed teammate back up (revive)."
    },
    "learn": {
     "how": "unterricht",
@@ -222,18 +222,18 @@
    "kind": "koop",
    "name": {
     "de": "Dreirune",
-    "en": "Triad"
+    "en": "Triple Rune"
    },
    "unlock": 2,
    "koop": {
     "min_players": 3,
     "bonus": {
-     "de": "Ein eigener Baukasten für Gruppen: 84 Gefüge, darunter 12 benannte „Meistergefüge“ mit besonderem Effekt."
+     "de": "Ein eigener Baukasten für Gruppen: 84 Gefüge, darunter 12 benannte „Meistergefüge“ mit besonderem Effekt.", "en": "A group toolkit of its own: 84 Weaves, including 12 named “Master Weaves” with special effects."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Drei Spieler spielen je eine Grundrune. Der fertige Gefüge löst eine starke Flächenweise aus, die von den drei Runen abhängt (z. B. Glut+Strom+Glanz = Feuersturm, Firn+Quell+Grund = Gletscherwelle)."
+    "de": "Drei Spieler spielen je eine Grundrune. Der fertige Gefüge löst eine starke Flächenweise aus, die von den drei Runen abhängt (z. B. Glut+Strom+Glanz = Feuersturm, Firn+Quell+Grund = Gletscherwelle).", "en": "Three players each cast a Prime Rune. The finished Weave unleashes a powerful area sigil that depends on the three runes (e.g. Ember+Surge+Gleam = Firestorm, Rime+Wellspring+Bedrock = Glacier Wave)."
    },
    "learn": {
     "how": "unterricht",
@@ -255,12 +255,12 @@
    "koop": {
     "min_players": 3,
     "bonus": {
-     "de": "Verteidigung bei Doppelnächten."
+     "de": "Verteidigung bei Doppelnächten.", "en": "Defence during Double Nights."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Drei Bannkreise überlappen zu einer Festung, Nachbild-Kreaturen werden darin geschwächt."
+    "de": "Drei Bannkreise überlappen zu einer Festung, Nachbild-Kreaturen werden darin geschwächt.", "en": "Three warding circles overlap into a fortress; Afterimage creatures are weakened inside it."
    },
    "learn": {
     "how": "meister",
@@ -276,18 +276,18 @@
    "kind": "koop",
    "name": {
     "de": "Vierrune",
-    "en": "Four-Part Chord"
+    "en": "Fourfold Rune"
    },
    "unlock": 4,
    "koop": {
     "min_players": 4,
     "bonus": {
-     "de": "Nur einmal pro Kampf. Bosskampf-Moment."
+     "de": "Nur einmal pro Kampf. Bosskampf-Moment.", "en": "Only once per fight. A boss-fight moment."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Vier Spieler bilden einen Kreis: 6 s lang verdoppeln sich alle Siegel der Gruppe."
+    "de": "Vier Spieler bilden einen Kreis: 6 s lang verdoppeln sich alle Siegel der Gruppe.", "en": "Four players form a circle: for 6 s, all of the group's Sigils are doubled."
    },
    "learn": {
     "how": "unterricht",
@@ -303,18 +303,18 @@
    "kind": "koop",
    "name": {
     "de": "Runenkreis",
-    "en": "Bell Choir"
+    "en": "Rune Circle"
    },
    "unlock": 4,
    "koop": {
     "min_players": 4,
     "bonus": {
-     "de": "Akademie-Verteidigung, Koop-Version von M406."
+     "de": "Akademie-Verteidigung, Koop-Version von M406.", "en": "Academy defence, co-op version of M406."
     },
     "solo_partner": "Begleiter (Lio, Aurelia, Reittier)"
    },
    "description": {
-    "de": "Vier Spieler läuten gemeinsam eine Glocke der Akademie: weckt alle Statuen der Umgebung (Belebung für alle)."
+    "de": "Vier Spieler läuten gemeinsam eine Glocke der Akademie: weckt alle Statuen der Umgebung (Belebung für alle).", "en": "Four players ring one of the Academy's bells together: it wakes every statue nearby (Quickening for all)."
    },
    "learn": {
     "how": "story",

@@ -46,7 +46,7 @@
           "marker": "Grab_Kammer2",
           "text": {
             "de": "Zeitplatten: wechsel mit Nachbildschritt zwischen zwei Zuständen der Kammer",
-            "en": "Time plates: switch between two states of the chamber with Echo Step"
+            "en": "Time plates: switch between two states of the chamber with Afterimage Step"
           }
         },
         {
@@ -56,7 +56,7 @@
           "marker": "Grab_Kammer3",
           "text": {
             "de": "Licht von unten: richte die Spiegel im Nachbild aus",
-            "en": "Light from below: align the mirrors in the echo realm"
+            "en": "Light from below: align the mirrors in the Afterimage"
           }
         },
         {
@@ -66,7 +66,7 @@
           "count": 6,
           "text": {
             "de": "Runenwächter und Scherbengolems",
-            "en": "Sound wardens and shard golems"
+            "en": "Rune wardens and shard golems"
           }
         }
       ],
@@ -113,7 +113,7 @@
       "id": "s3_boss",
       "text": {
         "de": "Der Wächter spielt Gefüge. Antworte mit Gegengefügen.",
-        "en": "The Warden plays chords. Answer with counter-chords."
+        "en": "The Warden casts Weaves. Answer with counter-weaves."
       },
       "objectives": [
         {

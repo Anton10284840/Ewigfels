@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M302_Lio_Kai.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Meine Damen und Herren und alle dazwischen: Tiedmar! Die schönste Stadt von Velmark! Und die lauteste!",
+   "en": "Ladies and gentlemen and everyone in between: Tiedmar! The most beautiful town in Velmark! And the loudest!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Da links: der Fischmarkt. Größter Fischmarkt der Welt. Ungefähr.",
+   "en": "On your left: the fish market. Biggest fish market in the world. Roughly."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Da rechts: die Möwe Gustav. Hat mir mit sechs ein Brötchen geklaut. Wir reden seitdem nicht mehr.",
+   "en": "On your right: Gustav the gull. Stole a bread roll off me when I was six. We haven't spoken since."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Du kennst die Möwe persönlich?",
+   "en": "You know the gull personally?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Jeder hier kennt Gustav. Gustav ist eine Institution. Und ein Verbrecher.",
+   "en": "Everyone here knows Gustav. Gustav is an institution. And a criminal."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Nach Brandheim tut das gut.",
+   "en": "After Brandheim, this does me good."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ja. Deswegen rede ich so viel. Wenn ich aufhöre zu reden, denk ich an die Farben. Also red ich.",
+   "en": "Yeah. That's why I'm talking so much. When I stop talking, I think about the colours. So I talk."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Und da hinten, das Haus mit den Netzen am Fenster. Da wohnen meine Eltern.",
+   "en": "And back there, the house with the nets in the window. That's where my parents live."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Die wissen nicht, dass ich Mara gesehen hab. Ich hab's ihnen nicht geschrieben. Ich wusste nicht, wie.",
+   "en": "They don't know I've seen Mara. I didn't write it to them. I didn't know how."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Komm. Mama kocht Fischsuppe. Wenn du nicht zwei Teller isst, nimmt sie das persönlich.",
+   "en": "Come on. Mum's making fish soup. If you don't eat two bowls, she'll take it personally."
+  }
+ ]
+}

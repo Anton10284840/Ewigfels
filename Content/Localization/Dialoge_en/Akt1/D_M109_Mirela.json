@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M109_Mirela.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mirela Sandor",
+   "en": "Mirela Sandor"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Die Lichtspuren reden über dich. Die ganz alten. Die, die seit dreihundert Jahren nur einen Satz sagen. Sie haben angefangen zu flüstern, seit dem Wald.",
+   "en": "The Lightmarks are talking about you. The really old ones. The ones that have said only one sentence for three hundred years. They started whispering after the forest."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Mirela, du darfst so was nicht sagen, ohne zu blinzeln.",
+   "en": "Mirela, you can't say stuff like that without blinking."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Entschuldigung. *blinzelt*",
+   "en": "Sorry. *blinks*"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Varn ist im Krankenflügel. Er weiß nichts mehr seit dem Sommer. Niemand vergisst einen ganzen Sommer. Außer jemand nimmt ihn weg.",
+   "en": "Varn is in the infirmary. He can't remember anything since summer. Nobody forgets a whole summer. Unless someone takes it away."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Du glaubst, jemand hat ihn manipuliert?",
+   "en": "You think someone tampered with him?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich glaube, er hat etwas bei sich gehabt, das nicht ihm gehört. Etwas, das tickt.",
+   "en": "I think he had something on him that wasn't his. Something that ticks."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Woher weißt du das alles?",
+   "en": "How do you know all this?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Die Lauscher erzählen viel, wenn man nett zu ihnen ist. Ich bin immer nett zu Wänden.",
+   "en": "The Listeners tell you a lot if you're nice to them. I'm always nice to walls."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Seine Sachen liegen in einer Kiste unter dem Bett. Die Krankenschwester macht um elf ihre Runde und um halb zwölf schläft sie im Sessel ein. Jeden Abend.",
+   "en": "His things are in a box under the bed. The nurse does her round at eleven and by half past she's asleep in the armchair. Every night."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Und das weißt du auch von den Wänden?",
+   "en": "And you got that from the walls too?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Nein. Ich war schon mal krank.",
+   "en": "No. I've been ill before."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Gehen wir? Ich hab noch nie etwas Verbotenes gemacht. Ich bin sehr aufgeregt.",
+   "en": "Shall we? I've never done anything forbidden. I'm very excited."
+  }
+ ]
+}

@@ -7,7 +7,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Runengriffel",
-    "en": "Tuning Fork"
+    "en": "Rune Stylus"
    },
    "grundton": "Hall",
    "wirkart": "summen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Summen zeigt die Grundrune eines Dings, und damit, welches Siegel darauf wirkt. Der Schlüssel zum Probieren."
+    "de": "Summen zeigt die Grundrune eines Dings, und damit, welches Siegel darauf wirkt. Der Schlüssel zum Probieren.", "en": "A hum reveals an object's Prime Rune, and with it which Sigil works on it. The key to experimenting."
    },
    "learn": {
     "how": "unterricht",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Hört Gespräche hinter Türen und Wänden bis 10 m (Gerüchte)."
+    "de": "Hört Gespräche hinter Türen und Wänden bis 10 m (Gerüchte).", "en": "Hear conversations behind doors and walls up to 10 m away (rumours)."
    },
    "learn": {
     "how": "unterricht",
@@ -49,7 +49,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Runenschrift",
-    "en": "Note Script"
+    "en": "Rune Script"
    },
    "grundton": "Hall",
    "wirkart": "streichen",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Leuchtende Zeichen in die Luft schreiben, die sich selbst abspielen. Eigene Siegel speichern."
+    "de": "Leuchtende Zeichen in die Luft schreiben, die sich selbst abspielen. Eigene Siegel speichern.", "en": "Write glowing signs in the air that replay themselves. Store your own Sigils."
    },
    "learn": {
     "how": "unterricht",
@@ -70,7 +70,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Lichtfarbe",
-    "en": "Tone Colour"
+    "en": "Light Hue"
    },
    "grundton": "Strom",
    "wirkart": "tippen",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Gegenstand klingt anders: Glas wie Holz, Holz wie Glocke."
+    "de": "Ein Gegenstand klingt anders: Glas wie Holz, Holz wie Glocke.", "en": "An object sounds different: glass like wood, wood like a bell."
    },
    "learn": {
     "how": "unterricht",
@@ -91,7 +91,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Taktgefühl",
-    "en": "Sense of Beat"
+    "en": "Sense of Rhythm"
    },
    "grundton": "Grund",
    "wirkart": "summen",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Rhythmen von Pendeln, Fallen und Maschinen werden als Lichtpuls sichtbar."
+    "de": "Rhythmen von Pendeln, Fallen und Maschinen werden als Lichtpuls sichtbar.", "en": "The rhythms of pendulums, traps and machines become visible as pulses of light."
    },
    "learn": {
     "how": "unterricht",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Macht einen Gegenstand stumm: Glocke, Wecker, quietschende Tür."
+    "de": "Macht einen Gegenstand stumm: Glocke, Wecker, quietschende Tür.", "en": "Silences an object: bell, alarm clock, creaky door."
    },
    "learn": {
     "how": "unterricht",
@@ -133,7 +133,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Siegelprobe",
-    "en": "Voice Check"
+    "en": "Sigil Trial"
    },
    "grundton": "Hall",
    "wirkart": "pfeifen",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt, welche Freunde in der Nähe sind."
+    "de": "Zeigt, welche Freunde in der Nähe sind.", "en": "Shows which friends are nearby."
    },
    "learn": {
     "how": "unterricht",
@@ -154,7 +154,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Zielfunke",
-    "en": "Mark Spark"
+    "en": "Target Spark"
    },
    "grundton": "Glut",
    "wirkart": "schnippen",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Funke markiert ein Ziel für Begleiter und Mitspieler."
+    "de": "Ein Funke markiert ein Ziel für Begleiter und Mitspieler.", "en": "A spark marks a target for companions and fellow players."
    },
    "learn": {
     "how": "unterricht",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein leichter Gegenstand wird kräftig weggestoßen (Kegelbahn-Minispiel)."
+    "de": "Ein leichter Gegenstand wird kräftig weggestoßen (Kegelbahn-Minispiel).", "en": "A light object gets shoved away hard (skittles minigame)."
    },
    "learn": {
     "how": "unterricht",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Klopft laut an eine Tür in bis zu 30 m Entfernung."
+    "de": "Klopft laut an eine Tür in bis zu 30 m Entfernung.", "en": "Knocks loudly on a door up to 30 m away."
    },
    "learn": {
     "how": "unterricht",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Lichtball hüpft durch den Raum, Tiere und Kinder jagen ihn."
+    "de": "Ein Lichtball hüpft durch den Raum, Tiere und Kinder jagen ihn.", "en": "A ball of light bounces around the room; animals and children chase it."
    },
    "learn": {
     "how": "unterricht",
@@ -238,7 +238,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Trefferfunke",
-    "en": "Target Bell"
+    "en": "Hit Spark"
    },
    "grundton": "Hall",
    "wirkart": "schnippen",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Lässt eine Zielglocke aus 30 m klingen (Übungsstand, Rätsel)."
+    "de": "Lässt eine Zielglocke aus 30 m klingen (Übungsstand, Rätsel).", "en": "Rings a target bell from 30 m (practice range, puzzles)."
    },
    "learn": {
     "how": "unterricht",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Funken springen von Laterne zu Laterne und zünden alle an."
+    "de": "Funken springen von Laterne zu Laterne und zünden alle an.", "en": "Sparks leap from lantern to lantern and light them all."
    },
    "learn": {
     "how": "unterricht",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Schlägt Nägel ein und repariert Bretter (Turmzimmer)."
+    "de": "Schlägt Nägel ein und repariert Bretter (Turmzimmer).", "en": "Drives in nails and mends boards (tower room)."
    },
    "learn": {
     "how": "unterricht",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Kleidung bleibt eine Stunde trocken."
+    "de": "Kleidung bleibt eine Stunde trocken.", "en": "Clothes stay dry for an hour."
    },
    "learn": {
     "how": "unterricht",
@@ -322,7 +322,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Polsterschein",
-    "en": "Cushion Tone"
+    "en": "Cushion Glow"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -330,7 +330,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Ding wird weich wie ein Kissen, Stürze darauf tun nicht weh."
+    "de": "Ein Ding wird weich wie ein Kissen, Stürze darauf tun nicht weh.", "en": "An object turns soft as a pillow; falling on it doesn't hurt."
    },
    "learn": {
     "how": "unterricht",
@@ -343,7 +343,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Warnlicht",
-    "en": "Alarm Bell"
+    "en": "Warning Light"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Gegenstand klingelt, wenn ihn jemand berührt (Zimmer schützen, Fallen)."
+    "de": "Ein Gegenstand klingelt, wenn ihn jemand berührt (Zimmer schützen, Fallen).", "en": "An object rings when someone touches it (guard your room, traps)."
    },
    "learn": {
     "how": "unterricht",
@@ -372,7 +372,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Glimmende Linie am Boden, Tiere bleiben dahinter."
+    "de": "Glimmende Linie am Boden, Tiere bleiben dahinter.", "en": "A glimmering line on the ground; animals stay behind it."
    },
    "learn": {
     "how": "unterricht",
@@ -385,7 +385,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Schienenschein",
-    "en": "Splint Tone"
+    "en": "Splint Glow"
    },
    "grundton": "Grund",
    "wirkart": "tippen",
@@ -393,7 +393,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Stützt ein verletztes Bein bei Mensch oder Tier (Erste Hilfe)."
+    "de": "Stützt ein verletztes Bein bei Mensch oder Tier (Erste Hilfe).", "en": "Supports an injured leg on a person or animal (first aid)."
    },
    "learn": {
     "how": "unterricht",
@@ -406,7 +406,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Windschutz",
-    "en": "Draft Guard"
+    "en": "Draught Guard"
    },
    "grundton": "Firn",
    "wirkart": "kreisen",
@@ -414,7 +414,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Kerzen und Lagerfeuer gehen bei Wind nicht aus."
+    "de": "Kerzen und Lagerfeuer gehen bei Wind nicht aus.", "en": "Candles and campfires don't go out in the wind."
    },
    "learn": {
     "how": "unterricht",
@@ -427,7 +427,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Mutmacher",
-    "en": "Courage Hum"
+    "en": "Courage Boost"
    },
    "grundton": "Glut",
    "wirkart": "summen",
@@ -435,7 +435,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Beruhigt einen ängstlichen NPC oder Begleiter (neue Gesprächsoption)."
+    "de": "Beruhigt einen ängstlichen NPC oder Begleiter (neue Gesprächsoption).", "en": "Calms a frightened NPC or companion (new dialogue option)."
    },
    "learn": {
     "how": "unterricht",
@@ -456,7 +456,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt das Wetter der nächsten Stunden."
+    "de": "Zeigt das Wetter der nächsten Stunden.", "en": "Shows the weather for the next few hours."
    },
    "learn": {
     "how": "unterricht",
@@ -477,7 +477,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Eiswürfel ins Glas (kleine Geschenke für NPCs im Sommer)."
+    "de": "Eiswürfel ins Glas (kleine Geschenke für NPCs im Sommer).", "en": "Ice cubes in a glass (little gifts for NPCs in summer)."
    },
    "learn": {
     "how": "unterricht",
@@ -490,7 +490,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Glutstein",
-    "en": "Hearth Stone"
+    "en": "Ember Stone"
    },
    "grundton": "Glut",
    "wirkart": "tippen",
@@ -498,7 +498,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Stein glüht stundenlang (Wärmflasche, Lager)."
+    "de": "Ein Stein glüht stundenlang (Wärmflasche, Lager).", "en": "A stone glows for hours (hot-water bottle, camp)."
    },
    "learn": {
     "how": "unterricht",
@@ -519,7 +519,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Eine kleine Regenwolke über einem Ziel (gießen oder ärgern)."
+    "de": "Eine kleine Regenwolke über einem Ziel (gießen oder ärgern).", "en": "A small rain cloud over a target (for watering or annoying)."
    },
    "learn": {
     "how": "unterricht",
@@ -540,7 +540,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Gegenstand zieht Blitze an (Gewitter-Rätsel)."
+    "de": "Ein Gegenstand zieht Blitze an (Gewitter-Rätsel).", "en": "An object attracts lightning (thunderstorm puzzles)."
    },
    "learn": {
     "how": "unterricht",
@@ -561,7 +561,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Schmilzt Sand zu einer Glasperle (Handwerk)."
+    "de": "Schmilzt Sand zu einer Glasperle (Handwerk).", "en": "Melts sand into a glass bead (crafting)."
    },
    "learn": {
     "how": "unterricht",
@@ -582,7 +582,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt die Windrichtung (Gleiten, Segeln)."
+    "de": "Zeigt die Windrichtung (Gleiten, Segeln).", "en": "Shows the wind direction (gliding, sailing)."
    },
    "learn": {
     "how": "unterricht",
@@ -603,7 +603,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ändert die Farbe eines Gegenstands: Kerze, Teller, Hut."
+    "de": "Ändert die Farbe eines Gegenstands: Kerze, Teller, Hut.", "en": "Changes an object's colour: candle, plate, hat."
    },
    "learn": {
     "how": "unterricht",
@@ -624,7 +624,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Knopf wird zur Maus und wieder zurück (erste Prüfungsaufgabe)."
+    "de": "Ein Knopf wird zur Maus und wieder zurück (erste Prüfungsaufgabe).", "en": "A button turns into a mouse and back again (first exam task)."
    },
    "learn": {
     "how": "unterricht",
@@ -645,7 +645,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Eine Teetasse wird kurz zur Kröte und hüpft davon."
+    "de": "Eine Teetasse wird kurz zur Kröte und hüpft davon.", "en": "A teacup briefly turns into a toad and hops away."
    },
    "learn": {
     "how": "unterricht",
@@ -666,7 +666,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Alle Möbel im Raum tanzen einen Ringelreihen."
+    "de": "Alle Möbel im Raum tanzen einen Ringelreihen.", "en": "All the furniture in the room dances in a ring."
    },
    "learn": {
     "how": "unterricht",
@@ -687,7 +687,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Gegenstand wird federleicht (schwere Kisten tragen)."
+    "de": "Ein Gegenstand wird federleicht (schwere Kisten tragen).", "en": "An object becomes light as a feather (carry heavy crates)."
    },
    "learn": {
     "how": "unterricht",
@@ -700,7 +700,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Knotenzauber",
-    "en": "Knot Song"
+    "en": "Knot Charm"
    },
    "grundton": "Quell",
    "wirkart": "streichen",
@@ -708,7 +708,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Knoten und Schnürsenkel lösen oder binden sich."
+    "de": "Knoten und Schnürsenkel lösen oder binden sich.", "en": "Knots and shoelaces untie or tie themselves."
    },
    "learn": {
     "how": "unterricht",
@@ -721,7 +721,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Glimmfalter",
-    "en": "Note Moth"
+    "en": "Glimmermoth"
    },
    "grundton": "Wachs",
    "wirkart": "pusten",
@@ -729,7 +729,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Papier faltet sich zu einem summenden Papierfalter, der einen Brief zustellt."
+    "de": "Papier faltet sich zu einem summenden Papierfalter, der einen Brief zustellt.", "en": "Paper folds itself into a humming paper moth that delivers a letter."
    },
    "learn": {
     "how": "unterricht",
@@ -742,7 +742,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Rührzauber",
-    "en": "Stirring Song"
+    "en": "Stirring Charm"
    },
    "grundton": "Quell",
    "wirkart": "summen",
@@ -750,7 +750,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Der Kessel rührt sich selbst im Takt (Tränke-Minispiel)."
+    "de": "Der Kessel rührt sich selbst im Takt (Tränke-Minispiel).", "en": "The cauldron stirs itself in rhythm (potions minigame)."
    },
    "learn": {
     "how": "unterricht",
@@ -763,7 +763,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Flammenregler",
-    "en": "Flame Tuner"
+    "en": "Flame Dial"
    },
    "grundton": "Glut",
    "wirkart": "kreisen",
@@ -771,7 +771,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Herdflamme heller oder dunkler drehen."
+    "de": "Herdflamme heller oder dunkler drehen.", "en": "Turn a stove flame brighter or dimmer."
    },
    "learn": {
     "how": "unterricht",
@@ -792,7 +792,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Riecht Zutaten: Kräuter in der Nähe zeigen sich als Duftfäden."
+    "de": "Riecht Zutaten: Kräuter in der Nähe zeigen sich als Duftfäden.", "en": "Smell ingredients: nearby herbs show up as threads of scent."
    },
    "learn": {
     "how": "unterricht",
@@ -813,7 +813,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Eine Flüssigkeit kocht sofort."
+    "de": "Eine Flüssigkeit kocht sofort.", "en": "A liquid boils instantly."
    },
    "learn": {
     "how": "unterricht",
@@ -826,7 +826,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Kühlschein",
-    "en": "Cooling Tone"
+    "en": "Cooling Glow"
    },
    "grundton": "Firn",
    "wirkart": "tippen",
@@ -834,7 +834,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Trank kühlt sofort ab."
+    "de": "Ein Trank kühlt sofort ab.", "en": "A potion cools instantly."
    },
    "learn": {
     "how": "unterricht",
@@ -855,7 +855,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Genau ein Tropfen, nicht mehr (Präzision im Tränkebrauen)."
+    "de": "Genau ein Tropfen, nicht mehr (Präzision im Tränkebrauen).", "en": "Exactly one drop, no more (precision potion brewing)."
    },
    "learn": {
     "how": "unterricht",
@@ -876,7 +876,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Der Kessel blubbert bunte Blasen: die Farbe verrät, ob der Trank gelingt."
+    "de": "Der Kessel blubbert bunte Blasen: die Farbe verrät, ob der Trank gelingt.", "en": "The cauldron blows colourful bubbles: the colour reveals whether the potion will work."
    },
    "learn": {
     "how": "unterricht",
@@ -897,7 +897,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Die Stimmung eines Tiers erscheint als Symbol über dem Kopf."
+    "de": "Die Stimmung eines Tiers erscheint als Symbol über dem Kopf.", "en": "An animal's mood appears as a symbol above its head."
    },
    "learn": {
     "how": "unterricht",
@@ -918,7 +918,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Alle Tiere im Gehege kommen zum Fressen."
+    "de": "Alle Tiere im Gehege kommen zum Fressen.", "en": "All the animals in the enclosure come to eat."
    },
    "learn": {
     "how": "unterricht",
@@ -939,7 +939,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Bürstet Fell und Gefieder, das Tier glänzt und mag dich mehr."
+    "de": "Bürstet Fell und Gefieder, das Tier glänzt und mag dich mehr.", "en": "Brushes fur and feathers; the animal shines and likes you more."
    },
    "learn": {
     "how": "unterricht",
@@ -952,7 +952,7 @@
    "heft": "unterricht",
    "name": {
     "de": "Schnurrschein",
-    "en": "Purr Tone"
+    "en": "Purr Glow"
    },
    "grundton": "Grund",
    "wirkart": "summen",
@@ -960,7 +960,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ahmt Schnurren nach und beruhigt katzenartige Tiere."
+    "de": "Ahmt Schnurren nach und beruhigt katzenartige Tiere.", "en": "Mimics purring and calms cat-like animals."
    },
    "learn": {
     "how": "unterricht",
@@ -981,7 +981,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt Tierspuren in der Umgebung."
+    "de": "Zeigt Tierspuren in der Umgebung.", "en": "Shows animal tracks in the area."
    },
    "learn": {
     "how": "unterricht",
@@ -1002,7 +1002,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Wärmt Eier und Nester (Brut-Quests)."
+    "de": "Wärmt Eier und Nester (Brut-Quests).", "en": "Warms eggs and nests (hatching quests)."
    },
    "learn": {
     "how": "unterricht",
@@ -1023,7 +1023,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Lockt Glimmermotten an, die dir als Licht folgen."
+    "de": "Lockt Glimmermotten an, die dir als Licht folgen.", "en": "Attracts glimmer moths that follow you as a light."
    },
    "learn": {
     "how": "unterricht",
@@ -1044,7 +1044,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Markiert einen Stern und zeigt Namen und Sternbild."
+    "de": "Markiert einen Stern und zeigt Namen und Sternbild.", "en": "Marks a star and shows its name and constellation."
    },
    "learn": {
     "how": "unterricht",
@@ -1065,7 +1065,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt die Phasen beider Monde und wann die nächste Doppelnacht ist."
+    "de": "Zeigt die Phasen beider Monde und wann die nächste Doppelnacht ist.", "en": "Shows the phases of both moons and when the next Double Night is."
    },
    "learn": {
     "how": "unterricht",
@@ -1086,7 +1086,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Projiziert eine Sternkarte an die Decke (Turmzimmer-Deko)."
+    "de": "Projiziert eine Sternkarte an die Decke (Turmzimmer-Deko).", "en": "Projects a star map onto the ceiling (tower room decor)."
    },
    "learn": {
     "how": "unterricht",
@@ -1107,7 +1107,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein leuchtender Faden zeigt die Richtung zu deiner Markierung."
+    "de": "Ein leuchtender Faden zeigt die Richtung zu deiner Markierung.", "en": "A glowing thread points the way to your marker."
    },
    "learn": {
     "how": "unterricht",
@@ -1128,7 +1128,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "2 Minuten besser sehen im Dunkeln."
+    "de": "2 Minuten besser sehen im Dunkeln.", "en": "See better in the dark for 2 minutes."
    },
    "learn": {
     "how": "unterricht",
@@ -1149,7 +1149,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Glitzer um dich herum (Fotomodus, Wünsche)."
+    "de": "Glitzer um dich herum (Fotomodus, Wünsche).", "en": "Glitter all around you (photo mode, wishes)."
    },
    "learn": {
     "how": "unterricht",
@@ -1170,7 +1170,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Deine Sprünge ziehen einen Funkenschweif hinter sich her."
+    "de": "Deine Sprünge ziehen einen Funkenschweif hinter sich her.", "en": "Your jumps trail a tail of sparks behind them."
    },
    "learn": {
     "how": "unterricht",

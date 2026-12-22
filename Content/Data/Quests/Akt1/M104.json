@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Zurück in Kesselbrunn, diesmal als Schüler von Nocturna. Ein alter Ringschmied prägt deine ersten Runenringe.",
-    "en": "Back in Kesselbrunn, this time as a student of Nocturna. An old ringsmith tunes your first tuning rings."
+    "en": "Back in Kettlewell, this time as a student of Nocturna. An old ringsmith engraves your first Rune Rings."
   },
   "dialogues": [
     "D_M104_Jupp",
@@ -27,7 +27,7 @@
       "id": "s1_markt",
       "text": {
         "de": "Kesselbrunn erkennt dich wieder. Schau dich auf dem Markt um.",
-        "en": "Kesselbrunn recognises you. Look around the market."
+        "en": "Kettlewell recognises you. Look around the market."
       },
       "objectives": [
         {
@@ -105,7 +105,7 @@
           "marker": "NPC_Ambros",
           "text": {
             "de": "Lass deinen ersten Ring stimmen",
-            "en": "Have your first ring tuned"
+            "en": "Have your first ring attuned"
           }
         }
       ],

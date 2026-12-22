@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N121_Kinder.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Bastian",
+   "en": "Bastian"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lene",
+   "en": "Lene"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Du hast die Dose gefunden. Mist. Das war geheim. Geheimer als geheim.",
+   "en": "You found the tin. Rats. That was secret. More secret than secret."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Wir sparen seit dem Sommer. Für dich. Für eine Feier, wenn du mal wieder da bist. Mit Kuchen. Und Kerzen. Und Kalle wollte einen Stein schenken.",
+   "en": "We've been saving since summer. For you. For a party when you come back. With cake. And candles. And Kalle wanted to give you a stone."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Vier Silber und zwölf Kupfer. Ich hab's dreimal gezählt.",
+   "en": "Four silver and twelve copper. I counted it three times."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Aber Hanne hat kein Geld für Nägel. Ich hab's gehört. Sie hat in der Küche mit dem Topf geredet.",
+   "en": "But Hanne has no money for nails. I heard. She was talking to the pot in the kitchen."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Wir kaufen Nägel. Die Feier machen wir trotzdem, nur kleiner.",
+   "en": "We'll buy nails. We'll still have the party, just smaller."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Echt? Dann sind wir die, die das Dach gerettet haben. Das ist besser als Kuchen.",
+   "en": "Really? Then we're the ones who saved the roof. That's better than cake."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Fast besser.",
+   "en": "Almost better."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ihr feiert. Für die Nägel finde ich was anderes.",
+   "en": "You have your party. I'll find something else for the nails."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Was denn?",
+   "en": "Like what?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Jupp! Jupp spielt doch immer auf dem Markt. Wenn du mitspielst, geben die Leute bestimmt mehr.",
+   "en": "Jupp! Jupp always plays at the market. If you play along, people will give more for sure."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Fragen wir Hanne, was sie will.",
+   "en": "Let's ask Hanne what she wants."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Hanne sagt immer: Ist doch egal. Das heißt bei ihr: Feier.",
+   "en": "Hanne always says: doesn't matter. With her, that means: party."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Und Jupp spielt für die Nägel. Das hat er mal versprochen. Ich weiß es noch.",
+   "en": "And Jupp plays for the nails. He promised once. I remember."
+  }
+ ]
+}

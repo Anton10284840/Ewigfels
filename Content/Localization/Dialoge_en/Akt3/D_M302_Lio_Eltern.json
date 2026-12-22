@@ -1,0 +1,173 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M302_Lio_Eltern.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Joost Vandermeer",
+   "en": "Joost Vandermeer"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Marit Vandermeer",
+   "en": "Marit Vandermeer"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Setzen, setzen, alle setzen! Du bist also der Mensch, von dem Lio in jedem Brief schreibt. Drei Seiten über dich, eine halbe über den Unterricht.",
+   "en": "Sit, sit, everyone sit! So you're the person Lio writes about in every letter. Three pages about you, half a page about lessons."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Eine Viertelseite. Ich hab nachgezählt.",
+   "en": "A quarter of a page. I counted."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Papa!",
+   "en": "Dad!"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Iss. Du bist dünn. Die füttern euch da nicht. Zaubern macht hungrig, das weiß jeder.",
+   "en": "Eat. You're thin. They don't feed you there. Magic makes you hungry, everyone knows that."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Die Suppe ist wunderbar.",
+   "en": "The soup is wonderful."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Siehst du, Joost? Höflich. Nicht so wie unser Bengel.",
+   "en": "See, Joost? Polite. Not like our little rascal."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Lio isst bei uns für drei.",
+   "en": "Lio eats enough for three at our place."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Das ist mein Junge!",
+   "en": "That's my boy!"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Noch jemand Brot? Ich hab ... ich hab noch einen Teller ...",
+   "en": "More bread, anyone? I've got ... I've got another plate ..."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ach. Ich hab einen zu viel gedeckt. Wie dumm von mir. Das passiert mir manchmal noch.",
+   "en": "Oh. I've laid one place too many. How silly of me. That still happens sometimes."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Marit.",
+   "en": "Marit."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Ist ja gut. Ist ja gut.",
+   "en": "It's all right. It's all right."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Mama. Papa. Ich muss euch was sagen.",
+   "en": "Mum. Dad. There's something I need to tell you."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "(Lio leise zunicken: Sag es ihnen.)",
+   "en": "(Give Lio a quiet nod: Tell them.)"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Ich hab Mara gesehen. Im Frühling. In den Glastiefen. Sie lebt.",
+   "en": "I saw Mara. In the spring. In Glassdeep. She's alive."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Sie ... lebt?",
+   "en": "She's ... alive?"
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Wo? Wo ist sie? Warum ist sie nicht ...",
+   "en": "Where? Where is she? Why isn't she ..."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Sie ist bei den Leuten, die Kesselbrunn angegriffen haben. Ich weiß nicht, warum. Aber ich hol sie zurück. Versprochen.",
+   "en": "She's with the people who attacked Kettlewell. I don't know why. But I'm bringing her back. I promise."
+  },
+  {
+   "line": 32,
+   "kind": "line",
+   "de": "Sie lebt. Joost, sie lebt.",
+   "en": "She's alive. Joost, she's alive."
+  },
+  {
+   "line": 35,
+   "kind": "choice",
+   "de": "(Lio unter dem Tisch anstoßen: Noch nicht.)",
+   "en": "(Nudge Lio under the table: Not yet.)"
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "... Ich hab in Duellkunde ein Ausreichend. Das wollte ich sagen.",
+   "en": "... I got a Pass in Duelling. That's what I wanted to say."
+  },
+  {
+   "line": 37,
+   "kind": "line",
+   "de": "Ausreichend! Das ist doch was! Ausreichend ist besser als ich je war!",
+   "en": "A Pass! Now that's something! A Pass is better than I ever managed!"
+  },
+  {
+   "line": 39,
+   "kind": "line",
+   "de": "Danke. Du hattest recht. Nicht heute. Nicht, solange ich sie nicht mitbringen kann.",
+   "en": "Thanks. You were right. Not today. Not until I can bring her home with me."
+  },
+  {
+   "line": 42,
+   "kind": "line",
+   "de": "Du schläfst im Zimmer unterm Dach. Die Möwen sind laut, aber man gewöhnt sich dran. Oder auch nicht.",
+   "en": "You're sleeping in the attic room. The gulls are loud, but you get used to it. Or you don't."
+  }
+ ]
+}

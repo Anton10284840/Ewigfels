@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N115_Seline.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Seline",
+   "en": "Seline"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Du. Akademie. Ich hab nicht um dich gebeten. Saphira hat dich geschickt.",
+   "en": "You. Academy. I didn't ask for you. Saphira sent you."
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Der Wurzelvater ist krank. Seit dem Winter. Seit dem Tag, an dem der Wald grau wurde.",
+   "en": "The Root Father is sick. Since winter. Since the day the forest turned grey."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Was ist der Wurzelvater?",
+   "en": "What is the Root Father?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Der älteste Baum im Raunwald. Er hält die Ader unter dem Wald im Takt. Wenn er hustet, hustet der ganze Wald.",
+   "en": "The oldest tree in Whisperwood. He keeps the vein beneath the forest in rhythm. When he coughs, the whole forest coughs."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Ich helfe. Was muss ich tun?",
+   "en": "I'll help. What do I need to do?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Erstmal mitkommen. Und nichts anfassen, was atmet.",
+   "en": "Come with me first. And don't touch anything that breathes."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "(Nicken)",
+   "en": "(Nod)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Gut. Wenig reden. Das mag der Wald.",
+   "en": "Good. Talk little. The forest likes that."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die Ranken am Wurzelherz sind krank. Grau. Sie greifen alles, was warm ist. Brenn sie weg. Aber nur die grauen.",
+   "en": "The vines at Rootheart are sick. Grey. They grab anything warm. Burn them away. But only the grey ones."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und wenn er aufwacht: nicht weglaufen. Er ist kein Feind. Er hat Schmerzen.",
+   "en": "And when he wakes: don't run. He's not an enemy. He's in pain."
+  }
+ ]
+}

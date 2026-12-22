@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M304_Aurelia_Finale.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Steh nicht so da. Hilf mir hoch.",
+   "en": "Don't just stand there. Help me up."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Die Hand reichen)",
+   "en": "(Offer your hand)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Nein. So. Erst die Hand schütteln. Dann hochziehen. Das macht man so.",
+   "en": "No. Like this. Shake hands first. Then pull me up. That's how it's done."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Gut gekämpft. Ich sage das genau einmal.",
+   "en": "Well fought. I'm saying that exactly once."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Du hättest fast gewonnen.",
+   "en": "You almost won."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Fast ist das hässlichste Wort, das es gibt. Aber danke.",
+   "en": "\"Almost\" is the ugliest word there is. But thank you."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Du hast dich zurückgehalten.",
+   "en": "You held back."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Habe ich nicht.",
+   "en": "I didn't."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Lüg mich nicht an. Ich hab gesehen, wie du das letzte Siegel abgebrochen hast.",
+   "en": "Don't lie to me. I saw you break off that last sigil."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "Ich wollte dir nicht wehtun.",
+   "en": "I didn't want to hurt you."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Das entscheide ich. Nicht du.",
+   "en": "That's my decision. Not yours."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Tu das nie wieder bei mir. Nie wieder. Ich will gegen dich gewinnen, nicht gegen deine Rücksicht.",
+   "en": "Never do that to me again. Never. I want to beat you, not your consideration."
+  }
+ ]
+}

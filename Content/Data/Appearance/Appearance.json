@@ -35,7 +35,7 @@
    "id": "koerper_mittel",
    "name": {
     "de": "Mittel",
-    "en": "Average"
+    "en": "Medium"
    },
    "asset": "/Game/Characters/Player/Body/SK_Body_Mittel.SK_Body_Mittel",
    "unlock": "start"
@@ -630,7 +630,7 @@
    "id": "tattoo_noten_hals",
    "name": {
     "de": "Notenranke am Hals",
-    "en": "Note vine (neck)"
+    "en": "Rune vine (neck)"
    },
    "kind": "tattoo",
    "asset": "/Game/Characters/Player/Marks/T_tattoo_noten_hals.T_tattoo_noten_hals",
@@ -652,7 +652,7 @@
    "id": "tattoo_wellen_arm",
    "name": {
     "de": "Lichtwellen am Arm",
-    "en": "Sound waves (arm)"
+    "en": "Light waves (arm)"
    },
    "kind": "tattoo",
    "asset": "/Game/Characters/Player/Marks/T_tattoo_wellen_arm.T_tattoo_wellen_arm",
@@ -685,7 +685,7 @@
    "id": "rune_klang",
    "name": {
     "de": "Leuchtende Runenlinie",
-    "en": "Glowing sound rune"
+    "en": "Glowing rune line"
    },
    "kind": "rune",
    "asset": "/Game/Characters/Player/Marks/T_rune_klang.T_rune_klang",
@@ -1091,7 +1091,7 @@
    "slot": "tasche",
    "name": {
     "de": "Notenmappe",
-    "en": "Sheet-music satchel"
+    "en": "Rune satchel"
    },
    "asset": "/Game/Characters/Player/Outfit/SK_tasche_notenmappe.SK_tasche_notenmappe",
    "unlock": "shop",

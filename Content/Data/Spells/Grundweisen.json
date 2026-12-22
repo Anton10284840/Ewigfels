@@ -74,7 +74,7 @@
       },
       "description": {
         "de": "Blitz: sofortiger Strahl aus den Fingern, 3er-Kette, der dritte Schlag knallt (mehr Schaden, Stoß, Druckring). Gefrorene Ziele zerspringen beim dritten Schlag (×2,5).",
-        "en": "Lightning: instant finger-beam, 3-hit chain with bonus damage and shockwave on the third hit. Frozen targets explode for ×2.5."
+        "en": "Lightning: an instant beam from your fingers, 3-hit chain; the third hit cracks (more damage, knockback, shock ring). Frozen targets shatter on the third hit (×2.5)."
       }
     },
     {
@@ -82,7 +82,7 @@
       "catalog_id": "K13",
       "name": {
         "de": "Runenschild",
-        "en": "Bell Ward"
+        "en": "Rune Shield"
       },
       "incantation": "Signimurus",
       "school": "Schutz",
@@ -130,7 +130,7 @@
       },
       "description": {
         "de": "Block. Perfektes Timing = Reinschein (Konter + Atem zurück).",
-        "en": "Block. Perfect timing yields Pure Chime (counter restore breath)."
+        "en": "Block. Perfect timing = Pure Shine (counter + Breath back)."
       }
     },
     {
@@ -140,7 +140,7 @@
       "_doc": "Konter nach gelungener Parade von K13 Runenschild, kein eigenes Siegel.",
       "name": {
         "de": "Reinschein",
-        "en": "Pure Chime"
+        "en": "Pure Shine"
       },
       "incantation": "Purilux",
       "school": "Schutz",
@@ -186,7 +186,7 @@
       },
       "description": {
         "de": "Konter nach gelungener Parade von K13 Runenschild, kein eigenes Siegel.",
-        "en": "Counter after successful parry with Bell Ward; not a standalone spell."
+        "en": "Counter after a successful parry with K13 Rune Shield; not a sigil of its own."
       }
     },
     {
@@ -195,7 +195,7 @@
       "catalog_id": "K02",
       "name": {
         "de": "Hammerglanz",
-        "en": "Hammer Tone"
+        "en": "Hammer Gleam"
       },
       "incantation": "Malleofulgor",
       "school": "Schlag",
@@ -253,7 +253,7 @@
       "_doc": "Wirft Gegner um (hoch und weit); gefrorene zerbrechen (×2,5).",
       "description": {
         "de": "Wirft Gegner um (hoch und weit); gefrorene zerbrechen (×2,5).",
-        "en": "Knocks foes over (high and far); frozen break for ×2.5."
+        "en": "Knocks foes over (high and far); frozen ones shatter (×2.5)."
       }
     },
     {
@@ -262,7 +262,7 @@
       "catalog_id": "K25",
       "name": {
         "de": "Glutsiegel",
-        "en": "Ember Air"
+        "en": "Ember Sigil"
       },
       "incantation": "Ardesignum",
       "school": "Elementar",
@@ -321,7 +321,7 @@
       },
       "description": {
         "de": "Feuerball, Brennen-Effekt.",
-        "en": "Fireball with burning effect."
+        "en": "Fireball, Burning effect."
       }
     },
     {
@@ -330,7 +330,7 @@
       "catalog_id": "K26",
       "name": {
         "de": "Frostsiegel",
-        "en": "Frost Air"
+        "en": "Frost Sigil"
       },
       "incantation": "Gelusignum",
       "school": "Elementar",
@@ -382,7 +382,7 @@
       "_doc": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerglanz oder Funkenstoß = Zerspringen.",
       "description": {
         "de": "Eislanze: friert das Ziel 2,5 s ein (Eisblock, keine Aktionen). Danach Hammerglanz oder Funkenstoß = Zerspringen.",
-        "en": "Ice lance freezes target for 2.5 s. Afterward Hammer or Spark Blast explodes it."
+        "en": "Ice lance: freezes the target for 2.5 s (ice block, no actions). Follow with Hammer Gleam or Spark Burst = Shatter."
       }
     }
   ],

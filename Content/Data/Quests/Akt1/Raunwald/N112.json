@@ -49,7 +49,7 @@
       "id": "s2_spur",
       "text": {
         "de": "Die Motten fliegen nach Westen. Aus Krähenhain klingt eine Spieluhr.",
-        "en": "The moths are flying west. A music box sounds from Krähenhain."
+        "en": "The moths are flying west. A music box plays in Crowgrove."
       },
       "objectives": [
         {
@@ -69,7 +69,7 @@
           "marker": "Mottenbaum",
           "text": {
             "de": "Übe mit den Kindern die Lockruf-Melodie (Zeichenfolge halten)",
-            "en": "Practise the Lure Call tune with the children (hold the sequence)"
+            "en": "Practise the Beckon tune with the children (hold the sequence)"
           }
         }
       ],
@@ -83,7 +83,7 @@
       "id": "s3_reigen",
       "text": {
         "de": "Sing die Motten vom Dornpfad zurück, ohne Krähenhain zu betreten. Dann tanzt der Reigen.",
-        "en": "Sing the moths back from the Thorn Path without entering Krähenhain. Then the dance begins."
+        "en": "Sing the moths back from the Thorn Path without entering Crowgrove. Then the dance begins."
       },
       "objectives": [
         {

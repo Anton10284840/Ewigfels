@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N325_Saffa.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Saffa",
+   "en": "Saffa"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ah, du bist zurück aus dem Grab. Und lebendig. Gut. Dann kann ich dich um etwas bitten.",
+   "en": "Ah, you're back from the tomb. And alive. Good. Then I can ask you a favour."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Seit du in der Schlucht warst, singt etwas in der großen Halle von Vor-Kael. Tief. Die ganze Nacht. Und wer zu nah kommt, den trifft der Ton wie eine Faust.",
+   "en": "Ever since you were in the gorge, something has been singing in the great hall of Vor-Kael. Deep. All night long. And anyone who gets too close is struck by the sound like a fist."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Meine Karawane muss durch die Schlucht. Drei Tage. Sonst verdirbt der Safran.",
+   "en": "My caravan has to go through the gorge. Three days. Otherwise the saffron spoils."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Was ist da drin?",
+   "en": "What's in there?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Die Alten sagen, sieben Sänger aus Stein haben dort für die Toten gesungen. Sechs sind zerfallen. Der siebte nie.",
+   "en": "The elders say seven singers of stone sang for the dead there. Six crumbled. The seventh never did."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Ich sehe nach.",
+   "en": "I'll take a look."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Gut. Und wenn er singt, sing zurück. Das sagen die Alten auch. Ich weiß nicht, was es heißt. Du vielleicht.",
+   "en": "Good. And if it sings, sing back. The elders say that too. I don't know what it means. Maybe you do."
+  }
+ ]
+}

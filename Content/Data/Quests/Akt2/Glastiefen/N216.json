@@ -21,7 +21,7 @@
       "id": "s1_fund",
       "text": {
         "de": "Folg dem Glimmen in den Glutstollen.",
-        "en": "Follow the glow into the ember shaft."
+        "en": "Follow the glow into the Ember Tunnel."
       },
       "objectives": [
         {
@@ -31,7 +31,7 @@
           "marker": "Glutstollen",
           "text": {
             "de": "Erreich den Glutstollen",
-            "en": "Reach the ember shaft"
+            "en": "Reach the Ember Tunnel"
           }
         },
         {
@@ -41,7 +41,7 @@
           "count": 3,
           "text": {
             "de": "Lös die Ketten (das Lichtschloss leuchtet im Takt der Stillen Hand)",
-            "en": "Release the chains (the sound lock beats in the Silent Hand's rhythm)"
+            "en": "Release the chains (the light lock glows in the Silent Hand's rhythm)"
           }
         }
       ],
@@ -64,7 +64,7 @@
           "target": "Glutdachs_Weg_Sprengen",
           "text": {
             "de": "Spreng den Schutt mit Prellschlag",
-            "en": "Blast the rubble with Rebound Strike"
+            "en": "Blast the rubble with Ricochet Strike"
           }
         },
         {
@@ -74,7 +74,7 @@
           "count": 3,
           "text": {
             "de": "Füttere ihn mit Glutwurzeln",
-            "en": "Feed him glow roots"
+            "en": "Feed him ember roots"
           }
         }
       ],

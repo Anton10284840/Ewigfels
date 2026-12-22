@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N322_Bek.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Der alte Bek",
+   "en": "Old Bek"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Setz dich nicht neben mich. Der Sand hört dann uns beide.",
+   "en": "Don't sit next to me. Then the sand hears us both."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ammar? Ja. Ich hab ihn vor dreißig Jahren hergebracht. Mit der Karawane. Ein junger Mann mit einer Kiste voller Muscheln.",
+   "en": "Ammar? Yes. I brought him here thirty years ago. With the caravan. A young man with a crate full of shells."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Warum Muscheln?",
+   "en": "Why shells?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "In Muscheln hält sich Klang. Er hat Stimmen gesammelt. Die alten, aus dem Sand. Jede Muschel eine.",
+   "en": "Sound keeps in shells. He collected voices. The old ones, from the sand. One per shell."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was ist mit ihm passiert?",
+   "en": "What happened to him?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Er hat zu lange zugehört. Am Ende hat er mit hundert Stimmen geredet. Nur nicht mit seiner eigenen.",
+   "en": "He listened too long. In the end he spoke with a hundred voices. Just not his own."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Als er kam, hat er seine erste Muschel besprochen. Selbst. Ich war dabei. Er hat gesagt, damit er nicht vergisst, wie er klingt.",
+   "en": "When he arrived, he recorded his first shell. Himself. I was there. He said it was so he wouldn't forget what he sounded like."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Die liegt noch in seinem Haus. Irgendwo. Zwischen hunderten anderen. Er weiß nicht mehr, welche.",
+   "en": "It's still in his house. Somewhere. Among hundreds of others. He doesn't remember which one."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich auch nicht. Ich bin alt. Ich weiß nur noch, wie er gelacht hat. Laut. Wie ein Esel. Wir haben alle mitgelacht.",
+   "en": "Neither do I. I'm old. All I remember is how he laughed. Loud. Like a donkey. We all laughed along."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M201_Wim.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Wim Hasel",
+   "en": "Wim Hasel"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ist das Boot dicht? Ganz sicher dicht? Wie tief ist der See? Bitte nicht sagen, wie tief.",
+   "en": "Is the boat watertight? Definitely watertight? How deep is the lake? Please don't tell me how deep."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Neunzig Meter.",
+   "en": "Ninety metres."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich hab gesagt, nicht sagen!",
+   "en": "I said don't tell me!"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Warte, bis du die Treppe siehst. Dann vergisst du den See.",
+   "en": "Wait till you see the stairs. Then you'll forget all about the lake."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Welche Treppe?",
+   "en": "What stairs?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Dreihundertzwölf Stufen. Ich hab sie zweimal gezählt. Einmal davon rückwärts.",
+   "en": "Three hundred and twelve steps. I counted them twice. Once backwards."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Halt dich an mir fest. Ich lass dich nicht los.",
+   "en": "Hold on to me. I won't let go."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Echt? Auch wenn ich spucke?",
+   "en": "Really? Even if I throw up?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Dann lässt er dich vielleicht doch los.",
+   "en": "Then maybe he will let go after all."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich hatte auch Angst. Letztes Jahr.",
+   "en": "I was scared too. Last year."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Wirklich? Du siehst nicht aus wie jemand, der Angst hat.",
+   "en": "Really? You don't look like someone who gets scared."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Doch. Sieht man an den Augenbrauen. Guck.",
+   "en": "Oh, they do. You can tell by the eyebrows. Look."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ich heiße Wim. Ich komm nach Moosgrund, hoffe ich. Meine Oma sagt, da sind die Netten.",
+   "en": "I'm Wim. I'm going to be in Mossdeep, I hope. My gran says that's where the nice ones are."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Darf ich ... darf ich mich beim Essen neben dich setzen? Nur die erste Woche. Oder zwei.",
+   "en": "Can I ... can I sit next to you at meals? Just the first week. Or two."
+  }
+ ]
+}

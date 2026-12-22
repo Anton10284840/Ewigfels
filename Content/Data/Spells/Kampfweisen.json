@@ -7,7 +7,7 @@
       "catalog_id": "K12",
       "name": {
         "de": "Prallring",
-        "en": "Timpani Clap"
+        "en": "Rebound Ring"
       },
       "incantation": "Orbiplausus",
       "school": "Schlag",
@@ -58,7 +58,7 @@
       },
       "description": {
         "de": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Runen über dem Kopf).",
-        "en": "Slap: shockwave around the caster stuns everyone every 3s (orbiting notes above their head)."
+        "en": "Clap: shock ring around the Wright, stuns everyone for 3 s (runes circling overhead)."
       }
     },
     {
@@ -67,7 +67,7 @@
       "catalog_id": "K15",
       "name": {
         "de": "Haltesiegel",
-        "en": "Holding Song"
+        "en": "Holding Sigil"
       },
       "incantation": "Tenesignum",
       "school": "Schutz",
@@ -144,7 +144,7 @@
       },
       "description": {
         "de": "Hebt das Ziel 4 s in die Luft (Schweberinge). Nochmal drücken = zu Boden schmettern: Schaden, Druckwelle, Betäubung.",
-        "en": "Lifts the target airborne for 4s (hover rings). Press again to slam: damage, shockwave, stun."
+        "en": "Lifts the target into the air for 4 s (hover rings). Press again to slam it down: damage, shockwave, stun."
       }
     },
     {
@@ -153,7 +153,7 @@
       "catalog_id": "K04",
       "name": {
         "de": "Zugstrahl",
-        "en": "Pull Tone"
+        "en": "Pull Beam"
       },
       "incantation": "Trahiradius",
       "school": "Schlag",
@@ -204,7 +204,7 @@
       },
       "description": {
         "de": "Lichtband greift das Ziel und reißt es heran. Danach Hammerglanz = Combo Schlagzug.",
-        "en": "Sound band grapples and pulls the target. Follow up with Hammertone for combo strike."
+        "en": "A band of light grabs the target and yanks it in. Follow with Hammer Gleam = Pull-Strike combo."
       }
     },
     {
@@ -213,7 +213,7 @@
       "catalog_id": "K28",
       "name": {
         "de": "Sturmsiegel",
-        "en": "Storm Air"
+        "en": "Storm Sigil"
       },
       "incantation": "Tempestilux",
       "school": "Elementar",
@@ -272,7 +272,7 @@
       },
       "description": {
         "de": "Kettenblitz: springt vom ersten Ziel auf 2 weitere (bis 9 m). Nasse Ziele nehmen doppelten Schaden.",
-        "en": "Chain lightning hops to two additional targets up to 9m. Wet targets take double damage."
+        "en": "Chain lightning: jumps from the first target to 2 more (up to 9 m). Wet targets take double damage."
       }
     }
   ]

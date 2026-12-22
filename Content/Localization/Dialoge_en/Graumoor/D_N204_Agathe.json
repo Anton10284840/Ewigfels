@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N204_Agathe.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Agathe Dornfeld",
+   "en": "Agathe Dornfeld"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Mutter Quendel",
+   "en": "Mother Quendel"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Da bist du ja, mein Herzchen.",
+   "en": "There you are, my little heart."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Komm, setz dich. Oder tanz. Hier tanzt jeder irgendwann.",
+   "en": "Come, sit down. Or dance. Everyone dances here sooner or later."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Agathe.",
+   "en": "Agathe."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "... Quendel?",
+   "en": "... Quendel?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich hab als Letzte Ja gesagt. Damals. Ich sag jetzt als Erste Nein.",
+   "en": "I was the last to say yes. Back then. Now I'm the first to say no."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Komm nach Hause. Die Frösche haben nach dir gefragt. Fünfzig Jahre lang.",
+   "en": "Come home. The frogs have been asking after you. For fifty years."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich hab ihnen nur nicht wehtun wollen. Den Bauern. Ich wollte nur, dass niemand mehr geht.",
+   "en": "I never wanted to hurt them. The farmers. I only wanted nobody to leave any more."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Sie können sie loslassen. Es geht niemand für immer.",
+   "en": "You can let them go. Nobody leaves forever."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Loslassen. Ja. Das hab ich nie gekonnt. Die Fäden waren das Einzige, was blieb.",
+   "en": "Let go. Yes. I never could. The threads were the only thing that stayed."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "(Schweigend die Treppe freimachen, damit Quendel zu ihr kann)",
+   "en": "(Silently clear the stairs so Quendel can reach her)"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Gib mir die Hand, du alte Spinne.",
+   "en": "Give me your hand, you old spider."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "... Na gut. Na gut, mein Herzchen.",
+   "en": "... All right. All right, my little heart."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Lassen Sie die Bauern frei.",
+   "en": "Set the farmers free."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Damit sie gehen? Wie alle gehen? Nein, mein Herzchen. Hier geht keiner mehr.",
+   "en": "So they can leave? The way everyone leaves? No, my little heart. Nobody leaves here any more."
+  },
+  {
+   "line": 27,
+   "kind": "choice",
+   "de": "Die Hüter haben Ihnen Unrecht getan.",
+   "en": "The Wardens wronged you."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Ja. Und jetzt kommt die Akademie und sagt mir, was Recht ist. Wie freundlich.",
+   "en": "Yes. And now the Academy comes and tells me what's right. How kind."
+  },
+  {
+   "line": 30,
+   "kind": "choice",
+   "de": "Ich hole Quendel.",
+   "en": "I'll fetch Quendel."
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Quendel. Die kommt nicht. Die ist nie gekommen.",
+   "en": "Quendel. She won't come. She never came."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Tanz mit mir, Herzchen. Eins, zwei, drei. Ringel, Ringel, Reihe.",
+   "en": "Dance with me, little heart. One, two, three. Ring-a-ring o' roses."
+  }
+ ]
+}

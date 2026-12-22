@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M202_Varn.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ausbilder Varn",
+   "en": "Instructor Varn"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ach. Du. Ich hab gehofft, dass ich dich nicht sehe. Und gehofft, dass doch.",
+   "en": "Oh. You. I was hoping I wouldn't see you. And hoping I would."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Es tut mir leid. Das im Wald. Ich weiß nicht mehr viel. Nur den Takt. Eins, zwei, drei, vier. Immer. Auch im Schlaf.",
+   "en": "I'm sorry. About the forest. I don't remember much. Only the beat. One, two, three, four. Always. Even in my sleep."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was ist passiert? Wer hat Ihnen das angetan?",
+   "en": "What happened? Who did this to you?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich weiß es nicht. Ich ... es ist alles wie hinter Glas.",
+   "en": "I don't know. I ... it's all like behind glass."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Bitte nicht drängen. Wenn man drängt, wird das Glas dicker.",
+   "en": "Please don't push. When you push, the glass gets thicker."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Es ist nicht Ihre Schuld.",
+   "en": "It's not your fault."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Doch. Ich hab den Stein gekauft. Freiwillig. Ich konnte nicht schlafen.",
+   "en": "It is. I bought the stone. Of my own free will. I couldn't sleep."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Sich zu ihm setzen und warten)",
+   "en": "(Sit down beside him and wait)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "... Danke. Die meisten fragen. Du sitzt einfach.",
+   "en": "... Thank you. Most people ask. You just sit."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Der Stein. Ja. Ein Händler. Grauer Mantel. Er sagte, der Stein hilft gegen Schlaflosigkeit. Er glimmte. So angenehm still.",
+   "en": "The stone. Yes. A trader. Grey coat. He said the stone helps with sleeplessness. It glowed. So pleasantly quiet."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ich hab geschlafen wie ein Kind. Und dann hab ich nicht mehr aufgehört, im Takt zu gehen.",
+   "en": "I slept like a baby. And then I never stopped walking to the beat."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Der Händler. Er roch nach Moor. Nach Torf und Nebel. Er kam aus dem Graumoor. Da bin ich ganz sicher.",
+   "en": "The trader. He smelled of bog. Of peat and mist. He came from Greymoor. I'm quite sure of that."
+  }
+ ]
+}

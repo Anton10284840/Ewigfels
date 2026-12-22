@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein kleiner Funke zündet Kerzen, Laternen und Lunten."
+    "de": "Ein kleiner Funke zündet Kerzen, Laternen und Lunten.", "en": "A tiny spark lights candles, lanterns and fuses."
    },
    "learn": {
     "how": "entdecken",
@@ -28,7 +28,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Wärmetupfer",
-    "en": "Warm Dab"
+    "en": "Warm Touch"
    },
    "grundton": "Glut",
    "wirkart": "tippen",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Ding wird warm: Tee, kalte Hände, eine Bank im Winter."
+    "de": "Ein Ding wird warm: Tee, kalte Hände, eine Bank im Winter.", "en": "Something gets warm: tea, cold hands, a bench in winter."
    },
    "learn": {
     "how": "entdecken",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Eine glühende Linie in der Luft oder auf dem Boden, zum Malen und Schreiben (10 s)."
+    "de": "Eine glühende Linie in der Luft oder auf dem Boden, zum Malen und Schreiben (10 s).", "en": "A glowing line in the air or on the ground, for drawing and writing (10 s)."
    },
    "learn": {
     "how": "entdecken",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Wärmezone um dich: trocknet nasse Kleidung, hält Kälte ab."
+    "de": "Wärmezone um dich: trocknet nasse Kleidung, hält Kälte ab.", "en": "A warm zone around you: dries wet clothes, keeps the cold out."
    },
    "learn": {
     "how": "entdecken",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Schwarm Funkenfliegen tanzt aus deinen Fingern. Zündet Öl in 2 m Nähe."
+    "de": "Ein Schwarm Funkenfliegen tanzt aus deinen Fingern. Zündet Öl in 2 m Nähe.", "en": "A swarm of spark-flies dances from your fingers. Ignites oil within 2 m."
    },
    "learn": {
     "how": "entdecken",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Innere Wärme, 5 Minuten Kälteschutz."
+    "de": "Innere Wärme, 5 Minuten Kälteschutz.", "en": "Inner warmth: 5 minutes of protection from the cold."
    },
    "learn": {
     "how": "entdecken",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Alle Lichter im Raum flackern auf und werden heller."
+    "de": "Alle Lichter im Raum flackern auf und werden heller.", "en": "Every light in the room flickers up and burns brighter."
    },
    "learn": {
     "how": "entdecken",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Getränk wird kalt, eine kleine Eisperle fällt hinein."
+    "de": "Ein Getränk wird kalt, eine kleine Eisperle fällt hinein.", "en": "A drink turns cold and a little ice pearl drops into it."
    },
    "learn": {
     "how": "entdecken",
@@ -175,7 +175,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Frosttupfer",
-    "en": "Frost Dab"
+    "en": "Frost Touch"
    },
    "grundton": "Firn",
    "wirkart": "tippen",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Eisblumen auf Fenster und Gegenständen, kleine Pfützen frieren."
+    "de": "Eisblumen auf Fenster und Gegenständen, kleine Pfützen frieren.", "en": "Frost flowers on windows and objects; small puddles freeze."
    },
    "learn": {
     "how": "entdecken",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Schrift aus Reif auf jeder Fläche, schmilzt nach einer Stunde (geheime Botschaften)."
+    "de": "Schrift aus Reif auf jeder Fläche, schmilzt nach einer Stunde (geheime Botschaften).", "en": "Writing in hoarfrost on any surface; melts after an hour (secret messages)."
    },
    "learn": {
     "how": "entdecken",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein kleiner Schneewirbel um dich, wie in einer Schneekugel."
+    "de": "Ein kleiner Schneewirbel um dich, wie in einer Schneekugel.", "en": "A little flurry of snow around you, like inside a snow globe."
    },
    "learn": {
     "how": "entdecken",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Atemwolke aus Eiskristallen, die kurz zu kleinen Tierfiguren wird."
+    "de": "Atemwolke aus Eiskristallen, die kurz zu kleinen Tierfiguren wird.", "en": "A breath cloud of ice crystals that briefly turns into little animal figures."
    },
    "learn": {
     "how": "entdecken",
@@ -259,7 +259,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Ruhezauber",
-    "en": "Calm Song"
+    "en": "Calm Charm"
    },
    "grundton": "Firn",
    "wirkart": "summen",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Du wirst ruhig: Schluckauf weg, Hände zittern nicht (Präzisions-Minispiele leichter)."
+    "de": "Du wirst ruhig: Schluckauf weg, Hände zittern nicht (Präzisions-Minispiele leichter).", "en": "You calm down: hiccups gone, hands steady (precision minigames get easier)."
    },
    "learn": {
     "how": "entdecken",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Eine Pfütze oder ein Bach vor dir trägt 3 s lang (Eisscholle zum Drüberhüpfen)."
+    "de": "Eine Pfütze oder ein Bach vor dir trägt 3 s lang (Eisscholle zum Drüberhüpfen).", "en": "A puddle or stream in front of you holds your weight for 3 s (an ice floe to hop across)."
    },
    "learn": {
     "how": "entdecken",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Kleiner Stromschlag: Haare stehen zu Berge, Schläfer wachen auf."
+    "de": "Kleiner Stromschlag: Haare stehen zu Berge, Schläfer wachen auf.", "en": "A tiny electric shock: hair stands on end, sleepers wake up."
    },
    "learn": {
     "how": "entdecken",
@@ -322,7 +322,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Laufschein",
-    "en": "Rolling Tone"
+    "en": "Rolling Gleam"
    },
    "grundton": "Strom",
    "wirkart": "tippen",
@@ -330,7 +330,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Gegenstand rollt oder fährt los (Wagen, Murmel, Kreisel)."
+    "de": "Ein Gegenstand rollt oder fährt los (Wagen, Murmel, Kreisel).", "en": "An object starts rolling or moving (cart, marble, spinning top)."
    },
    "learn": {
     "how": "entdecken",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Wind folgt deiner Hand: blättert Seiten um, bläst Staub, füllt Segel."
+    "de": "Wind folgt deiner Hand: blättert Seiten um, bläst Staub, füllt Segel.", "en": "Wind follows your hand: turns pages, blows dust, fills sails."
    },
    "learn": {
     "how": "entdecken",
@@ -372,7 +372,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Kleiner Wirbel sammelt Blätter, Federn und lose Münzen ein."
+    "de": "Kleiner Wirbel sammelt Blätter, Federn und lose Münzen ein.", "en": "A little whirlwind gathers up leaves, feathers and loose coins."
    },
    "learn": {
     "how": "entdecken",
@@ -393,7 +393,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Zettel fliegt zu jemandem in Sichtweite."
+    "de": "Ein Zettel fliegt zu jemandem in Sichtweite.", "en": "A note flies to someone within sight."
    },
    "learn": {
     "how": "entdecken",
@@ -414,7 +414,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Du summst einen Marsch und läufst 60 s etwas schneller."
+    "de": "Du summst einen Marsch und läufst 60 s etwas schneller.", "en": "You hum a march and run a bit faster for 60 s."
    },
    "learn": {
     "how": "entdecken",
@@ -435,7 +435,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Der Pfiff zeigt Wände und versteckte Hohlräume (hilft, Geheimgänge zu finden)."
+    "de": "Der Pfiff zeigt Wände und versteckte Hohlräume (hilft, Geheimgänge zu finden).", "en": "The whistle reveals walls and hidden hollows (helps find secret passages)."
    },
    "learn": {
     "how": "entdecken",
@@ -456,7 +456,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Wassertropfen: gießt eine Pflanze, löscht eine Kerze."
+    "de": "Ein Wassertropfen: gießt eine Pflanze, löscht eine Kerze.", "en": "A drop of water: waters a plant, puts out a candle."
    },
    "learn": {
     "how": "entdecken",
@@ -469,7 +469,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Waschtupfer",
-    "en": "Wash Dab"
+    "en": "Wash Touch"
    },
    "grundton": "Quell",
    "wirkart": "tippen",
@@ -477,7 +477,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Reinigt Gegenstand oder Kleidung (Ruß, Schlamm, Tinte weg)."
+    "de": "Reinigt Gegenstand oder Kleidung (Ruß, Schlamm, Tinte weg).", "en": "Cleans an object or clothing (soot, mud, ink, gone)."
    },
    "learn": {
     "how": "entdecken",
@@ -498,7 +498,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Wasser folgt einer Linie: Rinnen füllen, kleine Bäche umleiten."
+    "de": "Wasser folgt einer Linie: Rinnen füllen, kleine Bäche umleiten.", "en": "Water follows a line: fill gutters, redirect little streams."
    },
    "learn": {
     "how": "entdecken",
@@ -511,7 +511,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Tropfenschirm",
-    "en": "Drop Umbrella"
+    "en": "Drop Shield"
    },
    "grundton": "Quell",
    "wirkart": "kreisen",
@@ -519,7 +519,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Regen perlt um dich herum ab."
+    "de": "Regen perlt um dich herum ab.", "en": "Rain beads off all around you."
    },
    "learn": {
     "how": "entdecken",
@@ -540,7 +540,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Schillernde Blasen. Kinder und Tiere lieben das."
+    "de": "Schillernde Blasen. Kinder und Tiere lieben das.", "en": "Shimmering bubbles. Children and animals love them."
    },
    "learn": {
     "how": "entdecken",
@@ -553,7 +553,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Linderzauber",
-    "en": "Soothing Song"
+    "en": "Soothing Charm"
    },
    "grundton": "Quell",
    "wirkart": "summen",
@@ -561,7 +561,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Heilt Kratzer und kleine Wunden außerhalb des Kampfes."
+    "de": "Heilt Kratzer und kleine Wunden außerhalb des Kampfes.", "en": "Heals scratches and small wounds outside of combat."
    },
    "learn": {
     "how": "entdecken",
@@ -582,7 +582,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt Wasserquellen und Fische in der Nähe (Angeln)."
+    "de": "Zeigt Wasserquellen und Fische in der Nähe (Angeln).", "en": "Reveals nearby springs and fish (fishing)."
    },
    "learn": {
     "how": "entdecken",
@@ -603,7 +603,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Kiesel fliegt weit (Ablenkung, ferne Glocke treffen)."
+    "de": "Ein Kiesel fliegt weit (Ablenkung, ferne Glocke treffen).", "en": "A pebble flies far (distraction, hitting a distant bell)."
    },
    "learn": {
     "how": "entdecken",
@@ -616,7 +616,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Festtupfer",
-    "en": "Steady Dab"
+    "en": "Steady Touch"
    },
    "grundton": "Grund",
    "wirkart": "tippen",
@@ -624,7 +624,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Wackelnde Dinge stehen fest: Tisch, Leiter, Stapel."
+    "de": "Wackelnde Dinge stehen fest: Tisch, Leiter, Stapel.", "en": "Wobbly things stand firm: table, ladder, stack."
    },
    "learn": {
     "how": "entdecken",
@@ -645,7 +645,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Eine Linie aus Erde und Staub am Boden (Weg markieren, Spiele aufmalen)."
+    "de": "Eine Linie aus Erde und Staub am Boden (Weg markieren, Spiele aufmalen).", "en": "A line of earth and dust on the ground (mark a path, draw out games)."
    },
    "learn": {
     "how": "entdecken",
@@ -666,7 +666,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Sand ordnet sich zu einem Muster oder einer kleinen Burg."
+    "de": "Sand ordnet sich zu einem Muster oder einer kleinen Burg.", "en": "Sand arranges itself into a pattern or a little castle."
    },
    "learn": {
     "how": "entdecken",
@@ -687,7 +687,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Staub von Regalen blasen (zeigt verborgene Schrift). Alle niesen."
+    "de": "Staub von Regalen blasen (zeigt verborgene Schrift). Alle niesen.", "en": "Blows dust off shelves (reveals hidden writing). Everyone sneezes."
    },
    "learn": {
     "how": "entdecken",
@@ -708,7 +708,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Du stehst fest: Wind und Glatteis schubsen dich nicht."
+    "de": "Du stehst fest: Wind und Glatteis schubsen dich nicht.", "en": "You stand firm: wind and black ice can't push you around."
    },
    "learn": {
     "how": "entdecken",
@@ -729,7 +729,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Steine antworten: zeigt Erzadern und Fossilien in der Nähe."
+    "de": "Steine antworten: zeigt Erzadern und Fossilien in der Nähe.", "en": "Stones answer: reveals ore veins and fossils nearby."
    },
    "learn": {
     "how": "entdecken",
@@ -750,7 +750,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Eine Knospe öffnet sich, eine Blume blüht auf."
+    "de": "Eine Knospe öffnet sich, eine Blume blüht auf.", "en": "A bud opens, a flower blooms."
    },
    "learn": {
     "how": "entdecken",
@@ -763,7 +763,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Wachstupfer",
-    "en": "Grow Dab"
+    "en": "Grow Touch"
    },
    "grundton": "Wachs",
    "wirkart": "tippen",
@@ -771,7 +771,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Eine Pflanze wächst ein Stück (Kräuter schneller ernten)."
+    "de": "Eine Pflanze wächst ein Stück (Kräuter schneller ernten).", "en": "A plant grows a little (harvest herbs faster)."
    },
    "learn": {
     "how": "entdecken",
@@ -792,7 +792,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Eine dünne Ranke wächst entlang deiner Linie (Deko, kurzes Geländer)."
+    "de": "Eine dünne Ranke wächst entlang deiner Linie (Deko, kurzes Geländer).", "en": "A thin vine grows along your line (decoration, a quick handrail)."
    },
    "learn": {
     "how": "entdecken",
@@ -813,7 +813,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Blumen sprießen im Kreis um dich (Deko, Fotomodus)."
+    "de": "Blumen sprießen im Kreis um dich (Deko, Fotomodus).", "en": "Flowers sprout in a circle around you (decoration, photo mode)."
    },
    "learn": {
     "how": "entdecken",
@@ -834,7 +834,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Pollenwolke lockt Bienen und Schmetterlinge."
+    "de": "Pollenwolke lockt Bienen und Schmetterlinge.", "en": "A cloud of pollen lures bees and butterflies."
    },
    "learn": {
     "how": "entdecken",
@@ -847,7 +847,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Frischzauber",
-    "en": "Freshness Song"
+    "en": "Freshness Charm"
    },
    "grundton": "Wachs",
    "wirkart": "summen",
@@ -855,7 +855,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Essen bleibt frisch, welke Blumen richten sich auf."
+    "de": "Essen bleibt frisch, welke Blumen richten sich auf.", "en": "Food stays fresh, wilted flowers perk up."
    },
    "learn": {
     "how": "entdecken",
@@ -876,7 +876,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Vögel antworten und landen auf deiner Hand."
+    "de": "Vögel antworten und landen auf deiner Hand.", "en": "Birds answer and land on your hand."
    },
    "learn": {
     "how": "entdecken",
@@ -897,7 +897,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein kleines Leselicht schwebt 60 s neben dir."
+    "de": "Ein kleines Leselicht schwebt 60 s neben dir.", "en": "A little reading light floats beside you for 60 s."
    },
    "learn": {
     "how": "entdecken",
@@ -910,7 +910,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Klopfschein",
-    "en": "Knock Tone"
+    "en": "Knock Gleam"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -918,7 +918,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Anklopfen zeigt, was innen ist: hohl, voll, Geheimfach?"
+    "de": "Anklopfen zeigt, was innen ist: hohl, voll, Geheimfach?", "en": "Knocking reveals what's inside: hollow, full, secret compartment?"
    },
    "learn": {
     "how": "entdecken",
@@ -939,7 +939,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Eine Fläche wird spiegelnd (Frisur prüfen, Licht umlenken)."
+    "de": "Eine Fläche wird spiegelnd (Frisur prüfen, Licht umlenken).", "en": "A surface turns reflective (check your hair, redirect light)."
    },
    "learn": {
     "how": "entdecken",
@@ -960,7 +960,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Geräusche um dich werden gedämpft, deine Schritte leise."
+    "de": "Geräusche um dich werden gedämpft, deine Schritte leise.", "en": "Sounds around you are muffled, your footsteps go quiet."
    },
    "learn": {
     "how": "entdecken",
@@ -981,7 +981,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Flüstern fliegt zu einer Person bis 20 m weit."
+    "de": "Ein Flüstern fliegt zu einer Person bis 20 m weit.", "en": "A whisper flies to someone up to 20 m away."
    },
    "learn": {
     "how": "entdecken",
@@ -994,7 +994,7 @@
    "heft": "grundformen",
    "name": {
     "de": "Merkzeichen",
-    "en": "Memory Hum"
+    "en": "Waymark"
    },
    "grundton": "Hall",
    "wirkart": "summen",
@@ -1002,7 +1002,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Merkt sich einen Ort als Markierung auf der Karte."
+    "de": "Merkt sich einen Ort als Markierung auf der Karte.", "en": "Remembers a place as a marker on the map."
    },
    "learn": {
     "how": "entdecken",
@@ -1023,7 +1023,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ruft Begleiter oder Reittier zu dir."
+    "de": "Ruft Begleiter oder Reittier zu dir.", "en": "Calls your companion or mount to you."
    },
    "learn": {
     "how": "entdecken",

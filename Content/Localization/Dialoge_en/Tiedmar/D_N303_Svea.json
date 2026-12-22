@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N303_Svea.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Svea Moor",
+   "en": "Svea Moor"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "DU MUSST LANGSAM REDEN. ICH HAB WACHS IN DEN OHREN.",
+   "en": "YOU HAVE TO TALK SLOWLY. I'VE GOT WAX IN MY EARS."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Entschuldigung. Ich weiß nie, wie laut ich bin.",
+   "en": "Sorry. I never know how loud I am."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "(Langsam) Warum das Wachs?",
+   "en": "(Slowly) Why the wax?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Wegen der Glocken. Wer sie hört, geht ins Wasser. Ich höre sie nicht. Darum brauch ich kein Seil. Ich bin die Einzige ohne Seil.",
+   "en": "Because of the bells. Anyone who hears them walks into the water. I can't hear them. So I don't need a rope. I'm the only one without a rope."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Langsam) Was ist hier los?",
+   "en": "(Slowly) What's going on here?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Bei Ebbe läuten die Glocken unterm Watt. Dann laufen alle los. Die Seile halten sie. Meistens.",
+   "en": "At low tide the bells ring under the mudflats. Then everyone starts walking. The ropes hold them back. Mostly."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Mein Papa singt die Glocken. Er ist der Kapitän. Er will nicht, dass jemand ertrinkt. Darum hat er die Seile gemacht. Aber er hört nicht auf zu singen.",
+   "en": "My dad sings the bells. He's the captain. He doesn't want anyone to drown. That's why he made the ropes. But he won't stop singing."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Er sagt, er kann nicht. Er sagt, seine Leute wollen nach Hause.",
+   "en": "He says he can't. He says his people want to come home."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Wer sind seine Leute?",
+   "en": "Who are his people?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Die Mannschaft. Von der Heringskönigin. Die sind alle ertrunken. Vor dreißig Jahren. Ich war noch nicht mal geboren.",
+   "en": "The crew. Of the Herring Queen. They all drowned. Thirty years ago. I wasn't even born yet."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich rede mit ihm.",
+   "en": "I'll talk to him."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Er wohnt im Schiff. Dem Haus, das umgekehrt ist. Und er sitzt immer mit dem Rücken zur Tür. Nicht erschrecken.",
+   "en": "He lives in the ship. The house that's upside down. And he always sits with his back to the door. Don't get a fright."
+  }
+ ]
+}

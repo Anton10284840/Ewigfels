@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N205_Quendel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mutter Quendel",
+   "en": "Mother Quendel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Halt die Pfähle! Ankerhalt! Bei allen Fröschen, halt sie fest!",
+   "en": "Hold the posts! Anchor Hold! By all the frogs, hold them fast!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Das ist sie. Die Königin. Seit dreihundert Jahren im Teich. Sie kommt nie raus. Nie.",
+   "en": "That's her. The Queen. Three hundred years in the pond. She never comes out. Never."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Sie ist krank. Das Bohren bei Altwacht. Die Rune hat sie vergiftet. Sie greift nicht an, sie sucht Hilfe. Wie ein Kind, das an die Tür schlägt.",
+   "en": "She's sick. The drilling at Oldwatch. The rune poisoned her. She isn't attacking, she's looking for help. Like a child hammering on a door."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Bring mich zum Teich. Lösch die Irrlichter, sie fressen ihre Kraft. Dann zeichne ich sie gesund.",
+   "en": "Get me to the pond. Put out the wisps, they're eating her strength. Then I'll draw her well again."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die Pumpen. Die verdammten Pumpen von Aurenburg. Sie haben ihr den halben Teich genommen. Sie hat Angst. Wer Angst hat, schlägt.",
+   "en": "The pumps. The cursed pumps of Aurenburg. They took half her pond. She's frightened. Frightened things lash out."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich kann sie nicht mehr gesund zeichnen. Da ist nichts mehr, wo man zeichnen könnte. Vertreib sie. Bitte nicht töten. Vertreib sie in den Süden.",
+   "en": "I can't draw her well any more. There's nothing left to draw on. Drive her off. Please don't kill her. Drive her south."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ich mach das.",
+   "en": "I'll do it."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich weiß. Darum hab ich dich gerufen.",
+   "en": "I know. That's why I called you."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Das ist meine Schuld, oder?",
+   "en": "This is my fault, isn't it?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Schuld ist ein Wort für später. Jetzt ist Wasser.",
+   "en": "Fault is a word for later. Now is water."
+  }
+ ]
+}

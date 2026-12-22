@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N314_Gidi_Rudel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Gidi",
+   "en": "Gidi"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Sie hat dich angeschaut. Lange. Dann hat sie die Welpen geleckt. Dann ist sie gegangen.",
+   "en": "She looked at you. For a long time. Then she licked the pups. Then she left."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Das heißt Danke. Bei Wölfen.",
+   "en": "That means thank you. Among wolves."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Und jetzt?",
+   "en": "And now?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Jetzt weiß der Fürst, dass du nicht der Dieb bist. Wölfe reden miteinander. Mehr als Menschen.",
+   "en": "Now the Prince knows you're not the thief. Wolves talk to each other. More than people do."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Du redest heute viel.",
+   "en": "You're chatty today."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "(Er wird rot.) Ich mag Wölfe.",
+   "en": "(He blushes.) I like wolves."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Wenn der Fürst wütend ist, geh ihm nicht nach. Geh zu ihm hin. Und bleib stehen. Er entscheidet.",
+   "en": "If the Prince is angry, don't follow him. Walk up to him. And stand still. He decides."
+  }
+ ]
+}

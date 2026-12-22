@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_Dorf_Wenke.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Kapitänin Wenke Haff",
+   "en": "Captain Wenke Haff"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Wetterbericht: Süden klar, zum ersten Mal seit vierzig Jahren. Man hört Stillwasser bis hier. Ich hab geheult. Sag's keinem.",
+   "en": "Weather report: south's clear, first time in forty years. You can hear Stillwater all the way over here. I cried. Don't tell anyone."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Wetterbericht für dich persönlich: freundlich, leicht bewölkt, Aussicht auf Pfannkuchen.",
+   "en": "Weather report for you personally: friendly, slightly cloudy, chance of pancakes."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Was brauchst du?",
+   "en": "What do you need?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Bringst du mir ein Siegel bei?",
+   "en": "Will you teach me a Sigil?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Wasser und Wege, das ist mein Fach. Segelwind, Laternenboot, Nebellicht, Ankerhalt. Und das Brückensiegel, aber nur für zwei. Allein fällst du rein.",
+   "en": "Water and ways, that's my trade. Sail Wind, Lantern Boat, Fog Light, Anchor Hold. And the Bridge Sigil, but only for two. On your own, you fall in."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wie bei Jupp gilt bei mir: erst was zurückgeben. Hilf in der Werft, dann reden wir.",
+   "en": "Same rule as Jupp's: give something back first. Help out at the boatyard, then we'll talk."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Kann ich ein Boot leihen?",
+   "en": "Can I borrow a boat?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Kannst du. Ruderboot kostet nichts, Segelboot zwei Silber. Bring sie heil zurück. Die Boote, nicht die Silber.",
+   "en": "You can. Rowing boat's free, sailing boat's two silver. Bring them back in one piece. The boats, not the silver."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Wie war das Meer?",
+   "en": "What was the sea like?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Groß. Laut. Ehrlich. Ich war zwanzig Jahre draußen. Dann hab ich mich in einen See verliebt. Kleiner, aber er hört zu.",
+   "en": "Big. Loud. Honest. I was out there twenty years. Then I fell in love with a lake. Smaller, but it listens."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Mach's gut, Kapitänin.",
+   "en": "Take care, Captain."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Mach's besser. Und Ostwind meiden.",
+   "en": "Take better care. And steer clear of the east wind."
+  }
+ ]
+}

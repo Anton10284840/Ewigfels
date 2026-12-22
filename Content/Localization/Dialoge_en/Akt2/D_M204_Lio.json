@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M204_Lio.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Altwacht. Halb versunken, voller Leute in Schwarz, die im Takt graben. Super. Genau mein Urlaubsziel.",
+   "en": "Oldwatch. Half sunk, full of people in black digging to a beat. Great. My dream holiday."
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Zwei Wege rein. Über die eingestürzten Türme, leise. Oder durchs Tor, laut, mit viel Funkenschnipp.",
+   "en": "Two ways in. Over the collapsed towers, quietly. Or through the gate, loudly, with lots of Spark Snap."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Leise. Wir wollen wissen, was sie graben.",
+   "en": "Quietly. We want to know what they're digging for."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Leise. Gut. Ich kann leise. Ich war mal eine ganze Minute leise. Mara hat die Zeit gestoppt.",
+   "en": "Quietly. Fine. I can do quiet. I was quiet for a whole minute once. Mara timed it."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Durchs Tor. Bevor sie fertig sind.",
+   "en": "Through the gate. Before they're finished."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ja! Endlich mal jemand, der nicht erst ein Buch liest.",
+   "en": "Yes! Finally someone who doesn't read a book first."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Was, wenn Mara hier ist?",
+   "en": "What if Mara's here?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "... Dann frag ich sie, warum sie nie geschrieben hat. Und dann renn ich weg. Oder sie. Mal sehen, wer schneller ist.",
+   "en": "... Then I'll ask her why she never wrote. And then I'll run away. Or she will. We'll see who's faster."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Und falls wir getrennt werden: Treffpunkt am Tor. Und falls einer von uns in ein Loch fällt: Der andere springt nicht hinterher. Okay?",
+   "en": "And if we get separated: meet at the gate. And if one of us falls down a hole: the other one doesn't jump in after. Okay?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Okay. Ich spring trotzdem hinterher. Nur dass du's weißt.",
+   "en": "Okay. I'll jump in after you anyway. Just so you know."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N123_Hedda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hedda",
+   "en": "Hedda"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Weg! Einfach weg! Das Rezept meiner Großmutter! Es lag in der Mehldose, wie seit sechzig Jahren!",
+   "en": "Gone! Just gone! My grandmother's recipe! It was in the flour tin, like it has been for sixty years!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich hab vor Kummer schon zwei Bleche Pflaumenkuchen gebacken. Und eins Brot. Und ich weiß nicht mal mehr, wofür.",
+   "en": "I've already baked two trays of plum cake out of grief. And one of bread. And I don't even know what for any more."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wer könnte es genommen haben?",
+   "en": "Who could have taken it?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich sag's dir: Ole Butterfass. Uferlicht. Der Pfannkuchenkönig. Der wollte schon immer wissen, warum meine Schnecken besser sind als seine Pfannkuchen.",
+   "en": "I'll tell you: Ole Butterfass. Shorelight. The Pancake King. He's always wanted to know why my buns are better than his pancakes."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Kannst du es nicht auswendig?",
+   "en": "Don't you know it by heart?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Doch. Fast. Aber das letzte Gewürz. Das Geheimnis. Das hat Oma nur aufgeschrieben, nie gesagt.",
+   "en": "I do. Almost. But the last spice. The secret. Grandma only ever wrote that down, never said it."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Fahr nach Uferlicht und frag ihn. Freundlich. Und wenn er lügt, wirf ihm einen Pfannkuchen ins Gesicht. Er hat ja genug.",
+   "en": "Go to Shorelight and ask him. Nicely. And if he lies, throw a pancake in his face. He's got plenty."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Hier, nimm eine Schnecke mit. Die vorletzten nach Omas Rezept. Wahrscheinlich.",
+   "en": "Here, take a bun with you. The second-to-last ones from Grandma's recipe. Probably."
+  }
+ ]
+}

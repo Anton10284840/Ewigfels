@@ -125,7 +125,7 @@
           "marker": "NPC_Morchel",
           "text": {
             "de": "Frag Großmutter Morchel nach dem stillen Jungen von früher",
-            "en": "Ask Grandmother Morchel about the quiet boy from long ago"
+            "en": "Ask Granny Morchel about the quiet boy from long ago"
           }
         },
         {
@@ -145,7 +145,7 @@
           "marker": "NPC_Gernot",
           "text": {
             "de": "Lass Gernot Borke in Pilzhausen den abgebrochenen Flügel neu schnitzen",
-            "en": "Have Gernot Borke in Pilzhausen carve a new wing for the broken one"
+            "en": "Have Gernot Borke in Shroomstead carve a new wing for the broken one"
           }
         }
       ],

@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Die Kinderbande von Uferlicht nimmt nur Mutige auf. Drei Mutproben, dann bist du dabei. Die vierte war nicht abgemacht.",
-    "en": "Uferlicht's gang of children only takes the brave. Three dares and you're in. The fourth one wasn't part of the deal."
+    "en": "Shorelight's gang of children only takes the brave. Three dares and you're in. The fourth one wasn't part of the deal."
   },
   "dialogues": [
     "D_N102_Pips",
@@ -81,7 +81,7 @@
       "id": "s2_glocke",
       "text": {
         "de": "Pips hat eine letzte Mutprobe: in Stillwasser eine Glocke auswickeln. Entscheide, was du dazu sagst.",
-        "en": "Pips has one last dare: unwrap a bell in Stillwasser. Decide what you say to that."
+        "en": "Pips has one last dare: unwrap a bell in Stillwater. Decide what you say to that."
       },
       "objectives": [
         {
@@ -105,7 +105,7 @@
       "id": "s3_matti",
       "text": {
         "de": "Matti ist weg. Er ist allein nach Stillwasser gegangen, um zu beweisen, dass er mutig ist.",
-        "en": "Matti is gone. He went to Stillwasser alone to prove he is brave."
+        "en": "Matti is gone. He went to Stillwater alone to prove he is brave."
       },
       "objectives": [
         {
@@ -134,7 +134,7 @@
           "marker": "NPC_Pips",
           "text": {
             "de": "Bring Matti nach Uferlicht zurück",
-            "en": "Bring Matti back to Uferlicht"
+            "en": "Bring Matti back to Shorelight"
           }
         }
       ],

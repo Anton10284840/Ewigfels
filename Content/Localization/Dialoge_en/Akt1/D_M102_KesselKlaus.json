@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M102_KesselKlaus.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Kessel Klaus",
+   "en": "Kettle Klaus"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Hmpf. Noch einer. Füße vom Kaminsims, Hände weg vom Deckel, Tee gibt's um sieben. Ich bin Klaus. Der Älteste. Merk dir das.",
+   "en": "Hmph. Another one. Feet off the mantelpiece, hands off the lid, tea's at seven. I'm Klaus. The eldest. Remember that."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Und sag nie \"Blechkanne\" zu mir. Der Letzte, der das gesagt hat, hat drei Wochen lauwarmen Tee getrunken.",
+   "en": "And never call me “tin pot”. The last one who did drank lukewarm tea for three weeks."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ah, ein neuer Geist. Ich bin Klaus der Zweite, der gebildete Bruder. Wusstest du, dass Wasser bei uns auf dem Fels zwei Grad früher kocht? Natürlich nicht. Darum bist du ja hier.",
+   "en": "Ah, a new mind. I am Klaus the Second, the educated brother. Did you know that up here on the rock, water boils two degrees early? Of course you didn't. That's why you're here."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Heyyy! Frischfleisch! Ich bin Klausi, der Coole. Willst du einen Trick sehen? Ich kann \"Seemannsgarn\" pfeifen, rückwärts.",
+   "en": "Heyyy! Fresh meat! I'm Klausi, the cool one. Wanna see a trick? I can whistle “Sailor's Yarn”. Backwards."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Okay, eigentlich kann ich's nur vorwärts. Aber sehr laut.",
+   "en": "Okay, really I can only do it forwards. But very loudly."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ach Gottchen, komm rein, du bist ja ganz kalt vom See! Ich bin Klärchen. Ja, ich weiß, ich bin auch ein Klaus, aber mich nennen alle Klärchen. Setz dich, ich mach dir was Warmes.",
+   "en": "Oh, goodness me, come in, you're frozen from the lake! I'm Clara. Yes, I know, I'm a Klaus too, but everyone calls me Clara. Sit down, I'll make you something warm."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Hallo, Klaus. Freut mich.",
+   "en": "Hello, Klaus. Nice to meet you."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Na also. Höflich. Das gibt einen Pluspunkt in meinem Buch. Ich hab kein Buch. Aber wenn ich eins hätte.",
+   "en": "There we go. Polite. That's a gold star in my book. I don't have a book. But if I did."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Ein sprechender Teekessel. Natürlich.",
+   "en": "A talking kettle. Of course."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Und du bist ein sprechender Mensch. Natürlich. Wir sind quitt.",
+   "en": "And you're a talking human. Of course. We're even."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "(Den Deckel anheben und reinschauen)",
+   "en": "(Lift the lid and peek inside)"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "HEY! Privatsphäre! Ich guck dir doch auch nicht in die Ohren!",
+   "en": "HEY! Privacy! I don't go looking in your ears!"
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Dein Zimmer ist die Treppe hoch, dritte Tür. Morgen um halb sieben pfeif ich. Laut. Gewöhn dich dran.",
+   "en": "Your room's up the stairs, third door. Tomorrow at half six I whistle. Loudly. Get used to it."
+  }
+ ]
+}

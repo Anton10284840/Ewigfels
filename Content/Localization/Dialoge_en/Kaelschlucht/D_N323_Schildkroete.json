@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N323_Schildkroete.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Runenschildkröte",
+   "en": "Rune Tortoise"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Kemi",
+   "en": "Kemi"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "(Sie kaut langsam. Sehr langsam. Dann hebt sie den Kopf, und die Zeichen auf dem Panzer leuchten, eins nach dem anderen.)",
+   "en": "(It chews slowly. Very slowly. Then it lifts its head, and the signs on its shell light up, one after another.)"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Es leuchtet! Schnell, lies vor! Ich schreib mit!",
+   "en": "It's glowing! Quick, read it out! I'll write it down!"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "(Die Zeichen formen eine Strophe. Du kannst sie lesen, ohne es gelernt zu haben.)",
+   "en": "(The signs form a verse. You can read it without ever having learned how.)"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "*„Elin, die Kleine, sang mit den Steinen. / Elin, die Kleine, schlief unter Sternen. / Und als sie schwieg, schwieg das ganze Becken. / Und keiner sang mehr, bis jemand kommt.“*",
+   "en": "*“Elin, the little one, sang with the stones. / Elin, the little one, slept under stars. / And when she fell silent, the whole basin fell silent. / And no one sang again, until someone comes.”*"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Wer ist Elin?",
+   "en": "Who's Elin?"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Ein Kind. Vor sehr langer Zeit.",
+   "en": "A child. A very long time ago."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das ist traurig. ... Aber auch schön. Das letzte Wort. „Bis jemand kommt.“ Das heißt, es geht weiter, oder?",
+   "en": "That's sad. ... But beautiful too. The last bit. “Until someone comes.” That means it goes on, right?"
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Das erzähle ich dir, wenn du älter bist.",
+   "en": "I'll tell you when you're older."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich bin zehn! Das ist alt! ... Okay. Aber ich schreib es auf. Dann vergesse ich es nicht.",
+   "en": "I'm ten! That's old! ... Okay. But I'm writing it down. Then I won't forget."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "(Sie blinzelt. Einmal. Dann zieht sie den Kopf ein und schläft.)",
+   "en": "(It blinks. Once. Then it pulls in its head and sleeps.)"
+  }
+ ]
+}

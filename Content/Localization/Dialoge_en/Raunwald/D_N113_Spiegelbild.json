@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N113_Spiegelbild.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Wendelines Spiegelbild",
+   "en": "Wendeline's Reflection"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Oh! Du kannst mich sehen? Du tanzt ja furchtbar. Herrlich! Noch mal!",
+   "en": "Oh! You can see me? You dance terribly. Marvellous! Again!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sie hat dich geschickt, oder? Wendeline. Sie will, dass ich zurückkomme und still hinter ihr stehe. Dreihundert Jahre hab ich still gestanden.",
+   "en": "She sent you, didn't she? Wendeline. She wants me to come back and stand quietly behind her. Three hundred years I've stood quietly."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Sie vermisst dich. Und ohne dich kann sie nicht zaubern.",
+   "en": "She misses you. And without you she can't do magic."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Vermisst. Hm. Hat sie das gesagt?",
+   "en": "Misses me. Hm. Did she say that?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "... Gut. Ich komm zurück. Aber jeden Vollmond geh ich tanzen. Das sagst du ihr. Wörtlich.",
+   "en": "... Fine. I'll come back. But every full moon I go dancing. Tell her that. Word for word."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Bleib hier, wenn du glücklich bist.",
+   "en": "Stay here, if you're happy."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wirklich? Du sagst nicht, dass ich muss?",
+   "en": "Really? You're not saying I have to?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Dann sag ihr, sie soll in den Teich schauen statt in den Spiegel. Da schick ich ihr manchmal ein Winken. Und ein bisschen Zauber. Aber nur ein bisschen.",
+   "en": "Then tell her to look into the pond instead of the mirror. I'll send her a wave now and then. And a little magic. But only a little."
+  }
+ ]
+}

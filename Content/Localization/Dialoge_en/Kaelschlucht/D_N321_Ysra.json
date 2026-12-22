@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N321_Ysra.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ysra",
+   "en": "Ysra"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Vierzig Höckerlaufer, zwölf Treiber, ein Dünenschreiter. So bin ich losgezogen. Jetzt sind es vierzig, zwölf und keiner.",
+   "en": "Forty humprunners, twelve drovers, one dune strider. That's how I set out. Now it's forty, twelve and none."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Er heißt Funke. Er ist jung. Er erschrickt vor seinem eigenen Schatten, wirklich, ich hab es gesehen.",
+   "en": "His name's Funke. He's young. He's scared of his own shadow, truly, I've seen it."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wo ist er verschwunden?",
+   "en": "Where did he disappear?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Drei Wegstunden östlich, im Dünenmeer. Ein Sandsturm kam, er ist gerannt. Und hinter ihm hat sich der Sand bewegt.",
+   "en": "Three hours' walk east, in the Dune Sea. A sandstorm came, he bolted. And behind him the sand moved."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was ist ein Dünenschreiter?",
+   "en": "What's a dune strider?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ein Laufvogel, so hoch wie ein Zelt. Schneller als alles auf zwei Beinen. Und der treueste Freund, wenn er einmal vertraut. Wenn.",
+   "en": "A running bird as tall as a tent. Faster than anything on two legs. And the most loyal friend there is, once he trusts you. If."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Der Gräber jagt ihn. Der Gräber hört jeden Schritt im Sand. Der Kleine ist leicht, aber nicht leicht genug, wenn er Angst hat. Und er hat immer Angst.",
+   "en": "The Burrower is hunting him. The Burrower hears every step in the sand. The little one's light, but not light enough when he's scared. And he's always scared."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Bring ihn zurück. Wenn er bei dir bleiben will, soll er bei dir bleiben. Ich glaube, er braucht jemanden, der nicht so laut ist wie wir.",
+   "en": "Bring him back. If he wants to stay with you, let him stay with you. I think he needs someone who isn't as loud as we are."
+  }
+ ]
+}

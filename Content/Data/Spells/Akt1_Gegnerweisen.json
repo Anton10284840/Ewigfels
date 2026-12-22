@@ -438,7 +438,7 @@
     },
     {
       "id": "glocke_droehnen",
-      "name": {"de": "Dröhnen", "en": "Tolling Shock"},
+      "name": {"de": "Dröhnen", "en": "Rumbling Boom"},
       "school": "Gegner",
       "unlock": "hidden",
       "kind": "gegner",

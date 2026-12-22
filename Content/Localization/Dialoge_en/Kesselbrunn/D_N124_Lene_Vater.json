@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N124_Lene_Vater.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lene",
+   "en": "Lene"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Kuno Hartmann",
+   "en": "Kuno Hartmann"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Wo ... Wie lange war ich ... Meine Hände tun weh.",
+   "en": "Where ... How long was I ... My hands hurt."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "PAPA!",
+   "en": "PAPA!"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Lene? Lenchen? Was machst du hier oben? Es ist ... es ist Herbst? Es war doch gerade noch Frühling.",
+   "en": "Lene? Lenchen? What are you doing up here? It's ... it's autumn? It was spring just a moment ago."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ich hab deine Lampe geputzt. Jeden Abend. Du musst sie jetzt anmachen.",
+   "en": "I polished your lamp. Every evening. You have to light it now."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Jeden Abend? ... Komm her. Komm auf die Schultern. Wie früher.",
+   "en": "Every evening? ... Come here. Up on my shoulders. Like before."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Still danebenstehen)",
+   "en": "(Stand quietly to one side)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Danke. Wer auch immer du bist. Danke.",
+   "en": "Thank you. Whoever you are. Thank you."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Sie war jeden Tag am Hang und hat nach Ihnen gerufen.",
+   "en": "She was on the slope every day, calling for you."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich hab's gehört. Glaub ich. Wie durch Watte. Ich konnte nicht aufhören zu hämmern.",
+   "en": "I heard it. I think. Like through cotton wool. I couldn't stop hammering."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Siehst du, ich hab gesagt, die verspricht es richtig. Nicht wie Erwachsene.",
+   "en": "See, I told you, this one promises properly. Not like grown-ups."
+  }
+ ]
+}

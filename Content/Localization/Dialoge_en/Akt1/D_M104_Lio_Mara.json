@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M104_Lio_Mara.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hast du gesehen? Mundharmonika-Zungen. Messing. Für drei Kupfer. Das ist geschenkt.",
+   "en": "Did you see? Harmonica reeds. Brass. For three coppers. That's practically free."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Du hast doch schon eine Mundharmonika.",
+   "en": "You've already got a harmonica."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Die ist nicht für mich.",
+   "en": "It's not for me."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Für wen ist die?",
+   "en": "Who's it for?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Für ... für jemanden.",
+   "en": "For ... for someone."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Meine Schwester. Mara. Sie hat mir das Spielen beigebracht. Und das Schnippen. Und den Netzknoten. Eigentlich alles.",
+   "en": "My sister. Mara. She taught me to play. And to snap. And the net knot. Pretty much everything."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Sie ist weg. Seit drei Jahren. Einfach weg. Am Abend vorher haben wir uns gestritten, wegen nichts. Wegen einer blöden Mütze.",
+   "en": "She's gone. Three years now. Just gone. The night before, we had a fight, over nothing. Over a stupid hat."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Das ist nicht deine Schuld, Lio.",
+   "en": "It's not your fault, Lio."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Sagen alle. Sagt Mama. Sagt der Pfarrer in Tiedmar. Glaubt keiner.",
+   "en": "Everyone says that. Mum says it. The priest in Tiedmar says it. Nobody believes it."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Vielleicht finden wir sie.",
+   "en": "Maybe we'll find her."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Wir? ... Ja. Wir. Das klingt gut.",
+   "en": "We? ... Yeah. We. That sounds good."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "(Ihm die Hand auf die Schulter legen)",
+   "en": "(Put a hand on his shoulder)"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "... Danke.",
+   "en": "... Thanks."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "So. Genug traurig. Wenn du's irgendwem erzählst, sag ich allen, dass du beim Boot fast gekotzt hast.",
+   "en": "Right. Enough sad stuff. If you tell anyone, I'll tell everyone you nearly threw up on the boat."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "... Ich kauf ihr trotzdem die Zunge. Falls sie wiederkommt. Dann hat sie gleich was zum Spielen.",
+   "en": "... I'm still buying her the reed. In case she comes back. Then she'll have something to play straight away."
+  }
+ ]
+}

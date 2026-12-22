@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M107_Edda_Nachsitzen.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Fünfzig Glimmfalter. Jeder muss fliegen. Wer einen entkommen lässt, faltet zehn neue.",
+   "en": "Fifty Glimmermoths. Every one must fly. Let one escape and you fold ten new ones."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Das ist ...",
+   "en": "That's ..."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Fünfzig, Herr Vandermeer.",
+   "en": "Fifty, Mr Vandermeer."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Was haben Sie in der Stummen Kammer gesucht?",
+   "en": "What were you looking for in the Mute Chamber?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ein Zeichen. Es stand im Raureif auf meiner Fensterbank.",
+   "en": "A symbol. It appeared in the hoarfrost on my windowsill."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Raureif. Im Herbst. Zeigen Sie es mir.",
+   "en": "Hoarfrost. In autumn. Show me."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "*Nym.* Das heißt Echo.",
+   "en": "*Nym.* It means echo."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Nichts. Wir wollten nur gucken.",
+   "en": "Nothing. We just wanted a look."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Niemand schleicht nachts an Ottilie vorbei, um nur zu gucken. Nicht einmal Herr Vandermeer.",
+   "en": "Nobody sneaks past Ottilie at night just for a look. Not even Mr Vandermeer."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ich wäre beleidigt, wenn das nicht stimmen würde.",
+   "en": "I'd be offended if that weren't true."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Herr Staub hat mir heute Morgen ein Buch gebracht. Es lag offen auf dem Pult der Kammer. Es glimmt.",
+   "en": "Mr Staub brought me a book this morning. It was lying open on the lectern in the Chamber. It's glowing."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Haben Sie es angefasst?",
+   "en": "Did you touch it?"
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Ja. Es hat ... im Puls meines Herzens geglimmt.",
+   "en": "Yes. It ... glowed in time with my heartbeat."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Manche Bücher lesen zurück. Fassen Sie es nicht noch einmal an.",
+   "en": "Some books read back. Don't touch it again."
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "Nein.",
+   "en": "No."
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Gut. Dann bleibt das so.",
+   "en": "Good. Then let's keep it that way."
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Falten Sie. Und Herr Vandermeer: Ihr Falter fliegt rückwärts. Das ist eine eigene Kunst. Leider keine nützliche.",
+   "en": "Fold. And Mr Vandermeer: your moth is flying backwards. That is an art in itself. Sadly not a useful one."
+  }
+ ]
+}

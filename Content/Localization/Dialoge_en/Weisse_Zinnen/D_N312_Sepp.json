@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N312_Sepp.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Sepp Almer",
+   "en": "Sepp Almer"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Psst. Leise. Die Kleinen schlafen. Die Großen auch. Alle schlafen. Nur summen tun sie.",
+   "en": "Shh. Quiet. The little ones are sleeping. The big ones too. They're all sleeping. They're just humming."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Hörst du's? Mmmmm. Seit drei Wochen. Jeder Laib. Ich hab mit ihnen geredet. Ich hab ihnen vorgesungen. Sie summen einfach weiter.",
+   "en": "Hear it? Mmmmm. For three weeks now. Every wheel. I've talked to them. I've sung to them. They just keep on humming."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Vielleicht sind sie glücklich.",
+   "en": "Maybe they're happy."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Käse ist nicht glücklich. Käse ist gut oder schlecht. Glücklich ist der, der ihn isst.",
+   "en": "Cheese isn't happy. Cheese is good or bad. Happy is whoever eats it."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Schmeckt er noch?",
+   "en": "Does it still taste good?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Besser als je. Das ist ja das Unheimliche. Er schmeckt nach Gewitter. Nach Gewitter und Haselnuss.",
+   "en": "Better than ever. That's the creepy part. It tastes of thunderstorms. Thunderstorms and hazelnut."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Der Keller ist in der Höhle oben am Hang. Seit mein Urgroßvater ihn gegraben hat. Geh rauf und schau. Ich trau mich nicht. Ich hab Angst, dass es Geister sind.",
+   "en": "The cellar's in the cave up on the slope. Ever since my great-grandfather dug it. Go up and have a look. I don't dare. I'm scared it's ghosts."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Oder schlimmer: Schimmel.",
+   "en": "Or worse: mould."
+  }
+ ]
+}

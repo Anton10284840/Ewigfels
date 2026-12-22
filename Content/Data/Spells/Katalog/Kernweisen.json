@@ -20,10 +20,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Basisprojektil aus den Fingerspitzen, schnelle 3er-Kette."
+    "de": "Basisprojektil aus den Fingerspitzen, schnelle 3er-Kette.", "en": "Basic projectile from your fingertips, a quick 3-hit chain."
    },
    "combo": {
-    "de": "Der dritte Treffer stößt zurück."
+    "de": "Der dritte Treffer stößt zurück.", "en": "The third hit knocks back."
    },
    "learn": {
     "how": "start",
@@ -40,7 +40,7 @@
    "kind": "kern",
    "name": {
     "de": "Hammerglanz",
-    "en": "Hammer Tone"
+    "en": "Hammer Gleam"
    },
    "school": "schlag",
    "chord": [
@@ -54,10 +54,10 @@
    "hands": "two",
    "delivery_hint": "cone",
    "description": {
-    "de": "Schwere Schockwelle nach vorne, wirft Gegner um."
+    "de": "Schwere Schockwelle nach vorne, wirft Gegner um.", "en": "Heavy forward shockwave that knocks enemies down."
    },
    "combo": {
-    "de": "Herangezogene Gegner nehmen doppelten Schaden, gefrorene zerbrechen."
+    "de": "Herangezogene Gegner nehmen doppelten Schaden, gefrorene zerbrechen.", "en": "Pulled-in enemies take double damage; frozen ones shatter."
    },
    "learn": {
     "how": "unterricht",
@@ -74,7 +74,7 @@
    "kind": "kern",
    "name": {
     "de": "Splitterglanz",
-    "en": "Shard Choir"
+    "en": "Shard Gleam"
    },
    "school": "schlag",
    "chord": [
@@ -88,10 +88,10 @@
    "hands": "one",
    "delivery_hint": "cone",
    "description": {
-    "de": "Fächer aus Quarzsplittern, auf kurze Distanz stark."
+    "de": "Fächer aus Quarzsplittern, auf kurze Distanz stark.", "en": "A fan of quartz shards, strong at close range."
    },
    "combo": {
-    "de": "Durchschlägt Eisrüstung."
+    "de": "Durchschlägt Eisrüstung.", "en": "Pierces ice armour."
    },
    "learn": {
     "how": "unterricht",
@@ -108,7 +108,7 @@
    "kind": "kern",
    "name": {
     "de": "Zugstrahl",
-    "en": "Pull Tone"
+    "en": "Pull Beam"
    },
    "school": "schlag",
    "chord": [
@@ -122,10 +122,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Zieht einen Gegner oder ein Objekt zu dir heran."
+    "de": "Zieht einen Gegner oder ein Objekt zu dir heran.", "en": "Pulls an enemy or object towards you."
    },
    "combo": {
-    "de": "Danach Hammerglanz = Combo „Schlagzug“."
+    "de": "Danach Hammerglanz = Combo „Schlagzug“.", "en": "Follow with Hammer Gleam = “Haul Slam” combo."
    },
    "learn": {
     "how": "unterricht",
@@ -142,7 +142,7 @@
    "kind": "kern",
    "name": {
     "de": "Prellschlag",
-    "en": "Ricochet Note"
+    "en": "Ricochet Strike"
    },
    "school": "schlag",
    "chord": [
@@ -156,10 +156,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Ein Lichtball, der bis zu dreimal von Wänden abprallt."
+    "de": "Ein Lichtball, der bis zu dreimal von Wänden abprallt.", "en": "A ball of light that bounces off walls up to three times."
    },
    "combo": {
-    "de": "Trifft Glocken und Schalter um die Ecke (Rätsel), jeder Abprall +20 % Schaden."
+    "de": "Trifft Glocken und Schalter um die Ecke (Rätsel), jeder Abprall +20 % Schaden.", "en": "Hits bells and switches around corners (puzzles); each bounce +20 % damage."
    },
    "learn": {
     "how": "unterricht",
@@ -175,7 +175,7 @@
    "kind": "kern",
    "name": {
     "de": "Zerrzeichen",
-    "en": "Rending Tone"
+    "en": "Rending Sign"
    },
    "school": "schlag",
    "chord": [
@@ -189,10 +189,10 @@
    "hands": "two",
    "delivery_hint": "beam",
    "description": {
-    "de": "Kanalisierter Strahl, bricht Schilde."
+    "de": "Kanalisierter Strahl, bricht Schilde.", "en": "Channelled beam that breaks shields."
    },
    "combo": {
-    "de": "Gegen Bannmagier-Schilde Pflicht."
+    "de": "Gegen Bannmagier-Schilde Pflicht.", "en": "A must against Ban Mage shields."
    },
    "learn": {
     "how": "unterricht",
@@ -209,7 +209,7 @@
    "kind": "kern",
    "name": {
     "de": "Lichtpfeil",
-    "en": "Arrow Note"
+    "en": "Light Arrow"
    },
    "school": "schlag",
    "chord": [
@@ -223,10 +223,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Aufladbarer Fernschuss, sehr präzise, trifft Schwachpunkte."
+    "de": "Aufladbarer Fernschuss, sehr präzise, trifft Schwachpunkte.", "en": "Chargeable long-range shot, very precise, hits weak points."
    },
    "combo": {
-    "de": "Schwachpunkt-Treffer betäubt 1 s."
+    "de": "Schwachpunkt-Treffer betäubt 1 s.", "en": "Weak-point hits stun for 1 s."
    },
    "learn": {
     "how": "meister",
@@ -242,7 +242,7 @@
    "kind": "kern",
    "name": {
     "de": "Trommelfeuer",
-    "en": "Drumfire"
+    "en": "Barrage"
    },
    "school": "schlag",
    "chord": [
@@ -256,10 +256,10 @@
    "hands": "two",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Kanalisierte Salve vieler kleiner Schläge."
+    "de": "Kanalisierte Salve vieler kleiner Schläge.", "en": "Channelled barrage of many small strikes."
    },
    "combo": {
-    "de": "Gut gegen Schwärme (Pilzbrut, Glimmermotten unter Runenbrecher-Bann)."
+    "de": "Gut gegen Schwärme (Pilzbrut, Glimmermotten unter Runenbrecher-Bann).", "en": "Good against swarms (Sporelings, glimmer moths under a Runebreaker's spell)."
    },
    "learn": {
     "how": "unterricht",
@@ -275,7 +275,7 @@
    "kind": "kern",
    "name": {
     "de": "Stoßkette",
-    "en": "Strike Cadence"
+    "en": "Strike Chain"
    },
    "school": "schlag",
    "chord": [
@@ -289,10 +289,10 @@
    "hands": "one",
    "delivery_hint": "melee",
    "description": {
-    "de": "Nahkampf: drei Handstöße, jeder mit eigenem Schein."
+    "de": "Nahkampf: drei Handstöße, jeder mit eigenem Schein.", "en": "Melee: three palm strikes, each with its own gleam."
    },
    "combo": {
-    "de": "Wer im Takt drückt, bekommt beim dritten Stoß Atem zurück. Nach einer Reinschein-Parade doppelt stark."
+    "de": "Wer im Takt drückt, bekommt beim dritten Stoß Atem zurück. Nach einer Reinschein-Parade doppelt stark.", "en": "Press in rhythm and the third strike gives you Breath back. Twice as strong after a Pure Shine parry."
    },
    "learn": {
     "how": "unterricht",
@@ -308,7 +308,7 @@
    "kind": "kern",
    "name": {
     "de": "Schwerbrecher",
-    "en": "Bass Breaker"
+    "en": "Heavy Breaker"
    },
    "school": "schlag",
    "chord": [
@@ -322,10 +322,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Stampfen: Bodenwelle in alle Richtungen, wirft Gegner hoch."
+    "de": "Stampfen: Bodenwelle in alle Richtungen, wirft Gegner hoch.", "en": "Stomp: a ground wave in all directions that launches enemies."
    },
    "combo": {
-    "de": "Hochgeworfene Gegner + Haltesiegel = sie bleiben oben."
+    "de": "Hochgeworfene Gegner + Haltesiegel = sie bleiben oben.", "en": "Launched enemies + Holding Sigil = they stay up."
    },
    "learn": {
     "how": "meister",
@@ -355,10 +355,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Rundumschlag, stößt alle Umzingelnden weg."
+    "de": "Rundumschlag, stößt alle Umzingelnden weg.", "en": "Spinning strike that knocks back everyone surrounding you."
    },
    "combo": {
-    "de": "Mit Glutsiegel davor entsteht ein Feuerring."
+    "de": "Mit Glutsiegel davor entsteht ein Feuerring.", "en": "With Ember Sigil first, it creates a ring of fire."
    },
    "learn": {
     "how": "unterricht",
@@ -374,7 +374,7 @@
    "kind": "kern",
    "name": {
     "de": "Prallring",
-    "en": "Timpani Clap"
+    "en": "Rebound Ring"
    },
    "school": "schlag",
    "chord": [
@@ -388,10 +388,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Hände zusammenklatschen, Druckwelle betäubt eine Gruppe 3 s."
+    "de": "Hände zusammenklatschen, Druckwelle betäubt eine Gruppe 3 s.", "en": "Clap your hands: a shockwave stuns a group for 3 s."
    },
    "combo": {
-    "de": "Betäubte Gegner + Sturmsiegel = Blitzkette über alle."
+    "de": "Betäubte Gegner + Sturmsiegel = Blitzkette über alle.", "en": "Stunned enemies + Storm Sigil = chain lightning across all of them."
    },
    "learn": {
     "how": "meister",
@@ -407,7 +407,7 @@
    "kind": "kern",
    "name": {
     "de": "Runenschild",
-    "en": "Bell Ward"
+    "en": "Rune Shield"
    },
    "school": "schutz",
    "chord": [
@@ -421,10 +421,10 @@
    "hands": "one",
    "delivery_hint": "shield",
    "description": {
-    "de": "Block. Perfektes Timing = Reinschein (Konter + Atem zurück)."
+    "de": "Block. Perfektes Timing = Reinschein (Konter + Atem zurück).", "en": "Block. Perfect timing = Pure Shine (counter + Breath back)."
    },
    "combo": {
-    "de": "Basis jeder Verteidigung."
+    "de": "Basis jeder Verteidigung.", "en": "The basis of every defence."
    },
    "learn": {
     "how": "start",
@@ -441,7 +441,7 @@
    "kind": "kern",
    "name": {
     "de": "Spiegelschein",
-    "en": "Mirror Tone"
+    "en": "Mirror Shine"
    },
    "school": "schutz",
    "chord": [
@@ -455,10 +455,10 @@
    "hands": "one",
    "delivery_hint": "shield",
    "description": {
-    "de": "Reflektiert 2 s lang alle Projektile."
+    "de": "Reflektiert 2 s lang alle Projektile.", "en": "Reflects all projectiles for 2 s."
    },
    "combo": {
-    "de": "Reflektierte Glut zündet Öl."
+    "de": "Reflektierte Glut zündet Öl.", "en": "Reflected Ember ignites oil."
    },
    "learn": {
     "how": "unterricht",
@@ -475,7 +475,7 @@
    "kind": "kern",
    "name": {
     "de": "Haltesiegel",
-    "en": "Holding Song"
+    "en": "Holding Sigil"
    },
    "school": "schutz",
    "chord": [
@@ -489,10 +489,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Hält einen Gegner 4 s in der Luft fest; nochmal wirken schmettert ihn zu Boden."
+    "de": "Hält einen Gegner 4 s in der Luft fest; nochmal wirken schmettert ihn zu Boden.", "en": "Holds an enemy in the air for 4 s; cast again to slam it to the ground."
    },
    "combo": {
-    "de": "Festgehaltene Gegner + Sturmsiegel = Kettenstrom."
+    "de": "Festgehaltene Gegner + Sturmsiegel = Kettenstrom.", "en": "Held enemies + Storm Sigil = Chain Surge."
    },
    "learn": {
     "how": "unterricht",
@@ -509,7 +509,7 @@
    "kind": "kern",
    "name": {
     "de": "Schlummerlicht",
-    "en": "Lullaby"
+    "en": "Slumberlight"
    },
    "school": "schutz",
    "chord": [
@@ -523,10 +523,10 @@
    "hands": "one",
    "delivery_hint": "cone",
    "description": {
-    "de": "Schläfert schwache Gegner und Tiere 8 s ein. Ein Treffer weckt sie."
+    "de": "Schläfert schwache Gegner und Tiere 8 s ein. Ein Treffer weckt sie.", "en": "Puts weak enemies and animals to sleep for 8 s. A hit wakes them."
    },
    "combo": {
-    "de": "Schlafende Gegner = Überraschungsangriff. Nicht bei Bossen."
+    "de": "Schlafende Gegner = Überraschungsangriff. Nicht bei Bossen.", "en": "Sleeping enemies = surprise attack. Not on bosses."
    },
    "learn": {
     "how": "unterricht",
@@ -556,10 +556,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Fängt Stürze ab und lässt dich 3 s sanft schweben. Grundlage für das spätere Gleiten."
+    "de": "Fängt Stürze ab und lässt dich 3 s sanft schweben. Grundlage für das spätere Gleiten.", "en": "Breaks falls and lets you float gently for 3 s. The basis for gliding later on."
    },
    "combo": {
-    "de": "Mit Windstoß nach unten springt man höher."
+    "de": "Mit Windstoß nach unten springt man höher.", "en": "A downward Gust makes you jump higher."
    },
    "learn": {
     "how": "unterricht",
@@ -575,7 +575,7 @@
    "kind": "kern",
    "name": {
     "de": "Atemwende",
-    "en": "Breath Turn"
+    "en": "Second Breath"
    },
    "school": "schutz",
    "chord": [
@@ -589,10 +589,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Heilt über Zeit und füllt Atem."
+    "de": "Heilt über Zeit und füllt Atem.", "en": "Heals over time and refills Breath."
    },
    "combo": {
-    "de": "Begleiter wird mitgeheilt (Talent)."
+    "de": "Begleiter wird mitgeheilt (Talent).", "en": "Also heals your companion (talent)."
    },
    "learn": {
     "how": "meister",
@@ -609,7 +609,7 @@
    "kind": "kern",
    "name": {
     "de": "Lichtwand",
-    "en": "Sound Wall"
+    "en": "Light Wall"
    },
    "school": "schutz",
    "chord": [
@@ -623,10 +623,10 @@
    "hands": "two",
    "delivery_hint": "wall",
    "description": {
-    "de": "Barriere, hält 8 s alle Projektile auf."
+    "de": "Barriere, hält 8 s alle Projektile auf.", "en": "Barrier that stops all projectiles for 8 s."
    },
    "combo": {
-    "de": "Glutsiegel durch die Wand = Feuerwand."
+    "de": "Glutsiegel durch die Wand = Feuerwand.", "en": "Ember Sigil through the wall = wall of fire."
    },
    "learn": {
     "how": "unterricht",
@@ -643,7 +643,7 @@
    "kind": "kern",
    "name": {
     "de": "Gegenzeichen",
-    "en": "Counter Tone"
+    "en": "Countersign"
    },
    "school": "schutz",
    "chord": [
@@ -657,10 +657,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Unterbricht ein gegnerisches Siegel im Aufbau (Fenster 0,5 s)."
+    "de": "Unterbricht ein gegnerisches Siegel im Aufbau (Fenster 0,5 s).", "en": "Interrupts an enemy sigil as it forms (0.5 s window)."
    },
    "combo": {
-    "de": "Unterbrochene Runenbrecher sind 2 s betäubt."
+    "de": "Unterbrochene Runenbrecher sind 2 s betäubt.", "en": "Interrupted Runebreakers are stunned for 2 s."
    },
    "learn": {
     "how": "unterricht",
@@ -690,10 +690,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Leuchtender Kreis am Boden für 10 s. Nachbild-Kreaturen kommen nicht hinein."
+    "de": "Leuchtender Kreis am Boden für 10 s. Nachbild-Kreaturen kommen nicht hinein.", "en": "Glowing circle on the ground for 10 s. Afterimage creatures can't get in."
    },
    "combo": {
-    "de": "Rettet Begleiter; Rätsel mit Blasslingen."
+    "de": "Rettet Begleiter; Rätsel mit Blasslingen.", "en": "Saves companions; puzzles with Pallings."
    },
    "learn": {
     "how": "meister",
@@ -709,7 +709,7 @@
    "kind": "kern",
    "name": {
     "de": "Fesselkanon",
-    "en": "Binding Canon"
+    "en": "Fetter Chain"
    },
    "school": "schutz",
    "chord": [
@@ -723,10 +723,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Lichtfessel verbindet zwei Gegner: was einer abbekommt, spürt der andere zur Hälfte mit."
+    "de": "Lichtfessel verbindet zwei Gegner: was einer abbekommt, spürt der andere zur Hälfte mit.", "en": "A fetter of light links two enemies: whatever one takes, the other feels by half."
    },
    "combo": {
-    "de": "Mit Flächenzaubern sehr stark."
+    "de": "Mit Flächenzaubern sehr stark.", "en": "Very strong with area spells."
    },
    "learn": {
     "how": "unterricht",
@@ -742,7 +742,7 @@
    "kind": "kern",
    "name": {
     "de": "Schutzkreis",
-    "en": "Guardian Choir"
+    "en": "Guardian Circle"
    },
    "school": "schutz",
    "chord": [
@@ -756,10 +756,10 @@
    "hands": "one",
    "delivery_hint": "shield",
    "description": {
-    "de": "Schild auf einen Begleiter oder Mitspieler, 6 s."
+    "de": "Schild auf einen Begleiter oder Mitspieler, 6 s.", "en": "Shield on a companion or fellow player, 6 s."
    },
    "combo": {
-    "de": "Eskorten; im Koop auf einen Mitspieler."
+    "de": "Eskorten; im Koop auf einen Mitspieler.", "en": "Escorts; in co-op, on a fellow player."
    },
    "learn": {
     "how": "unterricht",
@@ -789,10 +789,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Blase von 4 m: alles außer dir bewegt sich 3 s in Zeitlupe."
+    "de": "Blase von 4 m: alles außer dir bewegt sich 3 s in Zeitlupe.", "en": "4 m bubble: everything except you moves in slow motion for 3 s."
    },
    "combo": {
-    "de": "Rettung in letzter Sekunde, Bossphasen."
+    "de": "Rettung in letzter Sekunde, Bossphasen.", "en": "Last-second rescues, boss phases."
    },
    "learn": {
     "how": "meister",
@@ -808,7 +808,7 @@
    "kind": "kern",
    "name": {
     "de": "Glutsiegel",
-    "en": "Ember Air"
+    "en": "Ember Sigil"
    },
    "school": "elementar",
    "chord": [
@@ -822,10 +822,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Feuerball, Brennen-Effekt."
+    "de": "Feuerball, Brennen-Effekt.", "en": "Fireball with a burning effect."
    },
    "combo": {
-    "de": "Feuer + Öl = Explosion, Feuer + Eis = Dampfwolke (Sichtschutz)."
+    "de": "Feuer + Öl = Explosion, Feuer + Eis = Dampfwolke (Sichtschutz).", "en": "Fire + oil = explosion, fire + ice = steam cloud (cover)."
    },
    "learn": {
     "how": "unterricht",
@@ -842,7 +842,7 @@
    "kind": "kern",
    "name": {
     "de": "Frostsiegel",
-    "en": "Frost Air"
+    "en": "Frost Sigil"
    },
    "school": "elementar",
    "chord": [
@@ -856,10 +856,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Eislanze, friert das Ziel kurz ein und friert Wasser."
+    "de": "Eislanze, friert das Ziel kurz ein und friert Wasser.", "en": "Ice lance that briefly freezes the target and freezes water."
    },
    "combo": {
-    "de": "Eis + Wasser = Plattform; gefrorene Gegner zerbrechen bei Hammerglanz."
+    "de": "Eis + Wasser = Plattform; gefrorene Gegner zerbrechen bei Hammerglanz.", "en": "Ice + water = platform; frozen enemies shatter from Hammer Gleam."
    },
    "learn": {
     "how": "unterricht",
@@ -890,10 +890,10 @@
    "hands": "one",
    "delivery_hint": "cone",
    "description": {
-    "de": "Windböe: schiebt Gegner, Kisten, Boote und Segel, löscht kleine Feuer, bläst Nebel weg."
+    "de": "Windböe: schiebt Gegner, Kisten, Boote und Segel, löscht kleine Feuer, bläst Nebel weg.", "en": "Gust of wind: pushes enemies, crates, boats and sails, puts out small fires, blows away fog."
    },
    "combo": {
-    "de": "Gegner über Kanten schubsen; mit Gleitschleier höher springen."
+    "de": "Gegner über Kanten schubsen; mit Gleitschleier höher springen.", "en": "Shove enemies over edges; jump higher with Glide Veil."
    },
    "learn": {
     "how": "unterricht",
@@ -909,7 +909,7 @@
    "kind": "kern",
    "name": {
     "de": "Sturmsiegel",
-    "en": "Storm Air"
+    "en": "Storm Sigil"
    },
    "school": "elementar",
    "chord": [
@@ -923,10 +923,10 @@
    "hands": "one",
    "delivery_hint": "chain",
    "description": {
-    "de": "Blitz springt auf 3 Ziele."
+    "de": "Blitz springt auf 3 Ziele.", "en": "Lightning jumps to 3 targets."
    },
    "combo": {
-    "de": "Blitz + Nässe = doppelte Reichweite und Betäubung."
+    "de": "Blitz + Nässe = doppelte Reichweite und Betäubung.", "en": "Lightning + wet = double range and stun."
    },
    "learn": {
     "how": "unterricht",
@@ -943,7 +943,7 @@
    "kind": "kern",
    "name": {
     "de": "Flutsiegel",
-    "en": "Flood Air"
+    "en": "Flood Sigil"
    },
    "school": "elementar",
    "chord": [
@@ -957,10 +957,10 @@
    "hands": "two",
    "delivery_hint": "cone",
    "description": {
-    "de": "Wasserschwall, macht nass, löscht Feuer."
+    "de": "Wasserschwall, macht nass, löscht Feuer.", "en": "A gush of water that soaks and puts out fires."
    },
    "combo": {
-    "de": "Bereitet Sturm- und Frostsiegel vor."
+    "de": "Bereitet Sturm- und Frostsiegel vor.", "en": "Sets up Storm and Frost Sigils."
    },
    "learn": {
     "how": "unterricht",
@@ -977,7 +977,7 @@
    "kind": "kern",
    "name": {
     "de": "Nebelsiegel",
-    "en": "Mist Air"
+    "en": "Mist Sigil"
    },
    "school": "elementar",
    "chord": [
@@ -991,10 +991,10 @@
    "hands": "one",
    "delivery_hint": "area",
    "description": {
-    "de": "Nebelfeld (8 m, 12 s). Gegner verlieren dich aus den Augen."
+    "de": "Nebelfeld (8 m, 12 s). Gegner verlieren dich aus den Augen.", "en": "Mist field (8 m, 12 s). Enemies lose sight of you."
    },
    "combo": {
-    "de": "Schleichen; Glutsiegel in den Nebel = er verdampft schlagartig und blendet."
+    "de": "Schleichen; Glutsiegel in den Nebel = er verdampft schlagartig und blendet.", "en": "Sneaking; Ember Sigil into the mist = it flashes into steam and blinds."
    },
    "learn": {
     "how": "unterricht",
@@ -1024,10 +1024,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Eisbahn unter deinen Füßen: schnelles Gleiten, auch über Wasser."
+    "de": "Eisbahn unter deinen Füßen: schnelles Gleiten, auch über Wasser.", "en": "An ice track under your feet: fast gliding, even across water."
    },
    "combo": {
-    "de": "Flucht, Rennen, Teiche überqueren."
+    "de": "Flucht, Rennen, Teiche überqueren.", "en": "Escapes, races, crossing ponds."
    },
    "learn": {
     "how": "unterricht",
@@ -1057,10 +1057,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Glutregen auf eine Fläche."
+    "de": "Glutregen auf eine Fläche.", "en": "A rain of embers on an area."
    },
    "combo": {
-    "de": "Zündet Ölpfützen und Pilzbrut-Nester."
+    "de": "Zündet Ölpfützen und Pilzbrut-Nester.", "en": "Ignites oil puddles and Sporeling nests."
    },
    "learn": {
     "how": "unterricht",
@@ -1076,7 +1076,7 @@
    "kind": "kern",
    "name": {
     "de": "Erdweise",
-    "en": "Earth Air"
+    "en": "Earth Sigil"
    },
    "school": "elementar",
    "chord": [
@@ -1090,10 +1090,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Felsdorn aus dem Boden, auch als Plattform."
+    "de": "Felsdorn aus dem Boden, auch als Plattform.", "en": "A rock spike from the ground, also usable as a platform."
    },
    "combo": {
-    "de": "Erde + Wasser = Schlamm (verlangsamt)."
+    "de": "Erde + Wasser = Schlamm (verlangsamt).", "en": "Earth + water = mud (slows)."
    },
    "learn": {
     "how": "unterricht",
@@ -1124,10 +1124,10 @@
    "hands": "one",
    "delivery_hint": "beam",
    "description": {
-    "de": "Feuerpeitsche: zieht eine Linie aus Feuer, holt leichte Gegner heran."
+    "de": "Feuerpeitsche: zieht eine Linie aus Feuer, holt leichte Gegner heran.", "en": "Fire whip: draws a line of fire and pulls in light enemies."
    },
    "combo": {
-    "de": "Ranken + Glutpeitsche = Feuerweg."
+    "de": "Ranken + Glutpeitsche = Feuerweg.", "en": "Vines + Ember Lash = path of fire."
    },
    "learn": {
     "how": "meister",
@@ -1143,7 +1143,7 @@
    "kind": "kern",
    "name": {
     "de": "Hagelglanz",
-    "en": "Hail Choir"
+    "en": "Hail Gleam"
    },
    "school": "elementar",
    "chord": [
@@ -1157,10 +1157,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Hagel auf eine Fläche, verlangsamt."
+    "de": "Hagel auf eine Fläche, verlangsamt.", "en": "Hail on an area, slows."
    },
    "combo": {
-    "de": "Auf Gefrorene: doppelter Schaden."
+    "de": "Auf Gefrorene: doppelter Schaden.", "en": "On frozen targets: double damage."
    },
    "learn": {
     "how": "meister",
@@ -1190,10 +1190,10 @@
    "hands": "one",
    "delivery_hint": "area",
    "description": {
-    "de": "Aufgeladener Blitzeinschlag, zerstört Schilde."
+    "de": "Aufgeladener Blitzeinschlag, zerstört Schilde.", "en": "Charged lightning strike that destroys shields."
    },
    "combo": {
-    "de": "Auf nasse Gegner: Fläche verdoppelt."
+    "de": "Auf nasse Gegner: Fläche verdoppelt.", "en": "On wet enemies: area doubled."
    },
    "learn": {
     "how": "unterricht",
@@ -1223,10 +1223,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Strudel zieht Gegner 4 s zusammen."
+    "de": "Strudel zieht Gegner 4 s zusammen.", "en": "A vortex pulls enemies together for 4 s."
    },
    "combo": {
-    "de": "Danach Flächenzauber auf alle."
+    "de": "Danach Flächenzauber auf alle.", "en": "Then hit them all with an area spell."
    },
    "learn": {
     "how": "meister",
@@ -1256,10 +1256,10 @@
    "hands": "two",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Felsbrocken aus dem Boden reißen und werfen."
+    "de": "Felsbrocken aus dem Boden reißen und werfen.", "en": "Tear boulders from the ground and hurl them."
    },
    "combo": {
-    "de": "Zerbricht brüchige Mauern."
+    "de": "Zerbricht brüchige Mauern.", "en": "Smashes crumbling walls."
    },
    "learn": {
     "how": "unterricht",
@@ -1275,7 +1275,7 @@
    "kind": "kern",
    "name": {
     "de": "Leichtschein",
-    "en": "Light Tone"
+    "en": "Feather Shine"
    },
    "school": "wandel",
    "chord": [
@@ -1289,10 +1289,10 @@
    "hands": "one",
    "delivery_hint": "grab",
    "description": {
-    "de": "Lässt Objekte schweben und werfen. Das erste Siegel im Unterricht."
+    "de": "Lässt Objekte schweben und werfen. Das erste Siegel im Unterricht.", "en": "Makes objects float so you can throw them. The first sigil taught in class."
    },
    "combo": {
-    "de": "Geworfene Fässer + Glutsiegel."
+    "de": "Geworfene Fässer + Glutsiegel.", "en": "Thrown barrels + Ember Sigil."
    },
    "learn": {
     "how": "story",
@@ -1309,7 +1309,7 @@
    "kind": "kern",
    "name": {
     "de": "Wiederschein",
-    "en": "Re-Tone"
+    "en": "Mending Shine"
    },
    "school": "wandel",
    "chord": [
@@ -1323,10 +1323,10 @@
    "hands": "two",
    "delivery_hint": "beam",
    "description": {
-    "de": "Repariert Zerbrochenes (Brücken, Statuen, Vasen)."
+    "de": "Repariert Zerbrochenes (Brücken, Statuen, Vasen).", "en": "Repairs broken things (bridges, statues, vases)."
    },
    "combo": {
-    "de": "Kern vieler Rätsel."
+    "de": "Kern vieler Rätsel.", "en": "Key to many puzzles."
    },
    "learn": {
     "how": "unterricht",
@@ -1357,10 +1357,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Eine Lichtkugel folgt dir und zeigt unsichtbare Schrift und Nachbild-Spuren."
+    "de": "Eine Lichtkugel folgt dir und zeigt unsichtbare Schrift und Nachbild-Spuren.", "en": "An orb of light follows you and reveals invisible writing and Afterimage traces."
    },
    "combo": {
-    "de": "Blasslinge scheuen das Licht."
+    "de": "Blasslinge scheuen das Licht.", "en": "Pallings shy away from the light."
    },
    "learn": {
     "how": "meister",
@@ -1376,7 +1376,7 @@
    "kind": "kern",
    "name": {
     "de": "Spurschein",
-    "en": "Trace Tone"
+    "en": "Trace Shine"
    },
    "school": "wandel",
    "chord": [
@@ -1390,10 +1390,10 @@
    "hands": "one",
    "delivery_hint": "area",
    "description": {
-    "de": "Zeigt 15 s lang Spuren, Fußabdrücke und Hinweise (Ermittlersicht)."
+    "de": "Zeigt 15 s lang Spuren, Fußabdrücke und Hinweise (Ermittlersicht).", "en": "Shows tracks, footprints and clues for 15 s (investigator vision)."
    },
    "combo": {
-    "de": "Detektiv-Quests, verlorene Dinge finden."
+    "de": "Detektiv-Quests, verlorene Dinge finden.", "en": "Detective quests, finding lost things."
    },
    "learn": {
     "how": "unterricht",
@@ -1409,7 +1409,7 @@
    "kind": "kern",
    "name": {
     "de": "Klinkenzauber",
-    "en": "Latch Song"
+    "en": "Latch Charm"
    },
    "school": "wandel",
    "chord": [
@@ -1423,10 +1423,10 @@
    "hands": "one",
    "delivery_hint": "touch",
    "description": {
-    "de": "Öffnet Schlösser über ein Siegel-Minispiel (Runen nachzeichnen)."
+    "de": "Öffnet Schlösser über ein Siegel-Minispiel (Runen nachzeichnen).", "en": "Opens locks via a sigil minigame (trace the runes)."
    },
    "combo": {
-    "de": "Truhen, Türen, die Dunkle Kammer."
+    "de": "Truhen, Türen, die Dunkle Kammer.", "en": "Chests, doors, the Dark Chamber."
    },
    "learn": {
     "how": "mitschueler",
@@ -1442,7 +1442,7 @@
    "kind": "kern",
    "name": {
     "de": "Lockruf",
-    "en": "Calling Song"
+    "en": "Beckon"
    },
    "school": "wandel",
    "chord": [
@@ -1456,10 +1456,10 @@
    "hands": "one",
    "delivery_hint": "area",
    "description": {
-    "de": "Lockt Tiere und Kreaturen an und beruhigt verängstigte."
+    "de": "Lockt Tiere und Kreaturen an und beruhigt verängstigte.", "en": "Lures animals and creatures and calms frightened ones."
    },
    "combo": {
-    "de": "Zähmen; Köder für Gegner auslegen."
+    "de": "Zähmen; Köder für Gegner auslegen.", "en": "Taming; setting bait for enemies."
    },
    "learn": {
     "how": "unterricht",
@@ -1475,7 +1475,7 @@
    "kind": "kern",
    "name": {
     "de": "Schattensiegel",
-    "en": "Shadow Air"
+    "en": "Shadow Sigil"
    },
    "school": "wandel",
    "chord": [
@@ -1489,10 +1489,10 @@
    "hands": "two",
    "delivery_hint": "self",
    "description": {
-    "de": "Tarnung für Schleichpassagen."
+    "de": "Tarnung für Schleichpassagen.", "en": "Camouflage for stealth sections."
    },
    "combo": {
-    "de": "Überraschungsangriff = 3× Schaden."
+    "de": "Überraschungsangriff = 3× Schaden.", "en": "Surprise attack = 3× damage."
    },
    "learn": {
     "how": "liedblatt",
@@ -1509,7 +1509,7 @@
    "kind": "kern",
    "name": {
     "de": "Wachsschein",
-    "en": "Growth Tone"
+    "en": "Growth Shine"
    },
    "school": "wandel",
    "chord": [
@@ -1523,10 +1523,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Lässt Ranken wachsen (Klettern, Fesseln)."
+    "de": "Lässt Ranken wachsen (Klettern, Fesseln).", "en": "Makes vines grow (climbing, binding)."
    },
    "combo": {
-    "de": "Ranken + Glut = Feuerweg."
+    "de": "Ranken + Glut = Feuerweg.", "en": "Vines + Ember = path of fire."
    },
    "learn": {
     "how": "meister",
@@ -1557,10 +1557,10 @@
    "hands": "two",
    "delivery_hint": "self",
    "description": {
-    "de": "Hände haften kurz an glatten Wänden."
+    "de": "Hände haften kurz an glatten Wänden.", "en": "Your hands briefly stick to smooth walls."
    },
    "combo": {
-    "de": "Senkrechte Wege, Abkürzungen."
+    "de": "Senkrechte Wege, Abkürzungen.", "en": "Vertical routes, shortcuts."
    },
    "learn": {
     "how": "meister",
@@ -1590,10 +1590,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Wirft ein Geräusch an einen Ort. Gegner gehen nachsehen."
+    "de": "Wirft ein Geräusch an einen Ort. Gegner gehen nachsehen.", "en": "Throws a sound to a spot. Enemies go to check it out."
    },
    "combo": {
-    "de": "Schleichen; zwei Wachen gegeneinander ausspielen."
+    "de": "Schleichen; zwei Wachen gegeneinander ausspielen.", "en": "Sneaking; playing two guards off against each other."
    },
    "learn": {
     "how": "mitschueler",
@@ -1609,7 +1609,7 @@
    "kind": "kern",
    "name": {
     "de": "Schrumpfschein",
-    "en": "Shrink Tone"
+    "en": "Shrink Shine"
    },
    "school": "wandel",
    "chord": [
@@ -1623,10 +1623,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Objekt 60 s halb oder doppelt so groß. Wirkt nicht auf Gegner."
+    "de": "Objekt 60 s halb oder doppelt so groß. Wirkt nicht auf Gegner.", "en": "Makes an object half or double its size for 60 s. Doesn't work on enemies."
    },
    "combo": {
-    "de": "Kisten als Treppe, Schlüssel durch Spalten."
+    "de": "Kisten als Treppe, Schlüssel durch Spalten.", "en": "Crates as stairs, keys through cracks."
    },
    "learn": {
     "how": "unterricht",
@@ -1656,10 +1656,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Verwandelt einen schwachen Gegner 6 s in ein harmloses Tier, Objekte in andere."
+    "de": "Verwandelt einen schwachen Gegner 6 s in ein harmloses Tier, Objekte in andere.", "en": "Turns a weak enemy into a harmless animal for 6 s, and objects into other objects."
    },
    "combo": {
-    "de": "Tiere fliehen, Bosse sind immun."
+    "de": "Tiere fliehen, Bosse sind immun.", "en": "Animals flee, bosses are immune."
    },
    "learn": {
     "how": "unterricht",
@@ -1690,10 +1690,10 @@
    "hands": "two",
    "delivery_hint": "self",
    "description": {
-    "de": "Ein Doppelgänger aus Licht lenkt Gegner 6 s ab."
+    "de": "Ein Doppelgänger aus Licht lenkt Gegner 6 s ab.", "en": "A doppelgänger of light distracts enemies for 6 s."
    },
    "combo": {
-    "de": "Zusammen mit Schattensiegel: Gegner verfolgen das Bild."
+    "de": "Zusammen mit Schattensiegel: Gegner verfolgen das Bild.", "en": "Combined with Shadow Sigil: enemies chase the double."
    },
    "learn": {
     "how": "meister",
@@ -1723,10 +1723,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Eine Statue oder Rüstung erwacht und kämpft 15 s mit."
+    "de": "Eine Statue oder Rüstung erwacht und kämpft 15 s mit.", "en": "A statue or suit of armour awakens and fights alongside you for 15 s."
    },
    "combo": {
-    "de": "Verteidigung der Akademie (M406)."
+    "de": "Verteidigung der Akademie (M406).", "en": "Defence of the Academy (M406)."
    },
    "learn": {
     "how": "unterricht",
@@ -1756,10 +1756,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Löscht alle Siegel in einem Radius (auch gegnerische Schilde)."
+    "de": "Löscht alle Siegel in einem Radius (auch gegnerische Schilde).", "en": "Erases all sigils within a radius (enemy shields too)."
    },
    "combo": {
-    "de": "Kosten: Ur-Rune + Nachbild 10."
+    "de": "Kosten: Ur-Rune + Nachbild 10.", "en": "Cost: First Rune + Afterimage 10."
    },
    "learn": {
     "how": "story",
@@ -1776,7 +1776,7 @@
    "kind": "kern",
    "name": {
     "de": "Nachbildschritt",
-    "en": "Afterhall Step"
+    "en": "Afterimage Step"
    },
    "school": "ur",
    "chord": [
@@ -1790,10 +1790,10 @@
    "hands": "one",
    "delivery_hint": "self",
    "description": {
-    "de": "Kurzer Sprung durch das Nachbild (8 m, auch durch Gitter)."
+    "de": "Kurzer Sprung durch das Nachbild (8 m, auch durch Gitter).", "en": "Short jump through the Afterimage (8 m, even through bars)."
    },
    "combo": {
-    "de": "Rätsel und Flucht. Nachbild 3."
+    "de": "Rätsel und Flucht. Nachbild 3.", "en": "Puzzles and escapes. Afterimage 3."
    },
    "learn": {
     "how": "story",
@@ -1824,10 +1824,10 @@
    "hands": "one",
    "delivery_hint": "area",
    "description": {
-    "de": "Zeigt Erinnerungen eines Ortes oder Objekts."
+    "de": "Zeigt Erinnerungen eines Ortes oder Objekts.", "en": "Reveals memories of a place or object."
    },
    "combo": {
-    "de": "Detektiv-Questreihe. Nachbild 2."
+    "de": "Detektiv-Questreihe. Nachbild 2.", "en": "Detective quest line. Afterimage 2."
    },
    "learn": {
     "how": "story",
@@ -1858,10 +1858,10 @@
    "hands": "one",
    "delivery_hint": "area",
    "description": {
-    "de": "Zieht die Farbe aus einer Fläche (6 m): Gegner verlieren Tarnung und Elementar-Schilde. Die Stelle bleibt eine Minute grau."
+    "de": "Zieht die Farbe aus einer Fläche (6 m): Gegner verlieren Tarnung und Elementar-Schilde. Die Stelle bleibt eine Minute grau.", "en": "Drains the colour from an area (6 m): enemies lose camouflage and elemental shields. The spot stays grey for a minute."
    },
    "combo": {
-    "de": "Nachbild 5. Gruseliger Moment für NPCs, die zusehen."
+    "de": "Nachbild 5. Gruseliger Moment für NPCs, die zusehen.", "en": "Afterimage 5. A creepy moment for any NPCs watching."
    },
    "learn": {
     "how": "kael",
@@ -1877,7 +1877,7 @@
    "kind": "kern",
    "name": {
     "de": "Entzeichen",
-    "en": "Unsounding"
+    "en": "Unsign"
    },
    "school": "ur",
    "chord": [
@@ -1891,10 +1891,10 @@
    "hands": "two",
    "delivery_hint": "beam",
    "description": {
-    "de": "Löst Materie und Barrieren auf, enormer Schaden."
+    "de": "Löst Materie und Barrieren auf, enormer Schaden.", "en": "Dissolves matter and barriers, enormous damage."
    },
    "combo": {
-    "de": "Nachbild 20."
+    "de": "Nachbild 20.", "en": "Afterimage 20."
    },
    "learn": {
     "how": "story",
@@ -1911,7 +1911,7 @@
    "kind": "kern",
    "name": {
     "de": "Rückschein",
-    "en": "Rewind"
+    "en": "Backglow"
    },
    "school": "ur",
    "chord": [
@@ -1925,10 +1925,10 @@
    "hands": "one",
    "delivery_hint": "projectile",
    "description": {
-    "de": "Setzt ein Objekt oder einen Gegner 5 s in einen früheren Zustand zurück (Brücke vor dem Einsturz, Gegner vor seinem Zauber)."
+    "de": "Setzt ein Objekt oder einen Gegner 5 s in einen früheren Zustand zurück (Brücke vor dem Einsturz, Gegner vor seinem Zauber).", "en": "Resets an object or enemy to an earlier state for 5 s (a bridge before it collapsed, an enemy before its spell)."
    },
    "combo": {
-    "de": "Nachbild 15. Rätsel in Vor-Kael."
+    "de": "Nachbild 15. Rätsel in Vor-Kael.", "en": "Afterimage 15. Puzzles in Vor-Kael."
    },
    "learn": {
     "how": "kael",
@@ -1944,7 +1944,7 @@
    "kind": "kern",
    "name": {
     "de": "Stummer Kreis",
-    "en": "Silent Choir"
+    "en": "Mute Circle"
    },
    "school": "ur",
    "chord": [
@@ -1958,10 +1958,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Ruft drei Echos aus dem Nachbild, die 10 s mitkämpfen."
+    "de": "Ruft drei Echos aus dem Nachbild, die 10 s mitkämpfen.", "en": "Summons three echoes from the Afterimage that fight alongside you for 10 s."
    },
    "combo": {
-    "de": "Nachbild 25."
+    "de": "Nachbild 25.", "en": "Afterimage 25."
    },
    "learn": {
     "how": "kael",
@@ -1977,7 +1977,7 @@
    "kind": "kern",
    "name": {
     "de": "Grundrune",
-    "en": "Root Tone"
+    "en": "Prime Rune"
    },
    "school": "ur",
    "chord": [
@@ -1991,10 +1991,10 @@
    "hands": "two",
    "delivery_hint": "area",
    "description": {
-    "de": "Ultimative Siegel: Flächeneffekt, schreibt Gegner „um“."
+    "de": "Ultimative Siegel: Flächeneffekt, schreibt Gegner „um“.", "en": "Ultimate sigil: area effect that “rewrites” enemies."
    },
    "combo": {
-    "de": "Nachbild 40, nur mit vollem Ur-Rune."
+    "de": "Nachbild 40, nur mit vollem Ur-Rune.", "en": "Afterimage 40, only with a full First Rune gauge."
    },
    "learn": {
     "how": "story",

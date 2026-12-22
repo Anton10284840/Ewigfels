@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Die heißen Quellen von Kesselbrunn werden jede Woche ein Grad kälter. Bademeisterin Frieda ist nur noch 31 Grad gelaunt.",
-    "en": "Kesselbrunn's hot springs grow one degree colder every week. Bath keeper Frieda is only in a 31-degree mood."
+    "en": "Kettlewell's hot springs grow one degree colder every week. Bath keeper Frieda is only in a 31-degree mood."
   },
   "dialogues": [
     "D_N122_Frieda",
@@ -71,7 +71,7 @@
           "marker": "Quellrohr_Keller",
           "text": {
             "de": "Steig in den Rohrkeller unter dem Quellbad",
-            "en": "Climb into the pipe cellar under the baths"
+            "en": "Climb into the pipe cellar under the Spring Bath"
           }
         },
         {
@@ -80,7 +80,7 @@
           "target": "Rohre_Abhorchen",
           "text": {
             "de": "Horch die Rohre ab (Lauschen), wohin das Rauschen fließt",
-            "en": "Listen to the pipes to hear where the rushing goes"
+            "en": "Sound out the pipes (Listen) to hear where the rushing goes"
           }
         },
         {

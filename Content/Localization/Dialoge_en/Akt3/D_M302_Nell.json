@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M302_Nell.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Nell Tiedemann",
+   "en": "Nell Tiedemann"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Sie sind die Akademie-Leute. Gut. Setzen Sie sich. Nicht auf den Stuhl, der wackelt. Auf den anderen.",
+   "en": "You're the Academy lot. Good. Sit down. Not on the wobbly chair. The other one."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich bin Nell Tiedemann. Hafenkommissarin. Das heißt, ich bin für alles zuständig, was nass ist und Ärger macht.",
+   "en": "I'm Nell Tiedemann. Harbour Commissioner. That means I'm in charge of everything that's wet and causes trouble."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Sieben Wirker. Drei Monate. Alle weg. Keine Leiche, kein Brief, kein Boot, das fehlt.",
+   "en": "Seven Wrights. Three months. All gone. No body, no letter, no missing boat."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Warum brauchen Sie dafür uns?",
+   "en": "Why do you need us for this?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Weil ich keine Magie habe, und das hier stinkt nach Magie. Und weil das Kollegium meine Briefe nicht beantwortet.",
+   "en": "Because I have no magic, and this stinks of magic. And because the Collegium doesn't answer my letters."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Wer waren die sieben?",
+   "en": "Who were the seven?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Ein Netzflicker. Zwei Schiffsheiler. Eine Wetterleserin. Drei andere. Ganz normale Leute. Das ist das Unheimliche.",
+   "en": "A net-mender. Two ship's healers. A weather-reader. Three others. Perfectly ordinary people. That's the eerie part."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Der letzte verschwand an Pier 9. Vor vier Tagen. Seitdem riecht der Pier nach nichts. Nicht nach Fisch, nicht nach Teer. Nach gar nichts.",
+   "en": "The last one vanished at Pier 9. Four days ago. Since then the pier smells of nothing. Not fish, not tar. Nothing at all."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Und die Fischhändlerin Olga hat was gesehen. Sie sagt, sie hat nichts gesehen. Das ist das Gleiche, nur mit mehr Angst.",
+   "en": "And Olga the fishmonger saw something. She says she saw nothing. Same thing, just with more fear."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Wir sehen uns den Pier an.",
+   "en": "We'll take a look at the pier."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Gut. Fassen Sie nichts an. Außer mit Magie. Dann fassen Sie ruhig alles an.",
+   "en": "Good. Don't touch anything. Except with magic. Then touch whatever you like."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Was springt für uns raus?",
+   "en": "What's in it for us?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Mein Dank. Und eine Schnellreisemarke der Zunft. Mehr hab ich nicht. Ich bin Beamtin.",
+   "en": "My thanks. And a Guild fast-travel token. That's all I've got. I'm a civil servant."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N204_Martha.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Martha Ackerlein",
+   "en": "Martha Ackerlein"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "... Agathe? Bist du das? Komm rein. Der Tee ist ... der Tee ist kalt.",
+   "en": "... Agathe? Is that you? Come in. The tea is ... the tea's gone cold."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sie haben dich weggeschickt, damals. Die Hüter. Weil du mit den Toten geredet hast.",
+   "en": "They sent you away, back then. The Wardens. Because you talked to the dead."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Quendel hat als Letzte Ja gesagt. Sie hat geweint dabei. Du hast es nicht gesehen. Ich schon.",
+   "en": "Quendel was the last to say yes. She cried as she did. You didn't see it. I did."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Martha, hören Sie mich? Was ist passiert?",
+   "en": "Martha, can you hear me? What happened?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Die Ernte ... ist abgesoffen. Wir wollten gehen. Du hast geweint. Du hast gesagt: Nicht du auch noch.",
+   "en": "The harvest ... drowned. We wanted to leave. You cried. You said: Not you too."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "(Den Faden noch etwas lockern)",
+   "en": "(Loosen the thread a little more)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Agathe ... wir wären zurückgekommen. Wir wollten nur zu meiner Schwester. Für einen Winter.",
+   "en": "Agathe ... we'd have come back. We only wanted to go to my sister's. For one winter."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "... Ringel, Ringel, Reihe ...",
+   "en": "... Ring-a-ring o' roses ..."
+  }
+ ]
+}

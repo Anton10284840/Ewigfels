@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N213_Grimm_Fertig.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Grimm Glanz",
+   "en": "Grimm Glanz"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sie brennt. Sie brennt wirklich. Kein Docht, kein Öl. Nur Licht, das bleibt.",
+   "en": "It's burning. It's really burning. No wick, no oil. Just light that stays."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Dreihundert Gold. Sofort, auf die Hand. Das ist mehr, als ich im Jahr verdiene. Ich lüge nicht, sehen Sie, ich leuchte nicht.",
+   "en": "Three hundred gold. Right now, cash in hand. That's more than I earn in a year. I'm not lying, see, I'm not glowing."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Die Laterne behalten)",
+   "en": "(Keep the lantern)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Behalten? Hm. Ja. Ehrlich gesagt ... ich hätte sie auch nicht hergegeben.",
+   "en": "Keep it? Hm. Yes. To be honest ... I wouldn't have given it away either."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Wissen Sie, wer so eine bräuchte? Der kleine Lidlos. War ein Schleifer hier, früher. Hatte immer Angst im Dunkeln. Ist nach Hohlstollen gegangen. Seitdem hört man nichts mehr.",
+   "en": "You know who could use one? Little Lidlos. Used to be a grinder here. Always scared of the dark. Went off to Hollow Tunnel. Not a word from him since."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Für 300 Gold verkaufen)",
+   "en": "(Sell for 300 gold)"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Gemacht. Ich stell sie ins Fenster. Nicht zum Verkaufen. Nur zum Anschauen.",
+   "en": "Done. I'll put it in the window. Not for sale. Just to look at."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ist komisch. Dreißig Jahre gewollt, und jetzt fühlt es sich an, als hätte ich etwas vergessen.",
+   "en": "Funny. Wanted it for thirty years, and now it feels like I've forgotten something."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Danke, Akademie. Sie haben einem alten Schreihals einen Traum gebaut.",
+   "en": "Thank you, Academy. You've built a dream for an old loudmouth."
+  }
+ ]
+}

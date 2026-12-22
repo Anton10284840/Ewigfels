@@ -1,0 +1,143 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M304_Aurelia_Mauer.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Du hast mich gefunden. Ich hab mich extra hier oben versteckt.",
+   "en": "You found me. I hid up here on purpose."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Setz dich. Aber nicht zu nah. Ich bin immer noch Aurelia von Stauffen.",
+   "en": "Sit down. But not too close. I'm still Aurelia von Stauffen."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Mein Vater hat geschrieben. Glückwunsch zum Turnier. Drei Zeilen. Die dritte war: „Halte Abstand zu dem Kind aus Kesselbrunn.“",
+   "en": "My father wrote. Congratulations on the tournament. Three lines. The third was: \"Keep your distance from the child from Kettlewell.\""
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wirst du das tun?",
+   "en": "Will you?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Sitze ich gerade auf einer Mauer mit dir? Dann beantwortet das die Frage.",
+   "en": "Am I sitting on a wall with you right now? Then that answers the question."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Er weiß, wer ich bin.",
+   "en": "He knows who I am."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Er weiß alles über alle. Das ist sein Beruf.",
+   "en": "He knows everything about everyone. That's his job."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Du warst in Brandheim, oder? Man sieht es dir an.",
+   "en": "You were in Brandheim, weren't you? It shows."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Was weißt du über Brandheim?",
+   "en": "What do you know about Brandheim?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Was im Lehrbuch steht. Ein Unfall. Ein Runenbrecher aus der Stadt. Das Kollegium hat die Zone gesichert und Schlimmeres verhindert.",
+   "en": "What the textbook says. An accident. A rune-breaker from the town. The Collegium secured the zone and prevented anything worse."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "So, wie du schaust, stimmt davon kein Wort.",
+   "en": "From the way you're looking at me, not a word of that is true."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Ich erzähl es dir. Irgendwann.",
+   "en": "I'll tell you. Someday."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Irgendwann ist gut. Ich bin geduldig. Nein, bin ich nicht. Aber ich versuch es.",
+   "en": "Someday is fine. I'm patient. No, I'm not. But I'll try."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Weißt du, wovor ich Angst habe? Nicht vor Duellen. Davor, dass ich so werde wie er. Und es nicht merke.",
+   "en": "Do you know what I'm afraid of? Not duels. Of becoming like him. And not noticing."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Ich sag dir was, das ich noch niemandem gesagt habe.",
+   "en": "I'll tell you something I've never told anyone."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Ich hätte einen Bruder haben können. Älter als ich. Meine Mutter hat es einmal gesagt, als sie betrunken war. Am nächsten Tag hat sie es abgestritten.",
+   "en": "I might have had a brother. Older than me. My mother said so once, when she was drunk. The next day she denied it."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "In unserem Stammbaum gibt es eine Lücke. Ein Jahr, in dem nichts steht. Das Jahr von Brandheim.",
+   "en": "There's a gap in our family tree. A year with nothing in it. The year of Brandheim."
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "Wir finden heraus, was dahinter steckt.",
+   "en": "We'll find out what's behind it."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Wir. Hm. Das Wort klingt komisch aus deinem Mund. Aber nicht schlecht.",
+   "en": "We. Hm. That word sounds funny coming from you. But not bad."
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "Vielleicht willst du es nicht wissen.",
+   "en": "Maybe you don't want to know."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Doch. Genau deshalb will ich es wissen.",
+   "en": "I do. That's exactly why I want to know."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Geh schlafen. Und morgen sind wir wieder Rivalen. Klar?",
+   "en": "Go to sleep. And tomorrow we're rivals again. Clear?"
+  }
+ ]
+}

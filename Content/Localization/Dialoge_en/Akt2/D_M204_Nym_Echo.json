@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M204_Nym_Echo.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Die Stimme",
+   "en": "The Voice"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Du bist gefallen. *... gefallen ...*",
+   "en": "You fell. *... fell ...*"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Nicht schlimm. Hier fällt alles hin. *... alles hin ...*",
+   "en": "It's all right. Everything falls here. *... falls here ...*"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wo bin ich?",
+   "en": "Where am I?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Im Nachbild. Wo die Welt nachglimmt, wenn sie erloschen ist. *... erloschen ...*",
+   "en": "In the Afterimage. Where the world keeps glowing after it has gone out. *... gone out ...*"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Bist du die Stimme aus meinen Träumen?",
+   "en": "Are you the voice from my dreams?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ja. Und nein. Hier bin ich lauter. *... lauter ...*",
+   "en": "Yes. And no. I'm louder here. *... louder ...*"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die Stummen kommen. Sie trinken Töne. Mach keinen. *... keinen ...*",
+   "en": "The Mute are coming. They drink sounds. Don't make any. *... any ...*"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Geh, wo das Licht von unten kommt. Nicht, wo es oben ist. *... oben ist ...*",
+   "en": "Go where the light comes from below. Not where it's above. *... above ...*"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Der Riss ist hinter der Treppe, die es draußen nicht mehr gibt. *... nicht mehr gibt ...*",
+   "en": "The rift is behind the stairs that no longer exist outside. *... no longer exist ...*"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Und nimm das Papier mit. Auf dem Tisch. Du wirst es brauchen. *... brauchen ...*",
+   "en": "And take the paper. On the table. You'll need it. *... need it ...*"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Komm wieder. Bitte. Nicht zu bald. *... zu bald ... zu bald ...*",
+   "en": "Come back. Please. Not too soon. *... too soon ... too soon ...*"
+  }
+ ]
+}

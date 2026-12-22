@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N113_Wendeline.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Spiegelhexe Wendeline",
+   "en": "Wendeline the Mirror Witch"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Komm rein, komm rein. Aber schau nicht in den Spiegel. Da ist nichts. Und das ist das Problem.",
+   "en": "Come in, come in. But don't look in the mirror. There's nothing there. And that's the problem."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mein Spiegelbild ist weg. Ausgezogen. Ohne Brief. Nach dreihundert Jahren. Es hat nicht mal den Kamm mitgenommen.",
+   "en": "My reflection's gone. Moved out. No letter. After three hundred years. It didn't even take the comb."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wie kann ein Spiegelbild ausziehen?",
+   "en": "How can a reflection move out?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Wenn man ihm nie zuhört. Es hat immer gesagt: Ich will tanzen gehen. Und ich hab gesagt: Morgen.",
+   "en": "When you never listen to it. It always said: I want to go dancing. And I always said: Tomorrow."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Sie sehen ohne Spiegelbild trotzdem gut aus.",
+   "en": "You still look lovely without a reflection."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Oh, du Schmeichelkatze. Das weiß ich. Aber ich kann's nicht nachprüfen.",
+   "en": "Oh, you sweet-talker. I know. But I can't check."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Hinter Wendeline in den Spiegel schauen)",
+   "en": "(Look into the mirror behind Wendeline)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Leer, nicht wahr? Wie ein Teller nach Morchels Suppe.",
+   "en": "Empty, isn't it? Like a plate after Morchel's soup."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ohne Spiegelbild kann ich keine Gesichter zaubern. Keine Nasen, keine Augenfarben, nichts. Mein ganzes Geschäft. Weg.",
+   "en": "Without a reflection I can't conjure faces. No noses, no eye colours, nothing. My whole business. Gone."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Bring mir Spiegelkraut vom Teichrand, dann zeig ich dir, wie man ein Spiegelbild findet. Es geht immer dahin, wo Musik im Wasser ist.",
+   "en": "Bring me mirrorwort from the edge of the pond, and I'll show you how to find a reflection. It always goes where there's music in the water."
+  }
+ ]
+}

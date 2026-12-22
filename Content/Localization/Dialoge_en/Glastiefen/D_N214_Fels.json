@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N214_Fels.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Steiger Bruno Fels",
+   "en": "Foreman Bruno Fels"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Willkommen in Hohlstollen! Gute Luft, gutes Licht. Heute hab ich was Schönes erlebt. Wollen Sie es hören?",
+   "en": "Welcome to Hollow Tunnel! Good air, good light. Something lovely happened to me today. Want to hear it?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Meine Ella hat mir heute früh einen Stein geschenkt. Rund wie ein Ei. Ich hab ihn in die Tasche gesteckt.",
+   "en": "My Ella gave me a stone this morning. Round as an egg. I put it in my pocket."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wann war das?",
+   "en": "When was that?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Heute früh. ... Oder gestern. Ist das wichtig? Hier ist immer früh. Hier ist immer hell.",
+   "en": "This morning. ... Or yesterday. Does it matter? It's always morning here. It's always bright here."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Zeigen Sie mir den Stein.",
+   "en": "Show me the stone."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Hier, in der Tasche ... da sind viele Steine. Runde. So viele. Hat sie mir die alle heute geschenkt?",
+   "en": "Here, in my pocket ... there are lots of stones. Round ones. So many. Did she give me all of them today?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Sie blinzeln. Merken Sie das? Sie sollten das nicht tun. Man verpasst was.",
+   "en": "You're blinking. Did you notice? You shouldn't do that. You'll miss something."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Wann haben Sie zuletzt geschlafen?",
+   "en": "When did you last sleep?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Geschlafen. Das Wort kenn ich. Das war ... dunkel. Nein. Dunkel mögen wir hier nicht. Meister Lidlos sagt, dunkel ist das Ende.",
+   "en": "Sleep. I know that word. That was ... dark. No. We don't like dark here. Master Lidlos says dark is the end."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Wer ist Meister Lidlos?",
+   "en": "Who is Master Lidlos?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Der hat uns das Licht geschenkt. Er wohnt in der Werkstatt. Er arbeitet immer. Wie wir.",
+   "en": "He gave us the light. He lives in the workshop. He's always working. Like us."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Willkommen in Hohlstollen! Gute Luft, gutes Licht. Heute hab ich was Schönes erlebt ...",
+   "en": "Welcome to Hollow Tunnel! Good air, good light. Something lovely happened to me today ..."
+  }
+ ]
+}

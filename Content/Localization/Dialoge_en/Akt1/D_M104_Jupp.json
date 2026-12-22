@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M104_Jupp.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Jupp",
+   "en": "Jupp"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Na, wen haben wir denn da! Das Kind aus dem dritten Bett links, jetzt mit Uniform. Hanne hat's dem halben Dorf erzählt.",
+   "en": "Well, look who it is! The child from the third bed on the left, now in uniform. Hanne's told half the village."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du willst Siegel lernen? Von mir? Ich bin kein Magister. Ich bin ein Mann mit einem Akkordeon und zu wenig Zähnen.",
+   "en": "You want to learn sigils? From me? I'm no Magister. I'm a man with an accordion and too few teeth."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Sie spielen besser als jeder Magister.",
+   "en": "You play better than any Magister."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ha! Schmeichler. Das funktioniert bei mir. Leider.",
+   "en": "Ha! Flatterer. That works on me. Sadly."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Lio sagt, Sie kennen Siegel, die sonst keiner lehrt.",
+   "en": "Lio says you know sigils nobody else teaches."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Jedes Lied zaubert ein bisschen, Kleines. Und ein paar Siegel hab ich auch.",
+   "en": "Every song has a bit of magic in it, little one. And I've got a few sigils too."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ich wollte eigentlich nur zuhören.",
+   "en": "I really just wanted to listen."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Zuhören ist der halbe Weg. Die andere Hälfte ist Nachmachen.",
+   "en": "Listening is half the way. The other half is copying."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Also gut. Meisterregel, die gilt bei jedem echten Meister in Velmark: Wer lernen will, gibt erst was zurück.",
+   "en": "All right then. Master's rule, and it holds for every true master in Velmark: whoever wants to learn gives something back first."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ich spiel dir was vor. Du spielst es nach. Mit den Fingern, in der Luft, wie auf Tasten. Wenn's leuchtet, kriegst du mein Siegelbuch.",
+   "en": "I'll play you something. You play it back. With your fingers, in the air, like on keys. If it glows, you get my Sigil Book."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Na, sieh mal einer an. Schief, aber mit Herz. Das ist die beste Art von schief.",
+   "en": "... Well, would you look at that. Crooked, but with heart. That's the best kind of crooked."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Hier, das Heft. Drei Siegel drin. Eins für den Regen, eins für Kühe, eins für traurige Abende. Das letzte brauchst du hoffentlich am seltensten.",
+   "en": "Here, the booklet. Three sigils inside. One for rain, one for cows, one for sad evenings. Hopefully you'll need the last one least."
+  }
+ ]
+}

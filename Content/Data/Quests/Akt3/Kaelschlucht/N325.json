@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "In der Lichthalle von Vor-Kael ist etwas erwacht. Die Karawanen trauen sich nicht mehr durch die Schlucht.",
-    "en": "Something has woken in the Singers' Hall of Fore-Kael. The caravans no longer dare to pass through the gorge."
+    "en": "Something has woken in the Hall of Light of Fore-Kael. The caravans no longer dare to pass through the gorge."
   },
   "dialogues": [
     "D_N325_Saffa",
@@ -50,7 +50,7 @@
       "id": "s2_halle",
       "text": {
         "de": "Die Lichthalle.",
-        "en": "The Singers' Hall."
+        "en": "The Hall of Light."
       },
       "objectives": [
         {
@@ -60,7 +60,7 @@
           "marker": "Saengerhalle",
           "text": {
             "de": "Geh in die Lichthalle",
-            "en": "Enter the Singers' Hall"
+            "en": "Enter the Hall of Light"
           }
         },
         {
@@ -69,7 +69,7 @@
           "target": "Letzter_Saenger",
           "text": {
             "de": "Antworte dem Letzten Sänger mit Gegengefügen",
-            "en": "Answer the Last Singer with counter-chords"
+            "en": "Answer the Last Singer with counter-weaves"
           }
         }
       ],

@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Von Schnee in die Wüste. Die Oase Sela, und dahinter die Ruinen der Kael. Die Stille Hand ist schon da.",
-    "en": "From snow to desert. The oasis of Sela, and beyond it the ruins of the Kael. The Silent Hand is already there."
+    "en": "From snow to desert. Sela Oasis, and beyond it the ruins of the Kael. The Silent Hand is already there."
   },
   "dialogues": [
     "D_M307_Sela_Haendlerin",
@@ -27,7 +27,7 @@
       "id": "s1_sela",
       "text": {
         "de": "Flieg in die Wüste. Oase Sela: Karawanen, Gewürze, Tänzer.",
-        "en": "Fly into the desert. The oasis of Sela: caravans, spices, dancers."
+        "en": "Fly into the desert. Sela Oasis: caravans, spices, dancers."
       },
       "objectives": [
         {
@@ -37,7 +37,7 @@
           "marker": "Oase_Sela",
           "text": {
             "de": "Lande in der Oase Sela",
-            "en": "Land at the oasis of Sela"
+            "en": "Land at Sela Oasis"
           }
         },
         {
@@ -103,7 +103,7 @@
       "id": "s3_vorkael",
       "text": {
         "de": "Vor-Kael, die Ruinenstadt. Drei Runentürme müssen geprägt werden.",
-        "en": "Fore-Kael, the ruined city. Three sound towers must be tuned."
+        "en": "Fore-Kael, the ruined city. Three rune towers must be imprinted."
       },
       "objectives": [
         {
@@ -123,7 +123,7 @@
           "count": 3,
           "text": {
             "de": "Präge die Runentürme (jeder eine Grundrune, der Wind trägt sie)",
-            "en": "Tune the sound towers (each a root note, the wind plays them)"
+            "en": "Imprint the rune towers (each with a Prime Rune, the wind carries them)"
           }
         },
         {
@@ -133,7 +133,7 @@
           "count": 5,
           "text": {
             "de": "Wehr die Sandsänger ab",
-            "en": "Fend off the sand singers"
+            "en": "Fend off the Sandsingers"
           }
         },
         {

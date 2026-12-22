@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N115_Wahrheit.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Seline",
+   "en": "Seline"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Spürst du das? Der Kern. Er glimmt ... nicht krank. Er glimmt fremd. Als hätte ihm jemand eine Rune eingesetzt, die nicht hierher gehört.",
+   "en": "Feel that? The core. It's glowing ... not sick. It's glowing strange. As if someone set a rune into it that doesn't belong here."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Eine Rune unter allen Runen. So was gibt's doch gar nicht.",
+   "en": "A rune beneath all runes. There's no such thing."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Das war ich. Im Winter. Die Rune kam aus mir.",
+   "en": "That was me. In winter. The rune came out of me."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Du? Du hast ... der ganze Wald war grau! Vögel sind vom Himmel gefallen!",
+   "en": "You? You ... the whole forest was grey! Birds fell from the sky!"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und jetzt bist du hier und hilfst. Freiwillig.",
+   "en": "And now you're here, helping. Of your own free will."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Gut. Dann reparierst du, was du kaputt gemacht hast. Und ich sag es keinem. Die Hüter sind nicht das Kollegium.",
+   "en": "Fine. Then you fix what you broke. And I won't tell anyone. The Wardens aren't the Collegium."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ich weiß nicht, woher das kommt.",
+   "en": "I don't know where it comes from."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich auch nicht. Und das macht mir mehr Angst als der Baum.",
+   "en": "Neither do I. And that scares me more than the tree."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "(Schweigen)",
+   "en": "(Stay silent)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Du siehst blass aus. Bleib hinter mir.",
+   "en": "You look pale. Stay behind me."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Er wacht auf. Schlummerlicht, wenn du es kannst. Ich zeichne mit. Wenn das nicht reicht, legst du seinen Kern frei.",
+   "en": "He's waking. Slumberlight, if you know it. I'll draw with you. If that's not enough, you lay his core bare."
+  }
+ ]
+}

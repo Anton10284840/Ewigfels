@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N203_Irrlicht.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Irrlicht",
+   "en": "Wisp"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Fang mich! Fang mich! *... fang mich ...*",
+   "en": "Catch me! Catch me! *... catch me ...*"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich bin Mia. Ich war Mia. Aus Moorwinkel. *... Moorwinkel ...*",
+   "en": "I'm Mia. I was Mia. From Mirenook. *... Mirenook ...*"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich bin ins Moor gelaufen, weil die Großen nicht mehr aufgehört haben zu tanzen. *... zu tanzen ...*",
+   "en": "I ran into the moor because the grown-ups wouldn't stop dancing. *... stop dancing ...*"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "(Das Glas öffnen und es fliegen lassen)",
+   "en": "(Open the jar and let it fly)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Danke! Sag Tobi, ich bin noch da. Im Nebel. Er soll keine Angst haben. *... keine Angst ...*",
+   "en": "Thank you! Tell Tobi I'm still here. In the mist. He mustn't be scared. *... mustn't be scared ...*"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Das Glas verschließen)",
+   "en": "(Seal the jar)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Es ist warm hier drin. Und dunkel. Ist gut. Ich schlaf ein bisschen. *... ein bisschen ...*",
+   "en": "It's warm in here. And dark. That's nice. I'll sleep a little. *... a little ...*"
+  }
+ ]
+}

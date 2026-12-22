@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M201_Grell_Varga.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Meister Grell",
+   "en": "Master Grell"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Rektorin Varga",
+   "en": "Headmistress Varga"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Gefunden. In der Asche. Kesselbrunn. Scheune.",
+   "en": "Found it. In the ashes. Kettlewell. The barn."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ein Handschuh.",
+   "en": "A glove."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Schwarz. Fingerspitzen abgenutzt. Vom Takt-Klopfen. Wie bei Varn.",
+   "en": "Black. Fingertips worn. From tapping the beat. Like Varn's."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Sie wünschen?",
+   "en": "What do you want?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Leute. Wachen. Am Bootssteg. Und eine Erlaubnis, zu suchen.",
+   "en": "People. Guards. At the jetty. And permission to search."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Nein.",
+   "en": "No."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Nein?",
+   "en": "No?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Kein Wort davon zu den Schülern. Und kein Wort zum Kollegium.",
+   "en": "Not a word of this to the students. And not a word to the Collegium."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Das Kollegium muss ...",
+   "en": "The Collegium has to ..."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Das Kollegium muss gar nichts. Wenn Aurenburg hört, dass hier Handschuhe in der Asche liegen, schickt es Bannleuchten. Und dann hört es nicht bei Handschuhen auf.",
+   "en": "The Collegium doesn't have to do anything. If Aurenburg hears there are gloves lying in the ashes here, it'll send Banlights. And then it won't stop at gloves."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Verstanden. Nächste Frage.",
+   "en": "... Understood. Next question."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Gute Nacht, Grell.",
+   "en": "Good night, Grell."
+  }
+ ]
+}

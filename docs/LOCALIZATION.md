@@ -34,31 +34,32 @@ Ausgangssprache ist Deutsch. Zauberworte (Scintilux, Fulminor …) sind in beide
 | `python Scripts/Tools/lokalisierung.py check` | Lücken zählen (JSON + `Game.po`), Regeln prüfen. `--strict` = Fehlercode bei Lücken |
 | `python Scripts/Tools/lokalisierung.py translate --scope json` | lokale KI (Ollama, `qwen3.5:9b`) füllt fehlende `en` in Paketen à 15. Prüft Zauberworte/Platzhalter, 1 Wiederholung, sonst bleibt die Lücke |
 | `python Scripts/Tools/lokalisierung.py translate --scope po` | dasselbe für Dialoge/UI in `en/Game.po` |
+| `python Scripts/Tools/lokalisierung.py po-fill` | fertige Dialog-/UI-Übersetzungen (`Dialoge_en`, `Ui_en.json`) in `en/Game.po` eintragen |
 | `Scripts\Tools\Lokalisierung.cmd sammeln` | (PC, Editor zu) Texte aus C++ und SUDS sammeln, `.po` exportieren |
 | `Scripts\Tools\Lokalisierung.cmd uebernehmen` | (PC, Editor zu) übersetzte `.po` importieren, `Game.locres` bauen |
 
 Optionen von `translate`: `--files "Content/Data/Spells/Katalog/*"` (nur bestimmte Dateien), `--limit 30` (Probelauf).
 Konfiguration der Pipeline: `Config/Localization/Game_{Gather,Export,Import,Compile}.ini`. Im Repo liegen `.po`, `.manifest`, `.archive`; `.locres` wird gebaut.
 
-## 4. Stand (03.12.2026)
+## 4. Stand (22.12.2026)
 
-- Quests Akt 1–3, Aussehen/Läden, Gegner: komplett zweisprachig.
-- Siegel-Katalog: ~500 Texte (meist Beschreibungen) ohne Englisch, 54 Lehrer-Einträge nur Deutsch.
-- Dialoge (201 `.sud`) und C++-Oberfläche: noch nicht gesammelt, noch keine `Game.po`.
-- Sprachwahl im Menü: fehlt noch (Spiegel/Charakter-Editor wird gerade in PR #19 umgebaut, danach).
+- **Alle JSON-Texte zweisprachig:** 2702 Texte (Quests, Siegel-Katalog, Lehrer, Gegner, Läden, Aussehen). Alte englische Texte mit Musik-Wörtern und deutschen Ortsnamen wurden dabei aufs Runen-Thema umgestellt.
+- **Dialoge übersetzt:** alle 201 `.sud` (2827 Zeilen) in `Content/Localization/Dialoge_en/<Ordner>/<Skript>.json` (je Zeile `de` + `en`). Die `.sud` selbst bleiben deutsch.
+- **C++-Oberfläche übersetzt:** 183 `LOCTEXT`-Texte in `Content/Localization/Ui_en.json`.
+- Namen über alle Texte angeglichen; feste Liste in `glossar_en.json` (~780 Begriffe: Siegel, Gegner, Orte, Feste, Häuser).
+- Übersetzt in der Cloud (Claude) statt lokaler KI – Nutzerwunsch 22.12. (Tempo).
+- Offen: Sprachwahl im Menü; Dialog-/UI-Texte ins Spiel bringen (Schritte unten, am PC).
 
-## 5. Reihenfolge (Konflikte mit dem Runen-Umbau vermeiden)
+## 5. Ablauf
 
-Der Runen-Umbau (Musik → Runen, `WOERTERBUCH.md`) ändert sehr viele deutsche Texte. Übersetzt wird **erst danach**, sonst doppelte Arbeit.
+1. ✅ Gerüst (PR #37), ✅ Runen-Umbau, ✅ Übersetzung JSON/Dialoge/UI.
+2. **PC, Editor zu:** `Lokalisierung.cmd sammeln` → `python Scripts/Tools/lokalisierung.py po-fill` (trägt Dialoge_en + Ui_en in `en/Game.po` ein, Zuordnung über den deutschen Text) → `Lokalisierung.cmd uebernehmen` → `.po/.archive/.manifest` committen.
+3. Empfohlen vor Veröffentlichung: im Editor alle Dialog-Skripte → Rechtsklick → *Write Back String Keys* (feste `@xxxx@`-Schlüssel). Für `po-fill` nicht nötig, schützt aber Übersetzungen beim Umsortieren von Zeilen.
+4. Neue/geänderte deutsche Texte: `lokalisierung.py check` zeigt sie (JSON ohne `en`, Dialogzeilen ohne Eintrag in Dialoge_en). Dann ergänzen (Claude oder `translate`).
+5. Sprachwahl ins Menü: Start-Bildschirm + Optionen, Knopf „Deutsch | English“ ruft `EwigfelsLanguage::Set`.
+6. Danach: `check --strict` in die Datenprüfung (`validate_data.py`), damit keine neuen Lücken entstehen.
 
-1. ✅ Gerüst: Sprachschalter, Polyglot-JSON, Pipeline-Konfiguration, Prüf-/Übersetzungswerkzeug, Glossar (dieser PR).
-2. PC (einmalig, wenn frei): bauen, Test `Ewigfels.Language`, `Lokalisierung.cmd sammeln` als Probe (prüft die `.ini`).
-3. Runen-Umbau fertig.
-4. **SUDS-Schlüssel festnageln:** im Editor alle Dialog-Skripte markieren → Rechtsklick → *Write Back String Keys*. Danach trägt jede Zeile ein `@xxxx@` am Ende; Texte bleiben beim späteren Ändern ihrer Übersetzung zugeordnet. Vorher nicht übersetzen!
-5. Lokale KI: `translate --scope json` (Siegel, Lehrer), dann `Lokalisierung.cmd sammeln` → `translate --scope po` → `Lokalisierung.cmd uebernehmen`.
-6. Claude prüft: `check --strict` grün + Stichprobe (je Datei 5 Texte, alle Zaubernamen, alle Questtitel).
-7. Sprachwahl ins Menü: Start-Bildschirm + Optionen, Knopf „Deutsch | English“ ruft `EwigfelsLanguage::Set`.
-8. Danach: `check --strict` in die Datenprüfung (`validate_data.py`), damit keine neuen Lücken entstehen.
+**Deutsche Reste:** Einige deutsche Texte enthalten noch Musik-Wörter (z. B. „Notenmappe“, „Dirigentenwache“, Glocken-/Gesangs-Bilder in Dialogen, C++: „Reinklang“, „Glockenschild“, „Hammerton“). Englisch ist dort schon aufs Runen-Thema umgestellt; die deutschen Stellen gehören in den Runen-Umbau.
 
 **Namen (Entscheidung 03.12.2026):** Orte mit Bedeutung werden englisch (Graumoor → Greymoor, Kesselbrunn → Kettlewell), Eigennamen-Teile (Ilse, Kael, Tiedmar) und alle Personennamen bleiben. Liste: `glossar_en.json`.
 Später: englische Stimmen (Piper hat kommerziell nutzbare englische Stimmen), Untertitel kommen aus denselben Texten.

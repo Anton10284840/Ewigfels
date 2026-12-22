@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M308_Waechter.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Wächter von Kael",
+   "en": "Guardian of Kael"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Ein tiefer Orgelakkord. Staub rieselt von der Decke.)",
+   "en": "(A deep, rumbling hum. Dust trickles from the ceiling.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "WER ... HÖRT?",
+   "en": "WHO ... LISTENS?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "DIE IN GRAU HABEN NICHT GEHÖRT. SIE HABEN NUR GEZÄHLT. ICH HABE SIE ANGEHALTEN.",
+   "en": "THOSE IN GREY DID NOT LISTEN. THEY ONLY COUNTED. I STOPPED THEM."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Sie leben noch?",
+   "en": "They're still alive?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "SIE SCHLAFEN IM TAKT. ICH TÖTE NICHT GERN. ICH TÖTE NICHT OFT.",
+   "en": "THEY SLEEP IN RHYTHM. I DO NOT LIKE TO KILL. I DO NOT KILL OFTEN."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ich will zu Nymrael.",
+   "en": "I want to reach Nymrael."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "VIELE WOLLTEN. KEINER KONNTE ANTWORTEN.",
+   "en": "MANY WANTED TO. NONE COULD ANSWER."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "ICH SPIELE. DU ANTWORTEST. WENN DEINE ANTWORT FALSCH IST, ANTWORTET DAS ECHO FÜR DICH.",
+   "en": "I SHOW. YOU ANSWER. IF YOUR ANSWER IS WRONG, THE ECHO WILL ANSWER FOR YOU."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "(Drei Farben leuchten auf seiner Brust auf. Rot. Blau. Gold.)",
+   "en": "(Three colours light up on his chest. Red. Blue. Gold.)"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "HÖRE.",
+   "en": "LISTEN."
+  }
+ ]
+}

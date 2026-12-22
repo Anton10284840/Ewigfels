@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Ein Moosbock frisst seit Wochen die Kräuterbeete von Pilzhausen leer. Großmutter Morchel hat genug.",
-    "en": "For weeks a moss goat has been eating Pilzhausen's herb beds bare. Grandmother Morchel has had enough."
+    "en": "For weeks a Mossbuck has been eating Shroomstead's herb beds bare. Granny Morchel has had enough."
   },
   "dialogues": [
     "D_N116_Morchel",
@@ -36,7 +36,7 @@
           "marker": "NPC_Morchel",
           "text": {
             "de": "Sprich mit Großmutter Morchel",
-            "en": "Talk to Grandmother Morchel"
+            "en": "Talk to Granny Morchel"
           }
         },
         {
@@ -46,7 +46,7 @@
           "marker": "Kraeuterbeete",
           "text": {
             "de": "Beobachte den Moosbock in den Beeten",
-            "en": "Watch the moss goat in the beds"
+            "en": "Watch the Mossbuck in the beds"
           }
         }
       ],
@@ -70,7 +70,7 @@
           "marker": "Moosbock_Hang",
           "text": {
             "de": "Erreich den Moosbock-Hang",
-            "en": "Reach the moss goat slope"
+            "en": "Reach the Mossbuck slope"
           }
         },
         {
@@ -80,7 +80,7 @@
           "count": 5,
           "text": {
             "de": "Entschärf die Wildererfallen (Lichtschloss)",
-            "en": "Disarm the poachers' traps (sound lock)"
+            "en": "Disarm the poachers' traps (light lock)"
           }
         }
       ],
@@ -140,7 +140,7 @@
       "id": "s4_sattel",
       "text": {
         "de": "Reite nach Pilzhausen. Morchel wird staunen.",
-        "en": "Ride to Pilzhausen. Morchel will be amazed."
+        "en": "Ride to Shroomstead. Morchel will be amazed."
       },
       "objectives": [
         {

@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M210_Aurelia.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mein Handschuh ist mir runtergefallen. Genau, als die Glocke sauer klang. Dräger hat sich umgedreht. Zufall.",
+   "en": "I dropped my glove. Right when the bell rang sour. Dräger turned round. Coincidence."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich lasse nie etwas fallen. Nie.",
+   "en": "I never drop anything. Never."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Du hast gut geantwortet. Nicht gelogen und nichts gesagt. Das ist eine Kunst. Mein Vater kann das. Ich dachte, nur er.",
+   "en": "You answered well. No lies, and you said nothing. That's an art. My father can do it. I thought only he could."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich weiß, was du bist. Ich hab's in der Mine gesehen. Oder in deinen Augen beim Duell. Egal.",
+   "en": "I know what you are. I saw it in the mine. Or in your eyes during the duel. Doesn't matter."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Warum hast du mir geholfen?",
+   "en": "Why did you help me?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Frag nicht, warum. Ich weiß es selbst nicht genau.",
+   "en": "Don't ask why. I'm not entirely sure myself."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Vielleicht, weil du der Einzige bist, der mich nie wie die Kanzlerstochter behandelt hat. Nur wie eine Rivalin. Das ist ehrlicher.",
+   "en": "Maybe because you're the only one who never treated me like the Chancellor's daughter. Just like a rival. That's more honest."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Wirst du es deinem Vater sagen?",
+   "en": "Will you tell your father?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Nein.",
+   "en": "No."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "... Nein. Das war ernst gemeint. Nein.",
+   "en": "... No. I meant that. No."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Danke, Aurelia.",
+   "en": "Thank you, Aurelia."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Danke nicht. Du schuldest mir ein Duell. Ein faires. Ohne das, was du bist.",
+   "en": "Don't thank me. You owe me a duel. A fair one. Without whatever it is you are."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Und jetzt geh. Wenn jemand uns zusammen sieht, denken sie, wir sind Freunde. Das wäre peinlich.",
+   "en": "Now go. If anyone sees us together, they'll think we're friends. That would be embarrassing."
+  }
+ ]
+}

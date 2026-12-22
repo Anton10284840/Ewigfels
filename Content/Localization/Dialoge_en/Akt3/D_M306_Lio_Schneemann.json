@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M306_Lio_Schneemann.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Bevor du was sagst: Ich hab's versucht. Ehrlich. Zwölf Minuten. Dann hat meine Nase gejuckt.",
+   "en": "Before you say anything: I tried. Honestly. Twelve minutes. Then my nose itched."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Darf ich vorstellen: Bruder Kalt, Bruder Frost und Bruder Karotte. Karotte war meine Idee.",
+   "en": "May I introduce: Brother Cold, Brother Frost and Brother Carrot. Carrot was my idea."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Die Mönche werden dich rauswerfen.",
+   "en": "The monks are going to throw you out."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Das dachte ich auch. Aber einer hat sich daneben gestellt. Ganz lang. Dann hat er Bruder Frost einen Schal umgebunden.",
+   "en": "That's what I thought too. But one of them came and stood next to them. For ages. Then he tied a scarf round Brother Frost."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Die sind wirklich gut.",
+   "en": "They're actually really good."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Danke! Endlich jemand, der Kunst erkennt.",
+   "en": "Thank you! Finally, someone who recognises art."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich kann das nicht, weißt du. Still sein. Wenn's still wird, kommt alles hoch. Mara. Brandheim. Die Fischer, von denen Mama nicht redet.",
+   "en": "I can't do it, you know. Be quiet. When it gets quiet, everything comes up. Mara. Brandheim. The fishermen Mum won't talk about."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Also bau ich Schneemänner. Die halten still für mich.",
+   "en": "So I build snowmen. They keep still for me."
+  }
+ ]
+}

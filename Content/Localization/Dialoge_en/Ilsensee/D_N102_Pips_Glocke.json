@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N102_Pips_Glocke.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Pips",
+   "en": "Pips"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Jule",
+   "en": "Jule"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Matti",
+   "en": "Matti"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du hast es geschafft. Alle drei. Du bist jetzt Kaimöwe. Hier, das Abzeichen. Es ist ein Kronkorken, aber ein heiliger.",
+   "en": "You did it. All three. You're a Quay Gull now. Here, your badge. It's a bottle cap, but a sacred one."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Elf Sekunden bei der Pfanne. Neuer Rekord.",
+   "en": "Eleven seconds on the pan. New record."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Aber. Echte Kaimöwen machen noch eine. Die große. In Stillwasser sind alle Glocken eingewickelt. Wer eine auswickelt, ist der Mutigste vom ganzen See.",
+   "en": "But. Real Quay Gulls do one more. The big one. In Stillwater all the bells are wrapped up. Whoever unwraps one is the bravest on the whole lake."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich mach das. Ich hab keine Angst.",
+   "en": "I'll do it. I'm not scared."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Er hat siebenmal geschluckt, während er das gesagt hat.",
+   "en": "He gulped seven times while he said that."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Ich komme mit. Zusammen ist es nicht so gruselig.",
+   "en": "I'll come with you. It's less creepy together."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Echt? Gut. Morgen, wenn es dunkel wird.",
+   "en": "Really? Good. Tomorrow, when it gets dark."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Morgen. Klar. Morgen.",
+   "en": "Tomorrow. Sure. Tomorrow."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Nein. Das ist zu gefährlich. Keiner geht da hin.",
+   "en": "No. It's too dangerous. Nobody's going there."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Du bist ja wie meine Mutter.",
+   "en": "You sound just like my mum."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ihre Mutter ist sehr klug.",
+   "en": "Her mum is very clever."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Jule!",
+   "en": "Jule!"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "... Okay.",
+   "en": "... Okay."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Ich geh allein. Ihr wartet hier.",
+   "en": "I'll go alone. You wait here."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Allein? Das ist ... das ist eigentlich ziemlich mutig.",
+   "en": "Alone? That's ... that's actually pretty brave."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Ich wollte das aber machen.",
+   "en": "But I wanted to do it."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Ich bin mutig. Ich bin wirklich mutig.",
+   "en": "I am brave. I'm really brave."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Klar bist du das, Matti. Geh heim, es ist spät.",
+   "en": "Course you are, Matti. Go home, it's late."
+  }
+ ]
+}

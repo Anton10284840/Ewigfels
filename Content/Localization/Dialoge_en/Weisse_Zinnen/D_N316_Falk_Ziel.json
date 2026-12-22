@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N316_Falk_Ziel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Falk Gratner",
+   "en": "Falk Gratner"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Knapp. Sehr knapp. Fast hättest du ...",
+   "en": "Close. Very close. You almost ..."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Sie sind durch die Eisspalte geflogen. Das ist abgekürzt.",
+   "en": "You flew through the ice crevice. That's a shortcut."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Das ... ist ... eine Route. Eine alternative Route.",
+   "en": "That ... is ... a route. An alternative route."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Na gut. Das ist geschummelt. Seit drei Jahren. Keiner hat es je gesehen. Pfeil ist der Einzige, der durchpasst.",
+   "en": "Oh, fine. It's cheating. For three years now. Nobody's ever seen it. Arrow's the only one who fits through."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "(Nichts sagen)",
+   "en": "(Say nothing)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "... Du hast es gesehen, oder? Die Spalte.",
+   "en": "... You saw it, didn't you? The crevice."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wenn das rauskommt, lacht mich das ganze Dorf aus. Siebenundvierzig Siege, und alle mit Abkürzung.",
+   "en": "If this gets out, the whole village will laugh at me. Forty-seven wins, and every one with a shortcut."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ich sag es Burgl. Das ist nur fair.",
+   "en": "I'm telling Burgl. It's only fair."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Fair. Ja. Fair ist ein hässliches Wort, wenn man verliert. Hier, der Sattel gehört dir. Du hast ihn verdient.",
+   "en": "Fair. Yes. Fair is an ugly word when you're losing. Here, the saddle is yours. You've earned it."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Fliegen wir noch mal. Ohne Spalte.",
+   "en": "Let's fly again. Without the crevice."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ohne? Gegen dich? Hm. ... Ja. Ja, das will ich wissen.",
+   "en": "Without? Against you? Hm. ... Yes. Yes, I want to know."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Und wenn du gewinnst, gehört der Sattel dir. Ehrlich gewonnen. Das wäre mal was Neues für mich.",
+   "en": "And if you win, the saddle is yours. Won fair and square. That would be something new for me."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Lio.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Hey. Alles gut bei dir? Also wirklich gut, nicht so \"gut\" wie Varn \"gut\" gesagt hat.",
+   "en": "Hey. You all right? I mean really all right, not \"all right\" the way Varn said \"all right\"."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Sag mal, findest du auch, dass Aurelia seit dem Duell zwei Grad weniger kalt ist? Nur zwei. Aber messbar.",
+   "en": "Say, do you reckon Aurelia's been two degrees less frosty since the duel? Only two. But measurable."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Na? Wollen wir was anstellen? Ich hab Zeit. Ich hab immer Zeit. Ich sollte eigentlich Schlagsiegel üben.",
+   "en": "So? Shall we get up to something? I've got time. I've always got time. I'm meant to be practising Strike Sigils."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Und? Was noch?",
+   "en": "And? What else?"
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Erzähl was von Tiedmar.",
+   "en": "Tell me about Tiedmar."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Tiedmar riecht nach Fisch, Teer und Mamas Suppe. Wir haben einen Leuchtturm mit einer Glocke, die bei Sturm von allein läutet. Und Möwen, die Kinder beklauen.",
+   "en": "Tiedmar smells of fish, tar and Mum's soup. We've got a lighthouse with a bell that rings by itself in a storm. And seagulls that rob children."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Mein Vater knüpft die besten Netze der Küste. Er sagt, ein guter Knoten hält, auch wenn man ihn vergessen hat.",
+   "en": "My dad ties the best nets on the coast. He says a good knot holds even after you've forgotten it."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "Wie geht's dir mit Mara?",
+   "en": "How are you doing about Mara?"
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Manchmal träum ich, dass sie in der Tür steht und sagt: \"Du hast meine Mütze, du Spiegelkopf.\" Und dann wach ich auf und hab tatsächlich ihre Mütze.",
+   "en": "Sometimes I dream she's standing in the doorway saying: \"You've got my hat, you mirror-head.\" And then I wake up and I really have got her hat."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Ich schlaf mit der Mütze. Erzähl das keinem.",
+   "en": "I sleep with the hat. Don't tell anyone."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Gut. Alles gut. Weißt du, was nicht gut ist? Brams' Hausaufgaben. Lass uns darüber reden.",
+   "en": "Good. All good. Know what's not good? Brams' homework. Let's talk about that."
+  },
+  {
+   "line": 31,
+   "kind": "choice",
+   "de": "Spiel was auf der Mundharmonika.",
+   "en": "Play something on the harmonica."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Ein Wunsch! Ich kenn drei Lieder. Eins davon richtig. Rate, welches.",
+   "en": "A request! I know three songs. One of them properly. Guess which."
+  },
+  {
+   "line": 36,
+   "kind": "choice",
+   "de": "Was denkst du über die Lehrer?",
+   "en": "What do you think of the teachers?"
+  },
+  {
+   "line": 37,
+   "kind": "line",
+   "de": "Grell: Bär mit Gefühlen, versteckt. Brams: Gewitter mit Bart. Ollendorf: niedlich, sein Hut hat Angst vor ihm. Lindqvist: würde für einen Moosling sterben. Edda ...",
+   "en": "Grell: bear with feelings, hidden. Brams: thunderstorm with a beard. Ollendorf: sweet, his hat's scared of him. Lindqvist: would die for a mossling. Edda ..."
+  },
+  {
+   "line": 38,
+   "kind": "line",
+   "de": "Edda guckt dich an, als hätte sie dich schon mal gesehen. Ist dir das aufgefallen?",
+   "en": "Edda looks at you like she's seen you before. Have you noticed?"
+  },
+  {
+   "line": 40,
+   "kind": "choice",
+   "de": "Bis später.",
+   "en": "See you later."
+  },
+  {
+   "line": 41,
+   "kind": "line",
+   "de": "Bis später! Wenn du mich suchst: Ich bin da, wo es Ärger gibt. Oder Kuchen.",
+   "en": "See you later! If you're looking for me: I'm wherever there's trouble. Or cake."
+  }
+ ]
+}

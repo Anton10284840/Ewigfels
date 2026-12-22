@@ -116,7 +116,7 @@
       "id": "timeslowed",
       "name": {
         "de": "Zeitlupe",
-        "en": "Slowed Time"
+        "en": "Slow Motion"
       },
       "duration": 3.0,
       "move_speed_mult": 0.2,

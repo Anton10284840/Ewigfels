@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M106_Corvin.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Magister Hale",
+   "en": "Magister Hale"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Sie sehen aus wie jemand, der gerade eine Regatta gefahren ist und so tut, als wäre das nichts gewesen.",
+   "en": "You look like someone who's just rowed a regatta and is pretending it was nothing."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Corvin Hale. Ich prüfe für das Kollegium Tränke. Klingt langweilig. Ist es auch. Darum bin ich lieber hier am Wasser als da vorne bei den Reden.",
+   "en": "Corvin Hale. I test potions for the Collegium. Sounds boring. It is. That's why I'd rather be down here by the water than up front with the speeches."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Funkensaft? Kesselbrunner Apfel mit einem Hauch Glut. Kitzelt in der Nase.",
+   "en": "Sparkjuice? Kettlewell apple with a hint of Ember. Tickles your nose."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Gern, danke.",
+   "en": "Yes, please. Thanks."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Vorsicht, der erste Schluck niest zurück.",
+   "en": "Careful, the first sip sneezes back."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Nein danke.",
+   "en": "No, thank you."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Kluger Mensch. Nehmen Sie nie etwas von Fremden an. Ich vergesse das selbst ständig.",
+   "en": "Wise. Never accept anything from strangers. I forget that constantly myself."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Sie sind spätberufen, nicht wahr? Die Lauscher reden von nichts anderem.",
+   "en": "You're a late bloomer, aren't you? The Listeners talk of nothing else."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Woher wissen Sie das?",
+   "en": "How do you know that?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Wer am Ilsenlicht in der zu großen Uniform steht und alles anstarrt, als hätte er es noch nie gesehen ... das ist ein guter Tipp.",
+   "en": "Someone standing at the Ilsenlight in an oversized uniform, staring at everything as if they'd never seen it before ... that's a good clue."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Ist das schlimm?",
+   "en": "Is that bad?"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Schlimm? Im Gegenteil. Spätberufene sind oft die Interessantesten. Bei denen hat die Magie lange gewartet. Und was lange wartet ...",
+   "en": "Bad? Quite the opposite. Late bloomers are often the most interesting. Their magic has waited a long time. And what waits a long time ..."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "... na ja. Ist meistens lauter.",
+   "en": "... well. Usually comes out louder."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Merken Sie sich meinen Namen. Wenn Ihnen in Nocturna mal ein Kessel um die Ohren fliegt, und das wird passieren, schreiben Sie mir. Ich kenne mich mit Explosionen aus.",
+   "en": "Remember my name. If a kettle ever blows up in your face at Nocturna, and it will, write to me. I know my way around explosions."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Oh, und jetzt muss ich klatschen. Der Kanzler hat einen Satz gesagt, bei dem man klatscht. Viel Glück beim Duell.",
+   "en": "Oh, and now I have to clap. The Chancellor just said one of those sentences you clap at. Good luck in the duel."
+  }
+ ]
+}

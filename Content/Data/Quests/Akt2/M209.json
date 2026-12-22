@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Die Löscherin",
-    "en": "The Beatkeeper"
+    "en": "The Quencher"
   },
   "summary": {
     "de": "Tief in der Kael-Mine wartet Mara. Lio ruft ihren Namen. Sie antwortet nicht ihm.",
@@ -26,7 +26,7 @@
       "id": "s1_klangraum",
       "text": {
         "de": "Geh in den Kael-Lichtraum.",
-        "en": "Enter the Kael sound chamber."
+        "en": "Enter the Kael light chamber."
       },
       "objectives": [
         {
@@ -36,7 +36,7 @@
           "marker": "Kael_Klangraum",
           "text": {
             "de": "Erreich den Lichtraum",
-            "en": "Reach the sound chamber"
+            "en": "Reach the light chamber"
           }
         },
         {

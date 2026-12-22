@@ -1,0 +1,113 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N104_Agnes.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Agnes",
+   "en": "Agnes"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Psst. Komm rein. Schnell. Und die Tür nicht knallen.",
+   "en": "Psst. Come in. Quickly. And don't slam the door."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du hast den Eimer umgeworfen. Das ganze Dorf hat's gehört. Ganz Stillwasser weiß jetzt, wie deine Füße klingen.",
+   "en": "You knocked over the bucket. The whole village heard. All of Stillwater knows what your feet sound like now."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Entschuldigung. Was ist das hier für ein Ort?",
+   "en": "Sorry. What is this place?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ein Dorf, das nicht laut sein darf. Seit vierzig Jahren.",
+   "en": "A village that isn't allowed to be loud. For forty years now."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Warum flüstern hier alle?",
+   "en": "Why is everyone whispering here?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Weil wer laut ist, seine Stimme verliert. Einen Tag. Manchmal länger.",
+   "en": "Because whoever's loud loses their voice. For a day. Sometimes longer."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Ein Junge aus Uferlicht hat hier seine Stimme verloren. Matti.",
+   "en": "A boy from Shorelight lost his voice here. Matti."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Der Kleine mit den Muscheln. Ich hab ihn gesehen. Er hat nur einmal gerufen. Einmal reicht.",
+   "en": "The little one with the shells. I saw him. He only shouted once. Once is enough."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "(schreibt auf die Tafel: SIE HAT ES GEMACHT. DIE WITWE. ABER SIE IST NICHT BÖSE.)",
+   "en": "(writes on the slate: SHE DID IT. THE WIDOW. BUT SHE ISN'T WICKED.)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Senta Grau. Sie wohnt im trockenen Haus auf dem Felsen. Sie bringt uns Brot. Sie fragt, wie es uns geht. Und sie hält das ganze Dorf still.",
+   "en": "Senta Grau. She lives in the dry house up on the rock. She brings us bread. She asks how we are. And she keeps the whole village quiet."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ich will nicht, dass ihr jemand wehtut. Ich will nur wieder singen. Ich hatte mal eine schöne Stimme. Glaub ich. Ich weiß es nicht mehr genau.",
+   "en": "I don't want anyone to hurt her. I just want to sing again. I used to have a lovely voice. I think. I can't quite remember."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Was ist damals passiert?",
+   "en": "What happened back then?"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Das Sommerfest. Konrad, ihr Mann, ist rausgerudert und nicht zurückgekommen. Mehr weiß ich nicht. Die anderen wissen mehr. Hinnerk weiß mehr.",
+   "en": "The summer festival. Konrad, her husband, rowed out and never came back. That's all I know. The others know more. Hinnerk knows more."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Wie kann ich helfen?",
+   "en": "How can I help?"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Finde heraus, was in der Nacht passiert ist. Wirklich passiert. Dann weißt du auch, was Senta braucht.",
+   "en": "Find out what happened that night. What really happened. Then you'll know what Senta needs, too."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "(schreibt: HILF UNS. ABER LEISE.)",
+   "en": "(writes: HELP US. BUT QUIETLY.)"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Und schau nicht zu lange ins Wasser. Man gewöhnt sich dran. Das ist das Schlimme.",
+   "en": "And don't stare into the water too long. You get used to it. That's the worst part."
+  }
+ ]
+}

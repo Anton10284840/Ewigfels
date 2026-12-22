@@ -7,7 +7,7 @@
    "heft": "bastel",
    "name": {
     "de": "Zahnradzauber",
-    "en": "Gear Song"
+    "en": "Gear Charm"
    },
    "grundton": "Grund",
    "wirkart": "summen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Zahnräder greifen ineinander und laufen."
+    "de": "Zahnräder greifen ineinander und laufen.", "en": "Gears mesh and start turning."
    },
    "learn": {
     "how": "mitschueler",
@@ -28,7 +28,7 @@
    "heft": "bastel",
    "name": {
     "de": "Schraubendreher",
-    "en": "Screw Turn"
+    "en": "Screwdriver"
    },
    "grundton": "Strom",
    "wirkart": "tippen",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Schrauben drehen sich rein oder raus."
+    "de": "Schrauben drehen sich rein oder raus.", "en": "Screws turn in or out."
    },
    "learn": {
     "how": "mitschueler",
@@ -49,7 +49,7 @@
    "heft": "bastel",
    "name": {
     "de": "Kleberschein",
-    "en": "Glue Tone"
+    "en": "Glue Gleam"
    },
    "grundton": "Wachs",
    "wirkart": "tippen",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Zwei Teile kleben zusammen (bis zum nächsten Morgen)."
+    "de": "Zwei Teile kleben zusammen (bis zum nächsten Morgen).", "en": "Two parts stick together (until the next morning)."
    },
    "learn": {
     "how": "mitschueler",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Verbindet Metallteile mit einem heißen Funken."
+    "de": "Verbindet Metallteile mit einem heißen Funken.", "en": "Joins metal parts with a hot spark."
    },
    "learn": {
     "how": "mitschueler",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Pankis Badewanne schwebt einen Meter (meistens)."
+    "de": "Pankis Badewanne schwebt einen Meter (meistens).", "en": "Panki's bathtub floats a metre up (mostly)."
    },
    "learn": {
     "how": "mitschueler",

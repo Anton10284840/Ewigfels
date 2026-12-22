@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M205_Feil.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magister Feil",
+   "en": "Magister Feil"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ah. Sie müssen die junge Person sein, die in fremde Festungen fällt. Lorenz Feil, Hohes Kollegium. Sehr erfreut.",
+   "en": "Ah. You must be the young person who falls into other people's fortresses. Lorenz Feil, High Collegium. Delighted."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Edikt 4, Absatz 2: Artefakte aus der Kael-Zeit gehören dem Kollegium. Nicht aus Bosheit. Aus Vorsicht. Sie haben gesehen, wer sonst danach gräbt.",
+   "en": "Edict 4, Paragraph 2: artefacts from the Kael era belong to the Collegium. Not out of malice. Out of caution. You've seen who else is digging for them."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Die Hüter brauchen ihn für die Ader.",
+   "en": "The Keepers need it for the vein."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Die Hüter brauchen vieles. Wege, Ärzte, Schulen. Das Kollegium bietet ihnen das alles. Wir legen das Moor trocken. Die Ader wird dann sicher verwaltet.",
+   "en": "The Keepers need many things. Roads, doctors, schools. The Collegium offers them all of that. We drain the bog. The vein will then be safely administered."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Und wenn ich Nein sage?",
+   "en": "And if I say no?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Dann sagen Sie Nein. Das ist Ihr gutes Recht.",
+   "en": "Then you say no. That's your right."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Und ich schreibe Ihren Namen auf. Das ist meins.",
+   "en": "And I write your name down. That's mine."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was passiert mit dem Moor, wenn es trocken ist?",
+   "en": "What happens to the bog once it's dry?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Es wird nützlich. Felder, Straßen, Ordnung. Weniger Nebel. Weniger Frösche, vermutlich. Ein Preis.",
+   "en": "It becomes useful. Fields, roads, order. Less mist. Fewer frogs, presumably. A price."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Nun? Ich habe Zeit. Nicht unendlich viel, aber genug.",
+   "en": "Well? I have time. Not unlimited, but enough."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "(Feil den Kael-Schlüssel geben)",
+   "en": "(Give Feil the Kael Key)"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Sehr vernünftig. Ich werde Ihren Namen trotzdem aufschreiben. Auf die andere Liste.",
+   "en": "Very sensible. I'll still write your name down. On the other list."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "(Den Schlüssel Quendel geben)",
+   "en": "(Give the key to Quendel)"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Bedauerlich. Aber ehrlich. Ich schätze Ehrlichkeit. Ich notiere sie mir.",
+   "en": "Regrettable. But honest. I value honesty. I'll make a note of it."
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "Ich brauche noch einen Moment.",
+   "en": "I need another moment."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Nehmen Sie sich einen. Reden Sie mit Ihren Freunden. Ich warte hier und zähle Frösche.",
+   "en": "Take one. Talk to your friends. I'll wait here and count frogs."
+  }
+ ]
+}

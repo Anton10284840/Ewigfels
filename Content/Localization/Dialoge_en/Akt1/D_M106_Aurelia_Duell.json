@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M106_Aurelia_Duell.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du. Festduell. Jetzt.",
+   "en": "You. Festival duel. Now."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Wow. Wie charmant. Willst du nicht erst Guten Abend sagen?",
+   "en": "Wow. How charming. Don't you want to say good evening first?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Guten Abend. Festduell. Jetzt.",
+   "en": "Good evening. Festival duel. Now."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Festregeln: Runenschilde, kein Schaden, drei Glocken. Wer zuerst drei Glocken trifft, gewinnt. Das ist alles.",
+   "en": "Festival rules: Rune Shields, no damage, three bells. First to hit three bells wins. That's all."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Warum ich?",
+   "en": "Why me?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Weil alle über dich reden. Ich will wissen, ob da was dran ist. Oder ob die Lauscher wieder übertreiben.",
+   "en": "Because everyone's talking about you. I want to know if there's anything to it. Or if the Listeners are exaggerating again."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Gern. Ich wollte schon immer mal gegen die Kanzlerstochter verlieren.",
+   "en": "Sure. I've always wanted to lose to the Chancellor's daughter."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Wenigstens bist du realistisch.",
+   "en": "At least you're realistic."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Nein danke.",
+   "en": "No thanks."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Mein Vater sieht zu. Die halbe Akademie sieht zu. Du kannst Nein sagen. Dann sagen sie morgen alle, du hattest Angst.",
+   "en": "My father is watching. Half the Academy is watching. You can say no. Then tomorrow they'll all say you were scared."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "... Ich sag's übrigens nicht. Die anderen schon.",
+   "en": "... I won't say it, by the way. The others will."
+  }
+ ]
+}

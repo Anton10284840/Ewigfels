@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N324_Liyan.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Liyan",
+   "en": "Liyan"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Eins, zwei, Drehung, Klatschen! Oh, hallo! Nicht stehen bleiben, das macht mich nervös. Wipp mit.",
+   "en": "One, two, turn, clap! Oh, hello! Don't just stand there, it makes me nervous. Bounce along."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich übe den Tanz für die Nacht der Lampen. Den alten. Den tanzt keiner mehr, weil keiner mehr alle Schritte kennt.",
+   "en": "I'm practising the dance for the Night of Lamps. The old one. Nobody dances it any more, because nobody knows all the steps."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was ist so besonders daran?",
+   "en": "What's so special about it?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Oma sagt, früher hat es geregnet, wenn man ihn richtig getanzt hat. Ich glaub das nicht. Aber ich will es trotzdem wissen.",
+   "en": "Grandma says it used to rain when you danced it properly. I don't believe it. But I want to know anyway."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Ich kann nicht tanzen.",
+   "en": "I can't dance."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Jeder kann tanzen. Manche nur schlechter. Das ist nicht schlimm. Die Wüste ist nicht wählerisch.",
+   "en": "Everyone can dance. Some just worse. That's fine. The desert isn't picky."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Zwei Teile kenn ich. Den Ruf und das Warten. Der dritte fehlt. Den hat niemand aufgeschrieben.",
+   "en": "I know two parts. The Call and the Waiting. The third is missing. Nobody ever wrote it down."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Aber in Vor-Kael, in einer Mauer, sind Tänzer eingemeißelt. Vielleicht steht er da. Kannst du nachsehen? Ich trau mich nicht in die Ruinen. Da singen die Steine.",
+   "en": "But in Vor-Kael, there are dancers carved into a wall. Maybe it's there. Can you go and look? I don't dare go into the ruins. The stones sing there."
+  }
+ ]
+}

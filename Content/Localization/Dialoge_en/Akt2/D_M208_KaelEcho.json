@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M208_KaelEcho.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Echo einer Minenarbeiterin",
+   "en": "Echo of a Miner"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Wer klopft? Wer klopft an meinen Stein?",
+   "en": "Who's knocking? Who's knocking on my stone?"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ach. Ein Kind. Mit warmen Händen. Lange her, dass hier warme Hände waren.",
+   "en": "Oh. A child. With warm hands. It's been a long time since there were warm hands here."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wer bist du?",
+   "en": "Who are you?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich war Hauerin. Vor achthundert Jahren. Jetzt bin ich das, was der Stein von mir behalten hat. Das letzte, was ich gesagt habe. Und ein bisschen mehr.",
+   "en": "I was a hewer. Eight hundred years ago. Now I'm what the stone kept of me. The last thing I said. And a little more."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was ist dieser Ort?",
+   "en": "What is this place?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Eine Halle, in der wir unsere Toten gezeichnet haben. Damit sie nicht erlöschen. Der Stein hält sie. Er hält alles.",
+   "en": "A hall where we drew our dead. So they wouldn't go out. The stone holds them. It holds everything."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Du willst wissen, wer vor dir hier war. Das kann ich dir zeigen.",
+   "en": "You want to know who was here before you. I can show you that."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Leg die Hand auf den Boden. Nicht hören mit den Ohren. Hören mit der Haut. Jeder Ort erinnert sich, wer auf ihm ging.",
+   "en": "Put your hand on the floor. Don't listen with your ears. Listen with your skin. Every place remembers who walked on it."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Gut. Du lernst schnell. Zu schnell. Du hast das schon einmal gekonnt, oder? Ganz klein. Bevor du sprechen konntest.",
+   "en": "Good. You learn fast. Too fast. You've done this before, haven't you? When you were very small. Before you could talk."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Geh jetzt. Und lass das Licht an, wenn du gehst. Ich mag das Licht.",
+   "en": "Go now. And leave the light on when you go. I like the light."
+  }
+ ]
+}

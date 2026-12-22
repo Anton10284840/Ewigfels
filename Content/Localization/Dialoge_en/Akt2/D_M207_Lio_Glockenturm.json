@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M207_Lio_Glockenturm.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Geh weg.",
+   "en": "Go away."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "... Nein. Bleib. Aber sag nichts.",
+   "en": "... No. Stay. But don't say anything."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Das hier. Hab ich im Schnee gefunden. Gestern. Neben dem Waisenhaus.",
+   "en": "This. I found it in the snow. Yesterday. Next to the orphanage."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Eine Haarsträhne mit einem Netzknoten. Den Knoten hab ich ihr beigebracht. Mit sieben. Den kann sonst keiner. Den hab ich erfunden.",
+   "en": "A lock of hair with a net knot. I taught her that knot. When she was seven. Nobody else can do it. I invented it."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Sie war da. Mara. Sie war bei denen. Sie hat zugeschaut, wie Hanne ...",
+   "en": "She was there. Mara. She was with them. She watched while Hanne ..."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Fünf Jahre! Fünf Jahre hab ich jeden Brief aufgemacht, ob er von ihr ist! Und sie ist bei DENEN!",
+   "en": "Five years! For five years I've opened every letter hoping it was from her! And she's with THEM!"
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "(Zuhören)",
+   "en": "(Listen)"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Sie hat mir Mundharmonika beigebracht. Das Lied für Mara. Das hab ich ihr geschrieben. Mit acht. Es hat drei Töne. Mehr konnte ich nicht.",
+   "en": "... She taught me the harmonica. The Song for Mara. I wrote it for her. When I was eight. It has three notes. That's all I could manage."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ich spiel es jeden Abend. Dachtest du, ich übe? Ich hab ihr geantwortet. Jeden Abend.",
+   "en": "I play it every night. Did you think I was practising? I was answering her. Every night."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "(Lio festhalten)",
+   "en": "(Hold Lio tight)"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Lass ... lass los. Nein. Nicht loslassen.",
+   "en": "Let ... let go. No. Don't let go."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Ich hol sie zurück. Hörst du? Ich hol sie zurück. Und dann schrei ich sie an. Und dann umarm ich sie. In der Reihenfolge.",
+   "en": "I'm bringing her back. You hear me? I'm bringing her back. And then I'll yell at her. And then I'll hug her. In that order."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Ich bin auch wütend. Auf sie. Auf alle.",
+   "en": "I'm angry too. At her. At all of them."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Gut. Gut. Dann sind wir zu zweit wütend. Das ist besser als allein.",
+   "en": "Good. Good. Then we're angry together. That's better than alone."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Aber hass sie nicht. Das darf nur ich.",
+   "en": "But don't hate her. Only I get to do that."
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "Dreihundertzwölf Stufen bist du barfuß hochgelaufen, du Spiegelkopf.",
+   "en": "You ran up three hundred and twelve steps barefoot, you mirror-head."
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Dreihundertzwölf. Ich hab gezählt. Ich zähl immer, wenn ich nicht denken will.",
+   "en": "Three hundred and twelve. I counted. I always count when I don't want to think."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Meine Füße sind blau. Sag's keinem.",
+   "en": "My feet are blue. Don't tell anyone."
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 37,
+   "kind": "line",
+   "de": "Danke, dass du da bist. Ich sag das nur einmal. Danach machen wir wieder Witze. Okay?",
+   "en": "Thanks for being here. I'm only saying it once. After that we go back to jokes. Okay?"
+  }
+ ]
+}

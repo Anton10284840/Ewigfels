@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M110_Edda.sud",
+ "texte": [
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Beide Monde. Wissen Sie, wie selten das ist? Alle dreihundertneunzehn Tage. Und wissen Sie, was man in solchen Nächten hört?",
+   "en": "Both moons. Do you know how rare that is? Once every three hundred and nineteen days. And do you know what one hears on nights like this?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Sie können mir vertrauen. Das wissen Sie inzwischen, oder?",
+   "en": "You can trust me. You know that by now, don't you?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Ich weiß, dass Sie mir nicht trauen. Ich frage trotzdem.",
+   "en": "I know you don't trust me. I'm asking anyway."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Hat heute Nacht jemand zu Ihnen gesprochen?",
+   "en": "Did someone speak to you tonight?"
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ja. Eine Stimme. Sie kannte meinen Namen.",
+   "en": "Yes. A voice. It knew my name."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Dann ist es also wahr ...",
+   "en": "So it's true, then ..."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Was hat sie gesagt?",
+   "en": "What did it say?"
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "\"Du bist nicht falsch geprägt. Du bist zu früh.\"",
+   "en": "“You were not wrongly marked. You are too early.”"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Zu früh. Ja. Das sind wir alle.",
+   "en": "Too early. Yes. We all are."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Gut. Nächstes Jahr lernen Sie nicht mehr nur Siegel. Nächstes Jahr lernen Sie, sie zu halten. Jeden Abend, in der Seegrotte. Niemand erfährt davon.",
+   "en": "Good. Next year you won't just be learning Sigils. Next year you'll learn to hold them. Every evening, in the Lake Grotto. No one will know."
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "Nein. Ich hab nur schlecht geschlafen.",
+   "en": "No. I just slept badly."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Natürlich. Die Doppelnacht ist laut. Schlafen Sie in den Ferien gut.",
+   "en": "Of course. The Double Night is loud. Sleep well over the holidays."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Und falls die Stimme doch kommt: Hören Sie ihr nicht zu lange zu.",
+   "en": "And if the voice does come after all: don't listen to it for too long."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Das Boot geht um acht. Grüßen Sie Kesselbrunn von mir.",
+   "en": "The boat leaves at eight. Give my regards to Kettlewell."
+  }
+ ]
+}

@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Der glimmende Quarz",
-    "en": "The Humming Quartz"
+    "en": "The Glowing Quartz"
   },
   "summary": {
     "de": "Ambros braucht einen seltenen Quarz aus der Vorhalle der Alten Mine. Er sagt, für einen besonderen Ring. Er sagt nicht, für wen.",
@@ -50,7 +50,7 @@
       "id": "s2_vorhalle",
       "text": {
         "de": "Find in der Vorhalle der Alten Mine den Quarz, der antwortet, wenn man ihn anleuchtet.",
-        "en": "Find the quartz in the Old Mine's entrance hall that answers when you hum."
+        "en": "Find the quartz in the Old Mine's entrance hall that answers when you shine a light on it."
       },
       "objectives": [
         {
@@ -69,7 +69,7 @@
           "target": "Quarz_Ansummen",
           "text": {
             "de": "Leuchte die Quarzadern an, bis einer zurückzeichnet",
-            "en": "Hum at the quartz veins until one sings back"
+            "en": "Shine light on the quartz veins until one glows back"
           }
         },
         {
@@ -78,7 +78,7 @@
           "target": "Summender_Quarz",
           "text": {
             "de": "Brich den glimmenden Quarz heraus",
-            "en": "Break out the humming quartz"
+            "en": "Break out the glowing quartz"
           }
         }
       ],

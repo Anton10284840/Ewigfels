@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M307_Sela_Haendlerin.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Saffa",
+   "en": "Saffa"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ah! Leute vom Himmel! Seit wann kommen Gäste geflogen? Setzt euch, trinkt Minze, sonst verdorrt ihr.",
+   "en": "Ah! People from the sky! Since when do guests arrive flying? Sit down, drink some mint, or you'll shrivel up."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wir suchen den Weg nach Vor-Kael.",
+   "en": "We're looking for the way to Vor-Kael."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Niemand sucht den Weg nach Vor-Kael. Man sucht den Weg drumherum.",
+   "en": "Nobody looks for the way to Vor-Kael. People look for the way around it."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Was kosten die Gewürze?",
+   "en": "How much are the spices?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Für Fremde das Doppelte. Für Fremde mit so einem Vogel das Dreifache. Aber ihr bekommt Minze umsonst.",
+   "en": "Double for strangers. Triple for strangers with a bird like that. But the mint is free."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Vor zwei Wochen kamen Leute in Grau. Viele. Sie haben nicht gehandelt, nicht getrunken, nicht gelacht. Sie sind einfach durch.",
+   "en": "Two weeks ago people in grey came through. Lots of them. They didn't trade, didn't drink, didn't laugh. They just passed through."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Und der Sand ist seitdem unruhig. Der Dünengräber kommt bis an die Palmen.",
+   "en": "And the sand's been restless ever since. The Dune Burrower comes right up to the palms."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Wie kommt man an ihm vorbei?",
+   "en": "How do you get past it?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Leise. Er hört Schritte, nicht Augen. Spring über Felsen. Sing nicht. Und wenn du doch singen musst, dann sehr, sehr gut.",
+   "en": "Quietly. It hears footsteps, not eyes. Jump across the rocks. Don't sing. And if you really must sing, sing very, very well."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Was ist ein Dünengräber?",
+   "en": "What's a Dune Burrower?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ein Wurm, so lang wie eine Karawane. Er schläft unter dem Sand und frisst, was laut ist.",
+   "en": "A worm as long as a caravan. It sleeps under the sand and eats whatever is loud."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Geht durch den Canyon. Am Ende stehen Türme, die singen, wenn der Wind gut ist. Wenn sie nicht singen, ist der Wind schlecht. Oder sie sind verstimmt.",
+   "en": "Go through the canyon. At the end there are towers that sing when the wind is good. If they don't sing, the wind is bad. Or they're out of tune."
+  }
+ ]
+}

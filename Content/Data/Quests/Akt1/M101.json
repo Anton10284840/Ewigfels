@@ -13,7 +13,7 @@
   },
   "summary": {
     "de": "Ein Glimmfalter bringt dir eine Einladung nach Nocturna. Ein Boot bringt dich im Nebel dorthin.",
-    "en": "A paper moth brings you an invitation to Nocturna. A boat carries you there through the fog."
+    "en": "A glimmermoth brings you an invitation to Nocturna. A boat carries you there through the fog."
   },
   "dialogues": [
     "D_M101_Hanne",
@@ -24,7 +24,7 @@
       "id": "s0_falter",
       "text": {
         "de": "Ein Glimmfalter summt durch den Schlafsaal des Waisenhauses.",
-        "en": "A paper moth hums through the orphanage dormitory."
+        "en": "A glimmermoth hums through the orphanage dormitory."
       },
       "objectives": [
         {
@@ -34,7 +34,7 @@
           "marker": "M101_Falter",
           "text": {
             "de": "Fang den Glimmfalter",
-            "en": "Catch the paper moth"
+            "en": "Catch the glimmermoth"
           }
         },
         {

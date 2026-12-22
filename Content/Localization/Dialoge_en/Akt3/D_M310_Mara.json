@@ -1,0 +1,227 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M310_Mara.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mara Vandermeer",
+   "en": "Mara Vandermeer"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mach schon. Du hast gewonnen. Zähl nicht so lange.",
+   "en": "Go on. You won. Don't count so long."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Nein!",
+   "en": "No!"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Nein. Erst redet sie. Fünf Jahre, Mara. Fünf Jahre hab ich geglaubt, du bist wegen mir weg. Wegen dem Streit.",
+   "en": "No. First she talks. Five years, Mara. Five years I thought you left because of me. Because of the fight."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "... Wegen dir? Du Dummkopf. Doch nicht wegen dir.",
+   "en": "... Because of you? You idiot. Of course not because of you."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Erinnerst du dich an den Sturm im Herbst? An das Boot der Brüder Kaars?",
+   "en": "Do you remember the storm that autumn? The Kaars brothers' boat?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das ist gesunken. Im Sturm. Alle haben gesagt ...",
+   "en": "It sank. In the storm. Everyone said ..."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Es war kein Sturm. Das war ich. Ich hab am Kai geübt. Allein. Ich wollte nur eine Welle machen. Eine kleine.",
+   "en": "It wasn't a storm. It was me. I was practising on the quay. Alone. I only wanted to make a wave. A small one."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Zwei Fischer, Lio. Ich hab sie schreien gehört. Dann nicht mehr.",
+   "en": "Two fishermen, Lio. I heard them screaming. Then I didn't."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich bin weggelaufen, weil ich nicht wusste, wie ich Mama in die Augen sehen soll.",
+   "en": "I ran away because I didn't know how to look Mum in the eye."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Und dann kam einer, der mir zugehört hat. Er hat gesagt: Es war nicht deine Schuld. Es war die Magie. Die Magie ist das Gift. Nicht du.",
+   "en": "And then someone came who listened to me. He said: It wasn't your fault. It was the magic. Magic is the poison. Not you."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Er hat dich benutzt.",
+   "en": "He used you."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Er hat mich aufgefangen. Das ist mehr, als das Kollegium je für mich getan hätte.",
+   "en": "He caught me when I fell. That's more than the Collegium would ever have done for me."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Es war ein Unfall, Mara.",
+   "en": "It was an accident, Mara."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Unfall. Zwei Tote. Sag das ihren Kindern.",
+   "en": "Accident. Two dead. Tell that to their children."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "(Schweigen und zuhören)",
+   "en": "(Stay silent and listen)"
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "... Danke. Dass du nicht sofort redest.",
+   "en": "... Thank you. For not talking straight away."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Mein Befehl ist, dich zum Lichtlosen zu bringen. Lebend. Ich kann ihn nicht mehr ausführen. Was jetzt?",
+   "en": "My orders are to bring you to the Lightless. Alive. I can't carry them out any more. What now?"
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "(Es beenden)",
+   "en": "(End it)"
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Nein ... nicht ... bitte ...",
+   "en": "No ... don't ... please ..."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Takt halten, Lio. Takt halten.",
+   "en": "Keep the beat, Lio. Keep the beat."
+  },
+  {
+   "line": 32,
+   "kind": "choice",
+   "de": "Ich übergebe dich der Hafenwache.",
+   "en": "I'm handing you over to the Harbour Watch."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Dem Kollegium also. Gut. Wenigstens ist es ehrlich.",
+   "en": "To the Collegium, then. Fine. At least it's honest."
+  },
+  {
+   "line": 35,
+   "kind": "line",
+   "de": "Sie werden ihr nichts tun. Oder? Sag mir, dass sie ihr nichts tun.",
+   "en": "They won't hurt her. Right? Tell me they won't hurt her."
+  },
+  {
+   "line": 38,
+   "kind": "choice",
+   "de": "(Die Einheit gehen lassen und Mara die Hand hinhalten)",
+   "en": "(Let the unit go and hold out your hand to Mara)"
+  },
+  {
+   "line": 42,
+   "kind": "line",
+   "de": "Was soll das? Glaubst du, eine Hand macht zwei Tote wieder lebendig?",
+   "en": "What's this? You think a hand brings two dead men back to life?"
+  },
+  {
+   "line": 44,
+   "kind": "line",
+   "de": "Warte. Warte, Mara. Hör zu.",
+   "en": "Wait. Wait, Mara. Listen."
+  },
+  {
+   "line": 46,
+   "kind": "line",
+   "de": "(Er zieht die Mundharmonika heraus. Seine Hände zittern. Dann spielt er. Langsam, ein bisschen schief, jeden Ton mit Mühe.)",
+   "en": "(He pulls out the harmonica. His hands are shaking. Then he plays. Slowly, a little off-key, every note a struggle.)"
+  },
+  {
+   "line": 48,
+   "kind": "line",
+   "de": "... Das ist ... das hab ich dir beigebracht. Am Kai. Da warst du sieben.",
+   "en": "... That's ... I taught you that. On the quay. You were seven."
+  },
+  {
+   "line": 49,
+   "kind": "line",
+   "de": "Jeden Abend. Fünf Jahre lang. Damit du es hörst, wo auch immer du bist.",
+   "en": "Every evening. For five years. So you'd hear it, wherever you were."
+  },
+  {
+   "line": 51,
+   "kind": "line",
+   "de": "Lio ...",
+   "en": "Lio ..."
+  },
+  {
+   "line": 52,
+   "kind": "line",
+   "de": "(Sie nimmt die Hand. Dann weint sie. Zum ersten Mal ohne Takt.)",
+   "en": "(She takes the hand. Then she cries. For the first time, out of rhythm.)"
+  },
+  {
+   "line": 57,
+   "kind": "line",
+   "de": "Nein. Nicht so. Nicht mit Mitleid.",
+   "en": "No. Not like this. Not out of pity."
+  },
+  {
+   "line": 58,
+   "kind": "line",
+   "de": "Mara, warte!",
+   "en": "Mara, wait!"
+  },
+  {
+   "line": 59,
+   "kind": "line",
+   "de": "Pass auf ihn auf. Das kannst du besser als ich.",
+   "en": "Look after him. You're better at it than I am."
+  },
+  {
+   "line": 60,
+   "kind": "line",
+   "de": "(Ein einziger Taktschlag. Sand wirbelt auf. Als er sich legt, ist sie fort.)",
+   "en": "(A single beat. Sand whirls up. When it settles, she is gone.)"
+  }
+ ]
+}

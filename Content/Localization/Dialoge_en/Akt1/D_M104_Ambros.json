@@ -1,0 +1,197 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M104_Ambros.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Ambros Kettler",
+   "en": "Ambros Kettler"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Na, wer stört mich denn beim ... ach. Ach so. Du.",
+   "en": "Now, who's disturbing me in the middle of ... oh. Oh, I see. You."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Komm rein, komm rein. Fass nichts an, was tickt. Und nichts, was glimmt. Eigentlich fass gar nichts an.",
+   "en": "Come in, come in. Don't touch anything that ticks. Or anything that glows. Actually, don't touch anything at all."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Erste Ringe, hm? Zeig mal die Hände.",
+   "en": "First rings, hm? Let's see your hands."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Hm. Hmhm. Gute Finger. Lang. Da passt ein Gefüge rein. Mal klopfen.",
+   "en": "Hm. Hmhm. Good fingers. Long. A Weave will fit in there. Let's give them a tap."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "... Klingst wie eine Glocke, die man in Watte gepackt hat. Das wird sich geben.",
+   "en": "... You sound like a bell wrapped in cotton wool. That'll pass."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Metall? Silber ist kühl, Messing ist warm, Kupfer ist ehrlich, Eisen ist stur.",
+   "en": "Metal? Silver is cool, brass is warm, copper is honest, iron is stubborn."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Silber.",
+   "en": "Silver."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Silber. Klar und kalt. Wie Bergwasser.",
+   "en": "Silver. Clear and cold. Like mountain water."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Messing.",
+   "en": "Brass."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Messing. Warm wie Jupps Akkordeon. Gute Wahl.",
+   "en": "Brass. Warm as Jupp's accordion. Good choice."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Kupfer.",
+   "en": "Copper."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Kupfer. Nimmt jede Rune an und gibt sie ehrlich zurück.",
+   "en": "Copper. Takes any rune and gives it back honestly."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Eisen.",
+   "en": "Iron."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Eisen. Hält, was man ihm sagt. Auch wenn man's sich anders überlegt.",
+   "en": "Iron. Holds to what you tell it. Even if you change your mind."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Und jetzt der Quarz. Der entscheidet, welche Farbe deine Magie hat. Für immer. Na ja. Bis du einen neuen kaufst.",
+   "en": "And now the quartz. It decides what colour your magic is. Forever. Well. Until you buy a new one."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Jetzt halt still, ich präg ihn auf dich ...",
+   "en": "Now hold still, I'll attune it to you ..."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "... Billigquarz. Aus Tiedmar. Flackert manchmal. Hab ich dir gar nicht gesehen. Nichts passiert.",
+   "en": "... Cheap quartz. From Tiedmar. Flickers sometimes. Didn't see that in you at all. Nothing happened."
+  },
+  {
+   "line": 28,
+   "kind": "choice",
+   "de": "Der war gerade violett.",
+   "en": "It was violet just now."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Violett? Nee. Lila. Das ist was ganz anderes. Lila ist Tiedmar. Billig. Sag ich doch.",
+   "en": "Violet? Nah. Purple. That's something else entirely. Purple is Tiedmar. Cheap. Like I said."
+  },
+  {
+   "line": 31,
+   "kind": "choice",
+   "de": "Ist alles in Ordnung?",
+   "en": "Is everything all right?"
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Alles bestens. Meine Hände sind nur alt. Hier. Fertig.",
+   "en": "Everything's fine. My hands are just old. Here. Done."
+  },
+  {
+   "line": 35,
+   "kind": "line",
+   "de": "Und den hier nimmst du auch. Zweiter Ring. Geschenk. Für den Weg.",
+   "en": "And you'll take this one too. A second ring. A gift. For the road."
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "Nein, keine Widerrede. Alte Männer schenken gern. Das hält uns jung.",
+   "en": "No, don't argue. Old men like giving gifts. It keeps us young."
+  },
+  {
+   "line": 38,
+   "kind": "line",
+   "de": "Geh ruhig zum Spiegel, probier aus. Ich spiel solange was.",
+   "en": "Go on over to the mirror, try it out. I'll play something in the meantime."
+  },
+  {
+   "line": 40,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 41,
+   "kind": "choice",
+   "de": "Was war das für ein Siegel?",
+   "en": "What was that sigil?"
+  },
+  {
+   "line": 43,
+   "kind": "line",
+   "de": "Altes Siegel. Hab vergessen, wie's weitergeht. Ist schon lange her, dass ich's gesehen hab.",
+   "en": "An old sigil. I've forgotten how the rest goes. It's been a long time since I last saw it."
+  },
+  {
+   "line": 44,
+   "kind": "line",
+   "de": "Komm wieder, wenn die Ringe drücken. Oder einfach so.",
+   "en": "Come back if the rings pinch. Or just because."
+  },
+  {
+   "line": 45,
+   "kind": "choice",
+   "de": "(Nichts sagen)",
+   "en": "(Say nothing)"
+  },
+  {
+   "line": 46,
+   "kind": "line",
+   "de": "Na los, ab mit dir. Die Boote warten nicht auf alte Männer.",
+   "en": "Go on, off with you. The boats don't wait for old men."
+  }
+ ]
+}

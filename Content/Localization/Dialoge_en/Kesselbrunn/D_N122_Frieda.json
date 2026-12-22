@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kesselbrunn/D_N122_Frieda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Frieda Dampf",
+   "en": "Frieda Dampf"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Ich bin heute 31 Grad gelaunt. Lauwarm. Wie mein Badewasser. Weißt du, was das für eine Bademeisterin bedeutet?",
+   "en": "I'm in a 31-degree mood today. Lukewarm. Like my bathwater. Do you know what that means for a bath keeper?"
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Was ist mit den Quellen los?",
+   "en": "What's wrong with the springs?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Jede Woche ein Grad weniger. Seit dem Frühjahr. Becken drei ist schon so kalt, dass die Frösche Schals tragen.",
+   "en": "One degree less every week. Since spring. Pool three is already so cold the frogs are wearing scarves."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "31 Grad klingt doch gemütlich.",
+   "en": "31 degrees sounds cosy enough."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Für einen Tee vielleicht. Für eine Quelle ist das eine Beleidigung.",
+   "en": "For tea, maybe. For a hot spring, it's an insult."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Die Quellen hier kommen von tief unten. Aus dem Berg. Seit dreihundert Jahren 42 Grad, auf den Punkt.",
+   "en": "The springs here come from deep below. From the mountain. Three hundred years at 42 degrees, right on the dot."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Miss mal alle fünf Becken. Ich trau meinem eigenen Thermometer nicht mehr. Und ich trau meinem Thermometer mehr als meinem Mann.",
+   "en": "Go and measure all five pools. I don't trust my own thermometer any more. And I trust my thermometer more than my husband."
+  }
+ ]
+}

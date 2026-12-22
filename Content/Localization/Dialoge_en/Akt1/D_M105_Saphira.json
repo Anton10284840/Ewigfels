@@ -1,0 +1,113 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M105_Saphira.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Dozentin Lindqvist",
+   "en": "Tutor Lindqvist"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Psst. Alle mal still sein. Hört ihr das?",
+   "en": "Psst. Everyone, quiet. Do you hear that?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich hör nix.",
+   "en": "I don't hear anything."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Genau. Die Bäume hören zu. Sie raunen erst, wenn sie entschieden haben, ob sie uns mögen.",
+   "en": "Exactly. The trees are listening. They only start whispering once they've decided whether they like us."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Summen Sie mit mir. Ganz tief, so wie ein Bär, der gut gegessen hat.",
+   "en": "Hum with me. Very deep, like a bear who's eaten well."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "... Da. Habt ihr's gehört? Das war ein Ja.",
+   "en": "... There. Did you hear it? That was a yes."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Gut. Heute lernen Sie zwei Siegel. Das Schlummerlicht, um zu beruhigen. Und den Lockruf, um zu rufen. Niemals umgekehrt, sonst haben Sie einen sehr wachen, sehr anhänglichen Bären.",
+   "en": "Good. Today you'll learn two sigils. Slumberlight, to soothe. And Beckon, to call. Never the other way round, or you'll have a very awake, very clingy bear."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Da drüben. Ein Borkenbär-Junges, es hat sich in den Brombeeren verfangen. Die Mutter schläft schon für den Winter. Wenn es schreit, wacht sie auf.",
+   "en": "Over there. A barkbear cub, it's tangled up in the brambles. The mother is already asleep for the winter. If it cries, she'll wake up."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ich versuch's.",
+   "en": "I'll try."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ganz langsam. Leise. Sie sind kein Lehrer für das Kleine. Sie sind ein Kissen.",
+   "en": "Very slowly. Quietly. You're not the little one's teacher. You're a pillow."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Was, wenn die Mutter aufwacht?",
+   "en": "What if the mother wakes up?"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Dann summen wir alle sehr, sehr schnell. Und laufen.",
+   "en": "Then we all hum very, very fast. And run."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Wunderschön gemacht. Sehen Sie, wie es gähnt? Das ist das größte Kompliment im Raunwald.",
+   "en": "Beautifully done. See how it's yawning? That's the highest compliment in Whisperwood."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ich glaub, der Bär mag dich mehr als mich.",
+   "en": "I think the bear likes you more than me."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Bären mögen alle gleich, Herr Vandermeer. Nur Sie haben ihm vorhin ins Ohr gesungen.",
+   "en": "Bears like everyone the same, Mr Vandermeer. You're just the one who sang in its ear earlier."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Und jetzt zur Lichtung, zu den Glimmermotten. Bleibt bitte zusammen. Der Raunwald führt gern Leute im Kreis, wenn sie ... Herr Vandermeer?",
+   "en": "And now on to the clearing, to the glimmer moths. Please stay together. Whisperwood likes to lead people in circles when they ... Mr Vandermeer?"
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "... Wo ist Herr Vandermeer?",
+   "en": "... Where is Mr Vandermeer?"
+  }
+ ]
+}
