@@ -31,6 +31,7 @@ public class Ewigfels : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"NetCore",           // Replikation (FVector_NetQuantize, Push-Model-kompatibel)
+			"HairStrandsCore",   // MetaHuman-Haare (Groom) an der Spielfigur
 			"RenderCore",        // HUD: runde Formen (GWhiteTexture)
 			"Slate",             // Charakter-Editor-Fenster (ohne UMG-Asset)
 			"SlateCore",
