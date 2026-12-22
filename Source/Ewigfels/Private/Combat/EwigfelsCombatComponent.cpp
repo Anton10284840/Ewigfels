@@ -111,6 +111,11 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 	{
 		Info.Amount *= *Mult;
 	}
+	for (const FEwigfelsActiveStatus& Active : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* ActiveDef = StatusDef(Active.Id);
+		Info.Amount *= ActiveDef ? ActiveDef->DamageTakenMultiplier : 1.f;
+	}
 
 	EEwigfelsHitResult Result = EEwigfelsHitResult::Hit;
 	if (Info.bCanBeBlocked && DamageInterceptor.IsBound())
@@ -130,8 +135,9 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 		}
 	}
 
-	const float Dealt = FMath::Min(Info.Amount, Health);
-	SetHealth(Health - Info.Amount);
+	const float Before = Health;
+	SetHealth(FMath::Max(Health - Info.Amount, FMath::Min(Health, HealthFloor * MaxHealth)));
+	const float Dealt = Before - Health;
 	if (Health <= 0.f)
 	{
 		Result = EEwigfelsHitResult::Killed;
@@ -172,6 +178,18 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 		{
 			OwnCombo->BreakCombo();
 		}
+	}
+
+	static const FName LinkSource(TEXT("fessel"));
+	UEwigfelsCombatComponent* Other = LinkedTo.Get();
+	if (Other && Now < LinkUntil && Dealt > 0.f && Info.Source != LinkSource)
+	{
+		FEwigfelsDamageInfo Shared = Info;
+		Shared.Amount = Dealt * LinkShare;
+		Shared.Source = LinkSource; // springt nicht wieder zurück
+		Shared.HitLocation = Other->GetOwner()->GetActorLocation();
+		Shared.bCanBeBlocked = false;
+		Other->ApplyDamage(Shared);
 	}
 
 	if (Result == EEwigfelsHitResult::Killed)
@@ -220,6 +238,41 @@ void UEwigfelsCombatComponent::Die(AActor* Killer)
 	ActiveStatuses.Reset();
 	OnStatusesChanged.Broadcast();
 	OnDied.Broadcast(Killer);
+}
+
+void UEwigfelsCombatComponent::Kill(AActor* Killer)
+{
+	if (GetOwner() && GetOwner()->HasAuthority() && !bDead)
+	{
+		SetHealth(0.f);
+		Die(Killer);
+	}
+}
+
+void UEwigfelsCombatComponent::LinkWith(UEwigfelsCombatComponent* Other, float Share, float Seconds)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !Other || Other == this)
+	{
+		return;
+	}
+	LinkedTo = Other;
+	Other->LinkedTo = this;
+	LinkShare = Other->LinkShare = FMath::Clamp(Share, 0.f, 1.f);
+	LinkUntil = Other->LinkUntil = GetServerTime() + Seconds;
+}
+
+void UEwigfelsCombatComponent::ClearStatuses()
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority())
+	{
+		return;
+	}
+	ActiveStatuses.Reset();
+	if (UEwigfelsForcedMotionComponent* Motion = GetOwner()->FindComponentByClass<UEwigfelsForcedMotionComponent>())
+	{
+		Motion->Release();
+	}
+	OnStatusesChanged.Broadcast();
 }
 
 void UEwigfelsCombatComponent::SetWard(EEwigfelsSpellCategory NewWard)
@@ -299,16 +352,11 @@ void UEwigfelsCombatComponent::ResetCombatState()
 		return;
 	}
 	bDead = false;
-	ActiveStatuses.Reset();
-	if (UEwigfelsForcedMotionComponent* Motion = GetOwner()->FindComponentByClass<UEwigfelsForcedMotionComponent>())
-	{
-		Motion->Release();
-	}
+	ClearStatuses();
 	StaggerEndTime = 0.f;
 	InvulnerableEndTime = 0.f;
 	SetHealth(MaxHealth);
 	OnHealthChanged.Broadcast(Health, MaxHealth);
-	OnStatusesChanged.Broadcast();
 }
 
 void UEwigfelsCombatComponent::ApplyImpulse(FVector Velocity)
@@ -489,6 +537,35 @@ bool UEwigfelsCombatComponent::ReflectsProjectiles() const
 		}
 	}
 	return false;
+}
+
+const FEwigfelsStatusDef* UEwigfelsCombatComponent::FindStatusWhere(TFunctionRef<bool(const FEwigfelsStatusDef&)> Test) const
+{
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* Def = StatusDef(S.Id);
+		if (Def && Test(*Def))
+		{
+			return Def;
+		}
+	}
+	return nullptr;
+}
+
+bool UEwigfelsCombatComponent::IsHidden() const
+{
+	return FindStatusWhere([](const FEwigfelsStatusDef& Def) { return Def.bHidden; }) != nullptr;
+}
+
+float UEwigfelsCombatComponent::GetRevealRadius() const
+{
+	float Best = 0.f;
+	for (const FEwigfelsActiveStatus& S : ActiveStatuses)
+	{
+		const FEwigfelsStatusDef* Def = StatusDef(S.Id);
+		Best = FMath::Max(Best, Def ? Def->RevealRadius : 0.f);
+	}
+	return Best;
 }
 
 float UEwigfelsCombatComponent::GetActionSpeedMultiplier() const

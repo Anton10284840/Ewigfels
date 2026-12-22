@@ -7,6 +7,7 @@ Prüft alle Quests (Content/Data/Quests/**/*.json) und Dialoge (Content/Data/Dia
   - tote Verzweigungen (next zeigt ins Leere, goto auf fehlendes Label, Etappe ohne Ausweg)
   - unerreichbare Etappen und Quests (Voraussetzung existiert nicht oder Kreis)
   - Bedingungen/Effekte: Syntax wie im C++ (EwigfelsWorldStateTypes.cpp) und Schlüssel aus WorldState.json
+  - Missions-Welten (Content/Data/World/Missionen/*.json): ist jedes Ziel dort auch erfüllbar?
   - fehlende Übersetzungen (jeder Quest-Text braucht "de" und "en")
 und rechnet die geschätzte Gesamtspielzeit aus.
 
@@ -369,6 +370,99 @@ def check_quest_reachability(report: Report, quests: dict[str, tuple[Path, dict]
 
 
 # ---------------------------------------------------------------------------
+# Missions-Welten (Content/Data/World/Missionen, docs/QUEST_FORMAT.md §7)
+
+SHAPES = {"cube", "sphere", "cylinder", "cone"}
+
+
+def is_vec(v) -> bool:
+    return isinstance(v, list) and len(v) == 3 and all(isinstance(n, (int, float)) for n in v)
+
+
+def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict]]):
+    """Jedes Pflichtziel der Quest muss in seiner Etappe auch in der Welt erfüllbar sein."""
+    rel = path.relative_to(ROOT).as_posix()
+    try:
+        m = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        report.error(rel, f"kein gültiges JSON: {e}")
+        return
+    if m.get("quest") not in quests:
+        report.error(rel, f"Quest '{m.get('quest')}' gibt es nicht")
+        return
+    quest = quests[m["quest"]][1]
+    stage_ids = [s.get("id") for s in quest.get("stages", [])]
+    world = {s.get("id"): s for s in m.get("stages", [])}
+    for sid in world:
+        if sid not in stage_ids:
+            report.error(f"{rel}: stages", f"Etappe '{sid}' gibt es in der Quest nicht")
+    if stage_ids and not is_vec(world.get(stage_ids[0], {}).get("spawn")):
+        report.error(f"{rel}: stages", f"erste Etappe '{stage_ids[0]}' braucht einen spawn")
+    for s in m.get("stages", []):
+        if s.get("say"):
+            check_loc(report, f"{rel}: {s.get('id')}.say", s["say"])
+
+    creatures = set()
+    for f in (ROOT / "Content" / "Data" / "Creatures").glob("*.json"):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        creatures |= {c.get("id") for c in (data.get("creatures") or [] if isinstance(data, dict) else [])}
+
+    for key, pos in (("scenery", "loc"), ("lights", "loc"), ("npcs", "loc"), ("zones", "loc"), ("enemies", "loc"), ("props", None)):
+        for i, item in enumerate(m.get(key, [])):
+            where = f"{rel}: {key}[{item.get('id') or item.get('target') or i}]"
+            if pos and not is_vec(item.get(pos)):
+                report.error(where, "loc [x, y, z] fehlt")
+            for sid in item.get("stages", []):
+                if sid not in stage_ids:
+                    report.error(where, f"Etappe '{sid}' gibt es in der Quest nicht")
+            if key == "scenery" and not item.get("mesh") and item.get("shape", "cube") not in SHAPES:
+                report.error(where, f"Form '{item.get('shape')}' unbekannt ({', '.join(sorted(SHAPES))})")
+            if key == "npcs":
+                check_loc(report, f"{where}.name", item.get("name"))
+                if item.get("dialogue") and item["dialogue"] not in (quest.get("dialogues") or []):
+                    report.error(where, f"Dialog '{item['dialogue']}' steht nicht in der Quest")
+            if key == "props":
+                check_loc(report, f"{where}.prompt", item.get("prompt"))
+                for text in item.get("says", []):
+                    check_loc(report, f"{where}.says", text)
+                if not item.get("spots") or not all(is_vec(v) for v in item["spots"]):
+                    report.error(where, "spots [[x, y, z], …] fehlt")
+            if key == "enemies" and creatures and item.get("creature") not in creatures:
+                report.error(where, f"Gegner '{item.get('creature')}' gibt es nicht")
+    for text in m.get("reward_lines", []):
+        check_loc(report, f"{rel}: reward_lines", text)
+
+    def present(key: str, sid: str) -> list[dict]:
+        return [x for x in m.get(key, []) if not x.get("stages") or sid in x["stages"]]
+
+    for stage in quest.get("stages", []):
+        sid = stage.get("id")
+        markers = {f"NPC_{n.get('id')}" for n in present("npcs", sid)} | {p.get("marker") for p in present("props", sid)} \
+            | {z.get("target") for z in present("zones", sid)}
+        for obj in stage.get("objectives", []):
+            where = f"{rel}: {sid}.{obj.get('id')}"
+            kind, target, count = obj.get("kind"), obj.get("target"), obj.get("count", 1)
+            if kind == "dialogue":
+                found = sum(n.get("dialogue") == target for n in present("npcs", sid))
+                count = 1
+            elif kind == "reach":
+                found = sum(z.get("target") == target for z in present("zones", sid))
+            elif kind == "defeat":
+                found = sum(e.get("creature") == target for e in present("enemies", sid))
+            elif kind == "condition" or (kind == "custom" and target == "Tutorial_Movement"):
+                continue
+            else:
+                found = sum(p.get("report", "interact") == kind and p.get("target") == target for p in present("props", sid))
+            if found < count:
+                report.error(where, f"in dieser Etappe nicht erfüllbar: {kind} '{target}' braucht {count}, in der Welt {found}")
+            if obj.get("marker") and obj["marker"] not in markers:
+                report.error(where, f"Wegpunkt '{obj['marker']}' gibt es in dieser Etappe nicht")
+        for n in present("npcs", sid):
+            if n.get("after") and n["after"] not in [o.get("id") for o in stage.get("objectives", [])]:
+                report.error(f"{rel}: npcs[{n.get('id')}]", f"after '{n['after']}' ist kein Ziel von {sid}")
+
+
+# ---------------------------------------------------------------------------
 # Dialoge (.sud)
 
 SUD_VAR_RE = re.compile(r"\{([\w.]+)\}")
@@ -509,6 +603,9 @@ def main() -> int:
     check_quest_reachability(report, quests, planned)
     for path in dialogues:
         check_dialogue(report, path, registry, quests, planned)
+    missions = sorted((ROOT / "Content" / "Data" / "World" / "Missionen").glob("*.json"))
+    for path in missions:
+        check_mission(report, path, quests)
 
     # Dialog, den keine Quest nutzt: nur Hinweis (kann auch von NPCs direkt kommen)
     used = {d for _, q in quests.values() for d in q.get("dialogues", []) or []}
@@ -524,7 +621,7 @@ def main() -> int:
         for w in report.warnings:
             print(f"WARNUNG  {w}")
         print()
-    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
+    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
     print(playtime(quests))
 
     failed = bool(report.errors) or (args.strict and bool(report.warnings))

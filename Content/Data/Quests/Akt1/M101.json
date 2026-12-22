@@ -13,18 +13,19 @@
   },
   "summary": {
     "de": "Ein Glimmfalter bringt dir eine Einladung nach Nocturna. Ein Boot bringt dich im Nebel dorthin.",
-    "en": "A paper moth brings you an invitation to Nocturna. A boat carries you there through the fog."
+    "en": "A glimmermoth brings you an invitation to Nocturna. A boat carries you there through the fog."
   },
   "dialogues": [
     "D_M101_Hanne",
-    "D_M101_Lio"
+    "D_M101_Lio",
+    "D_M101_Edda"
   ],
   "stages": [
     {
       "id": "s0_falter",
       "text": {
-        "de": "Ein Glimmfalter summt durch den Schlafsaal des Waisenhauses.",
-        "en": "A paper moth hums through the orphanage dormitory."
+        "de": "Ein Glimmfalter flackert durch den Schlafsaal des Waisenhauses.",
+        "en": "A glimmermoth flickers through the orphanage dormitory."
       },
       "objectives": [
         {
@@ -34,7 +35,7 @@
           "marker": "M101_Falter",
           "text": {
             "de": "Fang den Glimmfalter",
-            "en": "Catch the paper moth"
+            "en": "Catch the glimmermoth"
           }
         },
         {
@@ -135,6 +136,9 @@
           }
         }
       ],
+      "on_complete": [
+        "flag:Weise_A_Funkenschnipp=1"
+      ],
       "next": [
         {
           "stage": "s4_tor"
@@ -167,6 +171,41 @@
           "text": {
             "de": "Entzünde Laternen am Pfad (optional)",
             "en": "Light lanterns along the path (optional)"
+          }
+        },
+        {
+          "id": "o_pilze",
+          "kind": "defeat",
+          "target": "Pilzbrut",
+          "count": 2,
+          "optional": true,
+          "text": {
+            "de": "Verscheuche die Pilzbrut am Weg (optional)",
+            "en": "Drive off the sporelings by the path (optional)"
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "s5_edda"
+        }
+      ]
+    },
+    {
+      "id": "s5_edda",
+      "text": {
+        "de": "Am Tor wartet eine strenge Frau. Sie schaut dich eine Sekunde zu lang an.",
+        "en": "A stern woman waits at the gate. She looks at you a second too long."
+      },
+      "objectives": [
+        {
+          "id": "o_edda",
+          "kind": "dialogue",
+          "target": "D_M101_Edda",
+          "marker": "NPC_Edda",
+          "text": {
+            "de": "Sprich mit der Frau am Tor",
+            "en": "Talk to the woman at the gate"
           }
         }
       ],

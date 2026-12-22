@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N322_Mira.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mira",
+   "en": "Mira"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Sie webt. Sie schaut nicht auf. Sie redet mit dem Webstuhl.) Da ist jemand Fremdes. Ja. Ich seh's. Ich red nicht mit ihm.",
+   "en": "(She is weaving. She doesn't look up. She talks to the loom.) There's a stranger here. Yes. I see him. I'm not talking to him."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Ich will helfen.",
+   "en": "I want to help."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "(Zum Webstuhl) Er will helfen. Das sagen alle. Dann hören sie, was der Sand über einen sagt, und gehen.",
+   "en": "(To the loom) He wants to help. They all say that. Then they hear what the sand says about them, and leave."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Warum reden Sie mit dem Webstuhl?",
+   "en": "Why are you talking to the loom?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "(Zum Webstuhl) Weil der nichts weitererzählt. Du bist der Einzige, der nichts weitererzählt.",
+   "en": "(To the loom) Because it doesn't pass things on. You're the only one who doesn't pass things on."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "(Leise, jetzt doch zu dir) Der Sand sagt alles. Was ich denke. Was ich will. Was ich mich nie trauen würde zu sagen. Und alle hören es.",
+   "en": "(Quietly, to you after all) The sand tells everything. What I think. What I want. What I'd never dare say. And everyone hears it."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Wir sind Nachbarn. Seit zwanzig Jahren. Jetzt sitzen wir mit dem Rücken zueinander. Weil wir alles voneinander wissen.",
+   "en": "We're neighbours. Have been for twenty years. Now we sit with our backs to each other. Because we know everything about each other."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Früher hat ein Gelehrter am Dorfrand gewohnt. Ammar. Er hat den Sand gehört, als er noch alte Lieder sang. Dann ist er auf die Düne gegangen und nie wieder runtergekommen.",
+   "en": "A scholar used to live at the edge of the village. Ammar. He heard the sand back when it still sang old songs. Then he went up the dune and never came back down."
+  }
+ ]
+}

@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "In Stillwasser flüstern alle. Wer laut ist, verliert seine Stimme. Die alte Agnes schreibt dir auf ihre Tafel: HILF UNS. ABER LEISE.",
-    "en": "In Stillwasser everyone whispers. Whoever is loud loses their voice. Old Agnes writes on her slate: HELP US. BUT QUIETLY."
+    "en": "In Stillwater everyone whispers. Whoever is loud loses their voice. Old Agnes writes on her slate: HELP US. BUT QUIETLY."
   },
   "dialogues": [
     "D_N104_Agnes",
@@ -28,7 +28,7 @@
       "id": "s1_ankommen",
       "text": {
         "de": "Geh nach Stillwasser. Sprich leise.",
-        "en": "Go to Stillwasser. Speak quietly."
+        "en": "Go to Stillwater. Speak quietly."
       },
       "objectives": [
         {
@@ -82,7 +82,7 @@
           "marker": "NPC_Fenna",
           "text": {
             "de": "Frag Oma Fenna in Uferlicht nach dem Fest",
-            "en": "Ask Grandma Fenna in Uferlicht about the festival"
+            "en": "Ask Grandma Fenna in Shorelight about the festival"
           }
         },
         {
@@ -136,7 +136,7 @@
       "id": "s3_ruf",
       "text": {
         "de": "Der Mann im Spiegel zeigt auf die Glockeninsel. Dort hängt noch etwas in der Luft.",
-        "en": "The man in the mirror points at Bell Island. Something still hangs in the air there."
+        "en": "The man in the mirror points at Bell Isle. Something still hangs in the air there."
       },
       "objectives": [
         {
@@ -146,7 +146,7 @@
           "marker": "Glockeninsel",
           "text": {
             "de": "Fahr zur Glockeninsel",
-            "en": "Go to Bell Island"
+            "en": "Go to Bell Isle"
           }
         },
         {
@@ -166,7 +166,7 @@
           "optional": true,
           "text": {
             "de": "Fang Konrads Ruf mit Mirelas Lichtspur-Glas ein (braucht S111)",
-            "en": "Catch Konrad's call in Mirela's echo glass (needs S111)"
+            "en": "Catch Konrad's call in Mirela's Lightmark glass (needs S111)"
           }
         }
       ],

@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Glastiefen/D_N214_Lidlos.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Meister Lidlos",
+   "en": "Master Lidlos"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Nicht dunkel machen. Bitte. Bitte nicht dunkel machen.",
+   "en": "Don't make it dark. Please. Please don't make it dark."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Hahaha, entschuldigen Sie, ich bin etwas ... Sie sind hier drin. Hier ist es dunkel. Warum sind Sie hier drin?",
+   "en": "Hahaha, forgive me, I'm a little ... You're in here. It's dark in here. Why are you in here?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Drei Tage. Ich lag drei Tage hier. Ich war zwölf. Ich hab meine Hand nicht gesehen. Ich hab gedacht, ich bin schon tot.",
+   "en": "Three days. I lay here for three days. I was twelve. I couldn't see my own hand. I thought I was already dead."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Deshalb dürfen die anderen nie mehr die Augen schließen?",
+   "en": "So that's why the others may never close their eyes again?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Damit keiner mehr im Dunkeln liegt! Keiner! Ich passe auf! Das ist ... das ist doch gut?",
+   "en": "So that no one ever lies in the dark again! No one! I keep watch! That's ... that's good, isn't it?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Die Stille Hand benutzt Sie.",
+   "en": "The Silent Hand is using you."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Die haben mir einen Stein versprochen, der die Nacht fernhält. Mehr will ich nicht wissen. Ich will nicht wissen!",
+   "en": "They promised me a stone that keeps the night away. I don't want to know any more. I don't want to know!"
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "(Ihm die Laterne geben, die nie ausgeht)",
+   "en": "(Give him the lantern that never goes out)"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Die ... ist warm. Die geht nicht aus? Nie? Auch nicht, wenn ich schlafe?",
+   "en": "It's ... warm. It doesn't go out? Never? Not even when I sleep?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Grimms Laterne. Er hat immer davon geredet. Ich hab ihn ausgelacht.",
+   "en": "Grimm's lantern. He always talked about it. I laughed at him."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ich halte sie. Ich halte sie fest. Dann brauch ich die Fäden nicht mehr. Dann ... dürfen sie zumachen.",
+   "en": "I'll hold it. I'll hold on tight. Then I won't need the threads any more. Then ... they can close."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Augen zu, alle. Es bleibt hell. Ich versprech's.",
+   "en": "Eyes shut, everyone. It'll stay bright. I promise."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Nein! Nein, nein, nein! Nicht näher! Ich mach die Lichter aus, wenn Sie näher kommen! Ich mach sie AUS!",
+   "en": "No! No, no, no! Stay back! I'll put the lights out if you come closer! I'll put them OUT!"
+  },
+  {
+   "line": 30,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 32,
+   "kind": "line",
+   "de": "Nein! Nein, nein, nein! Nicht näher! Ich mach die Lichter aus, wenn Sie näher kommen! Ich mach sie AUS!",
+   "en": "No! No, no, no! Stay back! I'll put the lights out if you come closer! I'll put them OUT!"
+  }
+ ]
+}

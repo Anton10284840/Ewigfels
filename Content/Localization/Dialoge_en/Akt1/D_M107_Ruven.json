@@ -1,0 +1,113 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M107_Ruven.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ruven Falk",
+   "en": "Ruven Falk"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Zwei Erstklässler. Nach der Sperrstunde. Im Kreuzgang. Ohne Plan.",
+   "en": "Two first-years. After curfew. In the cloister. No plan."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich bin beeindruckt. Und ein bisschen besorgt.",
+   "en": "I'm impressed. And a little worried."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Wir haben einen Plan!",
+   "en": "We have a plan!"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ihr habt den Anfang eines Plans und sehr viel Hoffnung. Ich bin Ruven. Ihr habt mich nie gesehen.",
+   "en": "You have the start of a plan and an awful lot of hope. I'm Ruven. You never saw me."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ihr wollt in den Bücherschlund. Dafür braucht ihr das Klinkenzauber. Ich bring's euch bei. Aber Die Krummen Linien tun nichts umsonst.",
+   "en": "You want into the Book Maw. For that you need the Latch Charm. I'll teach you. But the Crooked Lines don't do anything for free."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Was willst du?",
+   "en": "What do you want?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Einen Gefallen. Klein. Elegant. Brams' Stuhl im Schlaghof. Eine Quietschrune drunter. Morgen früh setzt er sich hin, und der Stuhl singt ihm ein Ständchen.",
+   "en": "A favour. Small. Elegant. Brams' chair in the Strike Yard. A squeak rune underneath. Tomorrow morning he sits down and the chair serenades him."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Ist das ein Streich gegen einen Lehrer?",
+   "en": "Is that a prank on a teacher?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Gegen Brams. Das ist kein Streich, das ist Kultur. Er lacht als Erster, glaub mir. Und dann brüllt er. Aber erst lacht er.",
+   "en": "On Brams. That's not a prank, that's culture. He'll laugh first, trust me. Then he'll roar. But first he laughs."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Regel der Krummen Linien, und die gilt für immer: Nie gemein. Nie gegen Schwächere. Wer das bricht, fliegt raus. Klar?",
+   "en": "Rule of the Crooked Lines, and it holds forever: never cruel. Never against the weak. Break it and you're out. Clear?"
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Klar.",
+   "en": "Clear."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Gut. Dann sind wir im Geschäft.",
+   "en": "Good. Then we're in business."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Und wenn wir erwischt werden?",
+   "en": "And if we get caught?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Dann habt ihr mich nie gesehen. Und Ottilie kriegt einen Sonderbonus in ihrem Lampenöl.",
+   "en": "Then you never saw me. And Ottilie gets a special bonus in her lamp oil."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Das Klinkenzauber: Strom, Glanz, Grund. Ganz leise, so als würdest du einer Tür ein Geheimnis erzählen. Zeig mal.",
+   "en": "The Latch Charm: Surge, Gleam, Bedrock. Very quietly, as if you were telling a door a secret. Show me."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Nicht schlecht. Wenn ihr den Stuhl erledigt habt, gehört euch die Nacht.",
+   "en": "Not bad. Once you've dealt with the chair, the night is yours."
+  }
+ ]
+}

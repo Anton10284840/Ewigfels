@@ -1,0 +1,119 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M301_Vaal_Traum.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Theodric Vaal",
+   "en": "Theodric Vaal"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Guten Abend. Bitte erschrecken Sie nicht. Es ist nur ein Traum. Meiner, um genau zu sein. Ich leihe ihn Ihnen.",
+   "en": "Good evening. Please don't be alarmed. It's only a dream. Mine, to be precise. I'm lending it to you."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Riechen Sie das? Gebrannte Mandeln. Der Kerzenzieher dort drüben hat sich mit seiner Frau über den Preis gestritten. Drei Pfennig. Sie hatte recht.",
+   "en": "Can you smell that? Roasted almonds. The candle-maker over there argued with his wife about the price. Three pennies. She was right."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Sie waren ein Jahr alt. Ich war neunzehn. Wir haben beide alles verloren, aber nur einer von uns weiß, wer schuld ist.",
+   "en": "You were one year old. I was nineteen. We both lost everything, but only one of us knows who is to blame."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wer sind Sie?",
+   "en": "Who are you?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Theodric Vaal. Ich habe Ihnen geschrieben. Sie haben nie geantwortet. Das respektiere ich.",
+   "en": "Theodric Vaal. I wrote to you. You never replied. I respect that."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Sie haben Hanne getötet.",
+   "en": "You killed Hanne."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich habe den Befehl gegeben, Kesselbrunn zu betreten. Was dort geschah, trage ich. Ich weiche dem nicht aus.",
+   "en": "I gave the order to enter Kettlewell. What happened there, I carry. I don't shy away from it."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Lassen Sie mich aufwachen.",
+   "en": "Let me wake up."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Gleich. Ich halte Sie nicht fest. Ich halte niemanden fest.",
+   "en": "In a moment. I'm not holding you here. I hold no one."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich lade Sie nicht ein, sich mir anzuschließen. Ich lade Sie ein, zuzuhören.",
+   "en": "I'm not inviting you to join me. I'm inviting you to listen."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Das hier war meine Stadt. Dort oben hat meine Schwester gewohnt. Hören Sie ihr Lachen? Das ist das Letzte, was ich von ihr habe.",
+   "en": "This was my town. My sister lived up there. Can you hear her laughing? It's the last thing I have of her."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Magie hat das getan. Nicht ein Mensch. Die Magie selbst. Solange es sie gibt, wird es wieder ein Brandheim geben.",
+   "en": "Magic did this. Not a person. Magic itself. As long as it exists, there will be another Brandheim."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Nicht die Magie. Das Kollegium.",
+   "en": "Not magic. The Collegium."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Das Kollegium ist nur die Hand. Ich spreche von dem, was die Hand hält.",
+   "en": "The Collegium is only the hand. I'm talking about what the hand is holding."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Und Sie wollen sie abschaffen. Für alle.",
+   "en": "And you want to abolish it. For everyone."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Ich will, dass es still wird. Still ist nicht schlimm. Still ist nur still.",
+   "en": "I want it to be quiet. Quiet isn't bad. Quiet is just quiet."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Schlafen Sie gut. Wir sehen uns wieder.",
+   "en": "Sleep well. We'll meet again."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Und grüßen Sie Magistra Vornholt von mir. Sie weiß, wofür.",
+   "en": "And give Magistra Vornholt my regards. She knows what for."
+  }
+ ]
+}

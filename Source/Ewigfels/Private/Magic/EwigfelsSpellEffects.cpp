@@ -2,11 +2,15 @@
 
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "AI/EwigfelsCreatureTypes.h"
+#include "AI/EwigfelsEnemy.h"
+#include "AI/EwigfelsEnemyController.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsForcedMotionComponent.h"
 #include "CollisionQueryParams.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
@@ -168,6 +172,70 @@ TArray<AActor*> EwigfelsSpellEffects::TraceBeam(AActor* Caster, const FVector& O
 	return Out;
 }
 
+bool EwigfelsSpellEffects::Blink(ACharacter* Character, float Distance)
+{
+	UCharacterMovementComponent* Move = Character ? Character->GetCharacterMovement() : nullptr;
+	if (!Move || Distance <= 0.f)
+	{
+		return false;
+	}
+	const FVector Input = Move->GetCurrentAcceleration().GetSafeNormal2D();
+	const FVector Dir = Input.IsNearlyZero() ? Character->GetActorForwardVector() : Input;
+	const FVector From = Character->GetActorLocation();
+
+	// Wände halten auf, Figuren und alles mit dem Tag "Gitter" nicht
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsBlink), false, Character);
+	float Reach = Distance;
+	for (int32 Tries = 0; Tries < 12; ++Tries)
+	{
+		FHitResult Hit;
+		if (!Character->GetWorld()->SweepSingleByChannel(Hit, From, From + Dir * Distance, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(18.f), Params))
+		{
+			break;
+		}
+		AActor* Blocker = Hit.GetActor();
+		if (Blocker && (Blocker->IsA<APawn>() || Blocker->ActorHasTag(TEXT("Gitter"))))
+		{
+			Params.AddIgnoredActor(Blocker);
+			continue;
+		}
+		Reach = FMath::Max(0.f, Hit.Distance - 45.f);
+		break;
+	}
+	for (; Reach >= 100.f; Reach -= 60.f)
+	{
+		if (Character->TeleportTo(From + Dir * Reach + FVector(0.0, 0.0, 6.0), Character->GetActorRotation()))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+AActor* EwigfelsSpellEffects::FindAlly(AActor* Caster, const FVector& Direction, float Range)
+{
+	const UEwigfelsCombatComponent* Own = UEwigfelsCombatComponent::Find(Caster);
+	AActor* Best = Caster;
+	float BestFacing = 0.75f;
+	for (TActorIterator<APawn> It(Caster->GetWorld()); Own && It; ++It)
+	{
+		const UEwigfelsCombatComponent* Combat = *It != Caster ? UEwigfelsCombatComponent::Find(*It) : nullptr;
+		const FVector To = It->GetActorLocation() - Caster->GetActorLocation();
+		// Eigene Seite oder Unbeteiligte (Begleiter bei Eskorten)
+		if (!Combat || Combat->IsDead() || To.Size() > Range || (Combat->GetTeam() != Own->GetTeam() && Combat->GetTeam() != EEwigfelsTeam::Neutral))
+		{
+			continue;
+		}
+		const float Facing = FVector::DotProduct(To.GetSafeNormal2D(), Direction.GetSafeNormal2D());
+		if (Facing > BestFacing)
+		{
+			BestFacing = Facing;
+			Best = *It;
+		}
+	}
+	return Best;
+}
+
 float EwigfelsSpellEffects::AirComboMultiplier(const AActor* Target, const AActor* Caster, FName SpellId)
 {
 	if (!Target || Target == Caster)
@@ -247,6 +315,8 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 				bool bConsume = false;
 				FEwigfelsDamageInfo Info;
 				Info.Amount = ComputeDamage(Effect, Combat, bConsume) * Hit.DamageScale * EwigfelsSpellEffects::AirComboMultiplier(Target, Hit.Caster, Spell.Id);
+				UEwigfelsSpellCasterComponent* Attacking = Hit.Caster && Hit.Caster != Target ? Hit.Caster->FindComponentByClass<UEwigfelsSpellCasterComponent>() : nullptr;
+				Info.Amount *= Attacking ? Attacking->ConsumeAmbush() : 1.f;
 				Info.Element = Effect.Element;
 				Info.Instigator = Hit.Caster;
 				Info.Source = Spell.Id;
@@ -348,12 +418,78 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 			}
 			break;
 
+		case EEwigfelsSpellEffectType::Blink:
+			EwigfelsSpellEffects::Blink(Cast<ACharacter>(Target), Effect.Amount);
+			break;
+
+		case EEwigfelsSpellEffectType::Link:
+			if (Combat && !Combat->IsDead())
+			{
+				// Partner: der nächste andere Gegner im Umkreis von 10 m
+				UEwigfelsCombatComponent* Partner = nullptr;
+				float Best = FLT_MAX;
+				for (AActor* Other : GatherSphere(Hit.Caster, Target->GetActorLocation(), 1000.f, Target))
+				{
+					const float Dist = FVector::DistSquared(Other->GetActorLocation(), Target->GetActorLocation());
+					if (Dist < Best)
+					{
+						Best = Dist;
+						Partner = UEwigfelsCombatComponent::Find(Other);
+					}
+				}
+				if (Partner)
+				{
+					Combat->LinkWith(Partner, Effect.Amount, Effect.Duration);
+					if (!Effect.Status.IsNone())
+					{
+						Combat->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+						Partner->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+					}
+				}
+			}
+			break;
+
+		case EEwigfelsSpellEffectType::Transform:
+		case EEwigfelsSpellEffectType::Calm:
+			if (const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Target); Enemy && !Enemy->IsDefeated())
+			{
+				const FEwigfelsCreatureDef* Def = Enemy->GetCreatureDef();
+				const bool bWorks = Def && Def->Phases.IsEmpty() && (Effect.Type == EEwigfelsSpellEffectType::Calm ? Def->bAnimal : Def->Health <= Effect.Amount);
+				if (bWorks)
+				{
+					Enemy->GetCaster()->InterruptCast();
+					Combat->ApplyStatus(Effect.Status, Effect.Duration, Hit.Caster);
+				}
+			}
+			break;
+
+		case EEwigfelsSpellEffectType::Rewind:
+			if (AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Target); Enemy && !Enemy->IsDefeated())
+			{
+				// Vor seinen Zauber zurück; große Bosse bleiben stehen
+				Enemy->GetCaster()->InterruptCast();
+				const FEwigfelsCreatureDef* Def = Enemy->GetCreatureDef();
+				const AEwigfelsEnemyController* AI = Cast<AEwigfelsEnemyController>(Enemy->GetController());
+				if (AI && Def && Def->Phases.IsEmpty())
+				{
+					Enemy->TeleportTo(AI->GetPastLocation(), Enemy->GetActorRotation());
+				}
+				if (Effect.Amount > 0.f)
+				{
+					Combat->Stagger(Effect.Amount);
+				}
+			}
+			break;
+
 		case EEwigfelsSpellEffectType::StaggerAttacker:
 			if (UEwigfelsCombatComponent* AttackerCombat = UEwigfelsCombatComponent::Find(Attacker))
 			{
 				AttackerCombat->Stagger(FMath::Max(0.2f, Effect.Amount));
 			}
 			break;
+
+		default:
+			break; // wirkt nur auf Dinge (UEwigfelsSpellTargetComponent)
 		}
 	}
 

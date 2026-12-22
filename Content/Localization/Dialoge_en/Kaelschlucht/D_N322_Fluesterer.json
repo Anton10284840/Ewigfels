@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N322_Fluesterer.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Der Sandflüsterer",
+   "en": "The Sand Whisperer"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Der Sand hebt sich zu einer Gestalt. Das Gesicht wandert wie eine Düne.)",
+   "en": "(The sand rises into a figure. Its face shifts like a dune.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du bist aus Brandheim. Du hast Angst vor dir selbst. Du hast einmal einen Keks geklaut und es nie erzählt.",
+   "en": "You're from Brandheim. You're afraid of yourself. You once pinched a biscuit and never told anyone."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "(Mit der Stimme einer Frau) Siehst du? Keine Geheimnisse. (Mit der Stimme eines Kindes) Keine Lügen. (Mit der Stimme eines Greises) Nur Wahrheit.",
+   "en": "(In a woman's voice) See? No secrets. (In a child's voice) No lies. (In an old man's voice) Only truth."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wer sind Sie?",
+   "en": "Who are you?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "(Viele Stimmen) Ich bin alle. Ich bin jeder, der hier je gesprochen hat. (Leiser) Ich weiß nicht mehr, wer von uns ich bin.",
+   "en": "(Many voices) I am all of them. I am everyone who ever spoke here. (Quieter) I no longer know which of us is me."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Ohne Geheimnisse vertraut hier niemand mehr niemandem.",
+   "en": "Without secrets, nobody here trusts anybody any more."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "(Eine alte Kael-Stimme) Vertrauen ist eine Lüge, die man sich gegenseitig schenkt.",
+   "en": "(An old Kael voice) Trust is a lie people give each other as a gift."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Die Muschel mit Ammars Stimme ans Ohr halten und abspielen)",
+   "en": "(Hold the shell with Ammar's voice to your ear and play it)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "(Eine junge Stimme kommt aus der Muschel. Klar, freundlich.) „Ich bin Ammar. Ich bin gekommen, um zuzuhören.“",
+   "en": "(A young voice comes from the shell. Clear, friendly.) “I'm Ammar. I came here to listen.”"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "(Alle Stimmen verstummen. Nur eine bleibt.) ... Das bin ich. Das ... das bin ich.",
+   "en": "(All the voices fall silent. Only one remains.) ... That's me. That ... that's me."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "(Der Sand fällt. Ein dünner Mann mit grauem Bart kniet da. Er lacht. Laut. Wie ein Esel.)",
+   "en": "(The sand falls away. A thin man with a grey beard kneels there. He laughs. Loud. Like a donkey.)"
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "(Alle Stimmen gleichzeitig) Dann hör uns alle.",
+   "en": "(All voices at once) Then hear us all."
+  }
+ ]
+}

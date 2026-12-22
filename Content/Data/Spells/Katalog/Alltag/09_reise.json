@@ -7,7 +7,7 @@
    "heft": "reise",
    "name": {
     "de": "Lagerfeuerzauber",
-    "en": "Campfire Song"
+    "en": "Campfire Charm"
    },
    "grundton": "Glut",
    "wirkart": "singen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 6,
    "description": {
-    "de": "Entzündet ein Lagerfeuer, an dem du rasten kannst (Schnellreise-Punkt in der Wildnis)."
+    "de": "Entzündet ein Lagerfeuer, an dem du rasten kannst (Schnellreise-Punkt in der Wildnis).", "en": "Lights a campfire where you can rest (fast-travel point in the wild)."
    },
    "learn": {
     "how": "meister",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt den kürzesten Weg zum nächsten Dorf."
+    "de": "Zeigt den kürzesten Weg zum nächsten Dorf.", "en": "Shows the shortest way to the nearest village."
    },
    "learn": {
     "how": "meister",
@@ -49,7 +49,7 @@
    "heft": "reise",
    "name": {
     "de": "Proviantfrische",
-    "en": "Ration Fresh"
+    "en": "Fresh Rations"
    },
    "grundton": "Wachs",
    "wirkart": "summen",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Proviant bleibt eine Woche frisch."
+    "de": "Proviant bleibt eine Woche frisch.", "en": "Your rations stay fresh for a week."
    },
    "learn": {
     "how": "meister",
@@ -70,7 +70,7 @@
    "heft": "reise",
    "name": {
     "de": "Taschenordnung",
-    "en": "Pack Order"
+    "en": "Tidy Pack"
    },
    "grundton": "Grund",
    "wirkart": "tippen",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Deine Tasche sortiert sich (Inventar sortieren)."
+    "de": "Deine Tasche sortiert sich (Inventar sortieren).", "en": "Your bag sorts itself (sort inventory)."
    },
    "learn": {
     "how": "meister",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Nasse Stiefel werden sofort trocken."
+    "de": "Nasse Stiefel werden sofort trocken.", "en": "Wet boots dry instantly."
    },
    "learn": {
     "how": "meister",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Boot bekommt Rückenwind."
+    "de": "Ein Boot bekommt Rückenwind.", "en": "A boat gets a tailwind."
    },
    "learn": {
     "how": "meister",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Die Bootslaterne leuchtet weit über den nebligen See."
+    "de": "Die Bootslaterne leuchtet weit über den nebligen See.", "en": "The boat's lantern shines far across the misty lake."
    },
    "learn": {
     "how": "meister",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Lichtkreis im Nebel, Wege werden sichtbar."
+    "de": "Ein Lichtkreis im Nebel, Wege werden sichtbar.", "en": "A circle of light in the fog makes paths visible."
    },
    "learn": {
     "how": "meister",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Boot bleibt still auf dem Wasser liegen."
+    "de": "Ein Boot bleibt still auf dem Wasser liegen.", "en": "A boat lies perfectly still on the water."
    },
    "learn": {
     "how": "meister",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Die Sterne zeigen dir die Himmelsrichtungen."
+    "de": "Die Sterne zeigen dir die Himmelsrichtungen.", "en": "The stars show you the points of the compass."
    },
    "learn": {
     "how": "meister",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt, ob eine Brücke oder ein Steg trägt."
+    "de": "Zeigt, ob eine Brücke oder ein Steg trägt.", "en": "Shows whether a bridge or jetty will hold."
    },
    "learn": {
     "how": "meister",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Licht, das in Höhlen besonders weit leuchtet."
+    "de": "Ein Licht, das in Höhlen besonders weit leuchtet.", "en": "A light that shines especially far in caves."
    },
    "learn": {
     "how": "meister",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt, ob die Luft in einer Höhle gefährlich ist."
+    "de": "Zeigt, ob die Luft in einer Höhle gefährlich ist.", "en": "Shows whether the air in a cave is dangerous."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Warme Füße im Schnee, du wirst nicht langsamer."
+    "de": "Warme Füße im Schnee, du wirst nicht langsamer.", "en": "Warm feet in the snow, so you don't slow down."
    },
    "learn": {
     "how": "meister",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Deckt den Nebel auf der Karte im Umkreis von 200 m auf."
+    "de": "Deckt den Nebel auf der Karte im Umkreis von 200 m auf.", "en": "Clears the fog on the map within 200 m."
    },
    "learn": {
     "how": "meister",

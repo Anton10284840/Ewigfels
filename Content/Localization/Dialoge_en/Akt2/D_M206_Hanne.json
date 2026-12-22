@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M206_Hanne.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Hanne Brook",
+   "en": "Hanne Brook"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Lene",
+   "en": "Lene"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Da bist du ja. Hast lange gebraucht. Typisch.",
+   "en": "There you are. Took your time. Typical."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Sind alle draußen? Zähl sie. Laut.",
+   "en": "Is everyone out? Count them. Out loud."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Alle sechs. Lene, Bastian, Kalle, Ida, Tom und Tim.",
+   "en": "All six. Lene, Bastian, Kalle, Ida, Tom and Tim."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Gut. Gut. Tom und Tim sind sicher vertauscht. Ist egal. Hauptsache zwei.",
+   "en": "Good. Good. Tom and Tim are mixed up for sure. Doesn't matter. As long as there's two."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Hanne die Hand halten)",
+   "en": "(Hold Hanne's hand)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Warm. Du warst immer warm. Selbst als Säugling. Wie ein kleiner Ofen.",
+   "en": "Warm. You were always warm. Even as a baby. Like a little stove."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Hanne, steh auf. Bitte. Der Schnee ist kalt.",
+   "en": "Hanne, get up. Please. The snow is cold."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich lieg gern im Schnee, Lenchen. Weiß doch jeder.",
+   "en": "I like lying in the snow, Lenie. Everyone knows that."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich hol Hilfe. Halt durch.",
+   "en": "I'll get help. Hold on."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Hilfe. Ja. Hol Hilfe. Ich warte hier. Ich lauf nicht weg.",
+   "en": "Help. Yes. Get help. I'll wait here. I won't run off."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Danke. Für alles. Für das Bett, das du nicht weggegeben hast.",
+   "en": "Thank you. For everything. For the bed you never gave away."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Hab's nur nicht geschafft. Hab ich doch gesagt.",
+   "en": "Just never got round to it. Told you so."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Hör zu, Kind. Wer schnippen kann, kann zaubern.",
+   "en": "Listen, child. If you can snap, you can do magic."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Pfeif laut, hab ich gesagt.",
+   "en": "Whistle loud, I said."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "... Schief, aber laut.",
+   "en": "... Crooked, but loud."
+  }
+ ]
+}

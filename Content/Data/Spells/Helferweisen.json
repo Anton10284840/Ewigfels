@@ -1,0 +1,9 @@
+{
+  "_doc": "Angriffe der beschworenen Helfer (delivery object helper).",
+  "spells": [
+    {"id": "steinwache_hieb", "name": {"de": "Steinhieb", "en": "Stone Blow"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner", "cost": 0, "cooldown": 1.6, "cast_time": 0.5, "recovery": 0.4, "hands": "two", "delivery": {"type": "cone", "range": 300, "angle": 100}, "effects": [{"type": "damage", "amount": 26, "element": "Grund"}, {"type": "knockback", "amount": 520, "up": 140}], "vfx": {"color": "#D8C8A0", "scale": 0.9}},
+    {"id": "steinwache_stoss", "name": {"de": "Steinsturm", "en": "Stone Charge"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner", "cost": 0, "cooldown": 5, "cast_time": 0.5, "recovery": 0.4, "hands": "two", "delivery": {"type": "cone", "range": 450, "angle": 50}, "effects": [{"type": "damage", "amount": 20, "element": "Grund"}, {"type": "knockback", "amount": 780, "up": 220}], "vfx": {"color": "#D8C8A0", "scale": 1.1}},
+    {"id": "echo_schnitt", "name": {"de": "Echoschnitt", "en": "Echo Cut"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner", "cost": 0, "cooldown": 1.3, "cast_time": 0.35, "recovery": 0.4, "hands": "one", "delivery": {"type": "cone", "range": 250, "angle": 80}, "effects": [{"type": "damage", "amount": 13, "element": "Urton"}], "vfx": {"color": "#8CFFB8", "scale": 0.6}},
+    {"id": "echo_satz", "name": {"de": "Echosatz", "en": "Echo Leap"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner", "cost": 0, "cooldown": 4, "cast_time": 0.35, "recovery": 0.4, "hands": "one", "delivery": {"type": "cone", "range": 440, "angle": 45}, "effects": [{"type": "damage", "amount": 16, "element": "Urton"}, {"type": "knockback", "amount": 300, "up": 120}], "vfx": {"color": "#8CFFB8", "scale": 0.8}}
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N313_Reifhild_Feld.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Reifhild",
+   "en": "Reifhild"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Sie steht vor dem Kreuz. Das Nachbild flimmert. Drei kleine Gestalten, Hand in Hand, und ein Lied.)",
+   "en": "(She stands before the cross. The Afterimage flickers. Three small figures, hand in hand, and a song.)"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Das Ziegenlied. Das hab ich ihnen beigebracht. „Geißlein, Geißlein, geh nach Haus ...“",
+   "en": "The goat song. I taught it to them. “Little goat, little goat, run on home ...”"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Sie haben gesungen. Sie hatten keine Angst. Sie haben sich festgehalten. Sie waren nicht allein.",
+   "en": "They were singing. They weren't afraid. They were holding on to each other. They weren't alone."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Acht Jahre hab ich geglaubt, sie haben nach mir gerufen. Und ich bin nicht gekommen.",
+   "en": "For eight years I believed they called out for me. And I didn't come."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Sie haben gesungen. Für Sie.",
+   "en": "They were singing. For you."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Für mich. Ja. Damit ich das Lied nicht vergesse.",
+   "en": "For me. Yes. So I wouldn't forget the song."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Schweigend ihre Hand halten)",
+   "en": "(Hold her hand in silence)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "(Sie drückt deine Hand. Lange.)",
+   "en": "(She squeezes your hand. For a long time.)"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich lass sie gehen. Alle. Die im Dorf und die hier oben.",
+   "en": "I'll let them go. All of them. The ones in the village and the ones up here."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Die Schals schenk ich dem Dorf. Einer ist für dich. Der grüne. Der war für Jakob. Er hätte dich gemocht.",
+   "en": "I'll give the scarves to the village. One is for you. The green one. It was for Jakob. He would have liked you."
+  }
+ ]
+}

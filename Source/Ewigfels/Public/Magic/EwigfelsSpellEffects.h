@@ -6,6 +6,7 @@
 #include "Magic/EwigfelsSpellTypes.h"
 
 class AActor;
+class ACharacter;
 class UEwigfelsCombatComponent;
 
 /** Ein Treffer einer Weise auf ein Ziel. */
@@ -42,6 +43,12 @@ namespace EwigfelsSpellEffects
 	constexpr float AirComboHeldBonus = 1.5f;
 	constexpr float AirComboFallingBonus = 1.25f;
 	EWIGFELS_API float AirComboMultiplier(const AActor* Target, const AActor* Caster, FName SpellId);
+
+	/** Verbündeter oder Begleiter in Blickrichtung, sonst Caster selbst. */
+	EWIGFELS_API AActor* FindAlly(AActor* Caster, const FVector& Direction, float Range);
+
+	/** Nachbildschritt: versetzt die Figur bis zu Distance cm in Laufrichtung. Wände halten auf, Figuren und Actors mit dem Tag "Gitter" nicht. */
+	EWIGFELS_API bool Blink(ACharacter* Character, float Distance);
 
 	/** Liegt Point im Kegel (Origin, Forward, Range, voller Winkel in Grad)? Höhe zählt nur halb (flacher Kegel). */
 	EWIGFELS_API bool IsInCone(const FVector& Origin, const FVector& Forward, float Range, float AngleDeg, const FVector& Point);

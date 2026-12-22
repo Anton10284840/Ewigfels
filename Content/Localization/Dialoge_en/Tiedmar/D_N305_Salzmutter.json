@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N305_Salzmutter.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Salzmutter",
+   "en": "Salt Mother"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Das Wasser hebt sich. Ein Auge, so groß wie ein Fenster, sieht dich an. Salzkrusten knirschen.)",
+   "en": "(The water rises. An eye as big as a window looks at you. Salt crusts crunch.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "(Ein tiefer Ton, wie eine Glocke unter Wasser. Er fragt etwas.)",
+   "en": "(A deep tone, like a bell under water. It is asking something.)"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "(Die Glocke der Heringskönigin ins Wasser halten)",
+   "en": "(Hold the Herring Queen's bell into the water)"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "(Ein Arm kommt aus dem Wasser, langsam, und legt sich um die Glocke. Ganz vorsichtig. Wie eine Hand um ein Ei.)",
+   "en": "(An arm comes out of the water, slowly, and curls around the bell. Very carefully. Like a hand around an egg.)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "(Der Ton wird weich. Dann sinkt sie, und das Wasser wird glatt.)",
+   "en": "(The tone softens. Then she sinks, and the water goes smooth.)"
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "(Die Arme peitschen aus dem Wasser. Die Kräne am Kai quietschen.)",
+   "en": "(The arms lash out of the water. The cranes on the quay creak.)"
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "(Die Arme peitschen aus dem Wasser. Die Kräne am Kai quietschen.)",
+   "en": "(The arms lash out of the water. The cranes on the quay creak.)"
+  }
+ ]
+}

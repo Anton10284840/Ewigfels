@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M307_Tor.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Inschrift",
+   "en": "Inscription"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "*Vor anu, thas kor.*",
+   "en": "*Vor anu, thas kor.*"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Was steht da? Sieht aus wie Grells Handschrift nach dem dritten Kaffee.",
+   "en": "What does it say? Looks like Grell's handwriting after his third coffee."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "„Wer zuhört, darf eintreten.“",
+   "en": "“Whoever listens may enter.”"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Woher ... du kannst das lesen? Seit wann kannst du Kael lesen?",
+   "en": "How ... you can read that? Since when can you read Kael?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "(Schweigend die Hand auf die Zeichen legen)",
+   "en": "(Silently lay your hand on the symbols)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die leuchten. Wenn du sie anfasst, leuchten die.",
+   "en": "They're glowing. When you touch them, they glow."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Du hast das nie gelernt. Ich war in jeder Stunde dabei. Das hast du nie gelernt.",
+   "en": "You never learned that. I was in every single lesson. You never learned that."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "... Okay. Gruselig. Aber praktisch. Dann geh du vor.",
+   "en": "... Okay. Creepy. But handy. You go first, then."
+  }
+ ]
+}

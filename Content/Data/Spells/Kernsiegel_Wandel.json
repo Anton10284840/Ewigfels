@@ -1,0 +1,257 @@
+{
+  "_doc": "Kernsiegel, die Dinge verändern (delivery touch, UEwigfelsSpellTargetComponent), dazu Lockruf und Formwandel. Looks: Looks[] in EwigfelsSpellFxNeu.cpp.",
+  "statuses": [
+    {"id": "calmed", "name": {"de": "Beruhigt", "en": "Calmed"}, "duration": 8, "calms": true, "breaks_on_damage": true, "color": "#FFE066", "look": "notes"},
+    {"id": "shapeshifted", "name": {"de": "Verwandelt", "en": "Transformed"}, "duration": 6, "flees": true, "color": "#E8C48A", "look": "critter"}
+  ],
+  "spells": [
+    {
+      "id": "leichtschein",
+      "catalog_id": "K39",
+      "name": {"de": "Leichtschein", "en": "Light Tone"},
+      "incantation": "Levilumen",
+      "school": "Wandel",
+      "chord": ["Hall", "Strom", "Quell"],
+      "unlock": "akt1",
+      "cost": 5,
+      "cooldown": 0.0,
+      "cast_time": 0.2,
+      "recovery": 0.2,
+      "hands": "one",
+      "description": {
+        "de": "Hebt ein Fass oder eine Kiste an. Beim zweiten Mal fliegt es auf den Gegner.",
+        "en": "Lifts a barrel or crate. Cast again to hurl it at a foe."
+      },
+      "delivery": {"type": "touch", "range": 1500},
+      "effects": [{"type": "levitate"}],
+      "vfx": {
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_leichtschein.NS_leichtschein",
+        "impact_niagara": "/Game/VFX/Neu/NS_leichtschein_Impact.NS_leichtschein_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_leichtschein_Charge.NS_leichtschein_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_leichtschein_Release.NS_leichtschein_Release"
+      },
+      "anim": {"gesture": "lift"}
+    },
+    {
+      "id": "wiederschein",
+      "catalog_id": "K40",
+      "name": {"de": "Wiederschein", "en": "Re-Tone"},
+      "incantation": "Reintegris",
+      "school": "Wandel",
+      "chord": ["Hall", "Wachs", "Quell"],
+      "unlock": "akt1",
+      "cost": 5,
+      "cooldown": 0.0,
+      "cast_time": 0.4,
+      "recovery": 0.3,
+      "hands": "two",
+      "description": {
+        "de": "Zerbrochenes fügt sich wieder zusammen: Brücken, Statuen, Vasen.",
+        "en": "Broken things piece themselves together: bridges, statues, vases."
+      },
+      "delivery": {"type": "touch", "range": 1500},
+      "effects": [{"type": "repair"}],
+      "vfx": {
+        "color": "#D6EDFF",
+        "glow_color": "#146BFF",
+        "spark_color": "#73B8FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_wiederschein.NS_wiederschein",
+        "impact_niagara": "/Game/VFX/Neu/NS_wiederschein_Impact.NS_wiederschein_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_wiederschein_Charge.NS_wiederschein_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_wiederschein_Release.NS_wiederschein_Release"
+      },
+      "anim": {"gesture": "lift"}
+    },
+    {
+      "id": "klinkenzauber",
+      "catalog_id": "K43",
+      "name": {"de": "Klinkenzauber", "en": "Latch Song"},
+      "incantation": "Clavisigna",
+      "school": "Wandel",
+      "chord": ["Grund", "Grund", "Strom"],
+      "unlock": "akt1",
+      "cost": 15,
+      "cooldown": 3.0,
+      "cast_time": 0.3,
+      "recovery": 0.2,
+      "hands": "one",
+      "description": {
+        "de": "Macht die Rune in einem Schloss sichtbar. Zeichne sie nach, dann geht es auf.",
+        "en": "Reveals the rune inside a lock. Trace it and the lock opens."
+      },
+      "delivery": {"type": "touch", "range": 500},
+      "effects": [{"type": "unlock"}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_klinkenzauber.NS_klinkenzauber",
+        "impact_niagara": "/Game/VFX/Neu/NS_klinkenzauber_Impact.NS_klinkenzauber_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_klinkenzauber_Charge.NS_klinkenzauber_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_klinkenzauber_Release.NS_klinkenzauber_Release"
+      },
+      "anim": {"gesture": "twitch"}
+    },
+    {
+      "id": "lockruf",
+      "catalog_id": "K44",
+      "name": {"de": "Lockruf", "en": "Calling Song"},
+      "incantation": "Venivoca",
+      "school": "Wandel",
+      "chord": ["Wachs", "Wachs", "Strom"],
+      "unlock": "akt1",
+      "cost": 10,
+      "cooldown": 5.0,
+      "cast_time": 0.3,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Lockt Tiere und neugierige Gegner an einen Ort. Wütende Tiere werden ruhig.",
+        "en": "Draws animals and curious foes to a spot. Angry animals calm down."
+      },
+      "delivery": {"type": "object", "object": "lure", "radius": 1500, "range": 1200, "duration": 8},
+      "effects": [{"type": "calm", "status": "calmed", "duration": 8}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_lockruf.NS_lockruf",
+        "impact_niagara": "/Game/VFX/Neu/NS_lockruf_Impact.NS_lockruf_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_lockruf_Charge.NS_lockruf_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_lockruf_Release.NS_lockruf_Release"
+      },
+      "anim": {"gesture": "flick"}
+    },
+    {
+      "id": "schrumpfschein",
+      "catalog_id": "K49",
+      "name": {"de": "Schrumpfschein", "en": "Shrink Tone"},
+      "incantation": "Minimaximus",
+      "school": "Wandel",
+      "chord": ["Wachs", "Firn", "Grund"],
+      "unlock": "akt2",
+      "cost": 20,
+      "cooldown": 10.0,
+      "cast_time": 0.3,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Macht ein Ding eine Minute lang halb so groß, beim nächsten Mal doppelt so groß.",
+        "en": "Makes an object half its size for a minute, or twice its size when cast again."
+      },
+      "delivery": {"type": "touch", "range": 1500},
+      "effects": [{"type": "resize", "duration": 60}],
+      "vfx": {
+        "color": "#EBD6FF",
+        "glow_color": "#731AFF",
+        "spark_color": "#BF80FF",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_schrumpfschein.NS_schrumpfschein",
+        "impact_niagara": "/Game/VFX/Neu/NS_schrumpfschein_Impact.NS_schrumpfschein_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_schrumpfschein_Charge.NS_schrumpfschein_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_schrumpfschein_Release.NS_schrumpfschein_Release"
+      },
+      "anim": {"gesture": "twitch"}
+    },
+    {
+      "id": "formwandel",
+      "catalog_id": "K50",
+      "name": {"de": "Formwandel", "en": "Shapeshift"},
+      "incantation": "Lepusculum",
+      "school": "Wandel",
+      "chord": ["Wachs", "Wachs", "Hall"],
+      "unlock": "akt3",
+      "cost": 30,
+      "cooldown": 25.0,
+      "cast_time": 0.4,
+      "recovery": 0.3,
+      "hands": "one",
+      "description": {
+        "de": "Verwandelt einen schwachen Gegner sechs Sekunden in ein harmloses Hoppeltier. Bosse sind immun.",
+        "en": "Turns a weak foe into a harmless hopper for six seconds. Bosses are immune."
+      },
+      "delivery": {"type": "touch", "range": 2200},
+      "effects": [{"type": "transform", "amount": 200, "status": "shapeshifted", "duration": 6}],
+      "vfx": {
+        "color": "#FFF5C7",
+        "glow_color": "#FFB80F",
+        "spark_color": "#FFE066",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_formwandel.NS_formwandel",
+        "impact_niagara": "/Game/VFX/Neu/NS_formwandel_Impact.NS_formwandel_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_formwandel_Charge.NS_formwandel_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_formwandel_Release.NS_formwandel_Release"
+      },
+      "anim": {"gesture": "twitch"}
+    },
+    {
+      "id": "seelenecho",
+      "catalog_id": "K55",
+      "name": {"de": "Seelenecho", "en": "Soul Echo"},
+      "incantation": "Animemora",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt2",
+      "cost": 0,
+      "cooldown": 20.0,
+      "cast_time": 0.6,
+      "recovery": 0.4,
+      "hands": "one",
+      "description": {
+        "de": "Zeigt, was an einem Ort einmal geschehen ist.",
+        "en": "Shows what once happened in a place."
+      },
+      "delivery": {"type": "touch", "range": 2000},
+      "effects": [{"type": "memory"}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_seelenecho.NS_seelenecho",
+        "impact_niagara": "/Game/VFX/Neu/NS_seelenecho_Impact.NS_seelenecho_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_seelenecho_Charge.NS_seelenecho_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_seelenecho_Release.NS_seelenecho_Release"
+      },
+      "anim": {"gesture": "stiff"}
+    },
+    {
+      "id": "rueckschein",
+      "catalog_id": "K58",
+      "name": {"de": "Rückschein", "en": "Rewind"},
+      "incantation": "Retrotempus",
+      "school": "Ur",
+      "chord": ["Urton", "Urton", "Urton"],
+      "unlock": "akt3",
+      "cost": 0,
+      "cooldown": 30.0,
+      "cast_time": 0.4,
+      "recovery": 0.4,
+      "hands": "one",
+      "description": {
+        "de": "Dreht die Zeit fünf Sekunden zurück: Eine Brücke steht wieder, ein Gegner ist dort, wo er vorher war.",
+        "en": "Turns time back five seconds: a bridge stands again, a foe returns to where they were."
+      },
+      "delivery": {"type": "touch", "range": 2200},
+      "effects": [{"type": "rewind", "amount": 1.2, "duration": 5}],
+      "vfx": {
+        "color": "#D1FFDB",
+        "glow_color": "#1AD940",
+        "spark_color": "#80FF8C",
+        "scale": 1.0,
+        "niagara": "/Game/VFX/Neu/NS_rueckschein.NS_rueckschein",
+        "impact_niagara": "/Game/VFX/Neu/NS_rueckschein_Impact.NS_rueckschein_Impact",
+        "charge_niagara": "/Game/VFX/Neu/NS_rueckschein_Charge.NS_rueckschein_Charge",
+        "release_niagara": "/Game/VFX/Neu/NS_rueckschein_Release.NS_rueckschein_Release"
+      },
+      "anim": {"gesture": "grab"}
+    }
+  ]
+}

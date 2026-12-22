@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N315_Gidi.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Gidi",
+   "en": "Gidi"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Vier Schafe. Ein Hirte mit gebrochenem Bein. Ein Wanderer, der nicht mehr redet.",
+   "en": "Four sheep. A shepherd with a broken leg. A hiker who won't speak any more."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Der Fürst ist wütend. Nicht hungrig. Er hat die Schafe nicht gefressen.",
+   "en": "The Prince is angry. Not hungry. He didn't eat the sheep."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wir haben die Welpen zurückgebracht. Warum ist er noch wütend?",
+   "en": "We brought the pups back. Why is he still angry?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Weil die Wilderer noch auf dem Berg sind. Und weil er nicht weiß, wer Freund ist und wer nicht. Du musst es ihm zeigen.",
+   "en": "Because the poachers are still on the mountain. And because he doesn't know who's a friend and who isn't. You have to show him."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Warum ist er wütend?",
+   "en": "Why is he angry?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Jemand hat ihm etwas genommen. Junge Welpen. Ich hab die Spuren gesehen. Wenn man sie ihm zurückbringt ... vielleicht.",
+   "en": "Someone took something from him. Young pups. I saw the tracks. If someone brings them back ... maybe."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Er wohnt oben am Grat. Wo der Wind am lautesten ist. Ich geh mit. Bis zur letzten Lärche. Dann nicht weiter.",
+   "en": "He lives up on the ridge. Where the wind is loudest. I'll come along. As far as the last larch. No further."
+  }
+ ]
+}

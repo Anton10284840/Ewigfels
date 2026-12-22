@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M106_Aurelia_Nachher.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Und? Wer hat gewonnen? Ich hab nicht hingeguckt, ich hatte Angst.",
+   "en": "Well? Who won? I didn't look, I was too scared."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ich hab gewonnen. Fair.",
+   "en": "I won. Fair and square."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "... Guter Parierer. Glück gehabt. Nein. Kein Glück. Das war gut.",
+   "en": "... Good parry. Lucky. No. Not luck. That was good."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Das nächste Mal nicht.",
+   "en": "Not next time."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Sie hat gewonnen. Fair.",
+   "en": "She won. Fair and square."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Du hast nicht aufgegeben, als es klar war. Das machen die meisten. Ich merk mir das.",
+   "en": "You didn't give up once it was obvious. Most people do. I'll remember that."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Ich hab gewonnen. Mit einem kleinen Kitzelschein.",
+   "en": "I won. With a little Tickleglow."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Ein Streich. In einem Duell. Vor meinem Vater.",
+   "en": "A prank. In a duel. In front of my father."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Glückwunsch. Du hast gewonnen und nichts bewiesen.",
+   "en": "Congratulations. You won and proved nothing."
+  }
+ ]
+}

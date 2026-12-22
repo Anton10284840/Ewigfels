@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M306_BruderStumm.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Bruder Stumm",
+   "en": "Brother Mute"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Er verneigt sich. Dann wischt er mit dem Ärmel über die Tafel und schreibt.)",
+   "en": "(He bows. Then he wipes the slate with his sleeve and writes.)"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "*Willkommen. Hier spricht man nicht. Hier hört man.*",
+   "en": "*Welcome. Here, one does not speak. Here, one listens.*"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "(Geste: Verneigen)",
+   "en": "(Gesture: Bow)"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "(Er nickt zufrieden und schreibt weiter.)",
+   "en": "(He nods, satisfied, and keeps writing.)"
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "(Geste: Auf die eigene Brust zeigen, dann auf ihn)",
+   "en": "(Gesture: Point to your own chest, then to him)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "*Ja. Wir wissen, was du in dir trägst. Man sieht es. Wie ein Glimmen hinter einer Tür.*",
+   "en": "*Yes. We know what you carry inside you. It shows. Like a glow behind a door.*"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "*Wir halten die Ur-Rune seit sechshundert Jahren unter der Zunge. Als Gebet. Nicht als Waffe.*",
+   "en": "*We have held the First Rune beneath our tongues for six hundred years. As a prayer. Not as a weapon.*"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "*Jeder von uns trägt eine Rune, die er nie ausspricht. Das Schweigen ist kein Verzicht. Es ist ein Halten.*",
+   "en": "*Each of us carries a rune he never speaks. Silence is not giving up. It is holding.*"
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "(Geste: Fragend die Hände öffnen)",
+   "en": "(Gesture: Open your hands questioningly)"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "*Wie man ihn hält, ohne zu zerbrechen? Drei Prüfungen. Dann weißt du es.*",
+   "en": "*How to hold it without breaking? Three trials. Then you will know.*"
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "(Geste: Den Kopf schütteln)",
+   "en": "(Gesture: Shake your head)"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "*Du glaubst, du kannst es nicht. Das glaubt jeder am Anfang. Das Glauben ist die erste Prüfung.*",
+   "en": "*You believe you cannot. Everyone believes that at first. The believing is the first trial.*"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "*Eine Kerze. Eine Stunde im Schnee. Ein Glockenschlag.*",
+   "en": "*A candle. An hour in the snow. A single bell stroke.*"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "*Dein Freund darf zuschauen. Wenn er leise ist.*",
+   "en": "*Your friend may watch. If he is quiet.*"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "(Er schaut lange zu Lio. Dann schreibt er etwas dazu.)",
+   "en": "(He looks at Lio for a long time. Then he adds something.)"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "*Wir werden sehen.*",
+   "en": "*We shall see.*"
+  }
+ ]
+}

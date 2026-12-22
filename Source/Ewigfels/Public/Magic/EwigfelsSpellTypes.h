@@ -38,7 +38,31 @@ enum class EEwigfelsSpellDelivery : uint8
 	/** Sofortiger Strahl aus den Fingern bis zum ersten Hindernis (Funkenstoß als Blitz). */
 	Beam,
 	/** Fläche am Zielpunkt auf dem Boden, nach Delay s, Ticks-mal im Abstand TickInterval (Funkenregen, Erdweise). */
-	Ground
+	Ground,
+	/** Stellt am Zielpunkt etwas in die Welt, das Duration s bleibt (Lichtwand, Nebel, Köder, Doppelgänger, Helfer). */
+	Object,
+	/** Wirkt auf den angepeilten Verbündeten, sonst auf den Wirker selbst (Schutzkreis). */
+	Ally,
+	/** Lichtfaden zum angepeilten Ding (UEwigfelsSpellTargetComponent), sonst zum angepeilten Gegner. */
+	Touch
+};
+
+/** Was delivery "object" hinstellt. */
+UENUM(BlueprintType)
+enum class EEwigfelsSpellObject : uint8
+{
+	/** Hält Geschosse, Strahlen und Figuren auf. */
+	Wall,
+	/** Kreis, den Wesen der Fraktion Repels nicht betreten. */
+	Ward,
+	/** Nebel: nimmt Gegnern die Sicht. */
+	Mist,
+	/** Geräusch: Gegner ohne Ziel gehen nachsehen. */
+	Lure,
+	/** Lichtbild der Zaubernden, auf das Gegner losgehen. */
+	Double,
+	/** Count Wesen vom Typ Creature kämpfen mit. */
+	Helper
 };
 
 UENUM(BlueprintType)
@@ -57,7 +81,29 @@ enum class EEwigfelsSpellEffectType : uint8
 	/** Schmettert das Ziel mit Amount cm/s zu Boden; beim Aufprall wirken on_land (Haltelied, zweiter Druck). */
 	Slam,
 	/** Unterbricht eine Weise im Aufbau (Ziel taumelt Amount s). Nur wenn wirklich unterbrochen: Status/Duration (Gegenklang). */
-	Interrupt
+	Interrupt,
+	/** Versetzt das Ziel Amount cm weit in Laufrichtung, auch durch Gitter (Nachbildschritt). */
+	Blink,
+	/** Verbindet das Ziel Duration s mit dem nächsten Gegner: Anteil Amount jedes Schadens springt über (Fesselkanon). */
+	Link,
+	// Auf Dinge (UEwigfelsSpellTargetComponent):
+	/** Hebt Fass oder Kiste auf, beim zweiten Mal Wurf (Leichtschein). */
+	Levitate,
+	/** Macht Zerbrochenes ganz (Wiederschein). */
+	Repair,
+	/** Öffnet das Runenschloss: Rune nachzeichnen (Klinkenzauber). */
+	Unlock,
+	/** Duration s halb, beim nächsten Mal doppelt so groß (Schrumpfschein). */
+	Resize,
+	/** Spielt die Erinnerung des Ortes ab (Seelenecho). */
+	Memory,
+	/** Ding: Duration s wieder ganz bzw. zurück an seinen Platz. Gegner: zurück, wo er vor 5 s war, taumelt Amount s (Rückschein). */
+	Rewind,
+	// Auf Figuren:
+	/** Gegner bis Amount Leben bekommt Status (harmloses Tier), Bosse nie (Formwandel). */
+	Transform,
+	/** Status nur für Tiere (creature animal) (Lockruf). */
+	Calm
 };
 
 /** Bonus, wenn das Ziel einen Status trägt: "bonus": { "if_status": "frozen", "mult": 2.5, "consume": true } */
@@ -216,6 +262,22 @@ struct EWIGFELS_API FEwigfelsSpellDeliveryDef
 	/** Boden: Abstand zwischen zwei Wirkungen in s. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float TickInterval = 0.5f;
+
+	/** Objekt: Art, Standzeit in s, Anzahl und Typ der Helfer, abgewehrte Fraktion. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	EEwigfelsSpellObject Object = EEwigfelsSpellObject::Wall;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float Duration = 8.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	int32 Count = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FName Creature;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FName Repels;
 };
 
 USTRUCT(BlueprintType)
@@ -449,7 +511,7 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FLinearColor Color = FLinearColor::White;
 
-	/** Look am Ziel: "ice" (Eisblock, Animation steht), "notes" (kreisende Noten), "flames", "rings" (Schweberinge), "tint". */
+	/** Look am Ziel: "ice" (Eisblock, Animation steht), "notes" (kreisende Noten), "flames", "rings" (Schweberinge), "lantern" (Lichtkugel), "veil" (Schleier), "shell" (Schutzhülle), "critter" (kleines Tier statt der Figur), "tint". */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FName Look;
 
@@ -460,6 +522,42 @@ struct EWIGFELS_API FEwigfelsStatusDef
 	/** Feindliche Geschosse prallen an der Trägerin ab und fliegen zum Absender zurück (Spiegelklang). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	bool bReflectsProjectiles = false;
+
+	/** > 0: Sinkt höchstens so schnell (cm/s) – sanft schweben (Gleitschleier). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float FallSpeed = 0.f;
+
+	/** > 0: In der Luft an Wände gedrückt klettert die Figur mit diesem Tempo (Kletterhauch). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float ClimbSpeed = 0.f;
+
+	/** Faktor auf erlittenen Schaden (Schutzkreis 0,2 = ein Fünftel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float DamageTakenMultiplier = 1.f;
+
+	/** Greift nicht an und sucht kein Ziel (Lockruf). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bCalms = false;
+
+	/** Läuft vor Feinden davon, statt anzugreifen (Formwandel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bFlees = false;
+
+	/** Getarnt: Gegner bemerken die Trägerin nur aus nächster Nähe. Endet beim ersten eigenen Zauber auf andere (Schattensiegel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	bool bHidden = false;
+
+	/** Schadensfaktor für den ersten Treffer aus der Tarnung. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float AmbushMultiplier = 1.f;
+
+	/** > 0: Macht verborgene Schrift und Spuren in diesem Umkreis sichtbar (Laternenlicht, Spurschein). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	float RevealRadius = 0.f;
+
+	/** Wesen dieser Fraktion scheuen die Trägerin und werden in ihrer Nähe langsam. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	FName ShyFaction;
 };
 
 namespace EwigfelsSpells

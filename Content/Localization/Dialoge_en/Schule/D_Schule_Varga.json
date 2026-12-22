@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Varga.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Rektorin Varga",
+   "en": "Headmistress Varga"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Sie wünschen?",
+   "en": "Yes?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Noch etwas?",
+   "en": "Anything else?"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Warum heißt die Akademie Nocturna?",
+   "en": "Why is it called Nocturna Academy?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Weil der Fels nachts unter den Monden am lautesten glimmt. Die Gründer haben ihn gesehen und gesagt: Hier. Hier sieht man am besten.",
+   "en": "Because at night, under the moons, the rock glows brightest. The founders saw it and said: Here. This is where you see best."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Über dem Tor steht: \"Hier lernt man sehen, bevor man zeichnet.\" Die meisten Schüler lesen es. Wenige verstehen es.",
+   "en": "Above the gate it says: \"Here you learn to see before you draw.\" Most students read it. Few understand it."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Ist Nocturna Teil des Kollegiums?",
+   "en": "Is Nocturna part of the Collegium?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Nocturna gehört niemandem. Nicht dem Kollegium, nicht den Hütern, nicht den Zünften. Das kostet mich jeden Tag einen Brief, ein Lächeln und ein Zugeständnis.",
+   "en": "Nocturna belongs to no one. Not the Collegium, not the Wardens, not the guilds. That costs me a letter, a smile and a concession every day."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Es ist jeden davon wert.",
+   "en": "It's worth every one of them."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Was passiert jetzt mit mir?",
+   "en": "What happens to me now?"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Magistra Vornholt sagt, es war ein Aderbruch.",
+   "en": "Magistra Vornholt says it was a vein rupture."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Ich habe beschlossen, ihr zu glauben. Sorgen Sie dafür, dass ich das nicht bereue.",
+   "en": "I have decided to believe her. See to it that I don't regret it."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Entschuldigung, ich gehe schon.",
+   "en": "Sorry, I'm going."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Gut.",
+   "en": "Good."
+  }
+ ]
+}

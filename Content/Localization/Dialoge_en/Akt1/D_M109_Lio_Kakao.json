@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M109_Lio_Kakao.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hi.",
+   "en": "Hi."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ich hab Kakao. Mit Schaumtier. Deins ist ein Hase. Glaub ich. Es sollte ein Hase sein. Jetzt ist es eher eine Kartoffel mit Ohren.",
+   "en": "I brought cocoa. With a foam animal. Yours is a rabbit. I think. It was supposed to be a rabbit. Now it's more of a potato with ears."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Komm rein.",
+   "en": "Come in."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Danke.",
+   "en": "Thanks."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Du hast zwei Tage nicht mit mir geredet.",
+   "en": "You haven't talked to me for two days."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ich weiß. Darum steh ich ja jetzt hier. Mit Kartoffelhasen.",
+   "en": "I know. That's why I'm standing here now. With potato rabbits."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "(Die Tasse nehmen und nichts sagen)",
+   "en": "(Take the cup and say nothing)"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "... Ja. Gut. Schweigen geht auch.",
+   "en": "... Yeah. Okay. Silence works too."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ich hab nachgedacht. Ich bin nicht gut im Nachdenken, deswegen hat's so lang gedauert.",
+   "en": "I've been thinking. I'm not good at thinking, that's why it took so long."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Du hast mich gerettet. Da im Wald. Varn hätte mich ... ich weiß nicht, was er hätte. Und dann hast du ... den Wald ...",
+   "en": "You saved me. Back in the forest. Varn would have ... I don't know what he would have. And then you ... the forest ..."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ich hab einfach nicht gewusst, wie man danke sagt zu jemandem, der den Wald grau macht.",
+   "en": "I just didn't know how you say thank you to someone who turns a forest grey."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Ich weiß selbst nicht, was das war.",
+   "en": "I don't know what that was either."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ich auch nicht. Edda auch nicht, glaub ich. Sie tut nur so.",
+   "en": "Me neither. Edda neither, I think. She's just pretending."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Hast du Angst vor mir?",
+   "en": "Are you afraid of me?"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Ein bisschen. Am ersten Tag. Jetzt hab ich mehr Angst, dass du allein hier oben sitzt und denkst, du bist ein Monster.",
+   "en": "A bit. On the first day. Now I'm more afraid you're sitting up here alone thinking you're a monster."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Ich hab Angst, dass es wieder passiert.",
+   "en": "I'm afraid it'll happen again."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Dann bin ich da. Und wenn's wieder passiert, sag ich allen, ich war's. Ich bin eh der Chaos-Typ.",
+   "en": "Then I'll be there. And if it happens again, I'll tell everyone it was me. I'm the chaos guy anyway."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Also. Danke. Für den Wald. Also nicht für den Wald. Für mich. Ohne den Wald.",
+   "en": "So. Thanks. For the forest. Well, not for the forest. For me. Minus the forest."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Und übermorgen ist Firnnacht. Schneeballschlacht der Türme. Du kommst mit. Keine Diskussion. Ich hab schon Mirela und Panki gefragt.",
+   "en": "And the day after tomorrow is Rimenight. The Towers' Snowball Battle. You're coming. No arguments. I've already asked Mirela and Panki."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Und trink den Kakao, bevor die Kartoffel ertrinkt.",
+   "en": "And drink your cocoa before the potato drowns."
+  }
+ ]
+}

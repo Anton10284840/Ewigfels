@@ -11,11 +11,11 @@
   ],
   "title": {
     "de": "Die Wilderer am Birkenhain",
-    "en": "The Poachers of the Birch Grove"
+    "en": "The Poachers of Birch Grove"
   },
   "summary": {
     "de": "Am Birkenhain verschwinden Mooslinge und Stelzreiher. Seline hat Spuren von Käfigen gefunden.",
-    "en": "Mosslings and stilt herons are vanishing at the birch grove. Seline has found traces of cages."
+    "en": "Mosslings and stilt herons are vanishing at Birch Grove. Seline has found traces of cages."
   },
   "dialogues": [
     "D_N202_Seline",
@@ -36,7 +36,7 @@
           "marker": "NPC_Seline",
           "text": {
             "de": "Sprich mit Seline in Stelzenheim",
-            "en": "Talk to Seline in Stelzenheim"
+            "en": "Talk to Seline in Stiltstead"
           }
         },
         {
@@ -46,7 +46,7 @@
           "marker": "Birkenhain",
           "text": {
             "de": "Folg den Spuren zum Birkenhain (Seelenecho hilft)",
-            "en": "Follow the tracks to the birch grove (Soul Echo helps)"
+            "en": "Follow the tracks to Birch Grove (Soul Echo helps)"
           }
         }
       ],
@@ -70,7 +70,7 @@
           "count": 3,
           "text": {
             "de": "Beruhige die Wildererhunde mit Schlummerlicht (oder kämpfe)",
-            "en": "Calm the poachers' dogs with Lullaby (or fight)"
+            "en": "Calm the poachers' dogs with Slumberlight (or fight)"
           }
         },
         {

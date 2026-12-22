@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N204_Tobi.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Tobi",
+   "en": "Tobi"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nicht hingucken! Guck weg! Wenn du guckst, sieht sie es!",
+   "en": "Don't look! Look away! If you look, she'll see!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "... Okay. Jetzt bin ich wieder eine Vogelscheuche. Du kannst reden. Leise.",
+   "en": "... Okay. Now I'm a scarecrow again. You can talk. Quietly."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wer bist du?",
+   "en": "Who are you?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Tobi. Die anderen Kinder sind in Stelzenheim. Sie hat sie weggeschickt. Mich hat sie vergessen. Ich war im Heu.",
+   "en": "Tobi. The other kids are in Stiltstead. She sent them away. She forgot about me. I was in the hay."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Wer ist sie?",
+   "en": "Who is she?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Tante Agathe. Sie wohnt in der Mühle. Sie war nett. Sie hat uns Wetterlieder beigebracht.",
+   "en": "Auntie Agathe. She lives in the mill. She was nice. She taught us weather songs."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Dann ist das Feld abgesoffen, und alle wollten weg. Und dann hat sie die Fäden gemacht.",
+   "en": "Then the field flooded, and everyone wanted to leave. And then she made the threads."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Weggucken)",
+   "en": "(Look away)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Danke. Du bist gut im Weggucken. Besser als die anderen.",
+   "en": "Thanks. You're good at looking away. Better than the others."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Papa ist da drüben. Der mit der roten Mütze. Er hackt seit dem Frühling. Er hat mich nicht mal angeguckt.",
+   "en": "Papa's over there. The one in the red cap. He's been hoeing since spring. He hasn't even looked at me."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Kannst du ihn losmachen? Ohne dass er kaputtgeht?",
+   "en": "Can you untie him? Without him breaking?"
+  }
+ ]
+}

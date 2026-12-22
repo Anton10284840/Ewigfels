@@ -1,0 +1,785 @@
+{
+ "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
+ "texte": [
+  {
+   "de": "Novize",
+   "en": "Novice"
+  },
+  {
+   "de": "Kein Katalog geladen.",
+   "en": "No catalogue loaded."
+  },
+  {
+   "de": "Du bist zu weit vom Spiegel weg.",
+   "en": "You're too far from the mirror."
+  },
+  {
+   "de": "Das kannst du dir noch nicht leisten.",
+   "en": "You can't afford that yet."
+  },
+  {
+   "de": "Deine Figur steht schon. Änderungen gibt es jetzt in den Läden.",
+   "en": "Your character is already set. You can change things in the shops now."
+  },
+  {
+   "de": "Der Name braucht mindestens {0} Zeichen.",
+   "en": "Your name needs at least {0} characters."
+  },
+  {
+   "de": "Unbekannter Laden '{0}'.",
+   "en": "Unknown shop '{0}'."
+  },
+  {
+   "de": "Erst die Figur erstellen.",
+   "en": "Create your character first."
+  },
+  {
+   "de": "Das gibt es hier nicht ({0}).",
+   "en": "That's not available here ({0})."
+  },
+  {
+   "de": "Unbekannte Auswahl '{0}'.",
+   "en": "Unknown choice '{0}'."
+  },
+  {
+   "de": "„{0}“ ist noch nicht freigeschaltet.",
+   "en": "\"{0}\" isn't unlocked yet."
+  },
+  {
+   "de": "Erst „Fertig“ drücken – ohne Figur geht es nicht los.",
+   "en": "Press \"Done\" first – you can't set off without a character."
+  },
+  {
+   "de": "Einen Moment …",
+   "en": "One moment …"
+  },
+  {
+   "de": "Willkommen in Nocturna, {0}.",
+   "en": "Welcome to Nocturna, {0}."
+  },
+  {
+   "de": "Steht dir gut! ({0} Kronen)",
+   "en": "Looks good on you! ({0} crowns)"
+  },
+  {
+   "de": "Steht dir gut!",
+   "en": "Looks good on you!"
+  },
+  {
+   "de": "Kopf",
+   "en": "Head"
+  },
+  {
+   "de": "Haare",
+   "en": "Hair"
+  },
+  {
+   "de": "Statur",
+   "en": "Build"
+  },
+  {
+   "de": "Zeichen",
+   "en": "Marks"
+  },
+  {
+   "de": "Kleidung",
+   "en": "Clothing"
+  },
+  {
+   "de": "Ring",
+   "en": "Ring"
+  },
+  {
+   "de": "Stimme",
+   "en": "Voice"
+  },
+  {
+   "de": "Name",
+   "en": "Name"
+  },
+  {
+   "de": "Dein Gesicht",
+   "en": "Your face"
+  },
+  {
+   "de": "Deine Haare",
+   "en": "Your hair"
+  },
+  {
+   "de": "Deine Statur",
+   "en": "Your build"
+  },
+  {
+   "de": "Kleine Zeichen",
+   "en": "Little marks"
+  },
+  {
+   "de": "Kleiderschrank",
+   "en": "Wardrobe"
+  },
+  {
+   "de": "Dein Runenring",
+   "en": "Your Rune Ring"
+  },
+  {
+   "de": "Deine Stimme",
+   "en": "Your voice"
+  },
+  {
+   "de": "Wer bist du?",
+   "en": "Who are you?"
+  },
+  {
+   "de": "Such dir einen Kopf aus. Hautton und Augenfarbe passt du darunter an.",
+   "en": "Pick a head. Adjust skin tone and eye colour below."
+  },
+  {
+   "de": "Frisur, Farbe, Brauen und Bart.",
+   "en": "Hairstyle, colour, brows and beard."
+  },
+  {
+   "de": "Wie bist du gebaut, und wie groß bist du?",
+   "en": "How are you built, and how tall are you?"
+  },
+  {
+   "de": "Sommersprossen, Narben, Schminke. Antippen schaltet an und aus.",
+   "en": "Freckles, scars, make-up. Tap to switch on and off."
+  },
+  {
+   "de": "Erst das Teil aussuchen, dann die Farbe.",
+   "en": "Pick the item first, then the colour."
+  },
+  {
+   "de": "Ein Erbstück von zu Hause. Sein Quarz gibt deiner Magie die Farbe: Jeder Funke aus deinen Fingern leuchtet so.",
+   "en": "An heirloom from home. Its quartz colours your magic: every spark from your fingers glows this way."
+  },
+  {
+   "de": "Du hörst sie beim Zaubern, Springen und bei Treffern. Antippen spielt sie vor.",
+   "en": "You'll hear it when casting, jumping and taking hits. Tap to play it."
+  },
+  {
+   "de": "Dein Name und wie andere von dir sprechen.",
+   "en": "Your name and how others refer to you."
+  },
+  {
+   "de": "Hut",
+   "en": "Hat"
+  },
+  {
+   "de": "Gesicht",
+   "en": "Face"
+  },
+  {
+   "de": "Hals",
+   "en": "Neck"
+  },
+  {
+   "de": "Oberteil",
+   "en": "Top"
+  },
+  {
+   "de": "Umhang",
+   "en": "Cloak"
+  },
+  {
+   "de": "Gürtel",
+   "en": "Belt"
+  },
+  {
+   "de": "Handschuhe",
+   "en": "Gloves"
+  },
+  {
+   "de": "Hose",
+   "en": "Trousers"
+  },
+  {
+   "de": "Schuhe",
+   "en": "Shoes"
+  },
+  {
+   "de": "Tasche",
+   "en": "Bag"
+  },
+  {
+   "de": "Sommersprossen & Male",
+   "en": "Freckles & moles"
+  },
+  {
+   "de": "Narben",
+   "en": "Scars"
+  },
+  {
+   "de": "Schminke",
+   "en": "Make-up"
+  },
+  {
+   "de": "Tattoos",
+   "en": "Tattoos"
+  },
+  {
+   "de": "Bemalung",
+   "en": "Face paint"
+  },
+  {
+   "de": "Licht-Runen",
+   "en": "Light runes"
+  },
+  {
+   "de": "Dein Spiegelbild",
+   "en": "Your reflection"
+  },
+  {
+   "de": "Spiegel",
+   "en": "Mirror"
+  },
+  {
+   "de": "Das Nebelboot schaukelt. Im dunklen Wasser siehst du dich so, wie Nocturna dich gleich sehen wird.",
+   "en": "The mist boat rocks gently. In the dark water you see yourself as Nocturna is about to see you."
+  },
+  {
+   "de": "Probier in Ruhe. Bezahlt wird erst beim Übernehmen.",
+   "en": "Take your time. You only pay when you confirm."
+  },
+  {
+   "de": "Rechter Stick: Figur drehen  ·  LT / RT: näher und weiter",
+   "en": "Right stick: rotate character  ·  LT / RT: zoom in and out"
+  },
+  {
+   "de": "Maus ziehen: Figur drehen  ·  Mausrad: näher und weiter",
+   "en": "Drag mouse: rotate character  ·  Mouse wheel: zoom in and out"
+  },
+  {
+   "de": "{0}  {1}",
+   "en": "{0}  {1}"
+  },
+  {
+   "de": "LB",
+   "en": "LB"
+  },
+  {
+   "de": "RB",
+   "en": "RB"
+  },
+  {
+   "de": "Schritt {0} von {1}",
+   "en": "Step {0} of {1}"
+  },
+  {
+   "de": "Zufall",
+   "en": "Random"
+  },
+  {
+   "de": "Y",
+   "en": "Y"
+  },
+  {
+   "de": "Rückgängig",
+   "en": "Undo"
+  },
+  {
+   "de": "X",
+   "en": "X"
+  },
+  {
+   "de": "‹ Zurück",
+   "en": "‹ Back"
+  },
+  {
+   "de": "B",
+   "en": "B"
+  },
+  {
+   "de": "Abbrechen",
+   "en": "Cancel"
+  },
+  {
+   "de": "Weiter ›",
+   "en": "Next ›"
+  },
+  {
+   "de": "Start",
+   "en": "Start"
+  },
+  {
+   "de": "Fertig!",
+   "en": "Done!"
+  },
+  {
+   "de": "Übernehmen",
+   "en": "Confirm"
+  },
+  {
+   "de": "Bereit, {0}? Dann „Fertig!“",
+   "en": "Ready, {0}? Then hit \"Done!\""
+  },
+  {
+   "de": "Preis: {0} × {1}",
+   "en": "Price: {0} × {1}"
+  },
+  {
+   "de": "Preis: {0} Kronen",
+   "en": "Price: {0} crowns"
+  },
+  {
+   "de": "{0}  ·  Du hast {1}",
+   "en": "{0}  ·  You have {1}"
+  },
+  {
+   "de": "A",
+   "en": "A"
+  },
+  {
+   "de": "Wählen",
+   "en": "Select"
+  },
+  {
+   "de": "Zurück",
+   "en": "Back"
+  },
+  {
+   "de": "LB / RB",
+   "en": "LB / RB"
+  },
+  {
+   "de": "Bereich",
+   "en": "Section"
+  },
+  {
+   "de": "Klick",
+   "en": "Click"
+  },
+  {
+   "de": "Q / E",
+   "en": "Q / E"
+  },
+  {
+   "de": "Strg+Z",
+   "en": "Ctrl+Z"
+  },
+  {
+   "de": "Esc",
+   "en": "Esc"
+  },
+  {
+   "de": "Hautton",
+   "en": "Skin tone"
+  },
+  {
+   "de": "Augenfarbe",
+   "en": "Eye colour"
+  },
+  {
+   "de": "Frisur",
+   "en": "Hairstyle"
+  },
+  {
+   "de": "Haarfarbe",
+   "en": "Hair colour"
+  },
+  {
+   "de": "Augenbrauen",
+   "en": "Eyebrows"
+  },
+  {
+   "de": "Bart",
+   "en": "Beard"
+  },
+  {
+   "de": "Körperbau",
+   "en": "Body type"
+  },
+  {
+   "de": "Größe",
+   "en": "Height"
+  },
+  {
+   "de": "Kleiner",
+   "en": "Shorter"
+  },
+  {
+   "de": "Mittel",
+   "en": "Medium"
+  },
+  {
+   "de": "Größer",
+   "en": "Taller"
+  },
+  {
+   "de": "{0} cm",
+   "en": "{0} cm"
+  },
+  {
+   "de": "Hier gibt es gerade nichts zum Aussuchen.",
+   "en": "Nothing to choose here right now."
+  },
+  {
+   "de": "Was möchtest du ändern?",
+   "en": "What would you like to change?"
+  },
+  {
+   "de": "Farbe",
+   "en": "Colour"
+  },
+  {
+   "de": "Zweite Farbe",
+   "en": "Second colour"
+  },
+  {
+   "de": "Diese Farben für alles",
+   "en": "Use these colours for everything"
+  },
+  {
+   "de": "Metall",
+   "en": "Metal"
+  },
+  {
+   "de": "Farbe deiner Magie",
+   "en": "Colour of your magic"
+  },
+  {
+   "de": "Stimmlage",
+   "en": "Voice pitch"
+  },
+  {
+   "de": "Dein Name",
+   "en": "Your name"
+  },
+  {
+   "de": "Wie heißt du?",
+   "en": "What's your name?"
+  },
+  {
+   "de": "Namen würfeln",
+   "en": "Roll a name"
+  },
+  {
+   "de": "Wie sollen andere von dir sprechen?",
+   "en": "How should others refer to you?"
+  },
+  {
+   "de": "Nur mit Namen",
+   "en": "Name only"
+  },
+  {
+   "de": "sie / ihr",
+   "en": "she / her"
+  },
+  {
+   "de": "er / ihm",
+   "en": "he / him"
+  },
+  {
+   "de": "Die Anrede hängt nicht an Körper oder Stimme. Alles lässt sich frei kombinieren.",
+   "en": "Pronouns aren't tied to body or voice. Mix and match freely."
+  },
+  {
+   "de": "Keine Sorge: Kleidung, Haare und Schmuck änderst du später in den Läden von Velmark. Das Gesicht bei der Spiegelhexe im Raunwald.",
+   "en": "Don't worry: you can change clothes, hair and jewellery later in the shops of Velmark. Your face at the Mirror Witch in Whisperwood."
+  },
+  {
+   "de": "+{0} Kronen",
+   "en": "+{0} crowns"
+  },
+  {
+   "de": "Reinschein!",
+   "en": "Pure Shine!"
+  },
+  {
+   "de": "Braucht {0}!",
+   "en": "Needs {0}!"
+  },
+  {
+   "de": "Ausgewichen",
+   "en": "Dodged"
+  },
+  {
+   "de": "Nocturna",
+   "en": "Nocturna"
+  },
+  {
+   "de": "Leben",
+   "en": "Health"
+  },
+  {
+   "de": "nochmal!",
+   "en": "again!"
+  },
+  {
+   "de": "Set {0}",
+   "en": "Set {0}"
+  },
+  {
+   "de": "halten",
+   "en": "hold"
+  },
+  {
+   "de": "Set",
+   "en": "Set"
+  },
+  {
+   "de": "Treffer",
+   "en": "Hits"
+  },
+  {
+   "de": "Entfesselt",
+   "en": "Unleashed"
+  },
+  {
+   "de": "Sturm",
+   "en": "Storm"
+  },
+  {
+   "de": "Wirbel",
+   "en": "Vortex"
+  },
+  {
+   "de": "Finisher bereit",
+   "en": "Finisher ready"
+  },
+  {
+   "de": "weiter",
+   "en": "next"
+  },
+  {
+   "de": "Steuerung",
+   "en": "Controls"
+  },
+  {
+   "de": "Laufen",
+   "en": "Move"
+  },
+  {
+   "de": "Springen",
+   "en": "Jump"
+  },
+  {
+   "de": "Ausweichen",
+   "en": "Dodge"
+  },
+  {
+   "de": "Funkenstoß",
+   "en": "Spark Burst"
+  },
+  {
+   "de": "Schild (kurz vor Treffer = Konter)",
+   "en": "Shield (just before a hit = counter)"
+  },
+  {
+   "de": "Siegel 1–6 wirken",
+   "en": "Cast Sigils 1–6"
+  },
+  {
+   "de": "Zauber-Set wechseln",
+   "en": "Switch spell set"
+  },
+  {
+   "de": "Zauberbuch: 4 Sets belegen",
+   "en": "Sigil Book: fill 4 sets"
+  },
+  {
+   "de": "Ziel aufschalten",
+   "en": "Lock on target"
+  },
+  {
+   "de": "Ziel wechseln",
+   "en": "Switch target"
+  },
+  {
+   "de": "Finisher (Leiste voll)",
+   "en": "Finisher (bar full)"
+  },
+  {
+   "de": "Sprechen",
+   "en": "Talk"
+  },
+  {
+   "de": "Hilfe aus",
+   "en": "Hide help"
+  },
+  {
+   "de": "Tipp: einfrieren, dann Hammerglanz = Zerspringen",
+   "en": "Tip: freeze, then Hammer Gleam = Shatter"
+  },
+  {
+   "de": "Zauberbuch",
+   "en": "Sigil Book"
+  },
+  {
+   "de": "Belege 4 Sets mit je 6 Siegeln",
+   "en": "Fill 4 sets with 6 Sigils each"
+  },
+  {
+   "de": " (aktiv)",
+   "en": " (active)"
+  },
+  {
+   "de": "leer",
+   "en": "empty"
+  },
+  {
+   "de": "Noch keine Siegel gelernt – geh in den Unterricht!",
+   "en": "No Sigils learned yet – off to class!"
+  },
+  {
+   "de": "blättern",
+   "en": "browse"
+  },
+  {
+   "de": "auf Platz legen",
+   "en": "place in slot"
+  },
+  {
+   "de": "direkt auf Platz",
+   "en": "straight to slot"
+  },
+  {
+   "de": "zurück",
+   "en": "back"
+  },
+  {
+   "de": "Set wählen",
+   "en": "Choose set"
+  },
+  {
+   "de": "Platz wählen",
+   "en": "Choose slot"
+  },
+  {
+   "de": "schließen",
+   "en": "close"
+  },
+  {
+   "de": "Buch zu",
+   "en": "Close book"
+  },
+  {
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "de": "Mit {0} sprechen",
+   "en": "Talk to {0}"
+  },
+  {
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "de": "Da bist du ja! Ich dachte schon, die Puppen hätten dich erwischt.",
+   "en": "There you are! I thought the dummies had got you."
+  },
+  {
+   "de": "Die Puppen? Die schlagen ja nicht mal zurück.",
+   "en": "The dummies? They don't even hit back."
+  },
+  {
+   "de": "Die nicht. Aber hinten am Tor warten Novizen der Stillen Hand. Und ein Fluchzeichner.",
+   "en": "Not them. But at the gate, novices of the Silent Hand are waiting. And a Hexscribe."
+  },
+  {
+   "de": "Wenn er zeichnet, wird dir kalt bis in die Fingerspitzen. Halt den Runenschild bereit.",
+   "en": "When he draws, you go cold right to your fingertips. Keep your Rune Shield ready."
+  },
+  {
+   "de": "Und wenn ich den Schild genau im richtigen Moment hebe?",
+   "en": "And if I raise the shield at exactly the right moment?"
+  },
+  {
+   "de": "Dann leuchtet er rein. Und dann gehört der Kampf dir.",
+   "en": "Then it shines pure. And then the fight is yours."
+  },
+  {
+   "de": "In den Spiegel schauen ({0})",
+   "en": "Look in the mirror ({0})"
+  },
+  {
+   "de": "Kontrolle",
+   "en": "Control"
+  },
+  {
+   "de": "Kraft",
+   "en": "Power"
+  },
+  {
+   "de": "Schaden",
+   "en": "Damage"
+  },
+  {
+   "de": "Kein Atem zum Ausweichen",
+   "en": "No breath to dodge"
+  },
+  {
+   "de": "Kein Atem",
+   "en": "Out of breath"
+  },
+  {
+   "de": "Siegel lädt noch",
+   "en": "Sigil still charging"
+  },
+  {
+   "de": "Gerade nicht möglich",
+   "en": "Not possible right now"
+  },
+  {
+   "de": "Du sinkst zu Boden …",
+   "en": "You sink to the ground …"
+  },
+  {
+   "de": "Finisher-Leiste noch nicht voll",
+   "en": "Finisher bar not full yet"
+  },
+  {
+   "de": "Lichtbruch!",
+   "en": "Lightbreak!"
+  },
+  {
+   "de": "Kein Gegner in Reichweite",
+   "en": "No enemy in range"
+  },
+  {
+   "de": "Gespräch fehlt noch (Dialog nicht importiert)",
+   "en": "Conversation missing (dialogue not imported)"
+  },
+  {
+   "de": "antworten",
+   "en": "reply"
+  },
+  {
+   "de": "wählen",
+   "en": "choose"
+  },
+  {
+   "de": "Diese Mission ist noch im Bau",
+   "en": "This mission is still under construction"
+  },
+  {
+   "de": "Mission geschafft",
+   "en": "Mission complete"
+  },
+  {
+   "de": "Neue Mission",
+   "en": "New mission"
+  },
+  {
+   "de": "+{0} Erfahrung",
+   "en": "+{0} XP"
+  },
+  {
+   "de": "+{0} Gold",
+   "en": "+{0} gold"
+  },
+  {
+   "de": "{0} gibt auf.",
+   "en": "{0} gives up."
+  },
+  {
+   "de": "Zeichne die Rune nach",
+   "en": "Trace the rune"
+  },
+  {
+   "de": "Maus ziehen, WASD oder linker Stick",
+   "en": "Drag the mouse, WASD or left stick"
+  }
+ ]
+}

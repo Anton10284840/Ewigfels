@@ -7,7 +7,7 @@
    "heft": "haus",
    "name": {
     "de": "Tischzauber",
-    "en": "Table Song"
+    "en": "Table Charm"
    },
    "grundton": "Strom",
    "wirkart": "summen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Alle glimmen, und die Teller schweben vom Küchenkreis zu dir an den Tisch."
+    "de": "Alle glimmen, und die Teller schweben vom Küchenkreis zu dir an den Tisch.", "en": "Everyone glimmers, and the plates float from the kitchen circle to you at the table."
    },
    "learn": {
     "how": "meister",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Der Pfannkuchen fliegt hoch, dreht sich und landet perfekt."
+    "de": "Der Pfannkuchen fliegt hoch, dreht sich und landet perfekt.", "en": "The pancake flies up, flips and lands perfectly."
    },
    "learn": {
     "how": "meister",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Teig knetet sich selbst im Takt."
+    "de": "Teig knetet sich selbst im Takt.", "en": "Dough kneads itself in rhythm."
    },
    "learn": {
     "how": "meister",
@@ -70,7 +70,7 @@
    "heft": "haus",
    "name": {
     "de": "Krustenschein",
-    "en": "Crust Tone"
+    "en": "Crust Glow"
    },
    "grundton": "Glut",
    "wirkart": "tippen",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Brot bekommt eine goldene Kruste."
+    "de": "Brot bekommt eine goldene Kruste.", "en": "Bread gets a golden crust."
    },
    "learn": {
     "how": "meister",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Sahne schlägt sich in Sekunden steif."
+    "de": "Sahne schlägt sich in Sekunden steif.", "en": "Cream whips itself stiff in seconds."
    },
    "learn": {
     "how": "meister",
@@ -112,7 +112,7 @@
    "heft": "haus",
    "name": {
     "de": "Abwaschzauber",
-    "en": "Washing-up Song"
+    "en": "Washing-up Charm"
    },
    "grundton": "Quell",
    "wirkart": "summen",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Das Geschirr wäscht sich und stellt sich ins Regal."
+    "de": "Das Geschirr wäscht sich und stellt sich ins Regal.", "en": "The dishes wash themselves and put themselves on the shelf."
    },
    "learn": {
     "how": "meister",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Schaumtier auf dem Kakao (jedes Mal ein anderes)."
+    "de": "Ein Schaumtier auf dem Kakao (jedes Mal ein anderes).", "en": "A foam animal on your cocoa (a different one every time)."
    },
    "learn": {
     "how": "meister",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Zeigt, welches Gewürz einem Gericht fehlt (Kochen)."
+    "de": "Zeigt, welches Gewürz einem Gericht fehlt (Kochen).", "en": "Shows which spice a dish is missing (cooking)."
    },
    "learn": {
     "how": "meister",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Buchseiten blättern sich selbst um."
+    "de": "Buchseiten blättern sich selbst um.", "en": "Book pages turn by themselves."
    },
    "learn": {
     "how": "meister",
@@ -204,7 +204,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein Buch fliegt aus dem Regal zu dir."
+    "de": "Ein Buch fliegt aus dem Regal zu dir.", "en": "A book flies off the shelf to you."
    },
    "learn": {
     "how": "meister",
@@ -225,7 +225,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Sammelt allen Staub zu einer kleinen Kugel."
+    "de": "Sammelt allen Staub zu einer kleinen Kugel.", "en": "Gathers all the dust into a small ball."
    },
    "learn": {
     "how": "meister",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Glättet Eselsohren und Knicke im Papier."
+    "de": "Glättet Eselsohren und Knicke im Papier.", "en": "Smooths out dog-ears and creases in paper."
    },
    "learn": {
     "how": "meister",
@@ -259,7 +259,7 @@
    "heft": "haus",
    "name": {
     "de": "Vorlesezauber",
-    "en": "Reading Hum"
+    "en": "Read-aloud Charm"
    },
    "grundton": "Hall",
    "wirkart": "summen",
@@ -267,7 +267,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Buch liest sich selbst leise vor (auch als Barrierefreiheits-Hilfe)."
+    "de": "Ein Buch liest sich selbst leise vor (auch als Barrierefreiheits-Hilfe).", "en": "A book quietly reads itself aloud (also an accessibility aid)."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Papierfalter merkt sich die Seite und schläft darauf."
+    "de": "Ein Papierfalter merkt sich die Seite und schläft darauf.", "en": "A paper moth remembers the page and sleeps on it."
    },
    "learn": {
     "how": "meister",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Frische Tinte ist sofort trocken."
+    "de": "Frische Tinte ist sofort trocken.", "en": "Fresh ink dries instantly."
    },
    "learn": {
     "how": "meister",
@@ -330,7 +330,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Das Bett macht sich selbst, Kissen werden aufgeschüttelt."
+    "de": "Das Bett macht sich selbst, Kissen werden aufgeschüttelt.", "en": "The bed makes itself and the pillows fluff up."
    },
    "learn": {
     "how": "meister",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Vorhänge öffnen oder schließen sich."
+    "de": "Vorhänge öffnen oder schließen sich.", "en": "Curtains open or close."
    },
    "learn": {
     "how": "meister",
@@ -372,7 +372,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Ein Pfiff zündet den Kamin an."
+    "de": "Ein Pfiff zündet den Kamin an.", "en": "A whistle lights the fireplace."
    },
    "learn": {
     "how": "meister",
@@ -393,7 +393,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Findet die passende zweite Socke (und andere verlorene Dinge im Zimmer)."
+    "de": "Findet die passende zweite Socke (und andere verlorene Dinge im Zimmer).", "en": "Finds the matching second sock (and other things lost in your room)."
    },
    "learn": {
     "how": "meister",
@@ -406,7 +406,7 @@
    "heft": "haus",
    "name": {
     "de": "Aufräumzauber",
-    "en": "Tidy Song"
+    "en": "Tidy Charm"
    },
    "grundton": "Grund",
    "wirkart": "summen",
@@ -414,7 +414,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Das Zimmer räumt sich auf. Manche Dinge landen an seltsamen Orten."
+    "de": "Das Zimmer räumt sich auf. Manche Dinge landen an seltsamen Orten.", "en": "The room tidies itself. Some things end up in odd places."
    },
    "learn": {
     "how": "meister",
@@ -427,7 +427,7 @@
    "heft": "haus",
    "name": {
     "de": "Weckschein",
-    "en": "Wake Tone"
+    "en": "Wake Glow"
    },
    "grundton": "Hall",
    "wirkart": "summen",
@@ -435,7 +435,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Weckt dich zu einer gewählten Uhrzeit (Zeit überspringen)."
+    "de": "Weckt dich zu einer gewählten Uhrzeit (Zeit überspringen).", "en": "Wakes you at a chosen time (skip time)."
    },
    "learn": {
     "how": "meister",
@@ -456,7 +456,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Das Wasser kocht und der Kessel pfeift ein Lied."
+    "de": "Das Wasser kocht und der Kessel pfeift ein Lied.", "en": "The water boils and the kettle whistles a tune."
    },
    "learn": {
     "how": "meister",
@@ -477,7 +477,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Fenster werden blitzblank."
+    "de": "Fenster werden blitzblank.", "en": "Windows become sparkling clean."
    },
    "learn": {
     "how": "meister",
@@ -498,7 +498,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Alle Kissen schweben und lassen sich werfen (Kissenschlacht)."
+    "de": "Alle Kissen schweben und lassen sich werfen (Kissenschlacht).", "en": "All the pillows float and can be thrown (pillow fight)."
    },
    "learn": {
     "how": "meister",
@@ -519,7 +519,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Ein Koffer packt sich selbst ordentlich."
+    "de": "Ein Koffer packt sich selbst ordentlich.", "en": "A suitcase packs itself neatly."
    },
    "learn": {
     "how": "meister",

@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M205_Aurelia.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nicht hier. Hinter den Netzen. Feil muss uns nicht sehen.",
+   "en": "Not here. Behind the nets. Feil doesn't need to see us."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Mein Vater hat mich mitgeschickt. Praktikum. Er sagt, ich soll lernen, wie das Kollegium arbeitet.",
+   "en": "My father sent me along. An internship. He says I should learn how the Collegium works."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich lerne gerade, dass das Kollegium Frösche zählt, bevor es sie trockenlegt.",
+   "en": "So far I'm learning that the Collegium counts frogs before it drains them."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Was willst du von mir?",
+   "en": "What do you want from me?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Gib ihm den Schlüssel.",
+   "en": "Give him the key."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Bitte.",
+   "en": "Please."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Ich muss hier was beweisen. Wenn Feil ohne Schlüssel zurückkommt, heißt es, ich war nutzlos. Und das stimmt dann sogar.",
+   "en": "I have to prove something here. If Feil comes back without the key, they'll say I was useless. And for once they'd be right."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Du findest das auch falsch, oder?",
+   "en": "You think it's wrong too, don't you?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Was ich finde, ist egal. Ich bin die Tochter des Kanzlers. Was ich finde, steht morgen in der Zeitung.",
+   "en": "What I think doesn't matter. I'm the Chancellor's daughter. Whatever I think is in the paper tomorrow."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "(Schweigen)",
+   "en": "(Say nothing)"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Du schaust mich an, als würdest du mich bemitleiden. Lass das.",
+   "en": "You're looking at me like you pity me. Stop it."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Entscheide, was du willst. Ich sag nichts mehr dazu. Ich hab schon zu viel gesagt. Das ist neu für mich.",
+   "en": "Decide whatever you want. I'm not saying another word about it. I've already said too much. That's new for me."
+  }
+ ]
+}

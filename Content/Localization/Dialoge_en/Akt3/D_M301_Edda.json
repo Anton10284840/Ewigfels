@@ -1,0 +1,215 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M301_Edda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hier. Genau hier stand ich. In jener Nacht.",
+   "en": "Here. Right here is where I stood. That night."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Sie haben mir einmal die Wahrheit gesagt, als es Sie viel gekostet hat. Jetzt bin ich dran.",
+   "en": "You once told me the truth when it cost you dearly. Now it's my turn."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ich habe das Experiment geleitet. Nicht beobachtet. Geleitet. Kanzler Ruprecht hat es befohlen, und ich habe Ja gesagt, weil ich neugierig war.",
+   "en": "I led the experiment. Not observed. Led. Chancellor Ruprecht ordered it, and I said yes, because I was curious."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Wir wollten wissen, ob man die Ur-Rune bändigen kann. In Glocken. Diese Glocken.",
+   "en": "We wanted to know if the First Rune could be tamed. In bells. These bells."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Er ließ sich nicht bändigen. Die Stadt wurde still. Erst die Farben, dann die Stimmen, dann alles.",
+   "en": "It refused to be tamed. The town went still. First the colours, then the voices, then everything."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "In einer Werkstatt am Markt hat ein Kind geweint. Das Einzige, was noch Ton hatte. Ich habe es aufgehoben und bin gelaufen. Bis Kesselbrunn. Zu Ambros.",
+   "en": "In a workshop on the market square, a child was crying. The only thing that still made a sound. I picked it up and ran. All the way to Kettlewell. To Ambros."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich habe Sie nicht gerettet. Ich habe Sie übrig gelassen.",
+   "en": "I didn't save you. I left you behind as what remained."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Sie hätten es mir früher sagen müssen.",
+   "en": "You should have told me sooner."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ja. Jedes Jahr ein bisschen früher. Und jedes Jahr habe ich es verschoben.",
+   "en": "Yes. A little sooner every year. And every year I put it off."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Sie haben mich getragen. Das zählt.",
+   "en": "You carried me. That counts."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Sagen Sie das nicht so schnell. Sie wissen noch nicht alles, was ich weiß.",
+   "en": "Don't say that so quickly. You don't know everything I know yet."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Wer war ich? Wer waren meine Eltern?",
+   "en": "Who was I? Who were my parents?"
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Instrumentenbauer. Mehr weiß ich nicht. Aber die Werkstatt steht noch. Dort drüben.",
+   "en": "Instrument makers. That's all I know. But the workshop is still standing. Over there."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Es gab ein Experiment. Das Kollegium wollte die Ur-Rune in Leuchten fassen. Es ging schief. Die Stadt ...",
+   "en": "There was an experiment. The Collegium wanted to capture the First Rune in lamps. It went wrong. The town ..."
+  },
+  {
+   "line": 31,
+   "kind": "choice",
+   "de": "Ich habe einen Brief. Von T. V. Er schreibt, Sie haben es geleitet.",
+   "en": "I have a letter. From T. V. He writes that you led it."
+  },
+  {
+   "line": 33,
+   "kind": "line",
+   "de": "Vaal schreibt Ihnen Briefe. Natürlich tut er das.",
+   "en": "Vaal writes you letters. Of course he does."
+  },
+  {
+   "line": 34,
+   "kind": "choice",
+   "de": "Sie lassen Dinge aus. Ich höre es.",
+   "en": "You're leaving things out. I can hear it."
+  },
+  {
+   "line": 35,
+   "kind": "line",
+   "de": "Sie hören zu viel. Das war immer Ihr Problem.",
+   "en": "You hear too much. That was always your problem."
+  },
+  {
+   "line": 36,
+   "kind": "choice",
+   "de": "„Es ging schief“? Eine ganze Stadt?",
+   "en": "\"It went wrong\"? A whole town?"
+  },
+  {
+   "line": 37,
+   "kind": "line",
+   "de": "Was wollen Sie hören? Dass ich schuld bin?",
+   "en": "What do you want to hear? That it's my fault?"
+  },
+  {
+   "line": 39,
+   "kind": "line",
+   "de": "Ich hatte meine Gründe. Ruprecht hat befohlen, und ich ...",
+   "en": "I had my reasons. Ruprecht gave the order, and I ..."
+  },
+  {
+   "line": 40,
+   "kind": "choice",
+   "de": "Hören Sie auf, sich hinter ihm zu verstecken.",
+   "en": "Stop hiding behind him."
+  },
+  {
+   "line": 42,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 43,
+   "kind": "line",
+   "de": "Gut. Gut. Ich habe es geleitet. Ich war neugierig. Ich wollte wissen, ob es geht.",
+   "en": "Fine. Fine. I led it. I was curious. I wanted to know if it could be done."
+  },
+  {
+   "line": 44,
+   "kind": "choice",
+   "de": "Ich gehe, wenn Sie weiterlügen.",
+   "en": "I'm leaving if you keep lying."
+  },
+  {
+   "line": 46,
+   "kind": "line",
+   "de": "Bleiben Sie. Bitte. Ich kann nicht mehr.",
+   "en": "Stay. Please. I can't do this any more."
+  },
+  {
+   "line": 47,
+   "kind": "line",
+   "de": "Ich habe es geleitet. Nicht Ruprecht. Ich.",
+   "en": "I led it. Not Ruprecht. Me."
+  },
+  {
+   "line": 48,
+   "kind": "line",
+   "de": "In einer Werkstatt am Markt hat ein Kind geweint. Ich habe es aufgehoben und bin gelaufen. Bis zu Ambros.",
+   "en": "In a workshop on the market square, a child was crying. I picked it up and ran. All the way to Ambros."
+  },
+  {
+   "line": 49,
+   "kind": "line",
+   "de": "Ich habe Sie nicht gerettet. Ich habe Sie übrig gelassen.",
+   "en": "I didn't save you. I left you behind as what remained."
+  },
+  {
+   "line": 50,
+   "kind": "choice",
+   "de": "Ich weiß nicht, ob ich Ihnen das verzeihen kann.",
+   "en": "I don't know if I can forgive you for this."
+  },
+  {
+   "line": 51,
+   "kind": "line",
+   "de": "Das müssen Sie nicht. Das war nie die Abmachung.",
+   "en": "You don't have to. That was never the deal."
+  },
+  {
+   "line": 53,
+   "kind": "choice",
+   "de": "Danke, dass Sie es endlich gesagt haben.",
+   "en": "Thank you for finally saying it."
+  },
+  {
+   "line": 54,
+   "kind": "line",
+   "de": "Viel zu spät. Aber ja.",
+   "en": "Far too late. But yes."
+  },
+  {
+   "line": 58,
+   "kind": "line",
+   "de": "Gehen Sie in die Werkstatt. Allein. Ich warte hier. Ich habe dort nichts zu suchen.",
+   "en": "Go to the workshop. Alone. I'll wait here. I have no business being in there."
+  }
+ ]
+}

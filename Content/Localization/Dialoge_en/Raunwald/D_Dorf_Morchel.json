@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_Dorf_Morchel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Großmutter Morchel",
+   "en": "Granny Morchel"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Kinderchen! Bücken, Kopf, Hutrand! Und dann setz dich. Du bist zu dünn.",
+   "en": "Little ones! Duck, heads, hat brim! And then sit down. You're too thin."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Was willst du wissen, Kind?",
+   "en": "What do you want to know, child?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was gibt's zu essen?",
+   "en": "What's to eat?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Pilzsuppe, Pilzbrot, Pilzkuchen. Und für Leute, die keine Pilze mögen: Mitleid. Und Pilze.",
+   "en": "Mushroom soup, mushroom bread, mushroom cake. And for people who don't like mushrooms: sympathy. And mushrooms."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Welche Pilze darf man essen?",
+   "en": "Which mushrooms are safe to eat?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Die roten mit Punkten nie. Die blauen nur nachts, die leuchten dann im Bauch, das ist lustig. Die braunen immer. Außer die braunen, die zurückschauen.",
+   "en": "Never the red ones with spots. The blue ones only at night, then they glow in your tummy, that's fun. The brown ones always. Except the brown ones that look back."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Wie geht es den Leuten in Krähenhain?",
+   "en": "How are the people in Crowgrove doing?"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Sie kommen jetzt zum Markt. Sie lachen ein bisschen zu vorsichtig. Das gibt sich. Und der kleine Edwin schnitzt Puppen, die grinsen. Alle. Sogar die Krähen.",
+   "en": "They come to market now. They laugh a little too carefully. That'll pass. And little Edwin carves dolls that grin. All of them. Even the crows."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Was ist mit Krähenhain?",
+   "en": "What's the matter with Crowgrove?"
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Frag nicht. Geh nicht hin. Und wenn doch, sei höflich zu den Krähen. Sie erzählen alles weiter.",
+   "en": "Don't ask. Don't go there. And if you do, be polite to the crows. They tell everyone everything."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Danke, Großmutter Morchel.",
+   "en": "Thank you, Granny Morchel."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Hier, nimm noch einen Pilz mit. Für unterwegs. Für den Notfall. Für das Herz.",
+   "en": "Here, take another mushroom. For the road. For emergencies. For the heart."
+  }
+ ]
+}

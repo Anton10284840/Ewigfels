@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Funkenball: Turmrunde",
-    "en": "Bellball: Tower Round"
+    "en": "Sparkball: Tower Round"
   },
   "summary": {
     "de": "Vier Spiele über das Jahr, Turm gegen Turm. Am Ende hängt dein Schal oder der eines anderen über der Halle.",
@@ -33,7 +33,7 @@
           "marker": "Innenhof_Glockenball",
           "text": {
             "de": "Spiel ein Funkenball-Spiel",
-            "en": "Play a bellball match"
+            "en": "Play a sparkball match"
           }
         }
       ],

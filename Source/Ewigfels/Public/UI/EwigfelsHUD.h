@@ -10,6 +10,8 @@
 struct FEwigfelsHitEvent;
 struct FEwigfelsSpellDef;
 class AEwigfelsCharacter;
+class AEwigfelsMissionDirector;
+class UEwigfelsQuestSubsystem;
 class UFont;
 
 /**
@@ -74,6 +76,15 @@ private:
 	void DrawSubtitles(AEwigfelsCharacter* Player);
 	void DrawHelp(AEwigfelsCharacter* Player);
 
+	// Story (EwigfelsHUDQuest.cpp)
+	void DrawStory(AEwigfelsCharacter* Player);
+	/** Gespräch aus SUDS mit Antworten. false = keins aktiv. */
+	bool DrawStoryDialogue(AEwigfelsCharacter* Player, float Band);
+	void DrawTracker(const UEwigfelsQuestSubsystem& Quests);
+	void DrawWaypoints(AEwigfelsCharacter* Player, const UEwigfelsQuestSubsystem& Quests, const AEwigfelsMissionDirector& Director);
+	void DrawTutorialKeys(AEwigfelsCharacter* Player, uint8 Mask);
+	void DrawMissionBanner(AEwigfelsMissionDirector& Director);
+
 	/** Runde Weisen-Kugel: Farbverlauf, Abklingzeit als Tortenstück, optional Leuchten und Funken. */
 	void SpellOrb(AEwigfelsCharacter* Player, const FEwigfelsSpellDef* Spell, const FVector2D& C, float R, bool bShine);
 
@@ -107,6 +118,9 @@ private:
 	/** Karussell im Zauberbuch gleitet weich zur gewählten Karte. */
 	float BookScroll = 0.f;
 	float BookBlend = 0.f;
+	/** Titel der verfolgten Quest (nur bei Wechsel nachgeschlagen). */
+	FName TrackerQuest;
+	FText TrackerTitle;
 
 public:
 	/** Zeitlupe bei mehreren gleichzeitigen Angriffen (nur Einzelspiel, im Koop würde sie alle bremsen). */

@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M307_Lio_Wueste.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Vor einer Woche hab ich gefroren. Jetzt schmelze ich. Velmark kann sich nicht entscheiden.",
+   "en": "A week ago I was freezing. Now I'm melting. Velmark can't make up its mind."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Darf ich dich was fragen? Was ernstes. Ich kann auch ernst.",
+   "en": "Can I ask you something? Something serious. I can do serious."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Frag.",
+   "en": "Ask."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Hast du Angst vor dem, was da unten ist? Vor der Wahrheit über das, was du bist?",
+   "en": "Are you scared of what's down there? Of the truth about what you are?"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Du und ernst?",
+   "en": "You? Serious?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich hab geübt. Im Schnee. Zwölf Minuten.",
+   "en": "I practised. In the snow. Twelve minutes."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Hast du Angst vor dem, was da unten ist? Vor dem, was du bist?",
+   "en": "Are you scared of what's down there? Of what you are?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ich hab Angst. Nicht vor Monstern. Davor, dass Mara da ist. Und dass sie nicht mehr Mara ist.",
+   "en": "I'm scared. Not of monsters. Of Mara being there. And of her not being Mara any more."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Sie hat dich in den Glastiefen rausgezogen. Sie ist noch da.",
+   "en": "She pulled you out in the Glassdeep. She's still in there."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ja. Das denk ich mir jeden Abend. Damit ich einschlafen kann.",
+   "en": "Yeah. I tell myself that every night. So I can fall asleep."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Egal was passiert, ich bin da.",
+   "en": "Whatever happens, I'm here."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Das weiß ich. Deshalb bin ich mitgekommen. Nicht wegen der Wüste. Die ist furchtbar.",
+   "en": "I know. That's why I came along. Not for the desert. The desert is awful."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Gut. Genug ernst. Mein Gesicht tut weh davon.",
+   "en": "Right. Enough serious. My face hurts from it."
+  }
+ ]
+}

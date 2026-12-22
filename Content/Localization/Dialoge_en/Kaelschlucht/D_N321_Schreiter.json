@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N321_Schreiter.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Funke",
+   "en": "Funke"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "(Ein großer, schlaksiger Laufvogel mit einem Kamm wie ein Sonnenschirm. Er sieht dich. Er rennt. Sehr schnell. Sehr weit.)",
+   "en": "(A big, gangly running bird with a crest like a parasol. He sees you. He runs. Very fast. Very far.)"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "(Dann bleibt er stehen. Dreht sich um. Kommt zurück, langsam. Der Kamm hängt.)",
+   "en": "(Then he stops. Turns around. Comes back, slowly. The crest droops.)"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "(In die Hocke gehen)",
+   "en": "(Crouch down)"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "(Er legt den Kopf schräg. Macht einen Schritt. Noch einen.)",
+   "en": "(He tilts his head. Takes a step. Then another.)"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "(Leise pfeifen)",
+   "en": "(Whistle softly)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "(Er pfeift zurück. Falsch. Dann noch mal. Fast richtig.)",
+   "en": "(He whistles back. Wrong. Then again. Almost right.)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "(Er stupst dich mit dem Schnabel an die Schulter. Dann tritt er zurück und scharrt mit dem Fuß im Sand.)",
+   "en": "(He nudges your shoulder with his beak. Then he steps back and scuffs his foot in the sand.)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "(Er will rennen. Mit dir. Um die Oase. Er schaut dich an, als wäre das die wichtigste Frage der Welt.)",
+   "en": "(He wants to run. With you. Around the oasis. He looks at you as if it were the most important question in the world.)"
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Na los. Wer zuerst am Teich ist.",
+   "en": "Come on, then. First one to the pond."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "(Der Kamm klappt auf, ganz weit. Er hüpft auf der Stelle.)",
+   "en": "(The crest snaps open, wide as it goes. He hops on the spot.)"
+  }
+ ]
+}

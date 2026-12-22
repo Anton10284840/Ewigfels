@@ -1,0 +1,59 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N302_Hella.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Hella Kraus",
+   "en": "Hella Kraus"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Setz dich. Nimm Suppe. Und wundere dich nicht, dass es so leise ist. Das ist nicht normal.",
+   "en": "Sit down. Have some soup. And don't be surprised it's so quiet. That's not normal."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Donnerstag ist Shanty-Abend. Seit hundert Jahren. Und heute? Nichts. Knut kriegt keinen Ton raus.",
+   "en": "Thursday is shanty night. Has been for a hundred years. And tonight? Nothing. Knut can't get a note out."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Wer ist Knut?",
+   "en": "Who's Knut?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Knut Brand. Vorsänger. Wenn Knut singt, stampft der ganze Kai. Wenn Knut nicht singt, trinken alle nur. Das ist schlecht fürs Geschäft und schlecht für die Laune.",
+   "en": "Knut Brand. Lead singer. When Knut sings, the whole quay stamps. When Knut doesn't sing, everyone just drinks. Bad for business and bad for morale."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Vielleicht ist er erkältet.",
+   "en": "Maybe he's caught a cold."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Knut war noch nie erkältet. Er hat mal im Winter vom Pier gebadet, um eine Wette zu gewinnen.",
+   "en": "Knut has never caught a cold. He once jumped off the pier in winter to win a bet."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Er war bei Ebbe am Watt. Unten bei Ebbgrund. Seitdem sitzt er am Kai und starrt aufs Wasser. Und manchmal steht er auf und geht ein paar Schritte. Richtung Meer.",
+   "en": "He was out on the mudflats at low tide. Down by Ebbhollow. Ever since, he sits on the quay staring at the water. And sometimes he gets up and walks a few steps. Towards the sea."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Geh zu ihm. Mit mir redet er nicht. Ich bin zu laut, sagt er.",
+   "en": "Go to him. He won't talk to me. Says I'm too loud."
+  }
+ ]
+}

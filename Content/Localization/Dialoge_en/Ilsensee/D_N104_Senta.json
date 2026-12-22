@@ -1,0 +1,131 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N104_Senta.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Senta Grau",
+   "en": "Senta Grau"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Komm herein. Ich habe Tee gemacht. Zwei Tassen. Ich wusste, dass du kommst. Ich höre jeden Schritt in diesem Dorf.",
+   "en": "Come in. I've made tea. Two cups. I knew you'd come. I hear every footstep in this village."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du warst auf der Insel. Du riechst nach Nebel.",
+   "en": "You've been on the isle. You smell of fog."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Was willst du von mir?",
+   "en": "What do you want from me?"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Warum haben Sie das Dorf verflucht?",
+   "en": "Why did you curse the village?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Verflucht? Ich habe es beschützt. In der Nacht, als mein Mann ertrank, hat dieses Dorf so laut gesungen, dass niemand ihn gehört hat.",
+   "en": "Curse? I protected it. The night my husband drowned, this village sang so loudly that nobody heard him."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Jetzt hört man hier jeden Atemzug. Niemand wird hier je wieder überhört. Das ist kein Fluch. Das ist ein Versprechen.",
+   "en": "Now every breath can be heard here. Nobody will ever go unheard here again. That's no curse. That's a promise."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Die Leute hier leiden.",
+   "en": "The people here are suffering."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Sie leben. Konrad nicht. Leiden ist leise, Kind. Das lernt man.",
+   "en": "They're alive. Konrad isn't. Suffering is quiet, child. You learn that."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Ich habe etwas für Sie. Konrads Ruf. Er war die ganze Zeit auf der Insel.",
+   "en": "I have something for you. Konrad's call. It was out on the isle all this time."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Was?",
+   "en": "What?"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Nein. Das kann nicht ... Er hat nicht gerufen. Ich habe nicht ... ich habe nichts gehört.",
+   "en": "No. That can't ... He didn't call out. I didn't ... I didn't hear anything."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Spiel es. Bitte. Nein. Doch. Spiel es.",
+   "en": "Play it. Please. No. Yes. Play it."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Das ist er. Das ist seine Stimme. Er ruft meinen Namen.",
+   "en": "That's him. That's his voice. He's calling my name."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Vierzig Jahre. Vierzig Jahre war er da draußen und hat gerufen. Und ich war hier und habe alle still gemacht, damit ich ihn nicht höre.",
+   "en": "Forty years. Forty years he was out there calling. And I was here, making everyone quiet so I wouldn't hear him."
+  },
+  {
+   "line": 33,
+   "kind": "choice",
+   "de": "Lassen Sie das Dorf frei. Sonst zwinge ich Sie.",
+   "en": "Release the village. Or I'll make you."
+  },
+  {
+   "line": 35,
+   "kind": "line",
+   "de": "Zwingen. Wie laut du bist.",
+   "en": "Make me. How loud you are."
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "Dann hör mal zu, wie leise ein See sein kann.",
+   "en": "Then listen to how quiet a lake can be."
+  },
+  {
+   "line": 39,
+   "kind": "choice",
+   "de": "Ich komme wieder.",
+   "en": "I'll be back."
+  },
+  {
+   "line": 40,
+   "kind": "line",
+   "de": "Natürlich. Der Tee wird nicht kalt. Hier wird nichts kalt. Hier wird nichts anders.",
+   "en": "Of course. The tea won't go cold. Nothing goes cold here. Nothing changes here."
+  }
+ ]
+}

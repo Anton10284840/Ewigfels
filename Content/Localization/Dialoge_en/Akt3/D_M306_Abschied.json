@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M306_Abschied.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Bruder Stumm",
+   "en": "Brother Mute"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "*Du hast die Rune gehalten. Sie wird dich nicht mehr so oft beißen.*",
+   "en": "*You held the rune. It won't bite you as often now.*"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "*Entzeichen ist kein Werkzeug. Es ist ein Ausatmen. Für dich und für die, die zu viel Nachbild tragen.*",
+   "en": "*Unsign is not a tool. It is an exhale. For you, and for those who carry too much Afterimage.*"
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "(Geste: Danken)",
+   "en": "(Gesture: Give thanks)"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "(Er legt dir die Hand auf den Kopf. Kurz. Wie ein Großvater.)",
+   "en": "(He rests his hand on your head. Briefly. Like a grandfather.)"
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "(Geste: Fragen, wohin der Weg führt)",
+   "en": "(Gesture: Ask where the path leads)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "(Er legt die Kreide weg.)",
+   "en": "(He puts the chalk down.)"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "(Er öffnet den Mund. Die Stimme ist rau, wie eine Tür, die lange nicht benutzt wurde.)",
+   "en": "(He opens his mouth. His voice is rough, like a door that hasn't been used in a long time.)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Kaelschlucht.",
+   "en": "Kael Gorge."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Er hat gesprochen. Hast du das gehört? Er hat gesprochen!",
+   "en": "... He spoke. Did you hear that? He spoke!"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "(Er schreibt noch etwas auf die Tafel, dreht sie um und zeigt sie Lio.)",
+   "en": "(He writes something else on the slate, turns it round and shows it to Lio.)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "*Die Schneemänner bleiben.*",
+   "en": "*The snowmen stay.*"
+  }
+ ]
+}

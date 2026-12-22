@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N301_Pelle_Nest.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Pelle",
+   "en": "Pelle"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ui. Löffel, Knöpfe, ein Monokel ... und das Siegel! Und was ist das? Das leuchtet ja!",
+   "en": "Ooh. Spoons, buttons, a monocle ... and the seal! And what's that? It's glowing!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "So einen Stein hab ich schon mal gesehen. Unten in Ebbgrund, in den Kisten von den Schmugglern. Die tun immer so, als wär da Hering drin.",
+   "en": "I've seen a stone like that before. Down in Ebbhollow, in the smugglers' crates. They always act like there's herring in them."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Den Stein zeig ich Nell.",
+   "en": "I'll show the stone to Nell."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Der Kommissarin? Gut. Aber sag nicht, dass ich in Ebbgrund war. Mama denkt, ich war in der Schule.",
+   "en": "The inspector? Fine. But don't tell her I was in Ebbhollow. Mum thinks I was at school."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Behalt das für dich, Pelle. Das ist gefährlich.",
+   "en": "Keep this to yourself, Pelle. It's dangerous."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich bin neun. Gefährlich ist mein zweiter Vorname.",
+   "en": "I'm nine. Dangerous is my middle name."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Und das Siegel? Ida gibt zehn Silber Finderlohn. Oder ... wir behalten es und verkaufen es an den Schmuggler-Okke. Der zahlt bestimmt hundert.",
+   "en": "And the seal? Ida's paying ten silver as a reward. Or ... we keep it and sell it to Okke the smuggler. He'd pay a hundred, easy."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Wir bringen es Ida zurück.",
+   "en": "We're taking it back to Ida."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Hab ich mir gedacht. Akademie-Leute sind immer so ehrlich. Ist anstrengend.",
+   "en": "Thought so. Academy folk are always so honest. It's exhausting."
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Aber zehn Silber sind auch schön. Fünf für dich, fünf für mich. Nein, sechs für mich. Ich hab's zuerst gesehen.",
+   "en": "But ten silver's nice too. Five for you, five for me. No, six for me. I saw it first."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Das entscheidest du, Pelle.",
+   "en": "That's your call, Pelle."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Echt? ... Dann bring ich es zurück. Okke riecht komisch. Und Ida gibt mir manchmal Kekse.",
+   "en": "Really? ... Then I'll take it back. Okke smells funny. And Ida gives me biscuits sometimes."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N111_Trueffel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Trüffel",
+   "en": "Trüffel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Psst! Du! Du bist doch von der Akademie. Kannst du Tiere zähmen? Mit Zaubern?",
+   "en": "Psst! You! You're from the Academy, aren't you? Can you tame animals? With spells?"
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Ein bisschen. Warum?",
+   "en": "A little. Why?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Weil ich einen Fuchs will. Nicht irgendeinen. Den Nebelfuchs.",
+   "en": "Because I want a fox. Not just any fox. The Mist Fox."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Kommt drauf an, was ich dafür kriege.",
+   "en": "Depends what I get for it."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Einen Knopf. Einen sehr glänzenden. Den zweitglänzendsten, den ich hab.",
+   "en": "A button. A very shiny one. The second-shiniest one I've got."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "(Nicken)",
+   "en": "(Nod)"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich wusste es! Du hast ein Zähm-Gesicht.",
+   "en": "I knew it! You've got a taming face."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Der Nebelfuchs führt Leute im Kreis. Oma sagt, er ist ein Schlingel. Letzte Woche lief der Holzhändler sechsmal um denselben Baum.",
+   "en": "The Mist Fox leads people in circles. Grandma says he's a rascal. Last week the timber trader walked round the same tree six times."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich hab's gezählt. Na gut, Hutzel hat's gezählt. Ich hab gelacht.",
+   "en": "I counted. Well, all right, Hutzel counted. I laughed."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Wenn wir ihm folgen, finden wir seinen Bau. Und wer den Bau findet, darf ihn streicheln. Das ist eine Regel. Hab ich mir ausgedacht.",
+   "en": "If we follow him, we'll find his den. And whoever finds the den gets to pet him. That's a rule. I made it up."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Aber ich darf nicht in die Nebelsenke. Oma. Also gehst du, und ich bin im Herzen dabei. Und hier, hinterm Pilz.",
+   "en": "But I'm not allowed in Mist Hollow. Grandma. So you go, and I'll be there in spirit. And here, behind the mushroom."
+  }
+ ]
+}

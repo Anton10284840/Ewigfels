@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Das Flüstern im Raunwald",
-    "en": "Whispers in the Raunwald"
+    "en": "Whispers in Whisperwood"
   },
   "summary": {
     "de": "Ein Ausflug in den uralten Wald, in dem die Bäume raunen. Was soll schon schiefgehen?",
@@ -27,7 +27,7 @@
       "id": "s1_wald",
       "text": {
         "de": "Kreaturenkunde im Raunwald. Dozentin Lindqvist summt den Bäumen zu.",
-        "en": "Creature Lore in the Raunwald. Lecturer Lindqvist hums to the trees."
+        "en": "Creature Lore in Whisperwood. Lecturer Lindqvist hums to the trees."
       },
       "objectives": [
         {
@@ -105,7 +105,7 @@
       "id": "s3_pilzhausen",
       "text": {
         "de": "Pilzhausen. Etwas frisst sich durch die Vorratskammer.",
-        "en": "Pilzhausen. Something is eating its way through the larder."
+        "en": "Shroomstead. Something is eating its way through the larder."
       },
       "objectives": [
         {
@@ -115,7 +115,7 @@
           "marker": "NPC_Morchel",
           "text": {
             "de": "Sprich mit Großmutter Morchel",
-            "en": "Talk to Grandmother Morchel"
+            "en": "Talk to Granny Morchel"
           }
         },
         {

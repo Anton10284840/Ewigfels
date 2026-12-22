@@ -11,7 +11,7 @@
   ],
   "title": {
     "de": "Im Graumoor",
-    "en": "In the Greymoor"
+    "en": "In Greymoor"
   },
   "summary": {
     "de": "Exkursion Kreaturenkunde, offiziell. In Wahrheit sucht ihr den Moorhändler. Das Moor ist grau, aber nicht tot.",
@@ -27,7 +27,7 @@
       "id": "s1_reise",
       "text": {
         "de": "Reis mit Saphira ins Graumoor.",
-        "en": "Travel into the Greymoor with Saphira."
+        "en": "Travel into Greymoor with Saphira."
       },
       "objectives": [
         {
@@ -60,7 +60,7 @@
       "id": "s2_stelzenheim",
       "text": {
         "de": "Stelzenheim, das Pfahldorf der Hüter.",
-        "en": "Stelzenheim, the Keepers' stilt village."
+        "en": "Stiltstead, the Keepers' stilt village."
       },
       "objectives": [
         {
@@ -70,7 +70,7 @@
           "marker": "Stelzenheim",
           "text": {
             "de": "Erreich Stelzenheim",
-            "en": "Reach Stelzenheim"
+            "en": "Reach Stiltstead"
           }
         },
         {
@@ -104,7 +104,7 @@
       "id": "s3_ader",
       "text": {
         "de": "Ein Aderknoten ist krank. Zeichnet ihn mit Quendel zurück, drei Stimmen, du hältst die Grundrune.",
-        "en": "A vein knot is sick. Sing it back with Quendel, three voices, you hold the root note."
+        "en": "A vein knot is sick. Trace it back with Quendel, three voices, you hold the Prime Rune."
       },
       "objectives": [
         {
@@ -114,7 +114,7 @@
           "marker": "Aderknoten_Moor",
           "text": {
             "de": "Halte die Grundrune (Rhythmus, drei Stimmen)",
-            "en": "Hold the root note (rhythm, three voices)"
+            "en": "Hold the Prime Rune (rhythm, three voices)"
           }
         },
         {

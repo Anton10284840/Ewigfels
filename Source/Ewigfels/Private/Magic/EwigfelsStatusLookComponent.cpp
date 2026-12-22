@@ -5,6 +5,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/GameInstance.h"
@@ -84,6 +85,7 @@ void UEwigfelsStatusLookComponent::Refresh()
 			Looks.RemoveAt(i);
 		}
 	}
+	SetBodyHidden(Wanted.Contains(TEXT("critter")));
 	for (const TPair<FName, FLinearColor>& W : Wanted)
 	{
 		if (!Looks.ContainsByPredicate([&W](const FLook& L) { return L.Look == W.Key; }))
@@ -172,6 +174,44 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 		// Hitzeflimmern um den ganzen Körper
 		Add(TEXT("cylinder"), FVector(0.f, 0.f, Half * 0.2f), FVector(D * 1.1f, D * 1.1f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
 	}
+	else if (Look.Look == TEXT("lantern"))
+	{
+		// Lichtkugel schwebt über der Schulter und leuchtet die Umgebung aus
+		Add(TEXT("sphere"), FVector(-15.f, 55.f, Half + 5.f), FVector(0.16f), FRotator::ZeroRotator, 30.f, 1.f, 0.f);
+		UPointLightComponent* Lamp = NewObject<UPointLightComponent>(Owner);
+		Lamp->SetupAttachment(Look.Pieces.Last().Comp);
+		Lamp->SetIntensityUnits(ELightUnits::Lumens);
+		Lamp->SetIntensity(4500.f);
+		Lamp->SetAttenuationRadius(1500.f);
+		Lamp->SetLightColor(Color);
+		Lamp->SetCastShadows(false);
+		Lamp->RegisterComponent();
+		Keep.Add(Lamp);
+		Look.Lamp = Lamp;
+	}
+	else if (Look.Look == TEXT("shell"))
+	{
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D * 1.25f, D * 1.25f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 1.2f, 0.22f, 0.f);
+		Add(TEXT("cylinder"), FVector(0.f, 0.f, -Half + 4.f), FVector(D * 1.5f, D * 1.5f, 0.012f), FRotator::ZeroRotator, 9.f, 0.6f, 0.f);
+	}
+	else if (Look.Look == TEXT("critter"))
+	{
+		// Rundes Hoppeltier: Bauch, Kopf, zwei lange Ohren, Schwänzchen
+		const float Floor = -Half;
+		Add(TEXT("sphere"), FVector(0.f, 0.f, Floor + 20.f), FVector(0.48f, 0.34f, 0.36f), FRotator::ZeroRotator, 0.8f, 0.95f, 0.f);
+		Add(TEXT("sphere"), FVector(24.f, 0.f, Floor + 40.f), FVector(0.25f), FRotator::ZeroRotator, 0.9f, 0.95f, 0.f);
+		Add(TEXT("sphere"), FVector(-25.f, 0.f, Floor + 24.f), FVector(0.12f), FRotator::ZeroRotator, 1.6f, 1.f, 0.f);
+		for (const float Side : { -1.f, 1.f })
+		{
+			Add(TEXT("cone"), FVector(20.f, Side * 6.f, Floor + 62.f), FVector(0.07f, 0.07f, 0.3f), FRotator(0.f, 0.f, Side * 12.f), 1.1f, 0.95f, 0.f);
+		}
+	}
+	else if (Look.Look == TEXT("veil"))
+	{
+		// Flimmernder Schleier um die ganze Figur
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D, D, Half * 2.2f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
+		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D * 0.9f, D * 0.9f, Half * 2.1f / 100.f), FRotator::ZeroRotator, 0.25f, 0.12f, 0.f);
+	}
 	else if (Look.Look == TEXT("rings"))
 	{
 		for (int32 i = 0; i < 2; ++i)
@@ -193,7 +233,42 @@ void UEwigfelsStatusLookComponent::DestroyLook(FLook& Look)
 			P.Comp->DestroyComponent();
 		}
 	}
+	if (Look.Lamp)
+	{
+		Keep.Remove(Look.Lamp);
+		Look.Lamp->DestroyComponent();
+		Look.Lamp = nullptr;
+	}
 	Look.Pieces.Reset();
+}
+
+void UEwigfelsStatusLookComponent::SetBodyHidden(bool bHidden)
+{
+	if (!bHidden)
+	{
+		for (const TWeakObjectPtr<UPrimitiveComponent>& Part : HiddenBody)
+		{
+			if (Part.IsValid())
+			{
+				Part->SetVisibility(true);
+			}
+		}
+		HiddenBody.Reset();
+		return;
+	}
+	if (HiddenBody.Num() > 0)
+	{
+		return;
+	}
+	TInlineComponentArray<UPrimitiveComponent*> Parts(GetOwner());
+	for (UPrimitiveComponent* Part : Parts)
+	{
+		if (Part->IsA<UMeshComponent>() && Part->IsVisible() && !Keep.Contains(Part))
+		{
+			Part->SetVisibility(false);
+			HiddenBody.Add(Part);
+		}
+	}
 }
 
 void UEwigfelsStatusLookComponent::SetAnimsPaused(bool bPaused)
@@ -224,7 +299,15 @@ void UEwigfelsStatusLookComponent::TickComponent(float DeltaTime, ELevelTick Tic
 			{
 				continue;
 			}
-			if (L.Look == TEXT("notes"))
+			if (L.Look == TEXT("lantern"))
+			{
+				P.Comp->SetRelativeLocation(P.Offset + FVector(FMath::Sin(Age * 0.9f) * 12.f, FMath::Cos(Age * 1.1f) * 8.f, FMath::Sin(Age * 1.7f) * 9.f));
+			}
+			else if (L.Look == TEXT("critter"))
+			{
+				P.Comp->SetRelativeLocation(P.Offset + FVector(0.f, 0.f, 14.f * FMath::Abs(FMath::Sin(Age * 9.f))));
+			}
+			else if (L.Look == TEXT("notes"))
 			{
 				const float A = Age * 3.4f + P.Phase;
 				P.Comp->SetRelativeLocation(P.Offset + FVector(FMath::Cos(A) * 38.f, FMath::Sin(A) * 38.f, FMath::Sin(A * 2.f) * 8.f));

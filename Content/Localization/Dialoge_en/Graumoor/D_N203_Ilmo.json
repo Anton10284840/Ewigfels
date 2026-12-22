@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N203_Ilmo.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Bruder Ilmo",
+   "en": "Brother Ilmo"
+  },
+  {
+   "line": 5,
+   "kind": "line",
+   "de": "Du ... warst unten. In Altwacht. Das ... sieht man.",
+   "en": "You ... were down there. In Oldwatch. It ... shows."
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "An dir klebt ... Grau. Wie Spinnweben. Nur ... innen.",
+   "en": "There's ... grey clinging to you. Like cobwebs. Only ... inside."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Kann man das wegmachen?",
+   "en": "Can it be removed?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Man kann ... alles wegmachen. Fast. Man braucht ... Geduld. Und ein Bad.",
+   "en": "Anything ... can be removed. Almost. It takes ... patience. And a bath."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Ist das gefährlich?",
+   "en": "Is it dangerous?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ja.",
+   "en": "Yes."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "... Nicht heute. Aber ... wenn es mehr wird. Dann ... ja.",
+   "en": "... Not today. But ... if it grows. Then ... yes."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich brauche ... drei Dinge. Eine Moorlilie. Sie blüht ... nur im Nebel. Eine Feder ... vom Stelzreiher. Er gibt sie ... nur freiwillig.",
+   "en": "I need ... three things. A moor lily. It blooms ... only in the mist. A feather ... from a stilt heron. It gives it ... only willingly."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Und ... ein Irrlicht. Im Glas.",
+   "en": "And ... a will-o'-the-wisp. In a jar."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "... Schau dir das Irrlicht ... gut an. Bevor du es ... fängst. Nicht alle Lichter ... sind Lichter.",
+   "en": "... Take a good look ... at the wisp. Before you ... catch it. Not all lights ... are lights."
+  }
+ ]
+}

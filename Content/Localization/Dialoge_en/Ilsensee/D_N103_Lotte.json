@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N103_Lotte.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lotte Krabbe",
+   "en": "Lotte Krabbe"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Setz dich, setz dich! Fischbrötchen? Geht aufs Haus. Alles geht aufs Haus, wenn du dir eine Geschichte anhörst.",
+   "en": "Sit down, sit down! Fish roll? On the house. Everything's on the house if you listen to a story."
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Was für eine Geschichte?",
+   "en": "What kind of story?"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Die beste. Die vom Glockenwels.",
+   "en": "The best one. The one about the Bell Catfish."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Ich hab schon gegessen.",
+   "en": "I've already eaten."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Dann iss noch mal. Und hör zu.",
+   "en": "Then eat again. And listen."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Unten im See wohnt ein Wels, so lang wie drei Boote. Wenn er schwimmt, brummt er. Wie eine Glocke, ganz tief. Bummm.",
+   "en": "Down in the lake lives a catfish as long as three boats. When he swims, he hums. Like a bell, really deep. Boommm."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Wer ihn fängt, hat einen Wunsch frei. Das sagt jeder in Uferlicht. Ich versuch's seit vierzig Jahren.",
+   "en": "Whoever catches him gets a wish. Everyone in Shorelight says so. I've been trying for forty years."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Dreimal hab ich ihn am Haken gehabt. Dreimal ist die Leine gerissen. Einmal mein Kleid.",
+   "en": "Three times I've had him on the hook. Three times the line snapped. Once my dress did."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Was würdest du dir wünschen?",
+   "en": "What would you wish for?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Dass Stillwasser wieder singt. Früher haben wir abends von hier aus ihre Musik gehört. Über den ganzen See.",
+   "en": "For Stillwater to sing again. We used to hear their music from here in the evenings. Right across the lake."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "... Und ein neues Kleid.",
+   "en": "... And a new dress."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Warum hast du ihn nie gefangen?",
+   "en": "Why did you never catch him?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Weil er schlauer ist als ich. Das ist bei Fischen selten. Bei Wirten auch.",
+   "en": "Because he's cleverer than me. That's rare in fish. In innkeepers too."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Was er mag? Glimmwürmer vom Westufer. Morgennebel. Und die Stelle über der Glockeninsel.",
+   "en": "What he likes? Glowworms from the west shore. Morning mist. And the spot above Bell Isle."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Lass dir von Tammo das Angeln zeigen. Und frag Oma Fenna nach dem Wetter. Die riecht Nebel drei Tage vorher.",
+   "en": "Get Tammo to show you how to fish. And ask Granny Fenna about the weather. She can smell fog three days off."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Und wenn's so weit ist, rudere ich. Ich will dabei sein. Vierzig Jahre, Schatz. Vierzig.",
+   "en": "And when the time comes, I'm rowing. I want to be there. Forty years, darling. Forty."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M304_Grell.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Meister Grell",
+   "en": "Master Grell"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nicht schlecht. Die Deckung links ist zu tief. Aber nicht schlecht.",
+   "en": "Not bad. Your left guard's too low. But not bad."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Sie waren in Brandheim. Vornholt hat es mir erzählt.",
+   "en": "You were in Brandheim. Vornholt told me."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Sie wussten davon?",
+   "en": "You knew about it?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ich war da.",
+   "en": "I was there."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Ich will jetzt nicht darüber reden.",
+   "en": "I don't want to talk about it right now."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Dann rede ich. Sie hören nur zu.",
+   "en": "Then I'll talk. You just listen."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich war achtzehn. Kollegiumswache. Mein erster Einsatz. Ich stand an der Sperrzone.",
+   "en": "I was eighteen. Collegium Guard. My first posting. I stood at the cordon."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Der Befehl war: niemanden raus. Ich ließ niemanden raus.",
+   "en": "The order was: nobody gets out. I let nobody out."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Ich hab gehört, wie sie drinnen leiser wurden. Erst laut. Dann leiser. Dann gar nicht mehr.",
+   "en": "I heard them go quieter inside. Loud at first. Then quieter. Then nothing at all."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Das war nicht Ihre Schuld.",
+   "en": "That wasn't your fault."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Doch. Ein bisschen. Genug.",
+   "en": "It was. A little. Enough."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Darum lehren Sie Schutzsiegel.",
+   "en": "That's why you teach Ward Sigils."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Darum lehre ich. Punkt.",
+   "en": "That's why I teach. Full stop."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Den Befehl befolge ich nie wieder. Egal, wer ihn gibt.",
+   "en": "I'll never follow that order again. No matter who gives it."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "So. Pause vorbei. Deckung links höher. Los.",
+   "en": "Right. Break's over. Left guard higher. Go."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Graumoor/D_N201_Fips.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Fips",
+   "en": "Fips"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Du hast es gemerkt. Oder? Dass er nicht hört.",
+   "en": "You noticed. Didn't you? That he can't hear."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Er heißt Brummer. Er ist taub, seit er klein ist. Letztes Jahr hab ich gewonnen, weil Fino nicht aufgepasst hat. Nicht weil Brummer gelaufen ist.",
+   "en": "His name's Brummer. He's been deaf since he was little. Last year I won because Fino wasn't paying attention. Not because Brummer ran."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Frösche spüren den Boden. Klopf ihm den Rhythmus auf den Steg.",
+   "en": "Frogs feel the ground. Tap the rhythm on the jetty for him."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Klopfen? ... Klopf-klopf-hopp. Klopf-klopf-hopp.",
+   "en": "Tap? ... Tap-tap-hop. Tap-tap-hop."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Er bewegt sich! Er hört es mit dem Bauch! Brummer, du hörst mit dem Bauch!",
+   "en": "He's moving! He hears it with his tummy! Brummer, you hear with your tummy!"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Dann tritt nicht an. Das ist ehrlicher.",
+   "en": "Then don't race. That's more honest."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Nicht antreten? Dann gewinnt Fino. Für ein ganzes Jahr. Er wird unerträglich.",
+   "en": "Not race? Then Fino wins. For a whole year. He'll be unbearable."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "... Na gut. Aber du sagst ihm nicht, warum.",
+   "en": "... Fine. But you don't tell him why."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Ich helfe Fino. Tut mir leid.",
+   "en": "I'm helping Fino. Sorry."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Schon gut. Fino hat einen guten Frosch. Ich sag's nur nicht laut.",
+   "en": "It's okay. Fino's got a good frog. I just don't say it out loud."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Danke, dass du nichts gesagt hast. Vor allen. Das war nett.",
+   "en": "Thanks for not saying anything. In front of everyone. That was nice."
+  }
+ ]
+}

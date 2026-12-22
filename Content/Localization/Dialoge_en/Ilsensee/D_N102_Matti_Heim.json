@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N102_Matti_Heim.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Pips",
+   "en": "Pips"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Jule",
+   "en": "Jule"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Matti",
+   "en": "Matti"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Matti! Du Spiegelkopf! Du kannst doch nicht allein ...",
+   "en": "Matti! You mirrorhead! You can't just go off alone ..."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Er sagt nichts. Er hat seit wir hier sind kein einziges Wort gesagt. Ich hab gezählt. Null.",
+   "en": "He won't say anything. He hasn't said a single word since we got here. I counted. Zero."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "(schreibt mit dem Finger in den Sand: ICH HAB NUR EINMAL LAUT GERUFEN)",
+   "en": "(writes in the sand with his finger: I ONLY SHOUTED ONCE)"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Es ist meine Schuld. Ich hab die blöde Mutprobe erfunden.",
+   "en": "It's my fault. I made up the stupid dare."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Es ist niemandes Schuld. Wir holen seine Stimme zurück.",
+   "en": "It's nobody's fault. We'll get his voice back."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Versprochen?",
+   "en": "Promise?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Sag ja. Versprechen zählen bei uns doppelt.",
+   "en": "Say yes. Promises count double with us."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ja, das war dumm. Aber er wollte mutig sein. Und das war er.",
+   "en": "Yes, it was stupid. But he wanted to be brave. And he was."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "(schreibt: WAR ICH?)",
+   "en": "(writes: WAS I?)"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Warst du. Der Mutigste vom ganzen See.",
+   "en": "You were. The bravest on the whole lake."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "(Matti in den Arm nehmen)",
+   "en": "(Hug Matti)"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "(lehnt sich an und atmet lange aus)",
+   "en": "(leans in and lets out a long breath)"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Er weint ohne Ton. Das hab ich noch nie gesehen.",
+   "en": "He's crying without a sound. I've never seen that before."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "In Stillwasser gibt's eine alte Frau. Agnes. Die flüstert immer. Vielleicht weiß die, wie es weggeht.",
+   "en": "There's an old woman in Stillwater. Agnes. She always whispers. Maybe she knows how to make it go away."
+  }
+ ]
+}

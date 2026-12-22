@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M206_Ambros.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Ambros Kettler",
+   "en": "Ambros Kettler"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Nicht da lang! Die Decke! Hier, nimm die Schublade. Die blauen Quarze. Die blauen!",
+   "en": "Not that way! The ceiling! Here, take the drawer. The blue quartzes. The blue ones!"
+  },
+  {
+   "line": 7,
+   "kind": "choice",
+   "de": "Ambros, raus hier! Lassen Sie die Quarze!",
+   "en": "Ambros, get out of here! Leave the quartzes!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Die Quarze ja. Aber nicht ... nicht die Kiste. Die nicht.",
+   "en": "The quartzes, fine. But not ... not the chest. Not that one."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "(Die Schublade nehmen)",
+   "en": "(Take the drawer)"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Gut. Gut so. Und jetzt die Kiste. Hinten unter der Werkbank.",
+   "en": "Good. That's it. And now the chest. At the back, under the workbench."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "(zieht eine alte, verkohlte Instrumentenkiste unter der Werkbank hervor und drückt sie an sich)",
+   "en": "(pulls an old, charred instrument case out from under the workbench and clutches it to his chest)"
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was ist da drin?",
+   "en": "What's in there?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ein Versprechen. Frag nicht. Nicht heute. Heute brennt mein Laden, und ich bin ein alter Mann, der eine Kiste trägt.",
+   "en": "A promise. Don't ask. Not today. Today my shop is burning, and I'm an old man carrying a chest."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ich helfe Ihnen tragen.",
+   "en": "I'll help you carry it."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Nein. Die trag ich. Die trag ich allein. Das hab ich jemandem versprochen.",
+   "en": "No. I carry this one. I carry it alone. I promised someone."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Raus jetzt. Das Waisenhaus. Hanne. Lauf!",
+   "en": "Out, now. The orphanage. Hanne. Run!"
+  }
+ ]
+}

@@ -7,7 +7,7 @@
    "heft": "musik",
    "name": {
     "de": "Akkordeonbalg",
-    "en": "Bellows Charm"
+    "en": "Accordion Bellows"
    },
    "grundton": "Wachs",
    "wirkart": "spielen",
@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Dein Akkordeon spielt die Begleitung selbst, während du die Melodie spielst."
+    "de": "Dein Akkordeon spielt die Begleitung selbst, während du die Melodie spielst.", "en": "Your accordion plays the accompaniment by itself while you play the melody."
    },
    "learn": {
     "how": "meister",
@@ -36,7 +36,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Leute bleiben stehen, hören zu und werfen Münzen."
+    "de": "Leute bleiben stehen, hören zu und werfen Münzen.", "en": "People stop, listen and toss you coins."
    },
    "learn": {
     "how": "meister",
@@ -49,7 +49,7 @@
    "heft": "musik",
    "name": {
     "de": "Tanzbodenzauber",
-    "en": "Dance Floor"
+    "en": "Dance Floor Charm"
    },
    "grundton": "Strom",
    "wirkart": "spielen",
@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Alle auf dem Platz fangen an zu tanzen."
+    "de": "Alle auf dem Platz fangen an zu tanzen.", "en": "Everyone on the square starts dancing."
    },
    "learn": {
     "how": "meister",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Ein NPC summt den ganzen Tag dein Lied (manche werden davon fröhlich)."
+    "de": "Ein NPC summt den ganzen Tag dein Lied (manche werden davon fröhlich).", "en": "An NPC hums your tune all day (it cheers some of them up)."
    },
    "learn": {
     "how": "meister",
@@ -91,7 +91,7 @@
    "heft": "musik",
    "name": {
     "de": "Runenregen",
-    "en": "Note Rain"
+    "en": "Rune Rain"
    },
    "grundton": "Hall",
    "wirkart": "pusten",
@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Leuchtende Noten regnen über dir, wenn du spielst."
+    "de": "Leuchtende Runen regnen über dir, wenn du spielst.", "en": "Glowing runes rain down above you while you play."
    },
    "learn": {
     "how": "meister",
@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 5,
    "description": {
-    "de": "Die Mundharmonika spielt, und der Wind spielt mit."
+    "de": "Die Mundharmonika spielt, und der Wind spielt mit.", "en": "The harmonica plays, and the wind joins in."
    },
    "learn": {
     "how": "mitschueler",
@@ -141,7 +141,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Dein Gesang wiederholt sich als Echo im Kanon."
+    "de": "Dein Gesang wiederholt sich als Echo im Kanon.", "en": "Your singing repeats as an echo in a round."
    },
    "learn": {
     "how": "mitschueler",
@@ -162,7 +162,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Klatschen, und ein ganzer Raum klatscht im Takt mit."
+    "de": "Klatschen, und ein ganzer Raum klatscht im Takt mit.", "en": "Clap, and a whole room claps along in time."
    },
    "learn": {
     "how": "meister",
@@ -183,7 +183,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Jeder Gegenstand wird zur Glocke, die du antippen kannst (eigene Melodien)."
+    "de": "Jeder Gegenstand wird zur Glocke, die du antippen kannst (eigene Melodien).", "en": "Any object becomes a bell you can tap (make your own melodies)."
    },
    "learn": {
     "how": "meister",
@@ -196,7 +196,7 @@
    "heft": "musik",
    "name": {
     "de": "Schiffsglocke",
-    "en": "Ship Bell"
+    "en": "Ship's Bell"
    },
    "grundton": "Hall",
    "wirkart": "tippen",
@@ -204,7 +204,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Läutet eine Schiffsglocke, die bis zum Horizont klingt."
+    "de": "Läutet eine Schiffsglocke, die bis zum Horizont klingt.", "en": "Rings a ship's bell that can be heard all the way to the horizon."
    },
    "learn": {
     "how": "meister",
@@ -225,7 +225,7 @@
    "unlock": 3,
    "cost": 5,
    "description": {
-    "de": "Möwen kreischen im Takt deines Shantys."
+    "de": "Möwen kreischen im Takt deines Shantys.", "en": "Gulls screech in time with your shanty."
    },
    "learn": {
     "how": "meister",
@@ -246,7 +246,7 @@
    "unlock": 3,
    "cost": 3,
    "description": {
-    "de": "Ein Flötenton, der im Canyon zehnfach widerhallt."
+    "de": "Ein Flötenton, der im Canyon zehnfach widerhallt.", "en": "A flute note that echoes tenfold through the canyon."
    },
    "learn": {
     "how": "meister",
@@ -259,7 +259,7 @@
    "heft": "musik",
    "name": {
     "de": "Leierkasten",
-    "en": "Hurdy-Gurdy"
+    "en": "Barrel Organ"
    },
    "grundton": "Strom",
    "wirkart": "kreisen",
@@ -267,7 +267,7 @@
    "unlock": 4,
    "cost": 4,
    "description": {
-    "de": "Eine kleine Spieluhr aus Licht dreht sich und spielt dein Lied."
+    "de": "Eine kleine Spieluhr aus Licht dreht sich und spielt dein Lied.", "en": "A small music box made of light turns and plays your song."
    },
    "learn": {
     "how": "meister",
@@ -280,7 +280,7 @@
    "heft": "musik",
    "name": {
     "de": "Schlummerlicht der Kael",
-    "en": "Kael Lullaby"
+    "en": "Kael Slumberlight"
    },
    "grundton": "Hall",
    "wirkart": "singen",
@@ -288,7 +288,7 @@
    "unlock": 2,
    "cost": 3,
    "description": {
-    "de": "Ein altes Lied, das Echos aus dem Nachbild beruhigt."
+    "de": "Ein altes Licht, das Echos aus dem Nachbild beruhigt.", "en": "An old light that soothes echoes from the Afterimage."
    },
    "learn": {
     "how": "kael",
@@ -309,7 +309,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Alle Glocken eines Dorfes läuten einmal, wenn du ankommst."
+    "de": "Alle Glocken eines Dorfes läuten einmal, wenn du ankommst.", "en": "All the bells in a village ring once when you arrive."
    },
    "learn": {
     "how": "meister",

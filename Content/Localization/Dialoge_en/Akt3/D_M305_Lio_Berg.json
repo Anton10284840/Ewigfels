@@ -1,0 +1,101 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M305_Lio_Berg.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du hast mich ... du hast mich da rausgezogen. Ich war ganz unten. Es war so still.",
+   "en": "You ... you pulled me out of there. I was right at the bottom. It was so quiet."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "So still wie in Brandheim.",
+   "en": "As quiet as Brandheim."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Du lebst. Das reicht.",
+   "en": "You're alive. That's enough."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ja. Ja. Danke. Ich schulde dir was. Ich schulde dir eigentlich schon ziemlich viel.",
+   "en": "Yeah. Yeah. Thanks. I owe you one. Actually I already owe you quite a lot."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was hast du da oben gemacht?",
+   "en": "What were you doing up there?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ich hab gerufen. Ein Echo ausprobiert. Dumm. Ich weiß.",
+   "en": "I was shouting. Trying out an echo. Stupid. I know."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Du hast die ganze Lawine einfach ... weggeweht. Weggeweht! Wie ein Blatt!",
+   "en": "You just ... blew the whole avalanche away. Blew it away! Like a leaf!"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Und ich hab sie losgetreten. Mit einem Juchzer. Großartig, Lio. Wirklich großartig.",
+   "en": "And I set it off. With a whoop. Brilliant, Lio. Truly brilliant."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Weißt du, was ich gedacht hab, als der Schnee kam? Nicht an Mama. Nicht an dich. An Mara.",
+   "en": "You know what I thought about when the snow came? Not Mum. Not you. Mara."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Dass ich sie nie mehr finde, wenn ich jetzt hier liegen bleibe.",
+   "en": "That I'd never find her if I ended up lying here for good."
+  },
+  {
+   "line": 23,
+   "kind": "choice",
+   "de": "Wir finden sie. Zusammen.",
+   "en": "We'll find her. Together."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Zusammen. Okay. Dann pass ich ab jetzt besser auf. Kein Juchzen mehr. Höchstens leise.",
+   "en": "Together. Okay. Then I'll be more careful from now on. No more whooping. Quiet ones at most."
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "Dann hör auf, Dummheiten zu machen.",
+   "en": "Then stop doing stupid things."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Du klingst wie Grell. Aber du hast recht. Ich trainier ab jetzt jeden Abend. Ernsthaft.",
+   "en": "You sound like Grell. But you're right. I'll train every evening from now on. Seriously."
+  },
+  {
+   "line": 29,
+   "kind": "line",
+   "de": "Hörst du das? Da hinten. Das klingt wie ein Vogel. Ein sehr großer, sehr wütender Vogel.",
+   "en": "Hear that? Back there. Sounds like a bird. A very big, very angry bird."
+  }
+ ]
+}

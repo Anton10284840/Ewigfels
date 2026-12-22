@@ -1,0 +1,89 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N114_Edwin.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Edwin",
+   "en": "Edwin"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Nicht so laut. Die Krähen hören alles. Und was die Krähen hören, hört er.",
+   "en": "Not so loud. The crows hear everything. And what the crows hear, he hears."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Bist du echt? Fass mal meine Hand an. ... Warm. Du bist echt. Die Puppen sind kalt.",
+   "en": "Are you real? Touch my hand. ... Warm. You're real. The dolls are cold."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wer bist du? Was ist hier passiert?",
+   "en": "Who are you? What happened here?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Edwin. Wir sind im Frühjahr hergezogen. Dann kam der Mann mit der Flöte. Er hat gespielt, und alle sind in die Bäume gegangen. Einfach so. Mama auch.",
+   "en": "Edwin. We moved here in spring. Then the man with the flute came. He played, and everyone walked into the trees. Just like that. Mum too."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Du bist ganz allein hier?",
+   "en": "You're all alone here?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Seit drei Monaten. Ich esse Zwieback aus der Sakristei. Und ich rede mit den Krähen. Die antworten nicht. Er hat's ihnen verboten.",
+   "en": "For three months. I eat rusks from the sacristy. And I talk to the crows. They don't answer. He's forbidden them."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "(Ihm deinen Proviant geben)",
+   "en": "(Give him your provisions)"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Ist das ... Brot? Echtes Brot? Mit Kruste?",
+   "en": "Is that ... bread? Real bread? With crust?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Danke. Danke.",
+   "en": "Thank you. Thank you."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Er heißt Mauritz. Er ist höflich. Er sagt bitte, wenn er jemanden in einen Baum hängt.",
+   "en": "His name's Mauritz. He's polite. He says please when he hangs someone in a tree."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Warum mich nicht? Ich weiß es nicht. Er hat gesagt: Du hast nie gelacht. Aber ich lach doch oft. Nur nicht über ihn. Ich kenn ihn ja gar nicht.",
+   "en": "Why not me? I don't know. He said: You never laughed. But I laugh a lot. Just not at him. I don't even know him."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Und er macht neue. Puppen. Die sehen aus wie Leute, die noch gar nicht hier waren.",
+   "en": "And he's making new ones. Dolls. They look like people who haven't even been here yet."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Das da oben ist für dich. Er macht schon eine für dich.",
+   "en": "That one up there is for you. He's already making one for you."
+  }
+ ]
+}

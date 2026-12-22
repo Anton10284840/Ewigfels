@@ -1,0 +1,125 @@
+{
+ "_quelle": "Content/Data/Dialogues/Raunwald/D_N114_Mauritz.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mauritz Knochenfeld",
+   "en": "Mauritz Knochenfeld"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Guten Abend. Bitte bleib dort stehen. Auf dem Stein, nicht im Moos. Moos verzeiht nichts.",
+   "en": "Good evening. Please stay right there. On the stone, not the moss. Moss forgives nothing."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Du bist aus der Akademie. Ich erkenne die Uniform. Ein Ort, an dem man Kinder lehrt, gut zu sein. Hoffentlich.",
+   "en": "You're from the Academy. I recognise the uniform. A place where children are taught to be good. Hopefully."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Du hast eine Frage. Stell sie vollständig, bitte.",
+   "en": "You have a question. Ask it in full, please."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Warum hängen die Leute in den Bäumen?",
+   "en": "Why are the people hanging in the trees?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Weil sie gelacht haben. Wer lacht, ist nicht artig. Wer nicht artig ist, kommt in den Baum. So hat man es mir beigebracht.",
+   "en": "Because they laughed. Whoever laughs is not well-behaved. Whoever is not well-behaved goes in the tree. That is how I was taught."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Hier. In diesem Dorf. Ich war sieben.",
+   "en": "Here. In this village. I was seven."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Was wollen Sie mit der Puppe in meiner Größe?",
+   "en": "What do you want with the doll my size?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Nichts, solange du artig bist. Sie ist eine Vorsichtsmaßnahme. Wie ein Regenschirm. Ich hoffe sehr, dass sie trocken bleibt.",
+   "en": "Nothing, as long as you behave. It's a precaution. Like an umbrella. I very much hope it stays dry."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Ich habe etwas, das Ihnen gehört.",
+   "en": "I have something that belongs to you."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Das ... nein. Die hing im Baum über der Kirche. Ganz oben. Ich bin nie hinaufgestiegen. Ich konnte nicht.",
+   "en": "That ... no. It hung in the tree above the church. At the very top. I never climbed up. I couldn't."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Der Flügel war abgebrochen. Jemand hat ihn neu geschnitzt. Aus Eibe.",
+   "en": "The wing was broken off. Someone carved a new one. From yew."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Darf ich? ... Danke.",
+   "en": "May I? ... Thank you."
+  },
+  {
+   "line": 24,
+   "kind": "line",
+   "de": "Sie singt noch. Hörst du? Falsch. Ich konnte nie singen. Deshalb haben sie gelacht.",
+   "en": "It still sings. Do you hear? Off-key. I could never sing. That's why they laughed."
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Sing du es. Richtig. Bitte. Ich möchte einmal hören, wie es klingen sollte.",
+   "en": "You sing it. Properly. Please. I'd like to hear, just once, how it's meant to sound."
+  },
+  {
+   "line": 28,
+   "kind": "choice",
+   "de": "Lassen Sie sie frei. Jetzt.",
+   "en": "Let them go. Now."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Jetzt, bitte. Man sagt bitte.",
+   "en": "Now, please. One says please."
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Gut. Dann lernen wir heute beide etwas.",
+   "en": "Good. Then we'll both learn something today."
+  },
+  {
+   "line": 33,
+   "kind": "choice",
+   "de": "Ich komme später wieder.",
+   "en": "I'll come back later."
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Natürlich. Die Bäume laufen nicht weg. Das ist ihr Vorteil gegenüber Menschen.",
+   "en": "Of course. The trees aren't going anywhere. That's their advantage over people."
+  }
+ ]
+}

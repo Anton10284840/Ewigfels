@@ -1,0 +1,65 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N305_Nell.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Nell Tiedemann",
+   "en": "Nell Tiedemann"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Drei Boote in zwei Tagen. Kein Toter, aber zwei Netzmacher im Wasser und ein sehr wütender Fischhändler.",
+   "en": "Three boats in two days. No dead, but two netmakers in the water and one very angry fishmonger."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Die Salzmutter lebt seit hundert Jahren in diesem Becken. Sie hat noch nie ein Boot angerührt. Sie hat welche gerettet.",
+   "en": "The Salt Mother has lived in this basin for a hundred years. She's never touched a boat. She's saved a few."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was hat sie so wütend gemacht?",
+   "en": "What made her so angry?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ich hab gefragt, wer zuletzt am Wrack war. Ich hab ein paar sehr unschuldige Gesichter gesehen. Und Ihr Gesicht.",
+   "en": "I asked who was last at the wreck. I saw a few very innocent faces. And yours."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Ich kümmere mich darum.",
+   "en": "I'll take care of it."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Das hoffe ich. Ich hab nämlich keine Ahnung, wie man eine Krake verhaftet.",
+   "en": "I hope so. Because I've no idea how you arrest a kraken."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Okke hat mir erzählt, was in Ebbgrund passiert ist. Moor hat gesagt, die Glocke soll zurück zur Alten. Er hat gesagt, sie hat lange genug drauf aufgepasst.",
+   "en": "Okke told me what happened in Ebbhollow. Moor said the bell should go back to the Old Girl. He said she's looked after it long enough."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Klingt verrückt. Aber ich hab schon Verrückteres gesehen. Gestern zum Beispiel.",
+   "en": "Sounds mad. But I've seen madder. Yesterday, for instance."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Wenn's nicht anders geht, dann eben anders. Die Kräne am Kai stehen bereit. Ich hab sie schmieren lassen.",
+   "en": "If there's no other way, then there's another way. The cranes on the quay are ready. I had them greased."
+  }
+ ]
+}

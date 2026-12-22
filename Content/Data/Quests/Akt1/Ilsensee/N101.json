@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Kapitänin Wenke Haff baut die Laternenboote für das Ilsenlicht und braucht Hilfe. Eines der Boote hat andere Pläne.",
-    "en": "Captain Wenke Haff is building the lantern boats for the Ilsenlicht and needs a hand. One of the boats has other plans."
+    "en": "Captain Wenke Haff is building the lantern boats for the Ilsenlight and needs a hand. One of the boats has other plans."
   },
   "dialogues": [
     "D_N101_Wenke",
@@ -26,7 +26,7 @@
       "id": "s1_werft",
       "text": {
         "de": "Hilf Wenke in der Laternenwerft. Ein Laternenboot schwimmt nur, wenn sein Licht in der richtigen Farbe brennt.",
-        "en": "Help Wenke at the lantern wharf. A lantern boat only floats if its light burns in the right tone."
+        "en": "Help Wenke at the lantern wharf. A lantern boat only floats if its light burns in the right colour."
       },
       "objectives": [
         {
@@ -94,7 +94,7 @@
       "id": "s3_insel",
       "text": {
         "de": "Das Boot bleibt an der Glockeninsel stehen. Der Glockenstuhl ist leer. Es wartet.",
-        "en": "The boat stops at Bell Island. The bell frame is empty. It waits."
+        "en": "The boat stops at Bell Isle. The bell frame is empty. It waits."
       },
       "objectives": [
         {

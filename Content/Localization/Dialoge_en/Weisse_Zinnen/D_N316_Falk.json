@@ -1,0 +1,53 @@
+{
+ "_quelle": "Content/Data/Dialogues/Weisse_Zinnen/D_N316_Falk.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Falk Gratner",
+   "en": "Falk Gratner"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Eine Sturmschwinge! Na sowas. Hübscher Vogel. Ein bisschen dick um die Hüften.",
+   "en": "A Stormwing! Well, well. Pretty bird. A bit thick around the hips."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich bin Falk Gratner. Siebenundvierzig Rennen, siebenundvierzig Siege. Das ist Pfeil, mein Zinnadler. Er ist noch nie langsamer geflogen als der Wind.",
+   "en": "I'm Falk Gratner. Forty-seven races, forty-seven wins. This is Arrow, my spire eagle. He has never flown slower than the wind."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Dann wird es Zeit für Nummer achtundvierzig.",
+   "en": "Then it's time for number forty-eight."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Oh, Mut! Das mag ich. Dauert meistens bis zur zweiten Zinne.",
+   "en": "Oh, courage! I like that. Usually lasts until the second spire."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Ist das ein Angebot?",
+   "en": "Is that an offer?"
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Das ist eine Herausforderung. Angebote mach ich auf dem Markt.",
+   "en": "That's a challenge. Offers I make at the market."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Drei Zinnen, einmal durchs Adlerloch, zurück zur Wiese. Wer zuerst landet, gewinnt. Wer abstürzt, verliert. Und muss den Arzt bezahlen.",
+   "en": "Three spires, once through the Eagle's Eye, back to the meadow. First to land wins. Whoever crashes loses. And pays the doctor."
+  }
+ ]
+}

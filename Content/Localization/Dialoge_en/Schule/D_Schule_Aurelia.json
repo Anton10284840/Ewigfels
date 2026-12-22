@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Aurelia.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Aurelia von Stauffen",
+   "en": "Aurelia von Stauffen"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Ach, du. Setz dich, wenn du willst. Aber red nicht beim Lesen.",
+   "en": "Oh, you. Sit down if you like. But don't talk while I'm reading."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Was?",
+   "en": "What?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Noch etwas?",
+   "en": "Anything else?"
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Warum bist du immer so ...?",
+   "en": "Why are you always so ...?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "So was? Pünktlich? Vorbereitet? Besser?",
+   "en": "So what? Punctual? Prepared? Better?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Wenn dein Vater der Kanzler ist, hat jeder eine Meinung über dich, bevor du ein Wort sagst. Ich sorge dafür, dass die Meinung stimmt.",
+   "en": "When your father is the Chancellor, everyone has an opinion of you before you say a word. I make sure the opinion is right."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Wie war dein Sommer?",
+   "en": "How was your summer?"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Drei Empfänge, zwei Bälle, ein Gutachten über Bannleuchten. Und ich hab einmal heimlich im Brunnen gebadet. Das war der beste Tag.",
+   "en": "Three receptions, two balls, one report on ban lanterns. And once I secretly bathed in the fountain. That was the best day."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Wenn du das weitererzählst, behaupte ich, du lügst. Und mir glaubt man.",
+   "en": "If you tell anyone, I'll say you're lying. And they'll believe me."
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Lehrreich.",
+   "en": "Instructive."
+  },
+  {
+   "line": 26,
+   "kind": "choice",
+   "de": "Bring mir was über Duelle bei.",
+   "en": "Teach me something about duels."
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Du hast fair gekämpft. Also gut. Eine Regel: Schau nicht auf die Hand, schau auf die Schulter. Die Schulter lügt nie.",
+   "en": "You fought fair. All right then. One rule: don't watch the hand, watch the shoulder. The shoulder never lies."
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Warum sollte ich meinem Gegner etwas beibringen?",
+   "en": "Why would I teach my opponent anything?"
+  },
+  {
+   "line": 33,
+   "kind": "choice",
+   "de": "Schon gut, ich lass dich lesen.",
+   "en": "Never mind, I'll let you read."
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Danke.",
+   "en": "Thank you."
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "... Das war ernst gemeint. Danke.",
+   "en": "... I meant that. Thank you."
+  }
+ ]
+}

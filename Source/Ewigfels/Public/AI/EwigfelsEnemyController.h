@@ -46,11 +46,16 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
 	AActor* GetTarget() const { return Target.Get(); }
 
+	/** Wo der Gegner vor etwa 5 s stand (Rückschein). */
+	FVector GetPastLocation() const;
+
 private:
 	void SetState(EEwigfelsEnemyState NewState);
 	void UpdateTarget();
 	void TickMelee(float DeltaSeconds, AEwigfelsEnemy* Self, AActor* Goal);
 	void TickRanged(float DeltaSeconds, AEwigfelsEnemy* Self, AActor* Goal);
+	/** Boss-Angriffe ab dem dritten Zauber: sobald nachgeladen, in Reichweite und in Sicht. */
+	bool TrySpecial(AEwigfelsEnemy* Self, AActor* Goal, float Dist);
 	bool TryCast(FName SpellId, AActor* Goal);
 	bool HasLineOfSight(const AActor* Goal) const;
 	void SteerTowards(const FVector& Destination, float Scale = 1.f);
@@ -72,6 +77,9 @@ private:
 	float DirectUntil = 0.f;
 	float StrafeSign = 1.f;
 	float NextStrafeFlip = 0.f;
+	/** Plätze der letzten 5 s, ältester zuerst. */
+	TArray<FVector> Past;
+	float NextPast = 0.f;
 	FVector Home = FVector::ZeroVector;
 	FVector LastMoveGoal = FVector(FLT_MAX);
 };

@@ -1,0 +1,119 @@
+{
+ "_quelle": "Content/Data/Dialogues/Tiedmar/D_N303_Moor.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Kapitän Jorgen Moor",
+   "en": "Captain Jorgen Moor"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Mach die Tür zu. Es zieht. Es zieht immer.",
+   "en": "Shut the door. There's a draught. There's always a draught."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Du bist die Akademie. Svea hat es mir gesagt. Laut. Sie sagt alles laut.",
+   "en": "You're the Academy. Svea told me. Loudly. She says everything loudly."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Setz dich nicht. Die Stühle sind nass.",
+   "en": "Don't sit down. The chairs are wet."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Sie müssen aufhören zu singen.",
+   "en": "You have to stop singing."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Glaubst du, ich weiß das nicht? Jede Ebbe sehe ich sie gehen. Meine Nachbarn. Meine Tochter würde gehen, wenn sie nicht klüger wäre als ich.",
+   "en": "You think I don't know that? Every low tide I watch them go. My neighbours. My daughter would go too if she weren't smarter than me."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Was singen Sie da?",
+   "en": "What is it you're singing?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Das Heimkehrlied. Für meine Männer. Neunzehn Mann. Neunzehn Glocken. Ich läute sie, damit sie nach Hause finden. Sie finden nicht.",
+   "en": "The Homecoming Song. For my men. Nineteen men. Nineteen bells. I ring them so they find their way home. They don't."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Meine eigene Glocke fehlt. Die Schiffsglocke. Ohne sie ist das Lied falsch. Es ruft die Falschen.",
+   "en": "My own bell is missing. The ship's bell. Without it the song is wrong. It calls the wrong ones."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "(Ihm die Glocke der Heringskönigin geben)",
+   "en": "(Give him the Herring Queen's bell)"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Das ist ... Die Delle. Da hat Hauke mit dem Anker draufgehauen, im ersten Jahr. Das ist sie.",
+   "en": "That's ... The dent. Hauke whacked it with the anchor, first year out. It's her."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Dreißig Jahre. Dreißig Jahre hab ich in den Schlick gesungen, und sie lag im Hafen.",
+   "en": "Thirty years. Thirty years I've been singing into the mud, and she was lying in the harbour."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Einmal noch. Ein einziges Mal. Dann ist Ruhe.",
+   "en": "One more time. Just once. Then there'll be peace."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Dann eben so. Die Flut kommt. Meine Männer kommen mit.",
+   "en": "Have it your way. The tide is coming. My men are coming with it."
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "(Kämpfen)",
+   "en": "(Fight)"
+  },
+  {
+   "line": 31,
+   "kind": "line",
+   "de": "Du willst mich zum Schweigen bringen? Das hat das Kollegium auch versucht. Die Flut kommt. Meine Männer kommen mit.",
+   "en": "You want to silence me? The Collegium tried that too. The tide is coming. My men are coming with it."
+  },
+  {
+   "line": 33,
+   "kind": "choice",
+   "de": "Ich hole Ihre Glocke.",
+   "en": "I'll fetch your bell."
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Aus dem Hafen? Aus dem Nest der Alten? Dann geh. Ich sing so lange. Ich kann nicht anders.",
+   "en": "From the harbour? From the Old Girl's nest? Then go. I'll keep singing till then. I can't do otherwise."
+  }
+ ]
+}

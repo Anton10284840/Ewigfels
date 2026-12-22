@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Großmutter Prisma ist blind, seit sie vierzig ist. Sie will ein letztes Mal das Licht des Kristallsees sehen. Auf ihre Art.",
-    "en": "Grandmother Prisma has been blind since she was forty. She wants to see the light of the crystal lake one last time. In her own way."
+    "en": "Grandmother Prisma has been blind since she was forty. She wants to see the light of Crystal Lake one last time. In her own way."
   },
   "dialogues": [
     "D_N212_Prisma",
@@ -50,7 +50,7 @@
       "id": "s2_weg",
       "text": {
         "de": "Führ sie über den Leitersteig zum Kristallsee. Sie geht langsam und redet viel.",
-        "en": "Lead her down the ladder path to the crystal lake. She walks slowly and talks a lot."
+        "en": "Lead her down the Ladder Path to Crystal Lake. She walks slowly and talks a lot."
       },
       "objectives": [
         {
@@ -93,7 +93,7 @@
           "target": "Kristallwal_Locken",
           "text": {
             "de": "Lock den Wal mit einer tiefen Lockruf-Melodie",
-            "en": "Lure the whale with a deep Lure Call melody"
+            "en": "Lure the whale with a deep Beckon melody"
           }
         },
         {

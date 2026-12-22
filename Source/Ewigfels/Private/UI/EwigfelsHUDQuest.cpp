@@ -1,0 +1,287 @@
+// Copyright Ewigfels. Alle Rechte vorbehalten.
+//
+// Story-Anzeige des HUD: verfolgte Mission mit Zielen (oben rechts), Wegpunkt, Übungs-Tasten, Einblendung bei
+// Beginn/Abschluss mit Belohnung und das Gespräch mit Antwort-Auswahl.
+
+#include "UI/EwigfelsHUD.h"
+#include "Character/EwigfelsCharacter.h"
+#include "Dialogue/EwigfelsDialogueRunnerComponent.h"
+#include "Quest/EwigfelsQuestSubsystem.h"
+#include "World/EwigfelsMissionData.h"
+#include "World/EwigfelsMissionDirector.h"
+#include "Engine/Canvas.h"
+#include "Engine/Engine.h"
+#include "Engine/Font.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+
+#define LOCTEXT_NAMESPACE "EwigfelsHUDQuest"
+
+namespace
+{
+	const FLinearColor QuestGold(1.f, 0.8f, 0.42f);
+	const FLinearColor QuestNight(0.07f, 0.035f, 0.16f, 0.82f);
+	const FLinearColor QuestSoft(0.94f, 0.94f, 1.f);
+	const FLinearColor QuestAqua(0.3f, 0.85f, 1.f);
+	const FLinearColor QuestDone(0.55f, 1.f, 0.65f);
+
+	FLinearColor QuestAlpha(const FLinearColor& C, float A) { return FLinearColor(C.R, C.G, C.B, C.A * A); }
+}
+
+bool AEwigfelsHUD::DrawStoryDialogue(AEwigfelsCharacter* Player, float Band)
+{
+	const UEwigfelsDialogueRunnerComponent* Runner = Player->GetDialogueRunner();
+	if (!Runner || !Runner->IsActive())
+	{
+		return false;
+	}
+	UFont* Font = GEngine->GetMediumFont();
+	const FEwigfelsDialogueView& View = Runner->GetView();
+	const bool bPad = Player->IsUsingGamepad();
+	const float CX = Canvas->ClipX * 0.5f;
+	const float MaxW = FMath::Min(Canvas->ClipX * 0.62f, S(1100.f));
+	const float LineH = S(32.f);
+	const float ChoiceH = S(42.f);
+
+	const TArray<FString> Lines = Wrap(View.Text.ToString(), Font, 1.15f, MaxW, 5);
+	const int32 ChoiceCount = View.Choices.Num();
+	float Y = Canvas->ClipY - Band - S(28.f) - ChoiceCount * ChoiceH - (ChoiceCount > 0 ? S(14.f) : 0.f) - Lines.Num() * LineH - S(34.f);
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.35f), CX - MaxW * 0.5f - S(40.f), Y - S(14.f), MaxW + S(80.f), Canvas->ClipY - Band - Y + S(14.f));
+
+	Text(View.Speaker.ToString(), CX, Y, View.bPlayerSpeaks ? QuestAqua : QuestGold, Font, 1.1f, true);
+	Y += S(34.f);
+	for (const FString& Line : Lines)
+	{
+		Text(Line, CX, Y, FLinearColor::White, Font, 1.15f, true);
+		Y += LineH;
+	}
+	Y += S(14.f);
+	for (int32 i = 0; i < ChoiceCount; ++i)
+	{
+		const bool bSelected = i == View.Selected;
+		const float H = ChoiceH - S(6.f);
+		const float X = CX - MaxW * 0.5f;
+		RoundRect(X, Y, MaxW, H, H * 0.5f, bSelected ? FLinearColor(0.3f, 0.16f, 0.52f, 0.95f) : QuestNight);
+		const FVector2D Dot(X + H * 0.5f, Y + H * 0.5f);
+		Disc(Dot, S(13.f), bSelected ? QuestGold : QuestAlpha(QuestSoft, 0.25f));
+		TextC(FString::FromInt(i + 1), Dot.X, Dot.Y, bSelected ? FLinearColor(0.1f, 0.05f, 0.2f) : QuestSoft, GEngine->GetSmallFont(), 1.f);
+		const TArray<FString> Choice = Wrap(View.Choices[i].ToString(), Font, 1.f, MaxW - H - S(24.f), 1);
+		Text(Choice.Num() > 0 ? Choice[0] : FString(), X + H + S(8.f), Y + H * 0.5f - S(11.f), bSelected ? FLinearColor::White : QuestSoft, Font, 1.f);
+		Y += ChoiceH;
+	}
+
+	// Bedienung im unteren Balken
+	const float GH = S(26.f);
+	const float CY = Canvas->ClipY - Band * 0.5f;
+	const EAction Confirm = bPad ? EAction::Confirm : EAction::Interact;
+	const FString Label = (ChoiceCount > 0 ? LOCTEXT("Take", "antworten") : LOCTEXT("Next", "weiter")).ToString();
+	float X = Canvas->ClipX - S(40.f) - TextW(Label, GEngine->GetSmallFont(), 1.f) - S(8.f) - GlyphWidth(Confirm, bPad, GH);
+	Text(Label, X + Glyph(Confirm, bPad, X, CY, GH) + S(8.f), CY - S(9.f), QuestAlpha(QuestSoft, 0.8f), GEngine->GetSmallFont(), 1.f);
+	if (ChoiceCount > 0)
+	{
+		const FString Browse = LOCTEXT("Browse", "wählen").ToString();
+		X -= S(30.f) + TextW(Browse, GEngine->GetSmallFont(), 1.f) + S(8.f) + GlyphWidth(EAction::Cards, bPad, GH);
+		Text(Browse, X + Glyph(EAction::Cards, bPad, X, CY, GH) + S(8.f), CY - S(9.f), QuestAlpha(QuestSoft, 0.8f), GEngine->GetSmallFont(), 1.f);
+	}
+	return true;
+}
+
+void AEwigfelsHUD::DrawStory(AEwigfelsCharacter* Player)
+{
+	const UGameInstance* GI = GetGameInstance();
+	const UEwigfelsQuestSubsystem* Quests = GI ? GI->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr;
+	AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld());
+	if (!Quests || !Director)
+	{
+		return;
+	}
+	if (Director->IsMissionActive())
+	{
+		DrawWaypoints(Player, *Quests, *Director);
+		if (Director->IsTutorialOpen())
+		{
+			DrawTutorialKeys(Player, Director->GetTutorialMask());
+		}
+	}
+	DrawTracker(*Quests);
+	DrawMissionBanner(*Director);
+}
+
+void AEwigfelsHUD::DrawTracker(const UEwigfelsQuestSubsystem& Quests)
+{
+	const FName QuestId = Quests.GetTrackedQuest();
+	if (QuestId.IsNone())
+	{
+		return;
+	}
+	if (QuestId != TrackerQuest)
+	{
+		FEwigfelsQuestDef Def;
+		Quests.GetQuestDefinition(QuestId, Def);
+		TrackerQuest = QuestId;
+		TrackerTitle = Def.Title;
+	}
+	UFont* Font = GEngine->GetMediumFont();
+	UFont* SmallFont = GEngine->GetSmallFont();
+	const float W = S(400.f);
+	const float X = Canvas->ClipX - W - S(24.f);
+	const float Inner = W - S(66.f);
+
+	struct FRow { TArray<FString> Lines; bool bDone = false; bool bOptional = false; };
+	TArray<FRow> Rows;
+	int32 LineCount = 0;
+	if (FEwigfelsMissionDef::Find(QuestId))
+	{
+		for (const FEwigfelsObjectiveView& Objective : Quests.GetCurrentObjectives(QuestId))
+		{
+			FRow& Row = Rows.AddDefaulted_GetRef();
+			FString Label = Objective.Text.ToString();
+			if (Objective.Required > 1)
+			{
+				Label += FString::Printf(TEXT("  %d/%d"), Objective.Current, Objective.Required);
+			}
+			Row.Lines = Wrap(Label, SmallFont, 1.05f, Inner, 3);
+			Row.bDone = Objective.bDone;
+			Row.bOptional = Objective.bOptional;
+			LineCount += Row.Lines.Num();
+		}
+	}
+	else
+	{
+		FRow& Row = Rows.AddDefaulted_GetRef();
+		Row.Lines.Add(LOCTEXT("Wip", "Diese Mission ist noch im Bau").ToString());
+		Row.bOptional = true;
+		LineCount = 1;
+	}
+	if (Rows.Num() == 0)
+	{
+		return; // Etappe wechselt gerade
+	}
+	const TArray<FString> Title = Wrap(TrackerTitle.ToString(), Font, 1.05f, W - S(40.f), 2);
+	const float LineH = S(24.f);
+	const float H = S(28.f) + Title.Num() * S(28.f) + LineCount * LineH + Rows.Num() * S(8.f);
+	float Y = S(24.f);
+	RoundRect(X, Y, W, H, S(16.f), QuestNight);
+	RoundRect(X, Y, W, S(4.f), S(2.f), QuestAlpha(QuestGold, 0.7f));
+	Y += S(14.f);
+	for (const FString& Line : Title)
+	{
+		Text(Line, X + S(20.f), Y, QuestGold, Font, 1.05f);
+		Y += S(28.f);
+	}
+	Y += S(4.f);
+	for (const FRow& Row : Rows)
+	{
+		const FVector2D Dot(X + S(30.f), Y + S(10.f));
+		if (Row.bDone)
+		{
+			Disc(Dot, S(6.f), QuestDone);
+		}
+		else
+		{
+			Ring(Dot, S(4.5f), S(6.5f), 0.f, 1.f, QuestGold, QuestGold);
+		}
+		const FLinearColor Color = Row.bDone ? QuestAlpha(QuestDone, 0.7f) : (Row.bOptional ? QuestAlpha(QuestSoft, 0.7f) : QuestSoft);
+		for (const FString& Line : Row.Lines)
+		{
+			Text(Line, X + S(46.f), Y, Color, SmallFont, 1.05f);
+			Y += LineH;
+		}
+		Y += S(8.f);
+	}
+}
+
+void AEwigfelsHUD::DrawWaypoints(AEwigfelsCharacter* Player, const UEwigfelsQuestSubsystem& Quests, const AEwigfelsMissionDirector& Director)
+{
+	for (const FName& Marker : Quests.GetTrackedMarkers())
+	{
+		FVector Location;
+		if (!Director.GetMarkerLocation(Marker, Location))
+		{
+			continue;
+		}
+		const float Meters = FVector::Dist(Location, Player->GetActorLocation()) / 100.f;
+		const FVector Screen = Project(Location, false);
+		const bool bBehind = Screen.Z <= 0.f;
+		// Außerhalb des Bildes: am Rand festhalten, hinter der Kamera gespiegelt am unteren Rand
+		const float EdgeX = S(70.f), EdgeTop = S(90.f), EdgeBottom = S(230.f);
+		FVector2D P(Screen.X, Screen.Y);
+		if (bBehind)
+		{
+			P = FVector2D(Canvas->ClipX - Screen.X, Canvas->ClipY);
+		}
+		P.X = FMath::Clamp(P.X, EdgeX, Canvas->ClipX - EdgeX);
+		P.Y = FMath::Clamp(P.Y, EdgeTop, Canvas->ClipY - EdgeBottom);
+		const float Pulse = 0.5f + 0.5f * FMath::Sin(Now() * 3.f);
+		Glow(P, S(9.f), S(14.f), QuestGold, 0.35f + 0.25f * Pulse);
+		Ring(P, S(6.f), S(9.f), 0.f, 1.f, QuestGold, QuestGold);
+		Disc(P, S(3.f), FLinearColor::White);
+		if (Meters > 4.f)
+		{
+			TextC(FString::Printf(TEXT("%.0f m"), Meters), P.X, P.Y + S(24.f), QuestSoft, GEngine->GetSmallFont(), 1.f);
+		}
+	}
+}
+
+void AEwigfelsHUD::DrawTutorialKeys(AEwigfelsCharacter* Player, uint8 Mask)
+{
+	struct FKeyHint { EAction Action; FText Label; };
+	const FKeyHint Keys[] = {
+		{ EAction::Move,  LOCTEXT("Move", "Laufen") },
+		{ EAction::Jump,  LOCTEXT("Jump", "Springen") },
+		{ EAction::Dodge, LOCTEXT("Dodge", "Ausweichen") },
+	};
+	const bool bPad = Player->IsUsingGamepad();
+	UFont* Font = GEngine->GetMediumFont();
+	const float GH = S(32.f), H = S(54.f), Gap = S(16.f);
+	float Total = -Gap;
+	float Widths[3];
+	for (int32 i = 0; i < 3; ++i)
+	{
+		Widths[i] = S(40.f) + GlyphWidth(Keys[i].Action, bPad, GH) + TextW(Keys[i].Label.ToString(), Font, 1.f);
+		Total += Widths[i] + Gap;
+	}
+	float X = (Canvas->ClipX - Total) * 0.5f;
+	const float Y = Canvas->ClipY * 0.74f;
+	for (int32 i = 0; i < 3; ++i)
+	{
+		const bool bDone = (Mask & (1 << i)) != 0;
+		RoundRect(X, Y, Widths[i], H, H * 0.5f, bDone ? FLinearColor(0.05f, 0.25f, 0.14f, 0.85f) : QuestNight);
+		const float GW = Glyph(Keys[i].Action, bPad, X + S(14.f), Y + H * 0.5f, GH);
+		Text(Keys[i].Label.ToString(), X + S(24.f) + GW, Y + H * 0.5f - S(11.f), bDone ? QuestDone : QuestSoft, Font, 1.f);
+		X += Widths[i] + Gap;
+	}
+}
+
+void AEwigfelsHUD::DrawMissionBanner(AEwigfelsMissionDirector& Director)
+{
+	float Age = 0.f;
+	const FEwigfelsMissionBanner* Banner = Director.GetBanner(Age);
+	if (!Banner)
+	{
+		return;
+	}
+	const float A = FMath::Clamp(Age / 0.5f, 0.f, 1.f) * FMath::Clamp((Banner->Seconds - Age) / 0.7f, 0.f, 1.f);
+	UFont* Font = GEngine->GetMediumFont();
+	const float W = S(720.f);
+	const float H = S(128.f) + Banner->Lines.Num() * S(34.f);
+	const float CX = Canvas->ClipX * 0.5f;
+	const float Y = Canvas->ClipY * 0.36f - (1.f - A) * S(16.f);
+	Glow(FVector2D(CX, Y + H * 0.5f), 0.f, S(420.f), Banner->bComplete ? QuestGold : FLinearColor(0.45f, 0.2f, 0.9f), 0.3f * A);
+	RoundRect(CX - W * 0.5f, Y, W, H, S(24.f), QuestAlpha(QuestNight, A));
+	RoundRect(CX - W * 0.5f, Y, W, S(4.f), S(2.f), QuestAlpha(QuestGold, A));
+	TextC(Banner->Kicker.ToString(), CX, Y + S(32.f), QuestAlpha(QuestAqua, A), Font, 1.f);
+	TextC(Banner->Title.ToString(), CX, Y + S(74.f), QuestAlpha(QuestGold, A), GEngine->GetLargeFont(), 1.3f);
+	for (int32 i = 0; i < Banner->Lines.Num(); ++i)
+	{
+		// Belohnungen nacheinander aufblenden
+		const float LineAlpha = A * FMath::Clamp((Age - 0.8f - i * 0.35f) / 0.4f, 0.f, 1.f);
+		TextC(Banner->Lines[i].ToString(), CX, Y + S(122.f) + i * S(34.f), QuestAlpha(QuestSoft, LineAlpha), Font, 1.05f);
+	}
+	if (Banner->bComplete)
+	{
+		Sparkles(FVector2D(CX, Y + S(74.f)), S(250.f), QuestAlpha(QuestGold, A), 14, 3.f);
+	}
+}
+
+#undef LOCTEXT_NAMESPACE

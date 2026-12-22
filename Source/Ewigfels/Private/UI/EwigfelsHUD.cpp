@@ -391,6 +391,7 @@ void AEwigfelsHUD::DrawHUD()
 	DrawFinisherMeter(Player);
 	DrawCombo(Player);
 	DrawSpellCluster(Player);
+	DrawStory(Player);
 	DrawInteractPrompt(Player);
 	DrawHelp(Player);
 	if (BookBlend > 0.01f)
@@ -954,6 +955,10 @@ void AEwigfelsHUD::DrawInteractPrompt(AEwigfelsCharacter* Player)
 	}
 	const bool bPad = Player->IsUsingGamepad();
 	const FString Prompt = IEwigfelsInteractable::Execute_GetInteractPrompt(Focus).ToString();
+	if (Prompt.IsEmpty())
+	{
+		return; // gerade nichts zu tun (z. B. Figur ohne offenes Gespräch)
+	}
 	const float GH = S(30.f);
 	const float GW = GlyphWidth(EAction::Interact, bPad, GH);
 	const float W = GW + S(12.f) + TextW(Prompt, Medium(), 1.f) + S(28.f);
@@ -972,6 +977,10 @@ void AEwigfelsHUD::DrawSubtitles(AEwigfelsCharacter* Player)
 	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.85f), 0.f, 0.f, Canvas->ClipX, Band);
 	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.85f), 0.f, Canvas->ClipY - Band, Canvas->ClipX, Band);
 
+	if (DrawStoryDialogue(Player, Band))
+	{
+		return;
+	}
 	FEwigfelsDialogueLine Line;
 	if (!Player->GetDialogueCamera()->GetCurrentLine(Line))
 	{

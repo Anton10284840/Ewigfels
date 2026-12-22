@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Schule/D_Schule_Tilda.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Tilda Morn",
+   "en": "Tilda Morn"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Psst. Leise. Herr Quaak meditiert.",
+   "en": "Shh. Quiet. Mr Croak is meditating."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Herr Quaak hört zu.",
+   "en": "Mr Croak is listening."
+  },
+  {
+   "line": 9,
+   "kind": "choice",
+   "de": "Wer ist Herr Quaak?",
+   "en": "Who is Mr Croak?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Ein verzauberter Prinz. Wahrscheinlich. Er hat eine Krone auf dem Rücken. Also, einen Fleck, der aussieht wie eine Krone. Wenn man schielt.",
+   "en": "An enchanted prince. Probably. He's got a crown on his back. Well, a spot that looks like a crown. If you squint."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Und er hat Würde. Normale Frösche haben keine Würde.",
+   "en": "And he has dignity. Normal frogs don't have dignity."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Kann ich ihn mal halten?",
+   "en": "Can I hold him?"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Er mag dich. Er hat geblinzelt. Er blinzelt nur bei Leuten, die er für würdig hält.",
+   "en": "He likes you. He blinked. He only blinks at people he thinks are worthy."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Nein. Er kennt dich noch nicht. Erst mal vorstellen. Mit Verbeugung.",
+   "en": "No. He doesn't know you yet. Introduce yourself first. With a bow."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Und wenn er doch nur ein Frosch ist?",
+   "en": "And what if he's just a frog after all?"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Dann ist er immer noch Herr Quaak. Und er hat mich als Einziger nicht ausgelacht, als ich am ersten Tag in den See gefallen bin.",
+   "en": "Then he's still Mr Croak. And he was the only one who didn't laugh at me when I fell in the lake on my first day."
+  },
+  {
+   "line": 25,
+   "kind": "choice",
+   "de": "Tschüss, Tilda. Tschüss, Herr Quaak.",
+   "en": "Bye, Tilda. Bye, Mr Croak."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Er sagt tschüss. ... Das war ein Rülpser. Aber ein höflicher.",
+   "en": "He says bye. ... That was a burp. But a polite one."
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M302_Olga.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Olga",
+   "en": "Olga"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Hering! Makrele! Frisch von heute früh! Für die Akademie mach ich einen Sonderpreis.",
+   "en": "Herring! Mackerel! Fresh this morning! Special price for the Academy."
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Pier 9? Nein. Da war ich nicht. Da bin ich nie. Mein Stand ist hier.",
+   "en": "Pier 9? No. Wasn't there. Never go there. My stall's here."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Ich habe am Pier Ihre Stimme gehört. Im Echo.",
+   "en": "I heard your voice at the pier. In the echo."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Meine ... das kann nicht sein. Man hört doch nicht, was vor vier Tagen ...",
+   "en": "My ... that can't be. You can't hear what happened four days ..."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Ich war nur kurz da. Wegen der Kisten. Mehr nicht.",
+   "en": "I was only there for a moment. For the crates. That's all."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Sie waren also die ganze Nacht hier?",
+   "en": "So you were here all night?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Die ganze Nacht. Ich schlafe am Stand. Das machen alle.",
+   "en": "All night. I sleep at the stall. Everyone does."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Na ja. Bis Mitternacht. Dann bin ich ... Kisten holen. Am Pier. Neun.",
+   "en": "Well. Until midnight. Then I went ... to fetch crates. At the pier. Nine."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Da waren Männer. In Grau. Sie hatten Ronny, den Netzflicker. Er ist einfach mitgegangen. Mit offenen Augen. Wie ein Schlafwandler.",
+   "en": "There were men. In grey. They had Ronny, the net-mender. He just went with them. Eyes wide open. Like a sleepwalker."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Wohin?",
+   "en": "Where to?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ruderboot. Richtung Ebbgrund. Und dann weiter raus, zum alten Leuchtturm. Da liegt nachts ein Schiff. Ganz schwarz. Ohne Licht.",
+   "en": "Rowing boat. Towards Ebbhollow. And then further out, to the old lighthouse. A ship lies there at night. All black. No lights."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Warum haben Sie das niemandem gesagt?",
+   "en": "Why didn't you tell anyone?"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Weil sie mich gesehen haben. Einer hat mir zugenickt. Ganz freundlich. Das war das Schlimmste.",
+   "en": "Because they saw me. One of them nodded at me. Very friendly. That was the worst part."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Sagen Sie Nell nicht, dass ich gelogen hab. Bitte. Ich geb Ihnen einen Hering umsonst.",
+   "en": "Don't tell Nell I lied. Please. I'll give you a herring for free."
+  }
+ ]
+}

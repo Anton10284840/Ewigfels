@@ -1,0 +1,83 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M309_Lio.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Da bist du! Du warst drei Stunden weg! Einfach weg! Du hast so geflimmert und dann war da nur noch Luft!",
+   "en": "There you are! You were gone for three hours! Just gone! You sort of flickered and then there was only air!"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Ich hab gewartet. Und gewartet. Und dann hab ich den Proviant gegessen. Den ganzen. Tut mir leid. Ich esse, wenn ich nervös bin.",
+   "en": "I waited. And waited. And then I ate the provisions. All of them. Sorry. I eat when I'm nervous."
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Und? Bist du jetzt ein Gott?",
+   "en": "So? Are you a god now?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Nein. Eine Runengriffel.",
+   "en": "No. A Rune Stylus."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Eine ... was? Das klingt weniger beeindruckend als Gott.",
+   "en": "A ... what? That sounds less impressive than god."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Aber nützlich. Runengriffeln sind nützlich. Mara hatte eine. Für die Mundharmonika.",
+   "en": "But useful. Rune Styluses are useful. Mara had one. For her harmonica."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Ich erzähl's dir unterwegs.",
+   "en": "I'll tell you on the way."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Gut. Aber ehrlich. Kein „später“. Ich hab drei Stunden auf einen Glaskasten gestarrt.",
+   "en": "Fine. But for real. No “later”. I spent three hours staring at a glass box."
+  },
+  {
+   "line": 17,
+   "kind": "choice",
+   "de": "Fast. Aber ich habe immer noch Hunger.",
+   "en": "Almost. But I'm still hungry."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Dann sind wir schon zwei. Ich hab nämlich alles aufgegessen. Hab ich das schon gesagt?",
+   "en": "Then that makes two of us. Because I ate everything. Did I mention that?"
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "... Du siehst anders aus. Nicht schlecht anders. Leichter.",
+   "en": "... You look different. Not bad different. Lighter."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Komm. Raus hier. Ich will die Sonne wiedersehen. Sogar die Wüstensonne.",
+   "en": "Come on. Out of here. I want to see the sun again. Even the desert sun."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt2/D_M205_Quendel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Mutter Quendel",
+   "en": "Mother Quendel"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Da sind sie. Die Aurenburger. Mit ihren sauberen Stiefeln. Im Moor! Ha!",
+   "en": "There they are. The Aurenburgers. With their clean boots. In the bog! Ha!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Hör mir zu, Kind. Der Stein in deiner Tasche ist ein Kael-Schlüssel. Er hält eine Rune. Für immer. Setzen wir ihn in den kranken Knoten, zeichnet die Ader wieder richtig.",
+   "en": "Listen to me, child. The stone in your pocket is a Kael Key. It holds a rune. Forever. If we set it into the sick knot, the vein will draw true again."
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Was will das Kollegium damit?",
+   "en": "What does the Collegium want with it?"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Ihn in einen Schrank legen. In Aurenburg. Mit einem Schild dran. Und dann das Moor trockenlegen, damit sie Wege bauen können. Wege! Hier! Die Frösche brauchen keine Wege.",
+   "en": "Put it in a cupboard. In Aurenburg. With a label on it. And then drain the bog so they can build roads. Roads! Here! The frogs don't need roads."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Ist es sicher, ihn in die Ader zu setzen?",
+   "en": "Is it safe to set it into the vein?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Sicher? Nichts ist sicher. Sicher ist ein Wort aus Aurenburg.",
+   "en": "Safe? Nothing is safe. Safe is an Aurenburg word."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Aber es ist richtig. Das ist ein Wort aus dem Moor.",
+   "en": "But it's right. That's a bog word."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Warum sollte ich Ihnen vertrauen?",
+   "en": "Why should I trust you?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Solltest du nicht. Vertrau dem Moor. Es lügt nicht. Es stinkt nur.",
+   "en": "You shouldn't. Trust the bog. It doesn't lie. It just stinks."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Du entscheidest. Nicht ich. Nicht der Glatte da drüben. Du hast ihn aus dem Loch geholt. Du gibst ihn weg.",
+   "en": "You decide. Not me. Not the smooth one over there. You pulled it out of the hole. You give it away."
+  }
+ ]
+}

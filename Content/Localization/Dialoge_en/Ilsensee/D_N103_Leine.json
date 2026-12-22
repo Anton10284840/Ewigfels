@@ -1,0 +1,77 @@
+{
+ "_quelle": "Content/Data/Dialogues/Ilsensee/D_N103_Leine.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Lotte Krabbe",
+   "en": "Lotte Krabbe"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Er ist es! Er ist es! Bei beiden Monden, halt fest!",
+   "en": "It's him! It's him! By both moons, hold on!"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Er zieht uns zur Insel! Hörst du das Brummen? Das ist er! Das ist er wirklich!",
+   "en": "He's pulling us to the isle! Hear that humming? That's him! It's really him!"
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Warte. Er will nicht weg. Er will, dass wir mitkommen. Er taucht genau da, wo die Glocke versunken ist.",
+   "en": "Wait. He doesn't want to get away. He wants us to follow. He's diving right where the bell sank."
+  },
+  {
+   "line": 10,
+   "kind": "choice",
+   "de": "Loslassen. Er will uns etwas zeigen.",
+   "en": "Let go. He wants to show us something."
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Loslassen? Nach vierzig Jahren? ...",
+   "en": "Let go? After forty years? ..."
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Ach, verdammt. Du hast recht. Lass ihn.",
+   "en": "Oh, blast it. You're right. Let him go."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "Festhalten! Dein Wunsch, Lotte!",
+   "en": "Hold on! It's your wish, Lotte!"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "JA! Halt fest! Halt ... oh.",
+   "en": "YES! Hold on! Hold ... oh."
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Oh nein.",
+   "en": "Oh no."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Lotte, du entscheidest.",
+   "en": "Lotte, it's your call."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Ich? ... Lass ihn. Ich glaub, er hat schon einen Wunsch. Seinen eigenen.",
+   "en": "Me? ... Let him go. I reckon he's already got a wish. His own."
+  }
+ ]
+}

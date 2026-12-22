@@ -1,0 +1,95 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt3/D_M301_Edda_Reise.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 6,
+   "kind": "line",
+   "de": "Wir gehen zu Fuß. Die letzten zwei Tage. Ich möchte, dass Sie den Weg kennen.",
+   "en": "We'll go on foot. The last two days. I want you to know the way."
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "... Mm-hm, hm-hm, hm ...",
+   "en": "... Mm-hm, hm-hm, hm ..."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Verzeihung. Eine alte Gewohnheit.",
+   "en": "Forgive me. An old habit."
+  },
+  {
+   "line": 11,
+   "kind": "choice",
+   "de": "Das Siegel kenne ich.",
+   "en": "I know that sigil."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Ich weiß. Ich weiß, dass Sie es kennen.",
+   "en": "I know. I know you do."
+  },
+  {
+   "line": 13,
+   "kind": "choice",
+   "de": "Was ist das für ein Siegel?",
+   "en": "What sigil is that?"
+  },
+  {
+   "line": 14,
+   "kind": "line",
+   "de": "Eines, das ich nicht zu Ende zeichnen kann. Fragen Sie mich morgen noch einmal.",
+   "en": "One I can't finish drawing. Ask me again tomorrow."
+  },
+  {
+   "line": 15,
+   "kind": "choice",
+   "de": "(Nichts sagen und weitergehen)",
+   "en": "(Say nothing and keep walking)"
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "...",
+   "en": "..."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Hinter dem nächsten Hügel stehen Zäune. Wenn Sie umkehren wollen, dann jetzt. Ich würde es verstehen.",
+   "en": "Behind the next hill there are fences. If you want to turn back, now's the time. I'd understand."
+  },
+  {
+   "line": 19,
+   "kind": "choice",
+   "de": "Ich kehre nicht um.",
+   "en": "I'm not turning back."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Nein. Das haben Sie nie getan.",
+   "en": "No. You never have."
+  },
+  {
+   "line": 21,
+   "kind": "choice",
+   "de": "Gehen Sie vor.",
+   "en": "Lead the way."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Das ist das Mindeste.",
+   "en": "It's the least I can do."
+  }
+ ]
+}

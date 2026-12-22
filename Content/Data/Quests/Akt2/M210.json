@@ -15,7 +15,7 @@
   },
   "summary": {
     "de": "Das Kollegium inspiziert Nocturna. Bannleuchten hängen über dem See, und sie reagieren auf Ur-Rune.",
-    "en": "The Collegium inspects Nocturna. Ban bells hang over the lake, and they react to the Urtone."
+    "en": "The Collegium inspects Nocturna. Ban lamps hang over the lake, and they react to the First Rune."
   },
   "dialogues": [
     "D_M210_Draeger",
@@ -60,7 +60,7 @@
       "id": "s2_anhoerung",
       "text": {
         "de": "Die Anhörung. Die Lichtkrone flackert sauer bei Lügen. Sag die Wahrheit, ohne etwas zu verraten.",
-        "en": "The hearing. The Tuning Bell sounds sour at lies. Tell the truth without giving anything away."
+        "en": "The hearing. The Light Crown flickers sourly at lies. Tell the truth without giving anything away."
       },
       "objectives": [
         {

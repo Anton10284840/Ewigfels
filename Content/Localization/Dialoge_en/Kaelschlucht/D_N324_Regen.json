@@ -1,0 +1,71 @@
+{
+ "_quelle": "Content/Data/Dialogues/Kaelschlucht/D_N324_Regen.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Liyan",
+   "en": "Liyan"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Saffa",
+   "en": "Saffa"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Spürst du das? Auf der Haut? Das ist ... das ist ...",
+   "en": "Do you feel that? On your skin? That's ... that's ..."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Regen. Bei allen Sternen. Regen.",
+   "en": "Rain. By all the stars. Rain."
+  },
+  {
+   "line": 12,
+   "kind": "line",
+   "de": "Es regnet! Es regnet wirklich! Oma! OMA! Es regnet!",
+   "en": "It's raining! It's really raining! Grandma! GRANDMA! It's raining!"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Vierzig Jahre. Ich war ein Mädchen, als es das letzte Mal geregnet hat. Ich hab vergessen, wie das riecht.",
+   "en": "Forty years. I was a girl the last time it rained. I'd forgotten how it smells."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Wie riecht es?",
+   "en": "How does it smell?"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Nach Staub, der aufatmet.",
+   "en": "Like dust breathing out."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Tanzen wir weiter!",
+   "en": "Let's keep dancing!"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Ja! Alle! Alle tanzen! Der ganze Platz!",
+   "en": "Yes! Everyone! Everyone dance! The whole square!"
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ab heute feiern wir das jedes Jahr. Das Regenfest. Und du kriegst jedes Jahr Minze umsonst. Für immer.",
+   "en": "From today on we celebrate this every year. The Rain Festival. And you get free mint every year. Forever."
+  }
+ ]
+}

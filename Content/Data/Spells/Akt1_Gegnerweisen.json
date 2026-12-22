@@ -12,7 +12,7 @@
     },
     {
       "id": "muted",
-      "name": {"de": "Verstummt", "en": "Muted"},
+      "name": {"de": "Erloschen", "en": "Snuffed"},
       "duration": 3.0,
       "action_speed_mult": 0.5,
       "atem_regen_mult": 0.0,
@@ -438,7 +438,7 @@
     },
     {
       "id": "glocke_droehnen",
-      "name": {"de": "Dröhnen", "en": "Tolling Shock"},
+      "name": {"de": "Dröhnen", "en": "Rumbling Boom"},
       "school": "Gegner",
       "unlock": "hidden",
       "kind": "gegner",

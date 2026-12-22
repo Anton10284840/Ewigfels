@@ -3,7 +3,7 @@
 [set SpeakerName.Ambros "Ambros Kettler"]
 ===
 [event emotion `happy`]
-Ambros: Ah! Da ist ja mein Lieblingsinstrument. Klingt noch ein bisschen verstimmt, aber das gibt sich mit der Zeit.
+Ambros: Ah! Da ist ja meine Lieblingslaterne. Glimmt noch ein bisschen schief, aber das gibt sich mit der Zeit.
 [if {flag.Ambros_Flicker}]
 Ambros: Wie geht's den Ringen? Flackern sie noch? ... Nein, nein, gut. War nur eine Frage. Alte Männer fragen viel.
 [endif]
