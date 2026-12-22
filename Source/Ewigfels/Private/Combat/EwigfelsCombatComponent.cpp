@@ -130,8 +130,9 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 		}
 	}
 
-	const float Dealt = FMath::Min(Info.Amount, Health);
-	SetHealth(Health - Info.Amount);
+	const float Before = Health;
+	SetHealth(FMath::Max(Health - Info.Amount, FMath::Min(Health, HealthFloor * MaxHealth)));
+	const float Dealt = Before - Health;
 	if (Health <= 0.f)
 	{
 		Result = EEwigfelsHitResult::Killed;
@@ -222,6 +223,29 @@ void UEwigfelsCombatComponent::Die(AActor* Killer)
 	OnDied.Broadcast(Killer);
 }
 
+void UEwigfelsCombatComponent::Kill(AActor* Killer)
+{
+	if (GetOwner() && GetOwner()->HasAuthority() && !bDead)
+	{
+		SetHealth(0.f);
+		Die(Killer);
+	}
+}
+
+void UEwigfelsCombatComponent::ClearStatuses()
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority())
+	{
+		return;
+	}
+	ActiveStatuses.Reset();
+	if (UEwigfelsForcedMotionComponent* Motion = GetOwner()->FindComponentByClass<UEwigfelsForcedMotionComponent>())
+	{
+		Motion->Release();
+	}
+	OnStatusesChanged.Broadcast();
+}
+
 void UEwigfelsCombatComponent::SetWard(EEwigfelsSpellCategory NewWard)
 {
 	if (GetOwner() && GetOwner()->HasAuthority() && Ward != NewWard)
@@ -299,16 +323,11 @@ void UEwigfelsCombatComponent::ResetCombatState()
 		return;
 	}
 	bDead = false;
-	ActiveStatuses.Reset();
-	if (UEwigfelsForcedMotionComponent* Motion = GetOwner()->FindComponentByClass<UEwigfelsForcedMotionComponent>())
-	{
-		Motion->Release();
-	}
+	ClearStatuses();
 	StaggerEndTime = 0.f;
 	InvulnerableEndTime = 0.f;
 	SetHealth(MaxHealth);
 	OnHealthChanged.Broadcast(Health, MaxHealth);
-	OnStatusesChanged.Broadcast();
 }
 
 void UEwigfelsCombatComponent::ApplyImpulse(FVector Velocity)

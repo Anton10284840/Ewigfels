@@ -6,6 +6,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "Magic/EwigfelsSpellTypes.h"
 #include "CollisionQueryParams.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -257,6 +258,26 @@ bool AEwigfelsEnemyController::TryCast(FName SpellId, AActor* Goal)
 	return Self->GetCaster()->CastSpell(SpellId, Goal->GetActorLocation(), Goal) == EEwigfelsCastFailReason::None;
 }
 
+bool AEwigfelsEnemyController::TrySpecial(AEwigfelsEnemy* Self, AActor* Goal, float Dist)
+{
+	const TArray<FName>& Spells = Self->GetActiveSpells();
+	for (int32 i = 2; i < Spells.Num(); ++i)
+	{
+		const FEwigfelsSpellDef* Spell = Self->GetCaster()->FindSpellDef(Spells[i]);
+		if (!Spell)
+		{
+			continue;
+		}
+		const EEwigfelsSpellDelivery Type = Spell->Delivery.Type;
+		const float Reach = Type == EEwigfelsSpellDelivery::Self ? BIG_NUMBER : Type == EEwigfelsSpellDelivery::Area ? Spell->Delivery.Radius : Spell->Delivery.Range;
+		if (Dist <= Reach * 0.9f && HasLineOfSight(Goal) && TryCast(Spells[i], Goal))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -267,7 +288,7 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 	}
 	StateTime += DeltaSeconds;
 	const UEwigfelsCombatComponent* Combat = Self->GetCombat();
-	if (Combat->IsDead())
+	if (Self->IsDefeated())
 	{
 		if (State != EEwigfelsEnemyState::Dead)
 		{
@@ -346,21 +367,27 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 void AEwigfelsEnemyController::TickMelee(float DeltaSeconds, AEwigfelsEnemy* Self, AActor* Goal)
 {
 	const FEwigfelsCreatureDef* Def = Self->GetCreatureDef();
+	const TArray<FName>& Spells = Self->GetActiveSpells();
 	UEwigfelsCombatDirector* Director = GetWorld()->GetSubsystem<UEwigfelsCombatDirector>();
 	const FVector ToGoal = Goal->GetActorLocation() - Self->GetActorLocation();
 	const float Dist = ToGoal.Size2D();
 	const UEwigfelsCombatComponent* Combat = Self->GetCombat();
+	if (TrySpecial(Self, Goal, Dist))
+	{
+		SetState(EEwigfelsEnemyState::Attack);
+		return;
+	}
 	const bool bHasToken = Director && Director->RequestMeleeToken(Self, Goal);
 
 	if (bHasToken)
 	{
 		// Zweiter Angriff (Ansturm) aus mittlerer Entfernung, sonst Standardhieb aus der Nähe
-		if (Def->Spells.Num() > 1 && Dist > Def->AttackRange + 40.f && Dist < 430.f && TryCast(Def->Spells[1], Goal))
+		if (Spells.Num() > 1 && Dist > Def->AttackRange + 40.f && Dist < 430.f && TryCast(Spells[1], Goal))
 		{
 			SetState(EEwigfelsEnemyState::Attack);
 			return;
 		}
-		if (Def->Spells.Num() > 0 && Dist <= Def->AttackRange + 20.f && TryCast(Def->Spells[0], Goal))
+		if (Spells.Num() > 0 && Dist <= Def->AttackRange + 20.f && TryCast(Spells[0], Goal))
 		{
 			SetState(EEwigfelsEnemyState::Attack);
 			return;
@@ -387,15 +414,22 @@ void AEwigfelsEnemyController::TickMelee(float DeltaSeconds, AEwigfelsEnemy* Sel
 void AEwigfelsEnemyController::TickRanged(float DeltaSeconds, AEwigfelsEnemy* Self, AActor* Goal)
 {
 	const FEwigfelsCreatureDef* Def = Self->GetCreatureDef();
+	const TArray<FName>& Spells = Self->GetActiveSpells();
 	const FVector ToGoal = Goal->GetActorLocation() - Self->GetActorLocation();
 	const float Dist = ToGoal.Size2D();
 	const FVector Away = -ToGoal.GetSafeNormal2D();
 	const bool bSees = HasLineOfSight(Goal);
 
+	if (TrySpecial(Self, Goal, Dist))
+	{
+		SetState(EEwigfelsEnemyState::Attack);
+		return;
+	}
+
 	// Zu nah: Fluchkreis (stößt weg), sonst zurückweichen
 	if (Dist < Def->FleeRange)
 	{
-		if (Def->Spells.Num() > 1 && TryCast(Def->Spells[1], Goal))
+		if (Spells.Num() > 1 && TryCast(Spells[1], Goal))
 		{
 			SetState(EEwigfelsEnemyState::Attack);
 			return;
@@ -405,7 +439,7 @@ void AEwigfelsEnemyController::TickRanged(float DeltaSeconds, AEwigfelsEnemy* Se
 		return;
 	}
 
-	if (bSees && Dist <= Def->AttackRange && Def->Spells.Num() > 0 && TryCast(Def->Spells[0], Goal))
+	if (bSees && Dist <= Def->AttackRange && Spells.Num() > 0 && TryCast(Spells[0], Goal))
 	{
 		SetState(EEwigfelsEnemyState::Attack);
 		return;

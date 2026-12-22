@@ -46,7 +46,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.15, "chance": 0.5}
     },
     {
       "id": "Choralist",
@@ -71,7 +72,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.2, "chance": 0.5}
     },
     {
       "id": "Schweiger",
@@ -95,7 +97,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.1, "chance": 0.4}
     },
     {
       "id": "Mara_Taktgeberin",
@@ -120,7 +123,13 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
         "anim_set": "gideon"
-      }
+      },
+      "phases": [
+        {"at": 1.0, "name": {"de": "Im Takt", "en": "In step"}, "invulnerable": 0, "ward": "kraft", "spells": ["mara_hieb", "mara_druckwelle"], "summon": {"creature": "Novize", "count": 4}},
+        {"at": 0.65, "name": {"de": "Allein", "en": "Alone"}, "speed_mult": 1.1, "spells": ["mara_hieb", "mara_druckwelle", "mara_griffelwurf"]},
+        {"at": 0.3, "name": {"de": "Zerrissen", "en": "Torn"}, "speed_mult": 1.25, "spells": ["mara_hieb", "mara_druckwelle", "mara_griffelwurf", "mara_kristallregen"]}
+      ],
+      "surrender": {"at": 0.05, "text": {"de": "Mara weicht zurück. Ihr Anhänger fällt zu Boden.", "en": "Mara backs away. Her pendant drops to the ground."}}
     },
     {
       "id": "Wilderer",
@@ -168,7 +177,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Tough/Meshes/Gideon_Tough.Gideon_Tough",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.3, "chance": 0.5}
     },
     {
       "id": "Fallensteller",
@@ -193,7 +203,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Tough/Meshes/Gideon_Tough.Gideon_Tough",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.3, "chance": 0.5}
     },
     {
       "id": "Wildererhund",
@@ -236,7 +247,8 @@
         "shield_mesh": "/Game/Environment/Academy/SM_Kampf_Schild.SM_Kampf_Schild"
       },
       "guard": true,
-      "guard_restore": 8
+      "guard_restore": 8,
+      "surrender": {"at": 0.2, "chance": 0.4}
     },
     {
       "id": "Moorlicht_Unke",
@@ -269,7 +281,12 @@
       "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge"],
       "element_mult": {"Firn": 1.5, "Strom": 1.25, "Quell": 0.25},
       "stagger_threshold": 65,
-      "look": {"body": "#2E3A26", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false}
+      "look": {"body": "#2E3A26", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false},
+      "phases": [
+        {"at": 0.66, "name": {"de": "Irrlichter erwachen", "en": "The wisps awaken"}, "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge", "moorkoenigin_irrlichter"]},
+        {"at": 0.33, "name": {"de": "Der Sumpf steigt", "en": "The mire rises"}, "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge", "moorkoenigin_irrlichter", "moorkoenigin_sumpfflut"]}
+      ],
+      "surrender": {"at": 0.08, "stay": true, "text": {"de": "Die Moorkönigin legt den Kopf ab. Sie ist nur krank.", "en": "The Mire Queen lowers her head. She is only sick."}}
     },
     {
       "id": "Glasnatter",
@@ -375,7 +392,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Mephisto/Meshes/Gideon_Mephisto.Gideon_Mephisto",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.1, "chance": 0.5}
     },
     {
       "id": "Agathe_Dornfeld",

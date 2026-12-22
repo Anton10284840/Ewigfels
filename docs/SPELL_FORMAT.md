@@ -122,11 +122,25 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 
 - `id` ist zugleich das Quest-Ziel: `{"kind": "defeat", "target": "Fluchsaenger"}`.
 - Fernkämpfer: `flee_range` < `preferred_range` ≤ `attack_range` (prüft das Skript).
-- **Die KI nutzt genau zwei `spells`.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
+- **Die ersten zwei `spells` wählt die KI nach Entfernung.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
 - Große, langsame oder feststehende Bosse sind `ranged`: von weitem Geschoss oder Bodenfläche, aus der Nähe der Rundumschlag.
 - `anim_sets` gelten nur für die eigene Datei. `look.height` 0,4–3.
 - Dateien: `Phase3_Gegner.json` (Testarena), `Akt1_Gegner.json` (alle Gegner und Bosse aus Akt 1, Angriffe in `Spells/Akt1_Gegnerweisen.json`), `Akt2_Gegner.json` (ebenso für Akt 2). Das Prüfskript listet Quest-Gegner auf, die noch keine Werte haben.
-- Noch nicht im Code: Boss-Phasen, Aufgeben bei wenig Leben, Platzen in Brut, Marionetten.
+- Ab dem dritten Eintrag sind es **Spezialangriffe**: sobald nachgeladen, in Reichweite und in Sicht (`cooldown` mindestens 4).
+- **Boss-Phasen, Aufgeben, Brut** (`UEwigfelsBossComponent`), alles optional:
+
+```json
+"phases": [
+  { "at": 0.6, "name": {"de": "…", "en": "…"},           // beginnt bei 60 % Leben; 1.0 = zu Kampfbeginn
+    "spells": ["a", "b", "spezial"],                      // ersetzt spells (fehlt = bleibt)
+    "speed_mult": 1.2, "ward": "kraft",                   // Tempo, neuer Farbschild
+    "invulnerable": 1.2,                                  // Umbruch in s: reglos und unverwundbar
+    "summon": {"creature": "Novize", "count": 2, "bound": true} } ],   // bound = Marionette, fällt mit dem Meister
+"surrender": { "at": 0.15, "chance": 0.5, "stay": false, "text": {"de": "…", "en": "…"} },
+"on_death_spawn": { "creature": "Pilzbrut", "count": 5 }
+```
+
+  `at` fällt von Phase zu Phase, keine Phase lässt sich mit einem großen Treffer überspringen. `surrender` ohne `chance` gilt immer (der Gegner ist dann nicht tötbar), mit `chance` wird je Gegner gewürfelt. Aufgeben zählt als `defeat`; `stay` lässt ihn für die Mission knien, sonst ist er nach 9 s weg. Missionen können `Surrender()` auch direkt rufen.
 - Nahkämpfer greifen höchstens zu zweit gleichzeitig an (Kampf-Regie), die anderen kreisen.
 
 ## 5. Mehrspieler-Regel

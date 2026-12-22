@@ -306,8 +306,8 @@ void AEwigfelsTestArena::CheckWave()
 {
 	WaveEnemies.RemoveAll([](const TWeakObjectPtr<AActor>& A)
 	{
-		const UEwigfelsCombatComponent* C = UEwigfelsCombatComponent::Find(A.Get());
-		return !C || C->IsDead();
+		const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(A.Get());
+		return !Enemy || Enemy->IsDefeated();
 	});
 	const float Now = GetWorld()->GetTimeSeconds();
 	if (WaveEnemies.Num() > 0)

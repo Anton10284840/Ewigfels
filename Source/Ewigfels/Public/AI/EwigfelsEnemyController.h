@@ -51,6 +51,8 @@ private:
 	void UpdateTarget();
 	void TickMelee(float DeltaSeconds, AEwigfelsEnemy* Self, AActor* Goal);
 	void TickRanged(float DeltaSeconds, AEwigfelsEnemy* Self, AActor* Goal);
+	/** Boss-Angriffe ab dem dritten Zauber: sobald nachgeladen, in Reichweite und in Sicht. */
+	bool TrySpecial(AEwigfelsEnemy* Self, AActor* Goal, float Dist);
 	bool TryCast(FName SpellId, AActor* Goal);
 	bool HasLineOfSight(const AActor* Goal) const;
 	void SteerTowards(const FVector& Destination, float Scale = 1.f);

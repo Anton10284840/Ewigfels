@@ -174,7 +174,7 @@ void UEwigfelsLockOnComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		return;
 	}
 	const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Current);
-	if (!Combat || Combat->IsDead() || FVector::Dist(Current->GetActorLocation(), GetOwner()->GetActorLocation()) > BreakDistance)
+	if (!Combat || Combat->IsDead() || !UEwigfelsCombatComponent::AreHostile(GetOwner(), Current) || FVector::Dist(Current->GetActorLocation(), GetOwner()->GetActorLocation()) > BreakDistance)
 	{
 		// Ziel tot: automatisch zum nächsten springen, damit der Kampffluss nicht reißt
 		Target = nullptr;

@@ -73,7 +73,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.15, "chance": 0.3}
     },
     {
       "id": "Fluchsaenger",
@@ -107,7 +108,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Mephisto/Meshes/Gideon_Mephisto.Gideon_Mephisto",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.2, "chance": 0.3}
     },
     {
       "id": "Schildtraeger",
