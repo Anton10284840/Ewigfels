@@ -239,8 +239,10 @@ private:
 	EEwigfelsTeam Team = EEwigfelsTeam::Neutral;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Dead)
-	bool bSafe = false;
 	bool bDead = false;
+
+	/** Nur Server. */
+	bool bSafe = false;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Statuses)
 	TArray<FEwigfelsActiveStatus> ActiveStatuses;
