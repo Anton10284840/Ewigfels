@@ -55,8 +55,8 @@ Regeln: Nur Megascans-/CC0-Bausteine, **keine fertigen Umgebungen anderer Spiele
 1. 🤖 Plan, Presets, Skript (dieser Stand) ✓
 2. 👤 Pakete aus §4 in Fab zur Bibliothek hinzufügen (Claude schickt die Links einzeln)
 3. 🤝 Skript am PC laufen lassen (`gold`), Screenshot, Werte feinjustieren
-4. 🤝 Grundform durch Megascans ersetzen: zuerst Wände/Arkaden, dann Boden, dann Wald, zuletzt Requisiten
-5. 🤖 Master-Materialien mit Nässe aus `MPC_Weather` (ART_BIBLE §4.1), Pfützen-Decals
+4. 🤖 Grundform durch eigenen Baukasten + Megascans-Pflanzen ersetzt ✓ (§8)
+5. 🤖 Master-Materialien mit Nässe und Pfützen aus `MPC_Weather` ✓
 6. 🤖 Regen-Niagara (Tropfen + Spritzer auf Depth-Buffer), Flacker-Light-Function für Kerzen/Laternen, Rune als Niagara
 7. 🤝 `regen` testen, Screenshots beider Stimmungen → Nutzer entscheidet (TODO 37)
 8. 🤝 60-s-Trailer per Movie Render Queue (Shot-Liste in der Vorschau-Seite)
@@ -82,9 +82,16 @@ Ablauf rendern
 4. `py ".../create_benchmark_scene.py" regen licht` ausführen, dann S4 und S5 rendern.  
 5. Die fünf Clips zusammenschneiden (Überblendung bei 32 s von Gold zu Regen), Texte einblenden.
 
-## 8. Echte Teile (Megascans/Fab)
-Importiert am 04.12.2026 über das Fab-Fenster im Editor (Asset-Pfade: `docs/benchmark_assets.txt`). Die Megaplants-Bäume brauchen das Plugin **Procedural Vegetation Editor** (in `Ewigfels.uproject` aktiv).
+## 8. Aufbau (Stand 22.12.2026)
+Die Akademie ist ein eigener Baukasten: `Scripts/Blender/akademie_bauteile.py` baut 25 Teile aus einzelnen Steinen (Kreuzgang-Flügel, Glockenturm, Torhaus, Mauer, Brunnen, Laternen, Pflaster, Gras, Efeu, Laub, Waldboden, Regen). Bäume, Farn, Felsen und Bänke sind Megascans/Fab (`docs/benchmark_assets.txt`, Plugin **Procedural Vegetation Editor**).
 
-`Scripts/Python/dress_benchmark_scene.py` setzt die Teile nach `Content/Data/World/Benchmark_Ausstattung.json` in die Map: Mauern entlang der Fassaden, Arkadenbögen, Torbogen, Buchen und Hainbuchen mit Setzlingen und Farn am Waldrand, Felsen, Steinpfad durchs Tor, zwei Bänke, Pflaster-Texturen im weltbezogenen Material. Ersetzte Grundform-Teile werden entfernt. Reihenfolge: erst `create_benchmark_scene.py gold`, dann `dress_benchmark_scene.py`.
+1. `blender -b --factory-startup -P Scripts/Blender/akademie_bauteile.py -- Saved/Akademie` (15 s)
+2. Im Editor: `py ".../create_benchmark_scene.py" gold`, dann `py ".../build_akademie.py"` (Import, Materialien, Hof)
+3. Stimmung wechseln: `create_benchmark_scene.py regen licht` bzw. `gold licht`
+4. Bilder ohne Handarbeit: `Scripts/Python/benchmark_bilder.py` (Kameras in `Benchmark_Kameras.json`)
 
-Noch offen: Village-Paket und drei Megascans-Downloads sind beim Import gescheitert (erneut holen). Vier Community-Assets brauchen vor einer Veröffentlichung eine Lizenzprüfung (CREDITS ⚠️).
+Orte und Mengen stehen in `Content/Data/World/Benchmark_Hof.json`. Nässe, Pfützen und Regenspuren steckt das Steinmaterial `M_Akad_Stein` aus `MPC_Weather` ein. Steht der Hof in der Karte, nutzt die Testarena ihn als Kulisse (`AEwigfelsTestArena::IsAcademyYard`): Wellen, Puppen und Zauberkampf laufen im Hof.
+
+Gemessen 22.12.2026, 2560 × 1440, RTX 5070: im Mittel 9,8 ms je Bild (rund 100 FPS).
+
+Offen: Vier Community-Assets brauchen vor einer Veröffentlichung eine Lizenzprüfung (CREDITS ⚠️).
