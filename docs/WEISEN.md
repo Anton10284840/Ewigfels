@@ -22,7 +22,7 @@ Wunsch: *Hunderte Zaubersprüche, die man im Unterricht oder bei Meistern lernt.
 | Art | Anzahl | Wofür | Wie sie aussieht | Wo lernen |
 |---|---|---|---|---|
 | **Kernsiegel** | 60 (Schlag 12, Schutz 12, Elementar 14, Wandel 14, Ur 8) | Kampf, Story, große Rätsel | eigene Geste (Motion Capture), eigener Niagara-Effekt, eigener Klang, Gefüge aus 3 Grundrunen | Unterricht, Meister, Story, Nym |
-| **Alltagssiegel** | 358 in 15 Heften | Alltag, Spaß, Streiche, Erkundung, kleine Rätsel, Personalisierung | Baukasten: 1 Grundrune (Farbe + Klang) × 1 Wirkart (geteilte Geste) | überall: Unterricht, Meister, Mitschüler, Tiere, Feste, Siegelblätter, selbst ausprobieren |
+| **Alltagssiegel** | 358 in 15 Heften | Alltag, Spaß, Streiche, Erkundung, kleine Rätsel, Personalisierung | Baukasten: 1 Grundrune (Farbe + Schein) × 1 Wirkart (geteilte Geste) | überall: Unterricht, Meister, Mitschüler, Tiere, Feste, Siegelblätter, selbst ausprobieren |
 | **Koop-Siegel** | 12 (8 Duette, 2 Dreischeine, 2 Vierscheine) | zu zweit bis zu viert stärker, im Einzelspiel mit Begleiter | eigene Gesten, teils aus Kerngesten zusammengesetzt | Unterricht, Meister |
 
 ## 2. Zaubern ohne Sprüche: die Wirkarten

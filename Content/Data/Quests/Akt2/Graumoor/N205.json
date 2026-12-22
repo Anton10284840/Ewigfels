@@ -99,7 +99,7 @@
     {
       "id": "s3a_heilen",
       "text": {
-        "de": "Die Königin ist krank, nicht böse. Halt die Irrlichter fern, während Quendel singt.",
+        "de": "Die Königin ist krank, nicht böse. Halt die Irrlichter fern, während Quendel zeichnet.",
         "en": "The queen is sick, not evil. Keep the wisps away while Quendel sings."
       },
       "objectives": [
@@ -108,7 +108,7 @@
           "kind": "custom",
           "target": "Koenigin_Gesundsingen",
           "text": {
-            "de": "Schütz Quendel, bis ihr Lied fertig ist",
+            "de": "Schütz Quendel, bis ihr Siegel fertig ist",
             "en": "Protect Quendel until her song is done"
           }
         }

@@ -99,7 +99,7 @@ Hafenstadt an einer Steilküste im Westen, ca. 3 × 2 km plus Küste. Häuser in
 
 ### 3.2 Die Geschichte von Ebbgrund
 
-Jorgen Moor war Kapitän der *Heringskönigin*, ein ehrlicher Händler mit einem unehrlichen Nebengeschäft: Er schmuggelte Kael-Quarz aus der Kaelschlucht an der Kollegiumssteuer vorbei. Vor 30 Jahren stellte ihn ein Kollegiumsschiff in der Bucht. Statt ihn festzunehmen, versenkten sie das Schiff mit einem Bannlied. Die Mannschaft ertrank, Moor überlebte allein, an der Schiffsglocke hängend. Die Glocke sank, als er losließ.
+Jorgen Moor war Kapitän der *Heringskönigin*, ein ehrlicher Händler mit einem unehrlichen Nebengeschäft: Er schmuggelte Kael-Quarz aus der Kaelschlucht an der Kollegiumssteuer vorbei. Vor 30 Jahren stellte ihn ein Kollegiumsschiff in der Bucht. Statt ihn festzunehmen, versenkten sie das Schiff mit einem Bannsiegel. Die Mannschaft ertrank, Moor überlebte allein, an der Schiffsglocke hängend. Die Glocke sank, als er losließ.
 
 Seitdem singt er. Er singt die Glocken seiner toten Kameraden zum Klingen, jede Ebbe, damit sie nach Hause rufen. Aber die Toten kommen nicht, also ruft der Fluch die Lebenden. Moor weiß das. Er bindet die Bewohner mit Seilen fest, damit sie nicht ertrinken, und singt trotzdem weiter. Er kann nicht aufhören. Seine eigene Glocke liegt im Hafenbecken von Tiedmar, im Nest der Salzmutter, die Schiffsglocken sammelt.
 

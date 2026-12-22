@@ -206,7 +206,7 @@
       "cast_time": 0.08,
       "recovery": 0.25,
       "hands": "one",
-      "_doc": "Drei Handstöße im Takt, jeder mit eigenem Ton. Der dritte schleudert weg und gibt Atem zurück.",
+      "_doc": "Drei Handstöße im Takt, jeder mit eigenem Schein. Der dritte schleudert weg und gibt Atem zurück.",
       "delivery": {
         "type": "cone",
         "range": 260,
@@ -246,7 +246,7 @@
         "gesture": "punch"
       },
       "description": {
-        "de": "Drei Handstöße im Takt, jeder mit eigenem Ton. Der dritte schleudert weg und gibt Atem zurück.",
+        "de": "Drei Handstöße im Takt, jeder mit eigenem Schein. Der dritte schleudert weg und gibt Atem zurück.",
         "en": "Three rhythmic hand thrusts, each with its own tone. The third throws foes away and returns Breath."
       }
     },

@@ -12,7 +12,7 @@ Wenke: Ilsenlicht ist in zwei Wochen. Ich brauch dreihundert Laternenboote. Ich 
     Wenke: Ehrlich, das mag ich. Ich bring dir zwei Siegel bei. Und du darfst danach mein altes Ruderboot behalten. Es leckt nur bei Ostwind.
   * (Nicken)
     Wenke: Wenig Worte. Wie ein Fischer. Komm rein.
-Wenke: Also. Ein Laternenboot ist ein Stück Rinde, ein Wachslicht und ein Ton. Das Licht muss in seinem Ton brennen, sonst kippt das Boot.
-Wenke: Halt die Hand über die Flamme und summ, bis sie ruhig steht. Nicht zu hoch. Hohe Boote fahren im Kreis.
+Wenke: Also. Ein Laternenboot ist ein Stück Rinde, ein Wachslicht und eine Rune. Das Licht muss in ihrer Farbe brennen, sonst kippt das Boot.
+Wenke: Halt die Hand über die Flamme und zeichne kleine Kreise, bis sie ruhig steht. Nicht zu schnell. Hastige Boote fahren im Kreis.
 Wenke: Und wenn eins wegschwimmt, sag mir Bescheid. Die hauen manchmal ab. Boote sind wie Kinder. Und wie Möwen.
 [event quest.objective `N101`, `o_wenke`]

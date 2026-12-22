@@ -7,12 +7,12 @@ Jupp: Na, wen haben wir denn da! Das Kind aus dem dritten Bett links, jetzt mit 
 Jupp: Du willst Siegel lernen? Von mir? Ich bin kein Magister. Ich bin ein Mann mit einem Akkordeon und zu wenig Zähnen.
   * Sie spielen besser als jeder Magister.
     Jupp: Ha! Schmeichler. Das funktioniert bei mir. Leider.
-  * Lio sagt, Sie kennen Lieder, die zaubern.
-    Jupp: Jedes Lied zaubert, Kleines. Manche nur ein bisschen mehr.
+  * Lio sagt, Sie kennen Siegel, die sonst keiner lehrt.
+    Jupp: Jedes Lied zaubert ein bisschen, Kleines. Und ein paar Siegel hab ich auch.
   * Ich wollte eigentlich nur zuhören.
     Jupp: Zuhören ist der halbe Weg. Die andere Hälfte ist Nachmachen.
 Jupp: Also gut. Meisterregel, die gilt bei jedem echten Meister in Velmark: Wer lernen will, gibt erst was zurück.
-Jupp: Ich spiel dir was vor. Du spielst es nach. Mit den Fingern, in der Luft, wie auf Tasten. Wenn's klingt, kriegst du mein Siegelbuch.
+Jupp: Ich spiel dir was vor. Du spielst es nach. Mit den Fingern, in der Luft, wie auf Tasten. Wenn's leuchtet, kriegst du mein Siegelbuch.
 [event quest.report `custom`, `Jupp_Rhythmus`]
 Jupp: ... Na, sieh mal einer an. Schief, aber mit Herz. Das ist die beste Art von schief.
 [event emotion `happy`]

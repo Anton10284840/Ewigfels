@@ -14,14 +14,14 @@
     "en": "Floating Supper in Trouble"
   },
   "summary": {
-    "de": "Der Küchenkreis ist heiser, und ohne Gesang fällt das Abendessen vom Himmel. Jemand muss das Tischzauber anstimmen. Laut.",
+    "de": "Dem Küchenkreis zittern die Finger, und ohne Runen fällt das Abendessen vom Himmel. Jemand muss das Tischzauber vorzeichnen. Schön groß.",
     "en": "The kitchen choir is hoarse, and without singing dinner falls out of the sky. Someone has to start the Table Song. Loudly."
   },
   "stages": [
     {
       "id": "s1_heiser",
       "text": {
-        "de": "Hilf Mutter Gundel: Honig für den Chor und dann selbst singen.",
+        "de": "Hilf Mutter Gundel: Honigtee für den Küchenkreis und dann selbst zeichnen.",
         "en": "Help Mother Gundel: honey for the choir, then sing yourself."
       },
       "objectives": [
@@ -41,7 +41,7 @@
           "target": "Tischlied_Vorsingen",
           "marker": "Grosse_Halle",
           "text": {
-            "de": "Sing das Tischzauber vor der ganzen Halle (Rhythmus)",
+            "de": "Zeichne das Tischzauber vor der ganzen Halle (Rhythmus)",
             "en": "Lead the Table Song in front of the whole hall (rhythm)"
           }
         }

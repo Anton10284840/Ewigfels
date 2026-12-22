@@ -24,7 +24,7 @@ Lernwege: Meister in der Welt 166 · Unterricht 102 · selbst entdecken 49 · Mi
 | K06 | **Zerrzeichen** (Rending Tone) | Strom-Strom-Hall | 2 | Kanalisierter Strahl, bricht Schilde. | Gegen Bannmagier-Schilde Pflicht. | Unterricht: Magister Haldor Brams |
 | K07 | **Lichtpfeil** (Arrow Note) | Strom-Firn-Hall | 2 | Aufladbarer Fernschuss, sehr präzise, trifft Schwachpunkte. | Schwachpunkt-Treffer betäubt 1 s. | Meister in der Welt: Schilfjägerin Rieke |
 | K08 | **Trommelfeuer** (Drumfire) | Glut-Grund-Quell | 2 | Kanalisierte Salve vieler kleiner Schläge. | Gut gegen Schwärme (Pilzbrut, Glimmermotten unter Runenbrecher-Bann). | Unterricht: Magister Haldor Brams |
-| K09 | **Stoßkette** (Strike Cadence) | Grund-Glut-Strom | 2 | Nahkampf: drei Handstöße, jeder mit eigenem Ton. | Wer im Takt drückt, bekommt beim dritten Stoß Atem zurück. Nach einer Reinschein-Parade doppelt stark. | Unterricht: Meister Tobiah Grell |
+| K09 | **Stoßkette** (Strike Cadence) | Grund-Glut-Strom | 2 | Nahkampf: drei Handstöße, jeder mit eigenem Schein. | Wer im Takt drückt, bekommt beim dritten Stoß Atem zurück. Nach einer Reinschein-Parade doppelt stark. | Unterricht: Meister Tobiah Grell |
 | K10 | **Schwerbrecher** (Bass Breaker) | Grund-Grund-Grund | 3 | Stampfen: Bodenwelle in alle Richtungen, wirft Gegner hoch. | Hochgeworfene Gegner + Haltesiegel = sie bleiben oben. | Meister in der Welt: Hirte Jorin |
 | K11 | **Wirbelschlag** (Whirl Strike) | Strom-Strom-Grund | 3 | Rundumschlag, stößt alle Umzingelnden weg. | Mit Glutsiegel davor entsteht ein Feuerring. | Unterricht: Magister Haldor Brams |
 | K12 | **Prallring** (Timpani Clap) | Grund-Hall-Glut | 4 | Hände zusammenklatschen, Druckwelle betäubt eine Gruppe 3 s. | Betäubte Gegner + Sturmsiegel = Blitzkette über alle. | Meister in der Welt: Fink |
@@ -419,7 +419,7 @@ Jedes Feld kann man im Probier-Modus selbst entdecken.
 | A287 | **Schilftarnung** | Wachs · kreisen | 2 | Du verschmilzt mit Schilf und hohem Gras. | Schilfjägerin Rieke |
 | A288 | **Libellenblick** | Strom · summen | 2 | Fernziele werden kurz näher herangeholt (Zoom). | Schilfjägerin Rieke |
 | A289 | **Ködergeruch** | Wachs · pusten | 2 | Lockt Wild an eine Stelle. | Schilfjägerin Rieke |
-| A290 | **Kristallschein** | Hall · tippen | 2 | Ein Kristall singt und zeigt seinen Wert. | Mina Funkel |
+| A290 | **Kristallschein** | Hall · tippen | 2 | Ein Kristall glimmt und zeigt seinen Wert. | Mina Funkel |
 | A291 | **Funkelschliff** | Firn · streichen | 2 | Ein Edelstein bekommt einen perfekten Schliff. | Mina Funkel |
 | A292 | **Lichtbrechung** | Hall · streichen | 2 | Ein Lichtstrahl teilt sich in Regenbogenfarben (Lichträtsel). | Mina Funkel |
 | A293 | **Kristallwuchs** | Firn · tippen | 2 | Ein kleiner Kristall wächst als Deko oder Trittstein. | Mina Funkel |

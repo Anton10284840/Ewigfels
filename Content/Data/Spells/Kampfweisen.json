@@ -22,7 +22,7 @@
       "cast_time": 0.4,
       "recovery": 0.4,
       "hands": "two",
-      "_doc": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Noten über dem Kopf).",
+      "_doc": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Runen über dem Kopf).",
       "delivery": {
         "type": "area",
         "radius": 520
@@ -57,7 +57,7 @@
         "gesture": "clap"
       },
       "description": {
-        "de": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Noten über dem Kopf).",
+        "de": "Klatschen: Druckring um den Wirker, betäubt alle 3 s (kreisende Runen über dem Kopf).",
         "en": "Slap: shockwave around the caster stuns everyone every 3s (orbiting notes above their head)."
       }
     },
