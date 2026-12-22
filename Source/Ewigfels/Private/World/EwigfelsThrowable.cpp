@@ -278,6 +278,11 @@ void AEwigfelsThrowable::Grab(AActor* NewHolder)
 	ForceNetUpdate();
 }
 
+void AEwigfelsThrowable::OnRep_Holder()
+{
+	Mesh->SetCollisionEnabled(Holder || bBroken ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryAndPhysics);
+}
+
 void AEwigfelsThrowable::Drop()
 {
 	Holder = nullptr;

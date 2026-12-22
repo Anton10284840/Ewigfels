@@ -104,7 +104,7 @@ namespace
 		case EEwigfelsCreatorTab::Body: return LOCTEXT("TitleBody", "Deine Statur");
 		case EEwigfelsCreatorTab::Marks: return LOCTEXT("TitleMarks", "Kleine Zeichen");
 		case EEwigfelsCreatorTab::Outfit: return LOCTEXT("TitleOutfit", "Kleiderschrank");
-		case EEwigfelsCreatorTab::Ring: return LOCTEXT("TitleRing", "Dein Stimmring");
+		case EEwigfelsCreatorTab::Ring: return LOCTEXT("TitleRing", "Dein Runenring");
 		case EEwigfelsCreatorTab::Voice: return LOCTEXT("TitleVoice", "Deine Stimme");
 		case EEwigfelsCreatorTab::Name: return LOCTEXT("TitleName", "Wer bist du?");
 		case EEwigfelsCreatorTab::Count: break;
@@ -148,7 +148,7 @@ namespace
 		if (Kind == TEXT("makeup")) { return LOCTEXT("KindMakeup", "Schminke"); }
 		if (Kind == TEXT("tattoo")) { return LOCTEXT("KindTattoo", "Tattoos"); }
 		if (Kind == TEXT("paint")) { return LOCTEXT("KindPaint", "Bemalung"); }
-		if (Kind == TEXT("rune")) { return LOCTEXT("KindRune", "Klang-Runen"); }
+		if (Kind == TEXT("rune")) { return LOCTEXT("KindRune", "Licht-Runen"); }
 		return FText::FromName(Kind);
 	}
 

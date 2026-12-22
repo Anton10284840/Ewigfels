@@ -915,7 +915,7 @@ void AEwigfelsCharacter::HandleCastFailed(FName SpellId, EEwigfelsCastFailReason
 		ShowMessage(LOCTEXT("NoAtem", "Kein Atem"), FLinearColor(0.45f, 0.7f, 1.f));
 		break;
 	case EEwigfelsCastFailReason::Cooldown:
-		ShowMessage(LOCTEXT("Cooldown", "Weise klingt noch nach"), FLinearColor(0.8f, 0.8f, 0.85f), 0.8f);
+		ShowMessage(LOCTEXT("Cooldown", "Siegel lädt noch"), FLinearColor(0.8f, 0.8f, 0.85f), 0.8f);
 		break;
 	case EEwigfelsCastFailReason::CannotAct:
 		ShowMessage(LOCTEXT("CannotAct", "Gerade nicht möglich"), FLinearColor(0.8f, 0.8f, 0.85f), 0.8f);
@@ -970,7 +970,7 @@ void AEwigfelsCharacter::HandleParried(AActor* Attacker, FVector Location)
 	}
 	if (IsLocallyControlled())
 	{
-		ShowMessage(LOCTEXT("Parry", "Reinklang!"), FLinearColor(1.f, 0.95f, 0.7f), 1.f);
+		ShowMessage(LOCTEXT("Parry", "Reinschein!"), FLinearColor(1.f, 0.95f, 0.7f), 1.f);
 	}
 }
 

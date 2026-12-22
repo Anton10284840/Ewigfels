@@ -75,8 +75,12 @@ protected:
 	UPROPERTY(ReplicatedUsing = OnRep_ObjectId)
 	FName ObjectId;
 
-	UPROPERTY(Replicated)
+	UPROPERTY(ReplicatedUsing = OnRep_Holder)
 	TObjectPtr<AActor> Holder;
+
+	/** Kollision wird nicht repliziert: Gegriffenes darf auch bei Mitspielern nicht im Weg sein. */
+	UFUNCTION()
+	void OnRep_Holder();
 
 	UFUNCTION()
 	void OnRep_ObjectId();

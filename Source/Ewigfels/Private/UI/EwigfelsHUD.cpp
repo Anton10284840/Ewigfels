@@ -157,7 +157,7 @@ void AEwigfelsHUD::HandleHit(const FEwigfelsHitEvent& Event)
 	switch (Event.Result)
 	{
 	case EEwigfelsHitResult::Parried:
-		N.Text = LOCTEXT("Parried", "Reinklang!").ToString();
+		N.Text = LOCTEXT("Parried", "Reinschein!").ToString();
 		N.Color = FLinearColor(1.f, 0.96f, 0.6f);
 		N.Scale = 1.5f;
 		break;
@@ -1005,7 +1005,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		{ EAction::Dodge,        LOCTEXT("HDodge", "Ausweichen") },
 		{ EAction::Cast,         LOCTEXT("HCast", "Funkenstoß") },
 		{ EAction::Shield,       LOCTEXT("HShield", "Schild (kurz vor Treffer = Konter)") },
-		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Weise 1–6 wirken") },
+		{ EAction::QuickSlots,   LOCTEXT("HQuick", "Siegel 1–6 wirken") },
 		{ EAction::Sets,         LOCTEXT("HSets", "Zauber-Set wechseln") },
 		{ EAction::Book,         LOCTEXT("HBook", "Zauberbuch: 4 Sets belegen") },
 		{ EAction::LockOn,       LOCTEXT("HLock", "Ziel aufschalten") },
@@ -1030,7 +1030,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		Text(Row.Label.ToString(), LabelX, RowY + S(2.f), HudSoft, Small(), 1.f);
 		RowY += RowH;
 	}
-	Text(LOCTEXT("HTip", "Tipp: einfrieren, dann Hammerton = Zerspringen").ToString(), Col, RowY + S(4.f), WithAlpha(HudAqua, 0.9f), Small(), 0.9f);
+	Text(LOCTEXT("HTip", "Tipp: einfrieren, dann Hammerglanz = Zerspringen").ToString(), Col, RowY + S(4.f), WithAlpha(HudAqua, 0.9f), Small(), 0.9f);
 }
 
 // --- Zauberbuch ----------------------------------------------------------
@@ -1096,7 +1096,7 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 
 	// Titel
 	TextC(LOCTEXT("BookTitle", "Zauberbuch").ToString(), CX, S(70.f), WithAlpha(HudGold, B), Large(), 1.6f);
-	TextC(LOCTEXT("BookSub", "Belege 4 Sets mit je 4 Weisen").ToString(), CX, S(112.f), WithAlpha(HudSoft, 0.85f * B), Medium(), 0.9f);
+	TextC(LOCTEXT("BookSub", "Belege 4 Sets mit je 6 Siegeln").ToString(), CX, S(112.f), WithAlpha(HudSoft, 0.85f * B), Medium(), 0.9f);
 
 	// Set-Reiter: Set 1–4, das bearbeitete leuchtet, das im Kampf aktive ist markiert
 	const int32 EditSet = Book->GetEditSet();
@@ -1240,7 +1240,7 @@ void AEwigfelsHUD::DrawSpellbook(AEwigfelsCharacter* Player)
 	}
 	if (Cards.Num() == 0)
 	{
-		TextC(LOCTEXT("NoCards", "Noch keine Weisen gelernt – geh in den Unterricht!").ToString(), CX, CY, WithAlpha(HudSoft, B), Medium(), 1.f);
+		TextC(LOCTEXT("NoCards", "Noch keine Siegel gelernt – geh in den Unterricht!").ToString(), CX, CY, WithAlpha(HudSoft, B), Medium(), 1.f);
 	}
 	if (bOpen)
 	{
