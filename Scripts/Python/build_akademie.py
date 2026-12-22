@@ -378,11 +378,12 @@ return col * lerp(1, 0.75, Wet);
 def mat_regen():
     """Fallende Tropfen-Striche: durchscheinend, vom Licht getroffen; Bewegung im Material (Fall = 0: steht still)."""
     g = Graph("M_Akad_Regen")
+    g.m.set_editor_property("used_with_instanced_static_meshes", True)   # AEwigfelsSky setzt die Zellen als Instanzen
     g.m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
     g.m.set_editor_property("two_sided", True)
     g.m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
     g.out(g.farbe("Color", (0.75, 0.85, 1.0))[0], "", "MP_BASE_COLOR")
-    g.out(g.scalar("Deckung", 0.32)[0], "", "MP_OPACITY")
+    g.out(g.scalar("Deckung", 0.4)[0], "", "MP_OPACITY")
     g.out(g.scalar("Rauheit", 0.4)[0], "", "MP_ROUGHNESS")
     c = g.custom("float h = 1000; return float3(0, 0, Fall * h * (frac(VC.r - T * lerp(0.95, 1.15, frac(VC.r * 37))) - VC.r));",
                  {"VC": (g.node("VertexColor"), ""), "T": (g.node("Time"), ""), "Fall": g.scalar("Fall", 1.0)}, {})

@@ -15,6 +15,7 @@
 #include "World/EwigfelsMissionProp.h"
 #include "World/EwigfelsStoryNPC.h"
 #include "World/EwigfelsTestArena.h"
+#include "World/EwigfelsSky.h"
 #include "WorldState/EwigfelsWorldStateSubsystem.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
@@ -786,6 +787,10 @@ void AEwigfelsMissionDirector::StartFog(float Scale)
 		if (!It)
 		{
 			return;
+		}
+		if (AEwigfelsSky* Sky = AEwigfelsSky::Find(GetWorld()))
+		{
+			Sky->ShowMapLight(); // sonst wäre der Nebel von gerade eben der Grundwert
 		}
 		FogActor = *It;
 		FogBase = FogActor->GetComponent()->FogDensity;

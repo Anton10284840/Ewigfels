@@ -40,4 +40,8 @@ public:
 	/** Lio kämpft im Übungshof mit. */
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Begleiter")
 	bool bCompanion = true;
+
+	/** Tag, Nacht und Wetter im Übungshof. Aus = immer Abendlicht. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Himmel")
+	bool bDayCycle = true;
 };

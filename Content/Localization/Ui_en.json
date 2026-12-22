@@ -2,6 +2,14 @@
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
   {
+   "de": "Tag, Nacht und Wetter im Übungshof: ja",
+   "en": "Day, night and weather in the training yard: yes"
+  },
+  {
+   "de": "Tag, Nacht und Wetter im Übungshof: nein",
+   "en": "Day, night and weather in the training yard: no"
+  },
+  {
    "de": "Lio kämpft im Übungshof mit: ja",
    "en": "Lio fights in the training yard: yes"
   },

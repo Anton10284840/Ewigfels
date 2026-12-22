@@ -146,6 +146,10 @@ void SEwigfelsTitleWidget::Rebuild()
 		{
 			return S->bCompanion ? LOCTEXT("CompanionOn", "Lio kämpft im Übungshof mit: ja") : LOCTEXT("CompanionOff", "Lio kämpft im Übungshof mit: nein");
 		}), FText::GetEmpty(), [S]() { S->bCompanion = !S->bCompanion; });
+		AddEntry(TAttribute<FText>::CreateLambda([S]()
+		{
+			return S->bDayCycle ? LOCTEXT("DayCycleOn", "Tag, Nacht und Wetter im Übungshof: ja") : LOCTEXT("DayCycleOff", "Tag, Nacht und Wetter im Übungshof: nein");
+		}), FText::GetEmpty(), [S]() { S->bDayCycle = !S->bDayCycle; });
 		AddEntry(TAttribute<FText>::CreateLambda([]()
 		{
 			return EwigfelsLanguage::Get() == TEXT("en") ? FText::AsCultureInvariant(TEXT("Language: English")) : FText::AsCultureInvariant(TEXT("Sprache: Deutsch"));

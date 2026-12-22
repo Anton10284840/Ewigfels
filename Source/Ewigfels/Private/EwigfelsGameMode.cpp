@@ -5,6 +5,7 @@
 #include "Character/EwigfelsCharacter.h"
 #include "UI/EwigfelsHUD.h"
 #include "World/EwigfelsMissionDirector.h"
+#include "World/EwigfelsSky.h"
 #include "World/EwigfelsTestArena.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -30,6 +31,10 @@ void AEwigfelsGameMode::InitGame(const FString& MapName, const FString& Options,
 	}
 
 	UWorld* World = GetWorld();
+	if (AEwigfelsSky::CanRunIn(World) && !AEwigfelsSky::Find(World))
+	{
+		World->SpawnActor<AEwigfelsSky>(); // Tag, Nacht und Wetter
+	}
 	if (!bAutoSpawnTestArena || !World)
 	{
 		return;
