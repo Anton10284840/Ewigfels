@@ -69,7 +69,7 @@
       "id": "verstummen",
       "category": "alle",
       "catalog_id": "K53",
-      "name": {"de": "Verstummen", "en": "Silencing"},
+      "name": {"de": "Erlöschen", "en": "Extinguish"},
       "incantation": "Conticuum",
       "school": "Ur",
       "chord": ["Urton", "Urton", "Urton"],
@@ -80,8 +80,8 @@
       "recovery": 0.6,
       "hands": "two",
       "description": {
-        "de": "Löscht alle Siegel um dich herum: Schilde brechen, Zauber reißen ab, Gegner verstummen 5 s.",
-        "en": "Snuffs out every sigil around you: shields break, spells snap, foes fall mute for 5 s."
+        "de": "Löscht alle Siegel um dich herum: Schilde brechen, Zauber reißen ab, Gegner bleiben 5 s dunkel.",
+        "en": "Snuffs out every sigil around you: shields break, spells snap, foes go dark for 5 s."
       },
       "delivery": {"type": "area", "radius": 750},
       "effects": [{"type": "interrupt", "amount": 1.0}, {"type": "status", "status": "muted", "duration": 5}],

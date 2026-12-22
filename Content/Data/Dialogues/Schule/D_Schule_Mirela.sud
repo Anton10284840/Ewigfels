@@ -16,9 +16,9 @@ Mirela: Ich hör dir zu.
   [if {quest.S111} == 2]
   * Der Lichtspur aus Brandheim ...
     [event emotion `sad`]
-    Mirela: Das Schlummerlicht. Ja. Ich höre es manchmal nachts, obwohl ich weit weg bin.
-    Mirela: Er klingt wie du. Nicht die Stimme. Die Art, wie er zittert. Ich weiß nicht, was das heißt. Ich wollte es dir nur sagen.
+    Mirela: Das Schlummerlicht. Ja. Ich sehe es manchmal nachts leuchten, obwohl ich weit weg bin.
+    Mirela: Er flackert wie du. Nicht die Farbe. Die Art, wie er zittert. Ich weiß nicht, was das heißt. Ich wollte es dir nur sagen.
     [goto themen]
   [endif]
   * Bis bald, Mirela.
-    Mirela: Bis bald. Ich höre, wenn du kommst. Du klingst anders als die anderen.
+    Mirela: Bis bald. Ich sehe, wenn du kommst. Du leuchtest anders als die anderen.

@@ -99,7 +99,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Leuchtende Noten regnen über dir, wenn du spielst.", "en": "Glowing notes rain down above you while you play."
+    "de": "Leuchtende Runen regnen über dir, wenn du spielst.", "en": "Glowing runes rain down above you while you play."
    },
    "learn": {
     "how": "meister",
@@ -288,7 +288,7 @@
    "unlock": 2,
    "cost": 3,
    "description": {
-    "de": "Ein altes Lied, das Echos aus dem Nachbild beruhigt.", "en": "An old song that soothes echoes from the Afterimage."
+    "de": "Ein altes Licht, das Echos aus dem Nachbild beruhigt.", "en": "An old light that soothes echoes from the Afterimage."
    },
    "learn": {
     "how": "kael",

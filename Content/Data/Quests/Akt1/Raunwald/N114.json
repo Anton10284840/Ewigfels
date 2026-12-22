@@ -197,8 +197,8 @@
     {
       "id": "s5a_lied",
       "text": {
-        "de": "Die Puppe singt ihre Zeile, schief. Sing sie richtig mit.",
-        "en": "The doll sings its line, off-key. Sing it properly with it."
+        "de": "Die Puppe zeichnet ihre Linie, krumm. Zeichne sie richtig nach.",
+        "en": "The doll draws its line, crooked. Trace it properly."
       },
       "objectives": [
         {
@@ -206,8 +206,8 @@
           "kind": "custom",
           "target": "Pilzlied_Mitsingen",
           "text": {
-            "de": "Sing die Zeile mit (Rhythmus)",
-            "en": "Sing the line along (rhythm)"
+            "de": "Zeichne die Linie mit (Rhythmus)",
+            "en": "Trace the line along (rhythm)"
           }
         }
       ],

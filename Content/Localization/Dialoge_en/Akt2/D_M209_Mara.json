@@ -88,8 +88,8 @@
   {
    "line": 22,
    "kind": "line",
-   "de": "Drei. Vier. Takt halten. Takt halten.",
-   "en": "Three. Four. Keep time. Keep time."
+   "de": "Drei. Vier. Gleichschritt halten. Gleichschritt halten.",
+   "en": "Three. Four. Keep in step. Keep in step."
   },
   {
    "line": 23,
@@ -106,7 +106,7 @@
   {
    "line": 26,
    "kind": "line",
-   "de": "Novizen. Im Takt.",
+   "de": "Novizen. Im Gleichschritt.",
    "en": "Novices. In step."
   }
  ]

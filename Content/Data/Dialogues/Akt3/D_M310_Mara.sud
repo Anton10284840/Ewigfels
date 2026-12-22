@@ -26,7 +26,7 @@ Mara: Mein Befehl ist, dich zum Lichtlosen zu bringen. Lebend. Ich kann ihn nich
   * (Es beenden)
     [event emotion `scared`]
     Lio: Nein ... nicht ... bitte ...
-    Mara: Takt halten, Lio. Takt halten.
+    Mara: Gleichschritt halten, Lio. Gleichschritt halten.
     [set flag.E3_MaraKilled true]
     [set flag.E3_Decided true]
   * Ich übergebe dich der Hafenwache.
@@ -49,7 +49,7 @@ Mara: ... Das ist ... das hab ich dir beigebracht. Am Kai. Da warst du sieben.
 Lio: Jeden Abend. Fünf Jahre lang. Damit du es hörst, wo auch immer du bist.
 [event emotion `sad`]
 Mara: Lio ...
-Mara: (Sie nimmt die Hand. Dann weint sie. Zum ersten Mal ohne Takt.)
+Mara: (Sie nimmt die Hand. Dann weint sie. Zum ersten Mal aus dem Gleichschritt.)
 [set flag.E3_MaraRedeemed true]
 [set flag.E3_Decided true]
 [else]
@@ -57,7 +57,7 @@ Mara: (Sie nimmt die Hand. Dann weint sie. Zum ersten Mal ohne Takt.)
 Mara: Nein. Nicht so. Nicht mit Mitleid.
 Lio: Mara, warte!
 Mara: Pass auf ihn auf. Das kannst du besser als ich.
-Mara: (Ein einziger Taktschlag. Sand wirbelt auf. Als er sich legt, ist sie fort.)
+Mara: (Ein einziger Lichtpuls. Sand wirbelt auf. Als er sich legt, ist sie fort.)
 [set flag.Mara_Fled true]
 [set flag.E3_MaraPrisoner true]
 [set flag.E3_Decided true]

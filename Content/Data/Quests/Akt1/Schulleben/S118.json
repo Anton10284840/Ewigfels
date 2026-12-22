@@ -21,8 +21,8 @@
     {
       "id": "s1_glocke",
       "text": {
-        "de": "Summe alle vier Turmlichter hintereinander an der Lichtkrone.",
-        "en": "Hum all four tower lights in a row at the Light Crown."
+        "de": "Zeichne alle vier Turmlichter hintereinander an der Lichtkrone.",
+        "en": "Draw all four tower lights in a row at the Light Crown."
       },
       "objectives": [
         {
@@ -31,8 +31,8 @@
           "target": "Gruenderzimmer_Melodien",
           "marker": "Stimmglocke",
           "text": {
-            "de": "Summe die vier Turmlichter",
-            "en": "Hum the four tower lights"
+            "de": "Zeichne die vier Turmlichter",
+            "en": "Draw the four tower lights"
           }
         }
       ],

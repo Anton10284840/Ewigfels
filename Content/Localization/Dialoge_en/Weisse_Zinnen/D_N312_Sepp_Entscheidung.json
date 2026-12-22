@@ -22,14 +22,14 @@
   {
    "line": 8,
    "kind": "choice",
-   "de": "Lassen Sie die Ader. Summkäse und keine Wölfe.",
-   "en": "Leave the vein. Humming cheese and no wolves."
+   "de": "Lassen Sie die Ader. Glimmkäse und keine Wölfe.",
+   "en": "Leave the vein. Glowing cheese and no wolves."
   },
   {
    "line": 11,
    "kind": "line",
-   "de": "Summkäse. Das klingt gut. Das schreib ich auf das Schild. „Der einzige Käse, der zurückzeichnet.“",
-   "en": "Humming cheese. Sounds good. I'll put that on the sign. “The only cheese that draws back.”"
+   "de": "Glimmkäse. Das klingt gut. Das schreib ich auf das Schild. „Der einzige Käse, der zurückleuchtet.“",
+   "en": "Glowing cheese. Sounds good. I'll put that on the sign. “The only cheese that glows back.”"
   },
   {
    "line": 12,
@@ -52,8 +52,8 @@
   {
    "line": 16,
    "kind": "line",
-   "de": "Hier, nimm Gold. Und ein Stück vom letzten Summkäse. Für die Erinnerung.",
-   "en": "Here, take some gold. And a piece of the last humming cheese. Something to remember us by."
+   "de": "Hier, nimm Gold. Und ein Stück vom letzten Glimmkäse. Für die Erinnerung.",
+   "en": "Here, take some gold. And a piece of the last glowing cheese. Something to remember us by."
   }
  ]
 }

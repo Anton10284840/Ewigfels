@@ -15,7 +15,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Summen zeigt die Grundrune eines Dings, und damit, welches Siegel darauf wirkt. Der Schlüssel zum Probieren.", "en": "A hum reveals an object's Prime Rune, and with it which Sigil works on it. The key to experimenting."
+    "de": "Ein Fingerstrich zeigt die Grundrune eines Dings, und damit, welches Siegel darauf wirkt. Der Schlüssel zum Probieren.", "en": "A stroke of the finger reveals an object's Prime Rune, and with it which Sigil works on it. The key to experimenting."
    },
    "learn": {
     "how": "unterricht",
@@ -78,7 +78,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Gegenstand klingt anders: Glas wie Holz, Holz wie Glocke.", "en": "An object sounds different: glass like wood, wood like a bell."
+    "de": "Ein Gegenstand schimmert anders: Glas wie Holz, Holz wie Gold.", "en": "An object shimmers differently: glass like wood, wood like gold."
    },
    "learn": {
     "how": "unterricht",
@@ -246,7 +246,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Lässt eine Zielglocke aus 30 m klingen (Übungsstand, Rätsel).", "en": "Rings a target bell from 30 m (practice range, puzzles)."
+    "de": "Lässt eine Zielscheibe aus 30 m aufleuchten (Übungsstand, Rätsel).", "en": "Lights up a target from 30 m (practice range, puzzles)."
    },
    "learn": {
     "how": "unterricht",
@@ -351,7 +351,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Ein Gegenstand klingelt, wenn ihn jemand berührt (Zimmer schützen, Fallen).", "en": "An object rings when someone touches it (guard your room, traps)."
+    "de": "Ein Gegenstand leuchtet auf, wenn ihn jemand berührt (Zimmer schützen, Fallen).", "en": "An object flares up when someone touches it (guard your room, traps)."
    },
    "learn": {
     "how": "unterricht",
@@ -729,7 +729,7 @@
    "unlock": 1,
    "cost": 4,
    "description": {
-    "de": "Papier faltet sich zu einem summenden Papierfalter, der einen Brief zustellt.", "en": "Paper folds itself into a humming paper moth that delivers a letter."
+    "de": "Papier faltet sich zu einem glimmenden Papierfalter, der einen Brief zustellt.", "en": "Paper folds itself into a glimmering paper moth that delivers a letter."
    },
    "learn": {
     "how": "unterricht",

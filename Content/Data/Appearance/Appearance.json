@@ -629,7 +629,7 @@
   {
    "id": "tattoo_noten_hals",
    "name": {
-    "de": "Notenranke am Hals",
+    "de": "Runenranke am Hals",
     "en": "Rune vine (neck)"
    },
    "kind": "tattoo",
@@ -1090,7 +1090,7 @@
    "id": "tasche_notenmappe",
    "slot": "tasche",
    "name": {
-    "de": "Notenmappe",
+    "de": "Runenmappe",
     "en": "Rune satchel"
    },
    "asset": "/Game/Characters/Player/Outfit/SK_tasche_notenmappe.SK_tasche_notenmappe",

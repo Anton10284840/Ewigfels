@@ -414,7 +414,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Du summst einen Marsch und läufst 60 s etwas schneller.", "en": "You hum a march and run a bit faster for 60 s."
+    "de": "Du zeichnest eine Laufrune und läufst 60 s etwas schneller.", "en": "You draw a running rune and run a bit faster for 60 s."
    },
    "learn": {
     "how": "entdecken",

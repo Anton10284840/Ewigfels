@@ -130,8 +130,8 @@
   {
    "line": 29,
    "kind": "line",
-   "de": "Takt halten, Lio. Takt halten.",
-   "en": "Keep the beat, Lio. Keep the beat."
+   "de": "Gleichschritt halten, Lio. Gleichschritt halten.",
+   "en": "Keep in step, Lio. Keep in step."
   },
   {
    "line": 32,
@@ -196,8 +196,8 @@
   {
    "line": 52,
    "kind": "line",
-   "de": "(Sie nimmt die Hand. Dann weint sie. Zum ersten Mal ohne Takt.)",
-   "en": "(She takes the hand. Then she cries. For the first time, out of rhythm.)"
+   "de": "(Sie nimmt die Hand. Dann weint sie. Zum ersten Mal aus dem Gleichschritt.)",
+   "en": "(She takes the hand. Then she cries. For the first time, out of step.)"
   },
   {
    "line": 57,
@@ -220,8 +220,8 @@
   {
    "line": 60,
    "kind": "line",
-   "de": "(Ein einziger Taktschlag. Sand wirbelt auf. Als er sich legt, ist sie fort.)",
-   "en": "(A single beat. Sand whirls up. When it settles, she is gone.)"
+   "de": "(Ein einziger Lichtpuls. Sand wirbelt auf. Als er sich legt, ist sie fort.)",
+   "en": "(A single pulse of light. Sand whirls up. When it settles, she is gone.)"
   }
  ]
 }

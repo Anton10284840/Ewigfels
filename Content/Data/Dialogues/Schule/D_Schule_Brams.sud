@@ -18,7 +18,7 @@ Brams: NOCH WAS? Verzeihung. Noch was?
   [if {quest.M107} == 2]
   * Ihr Stuhl hat neulich gesungen.
     [event emotion `smirk`]
-    Brams: HA! Der Stuhl! Ich hab mich so erschrocken, dass ich zwei Töne höher gesprochen hab! Eine Quietschnote, sauber gestimmt. Wer immer das war ...
+    Brams: HA! Der Stuhl! Ich hab mich so erschrocken, dass ich zwei Töne höher gesprochen hab! Eine Quietschrune, sauber gezeichnet. Wer immer das war ...
     Brams: ... bekommt eine Zwei in Schlagsiegel. Für Präzision. Und eine Strafarbeit. Für Frechheit.
     [goto themen]
   [endif]

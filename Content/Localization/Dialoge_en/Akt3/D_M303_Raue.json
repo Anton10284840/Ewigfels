@@ -4,8 +4,8 @@
   {
    "line": 3,
    "kind": "set",
-   "de": "Choralist Benedikt Raue",
-   "en": "Choralist Benedikt Raue"
+   "de": "Schatten Benedikt Raue",
+   "en": "Shade Benedikt Raue"
   },
   {
    "line": 6,
@@ -52,7 +52,7 @@
   {
    "line": 15,
    "kind": "line",
-   "de": "Matrosen. Im Takt.",
+   "de": "Matrosen. Im Gleichschritt.",
    "en": "Sailors. In step."
   }
  ]

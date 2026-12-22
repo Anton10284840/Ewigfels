@@ -44,8 +44,8 @@
           "kind": "cast",
           "target": "A_Tischlied",
           "text": {
-            "de": "Summe das Tischzauber mit",
-            "en": "Hum along to the Table Charm"
+            "de": "Zeichne den Tischzauber mit",
+            "en": "Trace along with the Table Charm"
           }
         }
       ],
@@ -102,8 +102,8 @@
           "target": "A_Turmmelodie",
           "marker": "Turmtuer",
           "text": {
-            "de": "Summe die Turmlicht an der Tür",
-            "en": "Hum the Towerlight at the door"
+            "de": "Zeichne das Turmlicht an der Tür",
+            "en": "Draw the Towerlight at the door"
           }
         }
       ],

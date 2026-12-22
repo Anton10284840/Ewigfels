@@ -57,7 +57,7 @@
    "unlock": 1,
    "cost": 3,
    "description": {
-    "de": "Lässt die Torlicht des Gegners klingen, wenn der Ball nah genug ist.", "en": "Sets off the opponent's goal light when the ball gets close enough."
+    "de": "Lässt das Torlicht des Gegners aufleuchten, wenn der Ball nah genug ist.", "en": "Lights up the opponent's goal light when the ball gets close enough."
    },
    "learn": {
     "how": "unterricht",

@@ -12,7 +12,7 @@ Morgenroth: Fragen Sie ruhig weiter. Die Nacht ist lang.
     [goto themen]
   * Erzählen Sie mir von den Monden.
     Morgenroth: Ilse ist die Ruhige. Groß, silbern, sie singt in tiefen, langen Tönen. Morn ist die Unruhige. Klein, rot, schnell, sie stottert.
-    Morgenroth: Wenn beide voll sind, singen sie zusammen. Und dann hört man auch, was darunter liegt. Was man lieber nicht hören will.
+    Morgenroth: Wenn beide voll sind, singen sie zusammen. Und dann sieht man auch, was darunter liegt. Was man lieber nicht sehen will.
     [goto themen]
   [if {flag.Urton_Awakened} > 0]
   * Hören Sie auch mich?

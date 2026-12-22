@@ -168,7 +168,7 @@
     {
       "id": "Dirigentenwache",
       "name": {
-        "de": "Dirigentenwache",
+        "de": "Wache des Lichtlosen",
         "en": "Lightless Guard"
       },
       "group": "StilleHand",
@@ -1332,8 +1332,8 @@
     {
       "id": "Boss_LetzterSaenger",
       "name": {
-        "de": "Der Letzte Sänger",
-        "en": "The Last Singer"
+        "de": "Der Letzte Zeichner",
+        "en": "The Last Scribe"
       },
       "kind": "region",
       "region": "Kaelschlucht",

@@ -58,14 +58,14 @@
   {
    "line": 19,
    "kind": "line",
-   "de": "Das Schlummerlicht. Ja. Ich höre es manchmal nachts, obwohl ich weit weg bin.",
-   "en": "The Slumberlight. Yes. I hear it sometimes at night, even though I'm far away."
+   "de": "Das Schlummerlicht. Ja. Ich sehe es manchmal nachts leuchten, obwohl ich weit weg bin.",
+   "en": "Slumberlight. Yes. Sometimes I see it glowing at night, even though I'm far away."
   },
   {
    "line": 20,
    "kind": "line",
-   "de": "Er klingt wie du. Nicht die Stimme. Die Art, wie er zittert. Ich weiß nicht, was das heißt. Ich wollte es dir nur sagen.",
-   "en": "It sounds like you. Not the voice. The way it trembles. I don't know what that means. I just wanted to tell you."
+   "de": "Er flackert wie du. Nicht die Farbe. Die Art, wie er zittert. Ich weiß nicht, was das heißt. Ich wollte es dir nur sagen.",
+   "en": "It flickers like you. Not the colour. The way it trembles. I don't know what that means. I just wanted to tell you."
   },
   {
    "line": 23,
@@ -76,8 +76,8 @@
   {
    "line": 24,
    "kind": "line",
-   "de": "Bis bald. Ich höre, wenn du kommst. Du klingst anders als die anderen.",
-   "en": "See you soon. I hear when you're coming. You sound different from the others."
+   "de": "Bis bald. Ich sehe, wenn du kommst. Du leuchtest anders als die anderen.",
+   "en": "See you soon. I can see when you're coming. You glow differently from the others."
   }
  ]
 }

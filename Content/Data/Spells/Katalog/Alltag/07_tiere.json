@@ -120,7 +120,7 @@
    "unlock": 1,
    "cost": 2,
    "description": {
-    "de": "Glimmermotten zeigen auf ihren Flügeln das Muster einer Melodie (Rätselhinweis).", "en": "Glimmer moths show the pattern of a melody on their wings (puzzle hint)."
+    "de": "Glimmermotten zeigen auf ihren Flügeln das Muster einer Zeichenfolge (Rätselhinweis).", "en": "Glimmer moths show the pattern of a rune sequence on their wings (puzzle hint)."
    },
    "learn": {
     "how": "kreatur",

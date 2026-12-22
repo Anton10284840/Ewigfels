@@ -4,8 +4,8 @@
   {
    "id": "edda",
    "name": {"de": "Magistra Edda Vornholt", "en": "Magistra Edda Vornholt"},
-   "role": {"de": "Lehrerin Klangkunde und Kael", "en": "Teacher of Runelore and Kael"},
-   "place": {"de": "Nocturna, Klangkunde-Saal", "en": "Nocturna, Runelore Hall"},
+   "role": {"de": "Lehrerin Runenkunde und Kael", "en": "Teacher of Runelore and Kael"},
+   "place": {"de": "Nocturna, Runenkunde-Saal", "en": "Nocturna, Runelore Hall"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Klangkunde",
@@ -104,7 +104,7 @@
   {
    "id": "staub",
    "name": {"de": "Herr Fennimore Staub", "en": "Mr Fennimore Staub"},
-   "role": {"de": "Bibliothekar im „Gehör“, spricht nur im Flüsterton, kennt jedes Buch am Klang", "en": "Librarian of the “Hush”, speaks only in whispers, knows every book by its glow"},
+   "role": {"de": "Bibliothekar im „Auge“, spricht nur im Flüsterton, kennt jedes Buch am Leuchten", "en": "Librarian of the “Eye”, speaks only in whispers, knows every book by its glow"},
    "place": {"de": "Nocturna, Bibliothek", "en": "Nocturna, Library"},
    "region": "Ilsensee",
    "act": 1,
@@ -164,8 +164,8 @@
   {
    "id": "ruven",
    "name": {"de": "Ruven Falk", "en": "Ruven Falk"},
-   "role": {"de": "Schüler im 4. Jahr, Anführer des geheimen Streich-Clubs „Die Schiefen Töne“", "en": "Fourth-year student, leader of the secret prank club “The Crooked Runes”"},
-   "place": {"de": "Nocturna, geheimes Clubzimmer hinter der Notentreppe", "en": "Nocturna, secret club room behind the Rune Stairs"},
+   "role": {"de": "Schüler im 4. Jahr, Anführer des geheimen Streich-Clubs „Die Krummen Linien“", "en": "Fourth-year student, leader of the secret prank club “The Crooked Lines”"},
+   "place": {"de": "Nocturna, geheimes Clubzimmer hinter der Runentreppe", "en": "Nocturna, secret club room behind the Rune Stairs"},
    "region": "Ilsensee",
    "act": 1,
    "teaches": "Streichweisen",
@@ -254,7 +254,7 @@
   {
    "id": "puppenmacher",
    "name": {"de": "Puppenmacher Edwin Faden", "en": "Puppet-maker Edwin Faden"},
-   "role": {"de": "einziger Mensch in Krähenhain, der kein Diener der Missklinger war", "en": "The only person in Crowgrove who never served the Dimmers"},
+   "role": {"de": "einziger Mensch in Krähenhain, der kein Diener der Runenbrecher war", "en": "The only person in Crowgrove who never served the Runebreakers"},
    "place": {"de": "Krähenhain (nach Befreiung)", "en": "Crowgrove (after liberation)"},
    "region": "Raunwald",
    "act": 1,
@@ -269,7 +269,7 @@
    "region": "Kesselbrunn",
    "act": 1,
    "teaches": "Ringweisen",
-   "condition": {"de": "erste Stimmringe stimmen lassen (M104)", "en": "Have your first Rune Rings attuned (M104)"}
+   "condition": {"de": "erste Runenringe prägen lassen (M104)", "en": "Have your first Rune Rings imprinted (M104)"}
   },
   {
    "id": "hedda",
@@ -514,8 +514,8 @@
   {
    "id": "nym",
    "name": "Nym",
-   "role": {"de": "Stimme aus dem Nachhall", "en": "Voice from the Afterimage"},
-   "place": {"de": "Träume, Nachhall", "en": "Dreams, the Afterimage"},
+   "role": {"de": "Stimme aus dem Nachbild", "en": "Voice from the Afterimage"},
+   "place": {"de": "Träume, Nachbild", "en": "Dreams, the Afterimage"},
    "region": "Nachhall",
    "act": 1,
    "teaches": "Urweisen",
@@ -535,7 +535,7 @@
    "id": "echos",
    "name": "Kael-Echos",
    "role": {"de": "Echos der verlorenen Kael", "en": "Echoes of the lost Kael"},
-   "place": {"de": "Nachhall, dünne Orte", "en": "The Afterimage, thin places"},
+   "place": {"de": "Nachbild, dünne Orte", "en": "The Afterimage, thin places"},
    "region": "Nachhall",
    "act": 2,
    "teaches": "Kael-Fragmente",
@@ -544,7 +544,7 @@
   {
    "id": "bibliothek",
    "name": "Liedblätter",
-   "role": {"de": "versteckte Notenblätter, Bücher, Zettel (Bibliothek, Stumme Kammer, Welt)", "en": "Hidden rune sheets, books, notes (Library, Mute Chamber, world)"},
+   "role": {"de": "versteckte Siegelblätter, Bücher, Zettel (Bibliothek, Dunkle Kammer, Welt)", "en": "Hidden Sigil Leaves, books, notes (Library, Dark Chamber, world)"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
@@ -554,7 +554,7 @@
   {
    "id": "kreatur",
    "name": "Kreaturen",
-   "role": {"de": "Tiere, die dir ihr Lied vorsingen, wenn sie dir vertrauen", "en": "Animals that show you their light-sign once they trust you"},
+   "role": {"de": "Tiere, die dir ihr Lichtzeichen zeigen, wenn sie dir vertrauen", "en": "Animals that show you their light-sign once they trust you"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
@@ -564,7 +564,7 @@
   {
    "id": "probieren",
    "name": {"de": "Selbst entdecken", "en": "Discover Yourself"},
-   "role": {"de": "frei Grundton und Wirkart kombinieren (Probier-Modus)", "en": "Freely combine Prime Rune and effect type (experiment mode)"},
+   "role": {"de": "frei Grundrune und Wirkart kombinieren (Probier-Modus)", "en": "Freely combine Prime Rune and effect type (experiment mode)"},
    "place": "überall",
    "region": "Velmark",
    "act": 1,
