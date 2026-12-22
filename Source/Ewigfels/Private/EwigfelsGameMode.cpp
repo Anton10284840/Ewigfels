@@ -41,7 +41,8 @@ void AEwigfelsGameMode::InitGame(const FString& MapName, const FString& Options,
 	}
 	TActorIterator<AEwigfelsTestArena> ArenaIt(World);
 	AEwigfelsTestArena* Arena = ArenaIt ? *ArenaIt : nullptr;
-	if (bHasStart && !Arena)
+	const bool bYard = AEwigfelsTestArena::IsAcademyYard(World); // Akademie-Hof (build_akademie.py): Kämpfe finden dort statt
+	if (bHasStart && !Arena && !bYard)
 	{
 		return; // normales Level
 	}
@@ -50,7 +51,7 @@ void AEwigfelsGameMode::InitGame(const FString& MapName, const FString& Options,
 		FActorSpawnParameters Params;
 		Params.Name = TEXT("EwigfelsTestArena");
 		Arena = World->SpawnActor<AEwigfelsTestArena>(AEwigfelsTestArena::StaticClass(), FTransform::Identity, Params);
-		UE_LOG(LogEwigfels, Log, TEXT("GameMode: leeres Level, Testarena gespawnt"));
+		UE_LOG(LogEwigfels, Log, TEXT("GameMode: Testarena gespawnt (%s)"), bYard ? TEXT("Akademie-Hof") : TEXT("leeres Level"));
 	}
 	if (Arena && !bHasStart)
 	{

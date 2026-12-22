@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "World/EwigfelsTestArena.h"
+#include "Engine/StaticMeshActor.h"
 #include "World/EwigfelsTestNPC.h"
 #include "World/EwigfelsMirror.h"
 #include "AI/EwigfelsEnemy.h"
@@ -186,6 +187,32 @@ void AEwigfelsTestArena::OnConstruction(const FTransform& Transform)
 	for (UStaticMeshComponent* C : Cover)      { EwigfelsSpellVisuals::ApplySurface(C, TEXT("Rock"), Stone, 0.9f, FLinearColor(1.7f, 1.6f, 1.5f)); } // Fels ist sonst zu dunkel
 }
 
+bool AEwigfelsTestArena::IsAcademyYard(const UWorld* World)
+{
+	if (World)
+	{
+		for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
+		{
+			if (It->ActorHasTag(TEXT("Benchmark"))) { return true; }
+		}
+	}
+	return false;
+}
+
+void AEwigfelsTestArena::HideOwnScenery()
+{
+	TInlineComponentArray<USceneComponent*> Parts(this);
+	for (USceneComponent* Part : Parts)
+	{
+		if (UPrimitiveComponent* Prim = Cast<UPrimitiveComponent>(Part))
+		{
+			Prim->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		}
+		Part->SetVisibility(false);
+	}
+	PostProcess->bEnabled = false;
+}
+
 FTransform AEwigfelsTestArena::GetPlayerSpawn() const
 {
 	return FTransform(FRotator(0.f, 0.f, 0.f), GetActorLocation() + FVector(-1400.f, 0.f, 100.f));
@@ -194,6 +221,10 @@ FTransform AEwigfelsTestArena::GetPlayerSpawn() const
 void AEwigfelsTestArena::BeginPlay()
 {
 	Super::BeginPlay();
+	if (IsAcademyYard(GetWorld()))
+	{
+		HideOwnScenery(); // läuft auf Server und Clients: nur Wellen, Puppen, Figuren – Kulisse und Licht kommen aus der Karte
+	}
 	if (!HasAuthority())
 	{
 		return;

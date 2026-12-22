@@ -1,0 +1,769 @@
+{
+ "_info": "Aufbau des Akademie-Hofs (Scripts/Python/build_akademie.py). Orte in cm, Mitte = Brunnen, Tor im Osten (X+). Teile ohne Pfad = SM_Akad_<Name>.",
+ "seed": 7,
+ "gebaeude": {
+  "fluegel": [
+   {
+    "start": [
+     -3750,
+     3000
+    ],
+    "schritt": [
+     500,
+     0
+    ],
+    "anzahl": 16,
+    "yaw": 180,
+    "versatz": 0
+   },
+   {
+    "start": [
+     -3750,
+     -3000
+    ],
+    "schritt": [
+     500,
+     0
+    ],
+    "anzahl": 16,
+    "yaw": 0,
+    "versatz": 3
+   },
+   {
+    "start": [
+     -4000,
+     -2750
+    ],
+    "schritt": [
+     0,
+     500
+    ],
+    "anzahl": 12,
+    "yaw": -90,
+    "versatz": 1
+   }
+  ],
+  "mauer": [
+   {
+    "start": [
+     4100,
+     1000
+    ],
+    "schritt": [
+     0,
+     500
+    ],
+    "anzahl": 5,
+    "yaw": 90
+   },
+   {
+    "start": [
+     4100,
+     -1000
+    ],
+    "schritt": [
+     0,
+     -500
+    ],
+    "anzahl": 5,
+    "yaw": 90
+   }
+  ],
+  "einzeln": [
+   {
+    "teil": "Torhaus",
+    "ort": [
+     4000,
+     0,
+     0
+    ],
+    "yaw": 90
+   },
+   {
+    "teil": "Turm",
+    "ort": [
+     -3500,
+     2500,
+     0
+    ]
+   },
+   {
+    "teil": "Turm",
+    "ort": [
+     4330,
+     3500,
+     0
+    ],
+    "groesse": 0.62
+   },
+   {
+    "teil": "Turm",
+    "ort": [
+     4330,
+     -3500,
+     0
+    ],
+    "groesse": 0.55
+   },
+   {
+    "teil": "Brunnen",
+    "ort": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "efeu": [
+   [
+    "C",
+    -1500,
+    2990,
+    760,
+    180
+   ],
+   [
+    "A",
+    2250,
+    2535,
+    0,
+    180
+   ],
+   [
+    "A",
+    -250,
+    2535,
+    0,
+    180,
+    0.9
+   ],
+   [
+    "B",
+    1250,
+    2535,
+    0,
+    180
+   ],
+   [
+    "C",
+    1500,
+    -2990,
+    760,
+    0
+   ],
+   [
+    "A",
+    -1750,
+    -2535,
+    0,
+    0
+   ],
+   [
+    "B",
+    750,
+    -2535,
+    0,
+    0
+   ],
+   [
+    "A",
+    -3535,
+    -1250,
+    0,
+    -90
+   ],
+   [
+    "C",
+    -3990,
+    750,
+    760,
+    -90
+   ],
+   [
+    "C",
+    3925,
+    1450,
+    0,
+    90,
+    0.8
+   ],
+   [
+    "A",
+    3925,
+    -1500,
+    0,
+    90
+   ],
+   [
+    "B",
+    3920,
+    -2400,
+    0,
+    90
+   ],
+   [
+    "B",
+    3920,
+    2300,
+    0,
+    90
+   ],
+   [
+    "A",
+    -3040,
+    2300,
+    0,
+    -90,
+    1.2
+   ],
+   [
+    "C",
+    -3300,
+    2045,
+    0,
+    180,
+    1.1
+   ]
+  ]
+ },
+ "pflaster": {
+  "x": [
+   -4000,
+   4800
+  ],
+  "y": [
+   -3000,
+   3000
+  ]
+ },
+ "beete": {
+  "x": [
+   620,
+   3000
+  ],
+  "y": [
+   420,
+   2000
+  ],
+  "radius": 1080,
+  "buesche": []
+ },
+ "requisiten": [
+  {
+   "teil": "Laterne",
+   "orte": [
+    [
+     760,
+     760,
+     0
+    ],
+    [
+     -760,
+     760,
+     0
+    ],
+    [
+     760,
+     -760,
+     0
+    ],
+    [
+     -760,
+     -760,
+     0
+    ],
+    [
+     2000,
+     330,
+     0
+    ],
+    [
+     -2000,
+     330,
+     0
+    ],
+    [
+     2000,
+     -330,
+     0
+    ],
+    [
+     -2000,
+     -330,
+     0
+    ],
+    [
+     3350,
+     520,
+     0
+    ],
+    [
+     3350,
+     -520,
+     0
+    ]
+   ]
+  },
+  {
+   "teil": "Haengelampe",
+   "orte": [
+    [
+     -3750,
+     2770,
+     0,
+     330
+    ],
+    [
+     -2750,
+     2770,
+     0,
+     330
+    ],
+    [
+     -1750,
+     2770,
+     0,
+     330
+    ],
+    [
+     -750,
+     2770,
+     0,
+     330
+    ],
+    [
+     250,
+     2770,
+     0,
+     330
+    ],
+    [
+     1250,
+     2770,
+     0,
+     330
+    ],
+    [
+     2250,
+     2770,
+     0,
+     330
+    ],
+    [
+     3250,
+     2770,
+     0,
+     330
+    ],
+    [
+     -3750,
+     -2770,
+     0,
+     330
+    ],
+    [
+     -2750,
+     -2770,
+     0,
+     330
+    ],
+    [
+     -1750,
+     -2770,
+     0,
+     330
+    ],
+    [
+     -750,
+     -2770,
+     0,
+     330
+    ],
+    [
+     250,
+     -2770,
+     0,
+     330
+    ],
+    [
+     1250,
+     -2770,
+     0,
+     330
+    ],
+    [
+     2250,
+     -2770,
+     0,
+     330
+    ],
+    [
+     3250,
+     -2770,
+     0,
+     330
+    ],
+    [
+     -3770,
+     -2250,
+     0,
+     330
+    ],
+    [
+     -3770,
+     -1250,
+     0,
+     330
+    ],
+    [
+     -3770,
+     -250,
+     0,
+     330
+    ],
+    [
+     -3770,
+     750,
+     0,
+     330
+    ],
+    [
+     -3770,
+     1750,
+     0,
+     330
+    ]
+   ]
+  },
+  {
+   "teil": "/Game/Fab/Megascans/3D/Old_Wooden_Bench_uchpfjefa/Raw/uchpfjefa_tier_0/StaticMeshes/uchpfjefa_tier_0",
+   "aufsetzen": true,
+   "orte": [
+    [
+     1500,
+     2150,
+     180
+    ],
+    [
+     -1700,
+     2150,
+     180
+    ],
+    [
+     -1250,
+     -300,
+     90
+    ]
+   ]
+  },
+  {
+   "teil": "/Game/Fab/Megascans/3D/Old_Wooden_Bench_ueigebjfa/Raw/ueigebjfa_tier_0/StaticMeshes/ueigebjfa_tier_0",
+   "aufsetzen": true,
+   "orte": [
+    [
+     1300,
+     -2150,
+     0
+    ],
+    [
+     -2300,
+     -2150,
+     0
+    ],
+    [
+     1250,
+     300,
+     270
+    ]
+   ]
+  },
+  {
+   "teil": "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B",
+   "orte": [
+    [
+     1900,
+     1250,
+     40,
+     5
+    ]
+   ],
+   "groesse": 1.0
+  },
+  {
+   "teil": "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A",
+   "orte": [
+    [
+     -1900,
+     1300,
+     140,
+     5
+    ]
+   ],
+   "groesse": 0.85
+  },
+  {
+   "teil": "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A",
+   "orte": [
+    [
+     -1500,
+     -1450,
+     250,
+     5
+    ]
+   ],
+   "groesse": 0.95
+  },
+  {
+   "teil": "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B",
+   "orte": [
+    [
+     2100,
+     -1200,
+     10,
+     5
+    ]
+   ],
+   "groesse": 0.85
+  }
+ ],
+ "laub": {
+  "felder": [
+   [
+    600,
+    3200,
+    400,
+    2300,
+    60
+   ],
+   [
+    -3200,
+    -600,
+    400,
+    2300,
+    60
+   ],
+   [
+    -3200,
+    -600,
+    -2300,
+    -400,
+    60
+   ],
+   [
+    600,
+    3200,
+    -2300,
+    -400,
+    60
+   ],
+   [
+    1100,
+    4700,
+    -380,
+    380,
+    25
+   ],
+   [
+    -3400,
+    3900,
+    -2500,
+    -2100,
+    30
+   ],
+   [
+    -3400,
+    3900,
+    2100,
+    2500,
+    30
+   ]
+  ]
+ },
+ "wald": {
+  "ursprung_x": 4800,
+  "gruppen": [
+   {
+    "name": "Baeume vorn",
+    "teile": [
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_A",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_B",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_C",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_D",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_C",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_D"
+    ],
+    "anzahl": 60,
+    "x": [
+     5200,
+     11300
+    ],
+    "y": [
+     -6000,
+     6000
+    ],
+    "abstand": 620,
+    "sperrt": true,
+    "weg_frei": 520,
+    "groesse": [
+     0.85,
+     1.3
+    ],
+    "versenkt": 15
+   },
+   {
+    "name": "Baeume hinten",
+    "teile": [
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_A",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_B",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_C",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_D",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_C",
+     "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_D"
+    ],
+    "anzahl": 170,
+    "x": [
+     10800,
+     19300
+    ],
+    "y": [
+     -9000,
+     9000
+    ],
+    "abstand": 600,
+    "sperrt": true,
+    "weg_frei": 250,
+    "groesse": [
+     1.0,
+     1.5
+    ],
+    "versenkt": 20
+   },
+   {
+    "name": "Setzlinge",
+    "teile": [
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_A",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_B",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_C",
+     "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_D"
+    ],
+    "anzahl": 90,
+    "x": [
+     5000,
+     12800
+    ],
+    "y": [
+     -5500,
+     5500
+    ],
+    "abstand": 180,
+    "weg_frei": 330,
+    "groesse": [
+     0.7,
+     1.3
+    ],
+    "versenkt": 5
+   },
+   {
+    "name": "Felsen",
+    "teile": [
+     "/Game/Fab/Megascans/3D/Mossy_Rock_Formation_plFhY/Raw/plFhY_tier_0/StaticMeshes/plFhY_tier_0",
+     "/Game/Fab/Mossy_Beach_Boulder_Photoscan/mossy_beach_boulder_photoscan/StaticMeshes/mossy_beach_boulder_photoscan"
+    ],
+    "anzahl": 34,
+    "x": [
+     5100,
+     12800
+    ],
+    "y": [
+     -5000,
+     5000
+    ],
+    "abstand": 300,
+    "weg_frei": 380,
+    "groesse": [
+     0.6,
+     2.4
+    ],
+    "meter": true
+   },
+   {
+    "name": "Farn",
+    "teile": [
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarA",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarB",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarC",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarD",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarE",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarF",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarG",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarH",
+     "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarI"
+    ],
+    "anzahl": 650,
+    "x": [
+     4900,
+     11800
+    ],
+    "y": [
+     -4500,
+     4500
+    ],
+    "weg_frei": 260,
+    "groesse": [
+     0.8,
+     1.5
+    ],
+    "dichte_vorn": 1.5,
+    "versenkt": 3
+   },
+   {
+    "name": "Gras",
+    "teile": [
+     "Gras_Hoch"
+    ],
+    "anzahl": 420,
+    "x": [
+     4850,
+     10800
+    ],
+    "y": [
+     -4000,
+     4000
+    ],
+    "weg_frei": 280,
+    "groesse": [
+     0.7,
+     1.2
+    ],
+    "dichte_vorn": 1.5,
+    "versenkt": 4
+   },
+   {
+    "name": "Laub",
+    "teile": [
+     "Laub_A",
+     "Laub_B"
+    ],
+    "anzahl": 700,
+    "x": [
+     4820,
+     10800
+    ],
+    "y": [
+     -3500,
+     3500
+    ],
+    "weg_frei": 0,
+    "groesse": [
+     0.8,
+     1.4
+    ],
+    "dichte_vorn": 1.6
+   }
+  ]
+ }
+}

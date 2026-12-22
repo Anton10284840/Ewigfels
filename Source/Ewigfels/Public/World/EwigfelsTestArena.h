@@ -45,6 +45,12 @@ public:
 	/** Startpunkt des Spielers (Weltkoordinaten). */
 	FTransform GetPlayerSpawn() const;
 
+	/** Steht die Karte schon als Akademie-Hof (Bauteile mit Tag "Benchmark")? Dann baut die Arena keine eigene Kulisse. */
+	static bool IsAcademyYard(const UWorld* World);
+
+	/** Boden, Säulen, Licht und Nachbearbeitung der Arena abschalten. */
+	void HideOwnScenery();
+
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Arena")
 	void SpawnNextWave();
 
