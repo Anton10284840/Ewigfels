@@ -11,6 +11,7 @@
 class SBox;
 class SEwigfelsMapView;
 class SScrollBox;
+class UEwigfelsInventorySubsystem;
 class UEwigfelsQuestSubsystem;
 
 /** Reisebuch: oben die Reiter Aufträge und Karte, darunter die Seite. Maus, Tastatur und Controller gleichwertig. */
@@ -34,6 +35,18 @@ private:
 	TSharedRef<SWidget> BuildTab(const FText& Label, UEwigfelsJournalSubsystem::EPage Target);
 	TSharedRef<SWidget> BuildQuests();
 	TSharedRef<SWidget> BuildDetails(FName QuestId);
+	/** Tasche, Kaufen und Verkaufen: gleiche Liste, anderer Knopf. */
+	TSharedRef<SWidget> BuildItems();
+	TSharedRef<SWidget> BuildItemDetails(FName Item);
+	TSharedRef<SWidget> BuildRow(int32 Index, const FText& Name, const FText& Note, const TAttribute<FText>& Right, TFunction<FLinearColor()> Dot, bool bDim);
+	TSharedRef<SWidget> BuildButton(TFunction<FText()> Label, TFunction<bool()> Bright);
+	TSharedRef<SWidget> WithDetails();
+	void RefreshItems();
+	/** Enter, A oder der Knopf: verfolgen, benutzen, kaufen, verkaufen. */
+	void Act();
+	void SwitchPage(int32 Step);
+	bool HasList() const { return Page != UEwigfelsJournalSubsystem::EPage::Map; }
+	UEwigfelsInventorySubsystem* GetBag() const;
 	TSharedRef<SWidget> BuildHint();
 	void Select(int32 Index);
 	void Track();
@@ -46,7 +59,11 @@ private:
 	TArray<FName> Rows;
 	TArray<TSharedPtr<SWidget>> RowWidgets;
 	int32 Selected = 0;
+	/** Reiter von links nach rechts. */
+	TArray<UEwigfelsJournalSubsystem::EPage> Tabs;
 	bool bPad = false;
+	/** Kurzer Hinweis über der Fußzeile, z. B. zu wenig Geld. */
+	FText Message;
 	FVector2D Stick = FVector2D::ZeroVector;
 
 	TSharedPtr<SBox> Body;

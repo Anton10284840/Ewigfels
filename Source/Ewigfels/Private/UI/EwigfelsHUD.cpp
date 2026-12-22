@@ -9,6 +9,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsComboComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "UI/EwigfelsSpellbookComponent.h"
@@ -463,6 +464,16 @@ void AEwigfelsHUD::DrawVitals(AEwigfelsCharacter* Player)
 	Sparkles(C, S(80.f), FLinearColor(0.8f, 0.6f, 1.f), 5, 1.3f);
 
 	DrawStatuses(Player, C.X + S(96.f), C.Y + S(30.f));
+
+	// Einnahme kurz über dem Amulett
+	if (const UEwigfelsInventorySubsystem* Bag = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsInventorySubsystem>() : nullptr)
+	{
+		const float Age = static_cast<float>(FPlatformTime::Seconds() - Bag->GetRecentGainTime());
+		if (Age < 3.f)
+		{
+			TextC(FText::Format(LOCTEXT("Gain", "+{0} Kronen"), Bag->GetRecentGain()).ToString(), C.X, C.Y - S(98.f) - S(6.f) * FMath::Min(Age, 1.f), WithAlpha(HudGold, FMath::Clamp(3.f - Age, 0.f, 1.f)), Medium(), 1.f);
+		}
+	}
 }
 
 void AEwigfelsHUD::DrawStatuses(AEwigfelsCharacter* Player, float X, float Y)
@@ -1092,7 +1103,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		{ EAction::Switch,       LOCTEXT("HSwitch", "Ziel wechseln") },
 		{ EAction::Finisher,     LOCTEXT("HFinisher", "Finisher (Leiste voll)") },
 		{ EAction::Interact,     LOCTEXT("HTalk", "Sprechen") },
-		{ EAction::Journal,      LOCTEXT("HJournal", "Reisebuch: Aufträge und Karte") },
+		{ EAction::Journal,      LOCTEXT("HJournal", "Reisebuch: Aufträge, Karte und Tasche") },
 		{ EAction::Help,         LOCTEXT("HHide", "Hilfe aus") },
 	};
 	const float RowH = S(34.f);

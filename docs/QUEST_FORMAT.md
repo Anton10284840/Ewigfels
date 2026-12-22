@@ -70,7 +70,7 @@ Ohne `next` endet die Quest nach der Etappe erfolgreich.
 | `custom` | frei | eigener Code / Konsole |
 | `condition` | Bedingung (`flag:E1_Decided`) | erledigt sich selbst, sobald der Weltstatus passt |
 
-`marker` = Wegpunkt für Kompass und Karte (UI folgt in Phase 5).
+`marker` = Wegpunkt für Kompass und Karte (auf der Karte im Reisebuch und im Kompass zu sehen).
 
 ## 3. Dialoge (SUDS)
 
@@ -118,7 +118,6 @@ Ewigfels.Save Slot_1 / Ewigfels.Load Slot_1 / Ewigfels.Save.List / Ewigfels.Auto
 
 ## 6. Noch offen (spätere Phasen)
 
-- Questlog-, HUD- und Lademenü-UI (CommonUI, Phase 5), Kompass-Marker in der Welt.
-- XP/Gold/Items aus `OnQuestRewarded` abholen (Progression/Inventar).
+- XP wird gezählt (`Player_XP`), Stufen gibt es noch nicht. Kronen und Gegenstände landen in der Tasche (`UEwigfelsInventorySubsystem`); jede Id aus `rewards.items` braucht einen Eintrag in `Content/Data/Items/Gegenstaende.json` (prüft `validate_data.py`).
 - Dialog-Kamera und Mimik über `OnCue` (Phase 3).
 - Quest-Texte kommen zurzeit direkt aus dem JSON (Sprache beim Laden). Später per Python-Skript in String Tables überführen, damit der Sprachwechsel im laufenden Spiel klappt.

@@ -908,16 +908,7 @@ void AEwigfelsMissionDirector::HandleQuestEvent(FName QuestId, EEwigfelsQuestEve
 
 void AEwigfelsMissionDirector::HandleQuestRewarded(FName QuestId, const FEwigfelsQuestRewards& Rewards)
 {
-	// Bis es Inventar und Stufen gibt: im Weltstatus zählen (wird mitgespeichert)
-	if (UEwigfelsWorldStateSubsystem* State = GetGameInstance()->GetSubsystem<UEwigfelsWorldStateSubsystem>())
-	{
-		if (Rewards.Xp > 0)   { State->AddValue(EEwigfelsStateDomain::Flag, TEXT("Player_XP"), Rewards.Xp); }
-		if (Rewards.Gold > 0) { State->AddValue(EEwigfelsStateDomain::Flag, TEXT("Player_Gold"), Rewards.Gold); }
-		for (const FName& Item : Rewards.Items)
-		{
-			State->AddValue(EEwigfelsStateDomain::Flag, FName(*(TEXT("Item_") + Item.ToString())), 1);
-		}
-	}
+	// Geld, Erfahrung und Gegenstände verbucht UEwigfelsInventorySubsystem
 	QueueMissionBanner(QuestId, true, &Rewards);
 }
 

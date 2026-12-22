@@ -145,6 +145,13 @@ void UEwigfelsAppearanceComponent::CheckStartup()
 	if (GetOwner()->HasAuthority())
 	{
 		FEwigfelsAppearance Loaded;
+		if (Sub && Sub->TravelLook.IsSet() && Pawn->IsLocallyControlled())
+		{
+			SetAppearanceAuthority(Sub->TravelLook.GetValue());
+			Sub->TravelLook.Reset();
+			Sub->PushDialogueVariables(Appearance);
+			return;
+		}
 		const UEwigfelsSaveSubsystem* Save = GetWorld()->GetGameInstance()->GetSubsystem<UEwigfelsSaveSubsystem>();
 		if (Save && Save->GetLoadedPlayerAppearance(Loaded) && Loaded.bCreated)
 		{

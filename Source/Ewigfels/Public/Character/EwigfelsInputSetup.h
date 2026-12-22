@@ -63,6 +63,7 @@ public:
 	/** Reisebuch: Aufträge (J / View) und Karte (M). */
 	UPROPERTY() TObjectPtr<UInputAction> Journal;
 	UPROPERTY() TObjectPtr<UInputAction> Map;
+	UPROPERTY() TObjectPtr<UInputAction> Bag;
 	UPROPERTY() TObjectPtr<UInputAction> Finisher;
 	/** Ohne Bindung: schluckt Tasten, die im Game Animation Sample sonst Unsinn auslösen. */
 	UPROPERTY() TObjectPtr<UInputAction> Swallow;

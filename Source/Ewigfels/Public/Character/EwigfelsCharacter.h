@@ -289,6 +289,7 @@ protected:
 	void InputSpellbook();
 	void InputJournal();
 	void InputMap();
+	void InputBag();
 	void InputPauseMenu();
 	void InputAnyKey(FKey Key);
 	/** Maus-Look: Geräte-Erkennung und Zielwechsel per Ruck bei Lock-On. */

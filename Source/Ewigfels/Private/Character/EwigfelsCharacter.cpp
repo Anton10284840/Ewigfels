@@ -240,6 +240,7 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	Input->BindAction(S->Spellbook, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellbook);
 	Input->BindAction(S->Journal, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputJournal);
 	Input->BindAction(S->Map, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputMap);
+	Input->BindAction(S->Bag, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputBag);
 	Spellbook->BindInput(Input);
 	PlayerInputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &AEwigfelsCharacter::InputPauseMenu);
 	// Umsehen immer von hier, auch wenn ein Blueprint die Bewegung selbst steuert (dessen Umsehen wird verworfen)
@@ -575,6 +576,15 @@ void AEwigfelsCharacter::InputMap()
 	if (UEwigfelsJournalSubsystem* Journal = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsJournalSubsystem>() : nullptr)
 	{
 		Journal->Open(UEwigfelsJournalSubsystem::EPage::Map);
+	}
+}
+
+void AEwigfelsCharacter::InputBag()
+{
+	const APlayerController* PC = GetController<APlayerController>();
+	if (UEwigfelsJournalSubsystem* Journal = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsJournalSubsystem>() : nullptr)
+	{
+		Journal->Open(UEwigfelsJournalSubsystem::EPage::Bag);
 	}
 }
 

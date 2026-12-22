@@ -100,7 +100,7 @@
     "Met_Lio": "M101: Lio getroffen",
     "Weise_A_Funkenschnipp": "M101: Siegel Funkenschnipp gelernt",
     "Player_XP": "Erfahrung aus Missionen (Zähler, bis es Stufen gibt)",
-    "Player_Gold": "Gold aus Missionen (Zähler, bis es das Inventar gibt)",
+    "Player_Gold": "Kronen im Geldbeutel (UEwigfelsInventorySubsystem; Gegenstände als Item_<Id>, Ids aus Items/Gegenstaende.json)",
     "Item_Schal_Hanne": "M101: Hannes Wollschal erhalten",
     "Nym_Spoke": "M110: Nym hat zum ersten Mal gesprochen",
     "E1_Decided": "M110: Entscheidung 1 getroffen (egal welche)",

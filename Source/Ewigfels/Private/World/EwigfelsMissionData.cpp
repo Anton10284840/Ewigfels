@@ -126,6 +126,38 @@ namespace EwigfelsMissionJson
 	}
 }
 
+FEwigfelsMissionNpc FEwigfelsMissionNpc::Parse(const TSharedPtr<FJsonObject>& O, FString& OutError)
+{
+	namespace Read = EwigfelsMissionJson; // die Felder heißen teils wie die Leser
+	FEwigfelsMissionNpc N;
+	N.Id = Read::Name(O, TEXT("id"));
+	N.Name = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("name")));
+	N.Dialogue = Read::Name(O, TEXT("dialogue"));
+	N.After = Read::Name(O, TEXT("after"));
+	N.Location = Read::Vec(O, TEXT("loc"));
+	N.Yaw = Read::Num(O, TEXT("yaw"), 0.f);
+	N.bGround = Read::Flag(O, TEXT("ground"), false);
+	N.Height = FMath::Clamp(Read::Num(O, TEXT("height"), 1.f), 0.4f, 1.3f);
+	N.WalkSpeed = Read::Num(O, TEXT("walk_speed"), N.WalkSpeed);
+	N.Path = Read::VecList(O, TEXT("path"));
+	N.Stages = Read::Stages(O);
+	const Read::FObj* Look = nullptr;
+	if (O->TryGetObjectField(TEXT("look"), Look))
+	{
+		N.BodyType = Read::Name(*Look, TEXT("body"));
+		N.Face = Read::Name(*Look, TEXT("face"));
+		N.Hair = Read::Name(*Look, TEXT("hair"));
+		N.Beard = Read::Name(*Look, TEXT("beard"));
+		N.HairColor = Read::Str(*Look, TEXT("hair_color"));
+		N.SkinColor = Read::Str(*Look, TEXT("skin_color"));
+		Read::Each(*Look, TEXT("outfit"), OutError, [&N](const Read::FObj& Piece)
+		{
+			N.Outfit.Add(Read::Name(Piece, TEXT("slot")), TPair<FName, FString>(Read::Name(Piece, TEXT("item")), Read::Str(Piece, TEXT("color"))));
+		});
+	}
+	return N;
+}
+
 bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Out, FString& OutError)
 {
 	using namespace EwigfelsMissionJson;
@@ -170,32 +202,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 	});
 	bOk = bOk && Each(Root, TEXT("npcs"), OutError, [&Out, &OutError](const FObj& O)
 	{
-		FEwigfelsMissionNpc& N = Out.Npcs.AddDefaulted_GetRef();
-		N.Id = Name(O, TEXT("id"));
-		N.Name = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("name")));
-		N.Dialogue = Name(O, TEXT("dialogue"));
-		N.After = Name(O, TEXT("after"));
-		N.Location = Vec(O, TEXT("loc"));
-		N.Yaw = Num(O, TEXT("yaw"), 0.f);
-		N.bGround = Flag(O, TEXT("ground"), false);
-		N.Height = FMath::Clamp(Num(O, TEXT("height"), 1.f), 0.4f, 1.3f);
-		N.WalkSpeed = Num(O, TEXT("walk_speed"), N.WalkSpeed);
-		N.Path = VecList(O, TEXT("path"));
-		N.Stages = EwigfelsMissionJson::Stages(O);
-		const FObj* Look = nullptr;
-		if (O->TryGetObjectField(TEXT("look"), Look))
-		{
-			N.BodyType = Name(*Look, TEXT("body"));
-			N.Face = Name(*Look, TEXT("face"));
-			N.Hair = Name(*Look, TEXT("hair"));
-			N.Beard = Name(*Look, TEXT("beard"));
-			N.HairColor = Str(*Look, TEXT("hair_color"));
-			N.SkinColor = Str(*Look, TEXT("skin_color"));
-			Each(*Look, TEXT("outfit"), OutError, [&N](const FObj& Piece)
-			{
-				N.Outfit.Add(Name(Piece, TEXT("slot")), TPair<FName, FString>(Name(Piece, TEXT("item")), Str(Piece, TEXT("color"))));
-			});
-		}
+		Out.Npcs.Add(FEwigfelsMissionNpc::Parse(O, OutError));
 	});
 	bOk = bOk && Each(Root, TEXT("props"), OutError, [&Out](const FObj& O)
 	{

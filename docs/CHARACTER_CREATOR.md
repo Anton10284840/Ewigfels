@@ -131,7 +131,7 @@ Zum schnellen Testen ohne Editor: in `Config/DefaultGame.ini` unter `[/Script/Ew
 ## 7. Offen (spätere Phasen)
 
 - Magiefarbe aus dem Runenring in die Siegel-Effekte geben (Platzhalter-Hände zeigen sie schon). Kommt, wenn Phase 3 gebaut und getestet ist.
-- Bezahlen: `UEwigfelsAppearanceSubsystem::PaymentHandler`/`MoneyQuery` ans Inventar hängen (Phase 5). Bis dahin ist alles gratis (Log-Hinweis).
+- Bezahlt wird aus dem Geldbeutel (`UEwigfelsInventorySubsystem`, Kronen aus Aufträgen und Kämpfen). Händler, Spiegel und Wegweiser je Karte: `Content/Data/World/Laeden.json`. Im Koop zahlt bisher nur der Gastgeber.
 - Besitz: Gekaufte Kleidung landet später im Inventar; Turmzimmer + Transmog + 5 Optik-Sets (GDD §13) bauen darauf auf.
 - Vorschaubilder für alle Kacheln (Foto-Skript im Editor).
 - Aus §4 fehlen noch: Stimmring-Mesh, Male-Texturen, Stimmproben. Umhänge haben noch keine Stoffphysik.
