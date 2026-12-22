@@ -14,6 +14,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Save/EwigfelsSaveSubsystem.h"
 #include "UI/EwigfelsCharacterCreator.h"
+#include "UI/EwigfelsTitleMenu.h"
 #include "World/EwigfelsMirror.h"
 #include "WorldState/EwigfelsWorldStateSubsystem.h"
 #include "Components/CapsuleComponent.h"
@@ -161,6 +162,11 @@ void UEwigfelsAppearanceComponent::CheckStartup()
 	UEwigfelsCreatorSubsystem* Creator = LocalPlayer ? LocalPlayer->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr;
 	if (bOpenCreatorOnStart && Creator)
 	{
+		UEwigfelsTitleMenuSubsystem* Title = LocalPlayer->GetSubsystem<UEwigfelsTitleMenuSubsystem>();
+		if (Title && Title->OpenAtStart(this))
+		{
+			return; // Startbildschirm öffnet den Editor nach der Wahl
+		}
 		Creator->Open(this, NAME_None);
 		return;
 	}

@@ -115,6 +115,9 @@ public:
 	/** Änderungszähler, damit das Fenster weiß, wann es neu zeichnen muss (Rückgängig, Zufall). */
 	uint32 GetRevision() const { return Revision; }
 
+	/** Schließen ohne zu übernehmen (auch für Tests und Startmenü). */
+	void Close();
+
 private:
 	UFUNCTION()
 	void HandleChangeResult(bool bAccepted, int32 Price, const FText& Reason);
@@ -123,8 +126,9 @@ private:
 	void HandleAppearanceApplied(const FEwigfelsAppearance& Look);
 
 	void ApplyPreview();
-	void Close();
 	void SpawnStage();
+	/** Platz der Figur vor dem Editor. */
+	TOptional<FTransform> ReturnTo;
 	void DestroyStage();
 	void UpdateCamera(bool bInstant);
 	UEwigfelsAppearanceSubsystem* GetLookSubsystem() const;

@@ -13,6 +13,7 @@ class USpringArmComponent;
 class UInputMappingContext;
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
+class UEwigfelsAimAssistComponent;
 class UEwigfelsLockOnComponent;
 class UEwigfelsPlaceholderBody;
 class UEwigfelsHandShieldComponent;
@@ -53,6 +54,9 @@ public:
 	virtual void PostInitializeComponents() override;
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	/** Alles Umsehen (C++, Blueprint, Beispielprojekt) läuft hier durch die Zielhilfe. */
+	virtual void AddControllerYawInput(float Val) override;
+	virtual void AddControllerPitchInput(float Val) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void NotifyControllerChanged() override;
 	virtual void Landed(const FHitResult& Hit) override;
@@ -66,6 +70,8 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsLockOnComponent* GetLockOn() const { return LockOn; }
+
+	UEwigfelsAimAssistComponent* GetAimAssist() const { return AimAssist; }
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsDialogueCameraComponent* GetDialogueCamera() const { return DialogueCamera; }
@@ -218,6 +224,9 @@ protected:
 	TObjectPtr<UEwigfelsLockOnComponent> LockOn;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
+	TObjectPtr<UEwigfelsAimAssistComponent> AimAssist;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsDialogueCameraComponent> DialogueCamera;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
@@ -274,6 +283,7 @@ protected:
 	void InputInteract();
 	void InputToggleHelp();
 	void InputSpellbook();
+	void InputPauseMenu();
 	void InputAnyKey(FKey Key);
 	/** Maus-Look: Geräte-Erkennung und Zielwechsel per Ruck bei Lock-On. */
 	void InputLookMouseExtra(const FInputActionValue& Value);
@@ -399,6 +409,8 @@ private:
 
 	bool bStrafing = false;
 	bool bInputBlocked = false;
+	/** Stand vom letzten Bild: Esc darf das Pausenmenü öffnen. */
+	bool bMenuFree = false;
 	bool bShowHelp = true;
 	bool bSpellLayerHeld = false;
 	float LastSetSwitchTime = -100.f;

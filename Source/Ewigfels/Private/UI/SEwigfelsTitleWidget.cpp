@@ -1,0 +1,334 @@
+// Copyright Ewigfels. Alle Rechte vorbehalten.
+
+#include "SEwigfelsTitleWidget.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
+#include "EwigfelsLanguage.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Settings/EwigfelsSettings.h"
+#include "Styling/CoreStyle.h"
+#include "Widgets/Images/SImage.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SSlider.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+
+#define LOCTEXT_NAMESPACE "EwigfelsTitle"
+
+namespace
+{
+	const FLinearColor TiText(0.95f, 0.94f, 1.f);
+	const FLinearColor TiMuted(0.72f, 0.74f, 0.88f);
+	const FLinearColor TiGold(1.f, 0.8f, 0.42f);
+	const FLinearColor TiNight(0.012f, 0.018f, 0.06f);
+
+	FSlateFontInfo TiFont(const char* Face, int32 Size, int32 Spacing = 0)
+	{
+		FSlateFontInfo Font = FCoreStyle::GetDefaultFontStyle(Face, Size);
+		Font.LetterSpacing = Spacing;
+		return Font;
+	}
+
+	const FSlateBrush* TiDot()
+	{
+		static const FSlateRoundedBoxBrush Brush(FLinearColor::White, 8.f);
+		return &Brush;
+	}
+
+	const FSliderStyle* TiSlider()
+	{
+		static const FSlateRoundedBoxBrush Bar(FLinearColor(1.f, 1.f, 1.f, 0.22f), 3.f);
+		static const FSlateRoundedBoxBrush BarLit(FLinearColor(1.f, 0.8f, 0.42f, 0.75f), 3.f);
+		static const FSlateRoundedBoxBrush Thumb(FLinearColor(1.f, 0.86f, 0.55f), 10.f, FVector2f(20.f, 20.f));
+		static const FSliderStyle Style = FSliderStyle().SetNormalBarImage(Bar).SetHoveredBarImage(BarLit).SetDisabledBarImage(Bar)
+			.SetNormalThumbImage(Thumb).SetHoveredThumbImage(Thumb).SetDisabledThumbImage(Thumb).SetBarThickness(6.f);
+		return &Style;
+	}
+}
+
+void SEwigfelsTitleWidget::Construct(const FArguments& InArgs)
+{
+	Menu = InArgs._Menu;
+	const bool bPause = Menu.IsValid() && Menu->IsPauseMenu();
+	ForceVolatile(true);
+
+	ChildSlot
+	[
+		SNew(SOverlay)
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(120.f, 0.f, 0.f, 40.f)
+		[
+			SNew(SBox).WidthOverride(620.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(STextBlock)
+					.Text(bPause ? LOCTEXT("Paused", "PAUSE") : LOCTEXT("GameName", "NOCTURNA"))
+					.Font(TiFont("Light", bPause ? 48 : 68, 240))
+					.ColorAndOpacity(TiText)
+					.ShadowOffset(FVector2D(0.f, 3.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.05f, 0.6f))
+				]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(6.f, 14.f, 0.f, 40.f)
+				[
+					SNew(SBox).WidthOverride(96.f).HeightOverride(3.f)
+					[
+						SNew(SImage).Image(TiDot()).ColorAndOpacity(TiGold)
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SAssignNew(List, SVerticalBox)
+				]
+			]
+		]
+		// Unten links: Ladebalken, verschwindet von selbst
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(126.f, 0.f, 0.f, 54.f)
+		[
+			SNew(SVerticalBox)
+			.Visibility_Lambda([this]() { return Menu.IsValid() && !Menu->IsPauseMenu() && Menu->GetLoadProgress() < 1.f ? EVisibility::HitTestInvisible : EVisibility::Hidden; })
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 8.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("Loading", "Zauber und Figuren werden geladen")).Font(TiFont("Regular", 12)).ColorAndOpacity(TiMuted)
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot().HAlign(HAlign_Left)[SNew(SBox).WidthOverride(260.f).HeightOverride(4.f)[SNew(SImage).Image(TiDot()).ColorAndOpacity(FLinearColor(1.f, 1.f, 1.f, 0.18f))]]
+				+ SOverlay::Slot().HAlign(HAlign_Left)
+				[
+					SNew(SBox).HeightOverride(4.f)
+					.WidthOverride_Lambda([this]() { return FOptionalSize(260.f * (Menu.IsValid() ? Menu->GetLoadProgress() : 1.f)); })
+					[SNew(SImage).Image(TiDot()).ColorAndOpacity(TiGold)]
+				]
+			]
+		]
+	];
+	Rebuild();
+}
+
+void SEwigfelsTitleWidget::ShowSettings(bool bShow)
+{
+	if (bSettings && !bShow)
+	{
+		UEwigfelsSettings::Get()->SaveConfig();
+	}
+	bSettings = bShow;
+	bConfirmNew = false;
+	Rebuild();
+	if (FirstFocus.IsValid())
+	{
+		FSlateApplication::Get().SetAllUserFocus(FirstFocus, EFocusCause::Navigation);
+	}
+}
+
+void SEwigfelsTitleWidget::Rebuild()
+{
+	UEwigfelsTitleMenuSubsystem* M = Menu.Get();
+	List->ClearChildren();
+	FirstFocus.Reset();
+	if (!M)
+	{
+		return;
+	}
+	const TWeakObjectPtr<UEwigfelsTitleMenuSubsystem> W = Menu;
+	if (bSettings)
+	{
+		UEwigfelsSettings* S = UEwigfelsSettings::Get();
+		AddSlider(LOCTEXT("AimPad", "Zielhilfe mit Controller"), S->AimAssistGamepad, 0.f, 1.f);
+		AddSlider(LOCTEXT("AimMouse", "Zielhilfe mit Maus"), S->AimAssistMouse, 0.f, 1.f);
+		AddSlider(LOCTEXT("LookPad", "Umsehen mit Controller"), S->LookSpeedGamepad, 0.2f, 3.f);
+		AddSlider(LOCTEXT("LookMouse", "Umsehen mit Maus"), S->LookSpeedMouse, 0.2f, 3.f);
+		AddEntry(TAttribute<FText>::CreateLambda([]()
+		{
+			return EwigfelsLanguage::Get() == TEXT("en") ? FText::AsCultureInvariant(TEXT("Language: English")) : FText::AsCultureInvariant(TEXT("Sprache: Deutsch"));
+		}), FText::GetEmpty(), []() { EwigfelsLanguage::Set(EwigfelsLanguage::Get() == TEXT("en") ? TEXT("de") : TEXT("en")); });
+		AddEntry(LOCTEXT("Back", "Zurück"), FText::GetEmpty(), [this]() { ShowSettings(false); });
+		return;
+	}
+	if (M->IsPauseMenu())
+	{
+		AddEntry(LOCTEXT("Resume", "Weiterspielen"), FText::GetEmpty(), [W]() { if (W.IsValid()) { W->Resume(); } });
+		AddEntry(LOCTEXT("Settings", "Einstellungen"), FText::GetEmpty(), [this]() { ShowSettings(true); });
+		AddEntry(LOCTEXT("ToTitle", "Zum Startbildschirm"), FText::GetEmpty(), [W]() { if (W.IsValid()) { W->BackToTitle(); } });
+		AddEntry(LOCTEXT("Quit", "Beenden"), FText::GetEmpty(), [W]() { if (W.IsValid()) { W->QuitGame(); } });
+		return;
+	}
+	const FText Info = M->GetContinueInfo();
+	const bool bHasSave = !Info.IsEmpty();
+	if (bHasSave)
+	{
+		AddEntry(LOCTEXT("Continue", "Fortsetzen"), Info, [W]() { if (W.IsValid()) { W->ContinueGame(); } });
+	}
+	AddEntry(TAttribute<FText>::CreateLambda([this]()
+	{
+		return bConfirmNew ? LOCTEXT("NewSure", "Wirklich neu beginnen?") : LOCTEXT("New", "Neues Spiel");
+	}), FText::GetEmpty(), [this, W, bHasSave]()
+	{
+		// Der automatische Spielstand wird überschrieben, darum zweimal drücken
+		if (bHasSave && !bConfirmNew)
+		{
+			bConfirmNew = true;
+			return;
+		}
+		if (W.IsValid())
+		{
+			W->NewGame();
+		}
+	});
+	AddEntry(LOCTEXT("Practice", "Übungshof"), LOCTEXT("PracticeNote", "Frei zaubern und kämpfen, ohne Geschichte"), [W]() { if (W.IsValid()) { W->Practice(); } });
+	AddEntry(LOCTEXT("Settings", "Einstellungen"), FText::GetEmpty(), [this]() { ShowSettings(true); });
+	AddEntry(LOCTEXT("Quit", "Beenden"), FText::GetEmpty(), [W]() { if (W.IsValid()) { W->QuitGame(); } });
+}
+
+TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Label, const FText& Note, TFunction<void()> OnClick)
+{
+	TSharedRef<TWeakPtr<SButton>> Self = MakeShared<TWeakPtr<SButton>>();
+	auto IsLit = [Self]()
+	{
+		const TSharedPtr<SButton> B = Self->Pin();
+		return B.IsValid() && (B->IsHovered() || B->HasAnyUserFocus().IsSet());
+	};
+	TSharedPtr<SButton> Button;
+	List->AddSlot().AutoHeight().Padding(0.f, 3.f)
+	[
+		SAssignNew(Button, SButton)
+		.ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder"))
+		.ContentPadding(FMargin(6.f, 7.f))
+		.HAlign(HAlign_Left)
+		.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); })
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				// Goldener Strich wächst beim gewählten Eintrag heraus
+				SNew(SBox).HeightOverride(3.f).WidthOverride_Lambda([IsLit]() { return FOptionalSize(IsLit() ? 28.f : 0.f); })
+				[SNew(SImage).Image(TiDot()).ColorAndOpacity(TiGold)]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			.Padding(TAttribute<FMargin>::CreateLambda([IsLit]() { return FMargin(IsLit() ? 14.f : 0.f, 0.f, 0.f, 0.f); }))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(STextBlock).Text(Label).Font(TiFont("Regular", 26, 20))
+					.ColorAndOpacity_Lambda([IsLit]() { return FSlateColor(IsLit() ? TiGold : TiText); })
+					.ShadowOffset(FVector2D(0.f, 2.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.05f, 0.5f))
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(STextBlock).Text(Note).Font(TiFont("Regular", 13)).ColorAndOpacity(TiMuted)
+					.Visibility(Note.IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible)
+				]
+			]
+		]
+	];
+	*Self = Button;
+	if (!FirstFocus.IsValid())
+	{
+		FirstFocus = Button;
+	}
+	return Button.ToSharedRef();
+}
+
+void SEwigfelsTitleWidget::AddSlider(const FText& Label, float& Value, float Min, float Max)
+{
+	float* Ptr = &Value; // gehört dem Einstellungs-CDO, lebt bis Programmende
+	TSharedPtr<SSlider> Slider;
+	TSharedRef<TWeakPtr<SSlider>> Self = MakeShared<TWeakPtr<SSlider>>();
+	List->AddSlot().AutoHeight().Padding(6.f, 4.f, 60.f, 12.f)
+	[
+		SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 4.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f)
+			[
+				SNew(STextBlock).Text(Label).Font(TiFont("Regular", 18))
+				.ColorAndOpacity_Lambda([Self]()
+				{
+					const TSharedPtr<SSlider> S = Self->Pin();
+					return FSlateColor(S.IsValid() && (S->IsHovered() || S->HasAnyUserFocus().IsSet()) ? TiGold : TiText);
+				})
+			]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(STextBlock).Font(TiFont("Regular", 18)).ColorAndOpacity(TiMuted)
+				.Text_Lambda([Ptr]() { return *Ptr <= 0.f ? LOCTEXT("Off", "aus") : FText::AsPercent(*Ptr); })
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SAssignNew(Slider, SSlider).Style(TiSlider())
+			.MinValue(Min).MaxValue(Max).StepSize(0.05f)
+			.RequiresControllerLock(false)
+			.Value_Lambda([Ptr]() { return *Ptr; })
+			.OnValueChanged_Lambda([Ptr](float New) { *Ptr = FMath::RoundToFloat(New * 20.f) / 20.f; })
+		]
+	];
+	*Self = Slider;
+	if (!FirstFocus.IsValid())
+	{
+		FirstFocus = Slider;
+	}
+}
+
+FReply SEwigfelsTitleWidget::OnFocusReceived(const FGeometry& MyGeometry, const FFocusEvent& InFocusEvent)
+{
+	return FirstFocus.IsValid() ? FReply::Handled().SetUserFocus(FirstFocus.ToSharedRef(), EFocusCause::SetDirectly) : FReply::Handled();
+}
+
+FReply SEwigfelsTitleWidget::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+	const FKey Key = InKeyEvent.GetKey();
+	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right)
+	{
+		if (bSettings)
+		{
+			ShowSettings(false);
+		}
+		else if (Menu.IsValid() && Menu->IsPauseMenu())
+		{
+			Menu->Resume();
+		}
+		bConfirmNew = false;
+		return FReply::Handled();
+	}
+	return SCompoundWidget::OnKeyDown(MyGeometry, InKeyEvent);
+}
+
+int32 SEwigfelsTitleWidget::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const FSlateRect& CullingRect, FSlateWindowElementList& OutDrawElements,
+	int32 LayerId, const FWidgetStyle& Style, bool bParentEnabled) const
+{
+	// Links weich abdunkeln, rechts bleibt das Schloss frei
+	const FVector2D Size = Geometry.GetLocalSize();
+	const bool bPause = Menu.IsValid() && Menu->IsPauseMenu();
+	auto Night = [](float A) { return FLinearColor(TiNight.R, TiNight.G, TiNight.B, A); };
+	TArray<FSlateGradientStop> Stops;
+	Stops.Add(FSlateGradientStop(FVector2D(0.f, 0.f), Night(0.88f)));
+	Stops.Add(FSlateGradientStop(FVector2D(Size.X * 0.28f, 0.f), Night(0.68f)));
+	Stops.Add(FSlateGradientStop(FVector2D(Size.X * 0.62f, 0.f), Night(bPause ? 0.45f : 0.f)));
+	Stops.Add(FSlateGradientStop(FVector2D(Size.X, 0.f), Night(bPause ? 0.45f : 0.f)));
+	FSlateDrawElement::MakeGradient(OutDrawElements, LayerId, Geometry.ToPaintGeometry(), Stops, Orient_Vertical);
+
+	// Wenige bunte Funken steigen langsam auf
+	const float Time = static_cast<float>(FSlateApplication::Get().GetCurrentTime());
+	const FLinearColor Colors[] = { TiGold, FLinearColor(0.42f, 1.f, 0.92f), FLinearColor(1.f, 0.55f, 0.85f), FLinearColor(0.7f, 0.6f, 1.f) };
+	for (int32 i = 0; i < 34; ++i)
+	{
+		const float Seed = static_cast<float>(i) * 12.9898f;
+		const float Fx = FMath::Frac(FMath::Sin(Seed) * 43758.5453f);
+		const float Fy = FMath::Frac(FMath::Sin(Seed * 1.7f) * 24634.6345f);
+		const float Y = FMath::Frac(Fy - Time * (0.008f + 0.014f * Fx));
+		const float Dot = 2.f + 3.f * FMath::Frac(Fy * 5.1f);
+		FLinearColor Color = Colors[i % UE_ARRAY_COUNT(Colors)];
+		Color.A = 0.7f * FMath::Square(0.5f + 0.5f * FMath::Sin(Time * (0.8f + Fy) + Seed)) * FMath::Sin(Y * PI);
+		FSlateDrawElement::MakeBox(OutDrawElements, LayerId + 1,
+			Geometry.ToPaintGeometry(FVector2D(Dot, Dot), FSlateLayoutTransform(FVector2D(Fx * Size.X + FMath::Sin(Time * 0.4f + Seed) * 14.f, Y * Size.Y))),
+			TiDot(), ESlateDrawEffect::None, Color);
+	}
+	return SCompoundWidget::OnPaint(Args, Geometry, CullingRect, OutDrawElements, LayerId + 2, Style, bParentEnabled);
+}
+
+#undef LOCTEXT_NAMESPACE

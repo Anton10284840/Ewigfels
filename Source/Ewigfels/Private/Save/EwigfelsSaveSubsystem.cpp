@@ -351,7 +351,7 @@ void UEwigfelsSaveSubsystem::UpdateSlotIndex(const FEwigfelsSlotInfo& Info, bool
 // ---------------------------------------------------------------------------
 // Neues Spiel, Autosave, Spielzeit
 
-void UEwigfelsSaveSubsystem::StartNewGame()
+void UEwigfelsSaveSubsystem::StartNewGame(bool bStartStory)
 {
 	bHasLoadedAppearance = false;
 	LoadedAppearance = FEwigfelsAppearance();
@@ -370,7 +370,10 @@ void UEwigfelsSaveSubsystem::StartNewGame()
 	if (Quests)
 	{
 		Quests->ResetProgress();
-		Quests->StartAvailableAutoQuests(); // z. B. M101
+		if (bStartStory)
+		{
+			Quests->StartAvailableAutoQuests(); // z. B. M101
+		}
 	}
 }
 

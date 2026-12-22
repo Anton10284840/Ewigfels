@@ -6,6 +6,7 @@
 #include "Character/EwigfelsDodgeRollComponent.h"
 #include "Character/EwigfelsHandShieldComponent.h"
 #include "Character/EwigfelsInputSetup.h"
+#include "Character/EwigfelsAimAssistComponent.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
@@ -16,6 +17,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "UI/EwigfelsSpellbookComponent.h"
+#include "UI/EwigfelsTitleMenu.h"
 #include "World/EwigfelsInteractable.h"
 #include "Ewigfels.h"
 #include "Animation/AnimInstance.h"
@@ -86,6 +88,7 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 
 	Caster = CreateDefaultSubobject<UEwigfelsSpellCasterComponent>(TEXT("Caster"));
 	LockOn = CreateDefaultSubobject<UEwigfelsLockOnComponent>(TEXT("LockOn"));
+	AimAssist = CreateDefaultSubobject<UEwigfelsAimAssistComponent>(TEXT("AimAssist"));
 	DialogueCamera = CreateDefaultSubobject<UEwigfelsDialogueCameraComponent>(TEXT("DialogueCamera"));
 	DialogueRunner = CreateDefaultSubobject<UEwigfelsDialogueRunnerComponent>(TEXT("DialogueRunner"));
 	Appearance = CreateDefaultSubobject<UEwigfelsAppearanceComponent>(TEXT("Appearance"));
@@ -234,6 +237,7 @@ void AEwigfelsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	Input->BindAction(S->Finisher, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputFinisher);
 	Input->BindAction(S->Spellbook, ETriggerEvent::Started, this, &AEwigfelsCharacter::InputSpellbook);
 	Spellbook->BindInput(Input);
+	PlayerInputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &AEwigfelsCharacter::InputPauseMenu);
 	// Geräte-Erkennung und Zielwechsel per Ruck immer, auch wenn ein Blueprint Bewegung/Kamera selbst steuert
 	Input->BindAction(S->Look, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookMouseExtra);
 	Input->BindAction(S->LookStick, ETriggerEvent::Triggered, this, &AEwigfelsCharacter::InputLookStickExtra);
@@ -284,6 +288,16 @@ void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 	const FVector2D Axis = Value.Get<FVector2D>();
 	AddControllerYawInput(Axis.X * MouseSensitivity);
 	AddControllerPitchInput(-Axis.Y * MouseSensitivity);
+}
+
+void AEwigfelsCharacter::AddControllerYawInput(float Val)
+{
+	Super::AddControllerYawInput(AimAssist->FilterLook(Val));
+}
+
+void AEwigfelsCharacter::AddControllerPitchInput(float Val)
+{
+	Super::AddControllerPitchInput(AimAssist->FilterLook(Val));
 }
 
 void AEwigfelsCharacter::InputLookStick(const FInputActionValue& Value)
@@ -452,7 +466,7 @@ void AEwigfelsCharacter::CastSlot(int32 Slot)
 	AActor* Target = LockOn->GetTarget();
 	if (!Target)
 	{
-		Target = LockOn->FindSoftTarget(7.f);
+		Target = AimAssist->GetTarget() ? AimAssist->GetTarget() : LockOn->FindSoftTarget(FMath::Max(7.f, AimAssist->GetConeDeg()));
 	}
 	Caster->SetAimTarget(Target);
 	Caster->RequestCastSlot(Slot);
@@ -520,6 +534,16 @@ void AEwigfelsCharacter::InputSpellLayerEnd()
 	if (Subsystem && InputSetup && InputSetup->LayerContext)
 	{
 		Subsystem->RemoveMappingContext(InputSetup->LayerContext);
+	}
+}
+
+void AEwigfelsCharacter::InputPauseMenu()
+{
+	const APlayerController* PC = GetController<APlayerController>();
+	UEwigfelsTitleMenuSubsystem* Menu = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsTitleMenuSubsystem>() : nullptr;
+	if (Menu && bMenuFree) // sonst schließt Esc gerade etwas anderes
+	{
+		Menu->OpenPause();
 	}
 }
 
@@ -708,6 +732,7 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdateRotationMode();
+	bMenuFree = !bInputBlocked && !Spellbook->IsOpen() && !DialogueCamera->IsDialogueActive();
 	if (IsLocallyControlled() && IsPlayerControlled())
 	{
 		UpdateCamera(DeltaSeconds);

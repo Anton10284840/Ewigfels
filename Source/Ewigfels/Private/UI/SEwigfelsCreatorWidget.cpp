@@ -31,9 +31,9 @@ namespace
 	const FLinearColor CrTextColor(0.97f, 0.95f, 1.f);
 	const FLinearColor CrMuted(0.74f, 0.72f, 0.9f);
 	const FLinearColor CrWarn(1.f, 0.6f, 0.55f);
-	const FLinearColor CrSkyTop(0.17f, 0.06f, 0.33f, 0.94f);   // tiefes Violett
-	const FLinearColor CrSkyBottom(0.04f, 0.13f, 0.27f, 0.94f); // Nachtblau
-	const FLinearColor CrCard(0.13f, 0.08f, 0.26f, 0.92f);
+	const FLinearColor CrSkyTop(0.03f, 0.025f, 0.1f, 0.92f);   // Nacht, leicht violett
+	const FLinearColor CrSkyBottom(0.012f, 0.03f, 0.085f, 0.92f); // Nachtblau
+	const FLinearColor CrCard(0.055f, 0.055f, 0.14f, 0.95f);
 
 	FSlateFontInfo CrFont(int32 Size, bool bBold = false)
 	{
@@ -45,8 +45,9 @@ namespace
 		static FSlateRoundedBoxBrush R6(FLinearColor::White, 6.f);
 		static FSlateRoundedBoxBrush R12(FLinearColor::White, 12.f);
 		static FSlateRoundedBoxBrush R18(FLinearColor::White, 18.f);
+		static FSlateRoundedBoxBrush R23(FLinearColor::White, 23.f);
 		static FSlateRoundedBoxBrush R40(FLinearColor::White, 40.f);
-		return Radius <= 6.f ? &R6 : Radius <= 12.f ? &R12 : Radius <= 18.f ? &R18 : &R40;
+		return Radius <= 6.f ? &R6 : Radius <= 12.f ? &R12 : Radius <= 18.f ? &R18 : Radius <= 23.f ? &R23 : &R40;
 	}
 
 	const FButtonStyle* CrNoBorder()
@@ -90,23 +91,6 @@ namespace
 		case EEwigfelsCreatorTab::Ring: return LOCTEXT("TabRing", "Ring");
 		case EEwigfelsCreatorTab::Voice: return LOCTEXT("TabVoice", "Stimme");
 		case EEwigfelsCreatorTab::Name: return LOCTEXT("TabName", "Name");
-		case EEwigfelsCreatorTab::Count: break;
-		}
-		return FText::GetEmpty();
-	}
-
-	FText CrTabTitle(EEwigfelsCreatorTab Tab)
-	{
-		switch (Tab)
-		{
-		case EEwigfelsCreatorTab::Head: return LOCTEXT("TitleHead", "Dein Gesicht");
-		case EEwigfelsCreatorTab::Hair: return LOCTEXT("TitleHair", "Deine Haare");
-		case EEwigfelsCreatorTab::Body: return LOCTEXT("TitleBody", "Deine Statur");
-		case EEwigfelsCreatorTab::Marks: return LOCTEXT("TitleMarks", "Kleine Zeichen");
-		case EEwigfelsCreatorTab::Outfit: return LOCTEXT("TitleOutfit", "Kleiderschrank");
-		case EEwigfelsCreatorTab::Ring: return LOCTEXT("TitleRing", "Dein Runenring");
-		case EEwigfelsCreatorTab::Voice: return LOCTEXT("TitleVoice", "Deine Stimme");
-		case EEwigfelsCreatorTab::Name: return LOCTEXT("TitleName", "Wer bist du?");
 		case EEwigfelsCreatorTab::Count: break;
 		}
 		return FText::GetEmpty();
@@ -181,14 +165,14 @@ namespace
 			const FVector2D Size = Geometry.GetLocalSize();
 			TArray<FSlateGradientStop> Stops;
 			Stops.Add(FSlateGradientStop(FVector2D(0.f, 0.f), CrSkyTop));
-			Stops.Add(FSlateGradientStop(FVector2D(Size.X * 0.5f, Size.Y * 0.55f), FLinearColor(0.09f, 0.09f, 0.32f, 0.94f)));
+			Stops.Add(FSlateGradientStop(FVector2D(Size.X * 0.5f, Size.Y * 0.55f), FLinearColor(0.02f, 0.028f, 0.1f, 0.92f)));
 			Stops.Add(FSlateGradientStop(FVector2D(Size.X, Size.Y), CrSkyBottom));
 			FSlateDrawElement::MakeGradient(OutDrawElements, LayerId, Geometry.ToPaintGeometry(), Stops, Orient_Horizontal);
 
 			// Funken: feste Startpunkte, steigen langsam auf und funkeln
 			const float Time = static_cast<float>(FSlateApplication::Get().GetCurrentTime());
 			const FLinearColor Colors[] = { CrGold, CrGlow, FLinearColor(1.f, 0.55f, 0.85f), CrHover };
-			for (int32 i = 0; i < 46; ++i)
+			for (int32 i = 0; i < 22; ++i)
 			{
 				const float Seed = static_cast<float>(i) * 12.9898f;
 				const float Fx = FMath::Frac(FMath::Sin(Seed) * 43758.5453f);
@@ -199,7 +183,7 @@ namespace
 				const float Twinkle = FMath::Square(0.5f + 0.5f * FMath::Sin(Time * (1.4f + Fy * 2.f) + Seed));
 				const float Dot = 2.f + 3.f * FMath::Frac(Fy * 5.1f);
 				FLinearColor Color = Colors[i % UE_ARRAY_COUNT(Colors)];
-				Color.A = 0.15f + 0.75f * Twinkle;
+				Color.A = 0.5f * Twinkle;
 				FSlateDrawElement::MakeBox(OutDrawElements, LayerId + 1,
 					Geometry.ToPaintGeometry(FVector2D(Dot, Dot), FSlateLayoutTransform(FVector2D(X, Y))),
 					CrRound(6.f), ESlateDrawEffect::None, Color);
@@ -315,11 +299,9 @@ void SEwigfelsCreatorWidget::Construct(const FArguments& InArgs)
 					SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight()
 					[
-						SNew(STextBlock).Text(Title).Font(CrFont(28, true))
-						.ColorAndOpacity_Lambda([]() { return FSlateColor(FMath::Lerp(CrGold, FLinearColor(1.f, 0.93f, 0.7f), CrPulse(1.5f))); })
-						.ShadowOffset(FVector2D(0.f, 2.f)).ShadowColorAndOpacity(FLinearColor(0.85f, 0.3f, 0.75f, 0.7f))
+						SNew(STextBlock).Text(Title).Font(FCoreStyle::GetDefaultFontStyle("Light", 34)).ColorAndOpacity(CrTextColor)
 					]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 22.f)
 					[
 						SNew(STextBlock).Text(Subtitle).Font(CrFont(12)).ColorAndOpacity(CrMuted).AutoWrapText(true)
 					]
@@ -327,17 +309,7 @@ void SEwigfelsCreatorWidget::Construct(const FArguments& InArgs)
 					[
 						MakeTabBar()
 					]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
-					[
-						MakeStepDots()
-					]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 12.f, 0.f, 0.f)
-					[
-						SNew(STextBlock).Font(CrFont(22, true))
-						.Text_Lambda([this]() { return C() ? CrTabTitle(C()->GetTab()) : FText::GetEmpty(); })
-						.ColorAndOpacity_Lambda([this]() { return FSlateColor(C() ? CrAccent(C()->GetTab()) : CrGold); })
-					]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 2.f, 0.f, 8.f)
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 20.f, 0.f, 10.f)
 					[
 						SNew(STextBlock).Font(CrFont(12)).ColorAndOpacity(CrMuted).AutoWrapText(true)
 						.Text_Lambda([this]() { return C() ? CrTabInfo(C()->GetTab()) : FText::GetEmpty(); })
@@ -384,19 +356,18 @@ void SEwigfelsCreatorWidget::Construct(const FArguments& InArgs)
 TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTabBar()
 {
 	UEwigfelsCreatorSubsystem* Cr = C();
-	TSharedRef<SWrapBox> Chips = SNew(SWrapBox).UseAllottedSize(true);
+	// Eine ruhige Reihe: nur Text, der aktive Bereich bekommt einen farbigen Strich
+	TSharedRef<SHorizontalBox> Chips = SNew(SHorizontalBox);
 	const TArray<EEwigfelsCreatorTab> Tabs = Cr ? Cr->GetVisibleTabs() : TArray<EEwigfelsCreatorTab>();
-	const bool bGuided = Cr && Cr->IsGuided();
-	for (int32 i = 0; i < Tabs.Num(); ++i)
+	for (const EEwigfelsCreatorTab Tab : Tabs)
 	{
-		const EEwigfelsCreatorTab Tab = Tabs[i];
 		const FLinearColor Accent = CrAccent(Tab);
-		const FText Label = bGuided ? FText::Format(LOCTEXT("ChipNum", "{0}  {1}"), i + 1, CrTabName(Tab)) : CrTabName(Tab);
-		Chips->AddSlot().Padding(3.f)
+		Chips->AddSlot().FillWidth(1.f)
 		[
 			SNew(SButton)
 			.ButtonStyle(CrNoBorder())
-			.ContentPadding(0.f)
+			.ContentPadding(FMargin(0.f, 6.f, 0.f, 0.f))
+			.HAlign(HAlign_Fill)
 			.IsFocusable(false) // Bereiche wechseln mit LB/RB bzw. Klick, das Steuerkreuz bleibt in den Kacheln
 			.OnClicked_Lambda([this, Tab]()
 			{
@@ -407,20 +378,19 @@ TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTabBar()
 				return FReply::Handled();
 			})
 			[
-				SNew(SBorder)
-				.BorderImage(CrRound(12.f))
-				.Padding(FMargin(12.f, 5.f))
-				.BorderBackgroundColor_Lambda([this, Tab, Accent]()
-				{
-					const bool bActive = C() && C()->GetTab() == Tab;
-					return FSlateColor(bActive ? CrAlpha(Accent, 0.75f + 0.25f * CrPulse(2.f)) : CrAlpha(Accent, 0.18f));
-				})
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 8.f)
 				[
-					SNew(STextBlock).Text(Label).Font(CrFont(12, true))
-					.ColorAndOpacity_Lambda([this, Tab]()
-					{
-						return FSlateColor(C() && C()->GetTab() == Tab ? FLinearColor(0.08f, 0.03f, 0.15f) : CrTextColor);
-					})
+					SNew(STextBlock).Text(CrTabName(Tab)).Font(CrFont(12))
+					.ColorAndOpacity_Lambda([this, Tab, Accent]() { return FSlateColor(C() && C()->GetTab() == Tab ? Accent : CrMuted); })
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(SBox).HeightOverride(2.f)
+					[
+						SNew(SImage).Image(CrRound(6.f))
+						.ColorAndOpacity_Lambda([this, Tab, Accent]() { return FSlateColor(C() && C()->GetTab() == Tab ? Accent : FLinearColor(1.f, 1.f, 1.f, 0.12f)); })
+					]
 				]
 			]
 		];
@@ -444,45 +414,6 @@ TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTabBar()
 				CrBadge(LOCTEXT("PadRB", "RB"))
 			]
 		];
-}
-
-TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeStepDots()
-{
-	UEwigfelsCreatorSubsystem* Cr = C();
-	if (!Cr || !Cr->IsGuided())
-	{
-		return SNullWidget::NullWidget;
-	}
-	const TArray<EEwigfelsCreatorTab> Tabs = Cr->GetVisibleTabs();
-	TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
-	Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 10.f, 0.f)
-	[
-		SNew(STextBlock).Font(CrFont(11, true)).ColorAndOpacity(CrMuted)
-		.Text_Lambda([this, Tabs]()
-		{
-			const int32 Index = C() ? Tabs.IndexOfByKey(C()->GetTab()) : 0;
-			return FText::Format(LOCTEXT("StepOf", "Schritt {0} von {1}"), Index + 1, Tabs.Num());
-		})
-	];
-	for (int32 i = 0; i < Tabs.Num(); ++i)
-	{
-		const EEwigfelsCreatorTab Tab = Tabs[i];
-		Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(3.f, 0.f)
-		[
-			SNew(SBox)
-			.WidthOverride_Lambda([this, Tab]() { return FOptionalSize(C() && C()->GetTab() == Tab ? 22.f : 10.f); })
-			.HeightOverride(10.f)
-			[
-				SNew(SBorder).BorderImage(CrRound(6.f))
-				.BorderBackgroundColor_Lambda([this, Tabs, i, Tab]()
-				{
-					const int32 Current = C() ? Tabs.IndexOfByKey(C()->GetTab()) : 0;
-					return FSlateColor(i == Current ? CrAccent(Tab) : i < Current ? CrAlpha(CrAccent(Tab), 0.6f) : FLinearColor(1.f, 1.f, 1.f, 0.15f));
-				})
-			]
-		];
-	}
-	return Row;
 }
 
 TSharedRef<SWidget> SEwigfelsCreatorWidget::MakePill(const FText& Label, const FText& PadKey, FLinearColor Color, TFunction<void()> OnClick,
@@ -1336,6 +1267,7 @@ void SEwigfelsCreatorWidget::AddTiles(const TArray<FTile>& Tiles, bool bSmall)
 
 TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTile(const FTile& Tile, bool bSmall)
 {
+	bSmall |= !Tile.Image && !Tile.bSolidCircle; // ohne Bild eine schlichte Textkachel
 	const float Width = bSmall ? 128.f : 124.f;
 	const float Height = bSmall ? 52.f : 150.f;
 	TSharedRef<TWeakPtr<SButton>> Self = MakeShared<TWeakPtr<SButton>>();
@@ -1354,32 +1286,26 @@ TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTile(const FTile& Tile, bool bSm
 		return B.IsValid() && B->IsHovered();
 	};
 
-	// Bild: Vorschau, sonst Kreis (Hautton/Metall) oder Kreis mit Anfangsbuchstabe
+	// Bild: Vorschau, sonst Kreis (Hautton/Metall)
 	TSharedRef<SWidget> Picture = SNullWidget::NullWidget;
 	if (!bSmall)
 	{
 		if (Tile.Image)
 		{
-			Picture = SNew(SBox).WidthOverride(96.f).HeightOverride(96.f)[SNew(SImage).Image(Tile.Image)];
+			Picture = SNew(SBox).WidthOverride(104.f).HeightOverride(104.f)[SNew(SImage).Image(Tile.Image)];
 		}
 		else
 		{
-			const FString Label = Tile.Label.ToString();
-			const FText Initial = Tile.bSolidCircle || Label.IsEmpty() ? FText::GetEmpty() : FText::FromString(Label.Left(1).ToUpper());
 			Picture = SNew(SBox).WidthOverride(84.f).HeightOverride(84.f)
 				[
 					SNew(SBorder)
 					.BorderImage(CrRound(40.f))
-					.HAlign(HAlign_Center).VAlign(VAlign_Center)
 					.BorderBackgroundColor_Lambda([Color, IsSelected]()
 					{
 						// gewählt: sanftes Leuchten
 						const bool bSel = IsSelected && IsSelected();
 						return FSlateColor(bSel ? FMath::Lerp(Color, FLinearColor::White, 0.12f * CrPulse(3.f)) : CrAlpha(Color, 0.85f));
 					})
-					[
-						SNew(STextBlock).Text(Initial).Font(CrFont(30, true)).ColorAndOpacity(FLinearColor(0.08f, 0.03f, 0.15f, 0.8f))
-					]
 				];
 		}
 	}
@@ -1440,7 +1366,7 @@ TSharedRef<SWidget> SEwigfelsCreatorWidget::MakeTile(const FTile& Tile, bool bSm
 					{
 						return FSlateColor(CrAlpha(CrGold, 0.75f + 0.25f * CrPulse(3.f)));
 					}
-					return FSlateColor(IsHover() ? CrHover : FLinearColor(0.55f, 0.45f, 0.9f, 0.28f));
+					return FSlateColor(IsHover() ? CrHover : FLinearColor(1.f, 1.f, 1.f, 0.07f));
 				})
 				[
 					SNew(SBorder)
@@ -1510,7 +1436,7 @@ void SEwigfelsCreatorWidget::AddSwatches(const FText& Title, FName Palette, FGet
 				[
 					// Ring: Gold = gewählt, Türkis = Fokus
 					SNew(SBorder)
-					.BorderImage(CrRound(40.f))
+					.BorderImage(CrRound(23.f))
 					.Padding(3.f)
 					.BorderBackgroundColor_Lambda([Self, IsSelected, Lin, bGlow]()
 					{
@@ -1527,7 +1453,7 @@ void SEwigfelsCreatorWidget::AddSwatches(const FText& Title, FName Palette, FGet
 						return FSlateColor(bGlow ? CrAlpha(Lin, 0.25f + 0.25f * CrPulse(2.f)) : FLinearColor(1.f, 1.f, 1.f, 0.12f));
 					})
 					[
-						SNew(SBorder).BorderImage(CrRound(40.f)).BorderBackgroundColor(Lin)
+						SNew(SBorder).BorderImage(CrRound(20.f)).BorderBackgroundColor(Lin)
 					]
 				]
 			]

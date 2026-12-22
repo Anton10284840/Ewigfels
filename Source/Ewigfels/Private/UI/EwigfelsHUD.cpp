@@ -4,6 +4,7 @@
 #include "AI/EwigfelsEnemy.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Character/EwigfelsCharacter.h"
+#include "Character/EwigfelsAimAssistComponent.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Combat/EwigfelsComboComponent.h"
@@ -640,17 +641,32 @@ void AEwigfelsHUD::DrawCrosshair(AEwigfelsCharacter* Player)
 	{
 		return;
 	}
-	const FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
+	FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
 	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
 	const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->BasicSpell);
-	const FLinearColor Tint = Spell ? Spell->Visual.GlowColor : HudGold;
+	FLinearColor Tint = Spell ? Spell->Visual.GlowColor : HudGold;
+	// Zielhilfe sichtbar machen: das Fadenkreuz gleitet auf den Gegner, den der Zauber treffen wird
+	const AActor* Aimed = Player->GetAimAssist()->GetTarget();
+	FVector2D Wish = FVector2D::ZeroVector;
+	if (Aimed)
+	{
+		const FVector Screen = Project(Aimed->GetActorLocation() + FVector(0.f, 0.f, 25.f));
+		Wish = Screen.Z > 0.f ? (FVector2D(Screen.X, Screen.Y) - C).GetClampedToMaxSize(S(90.f)) : Wish;
+		Tint = FLinearColor(1.f, 0.35f, 0.25f);
+	}
+	const float Dt = GetWorld()->GetDeltaSeconds();
+	CrosshairShift = FMath::Vector2DInterpTo(CrosshairShift, Wish, Dt, 14.f);
+	CrosshairFocus = FMath::FInterpTo(CrosshairFocus, Aimed ? 1.f : 0.f, Dt, 12.f);
+	C += CrosshairShift;
+	const float R = S(FMath::Lerp(11.f, 8.f, CrosshairFocus));
 	// Leuchtpunkt + vier feine Bögen
 	Glow(C, 0.f, S(8.f), Tint, 0.6f);
 	Disc(C, S(2.2f), FLinearColor(1.f, 1.f, 1.f, 0.95f));
 	for (int32 i = 0; i < 4; ++i)
 	{
 		const float F = i * 0.25f;
-		Ring(C, S(11.f), S(12.6f), F + 0.04f, F + 0.21f, FLinearColor(1.f, 1.f, 1.f, 0.6f), FLinearColor(1.f, 1.f, 1.f, 0.6f));
+		const FLinearColor Arc = FMath::Lerp(FLinearColor(1.f, 1.f, 1.f, 0.6f), FLinearColor(1.f, 0.45f, 0.35f, 0.95f), CrosshairFocus);
+		Ring(C, R, R + S(1.6f), F + 0.04f, F + 0.21f, Arc, Arc);
 	}
 }
 
