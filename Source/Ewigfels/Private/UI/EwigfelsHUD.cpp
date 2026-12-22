@@ -91,7 +91,9 @@ namespace
 			case A::LockOn:       return { TEXT("R3"), Pill, 0 };
 			case A::QuickSlots:   return { TEXT("RB + Y B A X RT LT"), Pill, 1 };
 			case A::Cards:        return { TEXT("Steuerkreuz"), Pill, 1 };
-			case A::Help:         return { TEXT("View"), Pill, 1 };
+			case A::Help:
+			case A::Map:
+			case A::Journal:      return { TEXT("View"), Pill, 1 };
 			case A::Finisher:     return { TEXT("Y"), PadYellow, 0 };
 			case A::Book:         return { TEXT("Menü"), Pill, 1 };
 			case A::Confirm:      return { TEXT("A"), PadGreen, 0 };
@@ -114,6 +116,8 @@ namespace
 		case A::LockOn:       return { TEXT("Tab"), HudSoft, 2 };
 		case A::QuickSlots:   return { TEXT("1–6"), HudSoft, 2 };
 		case A::Help:         return { TEXT("H"), HudSoft, 2 };
+		case A::Journal:      return { TEXT("J"), HudSoft, 2 };
+		case A::Map:          return { TEXT("M"), HudSoft, 2 };
 		case A::Finisher:     return { TEXT("G"), HudSoft, 2 };
 		case A::Book:         return { TEXT("B"), HudSoft, 2 };
 		case A::Confirm:      return { TEXT("Klick"), HudSoft, 2 };
@@ -394,6 +398,7 @@ void AEwigfelsHUD::DrawHUD()
 	DrawFinisherMeter(Player);
 	DrawCombo(Player);
 	DrawSpellCluster(Player);
+	DrawCompass(Player);
 	DrawStory(Player);
 	DrawInteractPrompt(Player);
 	DrawHelp(Player);
@@ -1053,8 +1058,24 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 	const float GH = S(26.f);
 	if (!Player->IsHelpVisible())
 	{
-		const float GW = Glyph(EAction::Help, bPad, S(20.f), S(30.f), GH);
-		Text(LOCTEXT("HelpHint", "Steuerung").ToString(), S(20.f) + GW + S(8.f), S(21.f), FLinearColor(1.f, 1.f, 1.f, 0.6f), Small(), 1.f);
+		// Controller: im Reisebuch zeigt Y die Steuerung
+		float HintX = S(20.f);
+		auto Hint = [&](EAction Action, const FText& Label)
+		{
+			HintX += Glyph(Action, bPad, HintX, S(30.f), GH) + S(8.f);
+			Text(Label.ToString(), HintX, S(21.f), FLinearColor(1.f, 1.f, 1.f, 0.6f), Small(), 1.f);
+			HintX += TextW(Label.ToString(), Small(), 1.f) + S(18.f);
+		};
+		if (bPad)
+		{
+			Hint(EAction::Journal, LOCTEXT("JournalHint", "Reisebuch"));
+		}
+		else
+		{
+			Hint(EAction::Help, LOCTEXT("HelpHint", "Steuerung"));
+			Hint(EAction::Journal, LOCTEXT("QuestHint", "Aufträge"));
+			Hint(EAction::Map, LOCTEXT("MapHint", "Karte"));
+		}
 		return;
 	}
 	struct FRow { EAction Action; FText Label; };
@@ -1071,6 +1092,7 @@ void AEwigfelsHUD::DrawHelp(AEwigfelsCharacter* Player)
 		{ EAction::Switch,       LOCTEXT("HSwitch", "Ziel wechseln") },
 		{ EAction::Finisher,     LOCTEXT("HFinisher", "Finisher (Leiste voll)") },
 		{ EAction::Interact,     LOCTEXT("HTalk", "Sprechen") },
+		{ EAction::Journal,      LOCTEXT("HJournal", "Reisebuch: Aufträge und Karte") },
 		{ EAction::Help,         LOCTEXT("HHide", "Hilfe aus") },
 	};
 	const float RowH = S(34.f);

@@ -246,6 +246,7 @@ void SEwigfelsTitleWidget::BuildSettings()
 	case EPage::Comfort:
 		AddSlider(LOCTEXT("SubtitleSize", "Größe der Untertitel"), S->SubtitleScale, 0.8f, 2.f);
 		AddToggle(LOCTEXT("SubtitleBox", "Untertitel mit dunklem Hintergrund"), S->bSubtitleBackground);
+		AddToggle(LOCTEXT("Compass", "Kompass"), S->bCompass);
 		AddSlider(LOCTEXT("Shake", "Kamera-Wackeln"), S->CameraShake, 0.f, 1.f);
 		AddToggle(LOCTEXT("Flashes", "Helle Blitze"), S->bScreenFlashes);
 		break;

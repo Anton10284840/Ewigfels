@@ -67,6 +67,10 @@ public:
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort")
 	bool bSubtitleBackground = true;
 
+	/** Kompass am oberen Bildrand. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort")
+	bool bCompass = true;
+
 	/** Faktor auf Rückstoß und Wackeln der Kamera. 0 = ruhig. */
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort", meta = (ClampMin = 0, ClampMax = 1))
 	float CameraShake = 1.f;
