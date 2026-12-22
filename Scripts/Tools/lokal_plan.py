@@ -10,13 +10,14 @@ Was dieses Skript macht:
 - prüft danach, ob sich wirklich eine Datei geändert hat (sonst einmal wiederholen)
 - hakt den Schritt selbst in PLAN.md ab (die KI soll PLAN.md nicht anfassen)
 
-Aufruf (über Scripts/Tools/Lokal-Plan-Live.cmd, das die Umgebung setzt):
+Aufruf (über Lokal-Plan-Live.cmd mit Fenster oder Lokal-Plan-Abarbeiten.cmd ohne, beide setzen die Umgebung):
     python Scripts/Tools/lokal_plan.py [--model qwen3.5:9b] [--steps 6,7] [--max-turns 40]
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -33,6 +34,7 @@ LIVE = LOGDIR / "live.txt"
 
 ALLOWED = [
     "Read", "Edit", "Write", "Grep", "Glob",
+    "Bash(Scripts/Tools/Build-Kurz.cmd)", "Bash(./Scripts/Tools/Build-Kurz.cmd)",
     "Bash(python Scripts/Tools/validate_data.py:*)",
     "Bash(python Scripts/Tools/validate_combat.py:*)",
     "Bash(python Scripts/Tools/validate_spells.py:*)",
@@ -49,6 +51,8 @@ PROMPT = (
     "Antworte nicht mit einer Ankündigung, sondern rufe sofort die Werkzeuge auf (Read, dann Edit oder Write). "
     "Ändere PLAN.md NICHT, das Abhaken macht das Skript. "
     "Nennt der Schritt eine Prüfung, führe sie aus und behebe Fehler (höchstens zweimal). "
+    "Build-Prüfung: ./Scripts/Tools/Build-Kurz.cmd (dauert mehrere Minuten, zeigt nur Fehlerzeilen). "
+    "Meldet sie EDITOR OFFEN, ist das kein Fehler: dann als letzte Zeile FERTIG {n} BUILD OFFEN. "
     "Zum Schluss nur eine Zeile: FERTIG {n} oder PROBLEM: <Grund>."
 )
 
@@ -103,25 +107,40 @@ def open_steps(only: set[str] | None) -> list[tuple[str, str]]:
     return steps
 
 
-def tick(n: str) -> None:
+def tick(n: str, note: str = "") -> None:
     text = PLAN.read_text(encoding="utf-8")
-    text = re.sub(rf"^- \[ \] {re.escape(n)}\. ", f"- [x] {n}. ", text, count=1, flags=re.M)
+    text = re.sub(rf"^- \[ \] {re.escape(n)}\. (.*)$", lambda m: f"- [x] {n}. {m.group(1)}{note}", text, count=1, flags=re.M)
     PLAN.write_text(text, encoding="utf-8")
 
 
-def changed_files() -> str:
-    out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-    return out.stdout
+def git(*args: str) -> bytes:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
 
 
-def run_step(live: Live, n: str, model: str, max_turns: int) -> tuple[bool, str]:
-    before = changed_files()
+def work_state() -> str:
+    """Fingerabdruck des Arbeitsordners nach INHALT (ohne PLAN.md).
+
+    `git status` allein reicht nicht: Ändern zwei Schritte dieselbe Datei, sieht die Statusliste gleich aus.
+    """
+    h = hashlib.sha256(git("diff", "HEAD", "--binary", "--no-ext-diff", "--", ".", ":(exclude,top)PLAN.md"))
+    for name in sorted(git("ls-files", "--others", "--exclude-standard", "-z").split(b"\0")):
+        path = ROOT / os.fsdecode(name)
+        if name and name != b"PLAN.md" and path.is_file():
+            h.update(b"\0" + name + b"\0" + path.read_bytes())
+    return h.hexdigest()
+
+
+def run_step(live: Live, n: str, model: str, max_turns: int, step_start: str) -> tuple[bool, str]:
+    """step_start = Stand vor dem ersten Versuch, damit ein zweiter Versuch fertige Arbeit nur bestätigen darf."""
+    before = work_state()
     plan_before = PLAN.read_text(encoding="utf-8")
     exe = shutil.which("claude") or "claude"
     cmd = [exe, "-p", PROMPT.format(n=n), "--model", model, "--max-turns", str(max_turns),
            "--permission-mode", "acceptEdits", "--output-format", "stream-json", "--verbose",
            "--allowedTools", *ALLOWED]
-    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    # Ein Unreal-Build dauert länger als das normale 2-Minuten-Limit von Claude Code
+    env = {**os.environ, "BASH_DEFAULT_TIMEOUT_MS": "1800000", "BASH_MAX_TIMEOUT_MS": "1800000"}
+    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace")
     final = ""
     assert proc.stdout
@@ -152,8 +171,9 @@ def run_step(live: Live, n: str, model: str, max_turns: int) -> tuple[bool, str]
     if PLAN.read_text(encoding="utf-8") != plan_before:
         PLAN.write_text(plan_before, encoding="utf-8")
         live.say("   (PLAN.md-Änderung der KI zurückgenommen)")
-    after = changed_files()
-    ok = after != before and "PROBLEM" not in final.upper()
+    after = work_state()
+    confirmed = after != step_start and "FERTIG" in final.upper()
+    ok = (after != before or confirmed) and "PROBLEM" not in final.upper()
     return ok, final
 
 
@@ -176,13 +196,14 @@ def main() -> int:
         live.say("")
         live.say(f"=== Schritt {n}: {short(title, 70)}")
         start = time.time()
-        ok, final = run_step(live, n, args.model, args.max_turns)
+        step_start = work_state()
+        ok, final = run_step(live, n, args.model, args.max_turns, step_start)
         if not ok:
             live.say("   … keine Änderung oder Problem, ein zweiter Versuch")
-            ok, final = run_step(live, n, args.model, args.max_turns)
+            ok, final = run_step(live, n, args.model, args.max_turns, step_start)
         secs = time.time() - start
         if ok:
-            tick(n)
+            tick(n, " ⚠️ Build offen" if "BUILD OFFEN" in final.upper() else "")
         live.say(f"   {'OK' if ok else 'NICHT GESCHAFFT'} nach {secs:.0f} s – {short(final, 70)}")
         summary.append(f"{n}:{'ok' if ok else 'fehler'}:{secs:.0f}s")
     live.say("")

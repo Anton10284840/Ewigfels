@@ -30,5 +30,5 @@ Regeln für Schritte:
 - Mit 🧠 markieren (macht Claude): neue UCLASS/USTRUCT/Interfaces, Specifier-Entscheidungen, Replikation/RPCs, `Build.cs`/Module, Speicher/GC/Lebensdauer, unbekannte Engine-APIs, über 3+ Dateien verzahnte Logik.
 - Reine Daten (JSON/.sud/Doku) gern komplett an die lokale KI, Prüfung = passender Validator.
 
-Danach: 🧠-Schritte selbst umsetzen (vorher oder nachher, je nachdem, was die anderen brauchen), dann die lokale KI per Remote Control mit `Scripts\Tools\Lokal-Plan-Abarbeiten.cmd` starten.
+Danach: 🧠-Schritte selbst umsetzen (vorher oder nachher, je nachdem, was die anderen brauchen), dann die lokale KI per Remote Control mit `Scripts\Tools\Lokal-Plan-Live.cmd` starten (macht jeden Schritt einzeln und hakt selbst ab; Schrittzeilen darum genau `- [ ] <Nummer>. …`).
 Antwort an den Nutzer: Titel, Anzahl Schritte, davon 🧠. Plan nicht wiederholen.

@@ -4,7 +4,7 @@ argument-hint: [Basis, Standard origin/main]
 ---
 Prüfe die Umsetzung von `PLAN.md`. Basis: `$ARGUMENTS` (leer = `origin/main`).
 
-1. Lies `PLAN.md` und nur die letzten ~40 Zeilen von `.lokal/letzter-lauf.txt` und `.lokal/build-fehler.txt` (falls vorhanden). Dann `git diff --stat <Basis>`, danach `git diff <Basis> -- <geänderte Dateien>`. Andere Dateien nur, wenn eine Stelle ohne Umfeld nicht beurteilbar ist – dann nur den Zeilenbereich.
+1. Lies `PLAN.md` und nur die letzten ~40 Zeilen von `.lokal/live.txt` und `.lokal/build-fehler.txt` (falls vorhanden). Dann `git diff --stat <Basis>`, danach `git diff <Basis> -- <geänderte Dateien>`. Andere Dateien nur, wenn eine Stelle ohne Umfeld nicht beurteilbar ist – dann nur den Zeilenbereich.
 2. Prüfen:
    - Plan erfüllt? Fremde Dateien geändert? Falsch abgehakt?
    - Build: grün? Bei offenem Editor kein Build gelaufen → am PC nachholen, bevor „passt“.

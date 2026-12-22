@@ -11,10 +11,11 @@ Antworten auf Deutsch, kurz, einfach (Nutzer ist Laie). Keine PowerShell-Befehle
 
 ## Ablauf
 1. `/plan <Aufgabe>` → `PLAN.md` im Root: je Schritt eine Datei, exakte Pfade, Signaturen, Prüfung, `- [ ]`. Erster C++-Schritt enthält ein kurzes Musterbeispiel.
-2. Claude startet die lokale KI per Remote Control: `Scripts\Tools\Lokal-Plan-Abarbeiten.cmd`. Nach jedem C++-Schritt `Scripts\Tools\Build-Kurz.cmd` (nur Fehlerzeilen), max. 2 Reparaturen.
+2. Claude startet die lokale KI per Remote Control: `start "Lokale KI arbeitet" cmd /c Scripts\Tools\Lokal-Plan-Live.cmd [modell] [schritte]` (sichtbares Fenster, ein Schritt nach dem anderen, Protokoll `.lokal\live.txt`). Nach jedem C++-Schritt `Scripts\Tools\Build-Kurz.cmd` (nur Fehlerzeilen), max. 2 Reparaturen.
 3. `/review` → `git diff` + `PLAN.md` + Build-Ergebnis, Fixes, committen. `/handoff` vor Sitzungsende.
 
 ## Lesen sparsam
+- Am PC zuerst die Graphify-Karte fragen (Ordner `graphify-out/`, nur im Haupt-Klon; englische Code-Namen, keine deutschen Fragen). Fehlt sie (Cloud, Worktree): weiter mit `rg`.
 - Erst `grep -n`/`rg`, dann gezielt Zeilenbereiche. Nie komplett: `GAME_PROMPT.md`, `docs/*_BIBLE.md`, `docs/GDD.md`, `docs/missions/`, `docs/regionen/`, `PROGRESS.md`, `TODO.md`.
 - `docs/WEISEN_KATALOG.md` nie (erzeugt); Katalog: `Kernweisen.json` nur per `grep`/Python, Alltagsweisen je Heft in `Katalog/Alltag/NN_<heft>.json` (nur das nötige Heft öffnen).
 - Wo was liegt, Kernbegriffe, Befehle: `docs/PROJEKT_KARTE.md` (abschnittsweise).
