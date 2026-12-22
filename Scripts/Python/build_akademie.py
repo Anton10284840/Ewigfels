@@ -82,7 +82,10 @@ def do_import():
                 warn("Nanite-Flächenerhalt nicht verfügbar")
         m.set_editor_property("nanite_settings", ns)
         b = m.get_editor_property("body_setup")
-        if b:   # genaue Kollision: Durchgänge und Bögen bleiben begehbar
+        if b and "Kampf" in f:   # beweglich: einfache Hülle, sonst rechnet die Physik nicht
+            unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_convex_decomposition_collisions(m, 1, 24, 100000)
+            b.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_DEFAULT)
+        elif b:   # genaue Kollision: Durchgänge und Bögen bleiben begehbar
             b.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
         assign_slots(m)
         eal.save_loaded_asset(m)
@@ -279,6 +282,54 @@ def mat_stein(name, code, extra):
     return g.fertig()
 
 
+def mat_ding():
+    """Bewegliche Kleinteile (Fass, Kiste, Schild, Puppe): Muster klebt am Teil, nicht an der Welt. Art: 0 Holz, 1 Metall, 2 Stoff."""
+    g = Graph("M_Akad_Ding")
+    g.m.set_editor_property("tangent_space_normal", False)
+    i = {"P": (g.node("LocalPosition"), ""), "N": (g.node("VertexNormalWS"), ""), "VC": (g.node("VertexColor"), "")}
+    i.update(Tint=g.farbe("Tint", (0.2, 0.12, 0.06)), Art=g.scalar("Art", 0.0), Rau=g.scalar("Rau", 0.7), Wet=g.wetter("Wetness"))
+    c = g.custom(RAUSCH + """
+float3 q = P + VC.b * 370; float gross = R.f(q / 23), fein = R.n(q / 1.1);
+float faser = R.f(float3(q.x * 1.1, q.y * 1.1, q.z * 0.07)), ring = frac(R.n(float3(q.xy * 0.16, q.z * 0.012)) * 7);
+float gewebe = 0.5 + 0.25 * sin(P.x * 11) * sin(P.z * 11) + 0.25 * sin(P.y * 11);
+float3 holz = Tint * lerp(0.45, 1.5, faser) * lerp(0.8, 1.1, ring) * lerp(0.6, 1.4, VC.r);
+float rost = smoothstep(0.52, 0.72, gross * 0.7 + fein * 0.3);
+float3 metall = Tint * lerp(0.7, 1.25, gross) * lerp(1, 0.55, rost);
+float3 stoff = Tint * lerp(0.75, 1.15, gewebe) * lerp(0.55, 1.25, gross) * lerp(0.7, 1.3, VC.r);
+float3 col = Art < 0.5 ? holz : (Art < 1.5 ? metall : stoff);
+float h = Art < 0.5 ? faser : (Art < 1.5 ? fein * 0.35 : gewebe * 0.7);
+float3 g3 = float3(ddx(h), ddy(h), 0); float3 dpx = ddx(WP), dpy = ddy(WP);
+float3 r1 = cross(dpy, N), r2 = cross(N, dpx); float det = dot(dpx, r1);
+Nout = normalize(abs(det) * N - 0.35 * sign(det) * clamp(g3.x, -0.5, 0.5) * r1 - 0.35 * sign(det) * clamp(g3.y, -0.5, 0.5) * r2);
+Rout = lerp(saturate(Rau + (fein - 0.5) * 0.25 + (Art > 0.5 && Art < 1.5 ? rost * 0.3 : 0)), 0.25, Wet * 0.6);
+Mout = (Art > 0.5 && Art < 1.5) ? 1 - 0.5 * rost : 0;
+return saturate(col) * lerp(1, 0.6, Wet);
+""", dict(i, WP=(g.node("WorldPosition"), "")), {"Nout": 3, "Rout": 1, "Mout": 1})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS"), ("Mout", "MP_METALLIC")):
+        g.out(c, pin, p)
+    return g.fertig()
+
+
+def mat_huelle():
+    """Farbschild um Gegner: Rand leuchtet, Wabenlinien wandern, Flash hellt beim Treffer auf. Color, Glow, Flash setzt der Code."""
+    g = Graph("M_Kampf_Huelle")
+    g.m.set_editor_property("used_with_nanite", False)
+    g.m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_ADDITIVE)
+    g.m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    g.m.set_editor_property("two_sided", True)
+    c = g.custom(RAUSCH + """
+float f = pow(1 - saturate(abs(dot(normalize(N), normalize(V)))), 2.6);
+float2 u = float2(atan2(L.y, L.x) * 3.82, L.z / 14 + T * 0.05); u.x += 0.5 * fmod(floor(abs(u.y) + 100), 2);
+float2 k = abs(frac(u) - 0.5); float wabe = smoothstep(0.40, 0.49, max(k.x, k.y));
+float lauf = smoothstep(0.55, 0.8, R.f(float3(L.xy / 26, L.z / 26 - T * 0.5)));
+float a = f * 0.9 + wabe * (0.035 + 0.3 * lauf + 0.25 * f) + Flash * (0.25 + wabe * 0.8);
+return Color * Glow * a;
+""", {"N": (g.node("PixelNormalWS"), ""), "V": (g.node("CameraVectorWS"), ""), "L": (g.node("LocalPosition"), ""), "T": (g.node("Time"), ""),
+      "Color": g.farbe("Color", (1, 0.2, 0.1)), "Glow": g.scalar("Glow", 3.0), "Flash": g.scalar("Flash", 0.0)}, {})
+    g.out(c, "", "MP_EMISSIVE_COLOR")
+    return g.fertig()
+
+
 def mat_glas():
     g = Graph("M_Akad_Glas")
     g.m.set_editor_property("tangent_space_normal", False)
@@ -392,6 +443,12 @@ def do_material():
     inst("Gras", b, {"Halm": 1.0, "Selten": 0.07}, {"FarbeA": (0.07, 0.125, 0.022), "FarbeB": (0.15, 0.21, 0.045), "FarbeC": (0.34, 0.28, 0.12)})
     inst("Efeu", b, {"Selten": 0.05, "Durch": 0.5}, {"FarbeA": (0.018, 0.042, 0.012), "FarbeB": (0.05, 0.088, 0.022), "FarbeC": (0.2, 0.045, 0.02)})
     inst("Laub", b, {"Selten": 0.25, "Durch": 0.6}, {"FarbeA": (0.16, 0.06, 0.018), "FarbeB": (0.32, 0.15, 0.035), "FarbeC": (0.3, 0.05, 0.02)})
+    d = mat_ding()
+    inst("DingHolz", d, {"Art": 0.0, "Rau": 0.72}, {"Tint": (0.17, 0.09, 0.042)})
+    inst("DingEisen", d, {"Art": 1.0, "Rau": 0.42}, {"Tint": (0.23, 0.225, 0.22)})
+    inst("DingStoff", d, {"Art": 2.0, "Rau": 0.92}, {"Tint": (0.42, 0.31, 0.17)})
+    inst("DingGold", d, {"Art": 1.0, "Rau": 0.3}, {"Tint": (0.75, 0.48, 0.19)})
+    mat_huelle()
     log("Materialien fertig")
 
 
@@ -568,6 +625,14 @@ class Bau:
                 n += 1
             log("%s: %d" % (g["name"], n))
 
+    def wege(self):
+        """Wegfindung der Gegner: ein Volumen über dem Hof, das Netz baut sich beim Spielstart selbst."""
+        v = self.eas.spawn_actor_from_class(unreal.NavMeshBoundsVolume, unreal.Vector(0, 0, 150), unreal.Rotator(0, 0, 0))
+        v.set_actor_scale3d(unreal.Vector(48, 36, 4))   # Grundwürfel 2 m
+        v.set_actor_label("Hof_Wegfindung")
+        v.set_folder_path(FOLDER)
+        v.tags = [TAG]
+
     def los(self):
         for a in self.eas.get_all_level_actors():
             f = str(a.get_folder_path())
@@ -576,13 +641,13 @@ class Bau:
         for a in self.eas.get_all_level_actors():   # Spielstart auf dem Weg zum Brunnen, Blick zum Tor
             if isinstance(a, unreal.PlayerStart):
                 a.set_actor_location_and_rotation(unreal.Vector(-1650, 0, 110), unreal.Rotator(0, 0, 0), False, False)
-        for schritt in (self.gebaeude, self.pflaster, self.beete, self.requisiten, self.wald):
+        for schritt in (self.gebaeude, self.pflaster, self.beete, self.requisiten, self.wald, self.wege):
             schritt()
         log("Hof: %d Teile gesetzt" % self.n)
 
 
 def main():
-    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof")] or ["material", "import", "hof"]
+    was = [a for a in sys.argv[1:] if a in ("import", "material", "hof", "wege")] or ["material", "import", "hof"]
     if "material" in was:
         do_material()
     if "import" in was:
@@ -591,6 +656,15 @@ def main():
         les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
         les.load_level(MAP_PATH)
         Bau().los()
+        les.save_current_level()
+    elif "wege" in was:   # nur die Wegfindung nachrüsten
+        les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        les.load_level(MAP_PATH)
+        bau = Bau()
+        for a in bau.eas.get_all_level_actors():
+            if isinstance(a, unreal.NavMeshBoundsVolume):
+                bau.eas.destroy_actor(a)
+        bau.wege()
         les.save_current_level()
 
 

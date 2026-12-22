@@ -22,7 +22,7 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = ARGS[0] if ARGS else "."
 ONLY = ARGS[1].split(",") if len(ARGS) > 1 else []
 MATS = ["Stein", "Zier", "Dach", "Kupfer", "Glas", "GlasDunkel", "Holz", "Eisen", "Wasser", "Rune", "Pflaster",
-        "Gras", "Efeu", "Laub", "Erde", "Moertel", "Regen", "Gischt"]
+        "Gras", "Efeu", "Laub", "Erde", "Moertel", "Regen", "Gischt", "DingHolz", "DingEisen", "DingStoff", "DingGold"]
 MI = {n: i for i, n in enumerate(MATS)}
 rng = random.Random(11)
 
@@ -1009,7 +1009,222 @@ def beet():
     return t
 
 
+# ----- Kampf-Requisiten (bewegen sich, darum eigene Materialien "Ding…" ohne Weltbezug) -----
+
+def _ton(s=0.35):
+    return (0.5 + rng.uniform(-s, s), 0.5 + rng.uniform(-s, s), rng.random())
+
+
+def kampfschild():
+    """Turmschild, 0,95 x 1,5 m, gewölbt; Mitte bei 0, Außenseite zeigt nach -Y."""
+    t = Teil()
+    halb, oben, unten = 0.475, 0.62, -0.86
+
+    def breite(z):
+        if z > 0.05:
+            return halb * (1 - 0.10 * ((z - 0.05) / (oben - 0.05)) ** 2)
+        return halb * max(0.0, 1 - ((0.05 - z) / (0.05 - unten)) ** 2.1) ** 0.72
+
+    def kante(x):
+        return oben + 0.075 * (1 - abs(x) / halb) ** 1.4   # oben leicht spitz
+
+    def punkt(x, z, d):
+        a = x * 1.5
+        return (math.sin(a) / 1.5, 0.30 * (1 - math.cos(a)) * 2.2 - d, z)
+
+    n = 8   # Bretter
+    for i in range(n):
+        x0, x1 = -halb + 2 * halb * i / n + 0.003, -halb + 2 * halb * (i + 1) / n - 0.003
+        c, rz = _ton(0.4), 30
+        vs, fs = [], []
+        for k in range(rz + 1):
+            q = k / rz
+            for x in (x0, (x0 + x1) / 2, x1):
+                z = unten + (kante(x) - unten) * q
+                b = breite(min(z, oben))
+                xx = max(-b, min(b, x))
+                for d in (0.022, -0.012):
+                    vs.append(punkt(xx, z, d))
+        for k in range(rz):
+            a, b = k * 6, (k + 1) * 6
+            fs += [[a, a + 2, b + 2, b], [a + 2, a + 4, b + 4, b + 2], [a + 3, a + 1, b + 1, b + 3], [a + 5, a + 3, b + 3, b + 5],
+                   [a + 1, a, b, b + 1], [a + 4, a + 5, b + 5, b + 4]]
+        t.add(vs, fs, "DingHolz", c)
+    # Eisenrand
+    rand = [(x, kante(x)) for x in [-breite(oben) + 2 * breite(oben) * i / 14 for i in range(15)]]
+    zs = [oben - (oben - unten) * (i / 34) for i in range(1, 35)]
+    rand += [(breite(z), z) for z in zs[:-1]] + [(0.0, unten - 0.02)] + [(-breite(z), z) for z in reversed(zs[:-1])]
+    m = len(rand)
+    prof = [(-0.032, 0.040), (0.014, 0.040), (0.024, 0.026), (0.024, -0.016), (0.012, -0.028), (-0.032, -0.028)]
+    vs, fs = [], []
+    for i, (x, z) in enumerate(rand):
+        ax, az = rand[i - 1]
+        bx, bz = rand[(i + 1) % m]
+        d = Vector((bx - ax, bz - az)).normalized()
+        nx, nz = -d.y, d.x   # außen: Weg läuft im Uhrzeigersinn
+        for u, dd in prof:
+            vs.append(punkt(x + nx * u, z + nz * u, dd))
+    k = len(prof)
+    for i in range(m):
+        for q in range(k):
+            fs.append([i * k + q, i * k + (q + 1) % k, ((i + 1) % m) * k + (q + 1) % k, ((i + 1) % m) * k + q])
+    t.add(vs, fs, "DingEisen", (0.5, 0.3, 0.2))
+    # Querbänder mit Nieten, Längsrippe
+    for z in (0.40, -0.28):
+        b = breite(z) - 0.02
+        vs, fs = [], []
+        for i in range(17):
+            x = -b + 2 * b * i / 16
+            vs += [punkt(x, z - 0.04, 0.024), punkt(x, z - 0.032, 0.036), punkt(x, z + 0.032, 0.036), punkt(x, z + 0.04, 0.024)]
+        for i in range(16):
+            for q in range(3):
+                fs.append([i * 4 + q, (i + 1) * 4 + q, (i + 1) * 4 + q + 1, i * 4 + q + 1])
+        t.add(vs, fs, "DingEisen", (0.55, 0.3, 0.4))
+        for i in range(9):
+            x = -b + 0.04 + (2 * b - 0.08) * i / 8
+            px, py, pz = punkt(x, z, 0.036)
+            _kuppel(t, px, py, pz, 0.014, "DingGold")
+    # Buckel: Ring, Kuppel, Runenstern
+    px, py, pz = punkt(0, 0.06, 0.02)
+    ring = [(0.215, 0.0), (0.215, 0.02), (0.20, 0.034), (0.165, 0.034), (0.155, 0.018)]
+    _scheibe(t, px, py, pz, ring, 40, "DingGold")
+    _scheibe(t, px, py, pz, [(0.155, 0.014), (0.12, 0.02), (0.0, 0.022)], 40, "Rune")
+    _scheibe(t, px, py, pz, [(0.085, 0.0), (0.085, 0.045), (0.06, 0.075), (0.03, 0.092), (0.0, 0.097)], 28, "DingEisen", glatt=True)
+    for i in range(8):   # Strahlen über der Rune
+        a = 2 * math.pi * i / 8
+        c0, s0 = math.cos(a), math.sin(a)
+        L, w = (0.165, 0.012)
+        pts = [(c0 * 0.08 - s0 * w, 0.03, s0 * 0.08 + c0 * w), (c0 * L, 0.028, s0 * L), (c0 * 0.08 + s0 * w, 0.03, s0 * 0.08 - c0 * w), (c0 * 0.08, 0.045, s0 * 0.08)]
+        t.add([(px + a_, py - d, pz + b_) for a_, d, b_ in pts], [[3, 1, 0], [2, 1, 3]], "DingGold")
+    return t
+
+
+def _kuppel(t, x, y, z, r, mat):
+    _scheibe(t, x, y, z, [(r, 0.0), (r * 0.8, r * 0.55), (0.0, r * 0.8)], 8, mat, glatt=True)
+
+
+def _scheibe(t, x, y, z, prof, segs, mat, glatt=False):
+    """Drehkörper um die Y-Achse, zeigt nach -Y. prof = [(Radius, Höhe)] von außen nach innen."""
+    vs = [(x + r * math.cos(2 * math.pi * s / segs), y - h, z + r * math.sin(2 * math.pi * s / segs)) for r, h in prof for s in range(segs)]
+    fs = [[a * segs + s, a * segs + (s + 1) % segs, (a + 1) * segs + (s + 1) % segs, (a + 1) * segs + s] for a in range(len(prof) - 1) for s in range(segs)]
+    t.add(vs, fs, mat, (0.5, 0.4, 0.3), glatt)
+
+
+def fass():
+    """Eichenfass, 0,62 x 0,9 m, Mitte bei 0."""
+    t = Teil()
+    n, h = 16, 0.45
+    prof = [(-h, 0.245), (-h * 0.6, 0.295), (0.0, 0.312), (h * 0.6, 0.295), (h, 0.245)]
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n + 0.012, 2 * math.pi * (i + 1) / n - 0.012
+        j = rng.uniform(-0.004, 0.004)
+        vs, fs = [], []
+        for z, r in prof:
+            for a in (a0, (a0 + a1) / 2, a1):
+                vs.append((math.cos(a) * (r + j), math.sin(a) * (r + j), z))
+            for a in (a1, a0):
+                vs.append((math.cos(a) * (r - 0.03), math.sin(a) * (r - 0.03), z))
+        for k in range(len(prof) - 1):
+            for q in range(5):
+                fs.append([k * 5 + q, k * 5 + (q + 1) % 5, (k + 1) * 5 + (q + 1) % 5, (k + 1) * 5 + q])
+        fs += [[4, 3, 2, 1, 0], [20, 21, 22, 23, 24]]
+        t.add(vs, fs, "DingHolz", _ton())
+    for z in (-0.36, -0.17, 0.17, 0.36):
+        r = 0.312 - 0.33 * abs(z) ** 2 * 1.0 + 0.004
+        t.lathe([(r - 0.012, z - 0.026), (r + 0.006, z - 0.024), (r + 0.006, z + 0.024), (r - 0.012, z + 0.026)], 0, 0, 40, "DingEisen", (0.5, 0.3, 0.3), cap=False)
+    for s in (-1, 1):
+        for i in range(5):
+            y0, y1 = -0.23 + 0.092 * i + 0.002, -0.23 + 0.092 * (i + 1) - 0.002
+            b = math.sqrt(max(0.0, 0.232 ** 2 - max(abs(y0), abs(y1)) ** 2)) + 0.012
+            t.box(-b, b, y0, y1, s * 0.405 - 0.012, s * 0.405 + 0.012, "DingHolz", 0.003, _ton())
+    return t
+
+
+def kiste():
+    """Beschlagene Kiste, 0,72 m, Mitte bei 0."""
+    t = Teil()
+    h = 0.36
+    for ax in range(3):
+        for s in (-1, 1):
+            u, w = [a for a in range(3) if a != ax]
+            for i in range(5):   # Bretter
+                lo, hi = [0] * 3, [0] * 3
+                lo[ax], hi[ax] = sorted((s * (h - 0.045), s * (h - 0.018)))
+                lo[u], hi[u] = -h + 0.03, h - 0.03
+                lo[w], hi[w] = -h + 0.144 * i + 0.002, -h + 0.144 * (i + 1) - 0.002
+                t.box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], "DingHolz", 0.004, _ton(0.4), 0.0015)
+    for ax in range(3):   # Rahmenbalken an allen 12 Kanten
+        u, w = [a for a in range(3) if a != ax]
+        for a in (-1, 1):
+            for b in (-1, 1):
+                lo, hi = [0] * 3, [0] * 3
+                lo[ax], hi[ax] = -h + (0.0 if ax == 2 else 0.082), h - (0.0 if ax == 2 else 0.082)
+                lo[u], hi[u] = sorted((a * h, a * (h - 0.08)))
+                lo[w], hi[w] = sorted((b * h, b * (h - 0.08)))
+                t.box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], "DingHolz", 0.007, (0.35 + rng.uniform(-0.1, 0.1), 0.5, rng.random()))
+    for a in (-1, 1):   # Eckbeschläge
+        for b in (-1, 1):
+            for c in (-1, 1):
+                e = h + 0.006
+                xs, ys, zs = sorted((a * e, a * (h - 0.11))), sorted((b * e, b * (h - 0.11))), sorted((c * e, c * (h - 0.11)))
+                t.box(*xs, *ys, *zs, "DingEisen", 0.012, (0.5, 0.3, 0.3))
+    return t
+
+
+def puppe():
+    """Übungspuppe, 1,85 m: Pfahl auf Kreuzfuß, Strohsack-Körper, Querholz, Zielscheibe vorn (-Y)."""
+    t = Teil()
+    for dx, dy in ((0.42, 0.07), (0.07, 0.42)):
+        t.box(-dx, dx, -dy, dy, 0.0, 0.10, "DingHolz", 0.012, _ton())
+    t.box(-0.055, 0.055, -0.055, 0.055, 0.08, 1.56, "DingHolz", 0.012, _ton())
+    for a in range(4):   # Streben
+        c, s = round(math.cos(a * math.pi / 2)), round(math.sin(a * math.pi / 2))
+        _stab(t, Vector((c * 0.34, s * 0.34, 0.09)), Vector((c * 0.03, s * 0.03, 0.46)), 0.026, "DingHolz")
+    _stab(t, Vector((-0.56, 0, 1.31)), Vector((0.56, 0, 1.31)), 0.04, "DingHolz")
+
+    def sack(prof, cy, qx, qy, segs=28):
+        vs, fs = [], []
+        for r, z in prof:
+            for s in range(segs):
+                a = 2 * math.pi * s / segs
+                k = 1 + 0.05 * noise.noise(Vector((math.cos(a) * 2.2, math.sin(a) * 2.2, z * 6)))
+                vs.append((r * k * qx * math.cos(a), cy + r * k * qy * math.sin(a), z))
+        for a in range(len(prof) - 1):
+            for s in range(segs):
+                fs.append([a * segs + s, a * segs + (s + 1) % segs, (a + 1) * segs + (s + 1) % segs, (a + 1) * segs + s])
+        t.add(vs, fs, "DingStoff", (0.5, 0.5, 0.5), True)
+
+    sack([(0.05, 0.66), (0.17, 0.69), (0.20, 0.80), (0.185, 0.95), (0.215, 1.10), (0.245, 1.26), (0.21, 1.37), (0.09, 1.43), (0.06, 1.46)], 0, 1.08, 0.78)
+    sack([(0.05, 1.46), (0.10, 1.50), (0.135, 1.58), (0.145, 1.67), (0.125, 1.77), (0.07, 1.83), (0.0, 1.85)], 0, 0.95, 1.0)
+    for z, r, q in ((0.73, 0.20, 0.8), (1.02, 0.20, 0.8), (1.455, 0.075, 1.0)):   # Seile
+        vs, fs = [], []
+        for i in range(36):
+            a = 2 * math.pi * i / 36
+            for j in range(6):
+                b = 2 * math.pi * j / 6
+                rr = r + 0.012 + 0.014 * math.cos(b)
+                vs.append((rr * 1.08 * math.cos(a), rr * q * math.sin(a), z + 0.02 * math.sin(b) + 0.006 * math.sin(a * 9)))
+        for i in range(36):
+            for j in range(6):
+                fs.append([i * 6 + j, ((i + 1) % 36) * 6 + j, ((i + 1) % 36) * 6 + (j + 1) % 6, i * 6 + (j + 1) % 6])
+        t.add(vs, fs, "DingHolz", (0.8, 0.6, 0.5), True)
+    for sx in (-1, 1):   # Stroh aus den Ärmeln und unten
+        for i in range(46):
+            a, r = rng.uniform(0, 6.283), rng.uniform(0.01, 0.05)
+            x = sx * rng.uniform(0.50, 0.55)
+            p = Vector((x, r * math.cos(a), 1.31 + r * math.sin(a)))
+            q = p + Vector((sx * rng.uniform(0.10, 0.2), rng.uniform(-0.05, 0.05), rng.uniform(-0.07, 0.04)))
+            t.add([p + Vector((0, 0.004, 0)), p - Vector((0, 0.004, 0)), q], [[0, 1, 2], [2, 1, 0]], "DingStoff", (0.95, 0.9, 0.5))
+        _stab(t, Vector((sx * 0.505, 0, 1.31)), Vector((sx * 0.535, 0, 1.31)), 0.052, "DingHolz")
+    _scheibe(t, 0, -0.165, 1.16, [(0.155, 0.0), (0.155, 0.03), (0.13, 0.036)], 36, "DingHolz")
+    _scheibe(t, 0, -0.165, 1.16, [(0.13, 0.034), (0.085, 0.034)], 36, "DingStoff")
+    _scheibe(t, 0, -0.165, 1.16, [(0.085, 0.034), (0.04, 0.034)], 36, "DingGold")
+    _scheibe(t, 0, -0.165, 1.16, [(0.04, 0.036), (0.0, 0.036)], 24, "Rune")
+    return t
+
+
 TEILE = {
+    "SM_Kampf_Schild": kampfschild, "SM_Kampf_Fass": fass, "SM_Kampf_Kiste": kiste, "SM_Kampf_Puppe": puppe,
     "SM_Akad_Fluegel_A": lambda: fluegel(0), "SM_Akad_Fluegel_B": lambda: fluegel(1), "SM_Akad_Fluegel_C": lambda: fluegel(2),
     "SM_Akad_Turm": turm, "SM_Akad_Torhaus": torhaus, "SM_Akad_Mauer": mauer, "SM_Akad_Brunnen": brunnen,
     "SM_Akad_Laterne": laterne, "SM_Akad_Haengelampe": haengelampe,
