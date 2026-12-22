@@ -41,7 +41,8 @@ FORBIDDEN_WORDS = {"accio", "incendio", "glacius", "levioso", "leviosa", "depuls
 BEHAVIORS = {"melee", "ranged", "dummy"}
 SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "chord", "unlock", "cost", "cooldown",
                 "cast_time", "recovery", "hands", "delivery", "effects", "on_parry", "counter_spell", "vfx", "anim", "sfx",
-                "incantation", "recast", "on_land", "land_radius", "unblockable"}
+                "incantation", "recast", "on_land", "land_radius", "unblockable", "category"}
+CATEGORIES = {"kontrolle", "kraft", "schaden", "alle"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
 CATALOG_EXTRA = {"learn", "combo", "koop", "heft", "grundton", "wirkart", "wirkung", "act", "legacy_name", "delivery_hint"}
 COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -254,6 +255,8 @@ def check_spell(rep, sid, where, s, statuses, spells, catalog):
     num(rep, where, s, "land_radius", 0, 2000)
     if "unblockable" in s and not isinstance(s["unblockable"], bool):
         rep.error(where, "unblockable muss true oder false sein")
+    if "category" in s and s["category"] not in CATEGORIES:
+        rep.error(where, f"unbekannte category '{s['category']}' (erlaubt: {', '.join(sorted(CATEGORIES))})")
     recast = s.get("recast")
     if recast is not None:
         if not isinstance(recast, dict):
@@ -354,7 +357,43 @@ def check_status(rep, sid, where, st, statuses):
             rep.warn(where, "escalate_to ohne escalate_at: eskaliert nie")
 
 
-def check_creature(rep, cid, where, c, spells):
+def load_anim_sets():
+    sets = set()
+    for f in sorted((ROOT / "Content" / "Data" / "Creatures").glob("*.json")):
+        try:
+            sets |= set((json.loads(f.read_text(encoding="utf-8")).get("anim_sets") or {}).keys())
+        except (ValueError, AttributeError):
+            pass  # kaputtes JSON meldet load_section
+    return sets
+
+
+def check_throwables(rep):
+    f = ROOT / "Content" / "Data" / "World" / "Wurfobjekte.json"
+    if not f.exists():
+        return
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError as e:
+        rep.error(f.name, f"kein gültiges JSON: {e}")
+        return
+    ids = set()
+    for o in data.get("objects", []):
+        where = f"{f.name} {o.get('id')}"
+        if not o.get("id") or o["id"] in ids:
+            rep.error(where, "id fehlt oder doppelt")
+        ids.add(o.get("id"))
+        check_path(rep, where + " mesh", o.get("mesh"))
+        num(rep, where, o, "damage", 0, 1000)
+        num(rep, where, o, "radius", 0, 2000)
+        num(rep, where, o, "half_height", 1, 500)
+    for i, a in enumerate(data.get("arena", [])):
+        if a.get("id") not in ids:
+            rep.error(f"{f.name} arena[{i}]", f"'{a.get('id')}' gibt es nicht in objects")
+        if not isinstance(a.get("loc"), list) or len(a["loc"]) != 3:
+            rep.error(f"{f.name} arena[{i}]", "loc braucht drei Zahlen")
+
+
+def check_creature(rep, cid, where, c, spells, anim_sets):
     check_loc(rep, where, c.get("name"))
     b = c.get("behavior")
     if b not in BEHAVIORS:
@@ -385,7 +424,15 @@ def check_creature(rep, cid, where, c, spells):
     look = c.get("look") or {}
     for k in ("body", "accent", "eyes"):
         check_color(rep, f"{where} look.{k}", look.get(k))
-    check_path(rep, where + " look.mesh", look.get("mesh"))
+    for k in ("mesh", "static_mesh", "shield_mesh"):
+        check_path(rep, f"{where} look.{k}", look.get(k))
+    if look.get("anim_set") and look["anim_set"] not in anim_sets:
+        rep.error(where, f"look.anim_set '{look['anim_set']}' fehlt in anim_sets")
+    if "ward" in c and c["ward"] not in CATEGORIES - {"alle"}:
+        rep.error(where, f"unbekannter ward '{c['ward']}'")
+    if "guard" in c and not isinstance(c["guard"], bool):
+        rep.error(where, "guard muss true oder false sein")
+    num(rep, where, c, "guard_restore", 1, 120)
 
 
 def balance_table(spells) -> str:
@@ -426,8 +473,10 @@ def main() -> int:
         check_status(rep, sid, where, st, statuses)
     for sid, where, s in spell_items:
         check_spell(rep, sid, where, s, statuses, spells, catalog)
+    anim_sets = load_anim_sets()
     for cid, where, c in creature_items:
-        check_creature(rep, cid, where, c, spells)
+        check_creature(rep, cid, where, c, spells, anim_sets)
+    check_throwables(rep)
 
     if not args.quiet:
         for line in rep.errors + rep.warnings:

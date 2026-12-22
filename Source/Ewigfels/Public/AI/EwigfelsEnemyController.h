@@ -54,6 +54,7 @@ private:
 	bool TryCast(FName SpellId, AActor* Goal);
 	bool HasLineOfSight(const AActor* Goal) const;
 	void SteerTowards(const FVector& Destination, float Scale = 1.f);
+	void CheckStuck();
 	void SteerDirection(const FVector& Direction, float Scale = 1.f);
 	void SetEngagedRotation(bool bEngaged);
 
@@ -61,6 +62,14 @@ private:
 	EEwigfelsEnemyState State = EEwigfelsEnemyState::Idle;
 	float StateTime = 0.f;
 	float NextTargetScan = 0.f;
+	float DetourSign = 1.f;
+	float DetourUntil = 0.f;
+	FVector Spot = FVector::ZeroVector;
+	float SpotTime = 0.f;
+	float LastSteer = 0.f;
+	float EscapeUntil = 0.f;
+	/** Bis dahin ohne Wegnetz laufen. */
+	float DirectUntil = 0.f;
 	float StrafeSign = 1.f;
 	float NextStrafeFlip = 0.f;
 	FVector Home = FVector::ZeroVector;

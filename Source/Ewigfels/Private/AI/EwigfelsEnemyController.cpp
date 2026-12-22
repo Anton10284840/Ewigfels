@@ -65,7 +65,9 @@ bool AEwigfelsEnemyController::HasLineOfSight(const AActor* Goal) const
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsEnemyLOS), false, Self);
 	Params.AddIgnoredActor(Goal);
 	FHitResult Hit;
-	return !GetWorld()->LineTraceSingleByChannel(Hit, Self->GetActorLocation() + FVector(0, 0, 50), Goal->GetActorLocation() + FVector(0, 0, 40), ECC_Visibility, Params);
+	// So dick wie ein Geschoss: knapp über einen Brunnenrand hinweg zählt nicht als freie Bahn
+	return !GetWorld()->SweepSingleByChannel(Hit, Self->GetActorLocation() + FVector(0, 0, 35), Goal->GetActorLocation() + FVector(0, 0, 20), FQuat::Identity,
+		ECC_Visibility, FCollisionShape::MakeSphere(16.f), Params);
 }
 
 void AEwigfelsEnemyController::UpdateTarget()
@@ -77,6 +79,7 @@ void AEwigfelsEnemyController::UpdateTarget()
 		Target = nullptr;
 		return;
 	}
+	const float Radius = Self->IsHunting() ? 20000.f : Def->AggroRadius;
 	const FVector Loc = Self->GetActorLocation();
 	AActor* Current = Target.Get();
 	const UEwigfelsCombatComponent* CurrentCombat = UEwigfelsCombatComponent::Find(Current);
@@ -84,7 +87,7 @@ void AEwigfelsEnemyController::UpdateTarget()
 	if (Current && CurrentCombat && !CurrentCombat->IsDead())
 	{
 		CurrentDist = FVector::Dist(Loc, Current->GetActorLocation());
-		if (CurrentDist > Def->AggroRadius * 1.4f)
+		if (CurrentDist > Radius * 1.4f)
 		{
 			Current = nullptr;
 			CurrentDist = FLT_MAX;
@@ -113,7 +116,7 @@ void AEwigfelsEnemyController::UpdateTarget()
 		const float Dist = FVector::Dist(Loc, Candidate->GetActorLocation());
 		// Nur wechseln, wenn deutlich näher (verhindert Hin-und-Her im Koop)
 		const float Threshold = Candidate == Current ? Dist : Dist + 250.f;
-		if (Dist <= Def->AggroRadius && Threshold < BestDist && HasLineOfSight(Candidate))
+		if (Dist <= Radius && Threshold < BestDist && (Self->IsHunting() || HasLineOfSight(Candidate)))
 		{
 			Best = Candidate;
 			BestDist = Dist;
@@ -149,6 +152,27 @@ void AEwigfelsEnemyController::SetEngagedRotation(bool bEngaged)
 	}
 }
 
+void AEwigfelsEnemyController::CheckStuck()
+{
+	// Will laufen, kommt aber keinen halben Meter weit: erst quer raus, dann ohne Wegnetz weiter, danach wieder normal
+	const FVector Loc = GetPawn()->GetActorLocation();
+	const float Clock = GetWorld()->GetTimeSeconds();
+	if (Clock - LastSteer > 0.5f || FVector::DistSquared2D(Loc, Spot) > FMath::Square(50.f))
+	{
+		Spot = Loc;
+		SpotTime = Clock;
+	}
+	LastSteer = Clock;
+	if (Clock - SpotTime > 1.2f)
+	{
+		SpotTime = Clock;
+		EscapeUntil = Clock + 0.9f;
+		DirectUntil = Clock + 2.2f;
+		DetourUntil = Clock + 2.2f;
+		DetourSign = -DetourSign;
+	}
+}
+
 void AEwigfelsEnemyController::SteerDirection(const FVector& Direction, float Scale)
 {
 	APawn* Self = GetPawn();
@@ -161,14 +185,29 @@ void AEwigfelsEnemyController::SteerDirection(const FVector& Direction, float Sc
 		StopMovement();
 	}
 	FVector Dir = Direction.GetSafeNormal2D();
+	const float Clock = GetWorld()->GetTimeSeconds();
+	CheckStuck();
+	if (Clock < EscapeUntil)
+	{
+		Self->AddMovementInput((FVector::CrossProduct(FVector::UpVector, Dir) * DetourSign - Dir * 0.7f).GetSafeNormal(), Scale);
+		return;
+	}
 	// Einfaches Ausweichen vor Hindernissen: blockiert vorne → seitlich vorbei
 	FHitResult Hit;
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsEnemySteer), false, Self);
 	const FVector From = Self->GetActorLocation();
-	if (GetWorld()->SweepSingleByChannel(Hit, From, From + Dir * 150.f, FQuat::Identity, ECC_WorldStatic, FCollisionShape::MakeSphere(30.f), Params))
+	if (GetWorld()->SweepSingleByChannel(Hit, From + FVector(0.0, 0.0, 8.0), From + FVector(0.0, 0.0, 8.0) + Dir * 130.f, FQuat::Identity, ECC_WorldStatic, FCollisionShape::MakeCapsule(32.f, 52.f), Params))
 	{
-		const FVector Side = FVector::CrossProduct(FVector::UpVector, Dir) * StrafeSign;
-		Dir = (Dir * 0.2f + Side).GetSafeNormal();
+		// An der Wand entlang, Seite eine Weile beibehalten (sonst zappelt er davor hin und her)
+		const FVector Normal = Hit.ImpactNormal.GetSafeNormal2D();
+		const FVector Along = Normal.IsNearlyZero() ? FVector::CrossProduct(FVector::UpVector, Dir) : FVector::CrossProduct(FVector::UpVector, Normal);
+		const float Now = GetWorld()->GetTimeSeconds();
+		if (Now > DetourUntil)
+		{
+			DetourSign = FVector::DotProduct(Along, Dir) >= 0.f ? 1.f : -1.f;
+			DetourUntil = Now + 3.f;
+		}
+		Dir = (Along * DetourSign + Normal * 0.25f).GetSafeNormal();
 	}
 	Self->AddMovementInput(Dir, Scale);
 }
@@ -182,15 +221,24 @@ void AEwigfelsEnemyController::SteerTowards(const FVector& Destination, float Sc
 	}
 	// Mit Navmesh: echte Wegfindung (um Säulen herum); ohne: direkt steuern
 	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const float Clock = GetWorld()->GetTimeSeconds();
+	CheckStuck();
 	if (Nav && Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate))
 	{
 		// Pfad nur neu anfordern, wenn das Ziel spürbar gewandert ist (sonst ruckelt die Wegverfolgung)
 		const UPathFollowingComponent* Path = GetPathFollowingComponent();
 		const bool bFollowing = Path && Path->GetStatus() == EPathFollowingStatus::Moving;
-		if (!bFollowing || FVector::DistSquared2D(Destination, LastMoveGoal) > FMath::Square(120.f))
+		if (!bFollowing || Clock < DirectUntil || FVector::DistSquared2D(Destination, LastMoveGoal) > FMath::Square(120.f))
 		{
+			// Ziel im Beet oder auf einer Kante: nächster begehbarer Punkt. Kein Weg (steht selbst abseits): direkt hinlaufen
 			LastMoveGoal = Destination;
-			MoveToLocation(Destination, 60.f, true, true, true, true);
+			FNavLocation Reachable;
+			const bool bOnNet = Clock >= DirectUntil && Nav->ProjectPointToNavigation(Destination, Reachable, FVector(500.0, 500.0, 300.0));
+			if (!bOnNet || MoveToLocation(Reachable.Location, 60.f, true, true, false, true) == EPathFollowingRequestResult::Failed)
+			{
+				DirectUntil = FMath::Max(DirectUntil, Clock + (bOnNet ? 0.7f : 0.f));
+				SteerDirection(Destination - Self->GetActorLocation(), Scale);
+			}
 		}
 		return;
 	}
@@ -256,7 +304,7 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 	}
 
 	// Gefroren, betäubt, taumelnd, oder gerade am Ausholen: nichts entscheiden
-	if (!Combat->CanAct() || Self->GetCaster()->IsCasting())
+	if (!Combat->CanAct() || Self->GetCaster()->IsCasting() || Self->IsFlung() || Self->GetCharacterMovement()->IsFalling())
 	{
 		if (!Combat->CanAct())
 		{
@@ -301,6 +349,7 @@ void AEwigfelsEnemyController::TickMelee(float DeltaSeconds, AEwigfelsEnemy* Sel
 	UEwigfelsCombatDirector* Director = GetWorld()->GetSubsystem<UEwigfelsCombatDirector>();
 	const FVector ToGoal = Goal->GetActorLocation() - Self->GetActorLocation();
 	const float Dist = ToGoal.Size2D();
+	const UEwigfelsCombatComponent* Combat = Self->GetCombat();
 	const bool bHasToken = Director && Director->RequestMeleeToken(Self, Goal);
 
 	if (bHasToken)
@@ -316,7 +365,7 @@ void AEwigfelsEnemyController::TickMelee(float DeltaSeconds, AEwigfelsEnemy* Sel
 			SetState(EEwigfelsEnemyState::Attack);
 			return;
 		}
-		Self->SetRunning(Dist > 650.f);
+		Self->SetRunning(!Combat->IsGuardUp() && Dist > 650.f); // mit Turmschild langsam und stetig
 		SteerTowards(Goal->GetActorLocation());
 		return;
 	}

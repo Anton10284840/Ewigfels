@@ -50,6 +50,31 @@
         { "type": "status", "status": "cursed", "duration": 3.0 }
       ],
       "vfx": { "color": "#6A2BD9", "scale": 1.0 }
+    },
+    {
+      "id": "schild_stoss",
+      "name": { "de": "Schildstoß", "en": "Shield Bash" },
+      "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 2.4, "cast_time": 0.7, "recovery": 0.7, "hands": "one",
+      "delivery": { "type": "cone", "range": 270, "angle": 90 },
+      "effects": [
+        { "type": "damage", "amount": 16, "element": "Grund" },
+        { "type": "knockback", "amount": 620, "up": 160 }
+      ],
+      "vfx": { "color": "#FFC878", "scale": 0.6 }
+    },
+    {
+      "id": "schild_ramme",
+      "name": { "de": "Ramme", "en": "Ram" },
+      "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 9.0, "cast_time": 1.0, "recovery": 1.0, "hands": "two", "unblockable": true,
+      "delivery": { "type": "cone", "range": 440, "angle": 45 },
+      "effects": [
+        { "type": "damage", "amount": 24, "element": "Grund" },
+        { "type": "knockback", "amount": 1000, "up": 260 },
+        { "type": "status", "status": "stunned", "duration": 0.6 }
+      ],
+      "vfx": { "color": "#FF9A4D", "scale": 0.8 }
     }
   ]
 }

@@ -12,7 +12,7 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | 1 | Bibeln + Moodboards | 🟨 Bibeln + ComfyUI-Pipeline fertig, Bilder generieren + Grundsatzentscheidungen E1–E4 bestätigen beim Nutzer |
 | 2 | Kernsysteme (Quest, Dialog, Entscheidung, Save) | ✅ Build + 9/9 Automation-Tests grün auf dem PC (26.11.2026). Offen: Test im Level (Phase 3/5). Entscheidung: SUDS + eigenes JSON (docs/PLUGINS.md §3) |
 | 3 | Charakter & Animation | 🟨 C++ komplett (Figur, 5 Weisen, Kampf, 2 Gegnertypen, Dialogkamera, HUD, Testarena), Koop-fähig gebaut (GDD E11). Offen: Build + Tests auf dem PC, Game Animation Sample einbinden, Niagara-Effekte (docs/PHASE3_EDITOR.md) |
-| 4 | Grafik-Benchmark-Szene | ⬜ |
+| 4 | Grafik-Benchmark-Szene | 🟨 vorgezogen (04.12.): Plan + Asset-Liste (docs/BENCHMARK_SZENE.md), Licht-Presets gold/regen (Content/Data/World/Benchmark_Licht.json), Aufbau-Skript create_benchmark_scene.py. Offen: Fab-Pakete holen, am PC bauen |
 | 5 | Vertical Slice Akt 1 | ⬜ |
 | 6–10 | Akte 2–5 | ⬜ |
 | 11 | Finale | ⬜ |
@@ -67,13 +67,18 @@ Legende: ⬜ offen · 🟨 in Arbeit · ✅ fertig · ❌ blockiert
 | Gegner-KI Novize (Nahkampf) + Fluchsänger (Fernkampf) + Übungspuppe (`AI/`, `Content/Data/Creatures/`) | ✅ | ⬜ Build | ⬜ |
 | Dialogkamera (Totale/Schulter/Close-up, 180°-Regel) (`Camera/`) | ✅ | ⬜ Build | ⬜ Automation-Test geschrieben |
 | HUD Phase 3 (Leisten, Zauberleiste, Trefferzahlen, F1-Hilfe) + Testarena + Test-NPC Lio (`UI/`, `World/`) | ✅ | ⬜ Build | ⬜ |
-| Zauberrad (6 Plätze, Controller + Maus/Tastatur), Zauberbuch, neues rundes HUD mit Auto-Tastensymbolen (`docs/STEUERUNG.md`) | ✅ | ✅ PC 27.11. | ✅ im Spiel geprüft |
+| ~~Zauberrad (6 Plätze)~~ → ersetzt durch 4 Sets × 4 (Kampf Teil 2); Zauberbuch, rundes HUD mit Auto-Tastensymbolen (`docs/STEUERUNG.md`) | ✅ | ✅ PC 27.11. | ✅ im Spiel geprüft |
 | Kampfweisen Gruppe 2: 12 weitere (Splitterchor … Glutpeitsche), Status Schlaf | ✅ | ⬜ Build | ⬜ |
 | Kampfweisen Gruppe 3: 10 weitere (Prellschlag … Erdweise), Bausteine Abpraller, Salve, Boden, Unterbrechen, Spiegeln; Daten von der lokalen KI | ✅ | ✅ 21/21 Tests | ⬜ Effekte |
 | Charakter-Editor + Laden-Spiegel: Aussehen-Katalog, Regeln, Vorschau-Kamera, Slate-Fenster, Spielstand v2 (`Appearance/`, `UI/EwigfelsCharacterCreator`, `World/EwigfelsMirror`, docs/CHARACTER_CREATOR.md) | ✅ | ⬜ Build · ⬜ Assets (Grundgesichter, Morphs, Kleidung) Phase 5 | ⬜ 5 Automation-Tests geschrieben · ✅ validate_appearance.py 0 Fehler (Cloud) |
 | Mehrspieler-Vorbereitung (server-autoritativ, repliziert, GDD E11) | ✅ | ⬜ | ⬜ PIE mit 2 Spielern |
 | Prüfskript Weisen/Status/Gegner (`Scripts/Tools/validate_combat.py`, Format docs/SPELL_FORMAT.md) | ✅ | ✅ | ✅ 7 Selbsttests (Cloud) |
 | Kampf-Basis Teil 1: Schild und Ausweichen brechen jede Weise ab (Animation Canceling), Warnsymbol über dem Kopf (orange blockbar / rot ausweichen), unblockbare Gegnerangriffe, Warn-Zeitlupe bei 2+ Angriffen (nur Einzelspiel) | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Combat.Unblockable` geschrieben |
+| Kampf Teil 2: 4 Zauber-Sets × 4 Plätze statt Zauberrad (1–4, F1–F4/Mausrad, Controller RB + Y/B/A/X, Steuerkreuz = Set), Raute mit Abklingring, Zauberbuch mit Set-Reitern, Zielwechsel per Maus-/Stick-Ruck, Hilfe auf H | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Magic.SpellSets` geschrieben |
+| Kampf-Nachbesserung: Schild als leuchtendes Sechseck vor der Figur aus der linken Hand (Schutz = blau, Lichtfaden, Punktlicht, Aufblitzen bei Block/Parade) statt Kugel; echte Ausweichrolle (Montage je Richtung, sonst Körper rollt selbst), für alle sichtbar; Testarena als Start-Karte | ✅ | ⬜ Build | ⬜ im Spiel prüfen |
+| Kampf Teil 3: Weisen-Arten (Kontrolle gelb, Kraft violett, Schaden rot) mit Farbschilden, Schildträger mit Turmschild, Jonglieren, Ragdoll beim Schleudern und Sterben, Fässer und Kisten werfen, echte Gegner-Körper ohne AnimBP (`anim_sets` in den Gegnerdaten), Wegfindung mit Befreiung aus Engstellen | ✅ | ✅ PC 22.12. | ✅ `Ewigfels.Test.Kampf` und `Ewigfels.Test.Gefecht` (alle 6 Wellen) im Spiel geprüft |
+| Kombo-Zähler (rechts, springt pro Treffer, Stufen Wirbel/Sturm/Entfesselt ab 10/25/50, bricht bei eigenem Treffer oder 3 s Pause) + Finisher-Leiste (3 Segmente am Lebens-Amulett, lädt durch Treffer/Paraden), `UEwigfelsComboComponent` server-autoritativ | ✅ | ⬜ Build | ⬜ Test `Ewigfels.Combat.Combo` geschrieben |
+| 6 Weisen pro Set (4 × 6, PC 1–6, Controller RB + Y/B/A/X/RT/LT), Luftkombo-Bonus, Finisher „Lichtbruch“ (G / Y) | ✅ | ⬜ Build | ⬜ im Spiel prüfen |
 | Questlog/HUD/Lademenü-UI | ⬜ Phase 5 | | |
 | Format-Doku | ✅ docs/QUEST_FORMAT.md | | |
 

@@ -2,6 +2,8 @@
 
 #include "World/EwigfelsTestArena.h"
 #include "World/EwigfelsTestNPC.h"
+#include "World/EwigfelsThrowable.h"
+#include "Magic/EwigfelsSpellTypes.h"
 #include "World/EwigfelsMirror.h"
 #include "AI/EwigfelsEnemy.h"
 #include "Combat/EwigfelsCombatComponent.h"
@@ -164,12 +166,17 @@ AEwigfelsTestArena::AEwigfelsTestArena()
 	PP.bOverride_SceneFringeIntensity = true;      PP.SceneFringeIntensity = 0.2f;
 
 	// Gegnerwellen (steigend). Novize = Nahkampf, Fluchsaenger = Fernkampf (Content/Data/Creatures)
-	FEwigfelsArenaWave W1; W1.Creatures = { TEXT("Novize") };
-	FEwigfelsArenaWave W2; W2.Creatures = { TEXT("Novize"), TEXT("Novize") };
-	FEwigfelsArenaWave W3; W3.Creatures = { TEXT("Fluchsaenger"), TEXT("Novize") };
-	FEwigfelsArenaWave W4; W4.Creatures = { TEXT("Novize"), TEXT("Novize"), TEXT("Novize"), TEXT("Fluchsaenger") };
-	FEwigfelsArenaWave W5; W5.Creatures = { TEXT("Fluchsaenger"), TEXT("Fluchsaenger"), TEXT("Novize"), TEXT("Novize") };
-	Waves = { W1, W2, W3, W4, W5 };
+	auto Wave = [this](std::initializer_list<const TCHAR*> Ids)
+	{
+		FEwigfelsArenaWave& W = Waves.AddDefaulted_GetRef();
+		for (const TCHAR* Id : Ids) { W.Creatures.Add(FName(Id)); }
+	};
+	Wave({ TEXT("Novize") });
+	Wave({ TEXT("Novize"), TEXT("Novize@schaden") });
+	Wave({ TEXT("Schildtraeger"), TEXT("Novize") });
+	Wave({ TEXT("Fluchsaenger"), TEXT("Novize@kontrolle"), TEXT("Novize") });
+	Wave({ TEXT("Schildtraeger"), TEXT("Novize@kraft"), TEXT("Fluchsaenger@schaden") });
+	Wave({ TEXT("Schildtraeger"), TEXT("Schildtraeger"), TEXT("Fluchsaenger@kontrolle"), TEXT("Novize@kraft"), TEXT("Novize@schaden") });
 }
 
 void AEwigfelsTestArena::OnConstruction(const FTransform& Transform)
@@ -209,11 +216,19 @@ void AEwigfelsTestArena::BeginPlay()
 AEwigfelsEnemy* AEwigfelsTestArena::SpawnEnemy(FName CreatureId, const FVector& Location, const FRotator& Rotation)
 {
 	const FTransform TM(Rotation, Location);
+	FString Id = CreatureId.ToString();
+	FString WardWord;
+	EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None;
+	if (Id.Split(TEXT("@"), &Id, &WardWord) && !EwigfelsSpells::ParseCategory(WardWord, Ward))
+	{
+		UE_LOG(LogEwigfels, Warning, TEXT("Arena: unbekannter Farbschild '%s'"), *CreatureId.ToString());
+	}
 	AEwigfelsEnemy* Enemy = GetWorld()->SpawnActorDeferred<AEwigfelsEnemy>(AEwigfelsEnemy::StaticClass(), TM, this, nullptr,
 		ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
 	if (Enemy)
 	{
-		Enemy->SetCreatureId(CreatureId);
+		Enemy->SetCreatureId(FName(*Id));
+		Enemy->SetStartWard(Ward);
 		UGameplayStatics::FinishSpawningActor(Enemy, TM);
 	}
 	return Enemy;
@@ -226,6 +241,8 @@ void AEwigfelsTestArena::SpawnStatic()
 	SpawnEnemy(TEXT("Uebungspuppe"), Base + FVector(-700.f, -250.f, 100.f), FRotator(0.f, 180.f, 0.f));
 	SpawnEnemy(TEXT("Uebungspuppe"), Base + FVector(-700.f, 250.f, 100.f), FRotator(0.f, 180.f, 0.f));
 
+	SpawnThrowables();
+
 	// Lio auf dem Platz
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
@@ -235,6 +252,22 @@ void AEwigfelsTestArena::SpawnStatic()
 	if (AEwigfelsMirror* Mirror = GetWorld()->SpawnActor<AEwigfelsMirror>(AEwigfelsMirror::StaticClass(), Base + FVector(-1250.f, -450.f, 0.f), FRotator(0.f, 110.f, 0.f), Params))
 	{
 		Mirror->ShopId = TEXT("schneiderei");
+	}
+}
+
+void AEwigfelsTestArena::SpawnThrowables()
+{
+	// Zerbrochene Fässer und Kisten kommen mit jeder Welle zurück
+	const TArray<TPair<FName, FTransform>>& Places = FEwigfelsThrowableData::Get().Arena;
+	Throwables.SetNum(Places.Num());
+	for (int32 i = 0; i < Places.Num(); ++i)
+	{
+		if (!Throwables[i].IsValid())
+		{
+			FTransform At = Places[i].Value;
+			At.AddToTranslation(GetActorLocation());
+			Throwables[i] = AEwigfelsThrowable::Spawn(GetWorld(), Places[i].Key, At);
+		}
 	}
 }
 
@@ -276,6 +309,7 @@ void AEwigfelsTestArena::SpawnNextWave()
 		Creatures.Add(TEXT("Novize"));
 	}
 	const FVector Base = GetActorLocation();
+	SpawnThrowables();
 	for (int32 i = 0; i < Creatures.Num(); ++i)
 	{
 		// Am Ostende der Arena, gestaffelt
@@ -283,6 +317,7 @@ void AEwigfelsTestArena::SpawnNextWave()
 		const FVector Loc = Base + FVector(1900.f + (i % 2) * 250.f, Spread, 110.f);
 		if (AEwigfelsEnemy* Enemy = SpawnEnemy(Creatures[i], Loc, FRotator(0.f, 180.f, 0.f)))
 		{
+			Enemy->SetHunting(true);
 			WaveEnemies.Add(Enemy);
 			EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Loc, FRotator::ZeroRotator, FLinearColor(0.55f, 0.3f, 1.f),
 				FVector(0.2f), FVector(3.f), 0.6f, 15000.f, 800.f);

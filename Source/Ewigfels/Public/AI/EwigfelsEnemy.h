@@ -11,6 +11,7 @@
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
 class UEwigfelsPlaceholderBody;
+class UEwigfelsCreatureBodyComponent;
 
 /**
  * Gegner/Kreatur. Typ kommt aus Content/Data/Creatures (CreatureId), Angriffe sind Weisen (gleiches System wie der Spieler).
@@ -35,7 +36,25 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
 	FName GetCreatureId() const { return CreatureId; }
 
+	/** Farbschild abweichend vom Typ (Wellen). Vor dem Spawnen setzen. */
+	void SetStartWard(EEwigfelsSpellCategory Ward) { StartWard = Ward; }
+
+	/** Kennt den Spieler von Anfang an (Wellen): läuft aus jeder Entfernung los. */
+	void SetHunting(bool bHunt) { bHunting = bHunt; }
+	bool IsHunting() const { return bHunting; }
+
 	const FEwigfelsCreatureDef* GetCreatureDef() const;
+
+	UEwigfelsCreatureBodyComponent* GetBody() const { return Body; }
+
+	/** Wird gerade weggeschleudert oder liegt noch (entscheidet nichts). */
+	bool IsFlung() const { return bFlung; }
+
+	/** Lokal, alle Maschinen: Leiche kräftig wegstoßen (Finisher). */
+	void FlingCorpse(const FVector& Velocity);
+
+	/** Reine Rechenfunktion (getestet): ab diesem Tempo gibt es eine Ragdoll. */
+	static bool IsFlingVelocity(const FVector& Velocity);
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
 	FText GetDisplayName() const;
@@ -81,6 +100,18 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI")
 	TObjectPtr<UEwigfelsPlaceholderBody> PlaceholderBody;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI")
+	TObjectPtr<UEwigfelsCreatureBodyComponent> Body;
+
+	virtual void NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation,
+		FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit) override;
+
+	UFUNCTION()
+	void HandleDefenseChanged();
+
+	UFUNCTION()
+	void HandleDefenseHit(bool bBroken, bool bGuard, FVector Direction);
+
 	UFUNCTION()
 	void OnRep_CreatureId();
 
@@ -101,6 +132,16 @@ protected:
 
 private:
 	void ApplyCreatureDef();
+	void UpdateFling();
+	void UpdateGuard();
+
+	EEwigfelsSpellCategory StartWard = EEwigfelsSpellCategory::None;
+	bool bHunting = false;
+	bool bFlung = false;
+	bool bBounced = false;
+	FVector LastVelocity = FVector::ZeroVector;
+	/** Nur Server. */
+	float GuardBackTime = 0.f;
 
 	float TelegraphUntil = 0.f;
 	float TelegraphDuration = 0.f;

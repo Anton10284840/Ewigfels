@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Combat/EwigfelsComboComponent.h"
 #include "Combat/EwigfelsCombatDirector.h"
 #include "Combat/EwigfelsForcedMotionComponent.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
@@ -28,6 +29,8 @@ void UEwigfelsCombatComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProper
 	DOREPLIFETIME(UEwigfelsCombatComponent, bDead);
 	DOREPLIFETIME(UEwigfelsCombatComponent, ActiveStatuses);
 	DOREPLIFETIME(UEwigfelsCombatComponent, StaggerEndTime);
+	DOREPLIFETIME(UEwigfelsCombatComponent, Ward);
+	DOREPLIFETIME(UEwigfelsCombatComponent, bGuardUp);
 }
 
 void UEwigfelsCombatComponent::BeginPlay()
@@ -116,6 +119,13 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 		if (Result == EEwigfelsHitResult::Parried || Result == EEwigfelsHitResult::Ignored)
 		{
 			Multicast_HitFeedback(0.f, Info.HitLocation, Result, Info.Instigator);
+			if (Result == EEwigfelsHitResult::Parried)
+			{
+				if (UEwigfelsComboComponent* OwnCombo = Owner->FindComponentByClass<UEwigfelsComboComponent>())
+				{
+					OwnCombo->RegisterParry();
+				}
+			}
 			return Result;
 		}
 	}
@@ -148,6 +158,22 @@ EEwigfelsHitResult UEwigfelsCombatComponent::ApplyDamage(FEwigfelsDamageInfo Inf
 	{
 		Multicast_HitFeedback(Dealt, Info.HitLocation, Result, Info.Instigator);
 	}
+	// Kombo: Angreifer zählt hoch, wer ungeblockt getroffen wird, verliert seine Kombo
+	if (Info.Instigator && Info.Instigator != Owner)
+	{
+		if (UEwigfelsComboComponent* AttackerCombo = Info.Instigator->FindComponentByClass<UEwigfelsComboComponent>())
+		{
+			AttackerCombo->RegisterHit(Result, Info.bSilent);
+		}
+	}
+	if (Result != EEwigfelsHitResult::Blocked && !Info.bSilent)
+	{
+		if (UEwigfelsComboComponent* OwnCombo = Owner->FindComponentByClass<UEwigfelsComboComponent>())
+		{
+			OwnCombo->BreakCombo();
+		}
+	}
+
 	if (Result == EEwigfelsHitResult::Killed)
 	{
 		Die(Info.Instigator);
@@ -194,6 +220,76 @@ void UEwigfelsCombatComponent::Die(AActor* Killer)
 	ActiveStatuses.Reset();
 	OnStatusesChanged.Broadcast();
 	OnDied.Broadcast(Killer);
+}
+
+void UEwigfelsCombatComponent::SetWard(EEwigfelsSpellCategory NewWard)
+{
+	if (GetOwner() && GetOwner()->HasAuthority() && Ward != NewWard)
+	{
+		Ward = NewWard;
+		OnRep_Defense();
+	}
+}
+
+void UEwigfelsCombatComponent::SetGuard(bool bUp)
+{
+	if (GetOwner() && GetOwner()->HasAuthority() && bGuardUp != bUp)
+	{
+		bGuardUp = bUp;
+		OnRep_Defense();
+	}
+}
+
+void UEwigfelsCombatComponent::OnRep_Defense()
+{
+	OnDefenseChanged.Broadcast();
+}
+
+EEwigfelsDefense UEwigfelsCombatComponent::TestDefense(EEwigfelsSpellCategory Category, AActor* Attacker, const FVector& Location)
+{
+	AActor* Owner = GetOwner();
+	if (!Owner || !Owner->HasAuthority() || bDead || (Ward == EEwigfelsSpellCategory::None && !bGuardUp))
+	{
+		return EEwigfelsDefense::Open;
+	}
+	const FVector ToAttacker = Attacker ? (Attacker->GetActorLocation() - Owner->GetActorLocation()).GetSafeNormal2D() : Owner->GetActorForwardVector();
+	bool bBroken = false;
+	bool bGuard = false;
+	if (Ward != EEwigfelsSpellCategory::None)
+	{
+		bBroken = BreaksWard(Category, Ward);
+	}
+	else
+	{
+		// Turmschild: nur von vorn, Kraft reißt ihn weg
+		if (FVector::DotProduct(Owner->GetActorForwardVector(), ToAttacker) < FMath::Cos(FMath::DegreesToRadians(GuardArc * 0.5f)))
+		{
+			return EEwigfelsDefense::Open;
+		}
+		bGuard = true;
+		bBroken = BreaksWard(Category, EEwigfelsSpellCategory::Force);
+	}
+	Multicast_DefenseHit(bBroken, bGuard, -ToAttacker);
+	if (!bBroken)
+	{
+		Multicast_HitFeedback(0.f, Location, EEwigfelsHitResult::Warded, Attacker);
+		return EEwigfelsDefense::Absorbed;
+	}
+	if (bGuard)
+	{
+		SetGuard(false);
+	}
+	else
+	{
+		SetWard(EEwigfelsSpellCategory::None);
+	}
+	Stagger(1.f);
+	return EEwigfelsDefense::Broken;
+}
+
+void UEwigfelsCombatComponent::Multicast_DefenseHit_Implementation(bool bBroken, bool bGuard, FVector_NetQuantizeNormal Direction)
+{
+	OnDefenseHit.Broadcast(bBroken, bGuard, Direction);
 }
 
 void UEwigfelsCombatComponent::ResetCombatState()

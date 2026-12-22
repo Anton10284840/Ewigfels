@@ -3,6 +3,7 @@
   "spells": [
     {
       "id": "splitterchor",
+      "category": "schaden",
       "catalog_id": "K03",
       "name": {
         "de": "Splitterglanz",
@@ -63,6 +64,7 @@
     },
     {
       "id": "bassbrecher",
+      "category": "kraft",
       "catalog_id": "K10",
       "name": {
         "de": "Schwerbrecher",
@@ -117,6 +119,7 @@
     },
     {
       "id": "wirbelschlag",
+      "category": "kraft",
       "catalog_id": "K11",
       "name": {
         "de": "Wirbelschlag",
@@ -171,6 +174,7 @@
     },
     {
       "id": "wiegenlied",
+      "category": "kontrolle",
       "catalog_id": "K16",
       "name": {
         "de": "Schlummerlicht",
@@ -273,6 +277,7 @@
     },
     {
       "id": "windstoss",
+      "category": "kraft",
       "catalog_id": "K27",
       "name": {
         "de": "Windstoß",
@@ -328,6 +333,7 @@
     },
     {
       "id": "flutweise",
+      "category": "kraft",
       "catalog_id": "K29",
       "name": {
         "de": "Flutsiegel",
@@ -388,6 +394,7 @@
     },
     {
       "id": "hagelchor",
+      "category": "schaden",
       "catalog_id": "K35",
       "name": {
         "de": "Hagelglanz",
@@ -449,6 +456,7 @@
     },
     {
       "id": "donnerkeil",
+      "category": "schaden",
       "catalog_id": "K36",
       "name": {
         "de": "Donnerkeil",
@@ -520,6 +528,7 @@
     },
     {
       "id": "wirbelflut",
+      "category": "kraft",
       "catalog_id": "K37",
       "name": {
         "de": "Wirbelflut",
@@ -574,6 +583,7 @@
     },
     {
       "id": "felsfaust",
+      "category": "schaden",
       "catalog_id": "K38",
       "name": {
         "de": "Felsfaust",
@@ -641,6 +651,7 @@
     },
     {
       "id": "glutpeitsche",
+      "category": "schaden",
       "catalog_id": "K34",
       "name": {
         "de": "Glutpeitsche",

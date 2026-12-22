@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "AI/EwigfelsEnemy.h"
+#include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemyController.h"
 #include "Character/EwigfelsCharacterMovementComponent.h"
 #include "Character/EwigfelsPlaceholderBody.h"
@@ -9,11 +10,9 @@
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
-#include "Animation/AnimInstance.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameInstance.h"
-#include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "Net/UnrealNetwork.h"
 
@@ -22,6 +21,8 @@ AEwigfelsEnemy::AEwigfelsEnemy(const FObjectInitializer& ObjectInitializer)
 {
 	PrimaryActorTick.bCanEverTick = true;
 	GetCapsuleComponent()->InitCapsuleSize(38.f, 90.f);
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore); // sonst klemmt die Spielerkamera im Gedränge
+	GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	GetMesh()->SetRelativeLocationAndRotation(FVector(0.f, 0.f, -90.f), FRotator(0.f, -90.f, 0.f));
 	GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
 
@@ -43,6 +44,8 @@ AEwigfelsEnemy::AEwigfelsEnemy(const FObjectInitializer& ObjectInitializer)
 
 	PlaceholderBody = CreateDefaultSubobject<UEwigfelsPlaceholderBody>(TEXT("PlaceholderBody"));
 	PlaceholderBody->SetupAttachment(RootComponent);
+
+	Body = CreateDefaultSubobject<UEwigfelsCreatureBodyComponent>(TEXT("Body"));
 
 	AIControllerClass = AEwigfelsEnemyController::StaticClass();
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
@@ -79,13 +82,9 @@ void AEwigfelsEnemy::ApplyCreatureDef()
 	bDefApplied = true;
 
 	// Optik: echtes Mesh oder Platzhalter
-	if (USkeletalMesh* SkelMesh = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(Def->Look.Mesh)))
+	if (Body->Build(*Def) && !GetMesh()->GetSkeletalMeshAsset())
 	{
-		GetMesh()->SetSkeletalMesh(SkelMesh);
-		if (UClass* AnimClass = Def->Look.AnimClass.TryLoadClass<UAnimInstance>())
-		{
-			GetMesh()->SetAnimInstanceClass(AnimClass);
-		}
+		Tags.Add(TEXT("EigenerKoerper")); // festes Mesh: Platzhalter baut sich nicht auf
 	}
 	PlaceholderBody->SetLook(Def->Look.Body, Def->Look.Accent, Def->Look.Eyes, Def->Look.Height, Def->Look.bHood);
 	const float Scale = Def->Look.Height;
@@ -103,6 +102,7 @@ void AEwigfelsEnemy::ApplyCreatureDef()
 	if (HasAuthority())
 	{
 		Caster->SetLoadout(Def->Spells);
+		Combat->SetWard(StartWard != EEwigfelsSpellCategory::None ? StartWard : Def->Ward);
 	}
 }
 
@@ -122,6 +122,131 @@ void AEwigfelsEnemy::BeginPlay()
 	Combat->OnHitFeedback.AddDynamic(this, &AEwigfelsEnemy::HandleHitFeedback);
 	Combat->OnDied.AddDynamic(this, &AEwigfelsEnemy::HandleDied);
 	Combat->OnStaggered.AddDynamic(this, &AEwigfelsEnemy::HandleStaggered);
+	Combat->OnDefenseChanged.AddDynamic(this, &AEwigfelsEnemy::HandleDefenseChanged);
+	Combat->OnDefenseHit.AddDynamic(this, &AEwigfelsEnemy::HandleDefenseHit);
+	HandleDefenseChanged();
+}
+
+// ---------------------------------------------------------------------------
+// Schilde
+
+void AEwigfelsEnemy::HandleDefenseChanged()
+{
+	Body->SetWard(Combat->GetWard());
+	Body->SetGuardVisible(Combat->IsGuardUp());
+}
+
+void AEwigfelsEnemy::HandleDefenseHit(bool bBroken, bool bGuard, FVector Direction)
+{
+	if (GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	const FVector Front = GetActorLocation() - Direction * 60.f;
+	if (bGuard)
+	{
+		if (bBroken)
+		{
+			Body->ThrowGuardAway(Direction * 700.f + FVector(FMath::FRandRange(-250.f, 250.f), FMath::FRandRange(-250.f, 250.f), 620.f));
+		}
+		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Front, FRotator::ZeroRotator, FLinearColor(1.f, 0.75f, 0.4f),
+			FVector(0.15f), FVector(bBroken ? 1.3f : 0.6f), 0.22f, bBroken ? 14000.f : 5000.f, 500.f);
+	}
+	else if (bBroken)
+	{
+		// HandleDefenseChanged kann schon gelaufen sein, darum Farbe weiß-violett neutral halten
+		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetActorLocation(), FRotator::ZeroRotator, FLinearColor(1.f, 0.9f, 0.8f),
+			FVector(1.35f, 1.35f, 2.3f), FVector(3.2f), 0.3f, 22000.f, 900.f);
+	}
+	else
+	{
+		Body->FlashWard();
+	}
+	if (AEwigfelsSparkBurst* Sparks = GetWorld()->SpawnActor<AEwigfelsSparkBurst>())
+	{
+		Sparks->Setup(Front, -Direction, bGuard ? FLinearColor(1.f, 0.7f, 0.3f) : EwigfelsSpells::CategoryColor(Combat->GetWard()), bBroken ? 46 : 12, bBroken ? 900.f : 450.f);
+	}
+	if (HasAuthority() && bBroken && bGuard)
+	{
+		const FEwigfelsCreatureDef* Def = GetCreatureDef();
+		GuardBackTime = GetWorld()->GetTimeSeconds() + (Def ? Def->GuardRestore : 7.f);
+	}
+}
+
+void AEwigfelsEnemy::UpdateGuard()
+{
+	const FEwigfelsCreatureDef* Def = GetCreatureDef();
+	if (Def && Def->bGuard)
+	{
+		// Beim Schlagen und Taumeln ist die Deckung offen
+		Combat->SetGuard(!Combat->IsDead() && Combat->CanAct() && !Caster->IsCasting() && !bFlung && !GetCharacterMovement()->IsFalling()
+			&& GetWorld()->GetTimeSeconds() >= GuardBackTime);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Wegschleudern
+
+bool AEwigfelsEnemy::IsFlingVelocity(const FVector& Velocity)
+{
+	return Velocity.Size2D() > 850.f || Velocity.Z > 600.f || Velocity.Z < -1100.f;
+}
+
+void AEwigfelsEnemy::UpdateFling()
+{
+	const UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (Combat->IsDead())
+	{
+		return;
+	}
+	LastVelocity = GetVelocity();
+	const bool bHeld = Combat->HasStatus(TEXT("lifted"));
+	if (!bFlung)
+	{
+		if (!bHeld && Move->IsFalling() && IsFlingVelocity(LastVelocity))
+		{
+			bFlung = true;
+			bBounced = false;
+			Body->StartRagdoll(LastVelocity, false);
+		}
+	}
+	else if (Move->IsMovingOnGround())
+	{
+		bFlung = false;
+		Body->LandRagdoll();
+		if (HasAuthority())
+		{
+			Combat->Stagger(UEwigfelsCreatureBodyComponent::DownTime + UEwigfelsCreatureBodyComponent::RiseTime);
+		}
+	}
+}
+
+void AEwigfelsEnemy::FlingCorpse(const FVector& Velocity)
+{
+	Body->StartRagdoll(Velocity, true);
+}
+
+void AEwigfelsEnemy::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation,
+	FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit)
+{
+	Super::NotifyHit(MyComp, Other, OtherComp, bSelfMoved, HitLocation, HitNormal, NormalImpulse, Hit);
+	// Gegen die Wand oder in einen anderen Gegner geschleudert: ein Extra-Treffer pro Flug, beide bekommen ab
+	if (!HasAuthority() || !bFlung || bBounced || Combat->IsDead() || FMath::Abs(HitNormal.Z) > 0.5f || LastVelocity.Size2D() < 600.f)
+	{
+		return;
+	}
+	bBounced = true;
+	FEwigfelsDamageInfo Info;
+	Info.Amount = 14.f;
+	Info.Source = TEXT("aufprall");
+	Info.HitLocation = HitLocation;
+	Info.bCanBeBlocked = false;
+	if (AEwigfelsEnemy* OtherEnemy = Cast<AEwigfelsEnemy>(Other))
+	{
+		OtherEnemy->GetCombat()->ApplyDamage(Info);
+		OtherEnemy->GetCombat()->ApplyImpulse(LastVelocity.GetSafeNormal2D() * 900.f + FVector(0.f, 0.f, 260.f));
+	}
+	Combat->ApplyDamage(Info);
 }
 
 void AEwigfelsEnemy::SetRunning(bool bRun)
@@ -148,6 +273,11 @@ void AEwigfelsEnemy::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	const float Now = GetWorld()->GetTimeSeconds();
+	UpdateFling();
+	if (HasAuthority())
+	{
+		UpdateGuard();
+	}
 	if (PlaceholderBody->IsActiveBody())
 	{
 		// Vorwarnung baut sich über die Ausholzeit auf: je heller, desto näher der Schlag
@@ -174,6 +304,7 @@ void AEwigfelsEnemy::HandleCastStarted(FName SpellId, uint8 ChainIndex, float Ca
 	{
 		bThreatUnblockable = Spell->bUnblockable;
 		PlaceholderBody->SetCastPose(1.f, Spell->Visual.Color, Spell->bTwoHanded);
+		Body->PlayCast(CastTime, ChainIndex, Spell->bTwoHanded, bThreatUnblockable ? FLinearColor(1.f, 0.08f, 0.05f) : Spell->Visual.Color);
 	}
 }
 
@@ -185,6 +316,7 @@ void AEwigfelsEnemy::HandleSpellReleased(FName SpellId, FVector Origin, FVector 
 		ThreatTarget = nullptr;
 	}
 	PlaceholderBody->SetCastPose(0.f, FLinearColor::White, false);
+	Body->EndCast(true);
 	if (const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(SpellId))
 	{
 		EwigfelsSpellVisuals::PlayRelease(GetWorld(), *Spell, Origin, Direction, this);
@@ -197,6 +329,7 @@ void AEwigfelsEnemy::HandleHitFeedback(float Amount, FVector Location, EEwigfels
 	{
 		LastHitTime = GetWorld()->GetTimeSeconds();
 		PlaceholderBody->PlayHit();
+		Body->PlayHit(InstigatorActor ? InstigatorActor->GetActorLocation() - GetActorLocation() : GetActorForwardVector());
 	}
 }
 
@@ -204,6 +337,7 @@ void AEwigfelsEnemy::HandleStaggered(float Seconds)
 {
 	TelegraphUntil = 0.f;
 	PlaceholderBody->SetCastPose(0.f, FLinearColor::White, false);
+	Body->EndCast(false);
 	if (HasAuthority())
 	{
 		ThreatTarget = nullptr;
@@ -216,6 +350,14 @@ void AEwigfelsEnemy::HandleDied(AActor* Killer)
 	TelegraphUntil = 0.f;
 	ThreatTarget = nullptr;
 	PlaceholderBody->PlayDeath();
+	// Zusammensacken mit Schwung: eigener Flug plus Stoß vom letzten Treffer
+	const FVector Away = Killer ? (GetActorLocation() - Killer->GetActorLocation()).GetSafeNormal2D() : -GetActorForwardVector();
+	Body->StartRagdoll(LastVelocity * 0.8f + Away * 420.f + FVector(0.f, 0.f, 190.f), true);
+	Body->SetWard(EEwigfelsSpellCategory::None);
+	if (Combat->IsGuardUp())
+	{
+		Body->ThrowGuardAway(Away * 250.f + FVector(0.f, 0.f, 200.f));
+	}
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore);
 	GetCharacterMovement()->StopMovementImmediately();
@@ -233,6 +375,7 @@ void AEwigfelsEnemy::HandleDied(AActor* Killer)
 		{
 			Quests->ReportEvent(TEXT("defeat"), CreatureId.ToString());
 		}
-		SetLifeSpan(4.f);
+		Combat->SetGuard(false);
+		SetLifeSpan(Body->HasBody() ? 7.f : 4.f);
 	}
 }

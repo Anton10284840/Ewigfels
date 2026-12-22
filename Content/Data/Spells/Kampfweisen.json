@@ -3,6 +3,7 @@
   "spells": [
     {
       "id": "paukenschlag",
+      "category": "kontrolle",
       "catalog_id": "K12",
       "name": {
         "de": "Prallring",
@@ -62,6 +63,7 @@
     },
     {
       "id": "haltelied",
+      "category": "kontrolle",
       "catalog_id": "K15",
       "name": {
         "de": "Haltesiegel",
@@ -147,6 +149,7 @@
     },
     {
       "id": "ziehklang",
+      "category": "kraft",
       "catalog_id": "K04",
       "name": {
         "de": "Zugstrahl",
@@ -206,6 +209,7 @@
     },
     {
       "id": "sturmweise",
+      "category": "schaden",
       "catalog_id": "K28",
       "name": {
         "de": "Sturmsiegel",

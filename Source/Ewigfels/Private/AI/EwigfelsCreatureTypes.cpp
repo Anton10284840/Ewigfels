@@ -59,6 +59,58 @@ namespace
 		}
 	}
 
+	/** Pfade in anim_sets sind relativ zu "path"; "Idle" → <path>/Idle.Idle */
+	FEwigfelsAnimSet ParseAnimSet(const TSharedPtr<FJsonObject>& Obj, const FString& Where, TArray<FString>& Errors)
+	{
+		FEwigfelsAnimSet Set;
+		FString Base;
+		Obj->TryGetStringField(TEXT("path"), Base);
+		auto ToPath = [&Base](const FString& Name) { return FSoftObjectPath(FString::Printf(TEXT("%s/%s.%s"), *Base, *Name, *Name)); };
+		auto Read = [&](const TCHAR* Field, FSoftObjectPath& Out)
+		{
+			FString Name;
+			if (Obj->TryGetStringField(Field, Name)) { Out = ToPath(Name); }
+		};
+		Read(TEXT("idle"), Set.Idle);
+		Read(TEXT("fwd"), Set.Fwd);
+		Read(TEXT("bwd"), Set.Bwd);
+		Read(TEXT("left"), Set.Left);
+		Read(TEXT("right"), Set.Right);
+		Read(TEXT("air"), Set.Air);
+		Read(TEXT("stun"), Set.Stun);
+		Read(TEXT("get_up"), Set.GetUp);
+		FString Physics;
+		if (Obj->TryGetStringField(TEXT("physics"), Physics)) { Set.Physics = FSoftObjectPath(Physics); }
+		Set.ClipSpeed = FMath::Max(50.f, CreatureNum(Obj, TEXT("clip_speed"), Set.ClipSpeed));
+		TArray<FString> Hits;
+		Obj->TryGetStringArrayField(TEXT("hit"), Hits);
+		if (Hits.Num() != 0 && Hits.Num() != 4)
+		{
+			Errors.Add(Where + TEXT(".hit: braucht genau 4 Clips (vorn, hinten, links, rechts)"));
+			Hits.Reset();
+		}
+		for (const FString& Hit : Hits) { Set.Hit.Add(ToPath(Hit)); }
+		auto ReadCasts = [&](const TCHAR* Field, TArray<FEwigfelsCastClip>& Out)
+		{
+			const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+			if (!Obj->TryGetArrayField(Field, List)) { return; }
+			for (const TSharedPtr<FJsonValue>& Value : *List)
+			{
+				const TSharedPtr<FJsonObject>* Entry = nullptr;
+				FString Name;
+				if (Value->TryGetObject(Entry) && (*Entry)->TryGetStringField(TEXT("clip"), Name))
+				{
+					FEwigfelsCastClip& Clip = Out.AddDefaulted_GetRef();
+					Clip.Clip = ToPath(Name);
+					Clip.Release = FMath::Max(0.02f, CreatureNum(*Entry, TEXT("release"), Clip.Release));
+				}
+			}
+		};
+		ReadCasts(TEXT("cast"), Set.Cast);
+		ReadCasts(TEXT("cast_two"), Set.CastTwo);
+		return Set;
+	}
+
 	FString CreatureDir()
 	{
 		return FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Data"), TEXT("Creatures"));
@@ -73,6 +125,19 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 	{
 		OutErrors.Add(FString::Printf(TEXT("%s: kein gueltiges JSON: %s"), *SourceName, *Reader->GetErrorMessage()));
 		return false;
+	}
+	TMap<FString, FEwigfelsAnimSet> AnimSets;
+	const TSharedPtr<FJsonObject>* SetsObj = nullptr;
+	if (Root->TryGetObjectField(TEXT("anim_sets"), SetsObj))
+	{
+		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*SetsObj)->Values)
+		{
+			const TSharedPtr<FJsonObject>* SetObj = nullptr;
+			if (Pair.Value->TryGetObject(SetObj))
+			{
+				AnimSets.Add(FString(*Pair.Key), ParseAnimSet(*SetObj, SourceName + TEXT(": anim_sets.") + FString(*Pair.Key), OutErrors));
+			}
+		}
 	}
 	const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
 	if (!Root->TryGetArrayField(TEXT("creatures"), Arr) || !Arr)
@@ -118,6 +183,12 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 		Def.PreferredRange = CreatureNum(C, TEXT("preferred_range"), Def.PreferredRange);
 		Def.FleeRange = CreatureNum(C, TEXT("flee_range"), Def.FleeRange);
 		Def.StaggerThreshold = CreatureNum(C, TEXT("stagger_threshold"), Def.StaggerThreshold);
+		C->TryGetBoolField(TEXT("guard"), Def.bGuard);
+		Def.GuardRestore = FMath::Max(1.f, CreatureNum(C, TEXT("guard_restore"), Def.GuardRestore));
+		if (C->TryGetStringField(TEXT("ward"), S) && !EwigfelsSpells::ParseCategory(S, Def.Ward))
+		{
+			OutErrors.Add(FString::Printf(TEXT("%s: unbekannter ward '%s'"), *Where, *S));
+		}
 		TArray<FString> Spells;
 		C->TryGetStringArrayField(TEXT("spells"), Spells);
 		for (const FString& Sp : Spells)
@@ -146,6 +217,13 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 			bool bHood = true;
 			if ((*Look)->TryGetBoolField(TEXT("hood"), bHood)) { Def.Look.bHood = bHood; }
 			if ((*Look)->TryGetStringField(TEXT("mesh"), S)) { Def.Look.Mesh = FSoftObjectPath(S); }
+			if ((*Look)->TryGetStringField(TEXT("static_mesh"), S)) { Def.Look.StaticMesh = FSoftObjectPath(S); }
+			if ((*Look)->TryGetStringField(TEXT("shield_mesh"), S)) { Def.Look.ShieldMesh = FSoftObjectPath(S); }
+			if ((*Look)->TryGetStringField(TEXT("anim_set"), S))
+			{
+				if (const FEwigfelsAnimSet* Set = AnimSets.Find(S)) { Def.AnimSet = *Set; }
+				else { OutErrors.Add(FString::Printf(TEXT("%s: anim_set '%s' fehlt"), *Where, *S)); }
+			}
 			if ((*Look)->TryGetStringField(TEXT("anim_class"), S)) { Def.Look.AnimClass = FSoftClassPath(S); }
 		}
 		Out.Add(MoveTemp(Def));

@@ -2,6 +2,7 @@
 
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
+#include "World/EwigfelsThrowable.h"
 #include "Magic/EwigfelsSpellProjectile.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "Magic/EwigfelsSpellVisuals.h"
@@ -43,6 +44,7 @@ void UEwigfelsSpellCasterComponent::GetLifetimeReplicatedProps(TArray<FLifetimeP
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, Atem);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, MaxAtem);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, Loadout);
+	DOREPLIFETIME_CONDITION(UEwigfelsSpellCasterComponent, ActiveSet, COND_SkipOwner);
 	DOREPLIFETIME_CONDITION(UEwigfelsSpellCasterComponent, KnownSpells, COND_OwnerOnly);
 	DOREPLIFETIME_CONDITION(UEwigfelsSpellCasterComponent, Cooldowns, COND_OwnerOnly);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, CastState);
@@ -63,7 +65,7 @@ void UEwigfelsSpellCasterComponent::BeginPlay()
 		const UEwigfelsSpellSubsystem* Spells = GetSpells();
 		if (Loadout.Num() == 0 && Spells)
 		{
-			Loadout = Spells->GetDefaultLoadout();
+			Loadout = NormalizeSetLoadout(Spells->GetDefaultLoadout(), BasicSpell, ShieldSpell);
 		}
 		// Testarena: alle spielbaren Weisen gelten als gelernt (später aus dem Spielstand / Unterricht)
 		const APawn* Pawn = Cast<APawn>(Owner);
@@ -71,7 +73,10 @@ void UEwigfelsSpellCasterComponent::BeginPlay()
 		{
 			for (const FName Id : Loadout)
 			{
-				KnownSpells.AddUnique(Id);
+				if (!Id.IsNone())
+				{
+					KnownSpells.AddUnique(Id);
+				}
 			}
 			for (const FName Id : Spells->GetAllSpellIds())
 			{
@@ -95,7 +100,7 @@ void UEwigfelsSpellCasterComponent::HandleOwnCastStarted(FName SpellId, uint8 Ch
 {
 	if (const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId))
 	{
-		EwigfelsSpellVisuals::PlayCharge(GetOwner(), *Spell, Spell->bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right, CastTime);
+		EwigfelsSpellVisuals::PlayCharge(GetOwner(), *Spell, EwigfelsSpells::CastHandFor(*Spell, ChainIndex), CastTime);
 	}
 }
 
@@ -298,28 +303,41 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CanCast(FName SpellId) co
 
 FName UEwigfelsSpellCasterComponent::GetSlotSpell(int32 SlotIndex) const
 {
-	if (SlotIndex == 0)
-	{
-		return BasicSpell;
-	}
-	if (SlotIndex < 0 || SlotIndex > WheelSlotCount)
+	return SlotIndex == 0 ? BasicSpell : GetSetSpell(ActiveSet, SlotIndex);
+}
+
+FName UEwigfelsSpellCasterComponent::GetSetSpell(int32 SetIndex, int32 SlotIndex) const
+{
+	if (SetIndex < 0 || SetIndex >= SetCount || SlotIndex < 1 || SlotIndex > SlotsPerSet)
 	{
 		return NAME_None;
 	}
-	// Platz 1–8 = Belegung ohne Basis- und Schild-Weise
-	int32 Slot = 0;
-	for (const FName Id : Loadout)
+	const int32 Index = SetSlotToLoadoutIndex(SetIndex, SlotIndex);
+	return Loadout.IsValidIndex(Index) ? Loadout[Index] : NAME_None;
+}
+
+TArray<FName> UEwigfelsSpellCasterComponent::NormalizeSetLoadout(const TArray<FName>& Raw, FName Basic, FName Shield)
+{
+	TArray<FName> Out;
+	Out.Add(Basic);
+	Out.Add(Shield);
+	// Übrige Weisen der Reihe nach auf die 16 Plätze (leere Einträge in Raw bleiben leer, damit Positionen stimmen)
+	for (const FName Id : Raw)
 	{
-		if (Id == BasicSpell || Id == ShieldSpell)
+		if ((Id == Basic || Id == Shield) && !Id.IsNone())
 		{
 			continue;
 		}
-		if (++Slot == SlotIndex)
+		if (Out.Num() < 2 + SetCount * SlotsPerSet)
 		{
-			return Id;
+			Out.Add(Id);
 		}
 	}
-	return NAME_None;
+	while (Out.Num() < 2 + SetCount * SlotsPerSet)
+	{
+		Out.Add(NAME_None);
+	}
+	return Out;
 }
 
 void UEwigfelsSpellCasterComponent::RequestCastSlot(int32 SlotIndex)
@@ -468,13 +486,13 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName S
 	CastState.ChainIndex = Chain;
 	CastState.Serial++;
 
-	const FVector Origin = GetCastOrigin(Spell->bTwoHanded);
+	PendingHand = EwigfelsSpells::CastHandFor(*Spell, Chain);
+	const FVector Origin = GetCastOriginForHand(PendingHand);
 	if (FVector::DistSquared(Origin, AimPoint) > FMath::Square(MaxAimDistance))
 	{
 		AimPoint = Origin + (AimPoint - Origin).GetSafeNormal() * MaxAimDistance;
 	}
 	PendingSpell = SpellId;
-	PendingHand = Spell->bTwoHanded ? EEwigfelsCastHand::Both : EEwigfelsCastHand::Right;
 	PendingAimPoint = AimPoint;
 	PendingTarget = Target;
 
@@ -646,6 +664,10 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	AActor* Owner = GetOwner();
 	UWorld* World = GetWorld();
 	const bool bChainEnd = ChainIndex + 1 >= Spell.Delivery.Chain;
+	if (UEwigfelsCombatComponent* Combat = GetCombat(); Combat && Combat->GetTeam() == EEwigfelsTeam::Player)
+	{
+		AEwigfelsThrowable::HandleSpell(Owner, Spell, Direction, PendingTarget.Get());
+	}
 
 	switch (Spell.Delivery.Type)
 	{
@@ -893,7 +915,7 @@ void UEwigfelsSpellCasterComponent::Multicast_BeamFired_Implementation(FName Spe
 	if (const FEwigfelsSpellDef* Spell = FindSpellDef(SpellId))
 	{
 		// Start lokal an den Fingern neu bestimmen: auf Clients steht die Hand minimal anders als auf dem Server
-		const FVector LocalStart = GetOwner() ? GetCastOrigin(Spell->bTwoHanded) : FVector(Start);
+		const FVector LocalStart = GetOwner() ? GetCastOriginForHand(EwigfelsSpells::CastHandFor(*Spell, ChainIndex)) : FVector(Start);
 		const FVector From = FVector::DistSquared(LocalStart, Start) < FMath::Square(80.f) ? LocalStart : FVector(Start);
 		EwigfelsSpellVisuals::PlayBeam(GetWorld(), *Spell, From, End, Normal, bHitTarget, ChainIndex, GetOwner());
 		OnBeamFired.Broadcast(SpellId, From, End, bHitTarget, ChainIndex);
@@ -980,58 +1002,65 @@ void UEwigfelsSpellCasterComponent::LearnSpell(FName SpellId)
 	}
 }
 
-void UEwigfelsSpellCasterComponent::RequestSetWheelSlot(int32 SlotIndex, FName SpellId)
+void UEwigfelsSpellCasterComponent::RequestSetSlot(int32 SetIndex, int32 SlotIndex, FName SpellId)
 {
-	if (GetOwner() && GetOwner()->HasAuthority())
-	{
-		Server_SetWheelSlot_Implementation(SlotIndex, SpellId);
-	}
-	else
-	{
-		Server_SetWheelSlot(SlotIndex, SpellId);
-	}
-}
-
-void UEwigfelsSpellCasterComponent::Server_SetWheelSlot_Implementation(int32 SlotIndex, FName SpellId)
-{
-	if (SlotIndex < 1 || SlotIndex > WheelSlotCount || !KnownSpells.Contains(SpellId)
-		|| SpellId == BasicSpell || SpellId == ShieldSpell || IsCasting())
+	if (SetIndex < 0 || SetIndex >= SetCount || SlotIndex < 1 || SlotIndex > SlotsPerSet)
 	{
 		return;
 	}
-	TArray<FName> Wheel;
-	for (int32 i = 1; i <= WheelSlotCount; ++i)
+	if (GetOwner() && GetOwner()->HasAuthority())
 	{
-		Wheel.Add(GetSlotSpell(i));
+		Server_SetSetSlot_Implementation(static_cast<uint8>(SetIndex), static_cast<uint8>(SlotIndex), SpellId);
 	}
-	const int32 Old = Wheel.IndexOfByKey(SpellId);
-	if (Old != INDEX_NONE)
+	else
 	{
-		Wheel[Old] = Wheel[SlotIndex - 1]; // tauschen
+		Server_SetSetSlot(static_cast<uint8>(SetIndex), static_cast<uint8>(SlotIndex), SpellId);
 	}
-	Wheel[SlotIndex - 1] = SpellId;
-	ApplyWheel(Wheel);
 }
 
-void UEwigfelsSpellCasterComponent::ApplyWheel(const TArray<FName>& Wheel)
+void UEwigfelsSpellCasterComponent::Server_SetSetSlot_Implementation(uint8 SetIndex, uint8 SlotIndex, FName SpellId)
 {
-	TArray<FName> NewLoadout;
-	NewLoadout.Add(BasicSpell);
-	if (!ShieldSpell.IsNone())
+	if (SetIndex >= SetCount || SlotIndex < 1 || SlotIndex > SlotsPerSet || !KnownSpells.Contains(SpellId)
+		|| SpellId == BasicSpell || SpellId == ShieldSpell)
 	{
-		NewLoadout.Add(ShieldSpell);
+		return;
 	}
-	// Leere Plätze bleiben als NAME_None stehen, damit die Nummern stimmen; hinten abschneiden
-	int32 Last = Wheel.Num() - 1;
-	while (Last >= 0 && Wheel[Last].IsNone())
+	if (Loadout.Num() != 2 + SetCount * SlotsPerSet)
 	{
-		--Last;
+		Loadout = NormalizeSetLoadout(Loadout, BasicSpell, ShieldSpell);
 	}
-	for (int32 i = 0; i <= Last; ++i)
+	const int32 Target = SetSlotToLoadoutIndex(SetIndex, SlotIndex);
+	// Liegt die Weise im selben Set schon auf einem anderen Platz: tauschen
+	for (int32 Slot = 1; Slot <= SlotsPerSet; ++Slot)
 	{
-		NewLoadout.Add(Wheel[i]);
+		const int32 Other = SetSlotToLoadoutIndex(SetIndex, Slot);
+		if (Other != Target && Loadout[Other] == SpellId)
+		{
+			Loadout[Other] = Loadout[Target];
+		}
 	}
-	Loadout = NewLoadout;
+	Loadout[Target] = SpellId;
+}
+
+void UEwigfelsSpellCasterComponent::RequestSelectSet(int32 SetIndex)
+{
+	if (SetIndex < 0 || SetIndex >= SetCount || SetIndex == ActiveSet)
+	{
+		return;
+	}
+	ActiveSet = static_cast<uint8>(SetIndex); // lokal sofort (HUD), Server übernimmt
+	if (GetOwner() && !GetOwner()->HasAuthority())
+	{
+		Server_SelectSet(ActiveSet);
+	}
+}
+
+void UEwigfelsSpellCasterComponent::Server_SelectSet_Implementation(uint8 SetIndex)
+{
+	if (SetIndex < SetCount)
+	{
+		ActiveSet = SetIndex;
+	}
 }
 
 void UEwigfelsSpellCasterComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)

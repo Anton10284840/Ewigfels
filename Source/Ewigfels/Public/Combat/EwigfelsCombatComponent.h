@@ -17,6 +17,10 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FEwigfelsDied, AActor*, Killer);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FEwigfelsStatusesChanged);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FEwigfelsStaggered, float, Seconds);
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FEwigfelsDefenseChanged);
+/** Schild getroffen: gebrochen oder abgeprallt, Turmschild oder Farbschild, Richtung des Treffers. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FEwigfelsDefenseHit, bool, bBroken, bool, bGuard, FVector, Direction);
+
 /** Abfangen von Schaden (z. B. Glockenschild). Darf Info.Amount ändern. Nur Server. */
 DECLARE_DELEGATE_RetVal_OneParam(EEwigfelsHitResult, FEwigfelsDamageInterceptor, FEwigfelsDamageInfo& /*Info*/);
 
@@ -66,11 +70,32 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Combat")
 	void SetInvulnerableFor(float Seconds);
 
+	/** Farbschild setzen (None = weg). Nur Server. */
+	void SetWard(EEwigfelsSpellCategory NewWard);
+
+	/** Turmschild vorn hoch/runter. Nur Server. */
+	void SetGuard(bool bUp);
+
+	/** Trifft eine Weise der Art Category auf offene Haut, prallt sie ab oder bricht sie den Schild? Nur Server, genau einmal pro Treffer. */
+	EEwigfelsDefense TestDefense(EEwigfelsSpellCategory Category, AActor* Attacker, const FVector& Location);
+
 	/** Volle Gesundheit, Status weg, lebendig (Respawn, Arena-Neustart). Nur Server. */
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Combat")
 	void ResetCombatState();
 
 	// --- Abfragen (überall) ---
+
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
+	EEwigfelsSpellCategory GetWard() const { return Ward; }
+
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
+	bool IsGuardUp() const { return bGuardUp; }
+
+	/** Reine Rechenfunktion (getestet): bricht Category einen Schild der Art Shield? */
+	static bool BreaksWard(EEwigfelsSpellCategory Category, EEwigfelsSpellCategory Shield)
+	{
+		return Shield != EEwigfelsSpellCategory::None && (Category == Shield || Category == EEwigfelsSpellCategory::Any);
+	}
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Combat")
 	float GetHealth() const { return Health; }
@@ -143,6 +168,16 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Ewigfels|Combat")
 	FEwigfelsStaggered OnStaggered;
 
+	UPROPERTY(BlueprintAssignable, Category = "Ewigfels|Combat")
+	FEwigfelsDefenseChanged OnDefenseChanged;
+
+	UPROPERTY(BlueprintAssignable, Category = "Ewigfels|Combat")
+	FEwigfelsDefenseHit OnDefenseHit;
+
+	/** Öffnungswinkel des Turmschilds nach vorn. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Combat")
+	float GuardArc = 140.f;
+
 	/** Glockenschild und andere Abwehr. Nur Server, ein Abfänger pro Komponente. */
 	FEwigfelsDamageInterceptor DamageInterceptor;
 
@@ -178,6 +213,12 @@ protected:
 	UFUNCTION(NetMulticast, Reliable)
 	void Multicast_Staggered(float Seconds);
 
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_DefenseHit(bool bBroken, bool bGuard, FVector_NetQuantizeNormal Direction);
+
+	UFUNCTION()
+	void OnRep_Defense();
+
 private:
 	void SetHealth(float NewHealth);
 	void Die(AActor* Killer);
@@ -201,6 +242,12 @@ private:
 
 	UPROPERTY(Replicated)
 	float StaggerEndTime = 0.f;
+
+	UPROPERTY(ReplicatedUsing = OnRep_Defense)
+	EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None;
+
+	UPROPERTY(ReplicatedUsing = OnRep_Defense)
+	bool bGuardUp = false;
 
 	/** Nur Server. */
 	float InvulnerableEndTime = 0.f;
