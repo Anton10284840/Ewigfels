@@ -1,0 +1,339 @@
+{
+  "_info": "Echte Megascans-/Fab-Teile für die Benchmark-Szene. Gelesen von Scripts/Python/dress_benchmark_scene.py. Orte in cm (Mitte Hof = Brunnen). Fehlt ein Asset, wird die Gruppe übersprungen und die Grundform bleibt sichtbar.",
+  "seed": 7,
+  "walls": {
+    "meshes": [
+      "/Game/Fab/Megascans/3D/Mossy_Castle_Wall_sdCbm/Raw/sdCbm_tier_0/StaticMeshes/sdCbm_tier_0",
+      "/Game/Fab/Megascans/3D/Medieval_Modular_Wall_uewibagdw/Raw/uewibagdw_tier_0/StaticMeshes/uewibagdw_tier_0",
+      "/Game/Fab/Megascans/3D/Mossy_Castle_Wall_Structure_sdxbd/Raw/sdxbd_tier_0/StaticMeshes/sdxbd_tier_0"
+    ],
+    "height_m": 6.0,
+    "runs": [
+      {
+        "name": "Nord",
+        "from": [
+          -3900,
+          2880
+        ],
+        "to": [
+          3900,
+          2880
+        ],
+        "face_yaw": -90
+      },
+      {
+        "name": "Sued",
+        "from": [
+          -3900,
+          -2880
+        ],
+        "to": [
+          3900,
+          -2880
+        ],
+        "face_yaw": 90
+      },
+      {
+        "name": "West",
+        "from": [
+          -3880,
+          -2800
+        ],
+        "to": [
+          -3880,
+          2800
+        ],
+        "face_yaw": 0
+      },
+      {
+        "name": "Ost_N",
+        "from": [
+          4080,
+          700
+        ],
+        "to": [
+          4080,
+          2850
+        ],
+        "face_yaw": 180
+      },
+      {
+        "name": "Ost_S",
+        "from": [
+          4080,
+          -2850
+        ],
+        "to": [
+          4080,
+          -700
+        ],
+        "face_yaw": 180
+      }
+    ]
+  },
+  "arcade": {
+    "mesh": "/Game/Fab/Stone_Arch_Pillars_-_Ruins/stone_arch_pillars_ruins/StaticMeshes/stone_arch_pillars_ruins",
+    "positions": [
+      [
+        -2400,
+        2650
+      ],
+      [
+        0,
+        2650
+      ],
+      [
+        2400,
+        2650
+      ]
+    ],
+    "yaw": 0,
+    "height_m": 6.5,
+    "hide_blockout_prefix": [
+      "Saeule_",
+      "Arkadenbalken"
+    ]
+  },
+  "gate": {
+    "mesh": "/Game/Fab/Old_Stone_Arch/old_stone_arch/StaticMeshes/old_stone_arch",
+    "loc": [
+      4150,
+      0
+    ],
+    "yaw": 90,
+    "width_m": 12.0,
+    "hide_blockout_prefix": [
+      "Torbogen"
+    ]
+  },
+  "trees": {
+    "meshes": [
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_A",
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_B",
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_C",
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_01/Tree_European_Beech_01_D",
+      "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_A",
+      "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_B",
+      "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_C",
+      "/Game/Megaplant_Library/Tree_Hornbeam/Tree_Hornbeam_01/Tree_Hornbeam_01_D"
+    ],
+    "area": {
+      "x": [
+        5200,
+        9800
+      ],
+      "y": [
+        -5500,
+        5500
+      ]
+    },
+    "count": 34,
+    "min_dist": 650,
+    "keep_free": {
+      "x": [
+        4200,
+        9800
+      ],
+      "y": [
+        -400,
+        400
+      ]
+    },
+    "scale": [
+      0.85,
+      1.2
+    ],
+    "hide_blockout_prefix": [
+      "Stamm_",
+      "Krone_"
+    ]
+  },
+  "saplings": {
+    "meshes": [
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_A",
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_B",
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_C",
+      "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/Tree_European_Beech_Sapling_01_D"
+    ],
+    "area": {
+      "x": [
+        4600,
+        9800
+      ],
+      "y": [
+        -5500,
+        5500
+      ]
+    },
+    "count": 25,
+    "min_dist": 250,
+    "keep_free": {
+      "x": [
+        4200,
+        9800
+      ],
+      "y": [
+        -300,
+        300
+      ]
+    },
+    "scale": [
+      0.8,
+      1.2
+    ]
+  },
+  "ferns": {
+    "meshes": [
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarA",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarB",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarC",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarD",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarE",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarF",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarG",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarH",
+      "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/SM_wdvlditia_VarI"
+    ],
+    "area": {
+      "x": [
+        4500,
+        9800
+      ],
+      "y": [
+        -5500,
+        5500
+      ]
+    },
+    "count": 140,
+    "min_dist": 120,
+    "keep_free": {
+      "x": [
+        4200,
+        9800
+      ],
+      "y": [
+        -250,
+        250
+      ]
+    },
+    "scale": [
+      0.8,
+      1.3
+    ],
+    "courtyard_edges": 24
+  },
+  "rocks": [
+    {
+      "mesh": "/Game/Fab/Megascans/3D/Mossy_Rock_Formation_plFhY/Raw/plFhY_tier_0/StaticMeshes/plFhY_tier_0",
+      "locs": [
+        [
+          5600,
+          -1400
+        ],
+        [
+          6800,
+          1700
+        ],
+        [
+          8400,
+          -2600
+        ],
+        [
+          9200,
+          900
+        ]
+      ],
+      "height_m": [
+        2.2,
+        3.2
+      ]
+    },
+    {
+      "mesh": "/Game/Fab/Mossy_Beach_Boulder_Photoscan/mossy_beach_boulder_photoscan/StaticMeshes/mossy_beach_boulder_photoscan",
+      "locs": [
+        [
+          4900,
+          -1300
+        ],
+        [
+          5000,
+          1500
+        ],
+        [
+          6100,
+          600
+        ],
+        [
+          7600,
+          -800
+        ],
+        [
+          -3500,
+          -2500
+        ],
+        [
+          3500,
+          2550
+        ]
+      ],
+      "height_m": [
+        0.8,
+        1.5
+      ]
+    }
+  ],
+  "path": {
+    "mesh": "/Game/Fab/Rocky_Stone_Path_Scan/rocky_stone_path_scan/StaticMeshes/rocky_stone_path_scan",
+    "from": [
+      4300,
+      0
+    ],
+    "to": [
+      9600,
+      0
+    ]
+  },
+  "props": [
+    {
+      "mesh": "/Game/Fab/Megascans/3D/Old_Wooden_Bench_uchpfjefa/Raw/uchpfjefa_tier_0/StaticMeshes/uchpfjefa_tier_0",
+      "loc": [
+        -900,
+        1100
+      ],
+      "yaw": 200
+    },
+    {
+      "mesh": "/Game/Fab/Megascans/3D/Old_Wooden_Bench_ueigebjfa/Raw/ueigebjfa_tier_0/StaticMeshes/ueigebjfa_tier_0",
+      "loc": [
+        1000,
+        -1200
+      ],
+      "yaw": 20
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "Pflaster",
+      "folder": "/Game/Fab/Megascans/Decals/Mossy_Cobblestone_Path_tdnlccjs",
+      "tile_cm": 250,
+      "tint": 1.35,
+      "labels": [
+        "Pflaster"
+      ]
+    },
+    {
+      "name": "Burgmauer",
+      "folder": "/Game/Fab/Megascans/3D/Mossy_Castle_Wall_sdCbm",
+      "tile_cm": 400,
+      "tint": 1.15,
+      "labels": [
+        "Nordfluegel",
+        "Suedfluegel",
+        "Westfluegel",
+        "Ostwand_",
+        "Glockenturm",
+        "Torturm_"
+      ]
+    }
+  ]
+}
