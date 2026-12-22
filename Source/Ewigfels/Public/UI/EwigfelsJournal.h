@@ -33,11 +33,14 @@ class EWIGFELS_API UEwigfelsJournalSubsystem : public ULocalPlayerSubsystem
 	GENERATED_BODY()
 
 public:
-	enum class EPage : uint8 { Quests, Map };
+	enum class EPage : uint8 { Quests, Map, Bag, Buy, Sell };
 
 	virtual void Deinitialize() override;
 
 	bool Open(EPage Page);
+	/** Laden aus Laeden.json: Seiten Kaufen und Verkaufen statt Aufträge, Karte und Tasche. */
+	bool OpenShop(FName ShopId);
+	FName GetShop() const { return Shop; }
 	void Close();
 	/** Controller: Y blendet die Steuerung ein (die View-Taste öffnet das Reisebuch). */
 	void CloseAndShowHelp();
@@ -63,5 +66,6 @@ private:
 
 	FVector2D MapCenter = FVector2D::ZeroVector;
 	TOptional<FVector> Pin;
+	FName Shop;
 	TSharedPtr<SEwigfelsJournalWidget> Widget;
 };

@@ -74,6 +74,7 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->ToggleHelp   = MakeAction(S, TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);
 	S->Journal      = MakeAction(S, TEXT("IA_Journal"), EInputActionValueType::Boolean);
 	S->Map          = MakeAction(S, TEXT("IA_Map"), EInputActionValueType::Boolean);
+	S->Bag          = MakeAction(S, TEXT("IA_Bag"), EInputActionValueType::Boolean);
 	S->Finisher     = MakeAction(S, TEXT("IA_Finisher"), EInputActionValueType::Boolean);
 
 	// Bewegen / Kamera
@@ -135,6 +136,7 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->ToggleHelp, EKeys::H); // F1–F4 = Sets
 	C->MapKey(S->Journal, EKeys::J);
 	C->MapKey(S->Map, EKeys::M);
+	C->MapKey(S->Bag, EKeys::I);
 	C->MapKey(S->Finisher, EKeys::G);
 	C->MapKey(S->Finisher, EKeys::Gamepad_FaceButton_Top); // RB+Y = Weise 1 (Ebene hat Vorrang)
 

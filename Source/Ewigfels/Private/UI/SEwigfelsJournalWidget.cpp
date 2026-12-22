@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "SEwigfelsJournalWidget.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "World/EwigfelsMissionDirector.h"
 #include "World/EwigfelsSound.h"
@@ -62,6 +63,25 @@ namespace
 		case EEwigfelsQuestType::Faction: return LOCTEXT("Faction", "Gruppenauftrag");
 		default:                          return LOCTEXT("Side", "Nebenauftrag");
 		}
+	}
+}
+
+namespace
+{
+	FText KindName(FName Kind)
+	{
+		static const TMap<FName, FText> Names = {
+			{ TEXT("essen"), LOCTEXT("KindFood", "Essen und Trinken") }, { TEXT("kleidung"), LOCTEXT("KindClothes", "Kleidung") }, { TEXT("ring"), LOCTEXT("KindRing", "Runenring") },
+			{ TEXT("siegel"), LOCTEXT("KindSigil", "Siegel") }, { TEXT("rezept"), LOCTEXT("KindRecipe", "Rezept") }, { TEXT("kodex"), LOCTEXT("KindCodex", "Kodexseite") },
+			{ TEXT("reise"), LOCTEXT("KindTravel", "Reisen") }, { TEXT("tier"), LOCTEXT("KindAnimal", "Tiere") }, { TEXT("andenken"), LOCTEXT("KindKeepsake", "Andenken") } };
+		const FText* Name = Names.Find(Kind);
+		return Name ? *Name : Names[TEXT("andenken")];
+	}
+
+	FLinearColor KindColor(FName Kind)
+	{
+		return Kind == TEXT("essen") ? JoDone : Kind == TEXT("siegel") || Kind == TEXT("kodex") ? FLinearColor(0.72f, 0.55f, 1.f)
+			: Kind == TEXT("ring") ? JoGold : Kind == TEXT("reise") || Kind == TEXT("tier") ? FLinearColor(1.f, 0.6f, 0.45f) : JoAqua;
 	}
 }
 
@@ -279,6 +299,16 @@ private:
 void SEwigfelsJournalWidget::Construct(const FArguments& InArgs)
 {
 	Journal = InArgs._Journal;
+	const UEwigfelsInventorySubsystem* Bag = GetBag();
+	const FEwigfelsShopDef* Shop = Bag && Journal.IsValid() ? Bag->FindShop(Journal->GetShop()) : nullptr;
+	Tabs = Shop ? TArray<EJournalPage>{ EJournalPage::Buy, EJournalPage::Sell } : TArray<EJournalPage>{ EJournalPage::Quests, EJournalPage::Map, EJournalPage::Bag };
+	TSharedRef<SHorizontalBox> TabRow = SNew(SHorizontalBox);
+	for (const EJournalPage Tab : Tabs)
+	{
+		const FText Label = Tab == EJournalPage::Quests ? LOCTEXT("Quests", "Aufträge") : Tab == EJournalPage::Map ? LOCTEXT("Map", "Karte")
+			: Tab == EJournalPage::Bag ? LOCTEXT("Bag", "Tasche") : Tab == EJournalPage::Buy ? LOCTEXT("TabBuy", "Kaufen") : LOCTEXT("TabSell", "Verkaufen");
+		TabRow->AddSlot().AutoWidth()[BuildTab(Label, Tab)];
+	}
 	ChildSlot
 	[
 		SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("GenericWhiteBox")).BorderBackgroundColor(JoNight).Padding(FMargin(90.f, 40.f, 90.f, 30.f))
@@ -286,9 +316,12 @@ void SEwigfelsJournalWidget::Construct(const FArguments& InArgs)
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 22.f)
 			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth()[BuildTab(LOCTEXT("Quests", "Aufträge"), EJournalPage::Quests)]
-				+ SHorizontalBox::Slot().AutoWidth()[BuildTab(LOCTEXT("Map", "Karte"), EJournalPage::Map)]
+				TabRow
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, -48.f, 8.f, 22.f).HAlign(HAlign_Right)
+			[
+				SNew(STextBlock).Font(JoFont("Bold", 18)).ColorAndOpacity(JoGold).Visibility(EVisibility::HitTestInvisible)
+				.Text_Lambda([this]() { const UEwigfelsInventorySubsystem* Bag = GetBag(); return FText::Format(LOCTEXT("Purse", "{0} Kronen"), Bag ? Bag->GetGold() : 0); })
 			]
 			+ SVerticalBox::Slot().FillHeight(1.f)[SAssignNew(Body, SBox)]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 18.f, 0.f, 0.f)[SAssignNew(Hint, SBox)]
@@ -335,10 +368,16 @@ void SEwigfelsJournalWidget::ShowPage(EJournalPage NewPage)
 		PlayUi(TEXT("UiWechsel"));
 	}
 	Page = NewPage;
+	Selected = 0;
+	Message = FText::GetEmpty();
 	MapView.Reset();
 	if (Page == EJournalPage::Quests)
 	{
 		Body->SetContent(BuildQuests());
+	}
+	else if (Page != EJournalPage::Map)
+	{
+		Body->SetContent(BuildItems());
 	}
 	else
 	{
@@ -357,12 +396,25 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildHint()
 		Line = bPad ? LOCTEXT("HintQuestPad", "Steuerkreuz: auswählen     A: verfolgen     LB / RB: Seite     Y: Steuerung anzeigen     B: zurück")
 			: LOCTEXT("HintQuestKey", "Klick oder Pfeiltasten: auswählen     Enter: verfolgen     Q / E: Seite     Esc: zurück");
 	}
+	else if (Page != EJournalPage::Map)
+	{
+		const FText Verb = Page == EJournalPage::Buy ? LOCTEXT("VerbBuy", "kaufen") : Page == EJournalPage::Sell ? LOCTEXT("VerbSell", "verkaufen") : LOCTEXT("VerbUse", "benutzen");
+		Line = FText::Format(bPad ? LOCTEXT("HintItemPad", "Steuerkreuz: auswählen     A: {0}     LB / RB: Seite     B: zurück")
+			: LOCTEXT("HintItemKey", "Klick oder Pfeiltasten: auswählen     Enter: {0}     Q / E: Seite     Esc: zurück"), Verb);
+	}
 	else
 	{
 		Line = bPad ? LOCTEXT("HintMapPad", "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen     X: Markierung löschen     B: zurück")
 			: LOCTEXT("HintMapKey", "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen     Rechtsklick: Markierung löschen     Esc: zurück");
 	}
-	return SNew(STextBlock).Text(Line).Font(JoFont("Regular", 14)).ColorAndOpacity(JoMuted);
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 8.f)
+		[
+			SNew(STextBlock).Text_Lambda([this]() { return Message; }).Font(JoFont("Bold", 16)).ColorAndOpacity(JoGold)
+			.Visibility_Lambda([this]() { return Message.IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible; })
+		]
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+		[SNew(STextBlock).Text(Line).Font(JoFont("Regular", 14)).ColorAndOpacity(JoMuted)];
 }
 
 TSharedRef<SWidget> SEwigfelsJournalWidget::BuildQuests()
@@ -397,48 +449,20 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildQuests()
 		FEwigfelsQuestDef Def;
 		Quests->GetQuestDefinition(Rows[i], Def);
 		const bool bActive = i < ActiveCount;
-		TSharedPtr<SWidget> Row;
-		Scroll->AddSlot().Padding(0.f, 3.f)
-		[
-			SAssignNew(Row, SButton).ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder")).IsFocusable(false).ContentPadding(0.f)
-			.OnClicked_Lambda([this, i]()
-			{
-				// Zweiter Klick auf denselben Auftrag verfolgt ihn
-				if (Selected == i) { Track(); } else { Select(i); }
-				return FReply::Handled();
-			})
-			[
-				SNew(SBorder).BorderImage(JoRound()).Padding(FMargin(16.f, 11.f))
-				.BorderBackgroundColor_Lambda([this, i]() { return FSlateColor(Selected == i ? FLinearColor(0.11f, 0.055f, 0.24f, 1.f) : JoPanel); })
-				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 13.f, 0.f)
-					[
-						SNew(SBox).WidthOverride(11.f).HeightOverride(11.f)
-						[
-							SNew(SImage).Image(JoDot()).ColorAndOpacity_Lambda([this, i, bActive]()
-							{
-								const UEwigfelsQuestSubsystem* Q = GetQuests();
-								const bool bTracked = Q && Rows.IsValidIndex(i) && Q->GetTrackedQuest() == Rows[i];
-								return FSlateColor(!bActive ? JoDone.CopyWithNewOpacity(0.5f) : (bTracked ? JoGold : JoMuted.CopyWithNewOpacity(0.35f)));
-							})
-						]
-					]
-					+ SHorizontalBox::Slot().FillWidth(1.f)
-					[
-						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight()
-						[SNew(STextBlock).Text(Def.Title).Font(JoFont("Regular", 18)).AutoWrapText(true).ColorAndOpacity(bActive ? JoText : JoMuted)]
-						+ SVerticalBox::Slot().AutoHeight()
-						[SNew(STextBlock).Text(TypeName(Def.Type)).Font(JoFont("Regular", 12)).ColorAndOpacity(JoMuted)]
-					]
-				]
-			]
-		];
-		RowWidgets.Add(Row);
+		Scroll->AddSlot().Padding(0.f, 3.f)[BuildRow(i, Def.Title, TypeName(Def.Type), FText::GetEmpty(), [this, i, bActive]()
+		{
+			const UEwigfelsQuestSubsystem* Q = GetQuests();
+			const bool bTracked = Q && Rows.IsValidIndex(i) && Q->GetTrackedQuest() == Rows[i];
+			return !bActive ? JoDone.CopyWithNewOpacity(0.5f) : (bTracked ? JoGold : JoMuted.CopyWithNewOpacity(0.35f));
+		}, !bActive)];
 	}
 	const int32 Tracked = Rows.IndexOfByKey(Quests->GetTrackedQuest());
 	Selected = FMath::Max(Tracked, 0);
+	return WithDetails();
+}
+
+TSharedRef<SWidget> SEwigfelsJournalWidget::WithDetails()
+{
 	return SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot().FillWidth(0.36f).Padding(0.f, 0.f, 28.f, 0.f)[Scroll.ToSharedRef()]
 		+ SHorizontalBox::Slot().FillWidth(0.64f)
@@ -448,8 +472,192 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildQuests()
 		];
 }
 
+TSharedRef<SWidget> SEwigfelsJournalWidget::BuildRow(int32 Index, const FText& Name, const FText& Note, const TAttribute<FText>& Right, TFunction<FLinearColor()> Dot, bool bDim)
+{
+	TSharedPtr<SWidget> Row;
+	SAssignNew(Row, SButton).ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder")).IsFocusable(false).ContentPadding(0.f)
+	.OnClicked_Lambda([this, Index]()
+	{
+		// Zweiter Klick auf dieselbe Zeile löst den Knopf aus
+		if (Selected == Index) { Act(); } else { Select(Index); }
+		return FReply::Handled();
+	})
+	[
+		SNew(SBorder).BorderImage(JoRound()).Padding(FMargin(16.f, 11.f))
+		.BorderBackgroundColor_Lambda([this, Index]() { return FSlateColor(Selected == Index ? FLinearColor(0.11f, 0.055f, 0.24f, 1.f) : JoPanel); })
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 13.f, 0.f)
+			[SNew(SBox).WidthOverride(11.f).HeightOverride(11.f)[SNew(SImage).Image(JoDot()).ColorAndOpacity_Lambda([Dot]() { return FSlateColor(Dot()); })]]
+			+ SHorizontalBox::Slot().FillWidth(1.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()
+				[SNew(STextBlock).Text(Name).Font(JoFont("Regular", 18)).AutoWrapText(true).ColorAndOpacity(bDim ? JoMuted : JoText)]
+				+ SVerticalBox::Slot().AutoHeight()
+				[SNew(STextBlock).Text(Note).Font(JoFont("Regular", 12)).ColorAndOpacity(JoMuted)]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(12.f, 0.f, 0.f, 0.f)
+			[SNew(STextBlock).Text(Right).Font(JoFont("Bold", 15)).ColorAndOpacity(JoGold)]
+		]
+	];
+	RowWidgets.Add(Row);
+	return Row.ToSharedRef();
+}
+
+TSharedRef<SWidget> SEwigfelsJournalWidget::BuildButton(TFunction<FText()> Label, TFunction<bool()> Bright)
+{
+	return SNew(SButton).ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder")).IsFocusable(false).ContentPadding(0.f)
+		.OnClicked_Lambda([this]() { Act(); return FReply::Handled(); })
+		[
+			SNew(SBorder).BorderImage(JoRound()).Padding(FMargin(24.f, 10.f))
+			.BorderBackgroundColor_Lambda([Bright]() { return FSlateColor(Bright() ? JoGold : FLinearColor(0.2f, 0.16f, 0.3f)); })
+			[
+				SNew(STextBlock).Font(JoFont("Bold", 16)).Text_Lambda([Label]() { return Label(); })
+				.ColorAndOpacity_Lambda([Bright]() { return FSlateColor(Bright() ? FLinearColor(0.08f, 0.04f, 0.15f) : JoGold); })
+			]
+		];
+}
+
+// ---------------------------------------------------------------------------
+// Tasche und Laden
+
+UEwigfelsInventorySubsystem* SEwigfelsJournalWidget::GetBag() const
+{
+	const ULocalPlayer* LP = Journal.IsValid() ? Journal->GetLocalPlayer() : nullptr;
+	const UGameInstance* GI = LP ? LP->GetGameInstance() : nullptr;
+	return GI ? GI->GetSubsystem<UEwigfelsInventorySubsystem>() : nullptr;
+}
+
+TSharedRef<SWidget> SEwigfelsJournalWidget::BuildItems()
+{
+	const UEwigfelsInventorySubsystem* Bag = GetBag();
+	const FEwigfelsShopDef* Shop = Bag && Journal.IsValid() ? Bag->FindShop(Journal->GetShop()) : nullptr;
+	Rows.Reset();
+	RowWidgets.Reset();
+	if (Bag && Page == EJournalPage::Buy && Shop)
+	{
+		Rows = Shop->Wares.FilterByPredicate([Bag](FName Id) { return Bag->FindItem(Id) != nullptr; });
+	}
+	else if (Bag)
+	{
+		Rows = Bag->GetOwned();
+		if (Page == EJournalPage::Sell)
+		{
+			Rows.RemoveAll([Bag](FName Id) { return Bag->FindItem(Id)->GetSellPrice() <= 0; });
+		}
+	}
+	if (Rows.IsEmpty())
+	{
+		return SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)
+			[
+				SNew(STextBlock).Font(JoFont("Light", 24)).ColorAndOpacity(JoMuted)
+				.Text(Page == EJournalPage::Sell ? LOCTEXT("NothingToSell", "Du hast nichts, was man hier kaufen möchte.") : LOCTEXT("BagEmpty", "Deine Tasche ist noch leer."))
+			];
+	}
+	Selected = FMath::Clamp(Selected, 0, Rows.Num() - 1);
+	SAssignNew(Scroll, SScrollBox).ScrollBarVisibility(EVisibility::Collapsed);
+	if (Shop && !Shop->Greeting.IsEmpty() && Page == EJournalPage::Buy)
+	{
+		Scroll->AddSlot().Padding(8.f, 6.f, 0.f, 12.f)[SNew(STextBlock).Text(Shop->Greeting).Font(JoFont("Italic", 16)).ColorAndOpacity(JoMuted).AutoWrapText(true)];
+	}
+	for (int32 i = 0; i < Rows.Num(); ++i)
+	{
+		const FEwigfelsItemDef& Def = *Bag->FindItem(Rows[i]);
+		const FText Right = Page == EJournalPage::Bag ? FText::Format(LOCTEXT("Times", "× {0}"), Bag->GetCount(Rows[i]))
+			: FText::AsNumber(Page == EJournalPage::Buy ? Def.Price : Def.GetSellPrice());
+		Scroll->AddSlot().Padding(0.f, 3.f)[BuildRow(i, Def.Name, KindName(Def.Kind), Right, [Color = KindColor(Def.Kind)]() { return Color; }, false)];
+	}
+	return WithDetails();
+}
+
+TSharedRef<SWidget> SEwigfelsJournalWidget::BuildItemDetails(FName Item)
+{
+	const UEwigfelsInventorySubsystem* Bag = GetBag();
+	const FEwigfelsItemDef* Def = Bag ? Bag->FindItem(Item) : nullptr;
+	if (!Def)
+	{
+		return SNullWidget::NullWidget;
+	}
+	TSharedRef<SVerticalBox> Sheet = SNew(SVerticalBox);
+	auto Add = [&Sheet](const FText& Label, const char* Face, int32 Size, const FLinearColor& Color, float Space)
+	{
+		Sheet->AddSlot().AutoHeight().Padding(0.f, 0.f, 0.f, Space)[SNew(STextBlock).Text(Label).Font(JoFont(Face, Size)).ColorAndOpacity(Color).AutoWrapText(true)];
+	};
+	Add(KindName(Def->Kind), "Bold", 13, KindColor(Def->Kind), 4.f);
+	Add(Def->Name, "Light", 34, JoGold, 14.f);
+	Add(Def->Description, "Regular", 18, JoText, 22.f);
+	if (Def->Heal > 0.f) { Add(FText::Format(LOCTEXT("Heals", "Gibt {0} Leben zurück"), FMath::RoundToInt(Def->Heal)), "Regular", 18, JoDone, 4.f); }
+	if (Def->Atem > 0.f) { Add(FText::Format(LOCTEXT("Breath", "Gibt {0} Atem zurück"), FMath::RoundToInt(Def->Atem)), "Regular", 18, JoAqua, 4.f); }
+	if (Page != EJournalPage::Bag) { Add(FText::Format(LOCTEXT("Owned", "In deiner Tasche: {0}"), Bag->GetCount(Item)), "Regular", 16, JoMuted, 4.f); }
+	Sheet->AddSlot().FillHeight(1.f)[SNullWidget::NullWidget];
+	if (Page != EJournalPage::Bag || Def->IsUsable())
+	{
+		const int32 Price = Page == EJournalPage::Buy ? Def->Price : Def->GetSellPrice();
+		const FText Label = Page == EJournalPage::Buy ? FText::Format(LOCTEXT("Buy", "Kaufen für {0} Kronen"), Price)
+			: Page == EJournalPage::Sell ? FText::Format(LOCTEXT("Sell", "Verkaufen für {0} Kronen"), Price) : LOCTEXT("Use", "Benutzen");
+		const bool bBuy = Page == EJournalPage::Buy;
+		Sheet->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 18.f, 0.f, 0.f)
+		[
+			BuildButton([Label]() { return Label; }, [this, bBuy, Price]() { const UEwigfelsInventorySubsystem* B = GetBag(); return !bBuy || (B && B->GetGold() >= Price); })
+		];
+	}
+	return Sheet;
+}
+
+void SEwigfelsJournalWidget::RefreshItems()
+{
+	const float Offset = Scroll.IsValid() ? Scroll->GetScrollOffset() : 0.f;
+	Body->SetContent(BuildItems());
+	if (Scroll.IsValid()) { Scroll->SetScrollOffset(Offset); }
+}
+
+void SEwigfelsJournalWidget::Act()
+{
+	if (Page == EJournalPage::Quests)
+	{
+		Track();
+		return;
+	}
+	UEwigfelsInventorySubsystem* Bag = GetBag();
+	const APlayerController* PC = Journal.IsValid() && Journal->GetLocalPlayer() ? Journal->GetLocalPlayer()->GetPlayerController(nullptr) : nullptr;
+	if (!Bag || !Rows.IsValidIndex(Selected))
+	{
+		return;
+	}
+	const FName Item = Rows[Selected];
+	const bool bDone = Page == EJournalPage::Buy ? Bag->Buy(Item) : Page == EJournalPage::Sell ? Bag->Sell(Item) : Bag->Use(Item, PC ? PC->GetPawn() : nullptr);
+	if (bDone)
+	{
+		Message = FText::GetEmpty();
+		PlayUi(TEXT("UiOk"));
+		RefreshItems();
+	}
+	else if (Page == EJournalPage::Buy)
+	{
+		Message = LOCTEXT("TooExpensive", "Dafür reichen deine Kronen noch nicht.");
+	}
+	else if (Page == EJournalPage::Bag && Bag->FindItem(Item) && Bag->FindItem(Item)->IsUsable())
+	{
+		Message = LOCTEXT("NoNeed", "Das brauchst du gerade nicht.");
+	}
+}
+
+void SEwigfelsJournalWidget::SwitchPage(int32 Step)
+{
+	const int32 At = Tabs.IndexOfByKey(Page);
+	ShowPage(Tabs[(FMath::Max(At, 0) + Step + Tabs.Num()) % Tabs.Num()]);
+}
+
+// ---------------------------------------------------------------------------
+// Aufträge, rechte Seite
+
 TSharedRef<SWidget> SEwigfelsJournalWidget::BuildDetails(FName QuestId)
 {
+	if (Page != EJournalPage::Quests)
+	{
+		return BuildItemDetails(QuestId);
+	}
 	const UEwigfelsQuestSubsystem* Quests = GetQuests();
 	FEwigfelsQuestDef Def;
 	if (!Quests || !Quests->GetQuestDefinition(QuestId, Def))
@@ -493,24 +701,15 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildDetails(FName QuestId)
 		Page1->AddSlot()[SNew(SBox).HeightOverride(14.f)];
 		Add(LOCTEXT("Reward", "BELOHNUNG"), "Bold", 13, JoMuted, 6.f);
 		if (Def.Rewards.Xp > 0)   { Add(FText::Format(LOCTEXT("Xp", "{0} Erfahrung"), Def.Rewards.Xp), "Regular", 18, JoText, 2.f); }
-		if (Def.Rewards.Gold > 0) { Add(FText::Format(LOCTEXT("Gold", "{0} Gold"), Def.Rewards.Gold), "Regular", 18, JoText, 2.f); }
+		if (Def.Rewards.Gold > 0) { Add(FText::Format(LOCTEXT("Gold", "{0} Kronen"), Def.Rewards.Gold), "Regular", 18, JoText, 2.f); }
 	}
 	TSharedRef<SVerticalBox> Sheet = SNew(SVerticalBox) + SVerticalBox::Slot().FillHeight(1.f)[Page1];
 	if (bActive)
 	{
 		Sheet->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 18.f, 0.f, 0.f)
 		[
-			SNew(SButton).ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder")).IsFocusable(false).ContentPadding(0.f)
-			.OnClicked_Lambda([this]() { Track(); return FReply::Handled(); })
-			[
-				SNew(SBorder).BorderImage(JoRound()).Padding(FMargin(24.f, 10.f))
-				.BorderBackgroundColor_Lambda([this, QuestId]() { const UEwigfelsQuestSubsystem* Q = GetQuests(); return FSlateColor(Q && Q->GetTrackedQuest() == QuestId ? FLinearColor(0.2f, 0.16f, 0.3f) : JoGold); })
-				[
-					SNew(STextBlock).Font(JoFont("Bold", 16))
-					.Text_Lambda([this, QuestId]() { const UEwigfelsQuestSubsystem* Q = GetQuests(); return Q && Q->GetTrackedQuest() == QuestId ? LOCTEXT("Tracked", "Wird verfolgt") : LOCTEXT("Track", "Verfolgen"); })
-					.ColorAndOpacity_Lambda([this, QuestId]() { const UEwigfelsQuestSubsystem* Q = GetQuests(); return FSlateColor(Q && Q->GetTrackedQuest() == QuestId ? JoGold : FLinearColor(0.08f, 0.04f, 0.15f)); })
-				]
-			]
+			BuildButton([this, QuestId]() { const UEwigfelsQuestSubsystem* Q = GetQuests(); return Q && Q->GetTrackedQuest() == QuestId ? LOCTEXT("Tracked", "Wird verfolgt") : LOCTEXT("Track", "Verfolgen"); },
+				[this, QuestId]() { const UEwigfelsQuestSubsystem* Q = GetQuests(); return !Q || Q->GetTrackedQuest() != QuestId; })
 		];
 	}
 	return Sheet;
@@ -523,6 +722,7 @@ void SEwigfelsJournalWidget::Select(int32 Index)
 		return;
 	}
 	Selected = Index;
+	Message = FText::GetEmpty();
 	Details->SetContent(BuildDetails(Rows[Index]));
 	Scroll->ScrollDescendantIntoView(RowWidgets[Index]);
 	PlayUi(TEXT("UiWechsel"));
@@ -552,8 +752,9 @@ FReply SEwigfelsJournalWidget::OnKeyDown(const FGeometry& Geometry, const FKeyEv
 		Hint->SetContent(BuildHint());
 		if (MapView.IsValid()) { MapView->bCross = bPad; }
 	}
-	const bool bQuests = Page == EJournalPage::Quests;
-	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Left || (Key == EKeys::J && bQuests) || (Key == EKeys::M && !bQuests))
+	const bool bShop = !Tabs.Contains(EJournalPage::Quests);
+	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Left || (Key == EKeys::J && Page == EJournalPage::Quests) || (Key == EKeys::M && Page == EJournalPage::Map)
+		|| (Key == EKeys::I && Page == EJournalPage::Bag))
 	{
 		PlayUi(TEXT("UiWechsel"));
 		J->Close();
@@ -562,13 +763,16 @@ FReply SEwigfelsJournalWidget::OnKeyDown(const FGeometry& Geometry, const FKeyEv
 	{
 		J->CloseAndShowHelp();
 	}
-	else if (Key == EKeys::Q || Key == EKeys::Gamepad_LeftShoulder || Key == EKeys::J) { ShowPage(EJournalPage::Quests); }
-	else if (Key == EKeys::E || Key == EKeys::Gamepad_RightShoulder || Key == EKeys::M) { ShowPage(EJournalPage::Map); }
-	else if (bQuests)
+	else if (Key == EKeys::Q || Key == EKeys::Gamepad_LeftShoulder)  { SwitchPage(-1); }
+	else if (Key == EKeys::E || Key == EKeys::Gamepad_RightShoulder) { SwitchPage(1); }
+	else if (Key == EKeys::J && !bShop) { ShowPage(EJournalPage::Quests); }
+	else if (Key == EKeys::M && !bShop) { ShowPage(EJournalPage::Map); }
+	else if (Key == EKeys::I && !bShop) { ShowPage(EJournalPage::Bag); }
+	else if (HasList())
 	{
 		if (Key == EKeys::Up || Key == EKeys::W || Key == EKeys::Gamepad_DPad_Up || Key == EKeys::Gamepad_LeftStick_Up)               { Select(Selected - 1); }
 		else if (Key == EKeys::Down || Key == EKeys::S || Key == EKeys::Gamepad_DPad_Down || Key == EKeys::Gamepad_LeftStick_Down)     { Select(Selected + 1); }
-		else if (Key == EKeys::Enter || Key == EKeys::SpaceBar || Key == EKeys::Gamepad_FaceButton_Bottom)                              { Track(); }
+		else if (Key == EKeys::Enter || Key == EKeys::SpaceBar || Key == EKeys::Gamepad_FaceButton_Bottom)                              { Act(); }
 	}
 	else if (MapView.IsValid())
 	{

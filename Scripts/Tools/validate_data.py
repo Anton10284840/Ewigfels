@@ -559,6 +559,43 @@ def check_dialogue(report: Report, path: Path, registry: dict, quests: dict, pla
 # ---------------------------------------------------------------------------
 # Spielzeit
 
+def check_items(report: Report, quests: dict) -> int:
+    """Gegenstände und Läden: jede Belohnung und jede Ware muss es geben, Texte zweisprachig."""
+    data = ROOT / "Content" / "Data"
+    path, shops_path = data / "Items" / "Gegenstaende.json", data / "World" / "Laeden.json"
+    if not path.exists():
+        return 0  # Testordner ohne Gegenstände
+    items: dict[str, dict] = {}
+    kinds = {"essen", "kleidung", "ring", "siegel", "rezept", "kodex", "reise", "tier", "andenken"}
+    for item in json.loads(path.read_text(encoding="utf-8"))["items"]:
+        where = f"Gegenstaende.json: {item.get('id')}"
+        if item.get("id") in items:
+            report.error(where, "id doppelt")
+        items[item.get("id")] = item
+        check_loc(report, where, item.get("name"))
+        check_loc(report, where, item.get("text"))
+        if item.get("kind") not in kinds:
+            report.error(where, f"unbekannte Art '{item.get('kind')}'")
+    for qid, (_, q) in sorted(quests.items()):
+        for item in (q.get("rewards") or {}).get("items", []) or []:
+            if item not in items:
+                report.error(qid, f"Belohnung '{item}' steht nicht in Gegenstaende.json")
+    if not shops_path.exists():
+        return len(items)
+    shops = json.loads(shops_path.read_text(encoding="utf-8"))
+    looks = json.loads((data / "Appearance" / "Shops.json").read_text(encoding="utf-8"))["shops"]
+    known = {s["id"] for s in shops["shops"]} | {s["id"] for s in looks}
+    for shop in shops["shops"]:
+        for item in shop["wares"]:
+            if items.get(item, {}).get("price", 0) <= 0:
+                report.error(f"Laeden.json: {shop['id']}", f"Ware '{item}' fehlt oder hat keinen Preis")
+    for name, place in shops["places"].items():
+        for entry in place.get("people", []) + place.get("mirrors", []):
+            if entry.get("shop") not in known:
+                report.error(f"Laeden.json: {name}", f"unbekannter Laden '{entry.get('shop')}'")
+    return len(items)
+
+
 def playtime(quests: dict) -> str:
     minutes = defaultdict(int)
     count = defaultdict(int)
@@ -607,6 +644,8 @@ def main() -> int:
     for path in missions:
         check_mission(report, path, quests)
 
+    items = check_items(report, quests)
+
     # Dialog, den keine Quest nutzt: nur Hinweis (kann auch von NPCs direkt kommen)
     used = {d for _, q in quests.values() for d in q.get("dialogues", []) or []}
     used |= {o.get("target") for _, q in quests.values() for s in q.get("stages", []) for o in s.get("objectives", []) if o.get("kind") == "dialogue"}
@@ -621,7 +660,7 @@ def main() -> int:
         for w in report.warnings:
             print(f"WARNUNG  {w}")
         print()
-    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
+    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
     print(playtime(quests))
 
     failed = bool(report.errors) or (args.strict and bool(report.warnings))

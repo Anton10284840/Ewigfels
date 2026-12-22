@@ -68,8 +68,9 @@ protected:
 	UPROPERTY(Replicated)
 	int32 NpcIndex = INDEX_NONE;
 
+	virtual const FEwigfelsMissionNpc* GetDef() const;
+
 private:
-	const FEwigfelsMissionNpc* GetDef() const;
 	void BuildBody(const FEwigfelsMissionNpc& Def);
 	const APawn* FindNearestPlayer(float& OutDistance) const;
 

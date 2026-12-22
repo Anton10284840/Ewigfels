@@ -59,6 +59,10 @@ Solange das Buch offen ist, schluckt ein eigener Eingabe-Kontext (Priorität 100
 Mausrad oder LT/RT zoomt, Klick oder A setzt eine eigene Markierung (türkis), Rechtsklick oder X löscht sie. Gold = Ziele des verfolgten Auftrags.
 **Kompass** oben: Norden = -Y, Osten = +X. Abschaltbar unter Einstellungen → Lesen und Sehen. Code: `UI/EwigfelsJournal.*`, `UI/SEwigfelsJournalWidget.*`, Bildtest: `Ewigfels.Test.Reisebuch quit`.
 
+## Tasche, Geld und Läden
+`I` öffnet die Tasche (dritte Seite im Reisebuch, Controller: View und dann RB). Kronen gibt es für Aufträge und besiegte Gegner. In Kesselbrunn `E` bei einem Händler: Hedda (Gebäck), Bruno (Obst), Frieda (Schneiderei), Ambros (Ringe), Konrad (Haare). Enter oder A kauft, verkauft und isst.
+Hin und zurück geht es am Wegweiser, aber nicht mitten in einer Mission und noch nicht im Koop. Waren und Orte: `Content/Data/World/Laeden.json`, Gegenstände: `Content/Data/Items/Gegenstaende.json`. Zum Testen: `Ewigfels.Tasche.Geld 100`, `Ewigfels.Tasche.Gib Apfel 3`, `Ewigfels.Test.Laden quit` (Karte L_Kesselbrunn).
+
 ## Schwierigkeit
 Einstellungen → Schwierigkeit: Geschichte, Normal, Schwer, Meister, dazu zwei Regler (Schaden der Gegner, Zeit zum Kontern). Werte: `Content/Data/World/Schwierigkeit.json`, Code: `FEwigfelsDifficulty`.
 Schaden, Tempo und Konter ändern sich sofort, das Leben gilt für neu erscheinende Gegner. Im Koop zählt die Stufe des Gastgebers. Zum Testen: `Ewigfels.Schwierigkeit 0–3`, danach `Ewigfels.Test.Gefecht quit`.

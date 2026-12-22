@@ -1,6 +1,11 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "UI/EwigfelsJournal.h"
+#include "Appearance/EwigfelsAppearanceComponent.h"
+#include "Combat/EwigfelsCombatComponent.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
+#include "Quest/EwigfelsQuestSubsystem.h"
+#include "World/EwigfelsPlaces.h"
 #include "Ewigfels.h"
 #include "SEwigfelsJournalWidget.h"
 #include "Character/EwigfelsCharacter.h"
@@ -117,7 +122,10 @@ bool UEwigfelsJournalSubsystem::Open(EPage Page)
 	{
 		return false;
 	}
-	DrawMap();
+	if (Shop.IsNone())
+	{
+		DrawMap();
+	}
 	Character->SetGameplayInputBlocked(true);
 	if (PC->GetHUD())
 	{
@@ -137,6 +145,21 @@ bool UEwigfelsJournalSubsystem::Open(EPage Page)
 	return true;
 }
 
+bool UEwigfelsJournalSubsystem::OpenShop(FName ShopId)
+{
+	if (IsOpen())
+	{
+		return false;
+	}
+	Shop = ShopId;
+	if (!Open(EPage::Buy))
+	{
+		Shop = NAME_None;
+		return false;
+	}
+	return true;
+}
+
 void UEwigfelsJournalSubsystem::Close()
 {
 	if (!Widget.IsValid())
@@ -149,6 +172,7 @@ void UEwigfelsJournalSubsystem::Close()
 		LP->ViewportClient->RemoveViewportWidgetForPlayer(LP, Widget.ToSharedRef());
 	}
 	Widget.Reset();
+	Shop = NAME_None;
 	if (APlayerController* PC = GetPC())
 	{
 		PC->SetPause(false);
@@ -266,6 +290,102 @@ void UEwigfelsJournalSubsystem::DrawMap()
 	FMemory::Memcpy(Mip.BulkData.Lock(LOCK_READ_WRITE), Pixels.GetData(), Pixels.Num() * sizeof(FColor));
 	Mip.BulkData.Unlock();
 	Map->UpdateResource();
+}
+
+// ---------------------------------------------------------------------------
+// Bildtest: im Dorf einkaufen, Tasche ansehen, zum Schneider, zurück ins Schloss reisen
+
+namespace
+{
+	FAutoConsoleCommandWithWorldAndArgs GShopTest(TEXT("Ewigfels.Test.Laden"), TEXT("Einkaufen in Kesselbrunn durchspielen und fotografieren (quit = danach beenden)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const APlayerController* First = World ? World->GetFirstPlayerController() : nullptr;
+			if (!First || !First->GetLocalPlayer())
+			{
+				return;
+			}
+			const bool bQuit = Args.Contains(TEXT("quit"));
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([LP = TWeakObjectPtr<ULocalPlayer>(First->GetLocalPlayer()), bQuit, Wait = 14.f, Step = 0, Stop = 0](float Dt) mutable
+			{
+				if (!LP.IsValid()) { return false; }
+				if ((Wait -= Dt) > 0.f) { return true; }
+				Wait = 1.5f;
+				APlayerController* PC = LP->GetPlayerController(nullptr);
+				AEwigfelsCharacter* Me = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+				UEwigfelsJournalSubsystem* J = LP->GetSubsystem<UEwigfelsJournalSubsystem>();
+				UEwigfelsCreatorSubsystem* C = LP->GetSubsystem<UEwigfelsCreatorSubsystem>();
+				UEwigfelsInventorySubsystem* Bag = LP->GetGameInstance()->GetSubsystem<UEwigfelsInventorySubsystem>();
+				if (!Me) { return true; }
+				auto Shot = [](const FString& Name) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Screenshots/Laden") / Name + TEXT(".png"), true, false); };
+				auto PressUi = [](const FKey& Key) { FSlateApplication::Get().ProcessKeyDownEvent(FKeyEvent(Key, FModifierKeysState(), 0, false, 0, 0)); };
+				auto Log = [Bag, J, Me](const TCHAR* What)
+				{
+					UE_LOG(LogEwigfels, Display, TEXT("[Laden-Test] %s: Kronen=%d Zimtschnecke=%d Leben=%.0f offen=%d Ziel=%s"), What, Bag->GetGold(), Bag->GetCount(TEXT("Zimtschnecke")), Me->GetCombat()->GetHealth(), J->IsOpen(), *GetNameSafe(Me->GetFocusedInteractable()));
+				};
+				auto GoTo = [PC, Me](const AActor* Who)
+				{
+					const FVector Front = Who->GetActorLocation() + Who->GetActorForwardVector() * 270.0;
+					// leicht versetzt, damit die Figur den Händler nicht verdeckt
+					const FVector Beside = Who->GetActorRightVector() * -75.0;
+					Me->TeleportTo(Beside + FVector(Front.X, Front.Y, Me->GetActorLocation().Z + 15.0), (-Who->GetActorForwardVector()).Rotation(), false, true);
+					PC->SetControlRotation((-Who->GetActorForwardVector()).Rotation() + FRotator(-4.0, 14.0, 0.0));
+				};
+				TArray<AEwigfelsShopkeeper*> People;
+				for (TActorIterator<AEwigfelsShopkeeper> It(PC->GetWorld()); It; ++It) { People.Add(*It); }
+				AEwigfelsSignpost* Sign = nullptr;
+				for (TActorIterator<AEwigfelsSignpost> It(PC->GetWorld()); It; ++It) { Sign = *It; }
+				auto Find = [&People](FName Shop) { AEwigfelsShopkeeper** Found = People.FindByPredicate([Shop](const AEwigfelsShopkeeper* P) { return P->GetShop() == Shop; }); return Found ? *Found : nullptr; };
+
+				switch (Step++)
+				{
+				case 0:
+					LP->GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>()->HoldAutoQuests();
+					if (C->IsOpen()) { C->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); }); C->Confirm(); }
+					Bag->AddGold(80);
+					Log(TEXT("Start"));
+					break;
+				case 1: // alle Händler der Reihe nach
+					if (People.IsValidIndex(Stop)) { GoTo(People[Stop]); Wait = 4.f; } else { Step = 3; }
+					break;
+				case 2: Log(TEXT("vor Händler")); Shot(FString::Printf(TEXT("1_Haendler_%d"), Stop)); ++Stop; Step = 1; break;
+				case 3: if (AEwigfelsShopkeeper* Hedda = Find(TEXT("backstube"))) { GoTo(Hedda); } break;
+				case 4: if (Me->GetFocusedInteractable()) { IEwigfelsInteractable::Execute_Interact(Me->GetFocusedInteractable(), Me); } Log(TEXT("Laden auf")); break;
+				case 5: Shot(TEXT("2_Kaufen")); break;
+				case 6: for (int32 i = 0; i < 8; ++i) { PressUi(EKeys::Enter); } Log(TEXT("achtmal kaufen, Geld reicht für sechs")); break;
+				case 7: Shot(TEXT("3_ZuTeuer")); break;
+				case 8: PressUi(EKeys::E); break;
+				case 9: PressUi(EKeys::Enter); Log(TEXT("eine verkauft")); break;
+				case 10: Shot(TEXT("4_Verkaufen")); break;
+				case 11: PressUi(EKeys::Escape); Bag->AddItem(TEXT("Schal_Hanne")); Bag->AddItem(TEXT("Kodex_Moosbock")); Bag->AddItem(TEXT("Ring_Glutherz")); { FEwigfelsDamageInfo Hurt; Hurt.Amount = 60.f; Me->GetCombat()->ApplyDamage(Hurt); } Log(TEXT("zu, verletzt")); break;
+				case 12: J->Open(UEwigfelsJournalSubsystem::EPage::Bag); break;
+				case 13: PressUi(EKeys::Enter); Log(TEXT("gegessen")); break;
+				case 14: Shot(TEXT("5_Tasche")); break;
+				case 15: PressUi(EKeys::Escape); Bag->AddGold(300); Shot(TEXT("6_Einnahme")); if (AEwigfelsShopkeeper* Tailor = Find(TEXT("schneiderei"))) { GoTo(Tailor); } break;
+				case 16: if (Me->GetFocusedInteractable()) { IEwigfelsInteractable::Execute_Interact(Me->GetFocusedInteractable(), Me); } Wait = 5.f; break;
+				case 17:
+					UE_LOG(LogEwigfels, Display, TEXT("[Laden-Test] Schneiderei offen=%d"), C->IsOpen());
+					Shot(FString::Printf(TEXT("7_Schneiderei_%d"), Stop++));
+					if (Stop % 4 != 0) { --Step; }
+					break;
+				case 18: if (C->IsOpen()) { C->Close(); } if (Sign) { GoTo(Sign); } Wait = 4.f; break;
+				case 19: Shot(TEXT("8_Wegweiser")); Log(TEXT("am Wegweiser")); break;
+				case 20: if (Sign) { IEwigfelsInteractable::Execute_Interact(Sign, Me); } Wait = 16.f; break;
+				case 21:
+					Log(TEXT("angekommen"));
+					UE_LOG(LogEwigfels, Display, TEXT("[Laden-Test] Karte=%s Editor=%d Name=%s"), *PC->GetWorld()->GetMapName(), C->IsOpen(), *Me->FindComponentByClass<UEwigfelsAppearanceComponent>()->GetAppearance().Name);
+					if (Sign) { GoTo(Sign); }
+					Wait = 4.f;
+					break;
+				case 22: Shot(TEXT("9_Angekommen")); break;
+				default:
+					UE_LOG(LogEwigfels, Display, TEXT("[Laden-Test] fertig"));
+					if (bQuit) { FPlatformMisc::RequestExit(false); }
+					return false;
+				}
+				return true;
+			}));
+		}));
 }
 
 // ---------------------------------------------------------------------------

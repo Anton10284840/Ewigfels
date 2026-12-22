@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "UI/EwigfelsTitleMenu.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "SEwigfelsTitleWidget.h"
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Camera/CameraActor.h"
@@ -299,6 +300,10 @@ void UEwigfelsTitleMenuSubsystem::Practice()
 	{
 		Save->StartNewGame(false);
 		Save->BlockAutosave(PracticeBlock); // Üben überschreibt keinen Spielstand
+	}
+	if (UEwigfelsInventorySubsystem* Bag = GetLocalPlayer()->GetGameInstance()->GetSubsystem<UEwigfelsInventorySubsystem>())
+	{
+		Bag->AddGold(80); // Taschengeld zum Ausprobieren der Läden
 	}
 	Close();
 	if (AEwigfelsCharacter* Character = GetPC() ? Cast<AEwigfelsCharacter>(GetPC()->GetPawn()) : nullptr)

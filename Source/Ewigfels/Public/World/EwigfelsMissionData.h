@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "UObject/SoftObjectPath.h"
 
+class FJsonObject;
+
 /**
  * Welt einer Mission als Daten: Content/Data/World/Missionen/<QuestId>.json (Format: docs/QUEST_FORMAT.md §7).
  * Die Quest-JSON sagt, WAS zu tun ist, diese Datei sagt, WO: Kulisse, Figuren, Dinge zum Anfassen, Zielzonen, Gegner.
@@ -60,6 +62,9 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	FString SkinColor;
 	/** Slot → (Teil, Farbe). */
 	TMap<FName, TPair<FName, FString>> Outfit;
+
+	/** Liest eine Figur (Missionen und Leute in Laeden.json, gleiches Format). */
+	static FEwigfelsMissionNpc Parse(const TSharedPtr<FJsonObject>& O, FString& OutError);
 };
 
 struct EWIGFELS_API FEwigfelsMissionProp

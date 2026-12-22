@@ -8,6 +8,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Ewigfels.h"
 #include "Components/CapsuleComponent.h"
@@ -199,6 +200,10 @@ void UEwigfelsBossComponent::Surrender()
 	if (UEwigfelsQuestSubsystem* Quests = GI ? GI->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
 	{
 		Quests->ReportEvent(TEXT("defeat"), Enemy->GetCreatureId().ToString());
+	}
+	if (UEwigfelsInventorySubsystem* Bag = GI ? GI->GetSubsystem<UEwigfelsInventorySubsystem>() : nullptr)
+	{
+		Bag->AddGold(UEwigfelsInventorySubsystem::CoinsFor(Def->Health, true));
 	}
 	if (!Def->Surrender.bStay)
 	{

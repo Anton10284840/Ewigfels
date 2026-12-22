@@ -6,6 +6,7 @@
 #include "Misc/AutomationTest.h"
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Appearance/EwigfelsAppearanceSubsystem.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "World/EwigfelsMirror.h"
 #include "WorldState/EwigfelsWorldStateSubsystem.h"
 #include "Engine/Engine.h"
@@ -359,8 +360,14 @@ bool FEwigfelsLookServerTest::RunTest(const FString& Parameters)
 	// Mit Spiegel → angenommen, Preis stimmt
 	AEwigfelsMirror* Mirror = World->SpawnActor<AEwigfelsMirror>(AEwigfelsMirror::StaticClass(), Actor->GetActorLocation() + FVector(150.f, 0.f, 0.f), FRotator::ZeroRotator);
 	Mirror->ShopId = TEXT("haarstube");
+	UEwigfelsInventorySubsystem* Bag = Game.GameInstance->GetSubsystem<UEwigfelsInventorySubsystem>();
+	const int32 Cost = Cat.Shops[TEXT("haarstube")].BasePrice + ShopHair->Price;
+	Request(Haircut, TEXT("haarstube"));
+	TestFalse(TEXT("ohne Geld abgelehnt"), bLastAccepted);
+	Bag->AddGold(Cost + 5);
 	Request(Haircut, TEXT("haarstube"));
 	TestTrue(TEXT("mit Spiegel angenommen"), bLastAccepted);
+	TestEqual(TEXT("bezahlt"), Bag->GetGold(), 5);
 	TestEqual(TEXT("Frisur gesetzt"), Look->GetAppearance().HairStyle, ShopHair->Id);
 	TestEqual(TEXT("Preis"), LastPrice, Cat.Shops[TEXT("haarstube")].BasePrice + ShopHair->Price);
 

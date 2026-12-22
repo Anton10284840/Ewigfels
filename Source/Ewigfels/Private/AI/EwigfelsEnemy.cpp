@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "AI/EwigfelsEnemy.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Settings/EwigfelsDifficulty.h"
 #include "AI/EwigfelsBossComponent.h"
 #include "AI/EwigfelsCreatureBodyComponent.h"
@@ -436,6 +437,12 @@ void AEwigfelsEnemy::HandleDied(AActor* Killer)
 		if (UEwigfelsQuestSubsystem* Quests = GetGameInstance() && !Master.IsValid() ? GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
 		{
 			Quests->ReportEvent(TEXT("defeat"), CreatureId.ToString());
+		}
+		const FEwigfelsCreatureDef* Def = GetCreatureDef();
+		UEwigfelsInventorySubsystem* Bag = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsInventorySubsystem>() : nullptr;
+		if (Bag && Def && !Master.IsValid() && Combat->GetTeam() == EEwigfelsTeam::Enemy && Def->Behavior != EEwigfelsCreatureBehavior::Dummy)
+		{
+			Bag->AddGold(UEwigfelsInventorySubsystem::CoinsFor(Def->Health, Def->Phases.Num() > 0));
 		}
 		Combat->SetGuard(false);
 		SetLifeSpan(Body->HasBody() ? 7.f : 4.f);

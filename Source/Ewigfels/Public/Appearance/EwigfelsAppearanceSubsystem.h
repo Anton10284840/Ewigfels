@@ -74,6 +74,9 @@ public:
 	/** Verfügbarer Betrag für die Anzeige im Spiegel (-1 = unbekannt/gratis). Inventar setzt das später. */
 	TFunction<int32(APawn* Payer)> MoneyQuery;
 
+	/** Beim Reisen: Aussehen der Figur für die nächste Karte (sonst öffnet sich dort der Editor). */
+	TOptional<FEwigfelsAppearance> TravelLook;
+
 	static FString AppearanceDataDir();
 	static const TCHAR* ProfileSlotName;
 

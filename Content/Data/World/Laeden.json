@@ -1,0 +1,288 @@
+{
+ "_info": "Läden mit Waren (shops, Gegenstände aus Items/Gegenstaende.json) und was in welcher Karte steht (places): people = Händler im Format der Missions-Figuren plus shop, mirrors = Spiegel für Läden aus Appearance/Shops.json, signs = Wegweiser. loc in cm, Höhe sucht das Spiel selbst. Gelesen von UEwigfelsPlacesSubsystem.",
+ "shops": [
+  {
+   "id": "backstube",
+   "name": {
+    "de": "Heddas Backstube",
+    "en": "Hedda's Bakery"
+   },
+   "greeting": {
+    "de": "Frisch aus dem Ofen. Vorsicht, heiß!",
+    "en": "Fresh from the oven. Careful, it's hot!"
+   },
+   "wares": [
+    "Zimtschnecke",
+    "Honigbrot",
+    "Kaesestange",
+    "Pfefferminztee"
+   ]
+  },
+  {
+   "id": "obststand",
+   "name": {
+    "de": "Obst und Kräuter",
+    "en": "Fruit and Herbs"
+   },
+   "greeting": {
+    "de": "Greif zu, heute früh gepflückt.",
+    "en": "Help yourself, picked this morning."
+   },
+   "wares": [
+    "Apfel",
+    "Birne",
+    "Holunderlimonade",
+    "kraeuter_bund"
+   ]
+  }
+ ],
+ "places": {
+  "L_Kesselbrunn": {
+   "people": [
+    {
+     "id": "Hedda",
+     "name": {
+      "de": "Hedda",
+      "en": "Hedda"
+     },
+     "shop": "backstube",
+     "loc": [
+      -685,
+      -1030,
+      0
+     ],
+     "yaw": 82,
+     "look": {
+      "body": "koerper_kraeftig",
+      "face": "kopf_02",
+      "hair": "haar_knoten",
+      "beard": "bart_keiner",
+      "hair_color": "A5683A",
+      "skin_color": "E0B391",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_strickpulli",
+        "color": "C98B4A"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_rock",
+        "color": "6B4A33"
+       },
+       {
+        "slot": "kopf",
+        "item": "kopf_nichts",
+        "color": "FFFFFF"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Obsthaendler",
+     "name": {
+      "de": "Bruno",
+      "en": "Bruno"
+     },
+     "shop": "obststand",
+     "loc": [
+      1120,
+      -875,
+      0
+     ],
+     "yaw": 118,
+     "look": {
+      "body": "koerper_mittel",
+      "face": "kopf_07",
+      "hair": "haar_kurz",
+      "beard": "bart_voll_kurz",
+      "hair_color": "5B4632",
+      "skin_color": "C08A64",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_weste",
+        "color": "4F7A3A"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_reisehose",
+        "color": "5A4A38"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Schneiderin",
+     "name": {
+      "de": "Frieda",
+      "en": "Frieda"
+     },
+     "shop": "schneiderei",
+     "loc": [
+      -30,
+      960,
+      0
+     ],
+     "yaw": -88,
+     "look": {
+      "body": "koerper_schmal",
+      "face": "kopf_04",
+      "hair": "haar_flechtkranz",
+      "beard": "bart_keiner",
+      "hair_color": "3A2A22",
+      "skin_color": "A8744F",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_samtjacke",
+        "color": "8E3B6E"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_rock",
+        "color": "3E3560"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Ambros",
+     "name": {
+      "de": "Ambros Kettler",
+      "en": "Ambros Kettler"
+     },
+     "shop": "ringschmied",
+     "loc": [
+      1245,
+      750,
+      0
+     ],
+     "yaw": -122,
+     "look": {
+      "body": "koerper_kraeftig",
+      "face": "kopf_12",
+      "hair": "haar_kahl",
+      "beard": "bart_voll_kurz",
+      "hair_color": "8A8580",
+      "skin_color": "D8A98A",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_weste",
+        "color": "3B4A66"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_reisehose",
+        "color": "3A3A40"
+       },
+       {
+        "slot": "handschuhe",
+        "item": "handschuhe_leder",
+        "color": "5A3A24"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Barbier",
+     "name": {
+      "de": "Konrad",
+      "en": "Konrad"
+     },
+     "shop": "haarstube",
+     "loc": [
+      -1220,
+      640,
+      0
+     ],
+     "yaw": 30,
+     "look": {
+      "body": "koerper_mittel",
+      "face": "kopf_10",
+      "hair": "haar_seitenscheitel",
+      "beard": "bart_schnurr",
+      "hair_color": "1E1A18",
+      "skin_color": "E3BFA3",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_uniform",
+        "color": "E8E2D6"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_samthose",
+        "color": "4A2E3A"
+       }
+      ]
+     }
+    }
+   ],
+   "mirrors": [
+    {
+     "shop": "schneiderei",
+     "loc": [
+      30,
+      1120,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "shop": "ringschmied",
+     "loc": [
+      1400,
+      540,
+      0
+     ],
+     "yaw": -122
+    },
+    {
+     "shop": "haarstube",
+     "loc": [
+      -1300,
+      820,
+      0
+     ],
+     "yaw": 30
+    }
+   ],
+   "signs": [
+    {
+     "to": "L_Benchmark_Hof",
+     "loc": [
+      -1580,
+      320,
+      0
+     ],
+     "yaw": 0,
+     "prompt": {
+      "de": "Zurück nach Nocturna",
+      "en": "Back to Nocturna"
+     },
+     "label": "Nocturna"
+    }
+   ]
+  },
+  "L_Benchmark_Hof": {
+   "signs": [
+    {
+     "to": "L_Kesselbrunn",
+     "loc": [
+      -1150,
+      -330,
+      0
+     ],
+     "yaw": 0,
+     "prompt": {
+      "de": "Nach Kesselbrunn gehen",
+      "en": "Walk to Kesselbrunn"
+     },
+     "label": "Kesselbrunn"
+    }
+   ]
+  }
+ }
+}
