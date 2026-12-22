@@ -46,7 +46,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 14. 👤 PR #26 übernehmen (= PR #15 ohne Konflikte)
 - [ ] 15. 👤 Testarena anspielen: Laufen, Zaubern, Kampf. Fühlt es sich gut an? Kurz sagen, was stört
 - [ ] 16. 🤖 Nachbessern nach deiner Rückmeldung
-- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 02.12.: 32 von 60 Kernweisen spielbar (Gruppe 3 in `Kampfweisen3.json`)
+- [ ] 17. 🟨 🤖 Weitere Weisen wirkbar machen, jede mit eigener Geste, Farbe, Wirkung und Zauberwort (Ziel: alle ~430). Stand 22.12.: 38 von 60 Kernweisen als Daten fertig (Gruppe 4 in `Kampfweisen4.json`, am PC noch `Ewigfels.FX.Neu` laufen lassen und testen). Die restlichen 22 brauchen neue Bausteine im Code
 
 ## C · Charakter-Editor 🟨
 
