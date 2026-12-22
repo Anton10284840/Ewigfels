@@ -96,6 +96,12 @@ public:
 	float GetHour() const;
 	FName GetWeather() const { return Weather; }
 
+	/** Was gerade zu sehen ist (für den Ton): steht das Licht still, gilt das Abendlicht der Karte. */
+	float GetShownHour() const;
+	float GetRain() const { return bHeld ? 0.f : Now.Rain; }
+	float GetWind() const { return Now.Wind; }
+	float GetWetness() const { return bHeld ? 0.f : Now.Wet; }
+
 	/** Nur Server. */
 	void SetHour(float NewHour);
 	void SetWeather(FName Id, bool bInstant = false);

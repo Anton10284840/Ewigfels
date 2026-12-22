@@ -70,6 +70,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|Quest")
 	void StartAvailableAutoQuests();
 
+	/** Übungshof und Werkzeug-Läufe: Die Geschichte darf nicht von selbst losgehen. StartAvailableAutoQuests hebt das auf. */
+	void HoldAutoQuests() { bHoldAutoQuests = true; }
+
 	// --- Abfragen (Questlog, HUD, Kompass) ---
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Quest")
@@ -143,5 +146,6 @@ private:
 	TObjectPtr<UEwigfelsWorldStateSubsystem> WorldState;
 
 	/** Verhindert Endlosschleifen: Effekte ändern Weltstatus → Event → Quest schaltet weiter → … */
+	bool bHoldAutoQuests = false;
 	int32 ReentryDepth = 0;
 };

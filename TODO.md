@@ -88,7 +88,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 
 Systeme:
 - [ ] 39. 🤖 Questlog, HUD, Karte, Kompass, Inventar, Läden
-- [x] 40. 🤖 Tag-Nacht-Zyklus und Wetter (`AEwigfelsSky`, Werte in `Content/Data/World/Himmel.json`; Regengeräusch und Donner fehlen noch)
+- [x] 40. 🤖 Tag-Nacht-Zyklus und Wetter (`AEwigfelsSky`, Werte in `Content/Data/World/Himmel.json`)
 - [x] 41. 🤖 Begleiter Lio mit eigener Kampf-KI und Sprüchen (im Übungshof, abschaltbar in den Einstellungen; in Missionen ab M102 mit `AEwigfelsCompanion::Join`)
 - [ ] 42. 🤖 Unterrichts-Minispiele, Glockenball, Probier-Modus für Weisen
 
@@ -103,7 +103,7 @@ Leben einhauchen:
 - [ ] 48. 👤 Stimmen: selbst aufnehmen oder Computerstimme (Piper/Thorsten) wählen
 - [ ] 49. 🤝 Zwischensequenzen M101, M106, M108
 - [ ] 50. 👤 Akkordeon-Leitmotiv einspielen (Handy-Aufnahme reicht)
-- [ ] 51. 🤖 Musik und Geräusche einbauen
+- [ ] 51. 🟨 🤖 Musik und Geräusche einbauen (Geräusche fertig 22.12.: `UEwigfelsSoundSubsystem`, `Content/Data/World/Klang.json`; Musik wartet auf 50)
 
 Testen:
 - [ ] 52. 👤 Akt 1 komplett durchspielen, alles aufschreiben, was stört
@@ -131,7 +131,7 @@ Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Reg
 - [ ] 61. 🤖 Leistung optimieren (flüssig auf deiner RTX 5070)
 - [ ] 62. 🤖 Balancing und Schwierigkeitsstufen
 - [ ] 63. 🤖 Englische Übersetzung (Texte fertig 22.12.; am PC noch po-fill, docs/LOCALIZATION.md §5)
-- [ ] 64. 🤖 Optionen: Grafik, Ton, Steuerung, Untertitel, Barrierefreiheit
+- [ ] 64. 🟨 🤖 Optionen: Grafik, Ton, Steuerung, Untertitel, Barrierefreiheit (22.12.: vier Seiten im Menü; fehlen Tastenbelegung und Farbenblind-Modus)
 - [ ] 65. 🤝 Koop für 2–4 Spieler einschalten und testen
 - [ ] 66. 👤 Komplett durchspielen (ca. 100 Std.)
 - [ ] 67. 🤖 Lizenzen in CREDITS.md final prüfen

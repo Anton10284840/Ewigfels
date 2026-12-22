@@ -411,6 +411,7 @@ void UEwigfelsQuestSubsystem::SetStatusFlag(FName QuestId, EEwigfelsQuestStatus 
 
 void UEwigfelsQuestSubsystem::StartAvailableAutoQuests()
 {
+	bHoldAutoQuests = false;
 	TArray<FName> ToStart;
 	for (const TPair<FName, FEwigfelsQuestDef>& Pair : Definitions)
 	{
@@ -442,7 +443,10 @@ void UEwigfelsQuestSubsystem::HandleWorldStateChanged(EEwigfelsStateDomain Domai
 			TryAdvance(QuestId); // auch Etappen, die auf eine passende 'next'-Bedingung warten
 		}
 	}
-	StartAvailableAutoQuests();
+	if (!bHoldAutoQuests)
+	{
+		StartAvailableAutoQuests();
+	}
 }
 
 // ---------------------------------------------------------------------------

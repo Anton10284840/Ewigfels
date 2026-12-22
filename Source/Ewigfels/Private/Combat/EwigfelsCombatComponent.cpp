@@ -12,6 +12,7 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/GameStateBase.h"
 #include "Net/UnrealNetwork.h"
+#include "World/EwigfelsSound.h"
 
 UEwigfelsCombatComponent::UEwigfelsCombatComponent()
 {
@@ -343,6 +344,10 @@ EEwigfelsDefense UEwigfelsCombatComponent::TestDefense(EEwigfelsSpellCategory Ca
 void UEwigfelsCombatComponent::Multicast_DefenseHit_Implementation(bool bBroken, bool bGuard, FVector_NetQuantizeNormal Direction)
 {
 	OnDefenseHit.Broadcast(bBroken, bGuard, Direction);
+	if (bBroken && GetOwner())
+	{
+		UEwigfelsSoundSubsystem::PlayAt(GetWorld(), TEXT("Bruch"), GetOwner()->GetActorLocation());
+	}
 }
 
 void UEwigfelsCombatComponent::ResetCombatState()
@@ -394,6 +399,7 @@ void UEwigfelsCombatComponent::SetInvulnerableFor(float Seconds)
 void UEwigfelsCombatComponent::Multicast_HitFeedback_Implementation(float Amount, FVector_NetQuantize Location, EEwigfelsHitResult Result, AActor* Instigator)
 {
 	OnHitFeedback.Broadcast(Amount, Location, Result, Instigator);
+	UEwigfelsSoundSubsystem::PlayHit(GetOwner(), Result, Location);
 	if (UEwigfelsCombatDirector* Director = GetWorld() ? GetWorld()->GetSubsystem<UEwigfelsCombatDirector>() : nullptr)
 	{
 		FEwigfelsHitEvent Event;

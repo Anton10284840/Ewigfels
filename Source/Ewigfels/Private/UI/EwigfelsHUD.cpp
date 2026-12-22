@@ -25,6 +25,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
+#include "Settings/EwigfelsSettings.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsHUD"
 
@@ -127,6 +128,7 @@ namespace
 void AEwigfelsHUD::BeginPlay()
 {
 	Super::BeginPlay();
+	UEwigfelsSettings::Get()->ApplyMotionBlur();
 	if (UEwigfelsCombatDirector* Director = GetWorld()->GetSubsystem<UEwigfelsCombatDirector>())
 	{
 		HitHandle = Director->OnHit.AddUObject(this, &AEwigfelsHUD::HandleHit);
@@ -978,13 +980,19 @@ void AEwigfelsHUD::DrawBark(const AEwigfelsCharacter* Player)
 	}
 	const FString Who = Speaker.ToString() + TEXT(":  ");
 	const FString What = Line.ToString();
-	const float WhoW = TextW(Who, Medium(), 1.05f);
-	const float W = WhoW + TextW(What, Medium(), 1.05f);
+	const UEwigfelsSettings* Set = UEwigfelsSettings::Get();
+	const float Size = 1.05f * Set->SubtitleScale;
+	const float WhoW = TextW(Who, Medium(), Size);
+	const float W = WhoW + TextW(What, Medium(), Size);
 	const float X = (Canvas->ClipX - W) * 0.5f;
 	const float Y = Canvas->ClipY * 0.86f;
-	RoundRect(X - S(18.f), Y - S(9.f), W + S(36.f), S(40.f), S(20.f), FLinearColor(0.03f, 0.01f, 0.06f, 0.6f * Alpha));
-	Text(Who, X, Y, WithAlpha(HudGold, Alpha), Medium(), 1.05f);
-	Text(What, X + WhoW, Y, FLinearColor(1.f, 1.f, 1.f, Alpha), Medium(), 1.05f);
+	const float H = S(18.f + 22.f * Set->SubtitleScale);
+	if (Set->bSubtitleBackground)
+	{
+		RoundRect(X - S(18.f), Y - S(9.f), W + S(36.f), H, H * 0.5f, FLinearColor(0.03f, 0.01f, 0.06f, 0.6f * Alpha));
+	}
+	Text(Who, X, Y, WithAlpha(HudGold, Alpha), Medium(), Size);
+	Text(What, X + WhoW, Y, FLinearColor(1.f, 1.f, 1.f, Alpha), Medium(), Size);
 }
 
 void AEwigfelsHUD::DrawInteractPrompt(AEwigfelsCharacter* Player)
@@ -1027,9 +1035,10 @@ void AEwigfelsHUD::DrawSubtitles(AEwigfelsCharacter* Player)
 	{
 		return;
 	}
-	const float Y = Canvas->ClipY - Band - S(90.f);
-	Text(Line.Speaker.ToString(), Canvas->ClipX * 0.5f, Y, HudGold, Medium(), 1.1f, true);
-	Text(Line.Text.ToString(), Canvas->ClipX * 0.5f, Y + S(30.f), FLinearColor::White, Medium(), 1.15f, true);
+	const float K = UEwigfelsSettings::Get()->SubtitleScale;
+	const float Y = Canvas->ClipY - Band - S(20.f + 70.f * K);
+	Text(Line.Speaker.ToString(), Canvas->ClipX * 0.5f, Y, HudGold, Medium(), 1.1f * K, true);
+	Text(Line.Text.ToString(), Canvas->ClipX * 0.5f, Y + S(30.f * K), FLinearColor::White, Medium(), 1.15f * K, true);
 	const bool bPad = Player->IsUsingGamepad();
 	const float GH = S(26.f);
 	const float X = Canvas->ClipX - S(190.f);

@@ -41,6 +41,7 @@
 #include "NiagaraComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
+#include "World/EwigfelsSound.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsCharacter"
 
@@ -290,7 +291,7 @@ void AEwigfelsCharacter::InputLook(const FInputActionValue& Value)
 	const FVector2D Axis = Value.Get<FVector2D>();
 	TGuardValue<bool> Guard(bOwnLook, true);
 	AddControllerYawInput(Axis.X * MouseSensitivity);
-	AddControllerPitchInput(-Axis.Y * MouseSensitivity);
+	AddControllerPitchInput(-Axis.Y * MouseSensitivity * (UEwigfelsSettings::Get()->bInvertLookY ? -1.f : 1.f));
 }
 
 void AEwigfelsCharacter::AddControllerYawInput(float Val)
@@ -405,6 +406,7 @@ void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction, bool bRoll)
 	}
 	USceneComponent* Body = (GetMesh() && GetMesh()->GetSkeletalMeshAsset()) ? static_cast<USceneComponent*>(GetMesh()) : PlaceholderBody.Get();
 	DodgeRoll->PlayRoll(Direction, bRoll ? DodgeDuration : SidestepDuration, Body, bRoll);
+	UEwigfelsSoundSubsystem::PlayAt(GetWorld(), TEXT("Ausweichen"), GetActorLocation());
 	// Bewusst ohne Lichtblitz: die Scheibe am Boden überstrahlte die Figur
 }
 
@@ -833,7 +835,7 @@ void AEwigfelsCharacter::UpdateLook(float DeltaSeconds)
 	{
 		TGuardValue<bool> Guard(bOwnLook, true);
 		const float Yaw = LookSmooth.X * GamepadLookRate * DeltaSeconds;
-		const float Pitch = -LookSmooth.Y * GamepadLookRate * 0.6f * DeltaSeconds;
+		const float Pitch = -LookSmooth.Y * GamepadLookRate * 0.6f * DeltaSeconds * (UEwigfelsSettings::Get()->bInvertLookY ? -1.f : 1.f);
 		AddControllerYawInput(Yaw);
 		AddControllerPitchInput(Pitch);
 	}
@@ -1121,23 +1123,25 @@ void AEwigfelsCharacter::HandleBeamFired(FName SpellId, FVector Start, FVector E
 
 void AEwigfelsCharacter::AddCameraShake(float AmplitudeDeg, float Seconds)
 {
-	if (CameraPunchStrength <= 0.f)
+	const float Strength = CameraPunchStrength * UEwigfelsSettings::Get()->CameraShake;
+	if (Strength <= 0.f)
 	{
 		return;
 	}
 	const float Remaining = ShakeAge >= 0.f && ShakeDuration > 0.f ? ShakeAmp * FMath::Square(1.f - ShakeAge / ShakeDuration) : 0.f;
-	ShakeAmp = FMath::Max(Remaining, AmplitudeDeg * CameraPunchStrength);
+	ShakeAmp = FMath::Max(Remaining, AmplitudeDeg * Strength);
 	ShakeDuration = FMath::Clamp(Seconds, 0.15f, 0.4f);
 	ShakeAge = 0.f;
 }
 
 void AEwigfelsCharacter::AddCameraPunch(float PitchDeg, float YawDeg)
 {
-	if (CameraPunchStrength <= 0.f)
+	const float Strength = CameraPunchStrength * UEwigfelsSettings::Get()->CameraShake;
+	if (Strength <= 0.f)
 	{
 		return;
 	}
-	PunchPeak = FRotator(PitchDeg * CameraPunchStrength, YawDeg * CameraPunchStrength, 0.f);
+	PunchPeak = FRotator(PitchDeg * Strength, YawDeg * Strength, 0.f);
 	PunchAge = 0.f;
 }
 

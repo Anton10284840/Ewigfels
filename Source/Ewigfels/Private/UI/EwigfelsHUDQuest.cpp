@@ -14,6 +14,7 @@
 #include "Engine/Font.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "Settings/EwigfelsSettings.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsHUDQuest"
 
@@ -40,19 +41,24 @@ bool AEwigfelsHUD::DrawStoryDialogue(AEwigfelsCharacter* Player, float Band)
 	const bool bPad = Player->IsUsingGamepad();
 	const float CX = Canvas->ClipX * 0.5f;
 	const float MaxW = FMath::Min(Canvas->ClipX * 0.62f, S(1100.f));
-	const float LineH = S(32.f);
+	const UEwigfelsSettings* Set = UEwigfelsSettings::Get();
+	const float K = Set->SubtitleScale;
+	const float LineH = S(32.f * K);
 	const float ChoiceH = S(42.f);
 
-	const TArray<FString> Lines = Wrap(View.Text.ToString(), Font, 1.15f, MaxW, 5);
+	const TArray<FString> Lines = Wrap(View.Text.ToString(), Font, 1.15f * K, MaxW, 5);
 	const int32 ChoiceCount = View.Choices.Num();
-	float Y = Canvas->ClipY - Band - S(28.f) - ChoiceCount * ChoiceH - (ChoiceCount > 0 ? S(14.f) : 0.f) - Lines.Num() * LineH - S(34.f);
-	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.35f), CX - MaxW * 0.5f - S(40.f), Y - S(14.f), MaxW + S(80.f), Canvas->ClipY - Band - Y + S(14.f));
+	float Y = Canvas->ClipY - Band - S(28.f) - ChoiceCount * ChoiceH - (ChoiceCount > 0 ? S(14.f) : 0.f) - Lines.Num() * LineH - S(34.f * K);
+	if (Set->bSubtitleBackground)
+	{
+		DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.55f), CX - MaxW * 0.5f - S(40.f), Y - S(14.f), MaxW + S(80.f), Canvas->ClipY - Band - Y + S(14.f));
+	}
 
-	Text(View.Speaker.ToString(), CX, Y, View.bPlayerSpeaks ? QuestAqua : QuestGold, Font, 1.1f, true);
-	Y += S(34.f);
+	Text(View.Speaker.ToString(), CX, Y, View.bPlayerSpeaks ? QuestAqua : QuestGold, Font, 1.1f * K, true);
+	Y += S(34.f * K);
 	for (const FString& Line : Lines)
 	{
-		Text(Line, CX, Y, FLinearColor::White, Font, 1.15f, true);
+		Text(Line, CX, Y, FLinearColor::White, Font, 1.15f * K, true);
 		Y += LineH;
 	}
 	Y += S(14.f);

@@ -21,6 +21,10 @@ public:
 	void Construct(const FArguments& InArgs);
 	void ShowSettings(bool bShow);
 
+	/** Unterseiten der Einstellungen. */
+	enum class EPage : uint8 { Overview, Controls, Sound, Graphics, Comfort };
+	void ShowPage(EPage NewPage);
+
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual FReply OnFocusReceived(const FGeometry& MyGeometry, const FFocusEvent& InFocusEvent) override;
 	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
@@ -31,10 +35,15 @@ private:
 	void Rebuild();
 	TSharedRef<SButton> AddEntry(const TAttribute<FText>& Label, const FText& Note, TFunction<void()> OnClick);
 	void AddSlider(const FText& Label, float& Value, float Min, float Max);
+	void AddToggle(const FText& Label, bool& Value);
+	void AddChoice(const FText& Label, TFunction<FText()> Current, TFunction<void()> Next);
+	void BuildSettings();
+	void PlayUi(FName Id) const;
 
 	TWeakObjectPtr<UEwigfelsTitleMenuSubsystem> Menu;
 	TSharedPtr<SVerticalBox> List;
 	TSharedPtr<SWidget> FirstFocus;
 	bool bSettings = false;
+	EPage Page = EPage::Overview;
 	bool bConfirmNew = false;
 };

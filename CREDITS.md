@@ -65,4 +65,4 @@ Lizenz-Details und Bewertung der Tools: [`docs/KI_LIZENZEN.md`](docs/KI_LIZENZEN
 
 | Name | Urheber | Quelle | Lizenz | Verwendung |
 |---|---|---|---|---|
-| _noch keine_ | | | | |
+| 97 Geräusche (`Content/Audio/SFX`) | selbst erzeugt | `Scripts/Audio/klang_bauen.py` (reine Rechenformeln, keine Aufnahmen) | eigenes Werk | Zauber, Kampf, Schritte, Wetter, Menü |

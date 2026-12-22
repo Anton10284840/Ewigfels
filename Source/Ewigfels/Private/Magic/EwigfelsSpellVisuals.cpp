@@ -19,6 +19,8 @@
 #include "TimerManager.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "Settings/EwigfelsSettings.h"
+#include "World/EwigfelsSound.h"
 
 namespace
 {
@@ -128,7 +130,7 @@ UMaterialInstanceDynamic* EwigfelsSpellVisuals::ApplyBeam(UPrimitiveComponent* C
 
 void EwigfelsSpellVisuals::FlashScreen(UWorld* World, float Alpha, float Seconds)
 {
-	if (!World || Alpha <= 0.f)
+	if (!World || Alpha <= 0.f || !UEwigfelsSettings::Get()->bScreenFlashes)
 	{
 		return;
 	}
@@ -338,6 +340,7 @@ void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Sp
 {
 	const FRotator Rot = Normal.IsNearlyZero() ? FRotator::ZeroRotator : Normal.Rotation();
 	SpawnScorch(World, Spell, Location, Normal);
+	UEwigfelsSoundSubsystem::PlaySpell(World, Spell, true, Location);
 	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, Rot, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
 	{
 		LimitLifetime(Comp, Spell.Visual.ImpactDuration);
@@ -372,6 +375,7 @@ void EwigfelsSpellVisuals::PlayGround(UWorld* World, const FEwigfelsSpellDef& Sp
 		}
 		return;
 	}
+	UEwigfelsSoundSubsystem::PlaySpell(World, Spell, true, Location, Spell.Delivery.Ticks > 1 ? 0.7f : 1.f);
 	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale,
 		Spell.Visual.GlowColor, Spell.Visual.SparkColor))
 	{
@@ -398,6 +402,8 @@ void EwigfelsSpellVisuals::PlayBeam(UWorld* World, const FEwigfelsSpellDef& Spel
 	const bool bStrong = ChainIndex + 1 >= Spell.Delivery.Chain && Spell.Delivery.Chain > 1;
 	const FVector Dir = (End - Start).GetSafeNormal();
 	const float Scale = Spell.Visual.Scale * (bStrong ? 1.6f : 1.f);
+	UEwigfelsSoundSubsystem::PlaySpell(World, Spell, false, Start, bStrong ? 1.f : 0.75f);
+	UEwigfelsSoundSubsystem::PlaySpell(World, Spell, true, End, bStrong ? 1.f : 0.7f);
 
 	StopCharge(Caster);
 	// Neuer Look (Ladephase vorhanden): Strahl und Mündungsblitz hängen an der Fingerspitze, Strahl-Anfang läuft mit der Hand mit
@@ -501,6 +507,7 @@ void EwigfelsSpellVisuals::PlayLandImpact(UWorld* World, const FEwigfelsSpellDef
 		return;
 	}
 	const float Radius = FMath::Max(Spell.LandRadius, 150.f) * (bBig ? 1.f : 0.6f);
+	UEwigfelsSoundSubsystem::PlayAt(World, TEXT("Grund_Ein"), Location, bBig ? 1.f : 0.7f);
 	// flacher Druckring am Boden in Glühfarbe, heller Kern, Funken/Splitter in der Funkenfarbe
 	SpawnFlash(World, TEXT("cylinder"), Location + FVector(0.f, 0.f, 4.f), FRotator::ZeroRotator, Spell.Visual.GlowColor,
 		FVector(0.3f, 0.3f, 0.02f), FVector(Radius / 50.f, Radius / 50.f, 0.03f), 0.38f, 30000.f, Radius * 2.5f);
@@ -561,6 +568,7 @@ void EwigfelsSpellVisuals::PlayCharge(const AActor* Caster, const FEwigfelsSpell
 	{
 		return;
 	}
+	UEwigfelsSoundSubsystem::PlayAt(World, TEXT("Laden"), Caster->GetActorLocation(), 1.f, FMath::Clamp(0.9f / FMath::Max(Seconds, 0.1f), 0.8f, 1.6f));
 	StopCharge(Caster); // Kombo: altes Glühen klingt aus, neues startet
 	const EEwigfelsCastHand Hands[2] = { Hand == EEwigfelsCastHand::Left ? EEwigfelsCastHand::Left : EEwigfelsCastHand::Right, EEwigfelsCastHand::Left };
 	const int32 Count = Hand == EEwigfelsCastHand::Both ? 2 : 1;
@@ -696,6 +704,10 @@ void EwigfelsSpellVisuals::SpawnScorch(UWorld* World, const FEwigfelsSpellDef& S
 void EwigfelsSpellVisuals::PlayRelease(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Origin, const FVector& Direction, const AActor* Caster)
 {
 	StopCharge(Caster);
+	if (Spell.Delivery.Type != EEwigfelsSpellDelivery::Beam) // PlayBeam hat seinen eigenen Klang
+	{
+		UEwigfelsSoundSubsystem::PlaySpell(World, Spell, false, Origin);
+	}
 	const FVector Flat = FVector(Direction.X, Direction.Y, 0.f).GetSafeNormal();
 	switch (Spell.Delivery.Type)
 	{

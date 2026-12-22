@@ -14,6 +14,7 @@
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
+#include "World/EwigfelsSound.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsTitle"
 
@@ -115,6 +116,16 @@ void SEwigfelsTitleWidget::ShowSettings(bool bShow)
 		UEwigfelsSettings::Get()->SaveConfig();
 	}
 	bSettings = bShow;
+	ShowPage(EPage::Overview);
+}
+
+void SEwigfelsTitleWidget::ShowPage(EPage NewPage)
+{
+	if (bSettings)
+	{
+		UEwigfelsSettings::Get()->SaveConfig();
+	}
+	Page = NewPage;
 	bConfirmNew = false;
 	Rebuild();
 	if (FirstFocus.IsValid())
@@ -135,26 +146,7 @@ void SEwigfelsTitleWidget::Rebuild()
 	const TWeakObjectPtr<UEwigfelsTitleMenuSubsystem> W = Menu;
 	if (bSettings)
 	{
-		UEwigfelsSettings* S = UEwigfelsSettings::Get();
-		AddSlider(LOCTEXT("AimPad", "Zielhilfe mit Controller"), S->AimAssistGamepad, 0.f, 1.f);
-		AddSlider(LOCTEXT("AimMouse", "Zielhilfe mit Maus"), S->AimAssistMouse, 0.f, 1.f);
-		AddSlider(LOCTEXT("LookPad", "Umsehen mit Controller"), S->LookSpeedGamepad, 0.5f, 2.f);
-		AddSlider(LOCTEXT("LookMouse", "Umsehen mit Maus"), S->LookSpeedMouse, 0.5f, 2.f);
-		AddSlider(LOCTEXT("Accel", "Kamera-Beschleunigung"), S->CameraAcceleration, 0.f, 1.5f);
-		AddSlider(LOCTEXT("Follow", "Folgekamera"), S->FollowCameraSpeed, 0.f, 1.5f);
-		AddEntry(TAttribute<FText>::CreateLambda([S]()
-		{
-			return S->bCompanion ? LOCTEXT("CompanionOn", "Lio kämpft im Übungshof mit: ja") : LOCTEXT("CompanionOff", "Lio kämpft im Übungshof mit: nein");
-		}), FText::GetEmpty(), [S]() { S->bCompanion = !S->bCompanion; });
-		AddEntry(TAttribute<FText>::CreateLambda([S]()
-		{
-			return S->bDayCycle ? LOCTEXT("DayCycleOn", "Tag, Nacht und Wetter im Übungshof: ja") : LOCTEXT("DayCycleOff", "Tag, Nacht und Wetter im Übungshof: nein");
-		}), FText::GetEmpty(), [S]() { S->bDayCycle = !S->bDayCycle; });
-		AddEntry(TAttribute<FText>::CreateLambda([]()
-		{
-			return EwigfelsLanguage::Get() == TEXT("en") ? FText::AsCultureInvariant(TEXT("Language: English")) : FText::AsCultureInvariant(TEXT("Sprache: Deutsch"));
-		}), FText::GetEmpty(), []() { EwigfelsLanguage::Set(EwigfelsLanguage::Get() == TEXT("en") ? TEXT("de") : TEXT("en")); });
-		AddEntry(LOCTEXT("Back", "Zurück"), FText::GetEmpty(), [this]() { ShowSettings(false); });
+		BuildSettings();
 		return;
 	}
 	if (M->IsPauseMenu())
@@ -192,6 +184,94 @@ void SEwigfelsTitleWidget::Rebuild()
 	AddEntry(LOCTEXT("Quit", "Beenden"), FText::GetEmpty(), [W]() { if (W.IsValid()) { W->QuitGame(); } });
 }
 
+void SEwigfelsTitleWidget::AddToggle(const FText& Label, bool& Value)
+{
+	bool* Ptr = &Value; // gehört dem Einstellungs-CDO
+	AddChoice(Label, [Ptr]() { return *Ptr ? LOCTEXT("Yes", "ja") : LOCTEXT("No", "nein"); }, [Ptr]() { *Ptr = !*Ptr; });
+}
+
+void SEwigfelsTitleWidget::AddChoice(const FText& Label, TFunction<FText()> Current, TFunction<void()> Next)
+{
+	AddEntry(TAttribute<FText>::CreateLambda([Label, Current]()
+	{
+		return FText::Format(LOCTEXT("Choice", "{0}: {1}"), Label, Current());
+	}), FText::GetEmpty(), Next);
+}
+
+void SEwigfelsTitleWidget::BuildSettings()
+{
+	UEwigfelsSettings* S = UEwigfelsSettings::Get();
+	switch (Page)
+	{
+	case EPage::Controls:
+		AddSlider(LOCTEXT("AimPad", "Zielhilfe mit Controller"), S->AimAssistGamepad, 0.f, 1.f);
+		AddSlider(LOCTEXT("AimMouse", "Zielhilfe mit Maus"), S->AimAssistMouse, 0.f, 1.f);
+		AddSlider(LOCTEXT("LookPad", "Umsehen mit Controller"), S->LookSpeedGamepad, 0.5f, 2.f);
+		AddSlider(LOCTEXT("LookMouse", "Umsehen mit Maus"), S->LookSpeedMouse, 0.5f, 2.f);
+		AddSlider(LOCTEXT("Accel", "Kamera-Beschleunigung"), S->CameraAcceleration, 0.f, 1.5f);
+		AddSlider(LOCTEXT("Follow", "Folgekamera"), S->FollowCameraSpeed, 0.f, 1.5f);
+		AddToggle(LOCTEXT("InvertY", "Hoch und runter vertauschen"), S->bInvertLookY);
+		break;
+	case EPage::Sound:
+		AddSlider(LOCTEXT("VolMaster", "Gesamtlautstärke"), S->VolumeMaster, 0.f, 1.f);
+		AddSlider(LOCTEXT("VolEffects", "Zauber, Kampf und Schritte"), S->VolumeEffects, 0.f, 1.f);
+		AddSlider(LOCTEXT("VolAmbience", "Wetter und Natur"), S->VolumeAmbience, 0.f, 1.f);
+		AddSlider(LOCTEXT("VolInterface", "Menü und Aufträge"), S->VolumeInterface, 0.f, 1.f);
+		break;
+	case EPage::Graphics:
+		AddChoice(LOCTEXT("Quality", "Grafik"), []()
+		{
+			switch (UEwigfelsSettings::GetQuality())
+			{
+			case 1: return LOCTEXT("QualityMedium", "mittel");
+			case 2: return LOCTEXT("QualityHigh", "hoch");
+			case 3: return LOCTEXT("QualityEpic", "sehr hoch");
+			default: return LOCTEXT("QualityLow", "niedrig");
+			}
+		}, []() { const int32 Q = UEwigfelsSettings::GetQuality(); UEwigfelsSettings::SetQuality((Q + 1) % 4); });
+		AddChoice(LOCTEXT("FrameLimit", "Bilder pro Sekunde"), []()
+		{
+			const int32 Limit = UEwigfelsSettings::GetFrameLimit();
+			return Limit > 0 ? FText::Format(LOCTEXT("FrameLimitN", "höchstens {0}"), Limit) : LOCTEXT("FrameLimitOff", "ohne Grenze");
+		}, []()
+		{
+			const int32 Limit = UEwigfelsSettings::GetFrameLimit();
+			UEwigfelsSettings::SetFrameLimit(Limit <= 0 ? 60 : Limit < 120 ? 120 : Limit < 144 ? 144 : 0);
+		});
+		AddChoice(LOCTEXT("VSync", "Bild mit dem Monitor abgleichen"), []() { return UEwigfelsSettings::IsVSync() ? LOCTEXT("Yes", "ja") : LOCTEXT("No", "nein"); },
+			[]() { UEwigfelsSettings::SetVSync(!UEwigfelsSettings::IsVSync()); });
+		AddChoice(LOCTEXT("MotionBlur", "Bewegungsunschärfe"), [S]() { return S->bMotionBlur ? LOCTEXT("Yes", "ja") : LOCTEXT("No", "nein"); },
+			[S]() { S->bMotionBlur = !S->bMotionBlur; S->ApplyMotionBlur(); });
+		break;
+	case EPage::Comfort:
+		AddSlider(LOCTEXT("SubtitleSize", "Größe der Untertitel"), S->SubtitleScale, 0.8f, 2.f);
+		AddToggle(LOCTEXT("SubtitleBox", "Untertitel mit dunklem Hintergrund"), S->bSubtitleBackground);
+		AddSlider(LOCTEXT("Shake", "Kamera-Wackeln"), S->CameraShake, 0.f, 1.f);
+		AddToggle(LOCTEXT("Flashes", "Helle Blitze"), S->bScreenFlashes);
+		break;
+	default:
+		AddEntry(LOCTEXT("PageControls", "Steuerung"), FText::GetEmpty(), [this]() { ShowPage(EPage::Controls); });
+		AddEntry(LOCTEXT("PageSound", "Ton"), FText::GetEmpty(), [this]() { ShowPage(EPage::Sound); });
+		AddEntry(LOCTEXT("PageGraphics", "Grafik"), FText::GetEmpty(), [this]() { ShowPage(EPage::Graphics); });
+		AddEntry(LOCTEXT("PageComfort", "Lesen und Sehen"), FText::GetEmpty(), [this]() { ShowPage(EPage::Comfort); });
+		AddToggle(LOCTEXT("Companion", "Lio kämpft im Übungshof mit"), S->bCompanion);
+		AddToggle(LOCTEXT("DayCycle", "Tag, Nacht und Wetter im Übungshof"), S->bDayCycle);
+		AddEntry(TAttribute<FText>::CreateLambda([]()
+		{
+			return EwigfelsLanguage::Get() == TEXT("en") ? FText::AsCultureInvariant(TEXT("Language: English")) : FText::AsCultureInvariant(TEXT("Sprache: Deutsch"));
+		}), FText::GetEmpty(), []() { EwigfelsLanguage::Set(EwigfelsLanguage::Get() == TEXT("en") ? TEXT("de") : TEXT("en")); });
+		AddEntry(LOCTEXT("Back", "Zurück"), FText::GetEmpty(), [this]() { ShowSettings(false); });
+		return;
+	}
+	AddEntry(LOCTEXT("Back", "Zurück"), FText::GetEmpty(), [this]() { ShowPage(EPage::Overview); });
+}
+
+void SEwigfelsTitleWidget::PlayUi(FName Id) const
+{
+	const ULocalPlayer* Player = Menu.IsValid() ? Menu->GetLocalPlayer() : nullptr;
+	UEwigfelsSoundSubsystem::Play(Player ? Player->GetWorld() : nullptr, Id);
+}
+
 TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Label, const FText& Note, TFunction<void()> OnClick)
 {
 	TSharedRef<TWeakPtr<SButton>> Self = MakeShared<TWeakPtr<SButton>>();
@@ -207,7 +287,8 @@ TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Labe
 		.ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder"))
 		.ContentPadding(FMargin(6.f, 7.f))
 		.HAlign(HAlign_Left)
-		.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); })
+		.OnHovered_Lambda([this]() { PlayUi(TEXT("UiWechsel")); })
+		.OnClicked_Lambda([this, OnClick]() { PlayUi(TEXT("UiOk")); OnClick(); return FReply::Handled(); })
 		[
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
@@ -294,7 +375,11 @@ FReply SEwigfelsTitleWidget::OnKeyDown(const FGeometry& MyGeometry, const FKeyEv
 	const FKey Key = InKeyEvent.GetKey();
 	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right)
 	{
-		if (bSettings)
+		if (bSettings && Page != EPage::Overview)
+		{
+			ShowPage(EPage::Overview);
+		}
+		else if (bSettings)
 		{
 			ShowSettings(false);
 		}
