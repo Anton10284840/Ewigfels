@@ -1,5 +1,46 @@
 {
-  "_doc": "Gegnertypen für Phase 3 (GDD §5.1). Format: docs/SPELL_FORMAT.md §4. id = Ziel für Quest-Ziele {kind: defeat, target: <id>}.",
+  "_doc": "Gegnertypen für Phase 3 (GDD §5.1). Format: docs/SPELL_FORMAT.md §4. id = Ziel für Quest-Ziele {kind: defeat, target: <id>}. anim_sets: Clips je Skelett (path + Name), release = Moment des Schlags im Clip. guard = Turmschild (nur Kraft oder Treffer von hinten). ward = Farbschild (kontrolle, kraft, schaden).",
+  "anim_sets": {
+    "gideon": {
+      "path": "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations",
+      "physics": "/Game/Characters/Gegner/PA_Gideon.PA_Gideon",
+      "clip_speed": 480,
+      "idle": "Idle",
+      "fwd": "Jog_Fwd",
+      "bwd": "Jog_Bwd",
+      "left": "Jog_Left",
+      "right": "Jog_Right",
+      "air": "Jump_In_Place_Fall_Loop",
+      "stun": "Stun_Loop",
+      "get_up": "Stun_End",
+      "hit": [
+        "HitReact_Front",
+        "HitReact_Back",
+        "HitReact_Left",
+        "HitReact_Right"
+      ],
+      "cast": [
+        {
+          "clip": "Primary_Attack_A_Medium",
+          "release": 0.25
+        },
+        {
+          "clip": "Primary_Attack_B_Medium",
+          "release": 0.16
+        },
+        {
+          "clip": "Primary_Attack_C_Medium",
+          "release": 0.37
+        }
+      ],
+      "cast_two": [
+        {
+          "clip": "RMB_Cast",
+          "release": 0.6
+        }
+      ]
+    }
+  },
   "creatures": [
     {
       "id": "Novize",
@@ -29,7 +70,9 @@
         "accent": "#E8E8F0",
         "eyes": "#FFFFFF",
         "height": 1.0,
-        "hood": true
+        "hood": true,
+        "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
+        "anim_set": "gideon"
       }
     },
     {
@@ -61,7 +104,44 @@
         "accent": "#8A4DFF",
         "eyes": "#C9A2FF",
         "height": 1.12,
-        "hood": true
+        "hood": true,
+        "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Mephisto/Meshes/Gideon_Mephisto.Gideon_Mephisto",
+        "anim_set": "gideon"
+      }
+    },
+    {
+      "id": "Schildtraeger",
+      "name": {
+        "de": "Schildträger der Stillen Hand",
+        "en": "Shieldbearer of the Silent Hand"
+      },
+      "faction": "StilleHand",
+      "behavior": "melee",
+      "health": 130,
+      "walk_speed": 210,
+      "run_speed": 380,
+      "aggro_radius": 2600,
+      "attack_range": 230,
+      "preferred_range": 0,
+      "guard": true,
+      "guard_restore": 7,
+      "spells": [
+        "schild_stoss",
+        "schild_ramme"
+      ],
+      "element_mult": {
+        "Grund": 0.75
+      },
+      "stagger_threshold": 30,
+      "look": {
+        "body": "#4A2A24",
+        "accent": "#E0B45A",
+        "eyes": "#FFD9A0",
+        "height": 1.08,
+        "hood": true,
+        "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Tough/Meshes/Gideon_Tough.Gideon_Tough",
+        "anim_set": "gideon",
+        "shield_mesh": "/Game/Environment/Academy/SM_Kampf_Schild.SM_Kampf_Schild"
       }
     },
     {
@@ -84,7 +164,8 @@
         "accent": "#FFD27A",
         "eyes": "#FFE7B0",
         "height": 1.0,
-        "hood": false
+        "hood": false,
+        "static_mesh": "/Game/Environment/Academy/SM_Kampf_Puppe.SM_Kampf_Puppe"
       }
     }
   ]

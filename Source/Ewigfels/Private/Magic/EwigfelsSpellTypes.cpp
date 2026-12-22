@@ -196,7 +196,7 @@ namespace
 			TEXT("id"), TEXT("name"), TEXT("description"), TEXT("kind"), TEXT("catalog_id"), TEXT("school"), TEXT("chord"), TEXT("unlock"), TEXT("cost"), TEXT("cooldown"),
 			TEXT("cast_time"), TEXT("recovery"), TEXT("hands"), TEXT("delivery"), TEXT("effects"), TEXT("on_parry"),
 			TEXT("counter_spell"), TEXT("vfx"), TEXT("anim"), TEXT("sfx"), TEXT("incantation"), TEXT("recast"), TEXT("on_land"),
-			TEXT("land_radius"), TEXT("unblockable")
+			TEXT("land_radius"), TEXT("unblockable"), TEXT("category")
 		};
 		return Known;
 	}
@@ -235,6 +235,11 @@ namespace
 		Out.bTwoHanded = S->TryGetStringField(TEXT("hands"), Hands) && Hands == TEXT("two");
 		Out.CounterSpell = ReadSpellName(S, TEXT("counter_spell"));
 		Out.bUnblockable = ReadBool(S, TEXT("unblockable"), false);
+		FString Category;
+		if (S->TryGetStringField(TEXT("category"), Category) && !EwigfelsSpells::ParseCategory(Category, Out.Category))
+		{
+			Ctx.Error(Where, FString::Printf(TEXT("unbekannte category '%s'"), *Category));
+		}
 
 		const TSharedPtr<FJsonObject> D = ReadObject(S, TEXT("delivery"));
 		if (!D)
@@ -396,6 +401,39 @@ namespace
 		}
 		return true;
 	}
+}
+
+FLinearColor EwigfelsSpells::CategoryColor(EEwigfelsSpellCategory Category)
+{
+	switch (Category)
+	{
+	case EEwigfelsSpellCategory::Control: return FLinearColor(1.f, 0.66f, 0.06f);
+	case EEwigfelsSpellCategory::Force:   return FLinearColor(0.48f, 0.13f, 1.f);
+	case EEwigfelsSpellCategory::Damage:  return FLinearColor(1.f, 0.06f, 0.04f);
+	default:                              return FLinearColor(0.75f, 0.75f, 0.8f);
+	}
+}
+
+FText EwigfelsSpells::CategoryName(EEwigfelsSpellCategory Category)
+{
+	switch (Category)
+	{
+	case EEwigfelsSpellCategory::Control: return NSLOCTEXT("EwigfelsSpells", "CatControl", "Kontrolle");
+	case EEwigfelsSpellCategory::Force:   return NSLOCTEXT("EwigfelsSpells", "CatForce", "Kraft");
+	case EEwigfelsSpellCategory::Damage:  return NSLOCTEXT("EwigfelsSpells", "CatDamage", "Schaden");
+	default:                              return FText::GetEmpty();
+	}
+}
+
+bool EwigfelsSpells::ParseCategory(const FString& Word, EEwigfelsSpellCategory& Out)
+{
+	Out = EEwigfelsSpellCategory::None;
+	if (Word == TEXT("kontrolle"))    { Out = EEwigfelsSpellCategory::Control; }
+	else if (Word == TEXT("kraft"))   { Out = EEwigfelsSpellCategory::Force; }
+	else if (Word == TEXT("schaden")) { Out = EEwigfelsSpellCategory::Damage; }
+	else if (Word == TEXT("alle"))    { Out = EEwigfelsSpellCategory::Any; }
+	else { return Word.IsEmpty(); }
+	return true;
 }
 
 bool EwigfelsSpells::ParseHexColor(const FString& Hex, FLinearColor& Out)

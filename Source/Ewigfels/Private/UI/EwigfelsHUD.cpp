@@ -166,6 +166,16 @@ void AEwigfelsHUD::HandleHit(const FEwigfelsHitEvent& Event)
 		N.Color = FLinearColor(0.6f, 0.85f, 1.f);
 		N.Scale = 0.9f;
 		break;
+	case EEwigfelsHitResult::Warded:
+	{
+		// Falsche Weisen-Art: sagen, welche hilft
+		const UEwigfelsCombatComponent* Shielded = UEwigfelsCombatComponent::Find(Event.Victim.Get());
+		const EEwigfelsSpellCategory Needed = Shielded && Shielded->GetWard() != EEwigfelsSpellCategory::None ? Shielded->GetWard() : EEwigfelsSpellCategory::Force;
+		N.Text = FText::Format(LOCTEXT("Warded", "Braucht {0}!"), EwigfelsSpells::CategoryName(Needed)).ToString();
+		N.Color = FLinearColor::LerpUsingHSV(EwigfelsSpells::CategoryColor(Needed), FLinearColor::White, 0.25f);
+		N.Scale = 1.05f;
+		break;
+	}
 	case EEwigfelsHitResult::Ignored:
 		if (!bOnMe)
 		{
@@ -496,7 +506,10 @@ void AEwigfelsHUD::SpellOrb(AEwigfelsCharacter* Player, const FEwigfelsSpellDef*
 	}
 	// Kugel: heller Kern, satter Rand, kleiner Glanzpunkt oben links
 	Ring(C, 0.f, R, 0.f, 1.f, WithAlpha(FLinearColor::LerpUsingHSV(Core, FLinearColor::White, 0.35f), 0.98f), WithAlpha(Scaled(GlowC, 0.45f), 0.98f));
-	Ring(C, R, R + S(2.5f), 0.f, 1.f, WithAlpha(HudGold, 0.9f), WithAlpha(HudGold, 0.6f));
+	// Rand in der Farbe der Weisen-Art (gelb, violett, rot), sonst Gold
+	const bool bCategory = Spell->Category != EEwigfelsSpellCategory::None && Spell->Category != EEwigfelsSpellCategory::Any;
+	const FLinearColor Rim = bCategory ? EwigfelsSpells::CategoryColor(Spell->Category) : HudGold;
+	Ring(C, R, R + S(bCategory ? 4.f : 2.5f), 0.f, 1.f, WithAlpha(Rim, 0.95f), WithAlpha(Rim, 0.7f));
 	Disc(C + FVector2D(-R * 0.32f, -R * 0.36f), R * 0.22f, FLinearColor(1.f, 1.f, 1.f, 0.28f));
 	// Akkord: drei Noten-Perlen unten auf dem Rand
 	for (int32 n = 0; n < Spell->Chord.Num() && n < 3; ++n)
@@ -675,6 +688,16 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 		{
 			RoundRect(X, Screen.Y, FMath::Max(H, W * Frac), H, H * 0.5f, FLinearColor(0.85f, 0.2f, 0.45f));
 			DrawRect(FLinearColor(1.f, 1.f, 1.f, 0.2f), X + H * 0.5f, Screen.Y + S(1.f), FMath::Max(0.f, W * Frac - H), H * 0.3f);
+		}
+		// Farbschild: Balken-Rahmen und Schildperle in der Farbe, die ihn bricht
+		if (Combat->GetWard() != EEwigfelsSpellCategory::None || Combat->IsGuardUp())
+		{
+			const EEwigfelsSpellCategory Needed = Combat->GetWard() != EEwigfelsSpellCategory::None ? Combat->GetWard() : EEwigfelsSpellCategory::Force;
+			const FLinearColor Col = EwigfelsSpells::CategoryColor(Needed);
+			const FVector2D P(X - S(11.f), Screen.Y + H * 0.5f);
+			Glow(P, S(6.f), S(9.f), Col, 0.8f);
+			Disc(P, S(7.f), Col);
+			Disc(P, S(3.f), FLinearColor(1.f, 1.f, 1.f, 0.9f));
 		}
 		if (bIsLocked)
 		{

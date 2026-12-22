@@ -27,7 +27,33 @@ enum class EEwigfelsHitResult : uint8
 	/** Unverwundbar (Ausweichen, tot, gleiches Team). */
 	Ignored,
 	/** Treffer war tödlich. */
-	Killed
+	Killed,
+	/** Am Farbschild oder Turmschild abgeprallt (falsche Weisen-Art). */
+	Warded
+};
+
+/** Art einer Weise. Farbschilde brechen nur durch die passende Art. */
+UENUM(BlueprintType)
+enum class EEwigfelsSpellCategory : uint8
+{
+	/** Grundangriff und Hilfsweisen: bricht nichts. */
+	None,
+	/** Kontrolle (gelb): festhalten, anheben, verlangsamen. */
+	Control,
+	/** Kraft (violett): heranziehen, wegstoßen, schmettern. */
+	Force,
+	/** Schaden (rot). */
+	Damage,
+	/** Bricht jeden Schild (Konter, Finisher). */
+	Any
+};
+
+/** Was die Abwehr eines Gegners mit einem Treffer macht. */
+enum class EEwigfelsDefense : uint8
+{
+	Open,
+	Absorbed,
+	Broken
 };
 
 /** Ein Schadensereignis. Wird nur auf dem Server erzeugt und verarbeitet. */

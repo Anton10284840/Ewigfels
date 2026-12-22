@@ -1,0 +1,97 @@
+{
+ "_doc": "Gegenstände, die Kraftweisen heranziehen und auf Gegner werfen. half_height in cm = Mitte bis Boden. arena: Plätze in Testarena und Akademie-Hof, relativ zur Arena-Mitte, am Boden.",
+ "objects": [
+  {
+   "id": "Fass",
+   "mesh": "/Game/Environment/Academy/SM_Kampf_Fass.SM_Kampf_Fass",
+   "splinter_material": "/Game/Environment/Materials/MI_Akad_DingHolz.MI_Akad_DingHolz",
+   "shape": "cylinder",
+   "damage": 32,
+   "radius": 190,
+   "half_height": 45
+  },
+  {
+   "id": "Kiste",
+   "mesh": "/Game/Environment/Academy/SM_Kampf_Kiste.SM_Kampf_Kiste",
+   "splinter_material": "/Game/Environment/Materials/MI_Akad_DingHolz.MI_Akad_DingHolz",
+   "shape": "cube",
+   "damage": 38,
+   "radius": 170,
+   "half_height": 36
+  }
+ ],
+ "arena": [
+  {
+   "id": "Fass",
+   "loc": [
+    -1000,
+    -900,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Fass",
+   "loc": [
+    -930,
+    -980,
+    0
+   ],
+   "yaw": 70
+  },
+  {
+   "id": "Kiste",
+   "loc": [
+    -880,
+    -880,
+    0
+   ],
+   "yaw": 18
+  },
+  {
+   "id": "Kiste",
+   "loc": [
+    -900,
+    930,
+    0
+   ],
+   "yaw": -12
+  },
+  {
+   "id": "Fass",
+   "loc": [
+    -985,
+    870,
+    0
+   ],
+   "yaw": 140
+  },
+  {
+   "id": "Kiste",
+   "loc": [
+    900,
+    1150,
+    0
+   ],
+   "yaw": 33
+  },
+  {
+   "id": "Fass",
+   "loc": [
+    980,
+    -1120,
+    0
+   ],
+   "yaw": 10
+  },
+  {
+   "id": "Fass",
+   "loc": [
+    1060,
+    -1060,
+    0
+   ],
+   "yaw": 200
+  }
+ ]
+}

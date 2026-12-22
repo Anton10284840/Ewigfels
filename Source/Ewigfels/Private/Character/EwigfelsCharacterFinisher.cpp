@@ -4,6 +4,7 @@
 // unblockbar, schleudert ihn weg. Optik: Zeitlupe (nur Einzelspiel), starker Kamera-Ruck, großer Lichtbruch.
 
 #include "Character/EwigfelsCharacter.h"
+#include "AI/EwigfelsEnemy.h"
 #include "Combat/EwigfelsComboComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
@@ -93,6 +94,7 @@ void AEwigfelsCharacter::Server_Finisher_Implementation()
 	Info.bCanBeBlocked = false;
 	if (UEwigfelsCombatComponent* Victim = Target->FindComponentByClass<UEwigfelsCombatComponent>())
 	{
+		Victim->TestDefense(EEwigfelsSpellCategory::Any, this, At); // Finisher bricht jeden Schild
 		Victim->ApplyDamage(Info);
 	}
 	// Wegschleudern: nach hinten und hoch, stärker mit mehr Segmenten
@@ -112,6 +114,11 @@ void AEwigfelsCharacter::Multicast_FinisherFx_Implementation(AActor* Target, FVe
 		return;
 	}
 	const float K = FMath::Clamp(static_cast<float>(Segments), 1.f, 3.f);
+	AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Target);
+	if (Enemy && Enemy->GetCombat()->IsDead())
+	{
+		Enemy->FlingCorpse((Enemy->GetActorLocation() - GetActorLocation()).GetSafeNormal2D() * 900.f * (0.7f + 0.3f * K) + FVector(0.f, 0.f, 480.f));
+	}
 	// Lichtbruch: heller Kern, weite Druckwelle, Säule nach oben
 	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Location, FRotator::ZeroRotator, EwigfelsFinisherColor,
 		FVector(0.3f), FVector(1.8f * K), 0.35f, 6000.f * K, 1200.f);

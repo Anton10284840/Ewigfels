@@ -1,0 +1,387 @@
+// Copyright Ewigfels. Alle Rechte vorbehalten.
+
+// Test-Befehl "Ewigfels.Test.Kampf [quit]": spielt Farbschild, Turmschild, Jonglieren, Wegschleudern, Aufstehen, Wurfobjekt
+// und Tod einmal durch. Bilder nach Saved/Screenshots/Kampf, Messwerte im Log unter "[Kampf-Test]". Nur Entwicklungs-Builds.
+// "Ewigfels.Test.Gefecht [quit]": alle Arena-Wellen gegen die echte Gegner-KI, die Figur zaubert von selbst die passende Farbe.
+
+#include "AI/EwigfelsCreatureBodyComponent.h"
+#include "AI/EwigfelsEnemy.h"
+#include "AI/EwigfelsEnemyController.h"
+#include "Character/EwigfelsCharacter.h"
+#include "Combat/EwigfelsCombatComponent.h"
+#include "Magic/EwigfelsSpellCasterComponent.h"
+#include "UI/EwigfelsCharacterCreator.h"
+#include "World/EwigfelsTestArena.h"
+#include "World/EwigfelsThrowable.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/LocalPlayer.h"
+#include "Engine/OverlapResult.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/Paths.h"
+#include "TimerManager.h"
+#include "UnrealClient.h"
+
+#if !UE_BUILD_SHIPPING
+
+namespace
+{
+	struct FKampfTest
+	{
+		TWeakObjectPtr<UWorld> World;
+		TWeakObjectPtr<AEwigfelsCharacter> Hero;
+		TWeakObjectPtr<AEwigfelsEnemy> Foe;
+		TWeakObjectPtr<AEwigfelsThrowable> Barrel;
+
+		void At(float Seconds, TFunction<void()> Fn) const
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda(MoveTemp(Fn)), Seconds, false);
+		}
+
+		static void Shot(const TCHAR* Name)
+		{
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Screenshots/Kampf") / (FString(Name) + TEXT(".png")), false, false);
+		}
+
+		FVector Ahead(float Forward, float Side = 0.f) const
+		{
+			const FRotator Yaw(0.0, Hero->GetControlRotation().Yaw, 0.0);
+			return Hero->GetActorLocation() + Yaw.RotateVector(FVector(Forward, Side, 0.0));
+		}
+
+		AEwigfelsEnemy* Put(const TCHAR* Id, float Forward, float Side, EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None) const
+		{
+			const FVector Loc = Ahead(Forward, Side) + FVector(0.0, 0.0, 15.0);
+			const FTransform TM((Hero->GetActorLocation() - Loc).GetSafeNormal2D().Rotation(), Loc);
+			AEwigfelsEnemy* Enemy = World->SpawnActorDeferred<AEwigfelsEnemy>(AEwigfelsEnemy::StaticClass(), TM, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+			Enemy->SetCreatureId(Id);
+			Enemy->SetStartWard(Ward);
+			UGameplayStatics::FinishSpawningActor(Enemy, TM);
+			if (Enemy->GetController())
+			{
+				Enemy->GetController()->SetActorTickEnabled(false); // steht still
+			}
+			return Enemy;
+		}
+
+		void Clear() const
+		{
+			for (TActorIterator<AEwigfelsEnemy> It(World.Get()); It; ++It)
+			{
+				It->Destroy();
+			}
+		}
+
+		void Cast(const TCHAR* Spell, AActor* Target) const
+		{
+			Hero->GetCaster()->RestoreAtem(500.f);
+			const FVector Point = Target ? Target->GetActorLocation() : Ahead(900.f, 120.f);
+			const EEwigfelsCastFailReason Reason = Hero->GetCaster()->CastSpell(Spell, Point, Target);
+			if (Reason != EEwigfelsCastFailReason::None)
+			{
+				UE_LOG(LogTemp, Warning, TEXT("[Kampf-Test] %s ging nicht: %d"), Spell, static_cast<int32>(Reason));
+			}
+		}
+
+		void Log(const TCHAR* Label) const
+		{
+			const AEwigfelsEnemy* E = Foe.Get();
+			if (!E)
+			{
+				UE_LOG(LogTemp, Display, TEXT("[Kampf-Test] %s: Gegner weg"), Label);
+				return;
+			}
+			const UEwigfelsCombatComponent* C = E->GetCombat();
+			UE_LOG(LogTemp, Display, TEXT("[Kampf-Test] %s: Leben=%.0f Farbschild=%d Turmschild=%d Hoehe=%.0f Tempo=%.0f Ragdoll=%d Abstand=%.0f"), Label, C->GetHealth(),
+				static_cast<int32>(C->GetWard()), C->IsGuardUp(), E->GetActorLocation().Z - Hero->GetActorLocation().Z, E->GetVelocity().Size(), E->GetBody()->IsRagdoll(),
+				FVector::Dist2D(E->GetActorLocation(), Hero->GetActorLocation()));
+		}
+	};
+
+	void RunKampf(UWorld* World, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!Hero || World->GetTimeSeconds() < 5.f)
+		{
+			FTimerHandle Retry;
+			World->GetTimerManager().SetTimer(Retry, FTimerDelegate::CreateLambda([Weak = TWeakObjectPtr<UWorld>(World), bQuit]()
+			{
+				if (Weak.IsValid()) { RunKampf(Weak.Get(), bQuit); }
+			}), 1.f, false);
+			return;
+		}
+		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
+		for (TActorIterator<AEwigfelsTestArena> It(World); It; ++It)
+		{
+			World->GetTimerManager().ClearAllTimersForObject(*It); // keine Wellen dazwischen
+		}
+		TSharedRef<FKampfTest> T = MakeShared<FKampfTest>();
+		T->World = World;
+		T->Hero = Hero;
+		Hero->GetCombat()->SetInvulnerableFor(120.f);
+		using K = EEwigfelsSpellCategory;
+
+		// 1) Aufstellung
+		T->At(0.5f, [T]()
+		{
+			T->Clear();
+			T->Put(TEXT("Novize"), 420.f, -260.f);
+			T->Foe = T->Put(TEXT("Schildtraeger"), 420.f, -90.f);
+			T->Put(TEXT("Fluchsaenger"), 420.f, 90.f, K::Force);
+			T->Put(TEXT("Uebungspuppe"), 420.f, 260.f);
+		});
+		T->At(3.f, [T]() { T->Log(TEXT("Aufstellung")); T->Shot(TEXT("01_Aufstellung")); });
+
+		// 2) Farbschild: falsche Farbe prallt ab, richtige bricht
+		T->At(3.5f, [T]() { T->Clear(); T->Foe = T->Put(TEXT("Novize"), 480.f, 40.f, K::Damage); });
+		T->At(5.0f, [T]() { T->Cast(TEXT("ziehklang"), T->Foe.Get()); });
+		T->At(5.65f, [T]() { T->Log(TEXT("Rot, mit Kraft beschossen (soll halten)")); T->Shot(TEXT("02_Farbschild_haelt")); });
+		T->At(6.6f, [T]() { T->Cast(TEXT("glutweise"), T->Foe.Get()); });
+		T->At(7.35f, [T]() { T->Shot(TEXT("03_Farbschild_bricht")); });
+		T->At(7.9f, [T]() { T->Log(TEXT("Rot, mit Schaden beschossen (soll weg sein)")); });
+
+		// 3) Festhalten, dann wegschleudern, liegen, aufstehen
+		T->At(8.5f, [T]() { T->Clear(); T->Foe = T->Put(TEXT("Novize"), 420.f, 40.f); });
+		T->At(9.5f, [T]() { T->Cast(TEXT("haltelied"), T->Foe.Get()); });
+		T->At(11.2f, [T]() { T->Log(TEXT("Haltelied")); T->Shot(TEXT("04_gehalten")); });
+		T->At(11.4f, [T]() { T->Foe->GetCombat()->RemoveStatus(TEXT("lifted")); });
+		T->At(11.55f, [T]() { T->Foe->GetCombat()->ApplyImpulse((T->Foe->GetActorLocation() - T->Hero->GetActorLocation()).GetSafeNormal2D() * 1300.f + FVector(0.0, 0.0, 420.0)); });
+		T->At(11.8f, [T]() { T->Log(TEXT("geschleudert +0,25 s (Ragdoll soll an sein)")); T->Shot(TEXT("05_Ragdoll_Flug")); });
+		T->At(12.9f, [T]() { T->Log(TEXT("gelandet")); T->Shot(TEXT("06_Ragdoll_liegt")); });
+		T->At(13.6f, [T]() { T->Shot(TEXT("07_steht_auf")); });
+		T->At(14.8f, [T]() { T->Log(TEXT("wieder auf den Beinen (Ragdoll soll aus sein)")); T->Shot(TEXT("08_steht")); });
+
+		// 4) Jonglieren
+		T->At(15.0f, [T]() { T->Clear(); T->Foe = T->Put(TEXT("Schildtraeger"), 380.f, 40.f); T->Foe->GetCombat()->SetMaxHealth(900.f, true); });
+		T->At(16.0f, [T]() { T->Cast(TEXT("funkenstoss"), T->Foe.Get()); });
+		T->At(16.5f, [T]() { T->Log(TEXT("Turmschild, Grundangriff (soll halten)")); T->Shot(TEXT("09_Turmschild_haelt")); });
+		T->At(17.0f, [T]() { T->Cast(TEXT("ziehklang"), T->Foe.Get()); });
+		T->At(17.75f, [T]() { T->Log(TEXT("Turmschild, Kraft (soll weg sein)")); T->Shot(TEXT("10_Turmschild_weg")); });
+		T->At(18.6f, [T]() { T->Foe->GetCombat()->ApplyImpulse(FVector(0.0, 0.0, 590.0)); });
+		for (int32 i = 0; i < 6; ++i)
+		{
+			T->At(18.75f + i * 0.5f, [T]() { T->Cast(TEXT("funkenstoss"), T->Foe.Get()); });
+			T->At(19.0f + i * 0.5f, [T]() { T->Log(TEXT("Jonglieren (Hoehe soll ueber 60 bleiben)")); });
+		}
+		T->At(20.1f, [T]() { T->Shot(TEXT("11_jonglieren")); });
+
+		// 5) Fass heranziehen und werfen
+		T->At(24.0f, [T]()
+		{
+			T->Clear();
+			T->Foe = T->Put(TEXT("Novize"), 900.f, 0.f);
+			const FVector P = T->Ahead(420.f, 180.f);
+			T->Barrel = AEwigfelsThrowable::Spawn(T->World.Get(), TEXT("Fass"), FTransform(FVector(P.X, P.Y, T->Hero->GetActorLocation().Z - 88.f)));
+		});
+		T->At(25.0f, [T]()
+		{
+			// Blick auf das Fass
+			T->Hero->GetCaster()->RestoreAtem(500.f);
+			T->Hero->GetCaster()->CastSpell(TEXT("ziehklang"), T->Barrel->GetActorLocation(), nullptr);
+		});
+		T->At(26.6f, [T]()
+		{
+			UE_LOG(LogTemp, Display, TEXT("[Kampf-Test] Fass gegriffen=%d"), T->Barrel.IsValid() && T->Barrel->GetHolder() != nullptr);
+			T->Shot(TEXT("12_Fass_schwebt"));
+		});
+		T->At(26.8f, [T]() { T->Log(TEXT("vor dem Wurf")); T->Cast(TEXT("funkenstoss"), T->Foe.Get()); });
+		for (int32 i = 0; i < 5; ++i)
+		{
+			T->At(27.0f + i * 0.12f, [i]() { FKampfTest::Shot(*FString::Printf(TEXT("13_Wurf_%d"), i)); });
+		}
+		T->At(27.8f, [T]() { T->Log(TEXT("nach dem Wurf")); });
+
+		for (float Time : { 26.95f, 27.1f, 27.3f, 27.5f, 27.7f })
+		{
+			T->At(Time, [T]()
+			{
+				if (const AEwigfelsThrowable* B = T->Barrel.Get())
+				{
+					UE_LOG(LogTemp, Display, TEXT("[Kampf-Test] Fass: Abstand=%.0f Hoehe=%.0f Tempo=%.0f zerbrochen=%d"), T->Foe.IsValid() ? FVector::Dist2D(B->GetActorLocation(), T->Foe->GetActorLocation()) : -1.f,
+						B->GetActorLocation().Z - T->Hero->GetActorLocation().Z, B->GetVelocity().Size(), B->IsBroken());
+				}
+			});
+		}
+		T->At(28.6f, [T]() { T->Log(TEXT("nach dem Wurf, spaeter")); T->Shot(TEXT("13_Wurf_9")); });
+
+		// 6) Tod
+		T->At(29.0f, [T]() { T->Clear(); T->Foe = T->Put(TEXT("Fluchsaenger"), 260.f, 60.f); T->Put(TEXT("Novize"), 260.f, -150.f); T->Put(TEXT("Schildtraeger"), 260.f, 230.f); });
+		T->At(30.0f, [T]()
+		{
+			FEwigfelsDamageInfo Info;
+			Info.Amount = 500.f;
+			Info.Instigator = T->Hero.Get();
+			for (TActorIterator<AEwigfelsEnemy> It(T->World.Get()); It; ++It) { It->GetCombat()->ApplyDamage(Info); }
+		});
+		T->At(30.4f, [T]() { T->Shot(TEXT("14_Tod_1")); });
+		T->At(31.0f, [T]() { T->Shot(TEXT("14_Tod_1b")); });
+		T->At(32.5f, [T]() { T->Log(TEXT("tot")); T->Shot(TEXT("15_Tod_2")); });
+		T->At(33.5f, [bQuit]()
+		{
+			UE_LOG(LogTemp, Display, TEXT("[Kampf-Test] fertig"));
+			if (bQuit) { FPlatformMisc::RequestExit(false); }
+		});
+	}
+
+	struct FGefecht
+	{
+		TWeakObjectPtr<AEwigfelsCharacter> Hero;
+		TWeakObjectPtr<AEwigfelsTestArena> Arena;
+		FTimerHandle Timer;
+		int32 Beat = 0;
+		int32 Wave = 0;
+		int32 Hurt = 0;
+		int32 Still = 0;
+		FVector LastSpot = FVector::ZeroVector;
+		float LastHealth = 0.f;
+		bool bQuit = false;
+	};
+
+	/** Alle 0,45 s ein Schlag: nächsten Gegner anschauen und passend zaubern; ist die Welle weg, kommt die nächste. */
+	void StepGefecht(const TSharedRef<FGefecht>& G)
+	{
+		AEwigfelsCharacter* Hero = G->Hero.Get();
+		AEwigfelsTestArena* Arena = G->Arena.Get();
+		if (!Hero || !Arena)
+		{
+			return;
+		}
+		++G->Beat;
+		UEwigfelsCombatComponent* Self = Hero->GetCombat();
+		if (Self->GetHealth() < G->LastHealth)
+		{
+			++G->Hurt;
+		}
+		Self->SetMaxHealth(Self->GetMaxHealth(), true);
+		G->LastHealth = Self->GetHealth();
+
+		AEwigfelsEnemy* Near = nullptr;
+		int32 Alive = 0;
+		for (TActorIterator<AEwigfelsEnemy> It(Hero->GetWorld()); It; ++It)
+		{
+			const FEwigfelsCreatureDef* Def = It->GetCreatureDef();
+			if (It->GetCombat()->IsDead() || !Def || Def->Spells.Num() == 0)
+			{
+				continue;
+			}
+			++Alive;
+			if (!Near || Hero->GetSquaredDistanceTo(*It) < Hero->GetSquaredDistanceTo(Near))
+			{
+				Near = *It;
+			}
+		}
+		const bool bDone = !Near && G->Wave >= Arena->Waves.Num();
+		if (bDone || G->Beat > 500 || G->Still > 45)
+		{
+			UE_LOG(LogTemp, Display, TEXT("[Gefecht] fertig: %d Wellen, %d Schlaege, %d Treffer eingesteckt, geschafft=%d"), G->Wave, G->Beat, G->Hurt, bDone);
+			Hero->GetWorldTimerManager().ClearTimer(G->Timer);
+			if (G->bQuit) { FPlatformMisc::RequestExit(false); }
+			return;
+		}
+		if (!Near)
+		{
+			++G->Wave;
+			UE_LOG(LogTemp, Display, TEXT("[Gefecht] Welle %d nach %d Schlaegen"), G->Wave, G->Beat);
+			Arena->SpawnNextWave();
+			return;
+		}
+		const FVector To = Near->GetActorLocation() - Hero->GetActorLocation();
+		if (AController* C = Hero->GetController())
+		{
+			C->SetControlRotation(FRotator(-8.0, To.Rotation().Yaw - 9.0, 0.0));
+		}
+		const UEwigfelsCombatComponent* Foe = Near->GetCombat();
+		const EEwigfelsSpellCategory Need = Foe->GetWard() != EEwigfelsSpellCategory::None ? Foe->GetWard() : (Foe->IsGuardUp() ? EEwigfelsSpellCategory::Force : EEwigfelsSpellCategory::None);
+		const TCHAR* Spell = Need == EEwigfelsSpellCategory::Control ? TEXT("haltelied") : Need == EEwigfelsSpellCategory::Force ? TEXT("ziehklang")
+			: Need == EEwigfelsSpellCategory::Damage ? (To.Size() < 800.f ? TEXT("glutweise") : TEXT("donnerkeil")) : G->Beat % 7 == 0 ? TEXT("hammerton") : TEXT("funkenstoss");
+		if (To.Size() < 2200.f)
+		{
+			Hero->GetCaster()->RestoreAtem(500.f);
+			if (Hero->GetCaster()->CastSpell(Spell, Near->GetActorLocation(), Near) != EEwigfelsCastFailReason::None && Need == EEwigfelsSpellCategory::None)
+			{
+				Hero->GetCaster()->CastSpell(TEXT("funkenstoss"), Near->GetActorLocation(), Near);
+			}
+		}
+		// Wer lange an derselben Stelle steht und zu weit weg ist, hängt fest: sagen, woran
+		G->Still = FVector::Dist2D(G->LastSpot, Near->GetActorLocation()) < 25.f && To.Size() > 1600.f ? G->Still + 1 : 0;
+		G->LastSpot = Near->GetActorLocation();
+		if (G->Still == 12)
+		{
+			TArray<FOverlapResult> Around;
+			Hero->GetWorld()->OverlapMultiByObjectType(Around, Near->GetActorLocation(), FQuat::Identity, FCollisionObjectQueryParams::AllObjects, FCollisionShape::MakeCapsule(75.f, 110.f));
+			for (const FOverlapResult& O : Around)
+			{
+				const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(O.GetComponent());
+				if (O.GetActor() == Near) { continue; }
+				UE_LOG(LogTemp, Display, TEXT("[Gefecht] haengt an %s (%s) bei %s, Eingabe %s"), *GetNameSafe(O.GetActor()), C ? *GetNameSafe(C->GetStaticMesh()) : *GetNameSafe(O.GetComponent()),
+					*Near->GetActorLocation().ToCompactString(), *Near->GetLastMovementInputVector().ToCompactString());
+			}
+		}
+		if (G->Beat % 6 == 0)
+		{
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Screenshots/Kampf/g_%03d.png"), G->Beat), false, false);
+			UE_LOG(LogTemp, Display, TEXT("[Gefecht] Welle %d: %d Gegner, naechster %s Leben=%.0f Abstand=%.0f Held=(%.0f %.0f) Gegner=(%.0f %.0f %.0f) Modus=%d Flug=%d Zustand=%d"), G->Wave, Alive, *GetNameSafe(Near), Foe->GetHealth(), To.Size(), Hero->GetActorLocation().X, Hero->GetActorLocation().Y, Near->GetActorLocation().X, Near->GetActorLocation().Y, Near->GetActorLocation().Z,
+				static_cast<int32>(Near->GetCharacterMovement()->MovementMode), Near->IsFlung(), Cast<AEwigfelsEnemyController>(Near->GetController()) ? static_cast<int32>(Cast<AEwigfelsEnemyController>(Near->GetController())->GetState()) : -1);
+		}
+	}
+
+	void RunGefecht(UWorld* World, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		TActorIterator<AEwigfelsTestArena> Arena(World);
+		if (!Hero || !Arena || World->GetTimeSeconds() < 5.f)
+		{
+			FTimerHandle Retry;
+			World->GetTimerManager().SetTimer(Retry, FTimerDelegate::CreateLambda([Weak = TWeakObjectPtr<UWorld>(World), bQuit]()
+			{
+				if (Weak.IsValid()) { RunGefecht(Weak.Get(), bQuit); }
+			}), 1.f, false);
+			return;
+		}
+		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
+		World->GetTimerManager().ClearAllTimersForObject(*Arena);
+		TSharedRef<FGefecht> G = MakeShared<FGefecht>();
+		G->Hero = Hero;
+		G->Arena = *Arena;
+		G->bQuit = bQuit;
+		World->GetTimerManager().SetTimer(G->Timer, FTimerDelegate::CreateLambda([G]() { StepGefecht(G); }), 0.45f, true);
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GGefechtTest(TEXT("Ewigfels.Test.Gefecht"), TEXT("Alle Arena-Wellen von selbst durchkaempfen [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			RunGefecht(World, Args.Contains(TEXT("quit")));
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			RunKampf(World, Args.Contains(TEXT("quit")));
+		}));
+}
+
+#endif

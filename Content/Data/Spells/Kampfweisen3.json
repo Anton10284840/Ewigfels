@@ -3,6 +3,7 @@
   "spells": [
     {
       "id": "prellschlag",
+      "category": "schaden",
       "catalog_id": "K05",
       "name": {
         "de": "Prellschlag",
@@ -62,6 +63,7 @@
     },
     {
       "id": "pfeilnote",
+      "category": "schaden",
       "catalog_id": "K07",
       "name": {
         "de": "Pfeilnote",
@@ -122,6 +124,7 @@
     },
     {
       "id": "trommelfeuer",
+      "category": "schaden",
       "catalog_id": "K08",
       "name": {
         "de": "Trommelfeuer",
@@ -184,6 +187,7 @@
     },
     {
       "id": "stosskadenz",
+      "category": "kraft",
       "catalog_id": "K09",
       "name": {
         "de": "Stoßkadenz",
@@ -297,6 +301,7 @@
     },
     {
       "id": "gegenklang",
+      "category": "kontrolle",
       "catalog_id": "K20",
       "name": {
         "de": "Gegenklang",
@@ -355,6 +360,7 @@
     },
     {
       "id": "stillpunkt",
+      "category": "kontrolle",
       "catalog_id": "K24",
       "name": {
         "de": "Stillpunkt",
@@ -454,6 +460,7 @@
     },
     {
       "id": "funkenregen",
+      "category": "schaden",
       "catalog_id": "K32",
       "name": {
         "de": "Funkenregen",
@@ -513,6 +520,7 @@
     },
     {
       "id": "erdweise",
+      "category": "kraft",
       "catalog_id": "K33",
       "name": {
         "de": "Erdweise",

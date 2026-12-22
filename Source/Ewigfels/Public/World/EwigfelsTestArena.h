@@ -13,6 +13,7 @@ class USkyAtmosphereComponent;
 class UExponentialHeightFogComponent;
 class UPostProcessComponent;
 class UPointLightComponent;
+class AEwigfelsThrowable;
 
 /** Eine Gegnerwelle: welche Typen, wie viele. */
 USTRUCT(BlueprintType)
@@ -20,6 +21,7 @@ struct EWIGFELS_API FEwigfelsArenaWave
 {
 	GENERATED_BODY()
 
+	/** Typ-Id, wahlweise mit Farbschild: "Novize@kraft". */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Arena")
 	TArray<FName> Creatures;
 };
@@ -85,10 +87,12 @@ protected:
 private:
 	void CheckWave();
 	void SpawnStatic();
+	void SpawnThrowables();
 	class AEwigfelsEnemy* SpawnEnemy(FName CreatureId, const FVector& Location, const FRotator& Rotation);
 
 	UPROPERTY(Transient)
 	TArray<TWeakObjectPtr<AActor>> WaveEnemies;
+	TArray<TWeakObjectPtr<AEwigfelsThrowable>> Throwables;
 
 	int32 NextWave = 0;
 	float WaveClearedTime = -1.f;

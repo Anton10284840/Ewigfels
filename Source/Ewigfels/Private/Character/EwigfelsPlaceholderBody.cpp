@@ -42,7 +42,7 @@ void UEwigfelsPlaceholderBody::BeginPlay()
 	// Hat die Figur ein echtes Mesh, wird der Platzhalter nicht gebraucht
 	if (const ACharacter* Character = Cast<ACharacter>(GetOwner()))
 	{
-		if (Character->GetMesh() && Character->GetMesh()->GetSkeletalMeshAsset())
+		if ((Character->GetMesh() && Character->GetMesh()->GetSkeletalMeshAsset()) || Character->ActorHasTag(TEXT("EigenerKoerper")))
 		{
 			SetComponentTickEnabled(false);
 			return;

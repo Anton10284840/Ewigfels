@@ -203,6 +203,14 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 	}
 	UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Target);
 
+	if (Combat && Hit.Caster && Hit.Caster != Target && UEwigfelsCombatComponent::AreHostile(Hit.Caster, Target)
+		&& Combat->TestDefense(Spell.Category, Hit.Caster, Hit.Location) == EEwigfelsDefense::Absorbed)
+	{
+		return; // falsche Farbe: alles prallt ab
+	}
+	const ACharacter* Body = Cast<ACharacter>(Target);
+	const bool bAirborne = Body && Body->GetCharacterMovement() && Body->GetCharacterMovement()->IsFalling();
+
 	FVector Push = Hit.Direction;
 	Push.Z = 0.f;
 	Push = Push.GetSafeNormal();
@@ -346,6 +354,16 @@ void EwigfelsSpellEffects::ApplyEffects(const FEwigfelsSpellDef& Spell, const TA
 				AttackerCombat->Stagger(FMath::Max(0.2f, Effect.Amount));
 			}
 			break;
+		}
+	}
+
+	// Jonglieren: Grundangriffe und Schadensweisen halten ein Ziel in der Luft, Kraft schleudert es weg
+	if (bAirborne && Combat && !Combat->IsDead() && Hit.Caster != Target
+		&& (Spell.Category == EEwigfelsSpellCategory::None || Spell.Category == EEwigfelsSpellCategory::Damage))
+	{
+		if (UEwigfelsForcedMotionComponent* Motion = UEwigfelsForcedMotionComponent::FindOrAdd(Target))
+		{
+			Motion->Juggle(Push);
 		}
 	}
 }

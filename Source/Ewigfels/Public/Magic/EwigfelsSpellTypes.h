@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Combat/EwigfelsCombatTypes.h"
 #include "EwigfelsSpellTypes.generated.h"
 
 /**
@@ -338,6 +339,10 @@ struct EWIGFELS_API FEwigfelsSpellDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	FName Unlock;
 
+	/** Kontrolle, Kraft oder Schaden: bestimmt, welchen Farbschild die Weise bricht. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
+	EEwigfelsSpellCategory Category = EEwigfelsSpellCategory::None;
+
 	/** Atem-Kosten. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
 	float Cost = 0.f;
@@ -466,6 +471,12 @@ namespace EwigfelsSpells
 	EWIGFELS_API bool ParseSpellFile(const FString& JsonText, const FString& SourceName,
 		TArray<FEwigfelsSpellDef>& OutSpells, TArray<FEwigfelsStatusDef>& OutStatuses, TArray<FName>& OutLoadout,
 		TArray<FString>& OutErrors);
+
+	/** Leitfarbe der Weisen-Art: Kontrolle gelb, Kraft violett, Schaden rot. */
+	EWIGFELS_API FLinearColor CategoryColor(EEwigfelsSpellCategory Category);
+	EWIGFELS_API FText CategoryName(EEwigfelsSpellCategory Category);
+	/** "kontrolle", "kraft", "schaden", "alle" (leer = keine). false bei unbekanntem Wort. */
+	EWIGFELS_API bool ParseCategory(const FString& Word, EEwigfelsSpellCategory& Out);
 
 	/** "#RRGGBB" → linear. Gibt false bei falschem Format. */
 	EWIGFELS_API bool ParseHexColor(const FString& Hex, FLinearColor& Out);

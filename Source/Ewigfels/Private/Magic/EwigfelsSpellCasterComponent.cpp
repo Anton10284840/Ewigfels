@@ -2,6 +2,7 @@
 
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellEffects.h"
+#include "World/EwigfelsThrowable.h"
 #include "Magic/EwigfelsSpellProjectile.h"
 #include "Magic/EwigfelsSpellSubsystem.h"
 #include "Magic/EwigfelsSpellVisuals.h"
@@ -663,6 +664,10 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	AActor* Owner = GetOwner();
 	UWorld* World = GetWorld();
 	const bool bChainEnd = ChainIndex + 1 >= Spell.Delivery.Chain;
+	if (UEwigfelsCombatComponent* Combat = GetCombat(); Combat && Combat->GetTeam() == EEwigfelsTeam::Player)
+	{
+		AEwigfelsThrowable::HandleSpell(Owner, Spell, Direction, PendingTarget.Get());
+	}
 
 	switch (Spell.Delivery.Type)
 	{
