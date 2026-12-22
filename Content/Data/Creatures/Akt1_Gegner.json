@@ -53,7 +53,8 @@
       "spells": ["pilzmutter_hieb", "pilzmutter_sporenregen"],
       "element_mult": {"Glut": 1.5, "Quell": 0.75, "Wachs": 0.5},
       "stagger_threshold": 32,
-      "look": {"body": "#6A4A38", "accent": "#B6D458", "eyes": "#F4FFB0", "height": 1.6, "hood": false}
+      "look": {"body": "#6A4A38", "accent": "#B6D458", "eyes": "#F4FFB0", "height": 1.6, "hood": false},
+      "on_death_spawn": {"creature": "Pilzbrut", "count": 5}
     },
     {
       "id": "Firnfuchs_Takt",
@@ -169,7 +170,12 @@
       "spells": ["glocke_schallring", "glocke_droehnen"],
       "element_mult": {"Grund": 1.25, "Firn": 1.25, "Quell": 0.5},
       "stagger_threshold": 60,
-      "look": {"body": "#6A5A34", "accent": "#E8C870", "eyes": "#9AF0FF", "height": 3.0, "hood": false}
+      "look": {"body": "#6A5A34", "accent": "#E8C870", "eyes": "#9AF0FF", "height": 3.0, "hood": false},
+      "phases": [
+        {"at": 0.66, "name": {"de": "Die Wellen kommen", "en": "The waves are rising"}, "spells": ["glocke_schallring", "glocke_droehnen", "glocke_wellengang"]},
+        {"at": 0.33, "name": {"de": "Der Riss bricht auf", "en": "The crack breaks open"}, "ward": "kontrolle", "spells": ["glocke_schallring", "glocke_droehnen", "glocke_wellengang", "glocke_sturmlaeuten"]}
+      ],
+      "surrender": {"at": 0.05, "stay": true, "text": {"de": "Die Seeglocke verstummt. Ihr Riss liegt frei.", "en": "The Lake Bell falls silent. Its crack lies bare."}}
     },
     {
       "id": "Knochenpfeifer",
@@ -194,7 +200,8 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Mephisto/Meshes/Gideon_Mephisto.Gideon_Mephisto",
         "anim_set": "gideon"
-      }
+      },
+      "surrender": {"at": 0.2, "chance": 0.5}
     },
     {
       "id": "Puppenmeister",
@@ -219,7 +226,27 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Mephisto/Meshes/Gideon_Mephisto.Gideon_Mephisto",
         "anim_set": "gideon"
-      }
+      },
+      "phases": [
+        {"at": 1.0, "name": {"de": "Die Fäden spannen sich", "en": "The strings pull taut"}, "invulnerable": 0, "spells": ["faden_stich", "faden_netz"], "summon": {"creature": "Marionette", "count": 2, "bound": true}}
+      ],
+      "surrender": {"at": 0.25}
+    },
+    {
+      "id": "Marionette",
+      "name": {"de": "Marionette", "en": "Marionette"},
+      "faction": "Konstrukt",
+      "behavior": "melee",
+      "health": 55,
+      "walk_speed": 210,
+      "run_speed": 380,
+      "aggro_radius": 3000,
+      "attack_range": 180,
+      "preferred_range": 0,
+      "spells": ["puppe_hieb"],
+      "element_mult": {"Glut": 1.5},
+      "stagger_threshold": 10,
+      "look": {"body": "#8A6A48", "accent": "#F0C8E0", "eyes": "#F0C8E0", "height": 0.95, "hood": false}
     },
     {
       "id": "Mauritz_Knochenfeld",
@@ -262,7 +289,11 @@
       "spells": ["wurzel_ranken", "wurzel_schlag"],
       "element_mult": {"Glut": 1.5, "Wachs": 0.5, "Quell": 0.75},
       "stagger_threshold": 60,
-      "look": {"body": "#3E2E1E", "accent": "#8FA85A", "eyes": "#8A4DFF", "height": 3.0, "hood": false}
+      "look": {"body": "#3E2E1E", "accent": "#8FA85A", "eyes": "#8A4DFF", "height": 3.0, "hood": false},
+      "phases": [
+        {"at": 0.5, "name": {"de": "Der kranke Kern", "en": "The sick core"}, "ward": "kraft", "spells": ["wurzel_ranken", "wurzel_schlag", "wurzel_sporenregen"], "summon": {"creature": "Pilzbrut", "count": 4}}
+      ],
+      "surrender": {"at": 0.08, "stay": true, "text": {"de": "Der Wurzelvater sinkt zusammen. Etwas Dunkles löst sich aus seinem Kern.", "en": "The Root Father sags. Something dark comes loose from his core."}}
     },
     {
       "id": "Boss_Varn",
@@ -286,7 +317,11 @@
         "hood": true,
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Tough/Meshes/Gideon_Tough.Gideon_Tough",
         "anim_set": "gideon"
-      }
+      },
+      "phases": [
+        {"at": 0.6, "name": {"de": "Ohne Stimme", "en": "Without a voice"}, "speed_mult": 1.15, "spells": ["varn_speerstoss", "varn_schweigesiegel", "varn_schneewurf"], "summon": {"creature": "Firnfuchs_Takt", "count": 2}}
+      ],
+      "surrender": {"at": 0.1, "stay": true, "text": {"de": "Varn lässt den Speer fallen. Sein Blick wird klar.", "en": "Varn drops the spear. His eyes clear."}}
     },
     {
       "id": "Erzkriecher",
@@ -345,7 +380,11 @@
       "spells": ["schmelzer_lavawurf", "schmelzer_hammer"],
       "element_mult": {"Firn": 1.75, "Quell": 1.25, "Glut": 0.25, "Wachs": 0.5},
       "stagger_threshold": 65,
-      "look": {"body": "#2A2420", "accent": "#FF5A1E", "eyes": "#FFD27A", "height": 3.0, "hood": false}
+      "look": {"body": "#2A2420", "accent": "#FF5A1E", "eyes": "#FFD27A", "height": 3.0, "hood": false},
+      "phases": [
+        {"at": 0.66, "name": {"de": "Überdruck", "en": "Overpressure"}, "spells": ["schmelzer_lavawurf", "schmelzer_hammer", "schmelzer_glutregen"]},
+        {"at": 0.33, "name": {"de": "Offener Kessel", "en": "Open furnace"}, "speed_mult": 1.4, "invulnerable": 2.0, "spells": ["schmelzer_lavawurf", "schmelzer_hammer", "schmelzer_glutregen"], "summon": {"creature": "Erzkriecher", "count": 2}}
+      ]
     }
   ]
 }

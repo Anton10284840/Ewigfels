@@ -1,6 +1,6 @@
 # TO-DO – Nocturna (die Reihenfolge bis zum fertigen Spiel)
 
-Stand: 02.12.2026, 15:20 Uhr
+Stand: 22.12.2026, 14:10 Uhr
 
 ## 👉 Dein nächster Schritt
 
@@ -54,7 +54,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 19. 👤 Neu entschieden: einfacher und bunter, 12 fertige Köpfe statt Regler, Kleiderschrank-Stil, Controller + Maus
 - [x] 19a. 🤖 Charakter-Editor umgebaut (PR #19, Prüfung 0 Fehler)
 - [x] 20. 🤖 PR #19 am PC gebaut und getestet (22.12.: 22/22 Tests, Bildtest `Ewigfels.Test.Editor`). Köpfe fehlen noch
-- [ ] 20a. 👤 PR #19 übernehmen, wenn Claude „fertig“ sagt
+- [x] 20a. 👤 PR #19 übernommen (22.12.)
 - [ ] 21. 👤 Eigene Figur im Editor zusammenstellen und sagen, ob es gefällt
 - [ ] 22. 🤝 Spieler-MetaHuman und Lippen-Test ← **jetzt dran**
 
@@ -67,7 +67,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [x] 27. 🤖 Region Kesselbrunn + Russgrube: Nebenquests N121–N126 und 15 Dialoge (PR #16)
 - [x] 28. 👤 PR #16 übernommen
 - [x] 29. 🤖 Kampfwerte der Akt-1-Gegner: 16 Gegner und Bosse mit je zwei eigenen Angriffen (22.12.)
-  - [ ] 🤝 Am PC anspielen und Werte nachstellen; Boss-Phasen und Aufgeben brauchen noch Code
+  - [ ] 🤝 Am PC anspielen und Werte nachstellen (Boss-Phasen und Aufgeben sind seit 22.12. im Code)
 
 ## E · Bilder und Grundsatzfragen
 
@@ -78,7 +78,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 ## F · Grafik-Maßstab: eine wunderschöne Szene
 
 - [x] 33. 🤖 Plan und Liste der Gratis-Assets (Fab, Megascans, Poly Haven) → `docs/BENCHMARK_SZENE.md`, Licht-Presets + Aufbau-Skript
-- [ ] 34. 👤 ← jetzt dran (vorgezogen) Gratis-Assets in Fab zur Bibliothek hinzufügen (Claude schickt dir die Links einzeln)
+- [x] 34. 👤 Gratis-Assets aus Fab zur Bibliothek hinzugefügt und ins Projekt geholt (04.12.)
 - [ ] 35. 🤝 Akademie-Innenhof und Waldrand bauen, goldene Stunde und Regennacht
 - [ ] 36. 🤖 Baukasten für Architektur (Wände, Bögen, Fenster, Dächer)
 - [ ] 37. 👤 Anschauen: Ist das der Maßstab? Sonst sagen, was fehlt

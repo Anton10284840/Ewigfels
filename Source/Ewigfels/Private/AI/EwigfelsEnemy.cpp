@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "AI/EwigfelsEnemy.h"
+#include "AI/EwigfelsBossComponent.h"
 #include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemyController.h"
 #include "Character/EwigfelsCharacterMovementComponent.h"
@@ -46,6 +47,7 @@ AEwigfelsEnemy::AEwigfelsEnemy(const FObjectInitializer& ObjectInitializer)
 	PlaceholderBody->SetupAttachment(RootComponent);
 
 	Body = CreateDefaultSubobject<UEwigfelsCreatureBodyComponent>(TEXT("Body"));
+	Boss = CreateDefaultSubobject<UEwigfelsBossComponent>(TEXT("Boss"));
 
 	AIControllerClass = AEwigfelsEnemyController::StaticClass();
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
@@ -70,6 +72,37 @@ FText AEwigfelsEnemy::GetDisplayName() const
 {
 	const FEwigfelsCreatureDef* Def = GetCreatureDef();
 	return Def ? Def->Name : FText::FromName(CreatureId);
+}
+
+const TArray<FName>& AEwigfelsEnemy::GetActiveSpells() const
+{
+	static const TArray<FName> None;
+	const FEwigfelsBossPhase* Phase = Boss->GetPhase();
+	if (Phase && Phase->Spells.Num() > 0)
+	{
+		return Phase->Spells;
+	}
+	const FEwigfelsCreatureDef* Def = GetCreatureDef();
+	return Def ? Def->Spells : None;
+}
+
+bool AEwigfelsEnemy::IsSurrendered() const
+{
+	return Boss->HasSurrendered();
+}
+
+bool AEwigfelsEnemy::IsDefeated() const
+{
+	return Combat->IsDead() || IsSurrendered();
+}
+
+void AEwigfelsEnemy::PlaySurrenderPose()
+{
+	TelegraphUntil = 0.f;
+	if (PlaceholderBody->IsActiveBody())
+	{
+		PlaceholderBody->AddRelativeLocation(FVector(0.f, 0.f, -45.f * GetActorScale3D().Z));
+	}
 }
 
 void AEwigfelsEnemy::ApplyCreatureDef()
@@ -179,7 +212,7 @@ void AEwigfelsEnemy::UpdateGuard()
 	if (Def && Def->bGuard)
 	{
 		// Beim Schlagen und Taumeln ist die Deckung offen
-		Combat->SetGuard(!Combat->IsDead() && Combat->CanAct() && !Caster->IsCasting() && !bFlung && !GetCharacterMovement()->IsFalling()
+		Combat->SetGuard(!IsDefeated() && Combat->CanAct() && !Caster->IsCasting() && !bFlung && !GetCharacterMovement()->IsFalling()
 			&& GetWorld()->GetTimeSeconds() >= GuardBackTime);
 	}
 }
@@ -255,7 +288,8 @@ void AEwigfelsEnemy::SetRunning(bool bRun)
 	{
 		// Status wirken auch auf Gegner (Unterkühlt, Zeitlupe aus dem Stillpunkt …)
 		const float StatusMult = Combat ? Combat->GetMoveSpeedMultiplier() : 1.f;
-		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult;
+		const FEwigfelsBossPhase* Phase = Boss->GetPhase();
+		GetCharacterMovement()->MaxWalkSpeed = (bRun ? Def->RunSpeed : Def->WalkSpeed) * StatusMult * (Phase ? Phase->SpeedMultiplier : 1.f);
 	}
 }
 

@@ -42,6 +42,10 @@ BEHAVIORS = {"melee", "ranged", "dummy"}
 SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "chord", "unlock", "cost", "cooldown",
                 "cast_time", "recovery", "hands", "delivery", "effects", "on_parry", "counter_spell", "vfx", "anim", "sfx",
                 "incantation", "recast", "on_land", "land_radius", "unblockable", "category"}
+CREATURE_FIELDS = {"id", "name", "faction", "behavior", "health", "walk_speed", "run_speed", "aggro_radius", "attack_range",
+                   "preferred_range", "flee_range", "spells", "element_mult", "stagger_threshold", "guard", "guard_restore", "ward",
+                   "look", "phases", "surrender", "on_death_spawn"}
+PHASE_FIELDS = {"at", "name", "spells", "speed_mult", "ward", "invulnerable", "summon"}
 CATEGORIES = {"kontrolle", "kraft", "schaden", "alle"}
 # Felder aus dem Katalog, die der Lader als Extra mitnimmt (kein Tippfehler-Hinweis)
 CATALOG_EXTRA = {"learn", "combo", "koop", "heft", "grundton", "wirkart", "wirkung", "act", "legacy_name", "delivery_hint"}
@@ -383,8 +387,10 @@ def reach(spell, height):
 def check_reach(rep, where, c, spells):
     """Die KI (EwigfelsEnemyController) wählt nur nach Entfernung: Reicht der Angriff nicht so weit, schlägt sie ins Leere."""
     used = [spells.get(x) for x in c.get("spells") or []]
-    if len(used) > 2:
-        rep.warn(where, "die KI nutzt nur die ersten zwei spells")
+    for sp in used[2:]:
+        # Spezialangriffe kommen, sobald sie nachgeladen sind – ohne lange Abklingzeit sähe man nie den Standardangriff
+        if sp and sp.get("cooldown", 0) < 4:
+            rep.warn(where, f"Spezialangriff '{sp['id']}' braucht cooldown >= 4")
     ar = c.get("attack_range", 0)
     need = {"melee": (ar + 20, 430), "ranged": (ar, c.get("flee_range", 0))}.get(c.get("behavior"))
     if not need:
@@ -395,6 +401,60 @@ def check_reach(rep, where, c, spells):
             rep.warn(where, f"'{sp['id']}' trifft nur bis {reach(sp, height):.0f} cm, die KI nutzt ihn aber bis {dist:.0f} cm")
     if c["behavior"] == "melee" and len(used) > 1 and ar + 40 >= 430:
         rep.warn(where, f"attack_range {ar}: der zweite Angriff (bis 430 cm) kommt nie dran")
+
+
+def check_summon(rep, where, s, creatures):
+    if not isinstance(s, dict):
+        rep.error(where, "muss ein Objekt sein")
+        return
+    if s.get("creature") not in creatures:
+        rep.error(where, f"Gegner '{s.get('creature')}' gibt es nicht")
+    n = s.get("count", 1)
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= 8:
+        rep.error(where, "count muss zwischen 1 und 8 liegen")
+    if not isinstance(s.get("bound", False), bool):
+        rep.error(where, "bound muss true oder false sein")
+
+
+def check_phases(rep, where, c, spells, creatures):
+    """Boss-Phasen, Aufgeben und Brut (UEwigfelsBossComponent)."""
+    last = 1.01
+    phases = c.get("phases") or []
+    for i, p in enumerate(phases):
+        at_where = f"{where} phases[{i}]"
+        for k in set(p) - PHASE_FIELDS:
+            rep.warn(at_where, f"unbekanntes Feld '{k}'")
+        check_loc(rep, at_where, p.get("name"))
+        at = p.get("at")
+        if isinstance(at, bool) or not isinstance(at, (int, float)) or not 0 < at < last:
+            rep.error(at_where, "at muss zwischen 0 und 1 liegen und kleiner als in der Phase davor sein")
+        else:
+            last = at
+        num(rep, at_where, p, "speed_mult", 0.1, 3)
+        num(rep, at_where, p, "invulnerable", 0, 10)
+        if "ward" in p and p["ward"] not in CATEGORIES - {"alle"}:
+            rep.error(at_where, f"unbekannter ward '{p['ward']}'")
+        for sp in p.get("spells") or []:
+            if sp not in spells:
+                rep.error(at_where, f"Zauber '{sp}' gibt es nicht")
+        if p.get("spells"):
+            check_reach(rep, at_where, {**c, "spells": p["spells"]}, spells)
+        if "summon" in p:
+            check_summon(rep, at_where + " summon", p["summon"], creatures)
+    s = c.get("surrender")
+    if s is not None:
+        at = s.get("at")
+        if isinstance(at, bool) or not isinstance(at, (int, float)) or not 0 < at <= 0.9:
+            rep.error(where, "surrender.at muss zwischen 0 und 0.9 liegen")
+        elif phases and at >= last:
+            rep.error(where, "surrender.at muss unter der letzten Phase liegen")
+        num(rep, where + " surrender", s, "chance", 0, 1)
+        if "text" in s:
+            check_loc(rep, where + " surrender", s["text"], "text")
+    if "on_death_spawn" in c:
+        check_summon(rep, where + " on_death_spawn", c["on_death_spawn"], creatures)
+        if c["on_death_spawn"].get("creature") == c.get("id"):
+            rep.error(where, "on_death_spawn ruft sich selbst: endlose Brut")
 
 
 def missing_quest_targets(creatures):
@@ -445,7 +505,10 @@ def check_throwables(rep):
             rep.error(f"{f.name} arena[{i}]", "loc braucht drei Zahlen")
 
 
-def check_creature(rep, cid, where, c, spells, anim_sets):
+def check_creature(rep, cid, where, c, spells, anim_sets, creatures):
+    for k in set(c) - CREATURE_FIELDS:
+        if not k.startswith("_"):
+            rep.warn(where, f"unbekanntes Feld '{k}'")
     check_loc(rep, where, c.get("name"))
     b = c.get("behavior")
     if b not in BEHAVIORS:
@@ -487,6 +550,7 @@ def check_creature(rep, cid, where, c, spells, anim_sets):
     num(rep, where, c, "guard_restore", 1, 120)
     num(rep, where, look, "height", 0.4, 3)  # mehr lässt der Lader nicht zu
     check_reach(rep, where, c, spells)
+    check_phases(rep, where, c, spells, creatures)
 
 
 def balance_table(spells) -> str:
@@ -529,7 +593,7 @@ def main() -> int:
         check_spell(rep, sid, where, s, statuses, spells, catalog)
     anim_sets = load_anim_sets()
     for cid, where, c in creature_items:
-        check_creature(rep, cid, where, c, spells, anim_sets)
+        check_creature(rep, cid, where, c, spells, anim_sets, creatures)
     check_throwables(rep)
 
     if not args.quiet:

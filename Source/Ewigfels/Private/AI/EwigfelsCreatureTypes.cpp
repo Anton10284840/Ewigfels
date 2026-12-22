@@ -91,6 +91,63 @@ namespace
 		return Set;
 	}
 
+	void ReadSummon(const TSharedPtr<FJsonObject>& Obj, const FString& Field, FEwigfelsSummon& Out, const FString& Where, TArray<FString>& Errors)
+	{
+		const TSharedPtr<FJsonObject>* Entry = nullptr;
+		if (!Obj->TryGetObjectField(Field, Entry))
+		{
+			return;
+		}
+		FString Id;
+		if (!(*Entry)->TryGetStringField(TEXT("creature"), Id) || Id.IsEmpty())
+		{
+			Errors.Add(FString::Printf(TEXT("%s.%s: creature fehlt"), *Where, *Field));
+			return;
+		}
+		Out.Creature = FName(*Id);
+		Out.Count = FMath::Clamp(FMath::RoundToInt32(CreatureNum(*Entry, TEXT("count"), 1.f)), 1, 8);
+		(*Entry)->TryGetBoolField(TEXT("bound"), Out.bBound);
+	}
+
+	void ReadPhases(const TSharedPtr<FJsonObject>& Obj, FEwigfelsCreatureDef& Def, const FString& Where, TArray<FString>& Errors)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+		if (!Obj->TryGetArrayField(TEXT("phases"), List))
+		{
+			return;
+		}
+		for (int32 i = 0; i < List->Num(); ++i)
+		{
+			const FString At = FString::Printf(TEXT("%s.phases[%d]"), *Where, i);
+			const TSharedPtr<FJsonObject>* Entry = nullptr;
+			if (!(*List)[i]->TryGetObject(Entry))
+			{
+				Errors.Add(At + TEXT(": muss ein Objekt sein"));
+				continue;
+			}
+			FEwigfelsBossPhase Phase;
+			Phase.At = CreatureNum(*Entry, TEXT("at"), 0.f);
+			if (Phase.At <= 0.f || Phase.At > 1.f || (Def.Phases.Num() > 0 && Phase.At >= Def.Phases.Last().At))
+			{
+				Errors.Add(At + TEXT(": at muss zwischen 0 und 1 liegen und kleiner als in der Phase davor sein"));
+				continue;
+			}
+			Phase.Name = ReadCreatureLocText(*Entry, TEXT("name"));
+			TArray<FString> Spells;
+			(*Entry)->TryGetStringArrayField(TEXT("spells"), Spells);
+			for (const FString& Id : Spells) { Phase.Spells.Add(FName(*Id)); }
+			Phase.SpeedMultiplier = FMath::Clamp(CreatureNum(*Entry, TEXT("speed_mult"), 1.f), 0.1f, 3.f);
+			Phase.Invulnerable = FMath::Clamp(CreatureNum(*Entry, TEXT("invulnerable"), Phase.Invulnerable), 0.f, 10.f);
+			FString Ward;
+			if ((*Entry)->TryGetStringField(TEXT("ward"), Ward) && !EwigfelsSpells::ParseCategory(Ward, Phase.Ward))
+			{
+				Errors.Add(FString::Printf(TEXT("%s: unbekannter ward '%s'"), *At, *Ward));
+			}
+			ReadSummon(*Entry, TEXT("summon"), Phase.Summon, At, Errors);
+			Def.Phases.Add(MoveTemp(Phase));
+		}
+	}
+
 	FString CreatureDir()
 	{
 		return FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Data"), TEXT("Creatures"));
@@ -168,6 +225,16 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 		if (C->TryGetStringField(TEXT("ward"), S) && !EwigfelsSpells::ParseCategory(S, Def.Ward))
 		{
 			OutErrors.Add(FString::Printf(TEXT("%s: unbekannter ward '%s'"), *Where, *S));
+		}
+		ReadPhases(C, Def, Where, OutErrors);
+		ReadSummon(C, TEXT("on_death_spawn"), Def.OnDeathSpawn, Where, OutErrors);
+		const TSharedPtr<FJsonObject>* Surrender = nullptr;
+		if (C->TryGetObjectField(TEXT("surrender"), Surrender))
+		{
+			Def.Surrender.At = FMath::Clamp(CreatureNum(*Surrender, TEXT("at"), 0.f), 0.f, 0.9f);
+			Def.Surrender.Chance = FMath::Clamp(CreatureNum(*Surrender, TEXT("chance"), 1.f), 0.f, 1.f);
+			(*Surrender)->TryGetBoolField(TEXT("stay"), Def.Surrender.bStay);
+			Def.Surrender.Text = ReadCreatureLocText(*Surrender, TEXT("text"));
 		}
 		TArray<FString> Spells;
 		C->TryGetStringArrayField(TEXT("spells"), Spells);

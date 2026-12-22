@@ -1,0 +1,75 @@
+{
+  "_doc": "Spezialangriffe der Boss-Phasen (phases in Content/Data/Creatures, dritter und weitere spells). Die KI wirkt sie, sobald sie nachgeladen sind.",
+  "spells": [
+    {
+      "id": "glocke_wellengang", "name": {"de": "Wellengang", "en": "Swell"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 9, "cast_time": 1.2, "recovery": 0.8, "hands": "two", "unblockable": true,
+      "delivery": {"type": "ground", "radius": 380, "range": 3000, "delay": 1.1, "ticks": 2, "tick_interval": 0.9},
+      "effects": [{"type": "damage", "amount": 16, "element": "Quell"}, {"type": "knockback", "amount": 700, "up": 260}],
+      "vfx": {"color": "#4FA8D8", "scale": 1.6}
+    },
+    {
+      "id": "glocke_sturmlaeuten", "name": {"de": "Sturmläuten", "en": "Storm Toll"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 11, "cast_time": 1.4, "recovery": 1.4, "hands": "two",
+      "delivery": {"type": "projectile", "speed": 1300, "radius": 40, "range": 3200, "homing": 0.1, "burst": 6, "burst_interval": 0.22, "spread": 9},
+      "effects": [{"type": "damage", "amount": 9, "element": "Hall"}],
+      "vfx": {"color": "#9AF0FF", "scale": 1.0}
+    },
+    {
+      "id": "wurzel_sporenregen", "name": {"de": "Kranke Sporen", "en": "Sick Spores"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 10, "cast_time": 1.1, "recovery": 0.8, "hands": "two", "unblockable": true,
+      "delivery": {"type": "ground", "radius": 320, "range": 2400, "delay": 0.9, "ticks": 6, "tick_interval": 0.6},
+      "effects": [{"type": "damage", "amount": 6, "element": "Wachs"}, {"type": "status", "status": "spored", "duration": 4}],
+      "vfx": {"color": "#8FB83C", "scale": 1.3}
+    },
+    {
+      "id": "varn_schneewurf", "name": {"de": "Schneewurf", "en": "Snow Throw"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 5, "cast_time": 0.6, "recovery": 0.5, "hands": "one",
+      "delivery": {"type": "projectile", "speed": 2000, "radius": 20, "range": 2600, "homing": 0.25},
+      "effects": [{"type": "damage", "amount": 8, "element": "Firn"}, {"type": "status", "status": "chilled", "duration": 3}],
+      "vfx": {"color": "#E8F4FF", "scale": 0.7}
+    },
+    {
+      "id": "schmelzer_glutregen", "name": {"de": "Schlackenregen", "en": "Slag Rain"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 9, "cast_time": 1.2, "recovery": 1.0, "hands": "two",
+      "delivery": {"type": "projectile", "speed": 1500, "radius": 26, "range": 2800, "homing": 0.1, "burst": 7, "burst_interval": 0.14, "spread": 12},
+      "effects": [{"type": "damage", "amount": 8, "element": "Glut"}, {"type": "status", "status": "burning", "duration": 1.5}],
+      "vfx": {"color": "#FF7A2A", "scale": 0.8}
+    },
+    {
+      "id": "moorkoenigin_irrlichter", "name": {"de": "Irrlichter", "en": "Will-o'-Wisps"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 9, "cast_time": 1.0, "recovery": 0.7, "hands": "two",
+      "delivery": {"type": "projectile", "speed": 850, "radius": 24, "range": 3200, "homing": 0.8, "burst": 5, "burst_interval": 0.3, "spread": 16},
+      "effects": [{"type": "damage", "amount": 9, "element": "Glut"}],
+      "vfx": {"color": "#8CFFB0", "scale": 0.7}
+    },
+    {
+      "id": "moorkoenigin_sumpfflut", "name": {"de": "Steigender Sumpf", "en": "Rising Mire"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 13, "cast_time": 1.4, "recovery": 1.0, "hands": "two", "unblockable": true,
+      "delivery": {"type": "ground", "radius": 480, "range": 2600, "delay": 1.2, "ticks": 6, "tick_interval": 0.7},
+      "effects": [{"type": "damage", "amount": 7, "element": "Quell"}, {"type": "status", "status": "snared", "duration": 0.9}],
+      "vfx": {"color": "#4F7A50", "scale": 1.7}
+    },
+    {
+      "id": "mara_griffelwurf", "name": {"de": "Griffelwurf", "en": "Stylus Throw"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 5, "cast_time": 0.5, "recovery": 0.4, "hands": "one",
+      "delivery": {"type": "projectile", "speed": 2300, "radius": 20, "range": 2600, "homing": 0.2},
+      "effects": [{"type": "damage", "amount": 14, "element": "Hall"}],
+      "vfx": {"color": "#20242C", "glow_color": "#FFFFFF", "scale": 0.7}
+    },
+    {
+      "id": "mara_kristallregen", "name": {"de": "Kristallsplitter", "en": "Falling Crystal"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 7, "cast_time": 0.7, "recovery": 0.5, "hands": "two", "unblockable": true,
+      "delivery": {"type": "ground", "radius": 260, "range": 2600, "delay": 0.9, "ticks": 3, "tick_interval": 0.5},
+      "effects": [{"type": "damage", "amount": 11, "element": "Firn"}, {"type": "knockback", "amount": 260, "up": 120}],
+      "vfx": {"color": "#C8E8FF", "scale": 1.0}
+    },
+    {
+      "id": "puppe_hieb", "name": {"de": "Hölzerner Hieb", "en": "Wooden Swipe"}, "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 2.2, "cast_time": 0.75, "recovery": 0.7, "hands": "one",
+      "delivery": {"type": "cone", "range": 230, "angle": 80},
+      "effects": [{"type": "damage", "amount": 7, "element": "Grund"}, {"type": "knockback", "amount": 220, "up": 60}],
+      "vfx": {"color": "#F0C8E0", "scale": 0.45}
+    }
+  ]
+}

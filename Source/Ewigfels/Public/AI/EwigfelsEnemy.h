@@ -8,6 +8,7 @@
 #include "AI/EwigfelsCreatureTypes.h"
 #include "EwigfelsEnemy.generated.h"
 
+class UEwigfelsBossComponent;
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellCasterComponent;
 class UEwigfelsPlaceholderBody;
@@ -61,6 +62,21 @@ public:
 
 	UEwigfelsCombatComponent* GetCombat() const { return Combat; }
 	UEwigfelsSpellCasterComponent* GetCaster() const { return Caster; }
+	UEwigfelsBossComponent* GetBoss() const { return Boss; }
+
+	/** Angriffe der laufenden Kampfphase (sonst die des Typs). */
+	const TArray<FName>& GetActiveSpells() const;
+
+	/** Hat aufgegeben: neutral, kniet. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
+	bool IsSurrendered() const;
+
+	/** Tot oder aufgegeben: für Wellen und Quests erledigt. */
+	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
+	bool IsDefeated() const;
+
+	/** Lokal, alle Maschinen: Platzhalter-Körper geht in die Knie (echte Figuren zeigen ihre Taumel-Pose). */
+	void PlaySurrenderPose();
 
 	/** Gerade am Ausholen (Vorwarnung). Für HUD und Animation. */
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|AI")
@@ -102,6 +118,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI")
 	TObjectPtr<UEwigfelsCreatureBodyComponent> Body;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI")
+	TObjectPtr<UEwigfelsBossComponent> Boss;
 
 	virtual void NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation,
 		FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit) override;

@@ -70,6 +70,15 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Combat")
 	void SetInvulnerableFor(float Seconds);
 
+	/** Treffer drücken das Leben nicht unter diesen Anteil (Boss-Phasen, Aufgeben). 0 = aus. Nur Server. */
+	void SetHealthFloor(float Fraction) { HealthFloor = FMath::Clamp(Fraction, 0.f, 1.f); }
+
+	/** Stirbt sofort, an Schild, Untergrenze und Unverwundbarkeit vorbei. Nur Server. */
+	void Kill(AActor* Killer);
+
+	/** Alle Status weg, auch Schweben und Festhalten. Nur Server. */
+	void ClearStatuses();
+
 	/** Farbschild setzen (None = weg). Nur Server. */
 	void SetWard(EEwigfelsSpellCategory NewWard);
 
@@ -239,8 +248,10 @@ private:
 	EEwigfelsTeam Team = EEwigfelsTeam::Neutral;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Dead)
-	bool bSafe = false;
 	bool bDead = false;
+
+	/** Nur Server. */
+	bool bSafe = false;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Statuses)
 	TArray<FEwigfelsActiveStatus> ActiveStatuses;
@@ -256,5 +267,6 @@ private:
 
 	/** Nur Server. */
 	float InvulnerableEndTime = 0.f;
+	float HealthFloor = 0.f;
 	float DotAccumulator = 0.f;
 };
