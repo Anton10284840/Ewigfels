@@ -22,7 +22,8 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = ARGS[0] if ARGS else "."
 ONLY = ARGS[1].split(",") if len(ARGS) > 1 else []
 MATS = ["Stein", "Zier", "Dach", "Kupfer", "Glas", "GlasDunkel", "Holz", "Eisen", "Wasser", "Rune", "Pflaster",
-        "Gras", "Efeu", "Laub", "Erde", "Moertel", "Regen", "Gischt", "DingHolz", "DingEisen", "DingStoff", "DingGold"]
+        "Gras", "Efeu", "Laub", "Erde", "Moertel", "Regen", "Gischt", "DingHolz", "DingEisen", "DingStoff", "DingGold",
+        "Fels", "Wasserfall", "Nadel", "RuneFern"]
 MI = {n: i for i, n in enumerate(MATS)}
 rng = random.Random(11)
 

@@ -1,0 +1,26 @@
+# Schlossberg einbauen
+
+Das Hochschloss steht auf einem durchgehenden Berg vom See (-40 m) bis zum Gipfel (119 m). Der Himmelsturm reicht bis rund 340 m über den Hof (vorher war bei etwa 140 m Schluss). In Unreal noch nicht gelaufen.
+
+| Datei | Zweck |
+|---|---|
+| `Scripts/Blender/bergschloss_bauteile.py` | Berg, Uferweg, Wasserfälle, Himmelsturm, Krummturm, Kuppelturm, Viadukt, Runenring, Tannen; schreibt auch `berg_plaetze.json` |
+| `Scripts/Blender/hochschloss_bauteile.py` | bisherige Teile (`Fels` entfällt, `Waldfels` neu) |
+| `Content/Data/World/Benchmark_Hof.json` → `gebaeude.schloss` | was wo steht (hier ändern) |
+| `Scripts/Python/build_akademie.py` | neue Materialien `Fels`, `Wasserfall`, `Nadel`, `RuneFern`; setzt alles in die Karte |
+| `Scripts/Blender/schloss_vorschau.py` | Vorschaubilder ohne Unreal |
+| `Scripts/Tools/test_schlossberg.py` | Test: kein Turm schwebt, Hof, Waldrand und Bootsfahrt bleiben frei |
+
+## Reihenfolge am PC
+1. `blender -b --factory-startup -P Scripts/Blender/hochschloss_bauteile.py -- Saved/Akademie Waldfels`
+2. `blender -b --factory-startup -P Scripts/Blender/bergschloss_bauteile.py -- Saved/Akademie` (rund 30 s)
+3. Im Editor: `py ".../build_akademie.py" material import schloss`. Log auf `[Ewigfels Akademie]` prüfen („fehlt“, Material-Fehler, vor allem `M_Akad_Stein` und `M_Akad_Wasserfall`). `import` liest den ganzen Ordner neu ein. Das alte `SM_Akad_Fels` danach löschen.
+4. C++ ist unverändert, kein Build nötig.
+
+## Prüfen
+- **Vom Boot** (M101, Stufe `s3_laterne`): keine Lücke zwischen Berg und Wasser, kein Baukörper schwebt. Die Hilfsklötze und Zylinder unter dem Hof sind aus `M101.json` entfernt, der See ist größer (3 km).
+- **Hof, Tor und Waldweg:** begehbar wie vorher, Gegner finden ihren Weg (Kulisse ist vom Wegnetz ausgenommen).
+- **Startbildschirm:** Bildausschnitt prüfen, das Schloss ist viel höher.
+- **Bildrate** (Ziel: See rund 140, Kampf im Hof 105). Falls sie fällt, zuerst Schatten der 650 Tannen abschalten, dann ihre Zahl in `plaetze()` senken.
+- **Licht:** Abendsonne kommt von vorn. Morgens (etwa 7 bis 9 Uhr) steht sie hinter dem Berg, der Hof liegt dann im Schatten.
+- **Nacht und Regen:** Runenring darf nicht überstrahlen (`RuneFern`, Wert `Glow`).
