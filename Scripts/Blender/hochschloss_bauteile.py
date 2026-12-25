@@ -1,5 +1,6 @@
 """
 Hochschloss hinter dem Akademie-Hof: Rundturm, große Halle, Terrassenmauer, Bogenbrücke. Eigene Arbeit.
+Der Berg darunter und die großen Türme: bergschloss_bauteile.py.
 Steht 50–150 m weg: große Quader, aufgesetzte Fenster ohne Ausschnitt. Helfer aus akademie_bauteile.py.
 Danach im Editor: Scripts/Python/build_akademie.py import hof
 
@@ -274,32 +275,6 @@ def bruecke():
     return t
 
 
-def fels():
-    """Burgfelsen unter dem Hochschloss: zwei Stufen (21 und 42 m), fällt steil bis zum See (-42 m). Ursprung = Hofmitte, Blender-y = -Spiel-y."""
-    saat(106)
-    from mathutils import noise
-    t = Teil()
-    S = 2.5
-    xs, ys = [-230 + S * i for i in range(67)], [-135 + S * i for i in range(109)]   # x bis -65 (hinter der ersten Stützmauer)
-
-    def hoehe(x, y):
-        n = noise.fractal(Vector((x, y, 3.0)) * 0.035, 0.9, 2.1, 5)
-        g = -42.0
-        for x0, x1, yb, top in ((-150, -60, 62, 21.4), (-150, -106.5, 41, 43.3)):
-            if x > x1:   # vorne stehen die Stützmauern
-                continue
-            d = math.hypot(max(x0 - x, 0), max(abs(y) - yb, 0))
-            stufe = d * 1.7 + 5.0 * math.sin(d * 0.33 + n * 3) + n * 9.0 * min(d / 6.0, 1.0)
-            g = max(g, top - (max(stufe, 0.0) if d > 0 else 0.0))
-        return g
-
-    vs = [(x + (noise.noise(Vector((x, y, 9)) * 0.2) * 1.2 if x < -67 else 0.0), y, hoehe(x, y)) for x in xs for y in ys]
-    n = len(ys)
-    fs = [[i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1] for i in range(len(xs) - 1) for j in range(n - 1)]
-    t.add(vs, fs, "Stein", (0.3, 0.42, 0.5))
-    return t
-
-
 def waldfels():
     """Steilhang rings um den Waldboden, vom Rand hinunter bis zum See. Ursprung wie waldboden()."""
     saat(107)
@@ -316,9 +291,9 @@ def waldfels():
             d = max(d, -0.5)
             vs.append((x + nx * d, y + ny * d, oben + (-42.0 - oben) * a))
     fs = [[i * R + k, (i + 1) * R + k, (i + 1) * R + k + 1, i * R + k + 1] for i in range(len(rand) - 1) for k in range(R - 1)]
-    t.add(vs, [f[::-1] for f in fs], "Stein", (0.3, 0.42, 0.5))
+    t.add(vs, [f[::-1] for f in fs], "Fels", (0.42, 0.45, 0.5))
     return t
 
 
 if __name__ == "__main__":
-    ab.main({"SM_Akad_Waldfels": waldfels, "SM_Akad_Fels": fels, "SM_Akad_Rundturm": rundturm, "SM_Akad_Schlankturm": schlankturm, "SM_Akad_Halle": halle, "SM_Akad_Terrasse": terrasse, "SM_Akad_Bruecke": bruecke})
+    ab.main({"SM_Akad_Waldfels": waldfels, "SM_Akad_Rundturm": rundturm, "SM_Akad_Schlankturm": schlankturm, "SM_Akad_Halle": halle, "SM_Akad_Terrasse": terrasse, "SM_Akad_Bruecke": bruecke})

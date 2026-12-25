@@ -75,7 +75,7 @@ def do_import():
             continue
         ns = m.get_editor_property("nanite_settings")
         ns.set_editor_property("enabled", not any(k in f for k in ("Regen", "Dampf")))   # Nanite kann nicht durchsichtig
-        if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Wiese", "Kuebel")):   # dünne Blätter behalten in der Ferne ihre Fläche
+        if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Wiese", "Kuebel", "Tanne")):   # dünne Blätter behalten in der Ferne ihre Fläche
             try:
                 ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
             except Exception:
@@ -134,6 +134,10 @@ float unten = saturate(1 - P.z / 230) * (1 - saturate(N.z));
 col *= lerp(1, 0.52, unten * Schmutz * smoothstep(0.25, 0.75, mittel));
 float moos = smoothstep(0.56, 0.74, mittel * 0.62 + gross * 0.24 + saturate(N.z) * 0.2 + unten * 0.2) * Moos;
 col = lerp(col, float3(0.055, 0.075, 0.022) * lerp(0.6, 1.6, fein) * lerp(0.8, 1.25, detail.g), moos);
+float weit = R.f(P / 2600 + 5);                                               // Fels in der Ferne: Gesteinsbänke und Bergwiese
+col *= lerp(1, lerp(0.62, 1.22, smoothstep(0.35, 0.65, R.f(float3(P.xy / 5200, P.z / 340)))), Fels);
+float wiese = smoothstep(0.62, 0.8, N.z + (weit - 0.5) * 0.5) * Fels;
+col = lerp(col, lerp(float3(0.05, 0.068, 0.018), float3(0.13, 0.14, 0.04), weit) * lerp(0.75, 1.25, mittel), wiese); moos = max(moos, wiese);
 float rough = lerp(saturate(ro * RauMul), 0.95, moos);
 float oben = saturate(N.z * 1.6 - 0.5);
 float nass = Wet * lerp(0.55, 1, oben);
@@ -271,7 +275,7 @@ def mat_stein(name, code, extra):
     if extra:
         i.update(TexR=g.textur("TexR", tex("Rock058", "Roughness"), "m"), TexA=g.textur("TexA", tex("Rock058", "AO"), "m"), Tint=g.farbe("Tint", (0.3, 0.3, 0.3)),
                  Detail=g.scalar("Detail", 0.7), Streuung=g.scalar("Streuung", 0.25), Schmutz=g.scalar("Schmutz", 0.8), Moos=g.scalar("Moos", 0.8),
-                 RauMul=g.scalar("RauMul", 1.0), PfuetzeAn=g.scalar("PfuetzeAn", 0.0))
+                 RauMul=g.scalar("RauMul", 1.0), PfuetzeAn=g.scalar("PfuetzeAn", 0.0), Fels=g.scalar("Fels", 0.0))
     c = g.custom(code, i, {"Nout": 3, "Rout": 1, "Aout": 1})
     g.out(c, "return", "MP_BASE_COLOR")
     g.out(c, "Nout", "MP_NORMAL")
@@ -352,6 +356,29 @@ def mat_wasser():
     return g.fertig()
 
 
+def mat_see():
+    """Bergsee: drei Wellengrößen mit wandernden Böen, am Ufer ein Schaumsaum (Abstand aus den Distanzfeldern)."""
+    g = Graph("M_Akad_See")
+    g.m.set_editor_property("tangent_space_normal", False)
+    i = g.basis()
+    i.update(T=(g.node("Time"), ""), Weit=(g.node("PixelDepth"), ""), Ufer=(g.node("DistanceToNearestSurface"), ""), Wet=g.wetter("Wetness"))
+    c = g.custom(RAUSCH + """
+float2 k = 0; float e = 0.3, boe = smoothstep(0.35, 0.7, R.f(float3(P.xy / 9000 + T * 0.01, T * 0.02)));
+float3 p; float a;
+p = float3((P.xy + T * float2(60, 35)) / 420, T * 0.25); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.10;
+p = float3((P.xy + T * float2(-25, 40)) / 110, T * 0.5); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.13 * lerp(0.3, 1, boe) * saturate(1 - Weit / 30000);
+p = float3(P.xy / 24, T * 1.1); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.10 * lerp(0.2 + Wet, 1, boe) * saturate(1 - Weit / 5000);
+float u = max(Ufer, 0);
+float saum = smoothstep(0.5, 0.72, R.f(float3(P.xy / 60, T * 0.35)) + 0.32 * sin(u / 45 - T * 1.3) * exp(-u / 260) + 0.45 * exp(-u / 70) - 0.12 - 0.35 * smoothstep(0.35, 0.65, R.f(float3(P.xy / 170 + 9, T * 0.12)))) * exp(-u / 200) * 0.6 * smoothstep(0, 12, Ufer);
+Nout = normalize(float3(-k, 1));
+Rout = lerp(lerp(0.05, 0.16, saturate(Weit / 60000)), 0.6, saum);
+return lerp(float3(0.008, 0.028, 0.032), float3(0.7, 0.76, 0.76), saum);
+""", i, {"Nout": 3, "Rout": 1})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS")):
+        g.out(c, pin, p)
+    return g.fertig()
+
+
 def mat_blatt():
     """Gras, Efeu, Laub: zweiseitig mit durchscheinendem Licht. Eckenfarbe R/G = Ton, B = Höhe am Halm (nur Gras)."""
     g = Graph("M_Akad_Blatt")
@@ -388,6 +415,25 @@ def mat_regen():
     c = g.custom("float h = 1000; return float3(0, 0, Fall * h * (frac(VC.r - T * lerp(0.95, 1.15, frac(VC.r * 37))) - VC.r));",
                  {"VC": (g.node("VertexColor"), ""), "T": (g.node("Time"), ""), "Fall": g.scalar("Fall", 1.0)}, {})
     g.out(c, "", "MP_WORLD_POSITION_OFFSET")
+    return g.fertig()
+
+
+def mat_wasserfall():
+    """Fallendes Wasser: Strähnen laufen in der Welt nach unten, Eckenfarbe R = Dichte (Rand franst aus)."""
+    g = Graph("M_Akad_Wasserfall")
+    g.m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    g.m.set_editor_property("two_sided", True)
+    i = g.basis()
+    i["T"] = (g.node("Time"), "")
+    c = g.custom(RAUSCH + """
+float3 q = float3(P.xy / 55, (P.z + T * 1400) / 900);
+float a = R.f(q), b = R.f(q * 2.7 + 11), s = a * 0.65 + b * 0.35;
+Mout = smoothstep(0.62, 0.95, VC.r + s);
+Rout = lerp(0.12, 0.7, s);
+return lerp(float3(0.16, 0.27, 0.3), float3(0.82, 0.88, 0.9), smoothstep(0.38, 0.62, s));
+""", i, {"Mout": 1, "Rout": 1})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Mout", "MP_OPACITY_MASK"), ("Rout", "MP_ROUGHNESS")):
+        g.out(c, pin, p)
     return g.fertig()
 
 
@@ -436,7 +482,12 @@ def do_material():
     inst("Glas", gl, {"Glow": 0.8})
     inst("GlasDunkel", gl, {"Glow": 0.12})
     inst("Wasser", mat_wasser())
-    inst("Rune", mat_rune())
+    inst("See", mat_see())
+    ru = mat_rune()
+    inst("Rune", ru)
+    inst("RuneFern", ru, {"Glow": 9.0})
+    inst("Wasserfall", mat_wasserfall())
+    inst("Fels", s, {"Tile": 900, "Detail": 0.85, "NStr": 1.3, "Streuung": 0.12, "Moos": 0.35, "Schmutz": 0.5, "Fels": 1.0}, {"Tint": (0.215, 0.2, 0.178)})
     rg = mat_regen()
     inst("Regen", rg)
     inst("Gischt", rg, {"Fall": 0.0, "Deckung": 0.55})
@@ -444,6 +495,7 @@ def do_material():
     inst("Gras", b, {"Halm": 1.0, "Selten": 0.07}, {"FarbeA": (0.07, 0.125, 0.022), "FarbeB": (0.15, 0.21, 0.045), "FarbeC": (0.34, 0.28, 0.12)})
     inst("Efeu", b, {"Selten": 0.05, "Durch": 0.5}, {"FarbeA": (0.018, 0.042, 0.012), "FarbeB": (0.05, 0.088, 0.022), "FarbeC": (0.2, 0.045, 0.02)})
     inst("Laub", b, {"Selten": 0.25, "Durch": 0.6}, {"FarbeA": (0.16, 0.06, 0.018), "FarbeB": (0.32, 0.15, 0.035), "FarbeC": (0.3, 0.05, 0.02)})
+    inst("Nadel", b, {"Selten": 0.06, "Durch": 0.35}, {"FarbeA": (0.014, 0.034, 0.016), "FarbeB": (0.034, 0.066, 0.026), "FarbeC": (0.085, 0.075, 0.03)})
     d = mat_ding()
     inst("DingHolz", d, {"Art": 0.0, "Rau": 0.72}, {"Tint": (0.17, 0.09, 0.042)})
     inst("DingEisen", d, {"Art": 1.0, "Rau": 0.42}, {"Tint": (0.23, 0.225, 0.22)})
@@ -514,7 +566,7 @@ class Bau:
             self.setze("Efeu_" + e[0], e[1], e[2], e[3], e[4], e[5] if len(e) > 5 else 1.0, gruppe="Efeu")
 
     def schloss(self):
-        """Hochschloss hinter dem Westflügel: nur Kulisse, einzeln neu setzbar (Aufruf mit „schloss“)."""
+        """Schlossberg hinter dem Westflügel: nur Kulisse, einzeln neu setzbar (Aufruf mit „schloss“)."""
         for a in self.eas.get_all_level_actors():
             if str(a.get_folder_path()) == FOLDER + "/Schloss":
                 self.eas.destroy_actor(a)
@@ -524,7 +576,32 @@ class Bau:
             for i in range(seite["anzahl"]):
                 self.setze("Fluegel_" + "ABACABBC"[(i * 5 + seite["versatz"]) % 8], x0 + dx * i, y0 + dy * i, seite["z"], seite["yaw"], gruppe="Schloss")
         for t in g["schloss"]:
-            self.setze(t["teil"], *t["ort"], yaw=t.get("yaw", 0), scale=t.get("groesse", 1.0), gruppe="Schloss")
+            a = self.setze(t["teil"], *t["ort"], yaw=t.get("yaw", 0), scale=t.get("groesse", 1.0), gruppe="Schloss", neig=t.get("neig", 0))
+            if t["teil"] in ("Berg", "Waldfels", "Uferweg", "Wasserfall", "Runenring"):
+                self.nur_ansehen(a, t["teil"] in ("Wasserfall", "Runenring"))
+        see = self.setze("/Engine/BasicShapes/Plane", *g["see"]["ort"], scale=g["see"]["groesse"], gruppe="Schloss")
+        if see:
+            see.static_mesh_component.set_material(0, load(MAT + "/MI_Akad_See"))
+            see.static_mesh_component.set_editor_property("cast_shadow", False)
+            see.static_mesh_component.set_editor_property("affect_distance_field_lighting", False)   # sonst misst das Ufer den See selbst
+            self.nur_ansehen(see, True)
+        pfad = os.path.join(FBX_DIR, "berg_plaetze.json")   # Tannen und Weglaternen, von bergschloss_bauteile.py am Hang verteilt
+        if not os.path.exists(pfad):
+            return warn("fehlt: %s" % pfad)
+        with open(pfad) as f:
+            plaetze = json.load(f)
+        for teil, x, y, z, yaw, s in plaetze["tannen"] + plaetze["laternen"]:
+            self.nur_ansehen(self.setze(teil, x, y, z, yaw, s, gruppe="Schloss"), True)
+
+    @staticmethod
+    def nur_ansehen(a, durchlaessig):
+        """Kulisse außer Reichweite: kein Wegnetz, auf Wunsch keine Kollision."""
+        if not a:
+            return
+        c = a.static_mesh_component
+        c.set_editor_property("can_ever_affect_navigation", False)
+        if durchlaessig:
+            c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
 
     def im_beet(self, x, y, rand=0.0):
         b = self.cfg["beete"]

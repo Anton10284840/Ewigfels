@@ -6,6 +6,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Settings/EwigfelsSettings.h"
 #include "Styling/CoreStyle.h"
+#include "Styling/SlateStyle.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SSlider.h"
@@ -54,8 +55,8 @@ void SEwigfelsTitleWidget::Construct(const FArguments& InArgs)
 	if (!GIsEditor)
 	{
 		// Der blaue Standard-Rahmen der Engine stört, der goldene Strich zeigt die Auswahl schon
-		static FSlateNoResource NoFrame;
-		FCoreStyle::SetFocusBrush(&NoFrame);
+		// (FCoreStyle::SetFocusBrush stürzt mit der UnrealEditor.exe ab: dort ist nur der App-Stil gesetzt.) Der Stil löscht den Pinsel am Ende selbst.
+		static const bool bFrameOff = [] { static_cast<FSlateStyleSet&>(const_cast<ISlateStyle&>(FCoreStyle::Get())).Set("FocusRectangle", static_cast<FSlateBrush*>(new FSlateNoResource())); return true; }();
 	}
 	Menu = InArgs._Menu;
 	const bool bPause = Menu.IsValid() && Menu->IsPauseMenu();
