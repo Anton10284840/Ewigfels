@@ -981,6 +981,48 @@ def falterfluegel():
     return t
 
 
+def standspiegel():
+    """Hoher Ankleidespiegel im Holzrahmen auf Kufen, Glas zeigt nach +X. 1 m breit, 2,15 m hoch."""
+    t = Teil()
+    vor = Vector((1, 0, 0))
+    for y in (-0.44, 0.44):
+        t.bohle((0, y, 0.07), (0, y, 1.72), 0.09, 0.07, "Holz", oben=vor, r=0.014)
+        t.bohle((-0.34, y, 0.045), (0.34, y, 0.045), 0.08, 0.09, "Holz", r=0.02)
+        t.bohle((-0.24, y, 0.09), (-0.02, y, 0.42), 0.045, 0.05, "Holz")
+        t.dreh([(0.03, 1.72), (0.045, 1.735), (0.045, 1.75), (0.022, 1.765), (0.02, 1.785), (0.042, 1.82), (0.04, 1.85), (0.015, 1.88), (0, 1.885)], (0, y, 0), "Messing", 24)
+    t.bohle((0, -0.42, 0.2), (0, 0.42, 0.2), 0.12, 0.06, "Holz", oben=vor, r=0.012)
+    bogen = [(0.4 * math.cos(q), 1.7 + 0.4 * math.sin(q)) for q in np.linspace(0, math.pi, 25)]
+    umriss = [(0.4, 0.27)] + bogen + [(-0.4, 0.27)]
+    for a, b in zip(bogen, bogen[1:]):
+        t.bohle((0, *a), (0, *b), 0.085, 0.06, "Holz", oben=vor, r=0.014, wetter=0.4, hell=0.5)
+    for a, b in list(zip(umriss, umriss[1:])) + [(umriss[-1], umriss[0])]:   # schmale Messingleiste am Glas
+        t.bohle((0.034, a[0] * 0.965, a[1]), (0.034, b[0] * 0.965, b[1]), 0.014, 0.014, "Messing", oben=vor, r=0.004, wetter=0.2, hell=0.5)
+    n = len(umriss)
+    t.netz([(0.026, y, z) for y, z in umriss], [list(range(n))], [[(0, 0)] * n], "Spiegel", (0.5, 0, 0.5))
+    t.netz([(-0.02, y, z) for y, z in umriss], [list(range(n))[::-1]], [[(y, z) for y, z in umriss][::-1]], "Holz", (0.35, 0, 0.5))
+    return t
+
+
+def wegweiser():
+    """Holzpfosten mit einem Pfeilbrett (Schriftseite +X bei x = 8 cm, z = 1,85 m, Spitze nach -Y)."""
+    t = Teil()
+    t.bohle((0, 0, -0.25), (0, 0, 2.28), 0.115, 0.115, "Balken", oben=Vector((1, 0, 0)), r=0.018, krumm=0.012)
+    t.netz([(-0.09, -0.09, 2.27), (0.09, -0.09, 2.27), (0.09, 0.09, 2.27), (-0.09, 0.09, 2.27), (0, 0, 2.4)], [[3, 2, 1, 0], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]],
+           [[(0, 0), (0.18, 0), (0.18, 0.18), (0, 0.18)]] + [[(0, 0), (0.18, 0), (0.09, 0.13)]] * 4, "Schiefer")
+    um = [(0.22, 1.725), (0.235, 1.85), (0.22, 1.975), (-0.72, 1.98), (-0.89, 1.85), (-0.72, 1.72)]
+    ecken = [(x, y, z) for x in (0.082, 0.05) for y, z in um]
+    n = len(um)
+    kanten = [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]
+    t.netz(ecken, [list(range(n)), list(range(n))[::-1]], [[(z, y) for y, z in um], [(z, y) for y, z in um][::-1]], "HolzGrau", (0.8, 0.1, 0.4))
+    t.netz(ecken, kanten, [[(0, 0), (0.03, 0), (0.03, 0.2), (0, 0.2)]] * n, "HolzGrau", (0.35, 0.8, 0.4))
+    for z in (1.78, 1.92):
+        t.dreh([(0, 0.012), (0.012, 0.009), (0.017, 0), (0, 0)][::-1], (0.082, 0.0, z), "Eisen", 14, Matrix.Rotation(math.pi / 2, 3, "Y"))
+    for q in np.linspace(0, T2, 7)[:-1]:   # Steine am Fuß
+        r = rng.uniform(0.07, 0.12)
+        t.dreh([(0, -r), (r * 0.8, -r * 0.5), (r, 0.01), (r * 0.7, r * 0.45), (0, r * 0.6)], (0.15 * math.cos(q), 0.15 * math.sin(q), 0.01), "Uferfels", 14, eier=0.45)
+    return t
+
+
 def schilf():
     """Schilfbüschel, 1,6 m."""
     t = Teil()
@@ -1005,6 +1047,7 @@ TEILE = {
     "SM_Bett_A": lambda: bett(0), "SM_Bett_B": lambda: bett(1), "SM_Bett_C": lambda: bett(2),
     "SM_Nachttisch": nachttisch, "SM_Truhe": truhe, "SM_Kommode": kommode, "SM_Ofen": ofen, "SM_Haengelampe": lampe, "SM_Teppich": teppich, "SM_Saal_Kram": kram,
     "SM_Steg_A": lambda: steg(1), "SM_Steg_B": lambda: steg(2), "SM_Steg_C": lambda: steg(3), "SM_Steg_Laterne": stegkopf, "SM_Boot": boot, "SM_Ufer": ufer, "SM_Schilf": schilf, "SM_Falterfluegel": falterfluegel,
+    "SM_Standspiegel": standspiegel, "SM_Wegweiser": wegweiser,
 }
 
 
