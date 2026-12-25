@@ -356,6 +356,29 @@ def mat_wasser():
     return g.fertig()
 
 
+def mat_see():
+    """Bergsee: drei Wellengrößen mit wandernden Böen, am Ufer ein Schaumsaum (Abstand aus den Distanzfeldern)."""
+    g = Graph("M_Akad_See")
+    g.m.set_editor_property("tangent_space_normal", False)
+    i = g.basis()
+    i.update(T=(g.node("Time"), ""), Weit=(g.node("PixelDepth"), ""), Ufer=(g.node("DistanceToNearestSurface"), ""), Wet=g.wetter("Wetness"))
+    c = g.custom(RAUSCH + """
+float2 k = 0; float e = 0.3, boe = smoothstep(0.35, 0.7, R.f(float3(P.xy / 9000 + T * 0.01, T * 0.02)));
+float3 p; float a;
+p = float3((P.xy + T * float2(60, 35)) / 420, T * 0.25); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.10;
+p = float3((P.xy + T * float2(-25, 40)) / 110, T * 0.5); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.13 * lerp(0.3, 1, boe) * saturate(1 - Weit / 30000);
+p = float3(P.xy / 24, T * 1.1); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.10 * lerp(0.2 + Wet, 1, boe) * saturate(1 - Weit / 5000);
+float u = max(Ufer, 0);
+float saum = smoothstep(0.5, 0.72, R.f(float3(P.xy / 60, T * 0.35)) + 0.32 * sin(u / 45 - T * 1.3) * exp(-u / 260) + 0.45 * exp(-u / 70) - 0.12 - 0.35 * smoothstep(0.35, 0.65, R.f(float3(P.xy / 170 + 9, T * 0.12)))) * exp(-u / 200) * 0.6 * smoothstep(0, 12, Ufer);
+Nout = normalize(float3(-k, 1));
+Rout = lerp(lerp(0.05, 0.16, saturate(Weit / 60000)), 0.6, saum);
+return lerp(float3(0.008, 0.028, 0.032), float3(0.7, 0.76, 0.76), saum);
+""", i, {"Nout": 3, "Rout": 1})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS")):
+        g.out(c, pin, p)
+    return g.fertig()
+
+
 def mat_blatt():
     """Gras, Efeu, Laub: zweiseitig mit durchscheinendem Licht. Eckenfarbe R/G = Ton, B = Höhe am Halm (nur Gras)."""
     g = Graph("M_Akad_Blatt")
@@ -459,6 +482,7 @@ def do_material():
     inst("Glas", gl, {"Glow": 0.8})
     inst("GlasDunkel", gl, {"Glow": 0.12})
     inst("Wasser", mat_wasser())
+    inst("See", mat_see())
     ru = mat_rune()
     inst("Rune", ru)
     inst("RuneFern", ru, {"Glow": 9.0})
@@ -555,6 +579,12 @@ class Bau:
             a = self.setze(t["teil"], *t["ort"], yaw=t.get("yaw", 0), scale=t.get("groesse", 1.0), gruppe="Schloss", neig=t.get("neig", 0))
             if t["teil"] in ("Berg", "Waldfels", "Uferweg", "Wasserfall", "Runenring"):
                 self.nur_ansehen(a, t["teil"] in ("Wasserfall", "Runenring"))
+        see = self.setze("/Engine/BasicShapes/Plane", *g["see"]["ort"], scale=g["see"]["groesse"], gruppe="Schloss")
+        if see:
+            see.static_mesh_component.set_material(0, load(MAT + "/MI_Akad_See"))
+            see.static_mesh_component.set_editor_property("cast_shadow", False)
+            see.static_mesh_component.set_editor_property("affect_distance_field_lighting", False)   # sonst misst das Ufer den See selbst
+            self.nur_ansehen(see, True)
         pfad = os.path.join(FBX_DIR, "berg_plaetze.json")   # Tannen und Weglaternen, von bergschloss_bauteile.py am Hang verteilt
         if not os.path.exists(pfad):
             return warn("fehlt: %s" % pfad)

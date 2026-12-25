@@ -4,6 +4,7 @@
  "gebaeude": {
     "_schloss": "Schlossberg westlich vom Hof (Teile aus hochschloss_bauteile.py und bergschloss_bauteile.py), nur Kulisse. Stufen: 22, 44, 75 und 119 m, See auf -40 m. Tannen und Weglaternen kommen aus berg_plaetze.json.",
     "schloss_fluegel": [{"start": [-8600, -2250], "schritt": [0, 500], "anzahl": 10, "yaw": -90, "versatz": 2, "z": 2200}],
+    "see": {"ort": [0, -40000, -4000], "groesse": [3000, 3000, 1]},
     "schloss": [
       {"teil": "Berg", "ort": [0, 0, 0], "yaw": 0},
       {"teil": "Waldfels", "ort": [4800, 0, 0], "yaw": 0},

@@ -7,7 +7,7 @@
     {"id": "s0_falter", "spawn": [-20430, -60000, -3000], "yaw": 0, "rescue_z": -3300, "say": {"de": "Ein Glimmfalter! Fang ihn.", "en": "A glimmermoth! Catch it."}},
     {"id": "s1_boot", "spawn": [0, -50400, -3880], "yaw": 90, "fog": 5, "rescue_z": -3960, "delay": 0.5},
     {"id": "s2_lio", "fog": 5, "rescue_z": -3960},
-    {"id": "s3_laterne", "spawn": [0, -38170, -3920], "yaw": 90, "fog": 1.4, "rescue_z": -3990, "say": {"de": "Die Laterne geht aus. Lio zeigt dir das Schnippen.", "en": "The lantern goes out. Lio shows you how to snap."}},
+    {"id": "s3_laterne", "spawn": [0, -38170, -3920], "yaw": 108, "fog": 1.4, "rescue_z": -3990, "say": {"de": "Die Laterne geht aus. Lio zeigt dir das Schnippen.", "en": "The lantern goes out. Lio shows you how to snap."}},
     {"id": "s4_tor", "spawn": [12000, -349, 0], "yaw": 180, "ground": true, "delay": 4, "fog": 1.2, "rescue_z": -900, "say": {"de": "Folge Lio hinauf zum Tor", "en": "Follow Lio up to the gate"}},
     {"id": "s5_edda", "fog": 1, "rescue_z": -900}
   ],
@@ -102,7 +102,6 @@
     {"material": "/Game/Environment/Materials/MI_Akad_DingEisen.MI_Akad_DingEisen", "color": "202020", "loc": [-20350, -60000, -2682], "scale": [0.02, 0.02, 0.44], "collision": false, "stages": ["s0_falter"]},
     {"shape": "sphere", "color": "FFC98A", "glow": 8, "loc": [-19650, -60000, -2715], "scale": [0.16, 0.16, 0.22], "collision": false, "stages": ["s0_falter"]},
     {"material": "/Game/Environment/Materials/MI_Akad_DingEisen.MI_Akad_DingEisen", "color": "202020", "loc": [-19650, -60000, -2682], "scale": [0.02, 0.02, 0.44], "collision": false, "stages": ["s0_falter"]},
-    {"material": "/Game/Environment/Materials/MI_Akad_Wasser.MI_Akad_Wasser", "color": "0A1A24", "loc": [0, -40000, -4005], "scale": [3000.0, 3000.0, 0.1], "collision": false, "stages": ["s1_boot", "s2_lio", "s3_laterne"]},
     {"material": "/Game/Environment/Materials/MI_Akad_Erde.MI_Akad_Erde", "color": "2F2A20", "loc": [0, -53000, -3950], "scale": [70.0, 50.0, 1.0], "stages": ["s1_boot", "s2_lio"]},
     {"material": "/Game/Environment/Materials/MI_Akad_Stein.MI_Akad_Stein", "color": "4B4740", "loc": [-1500, -51800, -3870], "rot": [8, 10, 6], "scale": [4.2, 3.0, 2.6], "stages": ["s1_boot", "s2_lio"]},
     {"material": "/Game/Environment/Materials/MI_Akad_Stein.MI_Akad_Stein", "color": "4B4740", "loc": [1300, -52300, -3870], "rot": [8, 50, 6], "scale": [4.2, 3.0, 2.6], "stages": ["s1_boot", "s2_lio"]},
