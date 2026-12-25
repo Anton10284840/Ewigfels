@@ -596,8 +596,10 @@ def check_creature(rep, cid, where, c, spells, anim_sets, creatures):
     look = c.get("look") or {}
     for k in ("body", "accent", "eyes"):
         check_color(rep, f"{where} look.{k}", look.get(k))
-    for k in ("mesh", "static_mesh", "shield_mesh"):
+    for k in ("mesh", "static_mesh", "body_mesh", "shield_mesh"):
         check_path(rep, f"{where} look.{k}", look.get(k))
+    if look.get("motion", "hop") not in {"hop", "float", "stomp", "sway", "trot", "slither"}:
+        rep.error(where, f"look.motion '{look['motion']}' unbekannt (hop, float, stomp, sway, trot, slither)")
     if look.get("anim_set") and look["anim_set"] not in anim_sets.get(where.split(" ")[0], ()):
         rep.error(where, f"look.anim_set '{look['anim_set']}' fehlt in anim_sets derselben Datei")
     if "ward" in c and c["ward"] not in CATEGORIES - {"alle"}:

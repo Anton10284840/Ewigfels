@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "CoreMinimal.h"
+#include "AI/EwigfelsEnemy.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Containers/Ticker.h"
@@ -8,13 +9,14 @@
 #include "GameFramework/HUD.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
 #include "Misc/Paths.h"
 #include "UnrealClient.h"
 
 namespace
 {
 	/** Bilder von festen Standorten, z. B. um ein neues Gebäude von allen Seiten zu prüfen. */
-	FAutoConsoleCommandWithWorldAndArgs GPhotoTest(TEXT("Ewigfels.Test.Bilder"), TEXT("Freie Kamera, Bilder nach Saved/Screenshots/Bilder: je Bild x/y/z/zielx/ziely/zielz/bildwinkel, davor !Befehl_mit_Unterstrich [quit]"),
+	FAutoConsoleCommandWithWorldAndArgs GPhotoTest(TEXT("Ewigfels.Test.Bilder"), TEXT("Freie Kamera, Bilder nach Saved/Screenshots/Bilder: je Bild x/y/z/zielx/ziely/zielz/bildwinkel, davor !Befehl_mit_Unterstrich, Kreatur stellen: Id@x/y/z/blickrichtung [quit]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			TArray<TArray<double>> Views;
@@ -22,6 +24,20 @@ namespace
 			for (const FString& Arg : Args)
 			{
 				if (Arg.StartsWith(TEXT("!"))) { Commands.Add(Views.Num(), Arg.Mid(1).Replace(TEXT("_"), TEXT(" "))); }
+				FString Id, Spot;
+				if (Arg.Split(TEXT("@"), &Id, &Spot))
+				{
+					TArray<FString> At;
+					Spot.ParseIntoArray(At, TEXT("/"));
+					if (At.Num() == 4)
+					{
+						const FTransform TM(FRotator(0.f, FCString::Atof(*At[3]), 0.f), FVector(FCString::Atod(*At[0]), FCString::Atod(*At[1]), FCString::Atod(*At[2])));
+						AEwigfelsEnemy* Enemy = World->SpawnActorDeferred<AEwigfelsEnemy>(AEwigfelsEnemy::StaticClass(), TM, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+						Enemy->SetCreatureId(*Id);
+						UGameplayStatics::FinishSpawningActor(Enemy, TM);
+						if (AController* Mind = Enemy->GetController()) { Mind->SetActorTickEnabled(false); } // steht still
+					}
+				}
 				TArray<FString> Parts;
 				if (Arg.ParseIntoArray(Parts, TEXT("/")) == 7)
 				{

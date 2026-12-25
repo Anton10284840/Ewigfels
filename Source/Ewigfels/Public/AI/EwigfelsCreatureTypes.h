@@ -67,6 +67,9 @@ struct EWIGFELS_API FEwigfelsCreatureLook
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftClassPath AnimClass;
 	/** Festes Mesh statt Figur (Übungspuppe). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath StaticMesh;
+	/** Bewegter Körper ohne Knochen (Scripts/Blender/kreaturen.py), Motion: hop, float, stomp, sway, trot, slither. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath BodyMesh;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FName Motion;
 	/** Turmschild, schwebt vor dem Träger. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath ShieldMesh;
 };
