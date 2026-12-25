@@ -1,6 +1,6 @@
 # Schlossberg einbauen
 
-Das Hochschloss steht auf einem durchgehenden Berg vom See (-40 m) bis zum Gipfel (119 m). Der Himmelsturm reicht bis rund 340 m über den Hof (vorher war bei etwa 140 m Schluss). In Unreal noch nicht gelaufen.
+Das Hochschloss steht auf einem durchgehenden Berg vom See (-40 m) bis zum Gipfel (119 m). Der Himmelsturm reicht bis rund 340 m über den Hof (vorher war bei etwa 140 m Schluss). In Unreal eingebaut und geprüft am 25.12.2026. Der See steht jetzt fest in der Karte (`gebaeude.see`, Material `M_Akad_See`). Bilder von festen Standorten: `Ewigfels.Test.Bilder`.
 
 | Datei | Zweck |
 |---|---|
