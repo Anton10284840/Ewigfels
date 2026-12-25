@@ -231,6 +231,7 @@ UStaticMesh* EwigfelsSpellVisuals::GetShape(FName Shape)
 	if (Shape == TEXT("cylinder") || Shape == TEXT("lance")) { Name = TEXT("Cylinder"); }
 	else if (Shape == TEXT("cone"))                        { Name = TEXT("Cone"); }
 	else if (Shape == TEXT("cube"))                        { Name = TEXT("Cube"); }
+	else if (Shape == TEXT("plane"))                       { Name = TEXT("Plane"); }
 	return Cast<UStaticMesh>(LoadIfExists(FSoftObjectPath(FString::Printf(TEXT("/Engine/BasicShapes/%s.%s"), *Name, *Name))));
 }
 
@@ -336,6 +337,22 @@ AEwigfelsSpellFlash* EwigfelsSpellVisuals::SpawnFlash(UWorld* World, FName Shape
 	return Flash;
 }
 
+FSoftObjectPath EwigfelsSpellVisuals::ElementEffect(const FEwigfelsSpellDef& Spell, bool bImpact)
+{
+	const FEwigfelsSpellEffect* Effect = Spell.Effects.FindByPredicate([](const FEwigfelsSpellEffect& E) { return !E.Element.IsNone(); });
+	const FName Element = Effect ? Effect->Element : NAME_None;
+	const bool bGround = Spell.Delivery.Type == EEwigfelsSpellDelivery::Ground;
+	const TCHAR* Kind = TEXT("wachsschein");
+	if (Element == TEXT("Glut"))       { Kind = TEXT("glutweise"); }
+	else if (Element == TEXT("Firn"))  { Kind = TEXT("frostweise"); }
+	else if (bGround)                  { Kind = Element == TEXT("Quell") ? TEXT("flutweise") : TEXT("erdweise"); }
+	else if (Element == TEXT("Hall"))  { Kind = TEXT("reinklang_konter"); }
+	else if (Element == TEXT("Strom")) { Kind = TEXT("prellschlag"); }
+	else if (Element == TEXT("Grund")) { Kind = TEXT("felsfaust"); }
+	const FString Name = FString::Printf(TEXT("NS_%s%s"), Kind, bImpact ? TEXT("_Impact") : TEXT(""));
+	return FSoftObjectPath(FString::Printf(TEXT("/Game/VFX/Neu/%s.%s"), *Name, *Name));
+}
+
 void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, const FVector& Normal)
 {
 	const FRotator Rot = Normal.IsNearlyZero() ? FRotator::ZeroRotator : Normal.Rotation();
@@ -344,6 +361,12 @@ void EwigfelsSpellVisuals::PlayImpact(UWorld* World, const FEwigfelsSpellDef& Sp
 	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, Spell.Visual.ImpactNiagara, Location, Rot, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
 	{
 		LimitLifetime(Comp, Spell.Visual.ImpactDuration);
+		return;
+	}
+	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, ElementEffect(Spell, true), Location, Rot, Spell.Visual.Color,
+		FMath::Max(Spell.Visual.Scale, Spell.Delivery.ExplodeRadius / 150.f), Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	{
+		LimitLifetime(Comp, 1.5f);
 		return;
 	}
 	const float Size = Spell.Delivery.ExplodeRadius > 0.f ? Spell.Delivery.ExplodeRadius / 50.f : 0.9f * Spell.Visual.Scale;
@@ -382,8 +405,14 @@ void EwigfelsSpellVisuals::PlayGround(UWorld* World, const FEwigfelsSpellDef& Sp
 		LimitLifetime(Comp, Spell.Visual.ImpactDuration);
 		return;
 	}
-	// Platzhalter: Lichtsäule + Funken nach oben, an einer zufälligen Stelle im Kreis (Regen wirkt so verteilt)
+	// Ohne eigenen Effekt: Einschlag der passenden Elementarweise in den Farben des Zaubers, bei mehreren Ticks im Kreis verteilt
 	const FVector P = Location + (Spell.Delivery.Ticks > 1 ? FVector(FMath::RandPointInCircle(Radius * 0.6f), 0.f) : FVector::ZeroVector);
+	if (UNiagaraComponent* Comp = SpawnNiagaraAt(World, ElementEffect(Spell, true), P,
+		FRotator::ZeroRotator, Spell.Visual.Color, Spell.Visual.Scale, Spell.Visual.GlowColor, Spell.Visual.SparkColor))
+	{
+		LimitLifetime(Comp, 1.5f);
+		return;
+	}
 	SpawnFlash(World, TEXT("cylinder"), P + FVector(0.f, 0.f, 60.f), FRotator::ZeroRotator, Spell.Visual.Color,
 		FVector(0.2f, 0.2f, 0.4f), FVector(0.6f, 0.6f, 2.4f) * Spell.Visual.Scale, 0.25f, 6000.f, Radius * 2.f);
 	if (AEwigfelsSparkBurst* Sparks = World->SpawnActor<AEwigfelsSparkBurst>(AEwigfelsSparkBurst::StaticClass(), FTransform(P)))
@@ -1199,16 +1228,32 @@ AEwigfelsSpellFlash::AEwigfelsSpellFlash()
 void AEwigfelsSpellFlash::Setup(UStaticMesh* Shape, const FLinearColor& Color, const FVector& StartScale, const FVector& EndScale,
 	float Duration, float LightIntensity, float LightRadius)
 {
-	if (Shape)
+	// Flache Scheiben werden zu Runenkreisen (eine leuchtende Platte verdeckt Kampf und Boden)
+	UMaterialInterface* Circle = Shape && Shape == EwigfelsSpellVisuals::GetShape(TEXT("cylinder")) && EndScale.Z <= 0.13f
+		? Cast<UMaterialInterface>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(TEXT("/Game/Environment/Materials/M_Akad_Runenkreis.M_Akad_Runenkreis")))) : nullptr;
+	if (Circle)
 	{
-		Mesh->SetStaticMesh(Shape);
+		Mesh->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("plane")));
+		Material = UMaterialInstanceDynamic::Create(Circle, this);
+		Material->SetVectorParameterValue(TEXT("Color"), Color);
+		Mesh->SetMaterial(0, Material);
+		bHold = Duration > 0.7f;
 	}
-	Material = EwigfelsSpellVisuals::ApplyGlow(Mesh, Color, PeakGlow);
+	else
+	{
+		if (Shape)
+		{
+			Mesh->SetStaticMesh(Shape);
+		}
+		// Große Blitze (Phasenwechsel der Bosse) matter, sonst steht eine weiße Kugel vor dem Kampf
+		PeakGlow /= FMath::Square(FMath::Max(1.f, EndScale.GetMax() / 1.5f));
+		Material = EwigfelsSpellVisuals::ApplyGlow(Mesh, Color, PeakGlow);
+	}
 	// Halo: Endform x 1,6 (BasicShapes = 100 cm), nur bei kugeligen Blitzen, flache Ringe bleiben ohne.
 	// Vorher x 2,4 mit Glühen 8: überstrahlte die ganze Figur beim Mündungsblitz.
 	if (EndScale.Z > 0.1f)
 	{
-		HaloMaterial = EwigfelsSpellVisuals::AddHalo(Mesh, Color, EndScale.GetMax() * 160.f, 3.f);
+		HaloMaterial = EwigfelsSpellVisuals::AddHalo(Mesh, Color, EndScale.GetMax() * 160.f, 3.f / FMath::Max(1.f, EndScale.GetMax() / 1.5f));
 	}
 	From = StartScale;
 	To = EndScale;
@@ -1228,7 +1273,7 @@ void AEwigfelsSpellFlash::Tick(float DeltaSeconds)
 	const float T = FMath::Clamp(Age / Length, 0.f, 1.f);
 	const float Ease = 1.f - FMath::Square(1.f - T); // schnell auf, weich aus
 	SetActorScale3D(FMath::Lerp(From, To, Ease));
-	const float Fade = 1.f - T;
+	const float Fade = bHold ? FMath::Min(1.f, (1.f - T) * 4.f) : 1.f - T; // Warnkreise bleiben bis zum Einschlag lesbar
 	Light->SetIntensity(PeakLight * Fade * Fade);
 	if (Material)
 	{

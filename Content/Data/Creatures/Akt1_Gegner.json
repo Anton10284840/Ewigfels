@@ -173,6 +173,7 @@
       "element_mult": {"Grund": 1.25, "Firn": 1.25, "Quell": 0.5},
       "stagger_threshold": 60,
       "look": {"body": "#6A5A34", "accent": "#E8C870", "eyes": "#9AF0FF", "height": 3.0, "hood": false},
+      "master_spell": "glocke_echokranz",
       "phases": [
         {"at": 0.66, "name": {"de": "Die Wellen kommen", "en": "The waves are rising"}, "spells": ["glocke_schallring", "glocke_droehnen", "glocke_wellengang"]},
         {"at": 0.33, "name": {"de": "Der Riss bricht auf", "en": "The crack breaks open"}, "ward": "kontrolle", "spells": ["glocke_schallring", "glocke_droehnen", "glocke_wellengang", "glocke_sturmlaeuten"]}
@@ -229,6 +230,7 @@
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Mephisto/Meshes/Gideon_Mephisto.Gideon_Mephisto",
         "anim_set": "gideon"
       },
+      "master_spell": "faden_nadelhagel",
       "phases": [
         {"at": 1.0, "name": {"de": "Die Fäden spannen sich", "en": "The strings pull taut"}, "invulnerable": 0, "spells": ["faden_stich", "faden_netz"], "summon": {"creature": "Marionette", "count": 2, "bound": true}}
       ],
@@ -292,6 +294,7 @@
       "element_mult": {"Glut": 1.5, "Wachs": 0.5, "Quell": 0.75},
       "stagger_threshold": 60,
       "look": {"body": "#3E2E1E", "accent": "#8FA85A", "eyes": "#8A4DFF", "height": 3.0, "hood": false},
+      "master_spell": "wurzel_dornenwall",
       "phases": [
         {"at": 0.5, "name": {"de": "Der kranke Kern", "en": "The sick core"}, "ward": "kraft", "spells": ["wurzel_ranken", "wurzel_schlag", "wurzel_sporenregen"], "summon": {"creature": "Pilzbrut", "count": 4}}
       ],
@@ -320,6 +323,7 @@
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Tough/Meshes/Gideon_Tough.Gideon_Tough",
         "anim_set": "gideon"
       },
+      "master_spell": "varn_eisfaecher",
       "phases": [
         {"at": 0.6, "name": {"de": "Ohne Stimme", "en": "Without a voice"}, "speed_mult": 1.15, "spells": ["varn_speerstoss", "varn_schweigesiegel", "varn_schneewurf"], "summon": {"creature": "Firnfuchs_Takt", "count": 2}}
       ],
@@ -384,6 +388,7 @@
       "element_mult": {"Firn": 1.75, "Quell": 1.25, "Glut": 0.25, "Wachs": 0.5},
       "stagger_threshold": 65,
       "look": {"body": "#2A2420", "accent": "#FF5A1E", "eyes": "#FFD27A", "height": 3.0, "hood": false},
+      "master_spell": "schmelzer_kernbruch",
       "phases": [
         {"at": 0.66, "name": {"de": "Überdruck", "en": "Overpressure"}, "spells": ["schmelzer_lavawurf", "schmelzer_hammer", "schmelzer_glutregen"]},
         {"at": 0.33, "name": {"de": "Offener Kessel", "en": "Open furnace"}, "speed_mult": 1.4, "invulnerable": 2.0, "spells": ["schmelzer_lavawurf", "schmelzer_hammer", "schmelzer_glutregen"], "summon": {"creature": "Erzkriecher", "count": 2}}

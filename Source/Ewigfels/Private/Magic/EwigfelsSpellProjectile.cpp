@@ -214,6 +214,12 @@ void AEwigfelsSpellProjectile::ApplyVisuals()
 
 	Trail = EwigfelsSpellVisuals::SpawnNiagaraAttached(Collision, Spell->Visual.Niagara, Color, Spell->Visual.Scale,
 		Spell->Visual.GlowColor, Spell->Visual.SparkColor);
+	if (!Trail)
+	{
+		// Gegner ohne eigenen Effekt: Weise des gleichen Elements in den Farben des Zaubers
+		Trail = EwigfelsSpellVisuals::SpawnNiagaraAttached(Collision, EwigfelsSpellVisuals::ElementEffect(*Spell, false), Color, Spell->Visual.Scale,
+			Spell->Visual.GlowColor, Spell->Visual.SparkColor);
+	}
 	if (Trail)
 	{
 		Core->SetVisibility(false);

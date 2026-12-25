@@ -10,6 +10,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
+#include "Settings/EwigfelsDifficulty.h"
 #include "Ewigfels.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/GameInstance.h"
@@ -151,10 +152,14 @@ void UEwigfelsBossComponent::EnterPhase(int32 NewIndex)
 		Combat->SetInvulnerableFor(Phase->Invulnerable);
 		Combat->Stagger(Phase->Invulnerable);
 	}
-	if (Phase->Spells.Num() > 0)
+	const FEwigfelsCreatureDef* Def = Enemy->GetCreatureDef();
+	TArray<FName> Attacks = Phase->Spells.Num() > 0 ? Phase->Spells : Def->Spells;
+	if (FEwigfelsDifficulty::Get().bMasterSpells && !Def->MasterSpell.IsNone())
 	{
-		Enemy->GetCaster()->SetLoadout(Phase->Spells);
+		Attacks.AddUnique(Def->MasterSpell);
+		UE_LOG(LogEwigfels, Log, TEXT("%s: Meister-Angriff %s"), *GetNameSafe(GetOwner()), *Def->MasterSpell.ToString());
 	}
+	Enemy->GetCaster()->SetLoadout(Attacks);
 	Combat->SetWard(Phase->Ward);
 	Summon(Phase->Summon);
 	UE_LOG(LogEwigfels, Log, TEXT("%s: Phase %d (%s)"), *Enemy->GetCreatureId().ToString(), PhaseIndex + 1, *Phase->Name.ToString());

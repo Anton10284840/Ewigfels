@@ -631,7 +631,8 @@ FVector UEwigfelsSpellCasterComponent::ResolveGroundPoint(const FEwigfelsSpellDe
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsGroundSpell), false, Owner);
 	const FVector Top(Point.X, Point.Y, FMath::Max(Point.Z, From.Z) + 400.f);
 	const FVector Bottom(Point.X, Point.Y, FMath::Min(Point.Z, From.Z) - 1500.f);
-	if (GetWorld()->LineTraceSingleByChannel(Floor, Top, Bottom, ECC_WorldStatic, Params))
+	// Nur feste Welt: ein Kanal-Strahl bliebe auf dem Kopf der anvisierten Figur liegen
+	if (GetWorld()->LineTraceSingleByObjectType(Floor, Top, Bottom, FCollisionObjectQueryParams(ECC_WorldStatic), Params))
 	{
 		return Floor.ImpactPoint;
 	}

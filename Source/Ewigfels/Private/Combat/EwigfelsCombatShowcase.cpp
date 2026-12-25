@@ -5,6 +5,7 @@
 // "Ewigfels.Test.Gefecht [quit] [boss=Id]": alle Arena-Wellen (oder nur dieser Boss) gegen die echte Gegner-KI, die Figur zaubert von selbst die passende Farbe.
 
 #include "AI/EwigfelsBossComponent.h"
+#include "Settings/EwigfelsSettings.h"
 #include "Blueprint/AIBlueprintHelperLibrary.h"
 #include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemy.h"
@@ -404,10 +405,14 @@ namespace
 		World->GetTimerManager().SetTimer(G->Timer, FTimerDelegate::CreateLambda([G]() { StepGefecht(G); }), 0.45f, true);
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs GGefechtTest(TEXT("Ewigfels.Test.Gefecht"), TEXT("Alle Arena-Wellen oder einen Boss von selbst durchkaempfen [quit] [boss=Id]"),
+	FAutoConsoleCommandWithWorldAndArgs GGefechtTest(TEXT("Ewigfels.Test.Gefecht"), TEXT("Alle Arena-Wellen oder einen Boss von selbst durchkaempfen [quit] [boss=Id] [stufe=0-3]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			FName Boss;
+			for (const FString& Arg : Args)
+			{
+				FParse::Value(*Arg, TEXT("stufe="), UEwigfelsSettings::Get()->Difficulty); // nur für diesen Lauf, wird nicht gespeichert
+			}
 			for (const FString& A : Args)
 			{
 				if (A.StartsWith(TEXT("boss="))) { Boss = *A.RightChop(5); }

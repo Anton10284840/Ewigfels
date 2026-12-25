@@ -53,6 +53,7 @@ private:
 	float Age = 0.f;
 	float PeakLight = 0.f;
 	float PeakGlow = 30.f;
+	bool bHold = false;
 };
 
 /**
@@ -264,6 +265,9 @@ namespace EwigfelsSpellVisuals
 	EWIGFELS_API void PlayLandImpact(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, bool bBig);
 
 	/** Boden-Weise am Punkt: Tick -1 = Vorwarnung (vfx.niagara bzw. leuchtender Kreis), sonst eine Wirkung (impact_niagara bzw. Blitz + Funken). Lokal. */
+	/** Effekt der passenden Elementarweise für Zauber ohne eigenen (Gegner); gefärbt wird mit den Farben des Zaubers. */
+	EWIGFELS_API FSoftObjectPath ElementEffect(const FEwigfelsSpellDef& Spell, bool bImpact);
+
 	EWIGFELS_API void PlayGround(UWorld* World, const FEwigfelsSpellDef& Spell, const FVector& Location, int32 Tick);
 
 	/** Auslösen (Kegel-Welle, Area-Ring, Mündungsblitz an den Fingern). Lokal. */

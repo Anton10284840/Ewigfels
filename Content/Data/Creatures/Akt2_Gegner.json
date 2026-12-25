@@ -124,6 +124,7 @@
         "mesh": "/Game/ParagonGideon/Characters/Heroes/Gideon/Skins/Inquisitor/Meshes/Gideon_Inquisitor.Gideon_Inquisitor",
         "anim_set": "gideon"
       },
+      "master_spell": "mara_stillstand",
       "phases": [
         {"at": 1.0, "name": {"de": "Im Takt", "en": "In step"}, "invulnerable": 0, "ward": "kraft", "spells": ["mara_hieb", "mara_druckwelle"], "summon": {"creature": "Novize", "count": 4}},
         {"at": 0.65, "name": {"de": "Allein", "en": "Alone"}, "speed_mult": 1.1, "spells": ["mara_hieb", "mara_druckwelle", "mara_griffelwurf"]},
@@ -284,6 +285,7 @@
       "element_mult": {"Firn": 1.5, "Strom": 1.25, "Quell": 0.25},
       "stagger_threshold": 65,
       "look": {"body": "#2E3A26", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false},
+      "master_spell": "moorkoenigin_krallenlicht",
       "phases": [
         {"at": 0.66, "name": {"de": "Irrlichter erwachen", "en": "The wisps awaken"}, "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge", "moorkoenigin_irrlichter"]},
         {"at": 0.33, "name": {"de": "Der Sumpf steigt", "en": "The mire rises"}, "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge", "moorkoenigin_irrlichter", "moorkoenigin_sumpfflut"]}

@@ -157,10 +157,10 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	}
 	else if (Look.Look == TEXT("notes"))
 	{
-		// drei leuchtende Noten kreisen über dem Kopf
+		// drei leuchtende Noten kreisen über dem Kopf; klein und matt, sie schweben beim Begleiter dicht vor der Kamera
 		for (int32 i = 0; i < 3; ++i)
 		{
-			Add(TEXT("sphere"), FVector(0.f, 0.f, Half + 30.f), FVector(0.14f), FRotator::ZeroRotator, 12.f, 1.f, i * 2.f * PI / 3.f);
+			Add(TEXT("sphere"), FVector(0.f, 0.f, Half + 22.f), FVector(0.05f), FRotator::ZeroRotator, 0.5f, 1.f, i * 2.f * PI / 3.f);
 		}
 	}
 	else if (Look.Look == TEXT("flames"))

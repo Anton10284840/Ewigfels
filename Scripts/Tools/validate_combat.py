@@ -46,7 +46,7 @@ SPELL_FIELDS = {"id", "name", "description", "kind", "catalog_id", "school", "ch
                 "incantation", "recast", "on_land", "land_radius", "unblockable", "category"}
 CREATURE_FIELDS = {"id", "name", "faction", "behavior", "health", "walk_speed", "run_speed", "aggro_radius", "attack_range",
                    "preferred_range", "flee_range", "spells", "element_mult", "stagger_threshold", "guard", "guard_restore", "ward",
-                   "look", "animal", "phases", "surrender", "on_death_spawn"}
+                   "look", "animal", "phases", "master_spell", "surrender", "on_death_spawn"}
 STATUS_FIELDS = {"id", "name", "duration", "damage_per_second", "move_speed_mult", "action_speed_mult", "atem_regen_mult",
                  "stops_actions", "cancels", "escalate_at", "escalate_to", "color", "look", "breaks_on_damage", "reflects_projectiles",
                  "fall_speed", "climb_speed", "hidden", "ambush_mult", "reveal_radius", "shy_faction", "damage_taken_mult", "calms", "flees"}
@@ -475,6 +475,9 @@ def check_phases(rep, where, c, spells, creatures):
             check_reach(rep, at_where, {**c, "spells": p["spells"]}, spells)
         if "summon" in p:
             check_summon(rep, at_where + " summon", p["summon"], creatures)
+    master = c.get("master_spell")
+    if master and (master not in spells or not phases):
+        rep.error(where, f"master_spell '{master}' braucht einen vorhandenen Zauber und mindestens eine Phase")
     s = c.get("surrender")
     if s is not None:
         at = s.get("at")
