@@ -1,6 +1,9 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "UI/EwigfelsTitleMenu.h"
+#include "Settings/EwigfelsSettings.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Character/EwigfelsInputSetup.h"
 #include "Inventory/EwigfelsInventorySubsystem.h"
 #include "SEwigfelsTitleWidget.h"
 #include "Appearance/EwigfelsAppearanceComponent.h"
@@ -391,8 +394,29 @@ namespace
 		case 11: Shot(TEXT("2d_Komfort.png")); break;
 		case 12: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Difficulty); } break;
 		case 13: Shot(TEXT("2e_Schwierigkeit.png")); break;
-		case 14: Menu->Practice(); UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Editor offen=%d"), Creator->IsOpen()); Wait = 4.f; break;
-		case 15: Shot(TEXT("3_Editor.png")); break;
+		case 14: if (Menu->GetWidget()) { Menu->GetWidget()->ShowPage(SEwigfelsTitleWidget::EPage::Keys); } break;
+		case 15: Shot(TEXT("2f_Tasten.png")); break;
+		case 16: // echte Tastendrücke: Zeile „Vorwärts“ wählen, dann K; danach zurück auf den alten Stand
+		{
+			UEwigfelsSettings* S = UEwigfelsSettings::Get();
+			const TMap<FName, FKey> Old = S->Keys;
+			for (const FKey& Key : { EKeys::Enter, EKeys::K })
+			{
+				const FKeyEvent Event(Key, FModifierKeysState(), 0, false, 0, 0);
+				FSlateApplication::Get().ProcessKeyDownEvent(Event);
+				FSlateApplication::Get().ProcessKeyUpEvent(Event);
+			}
+			UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Vorwärts auf %s (soll K)"), *S->KeyFor(TEXT("Forward")).ToString());
+			S->Keys = Old;
+			UEwigfelsInputSetup::ReloadKeys();
+			TGuardValue<int32> Vision(S->ColorVision, 2);
+			TGuardValue<float> Strength(S->ColorVisionStrength, 1.f);
+			S->ApplyColorVision();
+			break;
+		}
+		case 17: Shot(TEXT("2g_Farben.png")); break;
+		case 18: UEwigfelsSettings::Get()->ApplyColorVision(); Menu->Practice(); UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] Editor offen=%d"), Creator->IsOpen()); Wait = 4.f; break;
+		case 19: Shot(TEXT("3_Editor.png")); break;
 		default:
 			UE_LOG(LogEwigfels, Display, TEXT("[Titel-Test] fertig"));
 			if (bQuit)

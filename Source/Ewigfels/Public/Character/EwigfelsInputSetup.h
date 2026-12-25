@@ -26,6 +26,9 @@ public:
 	/** Baut alle Aktionen und den Erkundungs-/Kampf-Kontext. */
 	static UEwigfelsInputSetup* Create(UObject* Outer);
 
+	/** Nach geänderter Tastenbelegung: alle laufenden Kontexte neu belegen. */
+	static void ReloadKeys();
+
 	UPROPERTY() TObjectPtr<UInputMappingContext> Context;
 
 	UPROPERTY() TObjectPtr<UInputAction> Move;
@@ -71,4 +74,7 @@ public:
 	/** Priorität unseres Kontexts: über IMC_Sandbox (0), unter Menüs wie dem Zauberbuch (100). */
 	static constexpr int32 ContextPriority = 10;
 	static constexpr int32 LayerPriority = 20;
+
+private:
+	void MapKeys();
 };

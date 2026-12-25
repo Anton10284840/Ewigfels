@@ -2,6 +2,7 @@
 
 #include "SEwigfelsTitleWidget.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
+#include "Character/EwigfelsInputSetup.h"
 #include "EwigfelsLanguage.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Settings/EwigfelsSettings.h"
@@ -134,6 +135,8 @@ void SEwigfelsTitleWidget::ShowPage(EPage NewPage)
 	}
 	Page = NewPage;
 	bConfirmNew = false;
+	WaitingFor = NAME_None;
+	bKeyRefused = false;
 	Rebuild();
 	if (FirstFocus.IsValid())
 	{
@@ -210,7 +213,21 @@ void SEwigfelsTitleWidget::BuildSettings()
 	UEwigfelsSettings* S = UEwigfelsSettings::Get();
 	switch (Page)
 	{
+	case EPage::Keys:
+		for (const FEwigfelsKeySlot& Slot : UEwigfelsSettings::KeySlots())
+		{
+			AddEntry(TAttribute<FText>::CreateLambda([this, S, Slot]()
+			{
+				const FText Key = WaitingFor != Slot.Id ? UEwigfelsSettings::KeyLabel(S->KeyFor(Slot.Id))
+					: bKeyRefused ? LOCTEXT("KeyRefused", "diese Taste ist fest vergeben") : LOCTEXT("KeyWait", "neue Taste drücken");
+				return FText::Format(LOCTEXT("Choice", "{0}: {1}"), Slot.Name, Key);
+			}), FText::GetEmpty(), [this, Id = Slot.Id]() { WaitingFor = Id; bKeyRefused = false; }, 17);
+		}
+		AddEntry(LOCTEXT("KeysReset", "Alle Tasten zurücksetzen"), FText::GetEmpty(), [S]() { S->Keys.Reset(); UEwigfelsInputSetup::ReloadKeys(); }, 17);
+		AddEntry(LOCTEXT("Back", "Zurück"), FText::GetEmpty(), [this]() { ShowPage(EPage::Controls); }, 17);
+		return;
 	case EPage::Controls:
+		AddEntry(LOCTEXT("PageKeys", "Tasten belegen"), FText::GetEmpty(), [this]() { ShowPage(EPage::Keys); });
 		AddSlider(LOCTEXT("AimPad", "Zielhilfe mit Controller"), S->AimAssistGamepad, 0.f, 1.f);
 		AddSlider(LOCTEXT("AimMouse", "Zielhilfe mit Maus"), S->AimAssistMouse, 0.f, 1.f);
 		AddSlider(LOCTEXT("LookPad", "Umsehen mit Controller"), S->LookSpeedGamepad, 0.5f, 2.f);
@@ -256,6 +273,17 @@ void SEwigfelsTitleWidget::BuildSettings()
 		AddToggle(LOCTEXT("Compass", "Kompass"), S->bCompass);
 		AddSlider(LOCTEXT("Shake", "Kamera-Wackeln"), S->CameraShake, 0.f, 1.f);
 		AddToggle(LOCTEXT("Flashes", "Helle Blitze"), S->bScreenFlashes);
+		AddChoice(LOCTEXT("ColorVision", "Farben anpassen bei"), [S]()
+		{
+			switch (S->ColorVision)
+			{
+			case 1: return LOCTEXT("ColorGreen", "Grünschwäche");
+			case 2: return LOCTEXT("ColorRed", "Rotschwäche");
+			case 3: return LOCTEXT("ColorBlue", "Blauschwäche");
+			default: return LOCTEXT("ColorNone", "keiner Farbschwäche");
+			}
+		}, [S]() { S->ColorVision = (S->ColorVision + 1) % 4; S->ApplyColorVision(); });
+		AddSlider(LOCTEXT("ColorStrength", "Stärke der Farbanpassung"), S->ColorVisionStrength, 0.f, 1.f);
 		break;
 	case EPage::Difficulty:
 	{
@@ -300,7 +328,7 @@ void SEwigfelsTitleWidget::PlayUi(FName Id) const
 	UEwigfelsSoundSubsystem::Play(Player ? Player->GetWorld() : nullptr, Id);
 }
 
-TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Label, const FText& Note, TFunction<void()> OnClick)
+TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Label, const FText& Note, TFunction<void()> OnClick, int32 Size)
 {
 	TSharedRef<TWeakPtr<SButton>> Self = MakeShared<TWeakPtr<SButton>>();
 	auto IsLit = [Self]()
@@ -309,11 +337,11 @@ TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Labe
 		return B.IsValid() && (B->IsHovered() || B->HasAnyUserFocus().IsSet());
 	};
 	TSharedPtr<SButton> Button;
-	List->AddSlot().AutoHeight().Padding(0.f, 3.f)
+	List->AddSlot().AutoHeight().Padding(0.f, Size / 9.f)
 	[
 		SAssignNew(Button, SButton)
 		.ButtonStyle(&FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("NoBorder"))
-		.ContentPadding(FMargin(6.f, 7.f))
+		.ContentPadding(FMargin(6.f, Size / 4.f))
 		.HAlign(HAlign_Left)
 		.OnHovered_Lambda([this]() { PlayUi(TEXT("UiWechsel")); })
 		.OnClicked_Lambda([this, OnClick]() { PlayUi(TEXT("UiOk")); OnClick(); return FReply::Handled(); })
@@ -331,7 +359,7 @@ TSharedRef<SButton> SEwigfelsTitleWidget::AddEntry(const TAttribute<FText>& Labe
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight()
 				[
-					SNew(STextBlock).Text(Label).Font(TiFont("Regular", 26, 20))
+					SNew(STextBlock).Text(Label).Font(TiFont("Regular", Size, 20))
 					.ColorAndOpacity_Lambda([IsLit]() { return FSlateColor(IsLit() ? TiGold : TiText); })
 					.ShadowOffset(FVector2D(0.f, 2.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.05f, 0.5f))
 				]
@@ -383,7 +411,7 @@ void SEwigfelsTitleWidget::AddSlider(const FText& Label, float& Value, float Min
 			.MinValue(Min).MaxValue(Max).StepSize(0.05f)
 			.RequiresControllerLock(false)
 			.Value_Lambda([Ptr]() { return *Ptr; })
-			.OnValueChanged_Lambda([Ptr](float New) { *Ptr = FMath::RoundToFloat(New * 20.f) / 20.f; })
+			.OnValueChanged_Lambda([Ptr](float New) { *Ptr = FMath::RoundToFloat(New * 20.f) / 20.f; if (Ptr == &UEwigfelsSettings::Get()->ColorVisionStrength) { UEwigfelsSettings::Get()->ApplyColorVision(); } })
 		]
 	];
 	*Self = Slider;
@@ -398,6 +426,39 @@ FReply SEwigfelsTitleWidget::OnFocusReceived(const FGeometry& MyGeometry, const 
 	return FirstFocus.IsValid() ? FReply::Handled().SetUserFocus(FirstFocus.ToSharedRef(), EFocusCause::SetDirectly) : FReply::Handled();
 }
 
+bool SEwigfelsTitleWidget::CaptureKey(const FKey& Key)
+{
+	if (WaitingFor.IsNone())
+	{
+		return false;
+	}
+	if (Key == EKeys::Escape || Key.IsGamepadKey())
+	{
+		WaitingFor = NAME_None; // abgebrochen
+	}
+	else if (UEwigfelsSettings::Get()->SetKey(WaitingFor, Key))
+	{
+		UEwigfelsInputSetup::ReloadKeys();
+		WaitingFor = NAME_None;
+		PlayUi(TEXT("UiOk"));
+	}
+	else
+	{
+		bKeyRefused = true;
+	}
+	return true;
+}
+
+FReply SEwigfelsTitleWidget::OnPreviewKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+	return CaptureKey(InKeyEvent.GetKey()) ? FReply::Handled() : FReply::Unhandled();
+}
+
+FReply SEwigfelsTitleWidget::OnPreviewMouseButtonDown(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent)
+{
+	return CaptureKey(MouseEvent.GetEffectingButton()) ? FReply::Handled() : FReply::Unhandled();
+}
+
 FReply SEwigfelsTitleWidget::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
 {
 	const FKey Key = InKeyEvent.GetKey();
@@ -405,7 +466,7 @@ FReply SEwigfelsTitleWidget::OnKeyDown(const FGeometry& MyGeometry, const FKeyEv
 	{
 		if (bSettings && Page != EPage::Overview)
 		{
-			ShowPage(EPage::Overview);
+			ShowPage(Page == EPage::Keys ? EPage::Controls : EPage::Overview);
 		}
 		else if (bSettings)
 		{
