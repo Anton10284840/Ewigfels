@@ -131,7 +131,7 @@ Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Reg
 - [ ] 61. 🤖 Leistung optimieren (flüssig auf deiner RTX 5070)
 - [ ] 62. 🟨 🤖 Balancing und Schwierigkeitsstufen (22.12.: vier Stufen und zwei Regler; fehlen zusätzliche Boss-Angriffe auf „Meister“ und Feinschliff nach echtem Spielen)
 - [ ] 63. 🤖 Englische Übersetzung (Texte fertig 22.12.; am PC noch po-fill, docs/LOCALIZATION.md §5)
-- [ ] 64. 🟨 🤖 Optionen: Grafik, Ton, Steuerung, Untertitel, Barrierefreiheit (22.12.: vier Seiten im Menü; fehlen Tastenbelegung und Farbenblind-Modus)
+- [x] 64. 🤖 Optionen: Grafik, Ton, Steuerung, Untertitel, Barrierefreiheit (22.12.: vier Seiten im Menü; 25.12.: freie Tastenbelegung für Maus und Tastatur, Farbanpassung bei Farbschwäche)
 - [ ] 65. 🤝 Koop für 2–4 Spieler einschalten und testen
 - [ ] 66. 👤 Komplett durchspielen (ca. 100 Std.)
 - [ ] 67. 🤖 Lizenzen in CREDITS.md final prüfen

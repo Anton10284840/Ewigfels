@@ -70,6 +70,11 @@ namespace
 		uint8 Shape = 2;
 	};
 
+	FGlyphInfo KeyCap(FName Id)
+	{
+		return { UEwigfelsSettings::KeyLabel(UEwigfelsSettings::Get()->KeyFor(Id)).ToString(), HudSoft, 2 };
+	}
+
 	FGlyphInfo GlyphInfo(AEwigfelsHUD::EAction Action, bool bPad)
 	{
 		using A = AEwigfelsHUD::EAction;
@@ -104,23 +109,28 @@ namespace
 		}
 		switch (Action)
 		{
-		case A::Move:         return { TEXT("WASD"), HudSoft, 2 };
-		case A::Sprint:       return { TEXT("Shift"), HudSoft, 2 };
-		case A::Jump:         return { TEXT("Leertaste"), HudSoft, 2 };
-		case A::Dodge:        return { TEXT("C"), HudSoft, 2 };
-		case A::Interact:     return { TEXT("E"), HudSoft, 2 };
-		case A::Cast:         return { TEXT("L-Maus"), HudSoft, 2 };
-		case A::Shield:       return { TEXT("R-Maus"), HudSoft, 2 };
+		case A::Move:
+		{
+			const FString Keys[] = { KeyCap(TEXT("Forward")).Label, KeyCap(TEXT("Left")).Label, KeyCap(TEXT("Backward")).Label, KeyCap(TEXT("Right")).Label };
+			const bool bShort = Keys[0].Len() + Keys[1].Len() + Keys[2].Len() + Keys[3].Len() == 4;
+			return { FString::Join(Keys, bShort ? TEXT("") : TEXT(" ")), HudSoft, 2 };
+		}
+		case A::Sprint:       return KeyCap(TEXT("Sprint"));
+		case A::Jump:         return KeyCap(TEXT("Jump"));
+		case A::Dodge:        return KeyCap(TEXT("Dodge"));
+		case A::Interact:     return KeyCap(TEXT("Interact"));
+		case A::Cast:         return KeyCap(TEXT("Cast"));
+		case A::Shield:       return KeyCap(TEXT("Shield"));
 		case A::SpellLayer:   return { TEXT("1–6"), HudSoft, 2 };
 		case A::Sets:         return { TEXT("F1–F4 / Mausrad"), HudSoft, 2 };
 		case A::Switch:       return { TEXT("Maus ruckartig"), HudSoft, 2 };
-		case A::LockOn:       return { TEXT("Tab"), HudSoft, 2 };
+		case A::LockOn:       return KeyCap(TEXT("LockOn"));
 		case A::QuickSlots:   return { TEXT("1–6"), HudSoft, 2 };
-		case A::Help:         return { TEXT("H"), HudSoft, 2 };
-		case A::Journal:      return { TEXT("J"), HudSoft, 2 };
-		case A::Map:          return { TEXT("M"), HudSoft, 2 };
-		case A::Finisher:     return { TEXT("G"), HudSoft, 2 };
-		case A::Book:         return { TEXT("B"), HudSoft, 2 };
+		case A::Help:         return KeyCap(TEXT("Help"));
+		case A::Journal:      return KeyCap(TEXT("Journal"));
+		case A::Map:          return KeyCap(TEXT("Map"));
+		case A::Finisher:     return KeyCap(TEXT("Finisher"));
+		case A::Book:         return KeyCap(TEXT("Book"));
 		case A::Confirm:      return { TEXT("Klick"), HudSoft, 2 };
 		case A::Back:         return { TEXT("Esc"), HudSoft, 2 };
 		case A::Browse:       return { TEXT("Q E / F1–F4"), HudSoft, 2 };
@@ -134,6 +144,7 @@ void AEwigfelsHUD::BeginPlay()
 {
 	Super::BeginPlay();
 	UEwigfelsSettings::Get()->ApplyMotionBlur();
+	UEwigfelsSettings::Get()->ApplyColorVision();
 	if (UEwigfelsCombatDirector* Director = GetWorld()->GetSubsystem<UEwigfelsCombatDirector>())
 	{
 		HitHandle = Director->OnHit.AddUObject(this, &AEwigfelsHUD::HandleHit);

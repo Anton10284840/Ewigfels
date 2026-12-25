@@ -5,6 +5,9 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "InputCoreTypes.h"
+#include "EnhancedInputLibrary.h"
+#include "Settings/EwigfelsSettings.h"
+#include "UObject/UObjectIterator.h"
 
 namespace
 {
@@ -15,21 +18,26 @@ namespace
 		return Action;
 	}
 
+	FKey OwnKey(FName Id)
+	{
+		return UEwigfelsSettings::Get()->KeyFor(Id);
+	}
+
 	/** W/S liegen auf der Y-Achse der 2D-Bewegung: Achsen tauschen (+ ggf. umdrehen). */
 	void MapWasd(UInputMappingContext* Ctx, UInputAction* Move)
 	{
 		UObject* Outer = Ctx;
-		FEnhancedActionKeyMapping& W = Ctx->MapKey(Move, EKeys::W);
+		FEnhancedActionKeyMapping& W = Ctx->MapKey(Move, OwnKey(TEXT("Forward")));
 		W.Modifiers.Add(NewObject<UInputModifierSwizzleAxis>(Outer));
 
-		FEnhancedActionKeyMapping& S = Ctx->MapKey(Move, EKeys::S);
+		FEnhancedActionKeyMapping& S = Ctx->MapKey(Move, OwnKey(TEXT("Backward")));
 		S.Modifiers.Add(NewObject<UInputModifierSwizzleAxis>(Outer));
 		S.Modifiers.Add(NewObject<UInputModifierNegate>(Outer));
 
-		FEnhancedActionKeyMapping& A = Ctx->MapKey(Move, EKeys::A);
+		FEnhancedActionKeyMapping& A = Ctx->MapKey(Move, OwnKey(TEXT("Left")));
 		A.Modifiers.Add(NewObject<UInputModifierNegate>(Outer));
 
-		Ctx->MapKey(Move, EKeys::D);
+		Ctx->MapKey(Move, OwnKey(TEXT("Right")));
 	}
 
 	void MapStick(UInputMappingContext* Ctx, UInputAction* Action, const FKey& Key, float DeadZone)
@@ -76,6 +84,30 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	S->Map          = MakeAction(S, TEXT("IA_Map"), EInputActionValueType::Boolean);
 	S->Bag          = MakeAction(S, TEXT("IA_Bag"), EInputActionValueType::Boolean);
 	S->Finisher     = MakeAction(S, TEXT("IA_Finisher"), EInputActionValueType::Boolean);
+	S->Swallow      = MakeAction(S, TEXT("IA_Swallow"), EInputActionValueType::Boolean);
+	S->LayerContext = NewObject<UInputMappingContext>(S, TEXT("IMC_Ewigfels_Zauberebene"));
+	S->MapKeys();
+	return S;
+}
+
+void UEwigfelsInputSetup::ReloadKeys()
+{
+	for (TObjectIterator<UEwigfelsInputSetup> It; It; ++It)
+	{
+		if (It->Context)
+		{
+			It->MapKeys();
+			UEnhancedInputLibrary::RequestRebuildControlMappingsUsingContext(It->Context);
+		}
+	}
+}
+
+void UEwigfelsInputSetup::MapKeys()
+{
+	UEwigfelsInputSetup* S = this;
+	UInputMappingContext* C = Context;
+	C->UnmapAll();
+	LayerContext->UnmapAll();
 
 	// Bewegen / Kamera
 	MapWasd(C, S->Move);
@@ -84,18 +116,18 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	MapStick(C, S->LookStick, EKeys::Gamepad_Right2D, 0.15f);
 
 	// Springen, Sprinten, Ausweichen
-	C->MapKey(S->Jump, EKeys::SpaceBar);
+	C->MapKey(S->Jump, OwnKey(TEXT("Jump")));
 	C->MapKey(S->Jump, EKeys::Gamepad_FaceButton_Bottom);
-	C->MapKey(S->Sprint, EKeys::LeftShift);
+	C->MapKey(S->Sprint, OwnKey(TEXT("Sprint")));
 	C->MapKey(S->Sprint, EKeys::Gamepad_LeftThumbstick);
 	C->MapKey(S->Dodge, EKeys::LeftAlt);
-	C->MapKey(S->Dodge, EKeys::C); // Alt kollidiert gern mit Windows/Editor, C als Zweitbelegung
+	C->MapKey(S->Dodge, OwnKey(TEXT("Dodge"))); // Alt kollidiert gern mit Windows/Editor, C als Zweitbelegung
 	C->MapKey(S->Dodge, EKeys::Gamepad_FaceButton_Right);
 
 	// Weisen
-	C->MapKey(S->CastBasic, EKeys::LeftMouseButton);
+	C->MapKey(S->CastBasic, OwnKey(TEXT("Cast")));
 	C->MapKey(S->CastBasic, EKeys::Gamepad_RightTrigger);
-	C->MapKey(S->Shield, EKeys::RightMouseButton);
+	C->MapKey(S->Shield, OwnKey(TEXT("Shield")));
 	C->MapKey(S->Shield, EKeys::Gamepad_LeftTrigger);
 	C->MapKey(S->Spell1, EKeys::One);
 	C->MapKey(S->Spell2, EKeys::Two);
@@ -115,29 +147,28 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	C->MapKey(S->SetCycle, EKeys::MouseWheelAxis);
 	C->MapKey(S->SpellLayer, EKeys::Gamepad_RightShoulder);
 	// Zauber-Ebene (RB gehalten): Face-Buttons im Uhrzeigersinn wie das Steuerkreuz, oben = Platz 1
-	S->LayerContext = NewObject<UInputMappingContext>(S, TEXT("IMC_Ewigfels_Zauberebene"));
 	S->LayerContext->MapKey(S->Spell1, EKeys::Gamepad_FaceButton_Top);
 	S->LayerContext->MapKey(S->Spell2, EKeys::Gamepad_FaceButton_Right);
 	S->LayerContext->MapKey(S->Spell3, EKeys::Gamepad_FaceButton_Bottom);
 	S->LayerContext->MapKey(S->Spell4, EKeys::Gamepad_FaceButton_Left);
 	S->LayerContext->MapKey(S->Spell5, EKeys::Gamepad_RightTrigger);
 	S->LayerContext->MapKey(S->Spell6, EKeys::Gamepad_LeftTrigger);
-	C->MapKey(S->Spellbook, EKeys::B);
+	C->MapKey(S->Spellbook, OwnKey(TEXT("Book")));
 	C->MapKey(S->Spellbook, EKeys::Gamepad_Special_Right);
 
 	// Ziel, Interaktion
 	C->MapKey(S->LockOn, EKeys::MiddleMouseButton);
-	C->MapKey(S->LockOn, EKeys::Tab);
+	C->MapKey(S->LockOn, OwnKey(TEXT("LockOn")));
 	C->MapKey(S->LockOn, EKeys::Gamepad_RightThumbstick);
 	// Maus: bei Lock-On per kurzem Ruck zur Seite (Figur), Mausrad gehört den Sets
 	C->MapKey(S->SwitchTarget, EKeys::Gamepad_LeftShoulder); // RB gehört der Zauber-Ebene
-	C->MapKey(S->Interact, EKeys::E);
+	C->MapKey(S->Interact, OwnKey(TEXT("Interact")));
 	C->MapKey(S->Interact, EKeys::Gamepad_FaceButton_Left);
-	C->MapKey(S->ToggleHelp, EKeys::H); // F1–F4 = Sets
-	C->MapKey(S->Journal, EKeys::J);
-	C->MapKey(S->Map, EKeys::M);
-	C->MapKey(S->Bag, EKeys::I);
-	C->MapKey(S->Finisher, EKeys::G);
+	C->MapKey(S->ToggleHelp, OwnKey(TEXT("Help"))); // F1–F4 = Sets
+	C->MapKey(S->Journal, OwnKey(TEXT("Journal")));
+	C->MapKey(S->Map, OwnKey(TEXT("Map")));
+	C->MapKey(S->Bag, OwnKey(TEXT("Bag")));
+	C->MapKey(S->Finisher, OwnKey(TEXT("Finisher")));
 	C->MapKey(S->Finisher, EKeys::Gamepad_FaceButton_Top); // RB+Y = Weise 1 (Ebene hat Vorrang)
 
 	// Zusammenspiel mit dem Game Animation Sample (IMC_Sandbox, niedrigere Priorität):
@@ -148,10 +179,21 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	{
 		PassThrough->bConsumeInput = false;
 	}
-	S->Swallow = MakeAction(S, TEXT("IA_Swallow"), EInputActionValueType::Boolean);
-	C->MapKey(S->Swallow, EKeys::R); // Sample: Ragdoll
-	C->MapKey(S->Swallow, EKeys::Q); // frühere Rad-Tasten: weiter schlucken, damit das Sample dort nichts auslöst
-	C->MapKey(S->Swallow, EKeys::F);
+	// R = Ragdoll im Sample, Q/F = frühere Rad-Tasten; dazu Standardtasten, die der Spieler frei gemacht hat
+	TArray<FKey> Unused = { EKeys::R, EKeys::Q, EKeys::F };
+	const TArray<FEwigfelsKeySlot> Slots = UEwigfelsSettings::KeySlots();
+	for (const FEwigfelsKeySlot& Slot : Slots)
+	{
+		Unused.AddUnique(Slot.Default);
+	}
+	for (const FEwigfelsKeySlot& Slot : Slots)
+	{
+		Unused.Remove(OwnKey(Slot.Id));
+	}
+	for (const FKey& Key : Unused)
+	{
+		C->MapKey(S->Swallow, Key);
+	}
 	C->MapKey(S->Journal, EKeys::Gamepad_Special_Left); // dort Y = Steuerung anzeigen
 
 	// Das Sample sprintet am Controller nur mit LB (bei uns: Ziel wechseln, wird geschluckt). Damit L3 dort weiter
@@ -160,5 +202,4 @@ UEwigfelsInputSetup* UEwigfelsInputSetup::Create(UObject* Outer)
 	{
 		C->MapKey(SampleSprint, EKeys::Gamepad_LeftThumbstick);
 	}
-	return S;
 }

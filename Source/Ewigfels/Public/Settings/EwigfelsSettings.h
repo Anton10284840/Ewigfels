@@ -3,8 +3,17 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "InputCoreTypes.h"
 #include "UObject/Object.h"
 #include "EwigfelsSettings.generated.h"
+
+/** Eine frei belegbare Taste (Maus/Tastatur). Controller, Zahlen und F1–F4 bleiben fest. */
+struct FEwigfelsKeySlot
+{
+	FName Id;
+	FText Name;
+	FKey Default;
+};
 
 /** Einstellungen des Spielers, gespeichert in Saved/Config (GameUserSettings.ini). Zugriff: UEwigfelsSettings::Get(). */
 UCLASS(Config = GameUserSettings)
@@ -94,6 +103,26 @@ public:
 	bool bMotionBlur = true;
 
 	void ApplyMotionBlur() const;
+
+	/** Farbfilter bei Farbschwäche: 0 aus, 1 Grün, 2 Rot, 3 Blau (Reihenfolge wie EColorVisionDeficiency). */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort", meta = (ClampMin = 0, ClampMax = 3))
+	int32 ColorVision = 0;
+
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Komfort", meta = (ClampMin = 0, ClampMax = 1))
+	float ColorVisionStrength = 0.7f;
+
+	void ApplyColorVision() const;
+
+	/** Nur vom Standard abweichende Tasten, Id aus KeySlots(). */
+	UPROPERTY(Config)
+	TMap<FName, FKey> Keys;
+
+	static TArray<FEwigfelsKeySlot> KeySlots();
+	FKey KeyFor(FName Id) const;
+	/** Belegt neu; war die Taste schon vergeben, tauschen beide. false = Taste ist fest vergeben. */
+	bool SetKey(FName Id, const FKey& Key);
+	/** Kurzer Name für Bildschirm und Menü. */
+	static FText KeyLabel(const FKey& Key);
 
 	/** Grafik läuft über UGameUserSettings der Engine; dort wird auch gespeichert. Stufe 0–3 (die niedrigste zählt). */
 	static int32 GetQuality();

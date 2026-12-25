@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "SEwigfelsJournalWidget.h"
+#include "Settings/EwigfelsSettings.h"
 #include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "World/EwigfelsMissionDirector.h"
@@ -753,21 +754,23 @@ FReply SEwigfelsJournalWidget::OnKeyDown(const FGeometry& Geometry, const FKeyEv
 		if (MapView.IsValid()) { MapView->bCross = bPad; }
 	}
 	const bool bShop = !Tabs.Contains(EJournalPage::Quests);
-	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Left || (Key == EKeys::J && Page == EJournalPage::Quests) || (Key == EKeys::M && Page == EJournalPage::Map)
-		|| (Key == EKeys::I && Page == EJournalPage::Bag))
+	const UEwigfelsSettings* Own = UEwigfelsSettings::Get();
+	const FKey QuestKey = Own->KeyFor(TEXT("Journal")), MapKey = Own->KeyFor(TEXT("Map")), BagKey = Own->KeyFor(TEXT("Bag"));
+	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Left || (Key == QuestKey && Page == EJournalPage::Quests) || (Key == MapKey && Page == EJournalPage::Map)
+		|| (Key == BagKey && Page == EJournalPage::Bag))
 	{
 		PlayUi(TEXT("UiWechsel"));
 		J->Close();
 	}
-	else if (Key == EKeys::Gamepad_FaceButton_Top || Key == EKeys::H)
+	else if (Key == EKeys::Gamepad_FaceButton_Top || Key == Own->KeyFor(TEXT("Help")))
 	{
 		J->CloseAndShowHelp();
 	}
+	else if (Key == QuestKey && !bShop) { ShowPage(EJournalPage::Quests); }
+	else if (Key == MapKey && !bShop) { ShowPage(EJournalPage::Map); }
+	else if (Key == BagKey && !bShop) { ShowPage(EJournalPage::Bag); }
 	else if (Key == EKeys::Q || Key == EKeys::Gamepad_LeftShoulder)  { SwitchPage(-1); }
 	else if (Key == EKeys::E || Key == EKeys::Gamepad_RightShoulder) { SwitchPage(1); }
-	else if (Key == EKeys::J && !bShop) { ShowPage(EJournalPage::Quests); }
-	else if (Key == EKeys::M && !bShop) { ShowPage(EJournalPage::Map); }
-	else if (Key == EKeys::I && !bShop) { ShowPage(EJournalPage::Bag); }
 	else if (HasList())
 	{
 		if (Key == EKeys::Up || Key == EKeys::W || Key == EKeys::Gamepad_DPad_Up || Key == EKeys::Gamepad_LeftStick_Up)               { Select(Selected - 1); }
