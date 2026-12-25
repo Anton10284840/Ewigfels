@@ -452,8 +452,8 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildHint()
 	}
 	else
 	{
-		Line = bPad ? LOCTEXT("HintMapPad", "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen     X: Markierung löschen     B: zurück")
-			: LOCTEXT("HintMapKey", "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen     Rechtsklick: Markierung löschen     Esc: zurück");
+		Line = bPad ? LOCTEXT("HintMapPad", "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen, auf Orten zweimal: hinreisen     X: Markierung löschen     B: zurück")
+			: LOCTEXT("HintMapKey", "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen, auf Orten zweimal: hinreisen     Rechtsklick: Markierung löschen     Esc: zurück");
 	}
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 8.f)

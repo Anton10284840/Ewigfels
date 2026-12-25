@@ -606,8 +606,10 @@ namespace
 					{
 						const FEwigfelsPlaceDef::FStop& S = Place->Stops[i];
 						const bool bKnown = J->GetStops().ContainsByPredicate([&S](const UEwigfelsJournalSubsystem::FStop& O) { return O.Location == S.Location; });
+						const bool bFoes = !J->CanTravel();
+						for (TActorIterator<AEwigfelsEnemy> It(Hands->GetWorld()); It; ++It) { It->Destroy(); } // mit Gegnern in der Nähe ist Reisen gesperrt
 						const bool bOk = J->Travel({ S.Name, S.Location, S.Yaw, NAME_None });
-						UE_LOG(LogEwigfels, Display, TEXT("[Reisebuch-Test] %s: bekannt=%d gereist=%d Abstand=%.0f"), *S.Name.ToString(), bKnown, bOk, FVector::Dist2D(Hands->GetPawn()->GetActorLocation(), S.Location));
+						UE_LOG(LogEwigfels, Display, TEXT("[Reisebuch-Test] %s: bekannt=%d vorher gesperrt=%d gereist=%d Abstand=%.0f"), *S.Name.ToString(), bKnown, bFoes, bOk, FVector::Dist2D(Hands->GetPawn()->GetActorLocation(), S.Location));
 						break;
 					}
 					if (i == Num) { Shot(TEXT("4_Gereist.png")); break; }

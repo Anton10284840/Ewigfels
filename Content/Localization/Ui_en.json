@@ -1,6 +1,12 @@
 {
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
+  {"de": "Finisher", "en": "Finisher"},
+  {"de": "Reisen geht gerade nicht", "en": "You can't travel right now"},
+  {"de": "Noch einmal A: hinreisen", "en": "Press A again to travel"},
+  {"de": "Noch einmal klicken: hinreisen", "en": "Click again to travel"},
+  {"de": "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen, auf Orten zweimal: hinreisen     X: Markierung löschen     B: zurück", "en": "Left stick: move     LT / RT: zoom     A: set marker, twice on a place: travel     X: remove marker     B: back"},
+  {"de": "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen, auf Orten zweimal: hinreisen     Rechtsklick: Markierung löschen     Esc: zurück", "en": "Drag: move     Wheel: zoom     Click: set marker, twice on a place: travel     Right click: remove marker     Esc: back"},
   {"de": "Vorwärts", "en": "Forward"},
   {"de": "Rückwärts", "en": "Backward"},
   {"de": "Nach links", "en": "Left"},
