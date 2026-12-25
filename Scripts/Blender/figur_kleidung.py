@@ -230,7 +230,7 @@ class Schrank:
         del größt
         return self.haengend(x, z0 - 0.04, z1, stark)
 
-    def umhang(self, saum, halb=2.35, weit=0.10, tiefe=0.022, falten=11, mat=S1, reihen=40, n=121, saat=0, off=0.028,
+    def umhang(self, saum, halb=2.35, weit=0.10, tiefe=0.022, falten=11, mat=S1, reihen=56, n=181, saat=0, off=0.028,
                vorn_offen=True):
         """Umhang über den Schultern, hinten lang. halb = Winkel ab Rückenmitte, den er unten bedeckt."""
         s = np.linspace(-1, 1, n)
@@ -254,11 +254,12 @@ class Schrank:
                 ko.append(np.array((r, min(h, ko[-1][1] - 0.004))))
             top = ko[-1]
             f = 0.55 * math.sin(falten * s[j] * math.pi + saat) + 0.45 * math.sin(falten * 0.57 * s[j] * math.pi + 1.3 + saat)
+            f = math.copysign(abs(f) ** 0.75, f) + 0.3 * math.sin(falten * 1.9 * s[j] * math.pi + 2.1 * saat)   # schmale Täler, breite Rücken
             for q in np.linspace(0, 1, 26)[1:]:
                 z = top[1] + (zend - top[1]) * q
                 koerper = self.strahl(self.b_lage, t, max(z, 0.62)) + 0.03
                 frei = top[0] + 0.018 * math.sin(min(q * 5, 1) * math.pi / 2) + weit * q ** 1.3
-                ko.append(np.array((max(koerper if z > 0.6 else 0, frei) + tiefe * f * stufe(np.array(q), 0.02, 0.6), z)))
+                ko.append(np.array((max(koerper if z > 0.6 else 0, frei) + tiefe * f * (0.35 * stufe(np.array(q), 0.0, 0.2) + 0.65 * stufe(np.array(q), 0.1, 0.9)), z)))
             ko = np.array(ko)
             l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ko, axis=0), axis=1))]
             u = np.linspace(0, l[-1], reihen)
@@ -528,10 +529,10 @@ class Schrank:
         return self.F.fest(x, spine_05=0.8, neck_01=0.2)
 
     def umhang_reise(self):
-        return plus(self.umhang(0.22, 2.2, 0.10, 0.022, 10), self._kapuze_unten(), self._schliesse()), 0.005
+        return plus(self.umhang(0.22, 2.2, 0.10, 0.030, 10, saat=0.6), self._kapuze_unten(), self._schliesse()), 0.005
 
     def umhang_turm(self):
-        u = self.umhang(0.14, 2.45, 0.14, 0.026, 12, saat=1.7)
+        u = self.umhang(0.14, 2.45, 0.14, 0.034, 12, saat=1.7)
         kr = self.kragen(0.075, 0.030, 0.030, S2, offen=0.75, z0=1.425)
         s = self.umhang(1.20, 2.55, 0.012, 0.004, 6, S2, reihen=16, off=0.046)
         s.abstand(u, 0.009, 2)

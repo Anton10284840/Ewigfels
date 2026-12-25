@@ -19,6 +19,7 @@ import unreal
 MAP_PATH = "/Game/Maps/L_Benchmark_Hof"
 DEST = "/Game/Environment/Academy"
 MAT = "/Game/Environment/Materials"
+PRAEFIX = "MI_Akad_"   # build_prolog.py nimmt einen eigenen
 ACG = "/Game/Environment/Textures/ambientCG"
 TAG, FOLDER = "Benchmark", "Benchmark/Akademie"
 FBX_DIR = os.environ.get("EWIGFELS_AKADEMIE_FBX") or os.path.abspath(os.path.join(unreal.Paths.project_saved_dir(), "Akademie"))
@@ -96,7 +97,7 @@ def assign_slots(mesh):
     slots = mesh.get_editor_property("static_materials")
     for i, s in enumerate(slots):
         name = str(s.get_editor_property("imported_material_slot_name")) or str(s.get_editor_property("material_slot_name"))
-        path = "%s/MI_Akad_%s" % (MAT, name)
+        path = "%s/%s%s" % (MAT, PRAEFIX, name)
         if eal.does_asset_exist(path):
             mesh.set_material(i, unreal.load_asset(path))
         else:
@@ -508,7 +509,7 @@ def mat_rune():
 
 
 def inst(name, parent, scal=None, vec=None, texs=None):
-    n = "MI_Akad_" + name
+    n = PRAEFIX + name
     path = "%s/%s" % (MAT, n)
     mi = unreal.load_asset(path) if eal.does_asset_exist(path) else tools.create_asset(n, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
     mel.clear_all_material_instance_parameters(mi)
