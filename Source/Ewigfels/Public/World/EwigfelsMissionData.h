@@ -60,6 +60,9 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	FName Beard;
 	FString HairColor;
 	FString SkinColor;
+	/** Kein Mensch: dieses feste Mesh, bewegt wie eine Kreatur (sprechender Teekessel). */
+	FSoftObjectPath Mesh;
+	FName Motion;
 	/** Slot → (Teil, Farbe). */
 	TMap<FName, TPair<FName, FString>> Outfit;
 
@@ -70,7 +73,7 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 struct EWIGFELS_API FEwigfelsMissionProp
 {
 	FName Id;
-	/** moth (flattert, muss gefangen werden) oder lantern (wird angezündet). */
+	/** moth (flattert, muss gefangen werden), lantern (wird angezündet) oder runes (Trittplatten in der richtigen Reihenfolge). */
 	FName Kind = TEXT("lantern");
 	/** Meldung ans Questsystem, wenn fertig. */
 	FName Report = TEXT("interact");
@@ -79,6 +82,8 @@ struct EWIGFELS_API FEwigfelsMissionProp
 	FText Prompt;
 	/** Ein Ort je Versuch: der Falter flüchtet, die Laterne braucht nur einen. */
 	TArray<FVector> Spots;
+	/** Nur runes: falsche Platten. Wer drauftritt, rutscht zum Start der Etappe zurück. */
+	TArray<FVector> Wrong;
 	/** So oft drücken bis fertig. */
 	int32 Steps = 1;
 	/** Hinweis nach jedem Versuch. */

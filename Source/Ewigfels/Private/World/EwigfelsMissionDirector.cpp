@@ -640,6 +640,15 @@ void AEwigfelsMissionDirector::CheckTutorial()
 	}
 }
 
+void AEwigfelsMissionDirector::ReturnToStageStart()
+{
+	const FEwigfelsMissionDef* Def = FEwigfelsMissionDef::Find(MissionId);
+	if (Def && TeleportToStage(*Def, StageId))
+	{
+		FadePlayers(false);
+	}
+}
+
 void AEwigfelsMissionDirector::CheckRescue(const FEwigfelsMissionDef& Def)
 {
 	const FEwigfelsMissionStage* Stage = Def.Stages.Find(StageId);
