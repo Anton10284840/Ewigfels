@@ -264,6 +264,68 @@
      },
      "label": "Nocturna"
     }
+   ],
+   "stops": [
+    {
+     "name": {
+      "de": "Marktbrunnen",
+      "en": "Market Fountain"
+     },
+     "loc": [
+      -450,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "name": {
+      "de": "Handwerkergasse",
+      "en": "Craftsmen's Lane"
+     },
+     "loc": [
+      -5000,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "name": {
+      "de": "Uferweg",
+      "en": "Shore Path"
+     },
+     "loc": [
+      600,
+      -4600,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "name": {
+      "de": "Grubenweg",
+      "en": "Quarry Path"
+     },
+     "loc": [
+      -1000,
+      4600,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "name": {
+      "de": "Badeweg",
+      "en": "Bathing Path"
+     },
+     "loc": [
+      4200,
+      800,
+      0
+     ],
+     "yaw": 180
+    }
    ]
   },
   "L_Benchmark_Hof": {
@@ -281,6 +343,56 @@
       "en": "Walk to Kesselbrunn"
      },
      "label": "Kesselbrunn"
+    }
+   ],
+   "stops": [
+    {
+     "name": {
+      "de": "Brunnenhof",
+      "en": "Fountain Court"
+     },
+     "loc": [
+      -1650,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "name": {
+      "de": "Kreuzgang",
+      "en": "Cloister"
+     },
+     "loc": [
+      -2700,
+      2760,
+      0
+     ],
+     "yaw": -3
+    },
+    {
+     "name": {
+      "de": "Turmwinkel",
+      "en": "Tower Corner"
+     },
+     "loc": [
+      700,
+      -1700,
+      0
+     ],
+     "yaw": 135
+    },
+    {
+     "name": {
+      "de": "Waldtor",
+      "en": "Forest Gate"
+     },
+     "loc": [
+      5700,
+      -420,
+      0
+     ],
+     "yaw": 180
     }
    ]
   }

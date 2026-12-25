@@ -72,8 +72,22 @@ bool FEwigfelsPlaceDef::Parse(const FString& Json, TMap<FName, FEwigfelsPlaceDef
 		{
 			Def.Signs.Add({ Name(O, TEXT("to")), N.Location, N.Yaw, EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("prompt"))), EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("label"))) });
 		}, OutError);
+		Each(TEXT("stops"), [&](const TSharedPtr<FJsonObject>&, const FEwigfelsMissionNpc& N) { Def.Stops.Add({ N.Name, N.Location, N.Yaw }); }, OutError);
 	}
 	return true;
+}
+
+FName FEwigfelsPlaceDef::MapOf(const UWorld& World)
+{
+	return FName(*FPackageName::GetShortName(UWorld::RemovePIEPrefix(World.GetPackage()->GetName())));
+}
+
+FVector FEwigfelsPlaceDef::Ground(const UWorld& World, FVector Spot)
+{
+	FHitResult Hit;
+	// Von Kopfhöhe nach unten: Stände haben ein Dach
+	if (World.LineTraceSingleByChannel(Hit, Spot + FVector(0.0, 0.0, 160.0), Spot - FVector(0.0, 0.0, 600.0), ECC_WorldStatic)) { Spot.Z = Hit.ImpactPoint.Z; }
+	return Spot;
 }
 
 const FEwigfelsPlaceDef* FEwigfelsPlaceDef::Find(FName Map)
@@ -102,19 +116,13 @@ bool UEwigfelsPlacesSubsystem::DoesSupportWorldType(const EWorldType::Type World
 void UEwigfelsPlacesSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 {
 	Super::OnWorldBeginPlay(InWorld);
-	const FName Map(*FPackageName::GetShortName(UWorld::RemovePIEPrefix(InWorld.GetPackage()->GetName())));
+	const FName Map = FEwigfelsPlaceDef::MapOf(InWorld);
 	const FEwigfelsPlaceDef* Place = FEwigfelsPlaceDef::Find(Map);
 	if (!Place || InWorld.GetNetMode() == NM_Client)
 	{
 		return;
 	}
-	auto Ground = [&InWorld](FVector Spot)
-	{
-		FHitResult Hit;
-		// Von Kopfhöhe nach unten: Stände haben ein Dach
-		if (InWorld.LineTraceSingleByChannel(Hit, Spot + FVector(0.0, 0.0, 160.0), Spot - FVector(0.0, 0.0, 600.0), ECC_WorldStatic)) { Spot.Z = Hit.ImpactPoint.Z; }
-		return Spot;
-	};
+	auto Ground = [&InWorld](const FVector& Spot) { return FEwigfelsPlaceDef::Ground(InWorld, Spot); };
 	for (int32 i = 0; i < Place->People.Num(); ++i)
 	{
 		const FEwigfelsMissionNpc& Npc = Place->People[i].Npc;
@@ -266,33 +274,36 @@ const FEwigfelsPlaceDef::FSign* AEwigfelsSignpost::GetSign() const
 	return Place && Place->Signs.IsValidIndex(Index) ? &Place->Signs[Index] : nullptr;
 }
 
-bool AEwigfelsSignpost::IsBusy() const
+bool AEwigfelsSignpost::CanTravel(const UWorld* World)
 {
-	const AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld());
-	return Director && Director->IsMissionActive();
+	const AEwigfelsMissionDirector* Director = World ? AEwigfelsMissionDirector::Find(World) : nullptr;
+	return World && World->GetNetMode() == NM_Standalone && !(Director && Director->IsMissionActive());
 }
 
 FText AEwigfelsSignpost::GetInteractPrompt_Implementation() const
 {
 	const FEwigfelsPlaceDef::FSign* Sign = GetSign();
-	return Sign && HasAuthority() && !IsBusy() ? Sign->Prompt : FText::GetEmpty();
+	return Sign && CanTravel(GetWorld()) ? Sign->Prompt : FText::GetEmpty();
 }
 
 void AEwigfelsSignpost::Interact_Implementation(APawn* InstigatorPawn)
 {
 	const FEwigfelsPlaceDef::FSign* Sign = GetSign();
-	// Im Koop reist noch niemand: der Kartenwechsel für alle kommt mit den Regionen
-	if (!Sign || !HasAuthority() || IsBusy() || GetNetMode() != NM_Standalone)
+	if (Sign && InstigatorPawn && CanTravel(GetWorld()))
 	{
-		return;
+		TravelTo(InstigatorPawn, Sign->To);
 	}
-	UEwigfelsAppearanceSubsystem* Looks = GetGameInstance()->GetSubsystem<UEwigfelsAppearanceSubsystem>();
-	const UEwigfelsAppearanceComponent* Look = InstigatorPawn ? InstigatorPawn->FindComponentByClass<UEwigfelsAppearanceComponent>() : nullptr;
+}
+
+void AEwigfelsSignpost::TravelTo(APawn* Traveller, FName To)
+{
+	UEwigfelsAppearanceSubsystem* Looks = Traveller->GetGameInstance()->GetSubsystem<UEwigfelsAppearanceSubsystem>();
+	const UEwigfelsAppearanceComponent* Look = Traveller->FindComponentByClass<UEwigfelsAppearanceComponent>();
 	if (Looks && Look && Look->IsCreated())
 	{
 		Looks->TravelLook = Look->GetAppearance();
 	}
-	UGameplayStatics::OpenLevel(this, FName(*(TEXT("/Game/Maps/") + Sign->To.ToString())));
+	UGameplayStatics::OpenLevel(Traveller, FName(*(TEXT("/Game/Maps/") + To.ToString())));
 }
 
 #undef LOCTEXT_NAMESPACE

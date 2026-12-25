@@ -32,6 +32,17 @@ bool FEwigfelsJournalTest::RunTest(const FString& Parameters)
 	M::Ink(Colors, Heights, Size, Out);
 	TestEqual(TEXT("Bildgröße"), Out.Num(), Size * Size);
 	TestTrue(TEXT("Kante ist dunkler als die Fläche"), Out[32 * Size + 24].R + 40 < Out[32 * Size + 32].R);
+
+	// Nebel: Gesehenes bleibt, wie es ist, Unbekanntes wird verdeckt
+	TSet<FIntPoint> Known;
+	M::See(Known, FVector(-500.0, 200.0, 0.0));
+	TestTrue(TEXT("eigener Platz bekannt"), M::IsKnown(Known, FVector(-500.0, 200.0, 0.0)));
+	TestFalse(TEXT("ferner Platz unbekannt"), M::IsKnown(Known, FVector(9000.0, 200.0, 0.0)));
+	TArray<FColor> Sheet;
+	Sheet.Init(FColor(10, 200, 30), Size * Size);
+	M::Fog(Sheet, Size, FVector2D::ZeroVector, 24000.f, Known);
+	TestEqual(TEXT("Mitte frei"), Sheet[32 * Size + 31], FColor(10, 200, 30));
+	TestTrue(TEXT("Rand im Nebel"), Sheet[32 * Size + 62].G < 200 && Sheet[32 * Size + 62].R > 60);
 	return true;
 }
 

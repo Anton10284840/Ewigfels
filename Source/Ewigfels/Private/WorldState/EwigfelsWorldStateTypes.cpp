@@ -196,6 +196,7 @@ void FEwigfelsWorldStateData::Reset()
 	Flags.Reset();
 	Relationships.Reset();
 	Reputation.Reset();
+	KnownMaps.Reset();
 }
 
 // ---------------------------------------------------------------------------

@@ -2,7 +2,12 @@
 
 #include "UI/EwigfelsJournal.h"
 #include "Appearance/EwigfelsAppearanceComponent.h"
+#include "AI/EwigfelsEnemy.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Combat/EwigfelsCombatComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/GameInstance.h"
+#include "WorldState/EwigfelsWorldStateSubsystem.h"
 #include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "World/EwigfelsPlaces.h"
@@ -49,6 +54,49 @@ FVector2D FEwigfelsMapMath::ToMap(const FVector& World, const FVector2D& Center,
 FVector2D FEwigfelsMapMath::ToWorld(const FVector2D& Map, const FVector2D& Center, float Extent)
 {
 	return FVector2D((Map.X - 0.5) * Extent + Center.X, (Map.Y - 0.5) * Extent + Center.Y);
+}
+
+void FEwigfelsMapMath::See(TSet<FIntPoint>& Known, const FVector& World)
+{
+	const int32 R = FMath::CeilToInt32(Sight / Cell);
+	const FIntPoint Mid(FMath::FloorToInt32(World.X / Cell), FMath::FloorToInt32(World.Y / Cell));
+	for (int32 Y = -R; Y <= R; ++Y)
+	{
+		for (int32 X = -R; X <= R; ++X)
+		{
+			if (X * X + Y * Y <= R * R) { Known.Add(Mid + FIntPoint(X, Y)); }
+		}
+	}
+}
+
+bool FEwigfelsMapMath::IsKnown(const TSet<FIntPoint>& Known, const FVector& World)
+{
+	return Known.Contains(FIntPoint(FMath::FloorToInt32(World.X / Cell), FMath::FloorToInt32(World.Y / Cell)));
+}
+
+void FEwigfelsMapMath::Fog(TArray<FColor>& Pixels, int32 Size, const FVector2D& Center, float Extent, const TSet<FIntPoint>& Known)
+{
+	const FLinearColor Mist(0.60f, 0.50f, 0.36f), Deep(0.40f, 0.31f, 0.21f);
+	ParallelFor(Size, [&](int32 Y)
+	{
+		for (int32 X = 0; X < Size; ++X)
+		{
+			const FVector2D At = ToWorld(FVector2D((X + 0.5) / Size, (Y + 0.5) / Size), Center, Extent) / Cell - FVector2D(0.5, 0.5);
+			const FIntPoint C(FMath::FloorToInt32(At.X), FMath::FloorToInt32(At.Y));
+			const float FX = At.X - C.X, FY = At.Y - C.Y;
+			auto K = [&](int32 DX, int32 DY) { return Known.Contains(C + FIntPoint(DX, DY)) ? 1.f : 0.f; };
+			float Seen = FMath::Lerp(FMath::Lerp(K(0, 0), K(1, 0), FX), FMath::Lerp(K(0, 1), K(1, 1), FX), FY);
+			// An der Welt ausgerichtet, damit die Wolken beim nächsten Öffnen gleich liegen
+			const float Cloud = FMath::PerlinNoise2D(At * 0.45) * 0.6f + FMath::PerlinNoise2D(At * 1.3) * 0.3f + FMath::PerlinNoise2D(At * 3.1) * 0.12f;
+			Seen = FMath::SmoothStep(0.25f, 0.85f, Seen + Cloud * 0.35f * (1.f - FMath::Abs(Seen * 2.f - 1.f)));
+			if (Seen < 1.f)
+			{
+				FColor& P = Pixels[Y * Size + X];
+				const FLinearColor Veil = FMath::Lerp(Deep, Mist, FMath::Clamp(Cloud + 0.55f, 0.f, 1.f));
+				P = FMath::Lerp(Veil, FLinearColor(P), Seen).ToFColor(true);
+			}
+		}
+	});
 }
 
 void FEwigfelsMapMath::Ink(const TArray<FColor>& Colors, const TArray<float>& Heights, int32 Size, TArray<FColor>& Out)
@@ -104,8 +152,15 @@ APlayerController* UEwigfelsJournalSubsystem::GetPC() const
 	return LP ? LP->GetPlayerController(LP->GetWorld()) : nullptr;
 }
 
+void UEwigfelsJournalSubsystem::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	LookTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &UEwigfelsJournalSubsystem::LookAround), 1.f);
+}
+
 void UEwigfelsJournalSubsystem::Deinitialize()
 {
+	FTSTicker::GetCoreTicker().RemoveTicker(LookTicker);
 	Close();
 	Super::Deinitialize();
 }
@@ -227,6 +282,99 @@ void UEwigfelsJournalSubsystem::SetPin(const FVector2D& World)
 }
 
 // ---------------------------------------------------------------------------
+// Nebel und Schnellreise
+
+TSet<FIntPoint>* UEwigfelsJournalSubsystem::GetKnown() const
+{
+	const APlayerController* PC = GetPC();
+	UEwigfelsWorldStateSubsystem* State = PC && PC->GetGameInstance() ? PC->GetGameInstance()->GetSubsystem<UEwigfelsWorldStateSubsystem>() : nullptr;
+	return State ? &State->GetKnownCells(FEwigfelsPlaceDef::MapOf(*PC->GetWorld())) : nullptr;
+}
+
+bool UEwigfelsJournalSubsystem::LookAround(float)
+{
+	const APlayerController* PC = GetPC();
+	const AEwigfelsCharacter* Me = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+	if (Me && !Me->IsGameplayInputBlocked()) // nicht im Startbildschirm oder Editor
+	{
+		if (TSet<FIntPoint>* Known = GetKnown()) { FEwigfelsMapMath::See(*Known, Me->GetActorLocation()); }
+	}
+	return true;
+}
+
+TArray<UEwigfelsJournalSubsystem::FStop> UEwigfelsJournalSubsystem::GetStops() const
+{
+	TArray<FStop> Out;
+	const APlayerController* PC = GetPC();
+	const TSet<FIntPoint>* Known = GetKnown();
+	const FEwigfelsPlaceDef* Place = Known ? FEwigfelsPlaceDef::Find(FEwigfelsPlaceDef::MapOf(*PC->GetWorld())) : nullptr;
+	if (!Place)
+	{
+		return Out;
+	}
+	const UEwigfelsWorldStateSubsystem* State = PC->GetGameInstance()->GetSubsystem<UEwigfelsWorldStateSubsystem>();
+	for (const FEwigfelsPlaceDef::FStop& S : Place->Stops)
+	{
+		if (FEwigfelsMapMath::IsKnown(*Known, S.Location)) { Out.Add({ S.Name, S.Location, S.Yaw, NAME_None }); }
+	}
+	for (const FEwigfelsPlaceDef::FSign& S : Place->Signs)
+	{
+		if (FEwigfelsMapMath::IsKnown(*Known, S.Location) && State->KnowsMap(S.To)) { Out.Add({ S.Label, S.Location, S.Yaw, S.To }); }
+	}
+	return Out;
+}
+
+bool UEwigfelsJournalSubsystem::CanTravel() const
+{
+	const APlayerController* PC = GetPC();
+	const APawn* Me = PC ? PC->GetPawn() : nullptr;
+	if (!Me || !AEwigfelsSignpost::CanTravel(PC->GetWorld()))
+	{
+		return false;
+	}
+	for (TActorIterator<AEwigfelsEnemy> It(PC->GetWorld()); It; ++It)
+	{
+		const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(*It);
+		if (Combat && !Combat->IsDead() && UEwigfelsCombatComponent::AreHostile(*It, Me) && FVector::Dist(It->GetActorLocation(), Me->GetActorLocation()) < 4000.0)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool UEwigfelsJournalSubsystem::Travel(const FStop& Stop)
+{
+	APlayerController* PC = GetPC();
+	AEwigfelsCharacter* Me = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+	if (!Me || !CanTravel())
+	{
+		return false;
+	}
+	Close();
+	Pin.Reset();
+	if (!Stop.To.IsNone())
+	{
+		AEwigfelsSignpost::TravelTo(Me, Stop.To);
+		return true;
+	}
+	const FRotator Face(0.0, Stop.Yaw, 0.0);
+	const FVector Feet = FEwigfelsPlaceDef::Ground(*PC->GetWorld(), Stop.Location);
+	if (!Me->TeleportTo(Feet + FVector(0.0, 0.0, Me->GetSimpleCollisionHalfHeight() + 5.0), Face))
+	{
+		UE_LOG(LogEwigfels, Warning, TEXT("[Schnellreise] %s ist zugestellt"), *Stop.Name.ToString());
+		return false;
+	}
+	PC->SetControlRotation(Face);
+	Me->GetMesh()->InitAnim(true); // die Bewegungsanimation (Offset Root Bone) hielte sonst die alte Drehung
+	if (PC->PlayerCameraManager)
+	{
+		PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.8f, FLinearColor::Black);
+	}
+	return true;
+}
+
+// ---------------------------------------------------------------------------
 // Karte aufnehmen
 
 void UEwigfelsJournalSubsystem::DrawMap()
@@ -283,6 +431,10 @@ void UEwigfelsJournalSubsystem::DrawMap()
 	}
 	TArray<FColor> Pixels;
 	FEwigfelsMapMath::Ink(Colors, Heights, Size, Pixels);
+	if (const TSet<FIntPoint>* Known = GetKnown())
+	{
+		FEwigfelsMapMath::Fog(Pixels, Size, MapCenter, MapExtent, *Known);
+	}
 
 	Map = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
 	Map->SRGB = true;
@@ -424,7 +576,7 @@ namespace
 					FSlateApplication::Get().ProcessKeyDownEvent(FKeyEvent(Key, FModifierKeysState(), 0, false, 0, 0));
 				};
 				const float At[] = { 14.f, 17.f, 18.f, 20.f, 21.f, 23.f, 24.f, 26.f, 28.f, 30.f };
-				if (Time < At[Step])
+				if (Time < (Step < 10 ? At[Step] : 30.f + (Step - 9) * 3.f))
 				{
 					return true;
 				}
@@ -446,8 +598,32 @@ namespace
 				case 7: UE_LOG(LogEwigfels, Display, TEXT("[Reisebuch-Test] offen nach Esc=%d"), J->IsOpen()); Press(EKeys::Gamepad_Special_Left); break;
 				case 8: UE_LOG(LogEwigfels, Display, TEXT("[Reisebuch-Test] fertig, offen nach View=%d"), J->IsOpen()); PressUi(EKeys::Gamepad_FaceButton_Right); break;
 				default:
+				{
+					// Schnellreise: jeden Ort dieser Karte einmal anfliegen, dann liegt alles offen
+					const FEwigfelsPlaceDef* Place = FEwigfelsPlaceDef::Find(FEwigfelsPlaceDef::MapOf(*Hands->GetWorld()));
+					const int32 i = Step - 10, Num = Place ? Place->Stops.Num() : 0;
+					if (i < Num)
+					{
+						const FEwigfelsPlaceDef::FStop& S = Place->Stops[i];
+						const bool bKnown = J->GetStops().ContainsByPredicate([&S](const UEwigfelsJournalSubsystem::FStop& O) { return O.Location == S.Location; });
+						const bool bOk = J->Travel({ S.Name, S.Location, S.Yaw, NAME_None });
+						UE_LOG(LogEwigfels, Display, TEXT("[Reisebuch-Test] %s: bekannt=%d gereist=%d Abstand=%.0f"), *S.Name.ToString(), bKnown, bOk, FVector::Dist2D(Hands->GetPawn()->GetActorLocation(), S.Location));
+						break;
+					}
+					if (i == Num) { Shot(TEXT("4_Gereist.png")); break; }
+					if (i == Num + 1) { J->Open(UEwigfelsJournalSubsystem::EPage::Map); break; }
+					if (i == Num + 2)
+					{
+						// Zweimal auf denselben Ort: erst Markierung, dann Reise
+						const TArray<UEwigfelsJournalSubsystem::FStop> Stops = J->GetStops();
+						if (Stops.Num() > 0) { J->SetPinAt(Stops[0]); }
+						UE_LOG(LogEwigfels, Display, TEXT("[Reisebuch-Test] %d Reiseziele"), Stops.Num());
+						break;
+					}
+					if (i == Num + 3) { Shot(TEXT("5_Karte_offen.png")); break; }
 					if (bQuit) { FPlatformMisc::RequestExit(false); }
 					return false;
+				}
 				}
 				return true;
 			}));
