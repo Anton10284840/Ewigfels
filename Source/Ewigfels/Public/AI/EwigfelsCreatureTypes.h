@@ -152,6 +152,8 @@ struct EWIGFELS_API FEwigfelsCreatureDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsCreatureLook Look;
 	/** Kampfphasen, absteigend nach At. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FEwigfelsBossPhase> Phases;
+	/** Eigener Angriff nur auf der Stufe Meister, in allen Phasen. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FName MasterSpell;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsSurrender Surrender;
 	/** Platzt beim Tod in Brut. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FEwigfelsSummon OnDeathSpawn;

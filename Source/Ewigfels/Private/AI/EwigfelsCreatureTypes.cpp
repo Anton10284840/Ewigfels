@@ -243,6 +243,9 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 		}
 		TArray<FString> Spells;
 		C->TryGetStringArrayField(TEXT("spells"), Spells);
+		FString Master;
+		C->TryGetStringField(TEXT("master_spell"), Master);
+		Def.MasterSpell = FName(*Master);
 		for (const FString& Sp : Spells)
 		{
 			Def.Spells.Add(FName(*Sp));

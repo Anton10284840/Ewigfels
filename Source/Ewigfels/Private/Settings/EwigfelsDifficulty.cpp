@@ -48,6 +48,7 @@ bool FEwigfelsDifficulty::Parse(const FString& Json, TArray<FEwigfelsDifficulty>
 		Read(TEXT("parry"), D.Parry);
 		(*Entry)->TryGetNumberField(TEXT("melee_attackers"), D.MeleeAttackers);
 		D.MeleeAttackers = FMath::Max(1, D.MeleeAttackers);
+		(*Entry)->TryGetBoolField(TEXT("master_spells"), D.bMasterSpells);
 	}
 	if (Out.IsEmpty())
 	{

@@ -22,6 +22,8 @@ struct EWIGFELS_API FEwigfelsDifficulty
 	float Pause = 1.f;
 	float Parry = 1.f;
 	int32 MeleeAttackers = 2;
+	/** Bosse bekommen in ihren Phasen zusätzlich master_spell. */
+	bool bMasterSpells = false;
 
 	/** Aktuelle Stufe samt Einzeloptionen (Gegnerschaden, Konterzeit). Automatiktests laufen immer auf Normal. */
 	static FEwigfelsDifficulty Get();

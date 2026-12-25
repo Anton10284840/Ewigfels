@@ -26,6 +26,8 @@ bool FEwigfelsDifficultyTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Boss holt in Geschichte doppelt so lang aus"), L[0].WarningFor(0.8f, true), 1.6f, 0.001f);
 	TestEqual(TEXT("Ausholen bleibt lesbar"), L[3].WarningFor(0.45f, false), FEwigfelsDifficulty::MinWarning, 0.001f);
 	TestEqual(TEXT("kurze Angriffe werden nicht länger"), L[3].WarningFor(0.2f, false), 0.2f, 0.001f);
+	TestFalse(TEXT("Schwer ohne Meister-Angriffe"), L[2].bMasterSpells);
+	TestTrue(TEXT("Meister mit Meister-Angriffen"), L[3].bMasterSpells);
 	TestTrue(TEXT("Tests laufen auf Normal"), FEwigfelsDifficulty::Get().Id == TEXT("Normal"));
 
 	TArray<FEwigfelsDifficulty> Out;

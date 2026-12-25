@@ -463,6 +463,39 @@ return float3(0.86, 0.9, 0.93);
     return g.fertig()
 
 
+def mat_runenkreis():
+    """Zauberkreis auf dem Boden: drei Ringe, Runenband, drehender Stern. Platte mit UV 0-1, Farbe und Opacity setzt das Spiel."""
+    g = Graph("M_Akad_Runenkreis")
+    g.m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_ADDITIVE)
+    g.m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    g.m.set_editor_property("two_sided", True)
+    c = g.custom("""
+float2 p = (UV - 0.5) * 2;
+float r = length(p), w = max(fwidth(r), 0.0015), a = atan2(p.y, p.x) / 6.2831853;
+#define LINIE(d, b) (1 - smoothstep(b, b + w * 1.5, abs(d)))
+float s = LINIE(r - 0.97, 0.012) + 0.7 * LINIE(r - 0.8, 0.006) + 0.5 * LINIE(r - 0.4, 0.005);
+// Runenband: 26 Zeichen aus wenigen Strichen
+float z = (a + 0.5 + T * 0.02) * 26, id = floor(z);
+float2 q = float2((frac(z) - 0.5) * 2, (r - 0.885) / 0.06);
+float h = frac(sin(id * 12.9898) * 43758.5453), h2 = frac(h * 57.3), b = w / 0.06 + 0.12;
+float innen = step(abs(q.y), 0.8) * step(abs(q.x), 0.7);
+float zeichen = LINIE(q.x + 0.35, 0.09) + LINIE(q.x - 0.45 * (h - 0.3), 0.09) * step(0.4, h2)
+  + LINIE(q.y - q.x * (h > 0.5 ? 1.2 : -1.2), 0.12) + LINIE(q.y - (h2 - 0.5), 0.1) * step(0.5, h);
+s += saturate(zeichen) * innen * 0.9;
+// Zwei gegenläufig verdrehte Dreiecke im inneren Feld
+for (int k = 0; k < 2; k++)
+{
+  float dreh = T * 0.25 + k * 1.0471976, seite = -1;
+  for (int j = 0; j < 3; j++) { float u = dreh + j * 2.0943951; seite = max(seite, dot(p, float2(cos(u), sin(u)))); }
+  s += 0.8 * LINIE(seite - 0.4, 0.006) * step(r, 0.8);
+}
+float fuell = 0.05 + 0.13 * smoothstep(0.5, 0.97, r);
+return Farbe * (s * 5 + fuell) * step(r, 0.985) * Opacity;
+""", {"UV": (g.node("TextureCoordinate"), ""), "T": (g.node("Time"), ""), "Farbe": g.farbe("Color", (0.4, 0.8, 1.0)), "Opacity": g.scalar("Opacity", 1.0)}, {})
+    g.out(c, "", "MP_EMISSIVE_COLOR")
+    return g.fertig()
+
+
 def mat_rune():
     g = Graph("M_Akad_Rune")
     f = g.farbe("Color", (0.35, 0.8, 1.0))[0]
@@ -516,6 +549,7 @@ def do_material():
     inst("RuneFern", ru, {"Glow": 9.0})
     inst("Wasserfall", mat_wasserfall())
     inst("Dunst", mat_dunst())
+    mat_runenkreis()
     inst("Fels", s, {"Tile": 900, "Detail": 0.85, "NStr": 1.3, "Streuung": 0.12, "Moos": 0.35, "Schmutz": 0.5, "Fels": 1.0}, {"Tint": (0.215, 0.2, 0.178)})
     rg = mat_regen()
     inst("Regen", rg)
