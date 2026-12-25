@@ -2,6 +2,7 @@
  "_doc": "Tag, Nacht und Wetter (AEwigfelsSky). Das Licht der Karte ist der Abend um map_hour, alle Werte sind Faktoren darauf. pitch = Höhe des Lichts (negativ = über dem Horizont), 'map' = wie in der Karte. Zwischen den Stunden wird überblendet. Sonne und Mond teilen sich ein Licht, bei sun 0 wird getauscht. Belichtung (exp, bias) sind feste Werte, weglassen = wie in der Karte.",
  "map_hour": 17.5,
  "hours_per_minute": 0.5,
+ "look": {"bloom": 0.6, "bloom_threshold": 1.0, "contrast": 1.1, "vignette": 0.32, "shadow_tint": [0.9, 0.97, 1.12], "light_tint": [1.05, 1.0, 0.93]},
  "night": {"from": 20.2, "to": 5.4, "kelvin": 8000, "pitch": -34},
  "keys": [
   {"hour": 0,    "sun": 0.035, "sky": 0.42, "fog": 1.5, "fog_color": [0.045, 0.065, 0.11], "lamps": 3.6, "exp": [-2, -2], "bias": 0.3, "white": 7400, "saturation": 0.92},
@@ -12,7 +13,7 @@
   {"hour": 9,    "sun": 0.95, "sky": 1,    "fog": 1.2, "fog_color": [0.60, 0.62, 0.66], "lamps": 0, "pitch": -28, "kelvin": 4700, "bias": 0.45},
   {"hour": 13,   "sun": 1.05, "sky": 1,    "fog": 0.8, "fog_color": [0.58, 0.64, 0.72], "lamps": 0, "pitch": -50, "kelvin": 5500, "bias": 0.25},
   {"hour": 16,   "sun": 1.05, "sky": 1,    "fog": 0.9, "fog_color": [0.62, 0.62, 0.62], "lamps": 0.3, "pitch": -31, "kelvin": 4700},
-  {"hour": 17.5},
+  {"hour": 17.5, "bias": 0.45},
   {"hour": 19,   "sun": 0.5,  "sky": 0.9,  "fog": 1.3, "fog_color": [0.62, 0.46, 0.42], "lamps": 1.8, "pitch": -4, "kelvin": 2600, "exp": [-2, 3], "bias": 1.1},
   {"hour": 19.7, "sun": 0,    "sky": 0.8,  "fog": 1.4, "fog_color": [0.34, 0.30, 0.40], "lamps": 2.6, "pitch": 1, "kelvin": 2400, "exp": [-3, 1], "bias": 1.1, "white": 6700},
   {"hour": 20.2, "sun": 0,    "sky": 0.7,  "fog": 1.4, "fog_color": [0.20, 0.22, 0.32], "lamps": 3.2, "exp": [-3, -0.6], "bias": 0.9, "white": 7100, "saturation": 0.95},

@@ -55,6 +55,13 @@ struct EWIGFELS_API FEwigfelsSkyData
 {
 	float MapHour = 17.5f;
 	float HoursPerMinute = 0.5f;
+	/** Farbstimmung für alle Orte: Bloom nur auf hellen Stellen, kühle Schatten, warme Lichter. */
+	float Bloom = 0.5f;
+	float BloomThreshold = 1.f;
+	float Contrast = 1.f;
+	float Vignette = 0.25f;
+	FLinearColor ShadowTint = FLinearColor::White;
+	FLinearColor LightTint = FLinearColor::White;
 	float NightFrom = 20.2f;
 	float NightTo = 5.4f;
 	float NightKelvin = 8000.f;
