@@ -14,6 +14,7 @@ import random
 import sys
 
 import bpy  # noqa: F401
+import numpy as np
 from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -112,7 +113,7 @@ def berg():
     nx, ny = int(530 / S), int(640 / S)
     xs, ys = [70.0 - S * i for i in range(nx + 1)], [-320.0 + S * j for j in range(ny + 1)]
     h = [[hoehe(x, y) for y in ys] for x in xs]
-    vs = []
+    vs, gewicht = [], []
     for i, x in enumerate(xs):
         for j, y in enumerate(ys):
             z, d = h[i][j]
@@ -124,14 +125,21 @@ def berg():
                 p = Vector((x + a.x * 2, y + a.y * 2, z * 0.6)) / groesse
                 a += noise.cell_vector(noise.voronoi(p)[1][0]) * weite - Vector((0.5, 0.5, 0.5)) * weite
             vs.append((x + a.x * k, y + a.y * k, z + a.z * 0.4 * k))
+            gewicht.append(k)
     n = ny + 1
+    p = hs.fels_fein(np.array(vs).reshape(nx + 1, n, 3), np.array(gewicht).reshape(nx + 1, n), 3, -1)   # x läuft rückwärts
+    nx, n = p.shape[0] - 1, p.shape[1]
+    ny, vs = n - 1, p.reshape(-1, 3).tolist()
     fs = []
     for i in range(nx):
         for j in range(ny):
             q = [i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j]
-            if max(vs[e][2] for e in q) > SEE - 6:
+            if max(vs[e][2] for e in q) > SEE - 3:
                 fs.append(q)
-    t.add(vs, fs, "Fels", (0.42, 0.45, 0.5))
+    neu = {}   # Ecken unter Wasser weglassen
+    fs = [[neu.setdefault(e, len(neu)) for e in f] for f in fs]
+    vs = [vs[e] for e in neu]
+    t.add(vs, fs, "Fels", (0.42, 0.45, 0.5), smooth=True)
     t.c = [((0.3 + 0.35 * noise.noise(Vector(vs[f[0]]) * 0.05), 0.45, 0.5)) for f in fs]
     plaetze()
     return t
@@ -160,7 +168,8 @@ def plaetze():
             continue
         tannen.append((x, y, z - 0.5 - g * 0.5, r.uniform(0.55, 1.25), r.uniform(0, 360)))
     aus = {"tannen": [["Tanne_" + "AB"[i % 2], round(x * 100), round(-y * 100), round(z * 100), round(w), round(s, 2)] for i, (x, y, z, s, w) in enumerate(tannen)],
-           "laternen": [["Laterne", round(x * 100), round(-(y + 3.1) * 100), round(z * 100), 0, 1.0] for x, y, z in weg[2::4]]}
+           "laternen": [["Laterne", round(x * 100), round(-(y + 3.1) * 100), round(z * 100), 0, 1.0] for x, y, z in weg[2::4]],
+           "gischt": [[round(x * 100), round(-(fallbahn(x, top)[-1][0] + 1) * 100), round(b * 100)] for x, top, b in FAELLE]}
     with open(os.path.join(ab.OUT, "berg_plaetze.json"), "w") as f:
         json.dump(aus, f)
     print("PLAETZE", {k: len(v) for k, v in aus.items()})
@@ -199,19 +208,25 @@ def bergweg():
     return t
 
 
+def fallbahn(x, top):
+    """Bahn (y, z) eines Wasserfalls entlang der äußersten Felskante bis unter den Seespiegel."""
+    ys, z = [], top
+    y = ufer(x, top - 1.5)
+    while z > SEE - 1:
+        y = max(y + 0.05, max(ufer(x + q, z) for q in (-3, 0, 3)) + 2.6)
+        ys.append((y, z))
+        z -= 1.5
+    for _ in range(4):
+        ys = [ys[0]] + [((a[0] + b[0] + c[0]) / 3, b[1]) for a, b, c in zip(ys[:-2], ys[1:-1], ys[2:])] + [ys[-1]]
+    return ys
+
+
 def wasserfall():
     """Zwei Fälle von den Terrassen in den See: gewölbte Bahnen, folgen der äußersten Felskante."""
     saat(112)
     t = Teil()
     for x, top, breit in FAELLE:
-        ys, z = [], top
-        y = ufer(x, top - 1.5)
-        while z > SEE - 1:
-            y = max(y + 0.05, max(ufer(x + q, z) for q in (-3, 0, 3)) + 2.6)
-            ys.append((y, z))
-            z -= 1.5
-        for _ in range(4):
-            ys = [ys[0]] + [((a[0] + b[0] + c[0]) / 3, b[1]) for a, b, c in zip(ys[:-2], ys[1:-1], ys[2:])] + [ys[-1]]
+        ys = fallbahn(x, top)
         ys = [(ys[0][0] - 9, top + 0.4), (ys[0][0] - 3, top + 0.3)] + ys
         for lage in range(3):   # Eckenfarbe R = Dichte: am Rand 0, das Material franst dort aus
             n = 22

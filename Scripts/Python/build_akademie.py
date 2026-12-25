@@ -121,6 +121,7 @@ float3 w = pow(abs(N), 6); w /= max(dot(w, 1), 1e-4);
 float2 ux = P.yz / Tile, uy = P.xz / Tile, uz = P.xy / Tile;
 float3 c = w.x * Texture2DSample(TexC, TexCSampler, ux).rgb + w.y * Texture2DSample(TexC, TexCSampler, uy).rgb + w.z * Texture2DSample(TexC, TexCSampler, uz).rgb;
 float3 mw = Texture2DSampleLevel(TexC, TexCSampler, float2(0.5, 0.5), 11).rgb;
+c = lerp(c, dot(c, float3(0.3, 0.6, 0.1)) * float3(1.03, 1.0, 0.95), Fels * 0.8);   // Fels: Rostadern des Fotos dämpfen
 float3 detail = lerp(1, c / max(mw, 0.02), Detail);
 float ro = w.x * Texture2DSample(TexR, TexRSampler, ux).r + w.y * Texture2DSample(TexR, TexRSampler, uy).r + w.z * Texture2DSample(TexR, TexRSampler, uz).r;
 float ao = w.x * Texture2DSample(TexA, TexASampler, ux).r + w.y * Texture2DSample(TexA, TexASampler, uy).r + w.z * Texture2DSample(TexA, TexASampler, uz).r;
@@ -361,7 +362,8 @@ def mat_see():
     g = Graph("M_Akad_See")
     g.m.set_editor_property("tangent_space_normal", False)
     i = g.basis()
-    i.update(T=(g.node("Time"), ""), Weit=(g.node("PixelDepth"), ""), Ufer=(g.node("DistanceToNearestSurface"), ""), Wet=g.wetter("Wetness"))
+    i.update(T=(g.node("Time"), ""), Weit=(g.node("PixelDepth"), ""), Ufer=(g.node("DistanceToNearestSurface"), ""), Wet=g.wetter("Wetness"),
+             Fall1=g.farbe("Fall1", (0, 0, 1)), Fall2=g.farbe("Fall2", (0, 0, 1)))   # Wasserfälle: x, y, Breite
     c = g.custom(RAUSCH + """
 float2 k = 0; float e = 0.3, boe = smoothstep(0.35, 0.7, R.f(float3(P.xy / 9000 + T * 0.01, T * 0.02)));
 float3 p; float a;
@@ -370,9 +372,15 @@ p = float3((P.xy + T * float2(-25, 40)) / 110, T * 0.5); a = R.n(p); k += float2
 p = float3(P.xy / 24, T * 1.1); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.10 * lerp(0.2 + Wet, 1, boe) * saturate(1 - Weit / 5000);
 float u = max(Ufer, 0);
 float saum = smoothstep(0.5, 0.72, R.f(float3(P.xy / 60, T * 0.35)) + 0.32 * sin(u / 45 - T * 1.3) * exp(-u / 260) + 0.45 * exp(-u / 70) - 0.12 - 0.35 * smoothstep(0.35, 0.65, R.f(float3(P.xy / 170 + 9, T * 0.12)))) * exp(-u / 200) * 0.6 * smoothstep(0, 12, Ufer);
+float3 fall[2] = {Fall1, Fall2};
+for (int n = 0; n < 2; n++) {   // Schaum und Ringwellen am Fuß der Wasserfälle
+  float2 r = P.xy - fall[n].xy; float l = length(r) / fall[n].z, nah = exp(-l * 0.4);
+  k += r / max(length(r), 1) * sin(l * 16 - T * 5) * 0.12 * nah * saturate(1 - Weit / 30000);
+  saum = max(saum, smoothstep(0.5, 0.85, nah * 0.95 + (R.f(float3(P.xy / 110, T * 0.6)) - 0.5) * 0.9));
+}
 Nout = normalize(float3(-k, 1));
 Rout = lerp(lerp(0.05, 0.16, saturate(Weit / 60000)), 0.6, saum);
-return lerp(float3(0.008, 0.028, 0.032), float3(0.7, 0.76, 0.76), saum);
+return lerp(float3(0.002, 0.008, 0.009), float3(0.7, 0.76, 0.76), saum);
 """, i, {"Nout": 3, "Rout": 1})
     for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS")):
         g.out(c, pin, p)
@@ -437,6 +445,24 @@ return lerp(float3(0.16, 0.27, 0.3), float3(0.82, 0.88, 0.9), smoothstep(0.38, 0
     return g.fertig()
 
 
+def mat_dunst():
+    """Wasserdunst: Kugel, die zum Rand und an Flächen weich ausläuft, mit aufsteigenden Schwaden."""
+    g = Graph("M_Akad_Dunst")
+    g.m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    g.m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
+    i = g.basis()
+    weich = g.node("DepthFade", fade_distance_default=500.0)
+    i.update(T=(g.node("Time"), ""), V=(g.node("CameraVectorWS"), ""), Tief=(weich, ""), Dicht=g.scalar("Dicht", 0.55))
+    c = g.custom(RAUSCH + """
+float s = R.f(float3(P.xy / 420, (P.z - T * 130) / 420 + T * 0.05));
+Oout = pow(saturate(dot(N, V)), 2.5) * smoothstep(0.25, 0.75, s) * Tief * Dicht;
+return float3(0.86, 0.9, 0.93);
+""", i, {"Oout": 1})
+    g.out(c, "return", "MP_BASE_COLOR")
+    g.out(c, "Oout", "MP_OPACITY")
+    return g.fertig()
+
+
 def mat_rune():
     g = Graph("M_Akad_Rune")
     f = g.farbe("Color", (0.35, 0.8, 1.0))[0]
@@ -482,11 +508,14 @@ def do_material():
     inst("Glas", gl, {"Glow": 0.8})
     inst("GlasDunkel", gl, {"Glow": 0.12})
     inst("Wasser", mat_wasser())
-    inst("See", mat_see())
+    pfad = os.path.join(FBX_DIR, "berg_plaetze.json")
+    faelle = json.load(open(pfad)).get("gischt", []) if os.path.exists(pfad) else []
+    inst("See", mat_see(), None, {"Fall%d" % (i + 1): f for i, f in enumerate(faelle)})
     ru = mat_rune()
     inst("Rune", ru)
     inst("RuneFern", ru, {"Glow": 9.0})
     inst("Wasserfall", mat_wasserfall())
+    inst("Dunst", mat_dunst())
     inst("Fels", s, {"Tile": 900, "Detail": 0.85, "NStr": 1.3, "Streuung": 0.12, "Moos": 0.35, "Schmutz": 0.5, "Fels": 1.0}, {"Tint": (0.215, 0.2, 0.178)})
     rg = mat_regen()
     inst("Regen", rg)
@@ -590,6 +619,12 @@ class Bau:
             return warn("fehlt: %s" % pfad)
         with open(pfad) as f:
             plaetze = json.load(f)
+        for x, y, breit in plaetze.get("gischt", []):   # Gischt am Fuß der Wasserfälle
+            for hoch, seit, gross in ((0, 0, 2.6), (500, -0.35, 2.0), (300, 0.5, 1.7)):   # Vielfache der Fallbreite
+                a = self.nur_ansehen(self.setze("/Engine/BasicShapes/Sphere", x + seit * breit, y - 0.2 * breit, self.cfg["gebaeude"]["see"]["ort"][2] + hoch, 0, [breit * gross / 100.0] * 3, gruppe="Schloss"), True)
+                a.static_mesh_component.set_material(0, load(MAT + "/MI_Akad_Dunst"))
+                a.static_mesh_component.set_editor_property("cast_shadow", False)
+                a.static_mesh_component.set_editor_property("affect_distance_field_lighting", False)
         for teil, x, y, z, yaw, s in plaetze["tannen"] + plaetze["laternen"]:
             self.nur_ansehen(self.setze(teil, x, y, z, yaw, s, gruppe="Schloss"), True)
 
@@ -602,6 +637,7 @@ class Bau:
         c.set_editor_property("can_ever_affect_navigation", False)
         if durchlaessig:
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        return a
 
     def im_beet(self, x, y, rand=0.0):
         b = self.cfg["beete"]
