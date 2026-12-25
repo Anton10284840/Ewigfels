@@ -590,6 +590,11 @@ def check_items(report: Report, quests: dict) -> int:
             if items.get(item, {}).get("price", 0) <= 0:
                 report.error(f"Laeden.json: {shop['id']}", f"Ware '{item}' fehlt oder hat keinen Preis")
     for name, place in shops["places"].items():
+        for stop in place.get("stops", []):
+            check_loc(report, f"Laeden.json: {name}", stop.get("name"))
+        for sign in place.get("signs", []):
+            if sign["to"] not in shops["places"]:
+                report.error(f"Laeden.json: {name}", f"Wegweiser zu unbekannter Karte '{sign['to']}'")
         for entry in place.get("people", []) + place.get("mirrors", []):
             if entry.get("shop") not in known:
                 report.error(f"Laeden.json: {name}", f"unbekannter Laden '{entry.get('shop')}'")

@@ -113,10 +113,27 @@ public:
 	void Pan(const FVector2D& Delta) { Center += Delta / Zoom; Clamp(); }
 	void PinAtCenter() { SetPin(Center); }
 
+	/** Auf einem bekannten Ort rastet die Markierung ein, ein zweites Mal reist hin. */
 	void SetPin(const FVector2D& OnMap)
 	{
 		if (UEwigfelsJournalSubsystem* J = Journal.Get())
 		{
+			const FVector2D Point = FEwigfelsMapMath::ToWorld(OnMap, J->GetMapCenter(), UEwigfelsJournalSubsystem::MapExtent);
+			const double Reach = 30.0 * UEwigfelsJournalSubsystem::MapExtent / (LastSide * Zoom);
+			const TArray<UEwigfelsJournalSubsystem::FStop> Stops = J->GetStops();
+			const UEwigfelsJournalSubsystem::FStop* Near = nullptr;
+			double Best = Reach;
+			for (const UEwigfelsJournalSubsystem::FStop& S : Stops)
+			{
+				const double Far = FVector2D::Distance(FVector2D(S.Location), Point);
+				if (Far < Best) { Best = Far; Near = &S; }
+			}
+			if (Near)
+			{
+				if (IsPinned(*J, *Near)) { J->Travel(*Near); }
+				else { J->SetPinAt(*Near); }
+				return;
+			}
 			J->SetPin(FEwigfelsMapMath::ToWorld(OnMap, J->GetMapCenter(), UEwigfelsJournalSubsystem::MapExtent));
 		}
 	}
@@ -180,6 +197,7 @@ public:
 			return Layer;
 		}
 		const FVector2D Size = FVector2D(Geometry.GetLocalSize());
+		LastSide = Side(Geometry);
 		auto Box = [&](const FSlateBrush* B, const FVector2D& Mid, const FVector2D& Extent, const FLinearColor& Color, int32 L)
 		{
 			FSlateDrawElement::MakeBox(Out, L, Geometry.ToPaintGeometry(Extent, FSlateLayoutTransform(Mid - Extent * 0.5)), B, ESlateDrawEffect::None, Color);
@@ -240,6 +258,32 @@ public:
 		{
 			Marker(J->GetPin().GetValue(), JoAqua);
 		}
+		for (const UEwigfelsJournalSubsystem::FStop& S : J->GetStops())
+		{
+			bool bInside = false;
+			const FVector2D P = OnSheet(S.Location, bInside);
+			if (!bInside) { continue; }
+			const bool bPinned = IsPinned(*J, S);
+			// Raute auf Pergament, wie ein Ortszeichen auf alten Karten
+			const double R = 11.0;
+			if (!bPinned)
+			{
+				Box(JoDot(), P, FVector2D(30.0, 30.0), FLinearColor(1.f, 0.95f, 0.8f, 0.8f), Layer + 3);
+				Lines({ P + FVector2D(0.0, -R), P + FVector2D(R, 0.0), P + FVector2D(0.0, R), P + FVector2D(-R, 0.0), P + FVector2D(0.0, -R) }, FLinearColor(0.5f, 0.06f, 0.03f), 3.5f, Layer + 4);
+			}
+			auto Plate = [&](const FString& Str, double Y, int32 FontSize)
+			{
+				const FVector2D M = FVector2D(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Str, JoFont("Bold", FontSize)));
+				const FVector2D Mid(FMath::Clamp(P.X, M.X * 0.5 + 12.0, FMath::Max(M.X * 0.5 + 12.0, Size.X - M.X * 0.5 - 12.0)), P.Y + Y);
+				Box(JoRound(), Mid, M + FVector2D(18.0, 6.0), FLinearColor(0.93f, 0.82f, 0.6f, 0.92f), Layer + 6);
+				Label(Str, Mid, FontSize, JoInk, Layer + 7);
+			};
+			Plate(S.Name.ToString(), 30.0, 13);
+			if (bPinned)
+			{
+				Plate((!J->CanTravel() ? LOCTEXT("TravelBlocked", "Reisen geht gerade nicht") : bCross ? LOCTEXT("TravelPad", "Noch einmal A: hinreisen") : LOCTEXT("TravelKey", "Noch einmal klicken: hinreisen")).ToString(), 58.0, 13);
+			}
+		}
 		if (Pawn)
 		{
 			// Pfeil in Blickrichtung der Figur
@@ -276,6 +320,8 @@ public:
 	}
 
 private:
+	static bool IsPinned(const UEwigfelsJournalSubsystem& J, const UEwigfelsJournalSubsystem::FStop& S) { return J.GetPin().IsSet() && FVector::Dist2D(J.GetPin().GetValue(), S.Location) < 1.0; }
+
 	/** Das Blatt füllt die breitere Seite. */
 	static double Side(const FGeometry& G) { return FMath::Max(G.GetLocalSize().X, G.GetLocalSize().Y); }
 	FVector2D ToLocal(const FVector2D& M, const FGeometry& G) const { return FVector2D(G.GetLocalSize()) * 0.5 + (M - Center) * Side(G) * Zoom; }
@@ -292,6 +338,7 @@ private:
 	FVector2D Center = FVector2D(0.5, 0.5);
 	float Zoom = 1.8f;
 	float Dragged = 0.f;
+	mutable double LastSide = 900.0;
 };
 
 // ---------------------------------------------------------------------------
@@ -405,8 +452,8 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildHint()
 	}
 	else
 	{
-		Line = bPad ? LOCTEXT("HintMapPad", "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen     X: Markierung löschen     B: zurück")
-			: LOCTEXT("HintMapKey", "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen     Rechtsklick: Markierung löschen     Esc: zurück");
+		Line = bPad ? LOCTEXT("HintMapPad", "Linker Stick: verschieben     LT / RT: Zoom     A: Markierung setzen, auf Orten zweimal: hinreisen     X: Markierung löschen     B: zurück")
+			: LOCTEXT("HintMapKey", "Ziehen: verschieben     Mausrad: Zoom     Klick: Markierung setzen, auf Orten zweimal: hinreisen     Rechtsklick: Markierung löschen     Esc: zurück");
 	}
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 8.f)

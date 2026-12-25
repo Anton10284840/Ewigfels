@@ -67,6 +67,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Ewigfels|WorldState")
 	bool ApplyEffectText(const FString& EffectText);
 
+	/** Gesehene Kartenfelder eines Levels; für Reisebuch und Schnellreise. */
+	TSet<FIntPoint>& GetKnownCells(FName Level) { return Data.KnownMaps.FindOrAdd(Level).Cells; }
+	bool KnowsMap(FName Level) const { return Data.KnownMaps.Contains(Level); }
+
 	// --- Speichern/Laden (nur für UEwigfelsSaveSubsystem und Tests) ---
 	const FEwigfelsWorldStateData& GetData() const { return Data; }
 

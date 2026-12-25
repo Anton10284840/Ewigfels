@@ -20,11 +20,19 @@ struct EWIGFELS_API FEwigfelsPlaceDef
 	struct FMirror { FName Shop; FVector Location; float Yaw = 0.f; };
 	struct FSign   { FName To; FVector Location; float Yaw = 0.f; FText Prompt; FText Label; };
 
+	/** Ziel der Schnellreise auf der Karte. */
+	struct FStop { FText Name; FVector Location; float Yaw = 0.f; };
+
 	TArray<FPerson> People;
 	TArray<FMirror> Mirrors;
 	TArray<FSign> Signs;
+	TArray<FStop> Stops;
 
 	static const FEwigfelsPlaceDef* Find(FName Map);
+	/** Kurzname der Karte, wie er in Laeden.json steht. */
+	static FName MapOf(const UWorld& World);
+	/** Punkt auf den Boden darunter setzen. */
+	static FVector Ground(const UWorld& World, FVector Spot);
 	static bool Parse(const FString& Json, TMap<FName, FEwigfelsPlaceDef>& Out, FString& OutError);
 };
 
@@ -82,12 +90,15 @@ public:
 	virtual FText GetInteractPrompt_Implementation() const override;
 	virtual void Interact_Implementation(APawn* InstigatorPawn) override;
 
+	/** Während einer Mission bleibt man in ihrer Welt; im Koop reist noch niemand (Kartenwechsel für alle kommt mit den Regionen). */
+	static bool CanTravel(const UWorld* World);
+	/** Andere Karte öffnen, das Aussehen reist mit. */
+	static void TravelTo(APawn* Traveller, FName To);
+
 	void SetupSign(FName InMap, int32 InIndex) { Map = InMap; Index = InIndex; }
 
 private:
 	const FEwigfelsPlaceDef::FSign* GetSign() const;
-	/** Während einer Mission bleibt man in ihrer Welt. */
-	bool IsBusy() const;
 
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|World")
 	TObjectPtr<UStaticMeshComponent> Post;

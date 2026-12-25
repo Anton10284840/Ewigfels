@@ -100,6 +100,16 @@ struct EWIGFELS_API FEwigfelsEffect
 	FString ToString() const;
 };
 
+/** Gesehene Kartenfelder eines Levels (Raster aus FEwigfelsMapMath::Cell). */
+USTRUCT()
+struct EWIGFELS_API FEwigfelsKnownMap
+{
+	GENERATED_BODY()
+
+	UPROPERTY(SaveGame)
+	TSet<FIntPoint> Cells;
+};
+
 /** Der komplette Weltstatus. Wird 1:1 im Spielstand gespeichert. Reine Daten + Logik, ohne Engine-Welt (testbar). */
 USTRUCT(BlueprintType)
 struct EWIGFELS_API FEwigfelsWorldStateData
@@ -114,6 +124,10 @@ struct EWIGFELS_API FEwigfelsWorldStateData
 
 	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|WorldState")
 	TMap<FName, int32> Reputation;
+
+	/** Je Level, was die Spielfigur schon gesehen hat: der Rest der Karte liegt im Nebel. */
+	UPROPERTY(SaveGame)
+	TMap<FName, FEwigfelsKnownMap> KnownMaps;
 
 	int32 GetValue(EEwigfelsStateDomain Domain, FName Key) const;
 

@@ -87,7 +87,7 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 ## G · Akt 1 spielbar machen (ca. 8–10 Std. Spielzeit)
 
 Systeme:
-- [ ] 39. 🟨 🤖 Questlog, HUD, Karte, Kompass, Inventar, Läden (22.12.: Reisebuch mit Aufträgen und Karte, Kompass, Geldbeutel, Tasche, fünf Läden in Kesselbrunn, Wegweiser zwischen Schloss und Dorf; fehlen Nebel auf der Karte, Schnellreise, Einkaufen für Koop-Mitspieler)
+- [ ] 39. 🟨 🤖 Questlog, HUD, Karte, Kompass, Inventar, Läden (22.12.: Reisebuch mit Aufträgen und Karte, Kompass, Geldbeutel, Tasche, fünf Läden in Kesselbrunn, Wegweiser zwischen Schloss und Dorf; 25.12.: Nebel auf der Karte und Schnellreise; fehlt Einkaufen für Koop-Mitspieler)
 - [x] 40. 🤖 Tag-Nacht-Zyklus und Wetter (`AEwigfelsSky`, Werte in `Content/Data/World/Himmel.json`)
 - [x] 41. 🤖 Begleiter Lio mit eigener Kampf-KI und Sprüchen (im Übungshof, abschaltbar in den Einstellungen; in Missionen ab M102 mit `AEwigfelsCompanion::Join`)
 - [ ] 42. 🤖 Unterrichts-Minispiele, Glockenball, Probier-Modus für Weisen
