@@ -275,6 +275,42 @@ def bruecke():
     return t
 
 
+def _rauschen(p):
+    """Wertrauschen -1..1 für viele Punkte auf einmal (N, 3)."""
+    import numpy as np
+    i = np.floor(p).astype(np.int64)
+    f = p - i
+    f = f * f * (3 - 2 * f)
+    h = lambda dx, dy, dz: ((((i[:, 0] + dx) * 73856093) ^ ((i[:, 1] + dy) * 19349663) ^ ((i[:, 2] + dz) * 83492791)) * 2654435761 % 4294967296) / 2147483648.0 - 1
+    m = lambda a, b, t: a + (b - a) * t
+    return m(m(m(h(0, 0, 0), h(1, 0, 0), f[:, 0]), m(h(0, 1, 0), h(1, 1, 0), f[:, 0]), f[:, 1]),
+             m(m(h(0, 0, 1), h(1, 0, 1), f[:, 0]), m(h(0, 1, 1), h(1, 1, 1), f[:, 0]), f[:, 1]), f[:, 2])
+
+
+def fels_fein(gitter, gewicht, teiler=3, seite=1):
+    """Noise Displacement: Punktgitter (I, J, 3) teiler-fach verfeinern und entlang der Normalen verformen.
+
+    Grob Buckel und Klüfte, mittel Gesteinsbänke, fein Bruch. gewicht (I, J) 0..1: 0 bleibt, wie es ist (Anschluss an Bauten).
+    """
+    import numpy as np
+    def feiner(a, achse):
+        n = (a.shape[achse] - 1) * teiler
+        u = np.arange(n + 1) / teiler
+        i = np.minimum(u.astype(int), a.shape[achse] - 2)
+        t = (u - i).reshape([-1 if k == achse else 1 for k in range(a.ndim)])
+        return np.take(a, i, achse) * (1 - t) + np.take(a, i + 1, achse) * t
+    p = feiner(feiner(np.asarray(gitter, float), 0), 1)
+    w = feiner(feiner(np.asarray(gewicht, float), 0), 1)
+    nr = np.cross(np.gradient(p, axis=0), np.gradient(p, axis=1)) * seite
+    nr /= np.maximum(np.linalg.norm(nr, axis=2, keepdims=True), 1e-6)
+    q = p.reshape(-1, 3)
+    grat = lambda s, o: 1 - 2 * np.abs(_rauschen(q / s + o))   # scharfe Grate, runde Mulden
+    bank = q[:, 2] / 1.7 + _rauschen(q / 9.0) * 1.4
+    d = 0.5 * grat(3.4, 11.3) + 0.24 * grat(1.5, 5.1) + 0.12 * _rauschen(q / 0.6)
+    d += 0.38 * np.minimum((bank - np.floor(bank)) * 1.6, 1.0) * (1 - np.abs(nr.reshape(-1, 3)[:, 2])) - 0.3
+    return p + nr * (d.reshape(p.shape[:2]) * w)[..., None]
+
+
 def waldfels():
     """Steilhang rings um den Waldboden, vom Rand hinunter bis zum See. Ursprung wie waldboden()."""
     saat(107)
@@ -290,8 +326,11 @@ def waldfels():
             d = 0.0 if k == 0 else 30 * a ** 1.5 + n * 7 * a + 2.5 * math.sin(a * 19 + n * 4)
             d = max(d, -0.5)
             vs.append((x + nx * d, y + ny * d, oben + (-42.0 - oben) * a))
-    fs = [[i * R + k, (i + 1) * R + k, (i + 1) * R + k + 1, i * R + k + 1] for i in range(len(rand) - 1) for k in range(R - 1)]
-    t.add(vs, [f[::-1] for f in fs], "Fels", (0.42, 0.45, 0.5))
+    import numpy as np
+    p = fels_fein(np.array(vs).reshape(len(rand), R, 3), [[min(k / 2.0, 1.0) for k in range(R)]] * len(rand), 4, -1)
+    n, R = p.shape[:2]
+    fs = [[i * R + k + 1, (i + 1) * R + k + 1, (i + 1) * R + k, i * R + k] for i in range(n - 1) for k in range(R - 1)]
+    t.add(p.reshape(-1, 3).tolist(), fs, "Fels", (0.42, 0.45, 0.5), smooth=True)
     return t
 
 

@@ -100,6 +100,16 @@ bool FEwigfelsSkyData::Parse(const FString& JsonText, FEwigfelsSkyData& Out, FSt
 	Out = FEwigfelsSkyData();
 	Out.MapHour = SkyNum(Root, TEXT("map_hour"), Out.MapHour);
 	Out.HoursPerMinute = SkyNum(Root, TEXT("hours_per_minute"), Out.HoursPerMinute);
+	const TSharedPtr<FJsonObject>* Look = nullptr;
+	if (Root->TryGetObjectField(TEXT("look"), Look))
+	{
+		Out.Bloom = SkyNum(*Look, TEXT("bloom"), Out.Bloom);
+		Out.BloomThreshold = SkyNum(*Look, TEXT("bloom_threshold"), Out.BloomThreshold);
+		Out.Contrast = SkyNum(*Look, TEXT("contrast"), Out.Contrast);
+		Out.Vignette = SkyNum(*Look, TEXT("vignette"), Out.Vignette);
+		if (const TArray<float> C = SkyList(*Look, TEXT("shadow_tint")); C.Num() == 3) { Out.ShadowTint = FLinearColor(C[0], C[1], C[2]); }
+		if (const TArray<float> C = SkyList(*Look, TEXT("light_tint")); C.Num() == 3) { Out.LightTint = FLinearColor(C[0], C[1], C[2]); }
+	}
 	const TSharedPtr<FJsonObject>* Night = nullptr;
 	if (Root->TryGetObjectField(TEXT("night"), Night))
 	{
@@ -284,12 +294,21 @@ void AEwigfelsSky::Remember()
 		if (It->bUnbound)
 		{
 			Post = *It;
-			const FPostProcessSettings& S = It->Settings;
+			FPostProcessSettings& S = It->Settings;
 			MapExpMin = S.AutoExposureMinBrightness;
 			MapExpMax = S.AutoExposureMaxBrightness;
 			MapBias = S.AutoExposureBias;
 			MapWhite = S.WhiteTemp;
 			MapSaturation = S.ColorSaturation.X;
+			const FEwigfelsSkyData& Look = FEwigfelsSkyData::Get();
+			S.bOverride_BloomIntensity = S.bOverride_BloomThreshold = S.bOverride_VignetteIntensity = true;
+			S.bOverride_ColorContrast = S.bOverride_ColorGainShadows = S.bOverride_ColorGainHighlights = true;
+			S.BloomIntensity = Look.Bloom;
+			S.BloomThreshold = Look.BloomThreshold;
+			S.VignetteIntensity = Look.Vignette;
+			S.ColorContrast = FVector4(Look.Contrast, Look.Contrast, Look.Contrast, 1.f);
+			S.ColorGainShadows = FVector4(Look.ShadowTint.R, Look.ShadowTint.G, Look.ShadowTint.B, 1.f);
+			S.ColorGainHighlights = FVector4(Look.LightTint.R, Look.LightTint.G, Look.LightTint.B, 1.f);
 		}
 	}
 	for (TActorIterator<APointLight> It(GetWorld()); It; ++It)
