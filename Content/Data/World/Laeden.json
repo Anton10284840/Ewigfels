@@ -263,6 +263,13 @@
       "en": "Back to Nocturna"
      },
      "label": "Nocturna"
+    },
+    {
+     "to": "L_Wald_Froehlich",
+     "loc": [-1250, 4400, 0],
+     "yaw": -90,
+     "prompt": {"de": "In den Birkenhain gehen", "en": "Walk into the birch grove"},
+     "label": "Birkenhain"
     }
    ],
    "stops": [
@@ -343,6 +350,13 @@
       "en": "Walk to Kesselbrunn"
      },
      "label": "Kesselbrunn"
+    },
+    {
+     "to": "L_Wald_Duester",
+     "loc": [-1150, 330, 0],
+     "yaw": 0,
+     "prompt": {"de": "In den Raunwald gehen", "en": "Walk into the Raunwald"},
+     "label": "Raunwald"
     }
    ],
    "stops": [
@@ -395,6 +409,30 @@
      "yaw": 180
     }
    ]
+  },
+  "L_Wald_Froehlich": {
+   "signs": [
+    {
+     "to": "L_Kesselbrunn",
+     "loc": [800, 541, 0],
+     "yaw": 0,
+     "prompt": {"de": "Zurück nach Kesselbrunn", "en": "Back to Kesselbrunn"},
+     "label": "Kesselbrunn"
+    }
+   ],
+   "stops": [{"name": {"de": "Birkenhain", "en": "Birch Grove"}, "loc": [1000, 321, 0], "yaw": 0}]
+  },
+  "L_Wald_Duester": {
+   "signs": [
+    {
+     "to": "L_Benchmark_Hof",
+     "loc": [800, 642, 0],
+     "yaw": 0,
+     "prompt": {"de": "Zurück nach Nocturna", "en": "Back to Nocturna"},
+     "label": "Nocturna"
+    }
+   ],
+   "stops": [{"name": {"de": "Dornpfad", "en": "Thorn Path"}, "loc": [1000, 422, 0], "yaw": 0}]
   }
  }
 }

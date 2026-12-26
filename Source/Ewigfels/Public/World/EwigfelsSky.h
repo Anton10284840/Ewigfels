@@ -165,6 +165,7 @@ private:
 	float MapSky = 1.f;
 	float MapFog = 0.01f;
 	FLinearColor MapFogColor = FLinearColor::White;
+	bool bMapMood = false; // Nebel der Karte trägt den Tag "Stimmung": seine Farbe gilt zu jeder Tageszeit
 	float MapExpMin = 0.f;
 	float MapExpMax = 0.f;
 	float MapBias = 0.f;
