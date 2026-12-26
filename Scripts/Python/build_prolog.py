@@ -120,12 +120,12 @@ def material():
     t = lambda n: {"Tex" + k: ak.load("%s/T_%s_%s" % (TEX, n, a)) for k, a in (("C", "B"), ("N", "N"), ("O", "ORM"))}
     holz, putz, leinen, wolle = t("Holz"), t("Putz"), t("Leinen"), t("Wolle")
     kiste = {"KU": 0.8, "KV": 1.6}
-    ak.inst("Holz", s, dict(kiste, NStr=1.0, RauMul=0.85, Kante=0.6), {"Tint": (0.80, 0.68, 0.58)}, holz)
-    ak.inst("Dielen", s, {"NStr": 1.3, "RauMul": 0.95, "Kante": 0.55, "Streu": 0.4, "Fleck": 0.85}, {"Tint": (0.72, 0.62, 0.54)}, holz)
-    ak.inst("Balken", s, {"NStr": 1.8, "RauMul": 1.15, "Kante": 0.8, "Fleck": 0.9}, {"Tint": (0.36, 0.29, 0.24)}, holz)
+    ak.inst("Holz", s, dict(kiste, NStr=1.0, RauMul=0.85, Kante=0.6, Grau=0.3), {"Tint": (0.72, 0.65, 0.57)}, holz)
+    ak.inst("Dielen", s, {"NStr": 1.3, "RauMul": 0.95, "Kante": 0.55, "Streu": 0.4, "Fleck": 0.85, "Grau": 0.35}, {"Tint": (0.66, 0.60, 0.54)}, holz)
+    ak.inst("Balken", s, {"NStr": 1.8, "RauMul": 1.15, "Kante": 0.8, "Fleck": 0.9, "Grau": 0.45}, {"Tint": (0.33, 0.29, 0.25)}, holz)
     ak.inst("HolzGrau", s, {"NStr": 2.2, "RauMul": 1.2, "Kante": 0.8, "Streu": 0.42, "Fleck": 0.9, "Grau": 0.72, "Moos": 0.5, "Nass": 0.55}, {"Tint": (0.62, 0.57, 0.50)}, holz)
     ak.inst("HolzNass", s, {"NStr": 2.2, "Kante": 0.5, "Fleck": 0.9, "Grau": 0.5, "Moos": 0.8, "Nass": 0.9}, {"Tint": (0.36, 0.32, 0.26)}, holz)
-    ak.inst("Bootsholz", s, {"NStr": 1.2, "RauMul": 0.7, "Kante": 0.8, "Streu": 0.32, "Nass": 0.35}, {"Tint": (0.62, 0.42, 0.28)}, holz)
+    ak.inst("Bootsholz", s, {"NStr": 1.2, "RauMul": 0.7, "Kante": 0.8, "Streu": 0.32, "Nass": 0.35, "Grau": 0.45}, {"Tint": (0.56, 0.46, 0.35)}, holz)
     ak.inst("Rinde", s, {"KU": 0.3, "KV": 0.6, "NStr": 3.0, "RauMul": 1.4, "Grau": 0.4}, {"Tint": (0.4, 0.32, 0.25)}, holz)
     ak.inst("Putz", s, {"KU": 2.0, "KV": 2.0, "NStr": 1.6, "Fleck": 0.5, "Streu": 0.0, "Kante": 0.0}, {"Tint": (0.86, 0.80, 0.70)}, putz)
     ak.inst("Dunkel", s, {"Grau": 1.0, "NStr": 0.0}, {"Tint": (0.01, 0.008, 0.006)}, putz)

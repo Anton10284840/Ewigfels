@@ -52,8 +52,8 @@ def schlafsaal(X=-20000, Y=-60000, Z=-3000):
         t("SM_Haengelampe", x, y, z=285, collision=False)
         licht(X + x, Y + y, Z + 222, "FFB066", 210, 750, SAAL, shadow=True, haze=0.4)
     for x in (-400, 0, 400):   # Morgensonne durch die Fenster der einen Seite, kühler Himmel gegenüber
-        licht(X + x + 130, Y - 880, Z + 400, "FFD29A", 60000, 1700, SAAL, rot=[-26, 106.5, 0], cone=11, shadow=True, haze=6)
-        licht(X + x, Y + 400, Z + 190, "A9C4F0", 90, 520, SAAL, haze=0.2)
+        licht(X + x + 130, Y - 880, Z + 400, "FFDDB0", 17000, 1700, SAAL, rot=[-26, 106.5, 0], cone=11, shadow=True, haze=0.7)
+        licht(X + x, Y + 400, Z + 190, "BDD2F5", 200, 620, SAAL, haze=0.2)
     licht(X + 545, Y + 235, Z + 45, "FF6A20", 60, 330, SAAL)
 
 
@@ -67,7 +67,7 @@ def steg():
     for x, y in ((-185, -50300), (185, -49150), (-185, -48150)):
         s = -1 if x < 0 else 1
         teil("SM_Steg_Laterne", x, y, -3880, 0 if s < 0 else 180, STEG)
-        licht(x - s * 45, y, -3694, "FFA24E", 420, 1300, STEG, shadow=True, haze=3)
+        licht(x - s * 45, y, -3694, "FFA24E", 420, 1300, STEG, shadow=True, haze=1.5)
     teil("SM_Kampf_Kiste", 105, -49470, -3880, 12, STEG, AKADEMIE)
     teil("SM_Kampf_Fass", 100, -49360, -3880, 40, STEG, AKADEMIE)
     teil("SM_Kampf_Fass", -112, -48870, -3880, 0, STEG, AKADEMIE)
@@ -84,6 +84,9 @@ steg()
 boot(-38000, FAHRT)
 licht(0, -38290, -3730, "9FB8E8", 70, 900, FAHRT)
 welt = json.loads(M101.read_text(encoding="utf-8"))
+for e in welt["stages"]:
+    if e["id"] in STEG:
+        e["fog"] = 2.6
 welt["scenery"], welt["lights"] = kulisse, lichter
 zeile = lambda v: json.dumps(v, ensure_ascii=False)
 block = lambda v: "[\n    " + ",\n    ".join(map(zeile, v)) + "\n  ]" if isinstance(v, list) and v and isinstance(v[0], dict) and "de" not in v[0] else zeile(v)

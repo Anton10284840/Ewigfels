@@ -279,6 +279,10 @@ class Schrank:
                 ohne.w[:, i] = 0
         x.gewichte_von(ohne, 6)
         z = x.v[:, 2]
+        # über der Schulter geht der Stoff mit dem Arm mit, sonst stößt der Ärmel durch
+        arm = x.kopie().gewichte_von(self.unter_umhang, 6).w
+        a = (stufe(z, 1.16, 1.30) * stufe(np.abs(x.v[:, 0]), 0.13, 0.21))[:, None]
+        x.w = x.w * (1 - a) + arm * a
         tief = stufe(-z, -1.25, -0.95)[:, None]
         p = np.zeros_like(x.w)
         p[:, F.nr["spine_03"]] = 0.45
@@ -518,7 +522,7 @@ class Schrank:
                 s = j / (n - 1) * 2 - 1
                 t = math.pi + s * 2.0
                 hinten = (1 - math.cos(t)) / 2
-                r0 = 0.078 + 0.02 * abs(math.sin(t))
+                r0 = 0.099 + 0.02 * abs(math.sin(t))
                 a = q * math.pi
                 bauch = 0.045 * hinten ** 1.5 + 0.012
                 r = r0 + bauch * math.sin(a) + 0.03 * hinten * (1 - q)

@@ -112,11 +112,11 @@ class Teil:
             v0, v1 = o[1] + lang * j / (n + 2), o[1] + lang * (j + 1) / (n + 2)
             for i in range(nq):
                 k = (i + 1) % nq
-                fs.append([j * nq + k, j * nq + i, (j + 1) * nq + i, (j + 1) * nq + k][::-1])
-                us.append([(o[0] + um[i + 1], v0), (o[0] + um[i], v0), (o[0] + um[i], v1), (o[0] + um[i + 1], v1)][::-1])
+                fs.append([j * nq + k, j * nq + i, (j + 1) * nq + i, (j + 1) * nq + k])
+                us.append([(o[0] + um[i + 1], v0), (o[0] + um[i], v0), (o[0] + um[i], v1), (o[0] + um[i + 1], v1)])
         stirn = [(o[0] + x, o[1] + y * 0.6) for x, y, _ in quer]
-        fs += [list(range(nq))[::-1], [(n + 2) * nq + i for i in range(nq)]]
-        us += [stirn[::-1], stirn]
+        fs += [list(range(nq)), [(n + 2) * nq + i for i in range(nq)][::-1]]
+        us += [stirn, stirn[::-1]]
         self.netz([p for ring in ringe for p in ring], fs, us, mat, farben)
 
     def quader(self, x0, x1, y0, y1, z0, z1, mat="Holz", **kw):
@@ -596,7 +596,7 @@ def bett(art):
         koerper.quader(sx * B / 2 - 0.02, sx * B / 2 + 0.02, -L / 2, L / 2, 0.2, 0.39, r=0.01)
     koerper.quader(-B / 2, B / 2, -L / 2 - 0.05, -L / 2 + 0.03, 0, 0.72)
     wulst = [(-0.3 + 0.1 * art, -0.55), (0.22, 0.05), (-0.12, 0.35)][art]
-    koerper.dreh([(0.0, 0.62), (0.12, 0.6), (0.2, 0.56), (0.26, 0.5)], (*wulst, 0), eier=0.25)
+    koerper.dreh([(0.26, 0.5), (0.2, 0.55), (0.12, 0.58), (0.0, 0.595)], (*wulst, 0), eier=0.25)
     pts = stoffsim(1.62, 1.72, 0.78, Teil().dazu(koerper, lage(0, 0.34, 0)), seed=art * 7)
     pts = [[(x, y - 0.34, z) for x, y, z in r] for r in pts]
     st = "Flicken%s" % "AB"[art] if art < 2 else "Wolldecke"
@@ -604,7 +604,6 @@ def bett(art):
     fein = verfeinert(pts, 3, puff)
     nj, ni = fein.shape[:2]
     t.gitter([[tuple(p) for p in r] for r in fein], st, uv=lambda i, j: (i * 0.01, j * 0.01), farbe=(0.5, 0, 0.1 + 0.3 * art))
-    t.gitter([[(x, y, z - 0.009) for x, y, z in r[::-3]] for r in fein[::3]], "Leinen", farbe=(0.42, 0, 0.2))
     t.dazu(matratze)
     laken = [[(x, L / 2 - 0.62 + 0.09 * v + 0.012 * rausch((x * 6, v * 3, art)), 0.566 + 0.035 * math.sin(math.pi * min(v, 1)) + 0.006 * rausch((x * 9, v * 5, 1 + art))) for x in np.linspace(-B / 2 + 0.03, B / 2 - 0.03, 50)] for v in np.linspace(-1.2, 1, 14)]
     t.gitter(laken, "Leinen", farbe=(0.7, 0, 0.4))
@@ -836,8 +835,9 @@ def stegkopf():
     """Laternenpfahl am Steg: Pfahl mit geschwungenem Eisenarm, Laterne hängt bei (0,45, 0, 1,75)."""
     t = Teil()
     t.dreh([(0.1, -2.2), (0.1, 0.0), (0.085, 1.0), (0.075, 2.35), (0.1, 2.37), (0.1, 2.42), (0.05, 2.47), (0, 2.5)], mat="HolzNass", segs=24, eier=0.12)
-    t.rohr([(0.06, 0, 2.02), (0.2, 0, 2.2), (0.36, 0, 2.27), (0.45, 0, 2.24), (0.48, 0, 2.19), (0.45, 0, 2.165)], 0.013, "Eisen", 10, 0.009)
-    t.rohr([(0.06, 0, 1.75), (0.16, 0, 1.86), (0.2, 0, 2.0), (0.16, 0, 2.1), (0.11, 0, 2.06), (0.13, 0, 2.0)], 0.009, "Eisen", 8, 0.005)
+    rund = lambda p: [q[0] for q in verfeinert([[a, a] for a in p], 7).tolist()]
+    t.rohr(rund([(0.06, 0, 2.02), (0.2, 0, 2.2), (0.36, 0, 2.27), (0.45, 0, 2.24), (0.48, 0, 2.19), (0.45, 0, 2.165)]), 0.013, "Eisen", 12, 0.009)
+    t.rohr(rund([(0.06, 0, 1.75), (0.2, 0, 1.86), (0.27, 0, 2.02), (0.21, 0, 2.13), (0.13, 0, 2.09), (0.13, 0, 2.02), (0.18, 0, 2.01)]), 0.009, "Eisen", 10, 0.005)
     for z in (1.74, 2.02):
         t.dreh([(0.084, z - 0.02), (0.09, z - 0.018), (0.09, z + 0.018), (0.084, z + 0.02)], mat="Eisen", segs=24)
     o = Teil()
