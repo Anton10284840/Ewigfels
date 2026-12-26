@@ -441,7 +441,7 @@ TSharedRef<SWidget> SEwigfelsJournalWidget::BuildHint()
 	FText Line;
 	if (Page == EJournalPage::Quests)
 	{
-		Line = bPad ? LOCTEXT("HintQuestPad", "Steuerkreuz: auswählen     A: verfolgen     LB / RB: Seite     Y: Steuerung anzeigen     B: zurück")
+		Line = bPad ? LOCTEXT("HintQuestPad", "Steuerkreuz: auswählen     A: verfolgen     LB / RB: Seite     Y: Steuerung anzeigen     Menü: Pausenmenü     B: zurück")
 			: LOCTEXT("HintQuestKey", "Klick oder Pfeiltasten: auswählen     Enter: verfolgen     Q / E: Seite     Esc: zurück");
 	}
 	else if (Page != EJournalPage::Map)
@@ -812,6 +812,10 @@ FReply SEwigfelsJournalWidget::OnKeyDown(const FGeometry& Geometry, const FKeyEv
 	else if (Key == EKeys::Gamepad_FaceButton_Top || Key == Own->KeyFor(TEXT("Help")))
 	{
 		J->CloseAndShowHelp();
+	}
+	else if (Key == EKeys::Gamepad_Special_Right)
+	{
+		J->CloseAndOpenPause(); // im Spiel gehört die Menü-Taste dem Zauberbuch
 	}
 	else if (Key == QuestKey && !bShop) { ShowPage(EJournalPage::Quests); }
 	else if (Key == MapKey && !bShop) { ShowPage(EJournalPage::Map); }

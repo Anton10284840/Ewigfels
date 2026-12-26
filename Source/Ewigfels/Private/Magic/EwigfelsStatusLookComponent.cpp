@@ -159,6 +159,14 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	};
 
 	const float D = Radius * 2.6f / 100.f; // BasicShapes = 100 cm
+	// Partikel am Körper (EwigfelsSpellFxNeu.cpp, Status<>): Ursprung an den Füßen, gebaut für 180 cm Höhe
+	const FString Fx = FString::Printf(TEXT("/Game/VFX/Neu/NS_Status_%s.NS_Status_%s"), *Look.Look.ToString(), *Look.Look.ToString());
+	Look.Fire = EwigfelsSpellVisuals::SpawnNiagaraAttached(Root, FSoftObjectPath(Fx), Color, Half / 90.f, Color, Color);
+	if (Look.Fire)
+	{
+		Look.Fire->SetRelativeLocation(FVector(0.f, 0.f, -Half));
+		Keep.Add(Look.Fire);
+	}
 	if (Look.Look == TEXT("ice"))
 	{
 		// Kristalle wachsen vom Boden um den Körper (Modell: Radius 50, Höhe 200)
@@ -171,7 +179,7 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 			Add(TEXT("cube"), FVector::ZeroVector, FVector(D, D, Half * 2.2f / 100.f), FRotator(0.f, 20.f, 0.f), 1.6f, 0.38f, 0.f, 1);
 		}
 	}
-	else if (Look.Look == TEXT("notes"))
+	else if (Look.Look == TEXT("notes") && !Look.Fire)
 	{
 		// drei leuchtende Noten kreisen über dem Kopf; klein und matt, sie schweben beim Begleiter dicht vor der Kamera
 		for (int32 i = 0; i < 3; ++i)
@@ -181,12 +189,6 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	}
 	else if (Look.Look == TEXT("flames"))
 	{
-		Look.Fire = EwigfelsSpellVisuals::SpawnNiagaraAttached(Root, FSoftObjectPath(TEXT("/Game/NiagaraExamples/FX_Misc/NS_Fire.NS_Fire")), Color, Half / 110.f);
-		if (Look.Fire)
-		{
-			Look.Fire->SetRelativeLocation(FVector(0.f, 0.f, -Half));
-			Keep.Add(Look.Fire);
-		}
 		// Hitzeflimmern um den ganzen Körper
 		Add(TEXT("cylinder"), FVector(0.f, 0.f, Half * 0.2f), FVector(D * 1.1f, D * 1.1f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
 	}
@@ -223,7 +225,7 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D, D, Half * 2.2f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
 		Add(TEXT("sphere"), FVector::ZeroVector, FVector(D * 0.9f, D * 0.9f, Half * 2.1f / 100.f), FRotator::ZeroRotator, 0.25f, 0.12f, 0.f);
 	}
-	else if (Look.Look == TEXT("rings"))
+	else if (Look.Look == TEXT("rings") && !Look.Fire)
 	{
 		for (int32 i = 0; i < 2; ++i)
 		{

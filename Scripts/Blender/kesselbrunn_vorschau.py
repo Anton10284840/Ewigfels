@@ -51,7 +51,7 @@ def material(name):
     N, L = t.nodes, t.links
     b = N["Principled BSDF"]
     leucht = {"Glas": ((1.0, 0.55, 0.22), 5.0 if NACHT else 0.22), "GlasDunkel": ((1.0, 0.5, 0.2), 0.3 if NACHT else 0.02), "Lampe": ((1.0, 0.45, 0.13), 60 if NACHT else 22),
-              "Quarz": ((0.35, 0.75, 1.0), 1.6 if NACHT else 0.35), "Rune": ((0.35, 0.8, 1.0), 10), "RuneFern": ((0.3, 0.8, 1.0), 2.5)}
+              "Quarz": ((0.35, 0.75, 1.0), 1.6 if NACHT else 0.35), "Rune": ((0.35, 0.8, 1.0), 10), "RuneFern": ((0.3, 0.8, 1.0), 2.5), "LichtWarm": ((1.0, 0.45, 0.13), 14 if NACHT else 6)}
     if n in leucht:
         b.inputs["Base Color"].default_value = (0.03, 0.035, 0.04, 1) if n.startswith("Glas") else (*leucht[n][0], 1)
         b.inputs["Roughness"].default_value = 0.08

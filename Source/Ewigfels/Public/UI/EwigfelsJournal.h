@@ -54,6 +54,8 @@ public:
 	void Close();
 	/** Controller: Y blendet die Steuerung ein (die View-Taste öffnet das Reisebuch). */
 	void CloseAndShowHelp();
+	/** Menü-Taste am Controller: vom Reisebuch ins Pausenmenü. */
+	void CloseAndOpenPause();
 	bool IsOpen() const { return Widget.IsValid(); }
 	void ShowPage(EPage Page);
 

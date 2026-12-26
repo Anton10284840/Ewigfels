@@ -87,6 +87,13 @@ public:
 		return bHasLoadedAppearance;
 	}
 
+	/** Zauber-Sets des lokalen Spielers: überstehen Kartenwechsel und stehen im Spielstand. Leer = Standard. */
+	const TArray<FName>& GetSpellLoadout() const { return SpellLoadout; }
+	void SetSpellLoadout(const TArray<FName>& Loadout) { SpellLoadout = Loadout; }
+
+	/** Ein Spielstand ist gelesen, seine Karte aber noch nicht da. */
+	bool IsLoadPending() const { return PendingLoad != nullptr; }
+
 	// --- Für UEwigfelsSaveableComponent ---
 	void RegisterSaveable(UEwigfelsSaveableComponent* Component);
 	void UnregisterSaveable(UEwigfelsSaveableComponent* Component, bool bCaptureState);
@@ -107,6 +114,8 @@ private:
 	void HandlePostLoadMap(UWorld* World);
 	bool HandleAutosaveTick(float DeltaTime);
 	void ApplyToLoadedWorld();
+	/** Legt SpellLoadout auf die schon vorhandene Spielfigur (eine neue holt sie sich im BeginPlay). */
+	void ApplySpellLoadout() const;
 	void UpdateSlotIndex(const FEwigfelsSlotInfo& Info, bool bRemove);
 	UEwigfelsSlotIndex* LoadOrCreateIndex() const;
 	static bool Migrate(UEwigfelsSaveGame* SaveGame);
@@ -133,6 +142,7 @@ private:
 
 	FEwigfelsAppearance LoadedAppearance;
 	bool bHasLoadedAppearance = false;
+	TArray<FName> SpellLoadout;
 
 	double PlayTimeBeforeSession = 0.0;
 	double SessionStartSeconds = 0.0;

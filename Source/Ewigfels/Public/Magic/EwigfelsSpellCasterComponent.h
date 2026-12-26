@@ -9,6 +9,7 @@
 #include "Magic/EwigfelsSpellTypes.h"
 #include "EwigfelsSpellCasterComponent.generated.h"
 
+class UEwigfelsSaveSubsystem;
 class UEwigfelsSpellSubsystem;
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellTargetComponent;
@@ -139,6 +140,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void SetLoadout(const TArray<FName>& NewLoadout);
+
+	/** Sets des lokalen Spielers aus dem Spielstand holen, sonst die Standard-Belegung. Nur Server. */
+	void RestoreLoadout();
 
 	/** Zauber-Sets: 4 Sets mit je 4 Plätzen. Basis-Weise und Schild kommen dazu (immer dabei). */
 	static constexpr int32 SetCount = 4;
@@ -385,6 +389,8 @@ private:
 	float Now() const;
 	UEwigfelsCombatComponent* GetCombat() const;
 	UEwigfelsSpellSubsystem* GetSpells() const;
+	/** Nur für die Figur des lokalen Spielers, sonst nullptr. */
+	UEwigfelsSaveSubsystem* GetPlayerSave() const;
 	FVector ComputeLocalAimPoint() const;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Atem)

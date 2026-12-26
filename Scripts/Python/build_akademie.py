@@ -75,7 +75,7 @@ def do_import():
         if not m:
             continue
         ns = m.get_editor_property("nanite_settings")
-        ns.set_editor_property("enabled", not any(k in f for k in ("Regen", "Dampf", "Kreatur_Eis")))   # Nanite kann nicht durchsichtig
+        ns.set_editor_property("enabled", not any(k in f for k in ("Regen", "Dampf", "Kreatur_Eis", "Voegel")))   # Nanite kann nicht durchsichtig, Vögel bewegen sich weit
         if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Bluete", "Wiese", "Kuebel", "Tanne")):   # dünne Blätter behalten in der Ferne ihre Fläche
             try:
                 ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
@@ -501,6 +501,47 @@ return float3(0.86, 0.9, 0.93);
     return g.fertig()
 
 
+def mat_fernberg():
+    """Bergkette am Horizont: Bergwald, Fels, Schnee nach Höhe und Neigung. Billig, weil nur aus der Ferne zu sehen."""
+    g = Graph("M_Akad_Fernberg")
+    g.m.set_editor_property("tangent_space_normal", False)
+    i = g.basis()
+    i.pop("VC")
+    i.update(Schnee=g.scalar("Schnee", 86000.0), Wet=g.wetter("Wetness"))
+    c = g.custom(RAUSCH + """
+float a = R.f(P / 21000), b = R.f(P / 5200 + 4), f = R.f(P / 1500 + 9); float e = 0.2; float3 q = P / 5200 + 4;
+float3 rel = -float3(R.n(q + float3(e, 0, 0)) - R.n(q), R.n(q + float3(0, e, 0)) - R.n(q), R.n(q + float3(0, 0, e)) - R.n(q)) * 1.1;
+float3 fels = float3(0.17, 0.17, 0.175) * lerp(0.6, 1.4, R.f(float3(P.xy / 26000, P.z / 6500))) * lerp(0.7, 1.25, f);
+float3 wald = lerp(float3(0.012, 0.024, 0.014), float3(0.05, 0.068, 0.026), a) * lerp(0.55, 1.4, f);
+float w = smoothstep(0.62, 0.8, N.z + (b - 0.5) * 0.45) * smoothstep(0.85, 0.6, P.z / Schnee + (a - 0.5) * 0.3);
+float3 n2 = normalize(N + rel * (1 - w * 0.4));
+float s = smoothstep(-0.03, 0.06, P.z / Schnee - 1 + (n2.z - 0.72) * 0.9 + (b - 0.5) * 0.35);
+Nout = normalize(lerp(n2, N, s * 0.5));
+Rout = lerp(0.95, 0.7, s);
+return lerp(lerp(fels, wald, w), float3(0.72, 0.76, 0.82), s) * lerp(1, 0.75, Wet * (1 - s));
+""", i, {"Nout": 3, "Rout": 1})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS")):
+        g.out(c, pin, p)
+    return g.fertig()
+
+
+def mat_vogel():
+    """Vogelschwarm: Der ganze Schwarm kreist um den Ursprung, die Flügel schlagen. Eckenfarbe R = Weg zur Flügelspitze, G = Takt."""
+    g = Graph("M_Akad_Vogel")
+    g.m.set_editor_property("two_sided", True)
+    f = g.farbe("Color", (0.018, 0.018, 0.02))[0]
+    g.out(f, "", "MP_BASE_COLOR")
+    c = g.custom("""
+float w = T * Tempo; float2 r = float2(O.x * cos(w) - O.y * sin(w), O.x * sin(w) + O.y * cos(w)) - O.xy;
+float gleiten = smoothstep(-0.2, 0.5, sin(T * 0.6 + VC.g * 40));   // mal schlagen, mal segeln
+return float3(r, VC.r * VC.r * sin(T * 9 + VC.g * 50) * 110 * gleiten + sin(T * 0.4 + VC.g * 30) * 350);
+""", {"T": (g.node("Time"), ""), "O": (g.node("LocalPosition"), ""), "VC": (g.node("VertexColor"), ""), "Tempo": g.scalar("Tempo", 0.11)}, {})
+    v = g.node("Transform", -100, transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL, transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    g.link(c, v, "")
+    g.out(v, "", "MP_WORLD_POSITION_OFFSET")
+    return g.fertig()
+
+
 def mat_runenkreis():
     """Zauberkreis auf dem Boden: drei Ringe, Runenband, drehender Stern. Platte mit UV 0-1, Farbe und Opacity setzt das Spiel."""
     g = Graph("M_Akad_Runenkreis")
@@ -587,6 +628,9 @@ def do_material():
     ru = mat_rune()
     inst("Rune", ru)
     inst("RuneFern", ru, {"Glow": 9.0})
+    inst("LichtWarm", ru, {"Glow": 7.0}, {"Color": (1.0, 0.45, 0.13)})
+    inst("Fernberg", mat_fernberg())
+    inst("Vogel", mat_vogel())
     inst("Wasserfall", mat_wasserfall())
     inst("Dunst", mat_dunst())
     mat_runenkreis()
@@ -604,6 +648,7 @@ def do_material():
     inst("DingEisen", d, {"Art": 1.0, "Rau": 0.42}, {"Tint": (0.23, 0.225, 0.22)})
     inst("DingStoff", d, {"Art": 2.0, "Rau": 0.92}, {"Tint": (0.42, 0.31, 0.17)})
     inst("DingGold", d, {"Art": 1.0, "Rau": 0.3}, {"Tint": (0.75, 0.48, 0.19)})
+    inst("Banner", d, {"Art": 2.0, "Rau": 0.88}, {"Tint": (0.36, 0.022, 0.03)})
     mat_huelle()
     log("Materialien fertig")
 
@@ -680,8 +725,16 @@ class Bau:
                 self.setze("Fluegel_" + "ABACABBC"[(i * 5 + seite["versatz"]) % 8], x0 + dx * i, y0 + dy * i, seite["z"], seite["yaw"], gruppe="Schloss")
         for t in g["schloss"]:
             a = self.setze(t["teil"], *t["ort"], yaw=t.get("yaw", 0), scale=t.get("groesse", 1.0), gruppe="Schloss", neig=t.get("neig", 0))
-            if t["teil"] in ("Berg", "Waldfels", "Uferweg", "Wasserfall", "Runenring"):
-                self.nur_ansehen(a, t["teil"] in ("Wasserfall", "Runenring"))
+            fern = t["teil"] in ("Lichter", "Voegel", "Fernberge")
+            if fern or t["teil"] in ("Berg", "Waldfels", "Uferweg", "Wasserfall", "Runenring", "Bastion", "Freitreppe", "Giebel", "Rueckwand", "Baum_Bluete"):
+                self.nur_ansehen(a, fern or t["teil"] in ("Wasserfall", "Runenring", "Baum_Bluete"))
+            if fern and a:
+                c = a.static_mesh_component
+                c.set_editor_property("cast_shadow", False)
+                c.set_editor_property("affect_distance_field_lighting", False)
+                if t["teil"] == "Voegel":   # Material bewegt den Schwarm über seine Hülle hinaus
+                    c.set_editor_property("bounds_scale", 1.6)
+            self.anbauten(t)
         see = self.setze("/Engine/BasicShapes/Plane", *g["see"]["ort"], scale=g["see"]["groesse"], gruppe="Schloss")
         if see:
             see.static_mesh_component.set_material(0, load(MAT + "/MI_Akad_See"))
@@ -699,8 +752,15 @@ class Bau:
                 a.static_mesh_component.set_material(0, load(MAT + "/MI_Akad_Dunst"))
                 a.static_mesh_component.set_editor_property("cast_shadow", False)
                 a.static_mesh_component.set_editor_property("affect_distance_field_lighting", False)
-        for teil, x, y, z, yaw, s in plaetze["tannen"] + plaetze["laternen"]:
+        for teil, x, y, z, yaw, s in plaetze["tannen"] + plaetze["laternen"] + plaetze.get("brocken", []) + plaetze.get("buesche", []):
             self.nur_ansehen(self.setze(teil, x, y, z, yaw, s, gruppe="Schloss"), True)
+
+    def anbauten(self, t):
+        """„dran“: Efeu, Banner, Wimpel, Erker, die mit Turm oder Mauer mitwandern. [Teil, x, y, z, yaw] im Maß und in der Drehung des Trägers."""
+        (x0, y0, z0), g, yaw = t["ort"], t.get("groesse", 1.0), t.get("yaw", 0)
+        co, si = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        for teil, x, y, z, *dreh in t.get("dran", []):
+            self.nur_ansehen(self.setze(teil, x0 + g * (x * co - y * si), y0 + g * (x * si + y * co), z0 + g * z, yaw + (dreh[0] if dreh else 0), g, gruppe="Schloss"), True)
 
     @staticmethod
     def nur_ansehen(a, durchlaessig):

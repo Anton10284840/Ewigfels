@@ -57,6 +57,7 @@ namespace
 		};
 		Read(TEXT("idle"), Set.Idle);
 		Read(TEXT("fwd"), Set.Fwd);
+		Read(TEXT("run"), Set.Run);
 		Read(TEXT("bwd"), Set.Bwd);
 		Read(TEXT("left"), Set.Left);
 		Read(TEXT("right"), Set.Right);
@@ -66,6 +67,7 @@ namespace
 		FString Physics;
 		if (Obj->TryGetStringField(TEXT("physics"), Physics)) { Set.Physics = FSoftObjectPath(Physics); }
 		Set.ClipSpeed = FMath::Max(50.f, CreatureNum(Obj, TEXT("clip_speed"), Set.ClipSpeed));
+		Set.RunSpeed = CreatureNum(Obj, TEXT("run_speed"), 0.f);
 		TArray<FString> Hits;
 		Obj->TryGetStringArrayField(TEXT("hit"), Hits);
 		if (Hits.Num() != 0 && Hits.Num() != 4)

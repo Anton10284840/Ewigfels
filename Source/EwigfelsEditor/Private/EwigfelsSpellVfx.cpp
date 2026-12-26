@@ -346,7 +346,7 @@ namespace EwigfelsSpellVfx
 		V.Set(E, PS, *C.ToString(), TEXT("Velocity Strength"), B::F(Range / FMath::Max(Travel, 0.05f)));
 		V.Set(E, PU, TEXT("GravityForce"), TEXT("Gravity"), B::V3(FVector3f(0.f, 0.f, 0.f)));
 		V.Set(E, PU, TEXT("Drag"), TEXT("Drag"), B::F(Drag));
-		return Mat(V, E, Material);
+		return Material ? Mat(V, E, Material) : E;
 	}
 
 	/** Bodenring, der sich nach außen ausbreitet (Druckwelle). Speed < 0: Teilchen laufen nach innen (Sog). */

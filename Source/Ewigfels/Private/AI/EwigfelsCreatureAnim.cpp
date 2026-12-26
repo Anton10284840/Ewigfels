@@ -38,7 +38,7 @@ namespace
 		}
 	};
 
-	/** Knoten: 7 Clips → Mischer → Slot. */
+	/** Knoten: 8 Clips → Mischer → Slot. */
 	struct FCreatureAnimProxy : public FAnimInstanceProxy
 	{
 		explicit FCreatureAnimProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance) {}
@@ -48,6 +48,11 @@ namespace
 		FCreatureSlot Slot;
 		float Weights[UEwigfelsCreatureAnim::PoseCount] = { 1.f };
 		bool bLinked = false;
+
+		static bool IsStep(int32 i)
+		{
+			return (i >= UEwigfelsCreatureAnim::Fwd && i <= UEwigfelsCreatureAnim::Right) || i == UEwigfelsCreatureAnim::Run;
+		}
 
 		void Link()
 		{
@@ -59,7 +64,7 @@ namespace
 			for (int32 i = 0; i < UEwigfelsCreatureAnim::PoseCount; ++i)
 			{
 				Blend.AddPose();
-				if (i >= UEwigfelsCreatureAnim::Fwd && i <= UEwigfelsCreatureAnim::Right)
+				if (IsStep(i))
 				{
 					Players[i].SetGroupName(TEXT("Lauf")); // Schritte bleiben beim Richtungswechsel im Takt
 					Players[i].SetGroupMethod(EAnimSyncMethod::SyncGroup);
@@ -123,13 +128,22 @@ namespace
 				UEwigfelsCreatureAnim::MoveWeights(FVector2D(Local.X, Local.Y), 160.f, Target);
 			}
 			const float Rate = FMath::Clamp(Local.Size2D() / FMath::Max(1.f, Anim->ClipSpeed), 0.45f, 1.7f);
+			float RunRate = Rate;
+			if (Anim->RunSpeed > 0.f)
+			{
+				// Vierbeiner: ab der Mitte zwischen beiden Tempi vom Schritt in den Galopp wechseln
+				const float Gallop = static_cast<float>(FMath::SmoothStep<double>(Anim->ClipSpeed * 1.15, FMath::Lerp(Anim->ClipSpeed, Anim->RunSpeed, 0.6), Local.Size2D()));
+				Target[UEwigfelsCreatureAnim::Run] = Target[UEwigfelsCreatureAnim::Fwd] * Gallop;
+				Target[UEwigfelsCreatureAnim::Fwd] *= 1.f - Gallop;
+				RunRate = FMath::Clamp(Local.Size2D() / Anim->RunSpeed, 0.6f, 1.6f);
+			}
 			for (int32 i = 0; i < UEwigfelsCreatureAnim::PoseCount; ++i)
 			{
 				Weights[i] = FMath::FInterpTo(Weights[i], Target[i], DeltaSeconds, 9.f);
 				Blend.DesiredAlphas[i] = Weights[i];
-				if (i >= UEwigfelsCreatureAnim::Fwd && i <= UEwigfelsCreatureAnim::Right)
+				if (IsStep(i))
 				{
-					Players[i].SetPlayRate(Rate);
+					Players[i].SetPlayRate(i == UEwigfelsCreatureAnim::Run ? RunRate : Rate);
 				}
 			}
 		}
@@ -144,12 +158,13 @@ FAnimInstanceProxy* UEwigfelsCreatureAnim::CreateAnimInstanceProxy()
 void UEwigfelsCreatureAnim::SetClips(const FEwigfelsAnimSet& Set)
 {
 	Clips.Reset();
-	for (const FSoftObjectPath& Path : { Set.Idle, Set.Fwd, Set.Bwd, Set.Left, Set.Right, Set.Air, Set.Stun })
+	for (const FSoftObjectPath& Path : { Set.Idle, Set.Fwd, Set.Bwd, Set.Left, Set.Right, Set.Air, Set.Stun, Set.Run })
 	{
 		UAnimSequenceBase* Clip = Cast<UAnimSequenceBase>(EwigfelsSpellVisuals::LoadIfExists(Path));
 		Clips.Add(Clip ? Clip : (Clips.Num() > 0 ? Clips[0].Get() : nullptr));
 	}
 	ClipSpeed = Set.ClipSpeed;
+	RunSpeed = Set.Run.IsNull() ? 0.f : Set.RunSpeed;
 }
 
 void UEwigfelsCreatureAnim::MoveWeights(const FVector2D& V, float FullSpeed, float OutWeights[PoseCount])

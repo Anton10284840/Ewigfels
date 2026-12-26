@@ -108,6 +108,10 @@ public:
 	UPROPERTY(SaveGame)
 	bool bHasPlayerAppearance = false;
 
+	/** Belegung der Zauber-Sets des speichernden Spielers. Leer (alte Stände) = Standard. */
+	UPROPERTY(SaveGame)
+	TArray<FName> SpellLoadout;
+
 	/** Schlüssel = SaveId des Actors (siehe UEwigfelsSaveableComponent). */
 	UPROPERTY(SaveGame)
 	TMap<FName, FEwigfelsActorRecord> Actors;
