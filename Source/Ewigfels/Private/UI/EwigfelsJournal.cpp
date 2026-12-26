@@ -254,6 +254,15 @@ void UEwigfelsJournalSubsystem::CloseAndShowHelp()
 	}
 }
 
+void UEwigfelsJournalSubsystem::CloseAndOpenPause()
+{
+	Close();
+	if (UEwigfelsTitleMenuSubsystem* Menu = GetLocalPlayer() ? GetLocalPlayer()->GetSubsystem<UEwigfelsTitleMenuSubsystem>() : nullptr)
+	{
+		Menu->OpenPause();
+	}
+}
+
 void UEwigfelsJournalSubsystem::ShowPage(EPage Page)
 {
 	if (Widget.IsValid())
