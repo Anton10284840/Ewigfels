@@ -122,7 +122,7 @@
         "scale": 1.0,
         "niagara": "/Game/VFX/Neu/NS_glockenschild.NS_glockenschild",
         "impact_niagara": "/Game/VFX/Neu/NS_glockenschild_Impact.NS_glockenschild_Impact",
-        "charge_niagara": "/Game/VFX/Neu/NS_glockenschild_Charge.NS_glockenschild_Charge"
+        "charge_niagara": "/Game/VFX/Neu/NS_glockenschild_Charge.NS_glockenschild_Charge", "release_niagara": "/Game/VFX/Neu/NS_glockenschild_Release.NS_glockenschild_Release"
       },
       "anim": {
         "montage": "/Game/Animations/Magic/AM_Magic_Glockenschild",

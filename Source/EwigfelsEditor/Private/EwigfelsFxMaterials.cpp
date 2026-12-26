@@ -4,6 +4,8 @@
 // (Custom-HLSL), Farbe und Helligkeit kommen aus der Partikelfarbe (HDR aus Niagara), Ausblenden über das Partikelalter.
 // - additiv: Glow (heller Kern + Glühen, flackert), Streak (gestreckter Funke), Beam (Strahl mit weißem Kern), Hex (holografische Rune)
 // - durchscheinend: Smoke (Rauch aus Rauschen, löst sich mit dem Alter auf), Distort (Hitzeflimmern per Lichtbrechung)
+// - simuliert (Bildfolgen aus Blender): Explosion, Flamme, Rauch, Welle
+// - feste Formen aus Blender: Kristall, Lanze, Fels, Band, Druck, Schild, Schildwelle, Schildbruch
 // - Decal: Scorch (Brandfleck mit nachglühendem Rand, Parameter "Color")
 
 #include "EwigfelsFxMaterials.h"
@@ -26,6 +28,14 @@
 #include "Materials/MaterialExpressionParticleRelativeTime.h"
 #include "Materials/MaterialExpressionTextureCoordinate.h"
 #include "Materials/MaterialExpressionTime.h"
+#include "Materials/MaterialExpressionFresnel.h"
+#include "Materials/MaterialExpressionParticlePositionWS.h"
+#include "Materials/MaterialExpressionSubtract.h"
+#include "Materials/MaterialExpressionTextureObject.h"
+#include "Materials/MaterialExpressionTruncateLWC.h"
+#include "Materials/MaterialExpressionVertexColor.h"
+#include "Materials/MaterialExpressionVertexNormalWS.h"
+#include "Materials/MaterialExpressionWorldPosition.h"
 #include "Materials/MaterialExpressionVectorParameter.h"
 
 namespace EwigfelsFxMaterials
@@ -42,14 +52,27 @@ namespace EwigfelsFxMaterials
 		TEXT("};\n")
 		TEXT("EwN N;\n");
 
-	enum class EMode : uint8 { Additive, Translucent, Distort, Decal };
+	enum class EMode : uint8 { Additive, Translucent, Distort, Decal, Composite, Lit };
 
 	struct FSpec
 	{
 		const TCHAR* Name;
 		EMode Mode;
-		const TCHAR* Code; // gibt float4 zurück (Additiv: rgb; Durchscheinend: rgb + Deckkraft; Distort: Normale xyz + Stärke; Decal: Leuchten rgb + Deckkraft)
+		const TCHAR* Code; // Composite: rgb vormultipliziert + Deckkraft; Lit: Leuchten rgb + Rauheit; sonst gibt float4 zurück (Additiv: rgb; Durchscheinend: rgb + Deckkraft; Distort: Normale xyz + Stärke; Decal: Leuchten rgb + Deckkraft)
+		const TCHAR* Texture = nullptr; // Bildfolge 8x8 aus Scripts/Blender/zauber_sim.py
+		const TCHAR* Offset = nullptr;  // float3: verschiebt die Punkte einer Form (LP = Lage zum Partikel in cm)
+		FLinearColor Base = FLinearColor::Black; // nur Lit
 	};
+
+	// Bildfolge weich abspielen: n = Bildnummer (0..63), sm = Rauch im Licht, gl = Glut, a = Dichte
+#define EW_SIM(BILD, ZOOM) \
+	TEXT("float2 u = (UV - 0.5) / (" ZOOM ") + 0.5; if (Rnd > 0.5) u.x = 1.0 - u.x; u = saturate(u);\n") \
+	TEXT("float n = " BILD "; float f0 = floor(n), f1 = min(f0 + 1.0, 63.0);\n") \
+	TEXT("float2 dx = ddx(u) / 8.0, dy = ddy(u) / 8.0;\n") \
+	TEXT("float4 t = lerp(Tex.SampleGrad(TexSampler, (u + float2(fmod(f0, 8.0), floor(f0 / 8.0))) / 8.0, dx, dy),\n") \
+	TEXT("  Tex.SampleGrad(TexSampler, (u + float2(fmod(f1, 8.0), floor(f1 / 8.0))) / 8.0, dx, dy), n - f0);\n") \
+	TEXT("float sm = t.r * 0.85 + t.b * 0.45 + 0.10; float gl = t.g; float lum = max(PC.r, max(PC.g, PC.b));\n")
+	const TCHAR* SimFolder = TEXT("/Game/VFX/Neu/Sim");
 
 	const FSpec Specs[] = {
 		{ TEXT("M_EwFx_Glow"), EMode::Additive, TEXT(
@@ -106,6 +129,70 @@ namespace EwigfelsFxMaterials
 			"float hot = Life * Life * Life;\n"
 			"float3 em = Col.rgb * (edge * 25.0 + pow(burn, 3.0) * 8.0) * hot;\n"
 			"return float4(em, m * Life);") },
+		// --- simuliertes Feuer und Rauch
+		{ TEXT("M_EwFx_Explosion"), EMode::Composite, EW_SIM("saturate(Age) * 62.99", "lerp(0.8, 1.0, Age)")
+			TEXT("float3 feuer = (PC.rgb * pow(gl, 1.5) + lum * pow(gl, 4.0) * float3(0.35, 0.24, 0.07)) * lerp(0.18, 1.35, saturate(t.r * 1.3)) * PC.a;\n"
+			"float a = t.a * (1.0 - smoothstep(0.55, 1.0, Age)) * PC.a * DF;\n"
+			"return float4(float3(0.07, 0.062, 0.057) * sm * a + feuer * DF, a * (1.0 - gl * 0.6));"), TEXT("T_Fx_explosion") },
+		{ TEXT("M_EwFx_Flamme"), EMode::Composite, EW_SIM("frac(Tm * 0.7 + Rnd) * 62.99", "lerp(0.75, 1.1, Age)")
+			TEXT("float zerfall = saturate(1.25 - Age * 1.3); gl = saturate(gl * 1.15 - Age * 0.55) * saturate(Age * 12.0);\n"
+			"float3 feuer = (PC.rgb * pow(gl, 1.4) + lum * pow(gl, 5.0) * float3(0.35, 0.24, 0.08)) * PC.a;\n"
+			"float a = t.a * zerfall * saturate(Age * 8.0) * 0.35 * PC.a * DF;\n"
+			"return float4(float3(0.12, 0.11, 0.10) * sm * a + feuer * DF, a);"), TEXT("T_Fx_flamme") },
+		{ TEXT("M_EwFx_Rauch"), EMode::Composite, EW_SIM("(0.12 + saturate(Age) * 0.88) * 62.99", "lerp(0.75, 1.0, Age)")
+			TEXT("float a = saturate(t.a * 1.2) * PC.a * saturate(Age * 10.0) * (1.0 - Age * Age) * DF;\n"
+			"return float4(PC.rgb * sm * a, a);"), TEXT("T_Fx_rauch") },
+		{ TEXT("M_EwFx_Welle"), EMode::Composite, EW_SIM("saturate(Age) * 62.99", "lerp(0.7, 1.0, Age)")
+			TEXT("float rand = smoothstep(0.0, 0.16, u.x) * smoothstep(1.0, 0.84, u.x); float a = saturate(t.a * 1.2) * rand * PC.a * (1.0 - Age * Age) * DF;\n"
+			"return float4(PC.rgb * sm * a, a);"), TEXT("T_Fx_welle") },
+		// --- feste Formen aus Scripts/Blender/zauber_formen.py
+		{ TEXT("M_EwFx_Kristall"), EMode::Lit, TEXT(
+			"float rand = pow(Fr, 2.0); float ader = pow(N.fbm(UV * float2(5.0, 9.0) + VC.r * 17.0), 3.0);\n"
+			"return float4(PC.rgb * (rand * 0.9 + ader * 0.7 + VC.b * 0.25) + float3(0.5, 0.75, 1.0) * rand * 0.35, 0.10 + ader * 0.35);"), nullptr,
+			TEXT("float auf = saturate(Age * 14.0); auf = 1.0 - pow(1.0 - auf, 3.0); float weg = saturate((Age - 0.72) / 0.28); return LP * (auf * (1.0 - weg * weg) - 1.0);"),
+			FLinearColor(0.42f, 0.62f, 0.78f) },
+		{ TEXT("M_EwFx_Lanze"), EMode::Lit, TEXT(
+			"float rand = pow(Fr, 2.0); float ader = pow(N.fbm(UV * float2(5.0, 9.0) + VC.r * 17.0), 3.0);\n"
+			"return float4(PC.rgb * (rand + ader * 0.9 + VC.b * 0.4) + float3(0.5, 0.75, 1.0) * rand * 0.4, 0.08 + ader * 0.3);"), nullptr, nullptr, FLinearColor(0.42f, 0.62f, 0.78f) },
+		{ TEXT("M_EwFx_Fels"), EMode::Lit, TEXT(
+			"float k = N.fbm(LP.xy * 0.9 + LP.z * 0.7 + Rnd * 9.0); float riss = pow(saturate(1.0 - abs(k - 0.5) * 7.0), 3.0);\n"
+			"return float4(PC.rgb * riss * pow(1.0 - Age, 2.0), 0.9);"), nullptr,
+			TEXT("return LP * (1.0 - smoothstep(0.8, 1.0, Age) - 1.0);"), FLinearColor(0.045f, 0.04f, 0.036f) },
+		{ TEXT("M_EwFx_Band"), EMode::Additive, TEXT(
+			"float quer = 1.0 - abs(UV.y - 0.5) * 2.0; float lauf = UV.x * 1.6 - Tm * 2.6 + VC.r * 7.0;\n"
+			"float f = N.fbm(float2(lauf * 3.0, UV.y * 2.0 + VC.r * 11.0)); float zug = pow(0.5 + 0.5 * sin(lauf * 6.2831853), 1.5);\n"
+			"float m = pow(saturate(quer), 1.4) * smoothstep(0.32, 0.75, f + zug * 0.3) * sin(3.14159 * saturate(UV.x));\n"
+			"float lum = max(PC.r, max(PC.g, PC.b));\n"
+			"return float4((PC.rgb * m + lum * pow(saturate(quer), 8.0) * m * 0.5) * PC.a * saturate(Age * 10.0) * (1.0 - Age * Age), 1.0);") },
+		{ TEXT("M_EwFx_Druck"), EMode::Additive, TEXT(
+			"float kante = pow(saturate(UV.y), 3.0) * saturate((1.0 - UV.y) * 6.0);\n"
+			"float f = N.fbm(float2(UV.x * 42.0, UV.y * 3.0 - Tm * 2.0)); float weg = 1.0 - Age;\n"
+			"float m = kante * smoothstep(0.25 + Age * 0.4, 0.8, f + 0.25) * weg * weg;\n"
+			"float lum = max(PC.r, max(PC.g, PC.b));\n"
+			"return float4((PC.rgb * m + lum * m * m * 0.4) * PC.a, 1.0);"), nullptr,
+			TEXT("float g = 1.0 - pow(1.0 - saturate(Age), 3.0); return LP * (lerp(0.12, 1.0, g) - 1.0) * float3(1.0, 1.0, 1.0);") },
+		// Schild: Platten setzen sich von der Mitte aus zusammen, Kanten leuchten, Wellen laufen nach außen. Der Partikel lebt 600 s (Age * 600 = Sekunden).
+		{ TEXT("M_EwFx_Schild"), EMode::Composite, TEXT(
+			"float t = Age * 600.0 - VC.g * 0.22 - VC.r * 0.08; float da = saturate(t / 0.10); float blitz = exp(-max(t, 0.0) * 9.0) * da;\n"
+			"float2 q = (UV - 0.5) * 2.0; float r = length(q); float kante = pow(VC.b, 1.5);\n"
+			"float rune = smoothstep(0.03, 0.0, abs(max(abs(q.x) * 0.866 + abs(q.y) * 0.5, abs(q.y)) - 0.42)) * step(0.62, VC.r);\n"
+			"float welle = exp(-pow((VC.g - frac(Tm * 0.42) * 1.5) * 8.0, 2.0)); float puls = 0.75 + 0.5 * N.n(float2(Tm * 1.7 + VC.r * 40.0, VC.r * 9.0));\n"
+			"float nebel = N.fbm(LP.yz * 0.035 + Tm * 0.25); float lum = max(PC.r, max(PC.g, PC.b));\n"
+			"float hell = kante * (0.55 + welle * 1.3) * puls + rune * (0.35 + welle) + nebel * 0.10 + welle * 0.12 + blitz * 1.6 + pow(Fr, 3.0) * 0.4;\n"
+			"float3 c = PC.rgb * hell + lum * pow(kante, 4.0) * (0.10 + welle * 0.35);\n"
+			"return float4(c * da * PC.a, da * (0.05 + kante * 0.18 + nebel * 0.06));"), nullptr,
+			TEXT("float t = Age * 600.0 - VC.g * 0.22 - VC.r * 0.08; float zu = 1.0 - saturate(t / 0.16); return LP * zu * zu * (0.35 + VC.r * 0.5);") },
+		// Treffer auf dem Schild: ein heller Ring läuft über die Platten
+		{ TEXT("M_EwFx_Schildwelle"), EMode::Additive, TEXT(
+			"float ring = exp(-pow((VC.g - Age * 1.35) * 5.0, 2.0)); float kante = pow(VC.b, 1.3); float lum = max(PC.r, max(PC.g, PC.b));\n"
+			"float m = ring * (0.35 + kante * 1.4) * (1.0 - Age);\n"
+			"return float4((PC.rgb * m + lum * ring * pow(kante, 3.0) * 0.4) * PC.a, 1.0);"), nullptr,
+			TEXT("float ring = exp(-pow((VC.g - Age * 1.35) * 5.0, 2.0)); return Nw * ring * 5.0;") },
+		// Schild fällt: Platten fliegen auseinander und verglühen
+		{ TEXT("M_EwFx_Schildbruch"), EMode::Additive, TEXT(
+			"float kante = pow(VC.b, 1.4); float weg = saturate(1.0 - Age * (1.1 + VC.r)); float lum = max(PC.r, max(PC.g, PC.b));\n"
+			"return float4((PC.rgb * (kante * 1.2 + 0.08) + lum * pow(kante, 4.0) * 0.25) * weg * weg * PC.a, 1.0);"), nullptr,
+			TEXT("float g = 1.0 - pow(1.0 - Age, 2.0); return LP * g * (0.25 + VC.r * 0.55) + float3(0.0, 0.0, -45.0 * Age * Age * (0.5 + VC.r));") },
 	};
 
 	template <typename T>
@@ -154,6 +241,18 @@ namespace EwigfelsFxMaterials
 		return Out;
 	}
 
+	/** LP = Punkt relativ zum Partikel (cm), VC = Farbe der Form, Nw = Normale. */
+	void AddShapeInputs(UMaterial* M, UMaterialExpressionCustom* C)
+	{
+		UMaterialExpressionSubtract* Sub = Node<UMaterialExpressionSubtract>(M, -950, 400);
+		Sub->A.Connect(0, Node<UMaterialExpressionWorldPosition>(M, -1150, 400));
+		Sub->B.Connect(0, Node<UMaterialExpressionParticlePositionWS>(M, -1150, 500));
+		UMaterialExpressionTruncateLWC* Cut = Node<UMaterialExpressionTruncateLWC>(M, -850, 400);
+		Cut->Input.Connect(0, Sub);
+		AddInput(C, TEXT("LP"), Cut);
+		AddInput(C, TEXT("VC"), Node<UMaterialExpressionVertexColor>(M, -800, 500));
+	}
+
 	bool BuildOne(const FSpec& S, TArray<FString>& Errors)
 	{
 		UMaterial* M = LoadOrCreate(S.Name, Errors);
@@ -163,8 +262,8 @@ namespace EwigfelsFxMaterials
 		}
 		const bool bDecal = S.Mode == EMode::Decal;
 		M->MaterialDomain = bDecal ? MD_DeferredDecal : MD_Surface;
-		M->BlendMode = S.Mode == EMode::Additive ? BLEND_Additive : BLEND_Translucent;
-		M->SetShadingModel(S.Mode == EMode::Additive || S.Mode == EMode::Translucent ? MSM_Unlit : MSM_DefaultLit);
+		M->BlendMode = S.Mode == EMode::Additive ? BLEND_Additive : S.Mode == EMode::Composite ? BLEND_AlphaComposite : S.Mode == EMode::Lit ? BLEND_Opaque : BLEND_Translucent;
+		M->SetShadingModel(S.Mode == EMode::Additive || S.Mode == EMode::Translucent || S.Mode == EMode::Composite ? MSM_Unlit : MSM_DefaultLit);
 		M->TwoSided = !bDecal;
 		if (!bDecal)
 		{
@@ -194,6 +293,28 @@ namespace EwigfelsFxMaterials
 			AddInput(C, TEXT("PC"), Node<UMaterialExpressionParticleColor>(M, -800, 100), 5); // Ausgang 5 = RGBA (0 ist nur RGB)
 			AddInput(C, TEXT("Age"), Node<UMaterialExpressionParticleRelativeTime>(M, -800, 200));
 			AddInput(C, TEXT("Rnd"), Node<UMaterialExpressionParticleRandom>(M, -800, 300));
+			if (S.Mode != EMode::Distort)
+			{
+				AddShapeInputs(M, C);
+				AddInput(C, TEXT("Fr"), Node<UMaterialExpressionFresnel>(M, -800, 600));
+			}
+			if (S.Mode == EMode::Composite)
+			{
+				UMaterialExpressionDepthFade* Soft = Node<UMaterialExpressionDepthFade>(M, -800, 700);
+				Soft->FadeDistanceDefault = 35.f;
+				AddInput(C, TEXT("DF"), Soft);
+			}
+			if (S.Texture)
+			{
+				UMaterialExpressionTextureObject* Tex = Node<UMaterialExpressionTextureObject>(M, -800, 800);
+				Tex->Texture = Cast<UTexture>(UEditorAssetLibrary::LoadAsset(FString(SimFolder) / S.Texture));
+				Tex->SamplerType = SAMPLERTYPE_LinearColor;
+				if (!Tex->Texture)
+				{
+					Errors.Add(FString(S.Texture) + TEXT(": Bildfolge fehlt (Scripts/Python/build_zauber.py)"));
+				}
+				AddInput(C, TEXT("Tex"), Tex);
+			}
 		}
 
 		UMaterialEditorOnlyData* Data = M->GetEditorOnlyData();
@@ -204,6 +325,19 @@ namespace EwigfelsFxMaterials
 		case EMode::Additive:
 			Data->EmissiveColor.Connect(0, Rgb);
 			break;
+		case EMode::Composite:
+			Data->EmissiveColor.Connect(0, Rgb);
+			Data->Opacity.Connect(0, A);
+			break;
+		case EMode::Lit:
+		{
+			UMaterialExpressionConstant3Vector* Base = Node<UMaterialExpressionConstant3Vector>(M, 200, -250);
+			Base->Constant = S.Base;
+			Data->BaseColor.Connect(0, Base);
+			Data->EmissiveColor.Connect(0, Rgb);
+			Data->Roughness.Connect(0, A);
+			break;
+		}
 		case EMode::Translucent:
 		{
 			Data->EmissiveColor.Connect(0, Rgb);
@@ -242,6 +376,18 @@ namespace EwigfelsFxMaterials
 			Data->Opacity.Connect(0, A);
 			break;
 		}
+		}
+
+		if (S.Offset)
+		{
+			UMaterialExpressionCustom* W = Node<UMaterialExpressionCustom>(M, -400, 900);
+			W->OutputType = CMOT_Float3;
+			W->Code = S.Offset;
+			W->Inputs.Reset();
+			AddInput(W, TEXT("Age"), Node<UMaterialExpressionParticleRelativeTime>(M, -800, 900));
+			AddInput(W, TEXT("Nw"), Node<UMaterialExpressionVertexNormalWS>(M, -800, 1000));
+			AddShapeInputs(M, W);
+			Data->WorldPositionOffset.Connect(0, W);
 		}
 
 		const TArray<FString> CompileErrors = UMaterialEditingLibrary::RecompileMaterial(M);

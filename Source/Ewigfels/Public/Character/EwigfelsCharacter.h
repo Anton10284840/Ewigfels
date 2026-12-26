@@ -414,7 +414,18 @@ private:
 	void SetUsingGamepad(bool bGamepad);
 	void Respawn();
 	void NoteTutorialStep(FName Step);
-	void PlaySpellMontage(FName SpellId, uint8 ChainIndex = 0);
+	void PlaySpellMontage(FName SpellId, uint8 ChainIndex = 0, float CastTime = 0.f);
+	/** Im Stehen die Fassung für den ganzen Körper (<Name>_Stand), sonst nur der Oberkörper. */
+	void PlayBodyMontage(UAnimMontage* UpperBody, float Rate);
+	/** Läuft die Figur los, übernehmen die Beine wieder die Laufbewegung. */
+	void UpdateBodyMontage();
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimMontage> StandingMontage;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimMontage> StandingUpperBody;
+
 
 	UPROPERTY(Transient)
 	TObjectPtr<UEwigfelsInputSetup> InputSetup;

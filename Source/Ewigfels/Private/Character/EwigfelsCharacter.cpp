@@ -768,6 +768,7 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdateRotationMode();
+	UpdateBodyMontage();
 	bMenuFree = !bInputBlocked && !Spellbook->IsOpen() && !DialogueCamera->IsDialogueActive();
 	if (IsLocallyControlled() && IsPlayerControlled())
 	{
@@ -972,7 +973,34 @@ void AEwigfelsCharacter::Landed(const FHitResult& Hit)
 // ---------------------------------------------------------------------------
 // Rückmeldungen
 
-void AEwigfelsCharacter::PlaySpellMontage(FName SpellId, uint8 ChainIndex)
+void AEwigfelsCharacter::PlayBodyMontage(UAnimMontage* UpperBody, float Rate)
+{
+	StandingMontage = nullptr;
+	if (GetVelocity().IsNearlyZero(20.f) && GetCharacterMovement()->IsMovingOnGround())
+	{
+		const FString Path = UpperBody->GetOutermost()->GetName() + TEXT("_Stand");
+		StandingMontage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(Path + TEXT(".") + FPackageName::GetShortName(Path))));
+	}
+	StandingUpperBody = UpperBody;
+	PlayAnimMontage(StandingMontage ? StandingMontage.Get() : UpperBody, Rate);
+}
+
+void AEwigfelsCharacter::UpdateBodyMontage()
+{
+	UAnimInstance* Anim = StandingMontage && GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (!Anim || (GetVelocity().IsNearlyZero(20.f) && GetCharacterMovement()->IsMovingOnGround()))
+	{
+		return;
+	}
+	if (Anim->Montage_IsPlaying(StandingMontage))
+	{
+		const float Position = Anim->Montage_GetPosition(StandingMontage);
+		Anim->Montage_Play(StandingUpperBody, Anim->Montage_GetPlayRate(StandingMontage), EMontagePlayReturnType::MontageLength, Position);
+	}
+	StandingMontage = nullptr;
+}
+
+void AEwigfelsCharacter::PlaySpellMontage(FName SpellId, uint8 ChainIndex, float CastTime)
 {
 	const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(SpellId);
 	if (!Spell || !GetMesh() || !GetMesh()->GetAnimInstance())
@@ -997,15 +1025,17 @@ void AEwigfelsCharacter::PlaySpellMontage(FName SpellId, uint8 ChainIndex)
 	}
 	if (Montage)
 	{
-		const float Speed = Combat->GetActionSpeedMultiplier();
-		PlayAnimMontage(Montage, Speed);
+		// Die Gesten lösen bei 0,30 s aus (Scripts/Blender/zauber_gesten.py): Tempo so wählen, dass das auf die Zauberzeit fällt
+		constexpr float GestureRelease = 0.3f;
+		const float Speed = CastTime > 0.05f ? GestureRelease / CastTime : Combat->GetActionSpeedMultiplier();
+		PlayBodyMontage(Montage, FMath::Clamp(Speed, 0.6f, 2.f));
 	}
 }
 
 void AEwigfelsCharacter::HandleCastStarted(FName SpellId, uint8 ChainIndex, float CastTime)
 {
 	LocalCastPoseUntil = GetWorld()->GetTimeSeconds() + CastTime + 0.3f;
-	PlaySpellMontage(SpellId, ChainIndex);
+	PlaySpellMontage(SpellId, ChainIndex, CastTime);
 	if (IsLocallyControlled())
 	{
 		// Zauberwort kurz einblenden (nur beim ersten Kettenglied, sonst flackert es beim Funkenstoß)
@@ -1078,14 +1108,25 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 	const FEwigfelsSpellDef* Shield = Caster->FindSpellDef(Caster->ShieldSpell);
 	if (ShieldFx)
 	{
-		ShieldFx->Deactivate(); // Partikel klingen weich aus, Komponente räumt sich selbst weg
+		// Platten zerspringen (Release-Effekt) an der Stelle, an der der Schild gerade stand
+		if (Shield)
+		{
+			EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ReleaseNiagara, ShieldFx->GetComponentLocation(), ShieldFx->GetComponentRotation(),
+				Shield->Visual.Color, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
+		}
+		ShieldFx->DestroyComponent();
 		ShieldFx = nullptr;
 	}
-	// Echter Hex-Schild (NS_glockenschild) an der linken Hand; fehlt er, das Mesh-Sechseck vor der Figur (Schutz = blau)
+	// Gewölbter Schild aus Lichtplatten (NS_glockenschild) vor der Figur; fehlt er, das Mesh-Sechseck vor der Figur (Schutz = blau)
 	if (bUp && Shield && GetNetMode() != NM_DedicatedServer)
 	{
-		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAtHand(this, EEwigfelsCastHand::Left, Shield->Visual.Niagara,
+		// An der Wurzel statt an HandShield: dessen Ausblenden würde den Effekt mit verstecken
+		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAttached(RootComponent, Shield->Visual.Niagara,
 			UEwigfelsHandShieldComponent::ProtectColor, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
+		if (ShieldFx)
+		{
+			ShieldFx->SetRelativeLocation(HandShield->GetRelativeLocation());
+		}
 	}
 	HandShield->SetShieldUp(bUp && !ShieldFx);
 
@@ -1095,11 +1136,12 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 	{
 		if (bUp)
 		{
-			PlayAnimMontage(Hold);
+			PlayBodyMontage(Hold, 1.f);
 		}
-		else if (Anim->Montage_IsActive(Hold))
+		else
 		{
-			Anim->Montage_Stop(0.2f, Hold);
+			Anim->Montage_Stop(0.25f, StandingMontage ? StandingMontage.Get() : Hold);
+			StandingMontage = nullptr;
 		}
 	}
 }

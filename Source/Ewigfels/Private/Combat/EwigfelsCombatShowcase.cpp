@@ -18,6 +18,8 @@
 #include "World/EwigfelsTestArena.h"
 #include "World/EwigfelsThrowable.h"
 #include "Camera/CameraActor.h"
+#include "Containers/Ticker.h"
+#include "Appearance/EwigfelsAppearanceTypes.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/LocalPlayer.h"
@@ -479,6 +481,103 @@ namespace
 			TArray<FString> Ids = Args;
 			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
 			RunKreaturen(World, Ids, bQuit);
+		}));
+
+	/** Filmt Zauber Bild für Bild (mit -UseFixedTimeStep -FPS=30 ruckelfrei), je Zauber einmal aus der Spielkamera und einmal von der Seite. */
+	void RunFilm(UWorld* World, TArray<FString> Ids, bool bQuit, bool bSide)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!Hero || World->GetTimeSeconds() < 10.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, Ids, bQuit, bSide]() { RunFilm(World, Ids, bQuit, bSide); }), 1.f, false);
+			return;
+		}
+		if (Ids.Num() == 0)
+		{
+			if (bQuit) { FPlatformMisc::RequestExit(false); }
+			return;
+		}
+		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
+		constexpr float Dauer = 4.6f;
+		FKampfTest T;
+		T.World = World;
+		T.Hero = Hero;
+		const FName Id(*Ids[0]);
+		const bool bShield = Id == Hero->GetCaster()->ShieldSpell;
+		T.Clear();
+		AEwigfelsEnemy* Foe = T.Put(TEXT("Wilderer"), 650.f, 60.f);
+		ACameraActor* Cam = nullptr;
+		if (bSide)
+		{
+			const FVector Eye = T.Ahead(330.f, 300.f) + FVector(0.0, 0.0, 30.0);
+			Cam = World->SpawnActor<ACameraActor>(Eye, (T.Ahead(40.f) + FVector(0.0, 0.0, 20.0) - Eye).Rotation());
+			Cam->GetCameraComponent()->SetFieldOfView(70.f);
+			PC->SetViewTarget(Cam);
+		}
+		UEwigfelsSpellCasterComponent* Caster = Hero->GetCaster();
+		Caster->LearnSpell(Id);
+		Caster->RequestSelectSet(0);
+		Caster->RequestSetSlot(0, 1, Id);
+		Caster->RestoreAtem(1000.f);
+		T.At(0.7f, [T, Id, bShield]()
+		{
+			if (!T.Hero.IsValid())
+			{
+				return;
+			}
+			if (bShield)
+			{
+				T.Hero->GetCaster()->RequestShield(true);
+				return;
+			}
+			T.Hero->TestCastSlot(T.Hero->GetCaster()->GetSlotSpell(1) == Id ? 1 : 0);
+		});
+		if (bShield)
+		{
+			T.At(1.8f, [T]() { if (T.Hero.IsValid()) { T.Hero->GetCaster()->OnParried.Broadcast(nullptr, T.Hero->GetActorLocation()); } });
+			T.At(2.9f, [T]() { if (T.Hero.IsValid()) { T.Hero->GetCaster()->RequestShield(false); } });
+		}
+		const TSharedRef<int32> Bild = MakeShared<int32>(0);
+		const FString Ordner = FPaths::ProjectSavedDir() / TEXT("Film") / (Ids[0] + (bSide ? TEXT("_seite") : TEXT("_spiel")));
+		const double Ende = World->GetTimeSeconds() + Dauer;
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Bild, Ordner, Ende, WeakWorld = TWeakObjectPtr<UWorld>(World)](float)
+		{
+			if (!WeakWorld.IsValid() || WeakWorld->GetTimeSeconds() > Ende)
+			{
+				return false;
+			}
+			FScreenshotRequest::RequestScreenshot(Ordner / FString::Printf(TEXT("%04d.png"), (*Bild)++), false, false);
+			return true;
+		}));
+		if (bSide)
+		{
+			Ids.RemoveAt(0);
+		}
+		T.At(Dauer + 2.f, [World, PC, Hero, Ids, bQuit, bSide, WeakFoe = TWeakObjectPtr<AActor>(Foe), WeakCam = TWeakObjectPtr<AActor>(Cam)]()
+		{
+			if (WeakFoe.IsValid()) { WeakFoe->Destroy(); }
+			PC->SetViewTarget(Hero);
+			if (WeakCam.IsValid()) { WeakCam->Destroy(); }
+			RunFilm(World, Ids, bQuit, !bSide);
+		});
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GFilm(TEXT("Ewigfels.Test.Film"), TEXT("Zauber als Bildfolge nach Saved/Film/<id>_spiel|_seite: <id> … [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			TArray<FString> Ids = Args;
+			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
+			RunFilm(World, Ids, bQuit, false);
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),

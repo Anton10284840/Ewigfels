@@ -51,7 +51,7 @@ AEwigfelsSpellProjectile::AEwigfelsSpellProjectile()
 	Light->SetupAttachment(Collision);
 	Light->SetMobility(EComponentMobility::Movable);
 	Light->SetIntensityUnits(ELightUnits::Lumens);
-	Light->SetIntensity(3000.f);
+	Light->SetIntensity(300.f);
 	Light->SetAttenuationRadius(450.f);
 	Light->SetCastShadows(false);
 
@@ -222,6 +222,7 @@ void AEwigfelsSpellProjectile::ApplyVisuals()
 	}
 	if (Trail)
 	{
+		Light->SetVisibility(false); // der Effekt bringt sein eigenes Licht mit
 		Core->SetVisibility(false);
 		return;
 	}
