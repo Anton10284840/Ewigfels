@@ -27,7 +27,7 @@ Das Hochschloss steht auf einem durchgehenden Berg vom See (-40 m) bis zum Gipfe
 - **Nacht und Regen:** Runenring darf nicht überstrahlen (`RuneFern`, Wert `Glow`).
 
 ## Ausbau 26.12.2026 (in Unreal noch nicht gebaut)
-Der Akademie-Hof ist unverändert. Einbau:
+Der Akademie-Hof ist innen unverändert; außen schließen `Giebel` und `Rueckwand` die offenen Enden und kahlen Rückseiten der Flügel. Einbau:
 1. `blender -b --factory-startup -P Scripts/Blender/hochschloss_bauteile.py -- Saved/Akademie Waldfels,Rundturm,Schlankturm,Halle,Terrasse,Bruecke`
 2. `blender -b --factory-startup -P Scripts/Blender/bergschloss_bauteile.py -- Saved/Akademie`
 3. `blender -b --factory-startup -P Scripts/Blender/schloss_schmuck.py -- Saved/Akademie`

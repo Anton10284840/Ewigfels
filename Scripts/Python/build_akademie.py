@@ -726,7 +726,7 @@ class Bau:
         for t in g["schloss"]:
             a = self.setze(t["teil"], *t["ort"], yaw=t.get("yaw", 0), scale=t.get("groesse", 1.0), gruppe="Schloss", neig=t.get("neig", 0))
             fern = t["teil"] in ("Lichter", "Voegel", "Fernberge")
-            if fern or t["teil"] in ("Berg", "Waldfels", "Uferweg", "Wasserfall", "Runenring", "Bastion", "Freitreppe", "Baum_Bluete"):
+            if fern or t["teil"] in ("Berg", "Waldfels", "Uferweg", "Wasserfall", "Runenring", "Bastion", "Freitreppe", "Giebel", "Rueckwand", "Baum_Bluete"):
                 self.nur_ansehen(a, fern or t["teil"] in ("Wasserfall", "Runenring", "Baum_Bluete"))
             if fern and a:
                 c = a.static_mesh_component

@@ -85,6 +85,55 @@ def bastion():
     return t
 
 
+def giebel():
+    """Treppengiebel, schließt die offene Stirnseite einer Flügelreihe: 9,8 m breit, 23 m hoch. Front nach -Y."""
+    saat(203)
+    t, r = Teil(), hs.rng
+    t.join(ab.quader_wand(-5.0, 5.0, 0, 14.0, row=0.7))
+    t.box(-5.0, 5.0, 0.05, 0.7, -0.5, 14.0, "Moertel", 0.001, (0.4, 0.4, 0.5))
+    z = 14.0
+    while z < 22.4:   # Stufen laufen etwas über die Dachkante
+        w = 5.3 * (1 - (z - 14.0) / 9.0) + 0.55
+        t.box(-w + 0.05, w - 0.05, 0.05, 0.65, z, z + 0.9, "Moertel", 0.001, (0.4, 0.4, 0.5))
+        x = -w
+        while x < w - 0.05:
+            l = min(r.uniform(0.7, 1.4), w - x)
+            l = w - x if w - x - l < 0.35 else l
+            t.box(x + 0.01, x + l - 0.01, -0.05 + r.uniform(-0.03, 0.03), 0.6, z + 0.01, z + 0.89, "Stein", 0.04, stein_farbe())
+            x += l
+        for s in (-1, 1):
+            t.box(*sorted((s * (w + 0.12), s * (w - 0.75))), -0.2, 0.8, z + 0.9, z + 1.08, "Zier", 0.04)
+        z += 0.9
+    for i in range(8):
+        eckquader(t, 0, 10.0, 0.2 + i * 1.72, 0.0)
+    fenster_auf(t, 2.6, 5.5, 12.6, -math.pi / 2, 0.05, 0, 0, lichter=2)
+    bogensteine(t, bogen(3.3, 12.6, 1.0, 12, 5.5), 0.55, 0.45)
+    fenster_auf(t, 1.0, 16.6, 18.4, -math.pi / 2, 0.05, 0, 0)
+    for s in (-1, 1):
+        fenster_auf(t, 0.9, 6.5, 9.0, -math.pi / 2, 0.05, s * 3.2, 0)
+    gesims(t, -5.0, 5.0, 13.8, 0, 0.35, 0.35)
+    return t
+
+
+def rueckwand():
+    """Außenseite der Hofflügel zum See: 40 m, 14 m hoch, Strebepfeiler und Fenster. Front nach -Y."""
+    saat(204)
+    t = Teil()
+    t.join(ab.quader_wand(-20.0, 20.0, -0.4, 14.0, row=0.7))
+    for i in range(9):
+        x = -20.0 + 5.0 * i
+        for z0, z1, d in ((-3.0, 6.0, 1.5), (6.0, 11.5, 0.95)):
+            t.join(_pfeiler(x, 1.1, z0, z1, d))
+            platte_schraeg(t, x, 1.2, z1, d)
+        if i < 8:
+            fenster_auf(t, 1.5, 7.2, 11.4, -math.pi / 2, 0.05, x + 2.5, 0, lichter=2, glas="Glas" if i % 3 else "GlasDunkel")
+            bogensteine(t, bogen(2.1, 11.4, 1.0, 10, 7.2, x + 2.5), 0.4, 0.35)
+            fenster_auf(t, 0.7, 2.2, 3.8, -math.pi / 2, 0.05, x + 2.5, 0)
+    for z in (5.2, 13.7):
+        gesims(t, -20.0, 20.0, z, 0, 0.35, 0.35)
+    return t
+
+
 def freitreppe():
     """Zweiläufige Treppe vor einer 22-m-Mauer, 26 m lang: 1 Stufe = 18 cm, zeigt die Größe. Wand bei y = 0, Front nach -Y."""
     saat(202)
@@ -413,7 +462,8 @@ def efeu_uferweg():
 
 P = lambda x, z: 2.9 if z < 9 and min(abs(x - (-9 + 6 * i)) for i in range(4)) < 0.75 else 0.05
 TEILE = {
-    "SM_Akad_Bastion": bastion, "SM_Akad_Freitreppe": freitreppe, "SM_Akad_Nest_A": nest(0), "SM_Akad_Nest_B": nest(1),
+    "SM_Akad_Bastion": bastion, "SM_Akad_Freitreppe": freitreppe, "SM_Akad_Giebel": giebel, "SM_Akad_Rueckwand": rueckwand,
+    "SM_Akad_Efeu_Rueckwand": efeu_mauer(40, -0.5, 13.5, 11000, 23, unten=0.6, oben=0.3), "SM_Akad_Nest_A": nest(0), "SM_Akad_Nest_B": nest(1),
     "SM_Akad_Efeu_Rundturm": efeu_turm(lambda z: 5.55 + max(0, 1 - z / 9), 34, 9000, 11), "SM_Akad_Efeu_Schlankturm": efeu_turm(lambda z: 3.05 + 0.5 * max(0, 1 - z / 6), 24, 5000, 12),
     "SM_Akad_Efeu_Himmelsturm": efeu_turm(lambda z: 10.05 + 3.1 * max(0, 1 - z / 16), 66, 20000, 13), "SM_Akad_Efeu_Krummturm": efeu_turm(lambda z: 4.25 + 1.2 * max(0, 1 - z / 8), 24, 6000, 14),
     "SM_Akad_Efeu_Kuppelturm": efeu_turm(lambda z: 8.55 + 1.2 * max(0, 1 - z / 8), 26, 9000, 15),
