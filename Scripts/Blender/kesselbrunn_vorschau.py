@@ -36,6 +36,7 @@ STOFF = {
     "Efeu": ((0.035, 0.075, 0.018), 0.6), "Gras": ((0.09, 0.15, 0.03), 0.7), "Laub": ((0.26, 0.11, 0.03), 0.7), "Bluete": ((0.6, 0.05, 0.07), 0.6),
     "DingHolz": ((0.17, 0.09, 0.042), 0.72), "DingEisen": ((0.2, 0.2, 0.2), 0.45), "DingGold": ((0.75, 0.48, 0.19), 0.3), "Bronze": ((0.32, 0.19, 0.08), 0.4),
     "Krone": ((0.09, 0.13, 0.03), 0.8), "Rinde": ((0.11, 0.09, 0.07), 0.9),
+    "Mauer": ((0.33, 0.29, 0.235), 0.9), "Flussstein": ((0.3, 0.29, 0.27), 0.75), "Mauerfuge": ((0.2, 0.17, 0.13), 0.95),
     "PutzGelb": ((0.68, 0.46, 0.15), 0.95), "PutzGruen": ((0.3, 0.42, 0.24), 0.95), "PutzBlau": ((0.24, 0.37, 0.48), 0.95), "PutzLila": ((0.4, 0.27, 0.45), 0.95),
     "LadenLila": ((0.2, 0.07, 0.27), 0.6), "LadenTuerkis": ((0.03, 0.27, 0.27), 0.6), "LadenGelb": ((0.58, 0.34, 0.05), 0.6),
     "DachRot": ((0.3, 0.09, 0.05), 0.7), "DachGruen": ((0.07, 0.17, 0.12), 0.65), "DachBlau": ((0.06, 0.12, 0.23), 0.6), "DachLila": ((0.16, 0.08, 0.2), 0.65),
@@ -174,6 +175,29 @@ def material(name):
     L.new(quelle, f.inputs[6])
     L.new(comb.outputs[0], f.inputs[7])
     L.new(f.outputs[2], b.inputs["Base Color"])
+    if n in ("Mauer", "Flussstein", "Zier", "Stein") or n.startswith("Dach"):   # jeder Stein eigener Ton: grau, ocker, rostig, moosig
+        r = N.new("ShaderNodeValToRGB")
+        e = r.color_ramp.elements
+        e[0].position, e[0].color = 0.0, (0.72, 0.86, 1.05, 1)
+        e[1].position, e[1].color = 1.0, (1.35, 1.0, 0.68, 1)
+        for ort, c in ((0.35, (1, 1, 1, 1)), (0.7, (1.12, 1.0, 0.85, 1))):
+            e.new(ort).color = c
+        L.new(sep.outputs[1], r.inputs[0])
+        x = N.new("ShaderNodeMix")
+        x.data_type, x.blend_type = "RGBA", "MULTIPLY"
+        x.inputs[0].default_value = 0.45 if n.startswith("Dach") or n == "Zier" else 0.9
+        L.new(f.outputs[2], x.inputs[6]); L.new(r.outputs[0], x.inputs[7])
+        flecken = N.new("ShaderNodeMix")   # Flechten und Moos
+        flecken.data_type = "RGBA"
+        mr = N.new("ShaderNodeMapRange")
+        mr.inputs[1].default_value, mr.inputs[2].default_value, mr.inputs[4].default_value = 0.6, 0.72, 0.55
+        L.new(rausch(3.3, 9), mr.inputs[0]); L.new(mr.outputs[0], flecken.inputs[0]); L.new(x.outputs[2], flecken.inputs[6])
+        flecken.inputs[7].default_value = (0.1, 0.115, 0.04, 1)
+        L.new(flecken.outputs[2], b.inputs["Base Color"])
+        poren = rausch(38, 4)
+        hoehe = rechne("MULTIPLY_ADD", poren, 0.45, fein)
+    if n.startswith("Putz"):
+        hoehe = rechne("MULTIPLY_ADD", rausch(55, 3), 0.35, fein)
     b.inputs["Roughness"].default_value = rau
     b.inputs["Metallic"].default_value = 0.85 if n in METALL else 0
     if n in ("Efeu", "Gras", "Laub", "Bluete", "Krone", "Busch", "Farn", "Blume", "Rose", "Hortensie", "Kirsche"):
@@ -295,6 +319,12 @@ def szene():
         ob = bpy.data.objects.new("%s_%04d" % (teil.split("/")[-1], i), me)
         ob.matrix_world = Matrix.Translation((o, n, z)) @ Matrix.Rotation(math.radians(dreh), 4, "Z") @ Matrix.Rotation(math.radians(b[1] * math.sin(i * 2.4)) if b and b[0] == "Tanzen" else 0, 4, "Y") @ Matrix.Scale(g, 4)
         col.objects.link(ob)
+    for muster, start, ende, radius, anzahl, phase in PLAN.girlanden():
+        for i in range(anzahl):
+            o, n, z, dreh, flattern = PLAN.girlande_ort(ende, radius, anzahl, i, phase)
+            ob = bpy.data.objects.new("Girlande", netz(muster[i % len(muster)]))
+            ob.matrix_world = Matrix.Translation((start[0] + o, start[1] + n, start[2] + z)) @ Matrix.Rotation(math.radians(dreh), 4, "Z") @ Matrix.Rotation(math.radians(flattern), 4, "X")
+            col.objects.link(ob)
 
 
 def licht():

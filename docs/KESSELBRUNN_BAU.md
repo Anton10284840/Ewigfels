@@ -34,5 +34,18 @@ Achtung: `MPC_Weather` gilt für alle Karten. Nach `licht nacht` ist auch der Ak
 
 Bewegung: `BEWEGUNG` in `kesselbrunn_plan.py` (Art, Weite, Tempo, Radius). Lichter: Standlaternen und Markt mit Schatten (`lampen`), übrige Wandlaternen, Schaufenster und jeder vierte Lampion ohne (`kleinlichter`).
 
+## Runde 2, pausiert am 26.12.2026
+Wünsche des Nutzers (26.12., 16:20 Uhr): Dorf noch schöner, bunter, verspielter; Girlanden hängen nicht, sondern fliegen magisch; manche Häuser schief; Texturen der Häuser und die Mauersteine viel detaillierter, mehr Formen aus Blender.
+
+Geschrieben (Zwischenstand, Bilder noch nicht angesehen): einzeln geformte Mauersteine (`mauer`), Schindelformen (`schindel`), behauene Balken, Putz mit Schadstellen und Stuckfiguren, stärker schiefe Häuser (`schief`, `beule`, `knick`), Teile und Bahn der fliegenden Girlanden (`girlanden`, `Plan.girlande_ort`), Farben in der Vorschau.
+
+Fehlt noch, **vorher nicht in Unreal bauen**:
+1. C++-Klasse für die Girlanden (`AEwigfelsMagicGarland`, gleiche Formel wie `Plan.girlande_ort`) und ihr Setzen in `build_kesselbrunn.py`
+2. Materialien `Mauer`, `Flussstein`, `Mauerfuge` in `build_kesselbrunn.py`
+3. Alle Häuser neu als FBX bauen, Vorschaubilder ansehen, nachbessern
+4. Dreiecke je Haus stiegen auf rund 350 000 bis 450 000: Bildrate messen
+
+Letzter vollständiger Stand ohne Runde 2: Commit `c09ab3a`.
+
 ## Offen
 Ausbau (Ring, Läden, Magie) in Unreal noch nicht gelaufen: Bildrate vorher und nachher messen. Quellbad, Innenräume, weitere Bewohner und Russgrube folgen später.

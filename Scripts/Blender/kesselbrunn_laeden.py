@@ -484,6 +484,53 @@ def teespiel():
     return t
 
 
+def fahne(mat):
+    """Einzelner Zauberwimpel: geschwungenes Tuch mit Schwalbenschwanz unter einem goldenen Stäbchen; hängt an nichts. Aufhängung im Ursprung, Tuch in der XZ-Ebene."""
+    kb.saat(600 + sum(map(ord, mat)))
+    t = Teil()
+    kb._rohr(t, [(-0.25, 0, 0.01), (-0.2, 0, 0.0), (0.2, 0, 0.0), (0.25, 0, 0.01)], 0.011, "DingGold")
+    for s in (-1, 1):
+        kb._rohr(t, [(s * (0.25 + 0.035 * math.sin(a)), 0, 0.045 - 0.035 * math.cos(a)) for a in [k * 0.6 for k in range(8)]], 0.006, "DingGold")
+    nx, nz = 10, 12
+    tuch = lambda u, v: (0.2 * u * (1 - 0.42 * v), 0.035 * math.sin(v * 4.2 + u * 1.3) * v + 0.016 * math.sin(u * 6) * (0.3 + v), -0.012 - v * (0.5 - 0.13 * (1 - abs(u))))
+    fs = [[j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i] for j in range(nz) for i in range(nx)]
+    vs = [tuch(2 * i / nx - 1, j / nz) for j in range(nz + 1) for i in range(nx + 1)]
+    for d, um in ((-0.003, True), (0.003, False)):
+        t.add([(x, y + d, z) for x, y, z in vs], [f[::-1] for f in fs] if um else fs, mat, (0.65, 0.5, 0.5), True)
+        kb._rohr(t, [(p[0], p[1] + d * 3, p[2]) for p in [tuch(-0.9, k / 12) for k in range(13)]], 0.005, "DingGold")
+        kb._rohr(t, [(p[0], p[1] + d * 3, p[2]) for p in [tuch(0.9, k / 12) for k in range(13)]], 0.005, "DingGold")
+        q = [(0.055 * (1 if k % 2 == 0 else 0.45) * math.sin(TAU * k / 10), 0.055 * (1 if k % 2 == 0 else 0.45) * math.cos(TAU * k / 10)) for k in range(10)]   # Sternchen im Tuch
+        ring = list(range(10))
+        t.add([(x, tuch(x / 0.17, 0.33)[1] + d * 3, z - 0.18) for x, z in q], [ring if um else ring[::-1]], "DingGold", (0.7, 0.5, 0.5))
+    return t
+
+
+def stern():
+    """Leuchtender, bauchiger Stern."""
+    t, n = Teil(), 10
+    r = [0.13 if k % 2 == 0 else 0.06 for k in range(n)]
+    vs = [(r[k] * math.sin(TAU * k / n), 0, r[k] * math.cos(TAU * k / n)) for k in range(n)] + [(0, -0.05, 0), (0, 0.05, 0)]
+    fs = [[k, (k + 1) % n, n] for k in range(n)] + [[(k + 1) % n, k, n + 1] for k in range(n)]
+    t.add(vs, ab.orient(vs, fs, Vector((0, 0, 0))), "LampionGold", (1, 1, 1))
+    return t
+
+
+def lichtperle(mat):
+    """Frei schwebendes Licht: Glaskugel mit goldener Kappe und zwei winzigen Flügeln."""
+    kb.saat(620)
+    t = Teil()
+    kb._kugel(t, (0, 0, 0), 0.075, mat, 1.1, (1, 1, 1), 14)
+    t.lathe([(0.03, 0.07), (0.04, 0.078), (0.02, 0.1), (0.004, 0.115)], 0, 0, 10, "DingGold", cap=False)
+    for s in (-1, 1):
+        for k, (l, w) in enumerate(((0.17, 0.5), (0.13, 0.05), (0.09, -0.35))):   # drei Federn je Flügel
+            a = Vector((s * 0.06, 0, 0.03))
+            b = a + Vector((s * math.cos(w), 0, math.sin(w))) * l
+            m = a.lerp(b, 0.55) + Vector((0, 0.012, -0.03))
+            o = a.lerp(b, 0.5) + Vector((0, 0.012, 0.022))
+            t.add([a, m, b, o], [[0, 1, 2, 3], [3, 2, 1, 0]], "StoffCreme", (0.9, 0.5, 0.5))
+    return t
+
+
 def windrad_gross():
     kb.saat(570)
     t = Teil()
@@ -540,3 +587,6 @@ TEILE.update({
     "SM_Kessel_Teespiel": teespiel, "SM_Kessel_Windrad": windrad_gross, "SM_Kessel_Windradstab": windradstab, "SM_Kessel_Gassenbogen": gassenbogen,
 })
 TEILE.update({"SM_Kessel_Dampf_" + f: (lambda f=f: kb.dampf("Rauch" + f, 5.0, 1.8)) for f in ("Rosa", "Gruen", "Blau", "Gold", "Lila")})
+TEILE.update({"SM_Kessel_Girlande_" + f: (lambda f=f: fahne("Stoff" + f)) for f in ("Rot", "Creme", "Blau", "Gold")})
+TEILE.update({"SM_Kessel_Girlande_Licht" + f: (lambda f=f: lichtperle("Lampion" + f)) for f in ("Rot", "Gold", "Blau", "Gruen")})
+TEILE["SM_Kessel_Girlande_Stern"] = stern

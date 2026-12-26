@@ -20,13 +20,13 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.join(HIER, "..", "Python")]
 import akademie_bauteile as ab  # noqa: E402
 import kesselbrunn_plan as kp  # noqa: E402
-from akademie_bauteile import Teil, _stab, bogen, dachflaeche, gedreht, gesims, orient, prisma, profil, stein_farbe  # noqa: E402
+from akademie_bauteile import Teil, _stab, bogen, gedreht, gesims, orient, prisma, profil, stein_farbe  # noqa: E402
 
 NEU = ["Balken", "PutzOcker", "PutzCreme", "PutzRose", "LadenGruen", "LadenBlau", "LadenRot", "LadenBraun", "Rahmen", "Ziegel", "Kopfstein", "Fuge", "Boden",
        "Bluete", "StoffRot", "StoffCreme", "StoffBlau", "StoffGold", "Brot", "Apfel", "Kohl", "Kuerbis", "Quarz", "Papier", "Bronze", "Dampf", "Rauch", "Lampe",
        "PutzGelb", "PutzGruen", "PutzBlau", "PutzLila", "LadenLila", "LadenTuerkis", "LadenGelb", "DachRot", "DachGruen", "DachBlau", "DachLila",
        "TrankRot", "TrankGruen", "TrankBlau", "TrankLila", "LampionRot", "LampionGold", "LampionBlau", "LampionGruen", "SudGruen", "SudLila",
-       "RauchRosa", "RauchGruen", "RauchBlau", "RauchGold", "RauchLila"]
+       "Mauer", "Flussstein", "Mauerfuge", "RauchRosa", "RauchGruen", "RauchBlau", "RauchGold", "RauchLila"]
 ab.MATS += [m for m in NEU if m not in ab.MATS]
 ab.MI.update({n: i for i, n in enumerate(ab.MATS)})
 
@@ -34,6 +34,9 @@ PLAN = kp.Plan()
 CFG = PLAN.cfg
 SENK, STEIG, WAAG, FALL = 0.0, 0.25, 0.5, 0.75
 rng = ab.rng
+
+
+MAUER, ZIEGELFORM, ZIERFARBE = "bruch", "schiefer", None   # setzt haus() je Haustyp
 
 
 def saat(n):
@@ -57,7 +60,28 @@ def balken(t, x0, x1, z0, z1, y=0.0, tief=0.2, mat="Balken", maser=None, b=0.014
     if maser is None:
         maser = WAAG if x1 - x0 > z1 - z0 else SENK
     o = rng.uniform(-0.008, 0.008)
-    t.box(x0, x1, y + o, y + tief, z0, z1, mat, b, ton(maser), jitter=0.006)
+    lang = max(x1 - x0, z1 - z0)
+    if mat != "Balken" or lang < 0.7 or min(x1 - x0, z1 - z0) < 0.09:
+        t.box(x0, x1, y + o, y + tief, z0, z1, mat, b, ton(maser), jitter=0.006)
+        return
+    # Mit dem Beil behauen: Kanten laufen wellig, Fasen sind mal breiter, mal schmaler
+    quer = x1 - x0 > z1 - z0
+    h, m = (z1 - z0 if quer else x1 - x0) / 2, max(2, round(lang / 0.28))
+    s0 = rng.uniform(0, 99)
+    w = lambda k, e, a: a * noise.noise(Vector((k * 1.3, e * 7.1, s0)))
+    vs = []
+    for k in range(m + 1):
+        l = lang * k / m
+        c = 0.012 + 0.012 * abs(w(k, 1, 2))
+        for e, (q, v) in enumerate(((-h, tief), (-h, o + c), (-h + c, o), (0, o - 0.006), (h - c, o), (h, o + c), (h, tief))):
+            q += w(k, 2 if q < 0 else 3, 0.016) if q and v < tief else 0
+            v += w(k, 4 + e, 0.012) if v < tief else 0
+            vs.append((x0 + l, y + v, (z0 + z1) / 2 + q) if quer else ((x0 + x1) / 2 - q, y + v, z0 + l))
+    fs = []
+    for k in range(m):   # jedes Stück für sich nach außen drehen
+        stueck = [[k * 7 + e, (k + 1) * 7 + e, (k + 1) * 7 + e + 1, k * 7 + e + 1] for e in range(6)] + ([list(range(7))] if k == 0 else []) + ([[m * 7 + e for e in range(7)]] if k == m - 1 else [])
+        fs += orient(vs, stueck, sum((Vector(q) for q in vs[k * 7:k * 7 + 14]), Vector()) / 14 + Vector((0, 0.01, 0)))
+    t.add(vs, fs, mat, ton(maser))
 
 
 def strebe(t, a, b, breit=0.15, y=0.0, tief=0.18, bauch=0.0, mat="Balken"):
@@ -93,20 +117,79 @@ def schalung(t, p, dicke, n=10, m=4):
 
 
 def gefach(t, x0, x1, z0, z1, mat, y=0.0):
-    """Putzfeld zwischen den Balken: leicht gewölbt und uneben wie von Hand verputzt."""
+    """Putzfeld zwischen den Balken: Kellenstriche, Dellen, manchmal abgeplatzt bis auf die Ziegel oder bemalt."""
     if x1 - x0 < 0.05 or z1 - z0 < 0.05:
         return
-    nx, nz = max(3, int((x1 - x0) / 0.22)), max(3, int((z1 - z0) / 0.22))
-    s = rng.uniform(0, 99)
-    vs = []
+    b, h = x1 - x0, z1 - z0
+    nx, nz = max(3, int(b / 0.075)), max(3, int(h / 0.075))
+    s, loch = rng.uniform(0, 99), None
+    if b > 0.55 and h > 0.55 and rng.random() < 0.2:   # Loch im Putz, meist unten in einer Ecke
+        loch = (rng.choice((x0 + b * 0.18, x1 - b * 0.18)), z0 + h * rng.uniform(0.12, 0.35), rng.uniform(0.2, 0.34))
+    abstand = lambda x, z: math.hypot(x - loch[0], (z - loch[1]) * 1.25) / loch[2] + 0.45 * noise.noise(Vector((x * 5, z * 5, s)))
+    vs, farbe = [], []
+    grund = (rng.uniform(0.42, 0.62), rng.random())
     for i in range(nx + 1):
         for j in range(nz + 1):
             u, v = i / nx, j / nz
             wolb = (1 - (2 * u - 1) ** 6) * (1 - (2 * v - 1) ** 6)
-            x, z = x0 + (x1 - x0) * u, z0 + (z1 - z0) * v
-            vs.append((x, y + 0.065 - 0.04 * wolb - 0.012 * noise.noise(Vector((x * 1.9, z * 1.9, s))), z))
+            x, z = x0 + b * u, z0 + h * v
+            kelle = noise.noise(Vector((x * 6 + z * 3.1, z * 2.2 - x * 1.4, s + 7)))
+            q = y + 0.065 - 0.04 * wolb - 0.014 * noise.noise(Vector((x * 1.9, z * 1.9, s))) - 0.006 * kelle - 0.003 * noise.noise(Vector((x * 17, z * 17, s)))
+            hell = grund[0] + 0.16 * kelle
+            if loch:
+                d = abstand(x, z)
+                q += 0.075 * kp.stufe(1.02, 0.9, d) - 0.008 * max(0, 1 - abs(d - 1.12) / 0.12)   # Rand steht leicht ab
+                hell -= 0.3 * kp.stufe(1.3, 1.0, d)
+            vs.append((x, q, z))
+            farbe.append((min(max(hell, 0), 1), grund[1], 0.5))
     fs = [[i * (nz + 1) + j, (i + 1) * (nz + 1) + j, (i + 1) * (nz + 1) + j + 1, i * (nz + 1) + j + 1] for i in range(nx) for j in range(nz)]
-    t.add(vs, fs, mat, (rng.uniform(0.4, 0.6), rng.random(), rng.random()), smooth=True)
+    n = len(t.f)
+    t.add(vs, fs, mat, (0.5, 0.5, 0.5), smooth=True)
+    t.c[n:] = [tuple(farbe[e] for e in f) for f in fs]
+    if loch:   # Ziegel dahinter
+        zz, reihe = z0, 0
+        while zz < z1 - 0.07:
+            x = x0 - (0.12 if reihe % 2 else 0)
+            while x < x1:
+                a, e = max(x, x0) + 0.005, min(x + 0.235, x1) - 0.005
+                if e - a > 0.04 and abstand((a + e) / 2, zz + 0.035) < 1.0:
+                    t.box(a, e, y + 0.045 + rng.uniform(-0.006, 0.012), y + 0.12, zz + 0.005, zz + 0.067, "Ziegel", 0.01, jitter=0.004)
+                x += 0.245
+            zz += 0.072
+            reihe += 1
+    elif ZIERFARBE and 0.6 < b < 1.8 and h > 1.1 and rng.random() < 0.3:
+        malerei(t, (x0 + x1) / 2, (z0 + z1) / 2 + h * 0.24, min(b, h) * 0.17, y + 0.012, rng.choice(("stern", "mond", "sonne", "blume")))
+
+
+def malerei(t, cx, cz, r, y, art):
+    """Aufgesetzte Stuckfigur in Ladenfarbe: Stern, Mond, Sonne oder Blume."""
+    def form(pts, mat, vor):
+        n = len(pts)
+        vs = [(cx + x, y - vor, cz + z) for x, z in pts] + [(cx + x * 1.12, y + 0.045, cz + z * 1.12) for x, z in pts]
+        t.add(vs, orient(vs, [list(range(n))] + [[k, (k + 1) % n, n + (k + 1) % n, n + k] for k in range(n)], Vector((cx, y + 0.03, cz))), mat, ton())
+    P = lambda q, a: (q * math.sin(a), q * math.cos(a))
+    T = 2 * math.pi
+    if art == "stern":
+        form([P(r * (1 if k % 2 == 0 else 0.45), T * k / 16) for k in range(16)], ZIERFARBE, 0.008)
+        form([P(r * 0.2, T * k / 10) for k in range(10)], "DingGold", 0.02)
+    elif art == "mond":
+        aussen, innen = [P(r, math.radians(a)) for a in range(20, 341, 20)], [(q[0] + r * 0.42, q[1]) for q in [P(r * 0.72, math.radians(a)) for a in range(330, 29, -20)]]
+        m = len(innen)
+        for k in range(len(aussen) - 1):
+            i0, i1 = innen[m - 1 - min(k, m - 1)], innen[m - 1 - min(k + 1, m - 1)]
+            vs = [(cx + x, y - 0.01, cz + z) for x, z in (aussen[k], aussen[k + 1], i1, i0)]
+            t.add(vs, [[0, 1, 2, 3], [3, 2, 1, 0]], "DingGold", (0.6, 0.5, 0.5))
+    elif art == "sonne":
+        for k in range(12):
+            a = T * k / 12
+            form([P(r * 0.55, a - 0.13), P(r * (1.0 if k % 2 else 0.82), a), P(r * 0.55, a + 0.13)], "DingGold", 0.008)
+        form([P(r * 0.46, T * k / 16) for k in range(16)], ZIERFARBE, 0.012)
+    else:
+        for k in range(6):
+            a = T * k / 6
+            c = P(r * 0.58, a)
+            form([(c[0] + q[0], c[1] + q[1]) for q in [P(r * 0.34, T * e / 10) for e in range(10)]], ZIERFARBE, 0.006)
+        form([P(r * 0.3, T * k / 12) for k in range(12)], "DingGold", 0.02)
 
 
 # ---------- Fenster, Läden, Blumen ----------
@@ -190,6 +273,10 @@ def fachwand(w, h, muster, putz, laden_mat, kasten=False):
         b = 0.22 if i in (0, n) else 0.15
         x = min(max(-w / 2 + i * f, -w / 2 + b / 2), w / 2 - b / 2)
         balken(t, x - b / 2, x + b / 2, unten, oben)
+        for z in (unten + 0.09, oben - 0.09):   # Holznägel
+            for dx in (-0.03, 0.03):
+                q = Vector((x + dx * (1 if z < h / 2 else -1), 0, z + dx * 0.8))
+                _stab(t, q + Vector((0, 0.02, 0)), q + Vector((rng.uniform(-0.004, 0.004), -0.026, 0)), 0.013, "Balken")
     for i, m in enumerate(muster):
         x0 = -w / 2 + i * f + (0.22 if i == 0 else 0.075)
         x1 = -w / 2 + (i + 1) * f - (0.22 if i == n - 1 else 0.075)
@@ -250,29 +337,98 @@ def tuer(t, cx, z0, w, h, y, rund=False):
     t.sweep(ring, [(-0.01, y), (-0.01, y - 0.03), (0.01, y - 0.03), (0.01, y)], "Eisen", closed=True)
 
 
-def bruchstein(w, h):
-    """Mauer aus handbehauenen Steinen: wechselnde Lagen, kurze und lange Steine, leicht versetzt."""
+def stein(t, x0, x1, z0, z1, rund=0.35, mat="Mauer", vor=0.0, rau=0.012, tief=0.24):
+    """Ein einzelner behauener Stein: Umriss mit ungleichen Ecken, gewölbte, gebrochene Vorderseite (-Y)."""
+    cx, cz, hx, hz = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2
+    s0, n = rng.uniform(0, 999), 20
+    ex = 2.0 + 5.0 * (1 - rund)   # Superellipse: 2 = Kiesel, 7 = fast eckig
+    ecke = [rng.uniform(0.86, 1.0) for _ in range(4)]
+    kipp, neig = rng.gauss(0, 0.02), rng.gauss(0, 0.02)
+    bauch = min(hx, hz) * (0.22 + 0.4 * rund)
+    umriss = []
+    for k in range(n):
+        a = 2 * math.pi * (k + 0.5) / n
+        c, s = math.cos(a), math.sin(a)
+        q = 1 / (abs(c) ** ex + abs(s) ** ex) ** (1 / ex)
+        f = ecke[int(a / (math.pi / 2)) % 4]
+        q *= 1 + (f - 1) * abs(math.sin(2 * a)) + 0.05 * noise.noise(Vector((c * 1.6, s * 1.6, s0)))
+        umriss.append((c * q, s * q))
+    vs = []
+    for ring, y in ((1.0, tief), (1.0, bauch * 0.75), (0.93, bauch * 0.3), (0.72, bauch * 0.08), (0.38, 0.0)):
+        for u, v in umriss:
+            x, z = cx + hx * u * ring, cz + hz * v * ring
+            d = 0.0 if y == tief else rau * (noise.noise(Vector((x * 7, z * 7, s0))) + 0.5 * noise.noise(Vector((x * 19, z * 19, s0)))) * (1.6 - ring)
+            vs.append((x, vor + y - d + kipp * u + neig * v, z))
+    vs.append((cx, vor - rau * noise.noise(Vector((cx * 7, cz * 7, s0))), cz))
+    fs = [[a * n + k, a * n + (k + 1) % n, (a + 1) * n + (k + 1) % n, (a + 1) * n + k] for a in range(4) for k in range(n)] + [[4 * n + k, 4 * n + (k + 1) % n, 5 * n] for k in range(n)]
+    fs = orient(vs, fs, Vector((cx, vor + tief * 0.6, cz)))
+    c = stein_farbe(1.0)
+    n0 = len(t.f)
+    t.add(vs, fs, mat, c, True)
+    dunkel = (max(c[0] - 0.35, 0), c[1], c[2])   # Fugenrand dunkler, Kuppe heller
+    hell = (min(c[0] + 0.12, 1), c[1], c[2])
+    t.c[n0:] = [tuple(dunkel if e < 2 * n else hell if e >= 4 * n else c for e in f) for f in fs]
+
+
+def luecken(z0, z1, loecher):
+    """Freie Stücke [(x0, x1)] einer Lage zwischen den Öffnungen."""
+    sp = []
+    for form in loecher:
+        q = [form((z0 * (4 - k) + z1 * k) / 4) for k in range(5)]
+        q = [e for e in q if e]
+        if q:
+            sp.append((min(e[0] for e in q), max(e[1] for e in q)))
+    return sorted(sp)
+
+
+def bruchstein(w, h, loecher=()):
+    """Mauer Stein für Stein, um die Öffnungen herum gelegt. MAUER: bruch (Feldsteine), fluss (runde Kiesel), quader (große Blöcke), ziegel (Backstein mit Feldsteinen)."""
     t = Teil()
-    z = 0.0
+    lage = {"bruch": (0.17, 0.33), "fluss": (0.13, 0.24), "quader": (0.27, 0.42), "ziegel": (0.074, 0.074)}[MAUER]
+    s0, z, reihe = rng.uniform(0, 99), 0.0, 0
     while z < h - 0.02:
-        hh = rng.uniform(0.17, 0.33)
-        if h - z - hh < 0.15:
+        hh = rng.uniform(*lage)
+        if h - z - hh < lage[0] * 0.8:
             hh = h - z
-        x = -w / 2
-        while x < w / 2 - 0.02:
-            l = hh * rng.uniform(1.0, 2.5)
-            if w / 2 - x - l < 0.2:
-                l = w / 2 - x
-            g = rng.uniform(0.005, 0.011)
-            v = rng.gauss(0, 0.012)
-            if hh > 0.28 and l < 0.5 and rng.random() < 0.4:   # zwei flache statt eines hohen
-                m = z + hh * rng.uniform(0.4, 0.6)
-                t.box(x + g, x + l - g, v, 0.3, z + g, m - g, "Stein", rng.uniform(0.016, 0.03), jitter=g * 0.9)
-                t.box(x + g, x + l - g, v + 0.008, 0.3, m + g, z + hh - g, "Stein", rng.uniform(0.016, 0.03), jitter=g * 0.9)
-            else:
-                t.box(x + g, x + l - g, v, 0.3, z + g, z + hh - g, "Stein", rng.uniform(0.016, 0.034), jitter=g * 0.9)
-            x += l
+        grenzen, x = [], -w / 2
+        for a, b in luecken(z, z + hh, loecher):
+            grenzen.append((x, min(max(a, -w / 2), w / 2)))
+            x = max(x, b)
+        grenzen.append((x, w / 2))
+        for a, b in grenzen:
+            if b - a < 0.03:
+                continue
+            t.add([(a, 0.075, z), (b, 0.075, z), (b, 0.075, z + hh), (a, 0.075, z + hh)], [[0, 1, 2, 3]], "Mauerfuge", (0.5, 0.4, 0.5))
+            x, erster = a, True
+            while x < b - 0.01:
+                if MAUER == "ziegel":
+                    l = 0.12 if erster and reihe % 2 else 0.24
+                else:
+                    l = hh * rng.uniform(*{"bruch": (0.9, 2.3), "fluss": (0.9, 1.7), "quader": (1.1, 2.4)}[MAUER])
+                erster = False
+                if b - x - l < min(0.13, lage[0]):
+                    l = b - x
+                g = rng.uniform(0.004, 0.011)
+                vor = rng.gauss(0, 0.014)
+                if MAUER == "ziegel":
+                    if noise.noise(Vector((x * 0.8, z * 0.8, s0))) > -0.32:
+                        t.box(x + 0.005, x + l - 0.005, rng.gauss(0.012, 0.008), 0.24, z + 0.005, z + hh - 0.005, "Ziegel", 0.011, stein_farbe(1.0), jitter=0.004)
+                    elif reihe % 2 == 0 or l > 0.2:
+                        stein(t, x + 0.004, x + l - 0.004, z + 0.003, z + hh - 0.003, 0.5, "Mauer", vor)
+                elif MAUER == "bruch" and hh > 0.25 and l < 0.55 and rng.random() < 0.45:   # zwei flache statt eines hohen
+                    m = z + hh * rng.uniform(0.38, 0.62)
+                    stein(t, x + g, x + l - g, z + g, m - g / 2, 0.4, "Mauer", vor)
+                    stein(t, x + g, x + l - g, m + g / 2, z + hh - g, 0.4, "Mauer", vor + 0.012)
+                else:
+                    if rng.random() < 0.06:   # einzelner Stein steht weit vor
+                        vor -= 0.035
+                    stein(t, x + g, x + l - g, z + g, z + hh - g, {"bruch": 0.42, "fluss": 0.95, "quader": 0.18}[MAUER], "Flussstein" if MAUER == "fluss" else "Mauer", vor, 0.02 if MAUER == "quader" else 0.013)
+                    if MAUER != "fluss" and rng.random() < 0.35:   # kleiner Zwickelstein in der Fuge
+                        q = rng.uniform(0.022, 0.04)
+                        stein(t, x + l - q, x + l + q, z + hh - q * 1.2, z + hh + q * 0.8, 0.9, "Flussstein", 0.022, 0.004, 0.09)
+                x += l
         z += hh
+        reihe += 1
     return t
 
 
@@ -294,9 +450,23 @@ def laeden():
     return kesselbrunn_laeden
 
 
+def rundloch(cx, b, z0, kampf):
+    """Bogenöffnung als Funktion Höhe -> (links, rechts) oder None."""
+    def f(z):
+        if z < z0 or z > kampf + b / 2:
+            return None
+        q = b / 2 if z <= kampf else math.sqrt(max((b / 2) ** 2 - (z - kampf) ** 2, 0))
+        return cx - q, cx + q
+    return f
+
+
+def rechteck(cx, b, z0, z1):
+    return lambda z: (cx - b / 2, cx + b / 2) if z0 <= z <= z1 else None
+
+
 def steinwand(w, h, muster, laden_mat, ecken=True, markise=None):
     """Erdgeschoss aus Bruchstein mit Türen, Schaufenstern und Fenstern, Front bei y=0."""
-    t, cuts = Teil(), []
+    t, cuts, loecher = Teil(), [], []
     n = len(muster)
     f = w / n
     for i, m in enumerate(muster):
@@ -304,6 +474,7 @@ def steinwand(w, h, muster, laden_mat, ecken=True, markise=None):
         if m == "T":
             b = min(1.25, f - 0.7)
             p = bogen(b, 1.75, 0.5, 9, 0.0, cx)
+            loecher.append(rundloch(cx, b, -1, 1.75))
             cuts.append(prisma(p, -0.6, 0.5))
             t.sweep(p, profil(0.24, 0.1), "Zier", stones=3)
             tuer(t, cx, 0.02, b + 0.02, 1.75 + b / 2, 0.14, True)
@@ -311,6 +482,7 @@ def steinwand(w, h, muster, laden_mat, ecken=True, markise=None):
             b = min(2.1, f - 0.75)
             top = 1.45 + b / 2
             p = bogen(b, 1.45, 0.5, 11, 0.75, cx)
+            loecher.append(rundloch(cx, b, 0.75, 1.45))
             cuts.append(prisma(p, -0.6, 0.5))
             t.sweep(p, profil(0.24, 0.1), "Zier", stones=3)
             t.add([(x, 0.22, z) for x, z in p], [list(range(len(p)))[::-1]], "Glas", (rng.random(), rng.random(), rng.random()))
@@ -326,6 +498,7 @@ def steinwand(w, h, muster, laden_mat, ecken=True, markise=None):
                 strebe(t, (cx + s * b * 0.4 - 0.001, 0.3), (cx + s * b * 0.4 + 0.001, 0.66), 0.09, -0.24, 0.24)
         elif m == "F":
             fw, fh = 0.86, 1.05
+            loecher.append(rechteck(cx, fw, 1.0, 1.0 + fh))
             p = [(cx - fw / 2, 1.0), (cx + fw / 2, 1.0), (cx + fw / 2, 1.0 + fh), (cx - fw / 2, 1.0 + fh)]
             cuts.append(prisma(p, -0.6, 0.5))
             t.box(cx - fw / 2 - 0.22, cx + fw / 2 + 0.22, -0.05, 0.25, 1.0 + fh, 1.0 + fh + 0.24, "Zier", 0.03)
@@ -334,29 +507,38 @@ def steinwand(w, h, muster, laden_mat, ecken=True, markise=None):
             for s in (-1, 1):
                 laden(t, cx + s * (fw / 2 + 0.03), 1.0, fw / 2, fh, -0.02, laden_mat, s)
         elif m == "V":   # Schaufenster-Erker
-            p = [(cx - 0.95, 0.6), (cx + 0.95, 0.6), (cx + 0.95, 2.36), (cx - 0.95, 2.36)]
-            cuts.append(prisma(p, -0.6, 0.5))
+            cuts.append(prisma([(cx - 0.95, 0.6), (cx + 0.95, 0.6), (cx + 0.95, 2.36), (cx - 0.95, 2.36)], -0.6, 0.5))
+            loecher.append(rechteck(cx, 1.9, 0.6, 2.36))
             laeden().schaufenster(t, cx, laden_mat, markise)
         elif m == "B":   # Laubenbogen, offen
             b = f - 1.0
             p = bogen(b, 1.7, 0.5, 14, 0.0, cx)
+            loecher.append(rundloch(cx, b, -1, 1.7))
             cuts.append(prisma(p, -0.6, 1.0))
             t.sweep(p, profil(0.3, 0.12), "Zier", stones=2)
             t.sweep(p, [(0.02, 0.62), (-0.02, 0.6), (-0.02, 0.1), (0.02, 0.08)], "Zier", stones=2)
-    sockel = Teil()
-    sockel.box(-w / 2 - 0.09, w / 2 + 0.09, -0.09, 0.1, -0.2, 0.32, "Stein", 0.04)
-    for wand in [bruchstein(w, h), sockel] + ([ab.kern(-w / 2 + 0.02, w / 2 - 0.02, 0, h, 0.06, 0.6)] if "B" in muster else []):   # einzeln schneiden, sonst verschluckt sich der Boolean
-        for c in cuts:
-            wand = wand.cut(c)
-        pruefe_oeffnungen(wand, w, muster)
-        t.join(wand)
+    wand = bruchstein(w, h, loecher)
+    pruefe_oeffnungen(wand, w, muster)
+    t.join(wand)
+    x, tueren = -w / 2 - 0.09, luecken(0.02, 0.28, loecher)
+    for a, b in tueren + [(w / 2 + 0.09, None)]:   # Sockel aus großen Steinen
+        n = max(1, round((a - x) / 0.62))
+        for i in range(n if a - x > 0.05 else 0):
+            stein(t, x + (a - x) * i / n + 0.006, x + (a - x) * (i + 1) / n - 0.006, -0.2, rng.uniform(0.27, 0.34), 0.2, "Mauer", -0.09, 0.022, 0.3)
+        x = b
+    if "B" in muster:   # Rückseite der Laube
+        k = ab.kern(-w / 2 + 0.02, w / 2 - 0.02, 0, h, 0.09, 0.6)
+        for c in cuts:   # einzeln schneiden, sonst verschluckt sich der Boolean
+            k = k.cut(c)
+        pruefe_oeffnungen(k, w, muster)
+        t.join(k)
     z, k = 0.0, 0   # Ecksteine: abwechselnd lang und kurz
     while ecken and z < h - 0.05:
         hh = min(0.36, h - z)
         for s in (-1, 1):
             l = 0.52 if (k + (s > 0)) % 2 else 0.3
             a, b = sorted((s * (w / 2 + 0.035), s * (w / 2 - l)))
-            t.box(a, b, -0.035, 0.2, z + 0.005, z + hh - 0.005, "Zier", 0.028, jitter=0.005)
+            stein(t, a, b, z + 0.005, z + hh - 0.005, 0.1, "Zier", -0.04, 0.014, 0.26)
         z += hh
         k += 1
     return t
@@ -413,6 +595,42 @@ def giebel(w, neigung, putz, laden_mat, kasten):
 
 
 # ---------- Dach ----------
+
+def dachflaeche(t, x0, x1, y0, z0, y1, z1, mat="Dach"):
+    """Einzelne Schindeln von der Traufe (y0, z0) zum First. ZIEGELFORM: schiefer (eckig, angeschlagen), biber (rund), spitz, schuppe (sechseckig)."""
+    d = Vector((0, y1 - y0, z1 - z0))
+    L = d.length
+    d.normalize()
+    nrm = Vector((0, -d.z, d.y))
+    if nrm.z < 0:
+        nrm = -nrm
+    reihen, n = max(1, int(L / 0.2)), max(1, round((x1 - x0) / 0.24))
+    b = (x1 - x0) / n
+    rand = {"schiefer": [(0, 0.0), (0.5, 0.0), (1, 0.0)], "biber": [(0, 0.09), (0.12, 0.04), (0.3, 0.01), (0.5, 0.0), (0.7, 0.01), (0.88, 0.04), (1, 0.09)],
+            "spitz": [(0, 0.1), (0.5, 0.0), (1, 0.1)], "schuppe": [(0, 0.075), (0.28, 0.0), (0.72, 0.0), (1, 0.075)]}[ZIEGELFORM]
+    for r in range(reihen):
+        moos = rng.random() < 0.1
+        for i in range(n + r % 2):
+            a = x0 + b * (i - 0.5 * (r % 2)) + 0.004
+            e = a + b - 0.008
+            halb = r % 2 and i in (0, n)   # am Ortgang nur eine halbe Schindel
+            a, e = max(a, x0), min(e, x1)
+            if rng.random() < 0.004:   # eine fehlt
+                continue
+            fuss = Vector((0, y0, z0)) + d * (L * r / reihen + rng.uniform(-0.012, 0.012))
+            hub, schraeg = 0.032 + rng.uniform(0, 0.016), rng.gauss(0, 0.012)
+            P = []
+            for u, v in ([(0, 0.0), (1, 0.0)] if halb else rand):
+                if ZIEGELFORM == "schiefer":
+                    v = rng.uniform(0, 0.03)
+                P.append((a + (e - a) * u, v + schraeg * (u - 0.5)))
+            m = len(P)
+            vs = [Vector((x, 0, 0)) + fuss + d * v + nrm * hub for x, v in P] + [Vector((x, 0, 0)) + fuss + d * 0.31 + nrm * 0.004 for x, v in P] + [Vector((x, 0, 0)) + fuss + d * v + nrm * (hub - 0.02) for x, v in P]
+            fs = [[k, k + 1, m + k + 1, m + k] for k in range(m - 1)] + [[2 * m + k, 2 * m + k + 1, k + 1, k] for k in range(m - 1)] + [[0, m, 2 * m], [m - 1, 3 * m - 1, 2 * m - 1]]
+            fs = orient(vs, fs, sum(vs, Vector()) / len(vs) - nrm * 0.3)
+            c = stein_farbe(1.3)
+            t.add([tuple(v) for v in vs], fs, mat, (c[0] * (0.7 if moos else 1), c[1], c[2]))
+
 
 def dach(L, S, neigung, gauben, putz, laden_mat, beide=True):
     """Steildach mit Aufschiebling, First entlang X. L = Länge, S = Hausbreite unter dem Dach, Wandkrone bei z=0."""
@@ -509,7 +727,9 @@ def kamin(t, x, y, z0, z1):
 # ---------- Haus ----------
 
 def haus(typ):
+    global MAUER, ZIEGELFORM, ZIERFARBE
     s = CFG["haustypen"][typ]
+    MAUER, ZIEGELFORM, ZIERFARBE = s.get("mauer", "bruch"), s.get("schindel", "schiefer"), s["laden"]
     saat(s["seed"])
     W, D = s["w"], s["d"]
     t = Teil()
@@ -915,33 +1135,6 @@ def kuebel():
     return t
 
 
-def wimpel(i):
-    """Wimpelkette zwischen zwei Punkten, in Dorfkoordinaten gebaut."""
-    saat(430 + i)
-    w = CFG["wimpel"][i]
-    a, b = Vector(w["von"]), Vector(w["nach"])
-    t = Teil()
-    L = (b - a).length
-    n = round(L / 0.42)
-    P = [a.lerp(b, k / n) - Vector((0, 0, 0.055 * L * 4 * (k / n) * (1 - k / n))) for k in range(n + 1)]
-    _rohr(t, P, 0.008, "Balken")
-    if w.get("art") == "licht":   # bunte Lämpchen statt Wimpel
-        for k in range(1, n):
-            _kugel(t, P[k] - Vector((0, 0, 0.07)), 0.045, ("LampionGold", "LampionRot", "LampionGold", "LampionGruen", "LampionGold", "LampionBlau")[k % 6], 1.2, (1, 1, 1), 8)
-        return t
-    for k in range(1, n):
-        p, q = P[k].lerp(P[k + 1], 0.12), P[k].lerp(P[k + 1], 0.88)
-        d = (q - p).cross(Vector((0, 0, 1))).normalized()
-        sp = (p + q) / 2 - Vector((0, 0, 0.36)) + d * rng.uniform(-0.12, 0.12)
-        mi = (p + q + sp * 2) / 4 + d * rng.uniform(-0.03, 0.03)
-        mat = ("StoffRot", "StoffCreme", "StoffBlau", "StoffGold")[k % 4]
-        c = ton()
-        vs = [tuple(v) for v in (p, q, sp, mi)]
-        t.add(vs, [[0, 3, 1], [1, 3, 2], [2, 3, 0]], mat, c)
-        t.add(vs, [[1, 3, 0], [2, 3, 1], [0, 3, 2]], mat, c)
-    return t
-
-
 # ---------- Brunnen, Boden, Gelände ----------
 
 def brunnen():
@@ -1138,7 +1331,6 @@ def gelaende():
 TEILE = {"SM_Kessel_" + (k if k.startswith("Haus_") else "Haus_" + k): (lambda k=k: haus(k)) for k in CFG["haustypen"] if not k.startswith("_")}
 TEILE.update({"SM_Kessel_Schild_" + a: (lambda a=a: schild(a)) for a in ("ring", "schnecke", "kamm", "schere", "hobel", "hammer", "ofen")})
 TEILE.update({"SM_Kessel_Stand_" + n: (lambda a=a: stand(a)) for n, a in (("Obst", "obst"), ("Brot", "brot"), ("Quarz", "quarz"), ("Stoff", "stoff"))})
-TEILE.update({"SM_Kessel_Wimpel_%d" % i: (lambda i=i: wimpel(i)) for i in range(len(CFG["wimpel"]))})
 TEILE.update({"SM_Kessel_Kopfstein_" + b: (lambda i=i: kopfstein(i)) for i, b in enumerate("ABC")})
 TEILE.update({"SM_Kessel_Wiese_" + b: (lambda i=i: wiese(i)) for i, b in enumerate("ABC")})
 TEILE.update({"SM_Kessel_Fugengras_" + b: (lambda i=i: fugengras(i)) for i, b in enumerate("AB")})

@@ -21,6 +21,11 @@ BEWEGUNG = {
 }
 
 
+# Girlanden schweben Stück für Stück, ohne Schnur
+MUSTER = {"wimpel": ("Girlande_Rot", "Girlande_Creme", "Girlande_Blau", "Girlande_Gold", "Girlande_Stern"),
+          "licht": ("Girlande_LichtGold", "Girlande_LichtRot", "Girlande_LichtGold", "Girlande_LichtGruen", "Girlande_Stern", "Girlande_LichtBlau")}
+
+
 def bewegung(teil):
     """(Art, Weite, Tempo, Radius) oder None für alles, was still steht."""
     return None if teil == "Windradstab" else next((b for k, b in BEWEGUNG.items() if teil.startswith(k)), None)
@@ -134,8 +139,14 @@ class Plan:
         ab = abs(s["kamin"][0] if s["first"] == "giebel" else s["kamin"][1])
         return min(H + 0.85, H - ab * math.tan(math.radians(s["neigung"])) + 2.3)
 
+    @staticmethod
+    def first_hoehe_dach(s):
+        """Höhe des Dachs über der Wandkrone."""
+        k = 2 * UEBERSTAND * (len(s["stock"]) - 1)
+        return ((s["w"] if s["first"] == "giebel" else s["d"]) + k) / 2 * math.tan(math.radians(s["neigung"]))
+
     def schief(self, s, x, y, z):
-        """Hauspunkt (Mitte des Hauses = 0/0) nach dem Verziehen: s["schief"] = [Neigung quer, Neigung längs in m je 10 m Höhe, Drehung in Grad je 10 m], First hängt durch."""
+        """Hauspunkt (Mitte des Hauses = 0/0) nach dem Verziehen: s["schief"] = [Neigung quer, Neigung längs in m je 10 m Höhe, Drehung in Grad je 10 m], First hängt durch. Dazu "beule" (Wölbung, Anteil) und "knick" (Dachspitze zur Seite, m)."""
         if "schief" not in s:
             return x, y, z
         lx, ly, dreh = s["schief"]
@@ -143,9 +154,16 @@ class Plan:
         a = math.radians(dreh) * k
         bauch = k ** 1.4   # unten fast gerade, oben immer schiefer
         wand = sum(g[2] for g in s["stock"])
+        dick = 1 + s.get("beule", 0) * math.sin(math.pi * min(max(z / wand, 0), 1))   # Stockwerke wölben sich wie ein Fass
+        x, y = x * dick, y * dick
         if z > wand:
-            q = (y / s["d"] if s["first"] == "giebel" else x / s["w"]) * 2
+            quer = s["first"] == "giebel"
+            q, t = (y / s["d"] if quer else x / s["w"]) * 2, (z - wand) / max(self.first_hoehe_dach(s), 1)
             z -= 0.32 * min((z - wand) / 3, 1) * max(1 - q * q, 0)
+            if quer:   # Dachspitze knickt zur Seite wie ein alter Hut
+                x += s.get("knick", 0) * t * t
+            else:
+                y += s.get("knick", 0) * t * t
         return x * math.cos(a) - y * math.sin(a) + lx * bauch, x * math.sin(a) + y * math.cos(a) + ly * bauch, z
 
     # --- Alle Teile ---
@@ -187,8 +205,6 @@ class Plan:
                 z = p[3] if len(p) > 3 else 0.0
                 g = "Magie" if "bewegung" in t or bewegung(t["teil"]) else "Dampf" if t["teil"].startswith("Dampf") else ("Laternen" if "aterne" in t["teil"] else "Requisiten")
                 out.append((t["teil"], p[0], p[1], z, p[2], p[4] if len(p) > 4 else 1.0, g))
-        for i in range(len(self.cfg["wimpel"])):
-            out.append(("Wimpel_%d" % i, 0, 0, 0, 0, 1.0, "Requisiten"))
         self._magie(out)
         self._gras(out)
         self._bewuchs(out)
@@ -221,6 +237,34 @@ class Plan:
                     if all(math.dist((o, n), q) > 1.3 for q in stoert):
                         break
                 out.append((r.choice(z["teile"]), o, n, r.uniform(*z["hoehe"]), r.uniform(0, 360), r.uniform(0.85, 1.35), "Magie"))
+
+    # --- Fliegende Girlanden ---
+    def girlanden(self):
+        """Alle Girlanden: (Teile im Wechsel, Anfang (o, n, z), Ende relativ dazu, Kreisradius oder 0, Anzahl, Phase)."""
+        out = []
+        for i, g in enumerate(self.cfg["girlanden"]):
+            r = g.get("radius", 0.0)
+            ende = (0.0, 0.0, 0.0) if r else tuple(b - a for a, b in zip(g["von"], g["nach"]))
+            l = 2 * math.pi * r if r else math.sqrt(sum(e * e for e in ende))
+            out.append((MUSTER[g["art"]], tuple(g["von"]), ende, r, round(l / 0.62), i * 7.3))
+        return out
+
+    @staticmethod
+    def girlande_ort(ende, radius, anzahl, i, t):
+        """Lage des Stücks i zur Zeit t: (o, n, z, Richtung in Grad, Flattern in Grad), relativ zum Anfang. Gleiche Formel wie AEwigfelsMagicGarland::Place."""
+        T = 2 * math.pi
+
+        def punkt(u):
+            welle, hub = math.sin(T * 1.4 * u - t * 0.9), math.sin(T * 1.9 * u - t * 1.3)
+            if radius:
+                a, r = T * u + t * 0.12, radius + 0.35 * math.sin(T * 3 * u - t * 0.9)
+                return r * math.cos(a), r * math.sin(a), 0.4 * math.sin(T * 2 * u + t * 0.7)
+            l = math.hypot(ende[0], ende[1])
+            s = 0.55 * welle * min(1, 4 * u, 4 * (1 - u))
+            return ende[0] * u - ende[1] / l * s, ende[1] * u + ende[0] / l * s, ende[2] * u + 0.38 * hub
+        u = (i + 0.5) / anzahl
+        p, q = punkt(u), punkt(u + 0.004)
+        return p[0], p[1], p[2], math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 24 * math.sin(t * 3.1 - i * 0.9)
 
     def _gras(self, out):
         """Rasen auf den freien Flächen im Dorf, dicht am Pflaster."""
