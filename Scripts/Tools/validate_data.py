@@ -373,13 +373,14 @@ def check_quest_reachability(report: Report, quests: dict[str, tuple[Path, dict]
 # Missions-Welten (Content/Data/World/Missionen, docs/QUEST_FORMAT.md §7)
 
 SHAPES = {"cube", "sphere", "cylinder", "cone"}
+PROP_KINDS = {"moth", "lantern", "runes", "item", "runner"}
 
 
 def is_vec(v) -> bool:
     return isinstance(v, list) and len(v) == 3 and all(isinstance(n, (int, float)) for n in v)
 
 
-def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict]]):
+def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict]], registry: dict, planned: set[str]):
     """Jedes Pflichtziel der Quest muss in seiner Etappe auch in der Welt erfüllbar sein."""
     rel = path.relative_to(ROOT).as_posix()
     try:
@@ -415,6 +416,15 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
             for sid in item.get("stages", []):
                 if sid not in stage_ids:
                     report.error(where, f"Etappe '{sid}' gibt es in der Quest nicht")
+            if cond := item.get("if"):
+                domain, sep, name = cond.partition(":")
+                name = re.split(r"[<>=!]", name)[0]
+                if not sep or domain not in ("flag", "rel", "rep"):
+                    report.error(where, f"if '{cond}': Bereich fehlt (flag:, rel: oder rep:)")
+                else:
+                    check_key(report, where, domain, name, registry, set(quests), planned)
+            if key == "scenery" and item.get("circle") and not is_vec(item["circle"]):
+                report.error(where, "circle braucht [Radius x, Radius y, Sekunden]")
             if key == "scenery" and not item.get("mesh") and item.get("shape", "cube") not in SHAPES:
                 report.error(where, f"Form '{item.get('shape')}' unbekannt ({', '.join(sorted(SHAPES))})")
             if key == "npcs":
@@ -427,6 +437,13 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
                     check_loc(report, f"{where}.says", text)
                 if not item.get("spots") or not all(is_vec(v) for v in item["spots"]):
                     report.error(where, "spots [[x, y, z], …] fehlt")
+                kind = item.get("kind", "lantern")
+                if kind not in PROP_KINDS:
+                    report.error(where, f"Art '{kind}' unbekannt ({', '.join(sorted(PROP_KINDS))})")
+                if kind == "runner" and (len(item.get("spots") or []) < 2 or not is_vec(item.get("home"))):
+                    report.error(where, "runner braucht mindestens zwei spots und home")
+                if kind in ("runner", "item") and not item.get("mesh"):
+                    report.error(where, f"{kind} braucht ein mesh")
             if key == "enemies" and creatures and item.get("creature") not in creatures:
                 report.error(where, f"Gegner '{item.get('creature')}' gibt es nicht")
     for text in m.get("reward_lines", []):
@@ -437,6 +454,9 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
 
     for stage in quest.get("stages", []):
         sid = stage.get("id")
+        waves = {e.get("wave", 0) for e in present("enemies", sid)}
+        if waves and waves != set(range(max(waves) + 1)):
+            report.error(f"{rel}: {sid}", f"Wellen haben Lücken: {sorted(waves)}")
         markers = {f"NPC_{n.get('id')}" for n in present("npcs", sid)} | {p.get("marker") for p in present("props", sid)} \
             | {z.get("target") for z in present("zones", sid)}
         for obj in stage.get("objectives", []):
@@ -449,7 +469,7 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
                 found = sum(z.get("target") == target for z in present("zones", sid))
             elif kind == "defeat":
                 found = sum(e.get("creature") == target for e in present("enemies", sid))
-            elif kind == "condition" or (kind == "custom" and target == "Tutorial_Movement"):
+            elif kind == "condition" or (kind == "custom" and target in ("Tutorial_Movement", "Reinklang_Erfolg")):
                 continue
             else:
                 found = sum(p.get("report", "interact") == kind and p.get("target") == target for p in present("props", sid))
@@ -647,7 +667,7 @@ def main() -> int:
         check_dialogue(report, path, registry, quests, planned)
     missions = sorted((ROOT / "Content" / "Data" / "World" / "Missionen").glob("*.json"))
     for path in missions:
-        check_mission(report, path, quests)
+        check_mission(report, path, quests, registry, planned)
 
     items = check_items(report, quests)
 

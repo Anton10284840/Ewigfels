@@ -61,6 +61,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Gegner:** keine. **Rätsel:** Runentreppe (Zeichenfolge aus 4 Runen nachlaufen).
 **Dialoge:** D_M102_Turmsprecher (alle vier in einer Datei), D_M102_KesselKlaus.
 **Belohnung:** 150 EP, Uniform + Turmschal, Siegel *Tischzauber* und *Turmlicht*, Turmzimmer.
+**Spielbare Fassung:** Tischzauber und Turmlicht als Rune nachzeichnen, Gespräche und Wahl bei Lio, Hand auf die eigene Turmglocke, Runentreppe (fünf Stufen, falsche Platte = zurück nach unten), Gemeinschaftsraum und Zimmer in Turmfarben. Es fehlen: Ottilie im Hof, Gundels Küchenkreis.
 **Haken:** Auf dem Kissen liegt ein Glimmfalter ohne Absender: „Willkommen zu Hause.“ (Er ist von Edda. Das erfährt der Spieler in Akt 3.)
 
 ## M103 – Die erste Rune
@@ -78,6 +79,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 **Gegner:** Übungspuppen (3 Wellen). **Rätsel:** Tische einfangen (Physik mit Leichtschein).
 **Dialoge:** D_M103_Edda (Unterricht), D_M103_Grell (Duellsaal), D_M103_Lio (Abend).
 **Belohnung:** 200 EP, Siegel *Runengriffel*, *Leichtschein*, *Runenschild*, 1 Grundform, Rune für den Turm bei Bestnote.
+**Spielbare Fassung:** Runengriffel als Rune nachzeichnen, vier Tische einfangen, Probieren als Gespräch (7 Grundrunen × 7 Wirkarten, D_M103_Probieren), eine perfekte Parade, dann 6 Sandsackpuppen in drei Wellen. Es fehlt: echter Probier-Modus.
 **Haken:** Beim Probieren flackert die Kerze des Spielers kurz grau. Niemand merkt es außer Edda.
 
 ## M104 – Deine ersten Ringe

@@ -75,6 +75,17 @@
         { "type": "status", "status": "stunned", "duration": 0.6 }
       ],
       "vfx": { "color": "#FF9A4D", "scale": 0.8 }
+    },
+    {
+      "id": "puppe_sandsack",
+      "name": { "de": "Sandsackwurf", "en": "Sandbag Throw" },
+      "school": "Gegner", "unlock": "hidden", "kind": "gegner",
+      "cost": 0, "cooldown": 3.4, "cast_time": 1.0, "recovery": 0.6, "hands": "one",
+      "delivery": { "type": "projectile", "speed": 1000, "radius": 26, "range": 3000, "homing": 0.6 },
+      "effects": [
+        { "type": "damage", "amount": 5, "element": "Grund" }
+      ],
+      "vfx": { "color": "#C9A46A", "scale": 0.8 }
     }
   ]
 }

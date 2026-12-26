@@ -240,16 +240,31 @@ void UEwigfelsRuneLockSubsystem::ShowPreview()
 
 void UEwigfelsRuneLockSubsystem::Open(UEwigfelsSpellCasterComponent* InHands, UEwigfelsSpellTargetComponent* InLock)
 {
-	ULocalPlayer* LP = GetLocalPlayer();
-	APlayerController* PC = LP ? LP->GetPlayerController(LP->GetWorld()) : nullptr;
-	if (Widget.IsValid() || !InHands || !InLock || !PC || !LP->ViewportClient)
+	if (!InHands || !InLock)
 	{
 		return;
 	}
-	Hands = InHands;
-	Lock = InLock;
 	// Jedes Schloss hat seine eigene Rune
-	Puzzle.Make(static_cast<int32>(GetTypeHash(InLock->ObjectId.IsNone() ? InLock->GetOwner()->GetName() : InLock->ObjectId.ToString())), InLock->LockStrokes);
+	OpenRune(static_cast<int32>(GetTypeHash(InLock->ObjectId.IsNone() ? InLock->GetOwner()->GetName() : InLock->ObjectId.ToString())), InLock->LockStrokes,
+		[Hands = TWeakObjectPtr<UEwigfelsSpellCasterComponent>(InHands), Lock = TWeakObjectPtr<UEwigfelsSpellTargetComponent>(InLock)]()
+		{
+			if (Hands.IsValid() && Lock.IsValid())
+			{
+				Hands->Server_LockSolved(Lock.Get());
+			}
+		});
+}
+
+void UEwigfelsRuneLockSubsystem::OpenRune(int32 Seed, int32 Strokes, TFunction<void()> InOnSolved)
+{
+	ULocalPlayer* LP = GetLocalPlayer();
+	APlayerController* PC = LP ? LP->GetPlayerController(LP->GetWorld()) : nullptr;
+	if (Widget.IsValid() || !PC || !LP->ViewportClient)
+	{
+		return;
+	}
+	OnSolved = MoveTemp(InOnSolved);
+	Puzzle.Make(Seed, Strokes);
 	ShowPreview();
 
 	if (AEwigfelsCharacter* Character = Cast<AEwigfelsCharacter>(PC->GetPawn()))
@@ -293,11 +308,12 @@ void UEwigfelsRuneLockSubsystem::Stroke(const FIntPoint& Direction)
 	const bool bRight = Puzzle.Stroke(Direction);
 	if (Puzzle.IsSolved())
 	{
-		if (Hands.IsValid() && Lock.IsValid())
-		{
-			Hands->Server_LockSolved(Lock.Get());
-		}
+		const TFunction<void()> Solved = MoveTemp(OnSolved);
 		Close();
+		if (Solved)
+		{
+			Solved();
+		}
 	}
 	else if (Puzzle.IsFailed())
 	{

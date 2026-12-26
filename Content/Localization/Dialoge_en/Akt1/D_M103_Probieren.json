@@ -1,0 +1,251 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M103_Probieren.sud",
+ "texte": [
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 8,
+   "kind": "line",
+   "de": "Die Tische stehen. Die Klasse sitzt. Überraschend.",
+   "en": "The desks are standing. The class is sitting. Surprising."
+  },
+  {
+   "line": 9,
+   "kind": "line",
+   "de": "Letzte Übung. Kein Lehrbuch. Greifen Sie eine Grundrune und zeichnen Sie einfach irgendetwas auf Ihre Kerze.",
+   "en": "Final exercise. No textbook. Reach for a Prime Rune and simply draw something onto your candle."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Einfach irgendwas? Das ist mein bestes Fach!",
+   "en": "Simply anything? That's my best subject!"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "Sie zuerst, Spätberufen. Welche Grundrune?",
+   "en": "You first, late bloomer. Which Prime Rune?"
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Glut",
+   "en": "Ember"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Glut. Mutig. Die Augenbrauen wachsen nach.",
+   "en": "Ember. Brave. Eyebrows grow back."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Firn",
+   "en": "Rime"
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Firn. Dann friert wenigstens nur die Tinte ein.",
+   "en": "Rime. At least only the ink will freeze."
+  },
+  {
+   "line": 16,
+   "kind": "choice",
+   "de": "Strom",
+   "en": "Surge"
+  },
+  {
+   "line": 17,
+   "kind": "line",
+   "de": "Strom. Bitte nicht in Richtung der Fenster.",
+   "en": "Surge. Not towards the windows, please."
+  },
+  {
+   "line": 18,
+   "kind": "choice",
+   "de": "Quell",
+   "en": "Spring"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Quell. Herr Vandermeer, nehmen Sie das Heft vom Tisch.",
+   "en": "Spring. Mr Vandermeer, move your notebook off the desk."
+  },
+  {
+   "line": 20,
+   "kind": "choice",
+   "de": "Grund",
+   "en": "Ground"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Grund. Geduldig. Das sieht man hier selten.",
+   "en": "Ground. Patient. One rarely sees that here."
+  },
+  {
+   "line": 22,
+   "kind": "choice",
+   "de": "Wachs",
+   "en": "Growth"
+  },
+  {
+   "line": 23,
+   "kind": "line",
+   "de": "Wachs. Falls das Pult Blätter treibt, gehört es Ihnen.",
+   "en": "Growth. If the desk sprouts leaves, it is yours."
+  },
+  {
+   "line": 24,
+   "kind": "choice",
+   "de": "Glanz",
+   "en": "Gleam"
+  },
+  {
+   "line": 25,
+   "kind": "line",
+   "de": "Glanz. Machen Sie die Augen zu, bevor es blitzt.",
+   "en": "Gleam. Close your eyes before it flashes."
+  },
+  {
+   "line": 26,
+   "kind": "line",
+   "de": "Und wie wecken Sie sie?",
+   "en": "And how will you wake it?"
+  },
+  {
+   "line": 27,
+   "kind": "choice",
+   "de": "Schnippen",
+   "en": "Snap"
+  },
+  {
+   "line": 28,
+   "kind": "line",
+   "de": "Der Schnipp-Meister von Boot sieben!",
+   "en": "The snapping champion of boat seven!"
+  },
+  {
+   "line": 29,
+   "kind": "choice",
+   "de": "Tippen",
+   "en": "Tap"
+  },
+  {
+   "line": 30,
+   "kind": "line",
+   "de": "Ganz sachte. Wie bei einem schlafenden Drachen.",
+   "en": "Ever so gently. Like with a sleeping dragon."
+  },
+  {
+   "line": 31,
+   "kind": "choice",
+   "de": "Streichen",
+   "en": "Stroke"
+  },
+  {
+   "line": 32,
+   "kind": "line",
+   "de": "Sie schnurrt! Kerzen können schnurren?",
+   "en": "It purrs! Candles can purr?"
+  },
+  {
+   "line": 33,
+   "kind": "choice",
+   "de": "Kreisen",
+   "en": "Circle"
+  },
+  {
+   "line": 34,
+   "kind": "line",
+   "de": "Mir wird vom Zuschauen schwindelig.",
+   "en": "I get dizzy just watching."
+  },
+  {
+   "line": 35,
+   "kind": "choice",
+   "de": "Pusten",
+   "en": "Blow"
+  },
+  {
+   "line": 36,
+   "kind": "line",
+   "de": "Kerze anpusten, damit sie angeht. Klar. Warum nicht.",
+   "en": "Blowing on a candle to light it. Sure. Why not."
+  },
+  {
+   "line": 37,
+   "kind": "choice",
+   "de": "Summen",
+   "en": "Hum"
+  },
+  {
+   "line": 38,
+   "kind": "line",
+   "de": "Ich kenn das Lied! Glaub ich. Nein. Doch!",
+   "en": "I know that tune! I think. No. Yes!"
+  },
+  {
+   "line": 39,
+   "kind": "choice",
+   "de": "Pfeifen",
+   "en": "Whistle"
+  },
+  {
+   "line": 40,
+   "kind": "line",
+   "de": "Klausi wird neidisch.",
+   "en": "Klausi is going to be jealous."
+  },
+  {
+   "line": 42,
+   "kind": "line",
+   "de": "Es klappt! Deine Kerze tanzt! Meine raucht nur.",
+   "en": "It works! Your candle is dancing! Mine just smokes."
+  },
+  {
+   "line": 44,
+   "kind": "line",
+   "de": "... Moment. War die Flamme eben grau?",
+   "en": "... One moment. Was that flame just grey?"
+  },
+  {
+   "line": 45,
+   "kind": "line",
+   "de": "Grau? Ich hab nichts gesehen.",
+   "en": "Grey? I didn't see anything."
+  },
+  {
+   "line": 46,
+   "kind": "line",
+   "de": "... Nein. Das Licht. Es war das Licht.",
+   "en": "... No. The light. It was the light."
+  },
+  {
+   "line": 48,
+   "kind": "line",
+   "de": "Das stand nicht im Lehrplan. Gut.",
+   "en": "That was not in the curriculum. Good."
+  },
+  {
+   "line": 49,
+   "kind": "line",
+   "de": "Sie hat „gut“ gesagt! Zu dir! Schreib dir das Datum auf!",
+   "en": "She said “good”! To you! Write down the date!"
+  }
+ ]
+}
