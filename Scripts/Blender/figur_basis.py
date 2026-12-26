@@ -340,9 +340,13 @@ class Figur:
             # Unreal: die Wurzel des Skeletts ist das Armature-Objekt selbst (Maßstab 0,01), also Netz in dessen Raum
             inv = self.arm.matrix_world.inverted()
             if formen:   # Name -> verschobene Punkte (Morph-Targets)
+                co = np.empty(len(me.vertices) * 3)
+                me.vertices.foreach_get("co", co)
+                co = co.reshape(-1, 3)
+                innen = np.arange(len(co)) % len(teil.v)   # die Dicke hängt die Innenseite in gleicher Reihenfolge an
                 ob.shape_key_add(name="Basis")
                 for f, punkte in formen.items():
-                    ob.shape_key_add(name=f).data.foreach_set("co", np.asarray(punkte, float).reshape(-1))
+                    ob.shape_key_add(name=f).data.foreach_set("co", (co + (punkte - teil.v)[innen]).reshape(-1))
             me.transform(inv, shape_keys=True)
             self.arm.name = "root"
             bpy.ops.export_scene.fbx(filepath=str(Path(ziel) / f"{name}.fbx"), use_selection=True,

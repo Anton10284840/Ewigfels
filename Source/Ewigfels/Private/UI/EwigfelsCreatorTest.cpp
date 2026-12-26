@@ -143,6 +143,8 @@ namespace EwigfelsCreatorTest
 		AddAll(TEXT("beard"), 0.f);
 		AddAll(TEXT("brows"), 0.f);
 		AddAll(TEXT("outfit"), 160.f);
+		const FEwigfelsAppearance Start = Sub->GetCatalog().Defaults;
+		Creator->Edit([&Start](FEwigfelsAppearance& Look) { Look = Start; }); // immer vom selben Aussehen aus
 		TWeakObjectPtr<UEwigfelsCreatorSubsystem> Weak(Creator);
 		float T = 0.5f;
 		for (const FCatalogShot& Shot : Shots)

@@ -14,6 +14,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Components/CapsuleComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -146,7 +147,15 @@ void AEwigfelsEnemy::ApplyCreatureDef()
 	}
 	PlaceholderBody->SetLook(Def->Look.Body, Def->Look.Accent, Def->Look.Eyes, Def->Look.Height, Def->Look.bHood);
 	const float Scale = Def->Look.Height;
-	GetCapsuleComponent()->SetCapsuleSize(38.f * FMath::Sqrt(Scale), 90.f * Scale);
+	float Radius = 38.f * FMath::Sqrt(Scale);
+	if (UStaticMesh* Shape = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(Def->Look.BodyMesh)))
+	{
+		PlaceholderBody->SetBodyMesh(Shape, Def->Look.Motion);
+		// Massige Körper: man läuft nicht hinein. shortcut: höchstens 150 cm, sonst passt die Wegfindung nicht mehr
+		const FVector Extent = Shape->GetBounds().BoxExtent * Scale;
+		Radius = FMath::Clamp(0.65f * FMath::Min(Extent.X, Extent.Y), Radius, FMath::Min(150.f, 90.f * Scale));
+	}
+	GetCapsuleComponent()->SetCapsuleSize(Radius, 90.f * Scale);
 
 	GetCharacterMovement()->MaxWalkSpeed = Def->WalkSpeed;
 	if (Def->Behavior == EEwigfelsCreatureBehavior::Dummy)

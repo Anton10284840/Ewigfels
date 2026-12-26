@@ -352,7 +352,10 @@ void AEwigfelsHUD::Text(const FString& Str, float X, float Y, const FLinearColor
 	}
 	FCanvasTextItem Item(FVector2D(X, Y), FText::FromString(Str), Font, Color);
 	Item.Scale = FVector2D(Sc, Sc);
-	Item.EnableShadow(FLinearColor(0.f, 0.f, 0.05f, 0.85f * Color.A), FVector2D(1.f, 1.5f));
+	if (Color.GetLuminance() > 0.2f) // dunkle Schrift steht auf hellen Tasten: Schatten sähe doppelt gedruckt aus
+	{
+		Item.EnableShadow(FLinearColor(0.f, 0.f, 0.05f, 0.85f * Color.A), FVector2D(1.f, 1.5f));
+	}
 	Item.BlendMode = SE_BLEND_Translucent;
 	Canvas->DrawItem(Item);
 }

@@ -22,6 +22,8 @@ struct EWIGFELS_API FEwigfelsMissionPart
 	float Glow = 0.f;
 	FTransform Transform;
 	bool bCollision = true;
+	/** Fensterscheiben lassen das Licht durch. */
+	bool bShadow = true;
 	TArray<FName> Stages;
 };
 
@@ -31,6 +33,13 @@ struct EWIGFELS_API FEwigfelsMissionLight
 	FLinearColor Color = FLinearColor::White;
 	float Lumens = 800.f;
 	float Radius = 900.f;
+	/** Pitch, Yaw, Roll. Zählt nur mit Cone. */
+	FRotator Rotation = FRotator::ZeroRotator;
+	/** > 0 = Scheinwerfer mit diesem halben Öffnungswinkel in Grad (Sonne durchs Fenster). */
+	float Cone = 0.f;
+	bool bShadow = false;
+	/** Wie stark das Licht im Dunst sichtbar wird. */
+	float Haze = 1.f;
 	TArray<FName> Stages;
 };
 

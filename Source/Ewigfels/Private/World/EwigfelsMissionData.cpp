@@ -189,6 +189,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		const FVector Rot = Vec(O, TEXT("rot")); // Pitch, Yaw, Roll
 		P.Transform = FTransform(FRotator(Rot.X, Rot.Y, Rot.Z), Vec(O, TEXT("loc")), Vec(O, TEXT("scale"), FVector::OneVector));
 		P.bCollision = Flag(O, TEXT("collision"), true);
+		P.bShadow = Flag(O, TEXT("shadow"), true);
 		P.Stages = EwigfelsMissionJson::Stages(O);
 	});
 	bOk = bOk && Each(Root, TEXT("lights"), OutError, [&Out](const FObj& O)
@@ -198,6 +199,11 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		L.Color = Color(O, L.Color);
 		L.Lumens = Num(O, TEXT("lumens"), L.Lumens);
 		L.Radius = Num(O, TEXT("radius"), L.Radius);
+		const FVector Rot = Vec(O, TEXT("rot")); // Pitch, Yaw, Roll
+		L.Rotation = FRotator(Rot.X, Rot.Y, Rot.Z);
+		L.Cone = Num(O, TEXT("cone"), 0.f);
+		L.bShadow = Flag(O, TEXT("shadow"), false);
+		L.Haze = Num(O, TEXT("haze"), L.Haze);
 		L.Stages = EwigfelsMissionJson::Stages(O);
 	});
 	bOk = bOk && Each(Root, TEXT("npcs"), OutError, [&Out, &OutError](const FObj& O)

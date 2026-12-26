@@ -141,6 +141,7 @@ Jeder Effekt kann `"chain_end_only": true` haben: wirkt nur beim letzten Schlag 
 - **Die ersten zwei `spells` wählt die KI nach Entfernung.** Nahkampf: der erste bis `attack_range` + 20 cm, der zweite von `attack_range` + 40 bis 430 cm. Fernkampf: der erste bis `attack_range`, der zweite nur, wenn man näher als `flee_range` kommt. Das Prüfskript warnt, wenn ein Angriff nicht so weit trifft (bei sehr großen und sehr kleinen Gegnern zählt der Höhenunterschied mit).
 - Große, langsame oder feststehende Bosse sind `ranged`: von weitem Geschoss oder Bodenfläche, aus der Nähe der Rundumschlag.
 - `anim_sets` gelten nur für die eigene Datei. `look.height` 0,4–3.
+- `look.body_mesh`: Körper ohne Knochen aus `Scripts/Blender/kreaturen.py` (Import: `Scripts/Python/build_kreaturen.py`), eingefärbt mit `body`/`accent`/`eyes`. `look.motion`: `hop` (hüpft), `float` (schwebt, läutet), `stomp` (stapft), `sway` (wiegt sich), `trot` (trabt), `slither` (schlängelt). Fehlt das Modell, steht der Platzhalter aus Grundformen da.
 - Dateien: `Phase3_Gegner.json` (Testarena), `Akt1_Gegner.json` (alle Gegner und Bosse aus Akt 1, Angriffe in `Spells/Akt1_Gegnerweisen.json`), `Akt2_Gegner.json` (ebenso für Akt 2). Das Prüfskript listet Quest-Gegner auf, die noch keine Werte haben.
 - Ab dem dritten Eintrag sind es **Spezialangriffe**: sobald nachgeladen, in Reichweite und in Sicht (`cooldown` mindestens 4).
 - **Boss-Phasen, Aufgeben, Brut** (`UEwigfelsBossComponent`), alles optional:

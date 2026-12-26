@@ -20,6 +20,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
 #include "Engine/ExponentialHeightFog.h"
@@ -741,6 +742,7 @@ void AEwigfelsMissionDirector::OnRep_Stage()
 			Part->SetRelativeTransform(P.Transform);
 			Part->SetCollisionProfileName(P.bCollision ? UCollisionProfile::BlockAll_ProfileName : UCollisionProfile::NoCollision_ProfileName);
 			Part->SetCanEverAffectNavigation(false);
+			Part->SetCastShadow(P.bShadow);
 			Part->RegisterComponent();
 			if (UMaterialInterface* Material = Cast<UMaterialInterface>(EwigfelsSpellVisuals::LoadIfExists(P.Material)))
 			{
@@ -770,15 +772,28 @@ void AEwigfelsMissionDirector::OnRep_Stage()
 			{
 				continue;
 			}
-			UPointLightComponent* Light = NewObject<UPointLightComponent>(this);
+			UPointLightComponent* Light;
+			if (L.Cone > 0.f)
+			{
+				USpotLightComponent* Spot = NewObject<USpotLightComponent>(this);
+				Spot->SetOuterConeAngle(L.Cone);
+				Spot->SetInnerConeAngle(L.Cone * 0.7f);
+				Light = Spot;
+			}
+			else
+			{
+				Light = NewObject<UPointLightComponent>(this);
+			}
 			Light->SetMobility(EComponentMobility::Movable);
 			Light->SetupAttachment(Root);
-			Light->SetRelativeLocation(L.Location);
+			Light->SetRelativeLocationAndRotation(L.Location, L.Rotation);
 			Light->SetIntensityUnits(ELightUnits::Lumens);
 			Light->SetIntensity(L.Lumens);
 			Light->SetLightColor(L.Color);
 			Light->SetAttenuationRadius(L.Radius);
-			Light->SetCastShadows(false);
+			Light->SetCastShadows(L.bShadow);
+			Light->SetVolumetricScatteringIntensity(L.Haze);
+			Light->SetSourceRadius(L.bShadow ? 6.f : 0.f); // weiche Schattenkanten
 			Light->RegisterComponent();
 			LightParts[i] = Light;
 		}

@@ -13,6 +13,7 @@
 #include "World/EwigfelsMissionDirector.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Components/TextRenderComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/GameInstance.h"
@@ -254,6 +255,14 @@ void AEwigfelsSignpost::BeginPlay()
 {
 	Super::BeginPlay();
 	if (const FEwigfelsPlaceDef::FSign* Sign = GetSign()) { Label->SetText(Sign->Label); }
+	if (UStaticMesh* Model = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(TEXT("/Game/Environment/Prolog/SM_Wegweiser.SM_Wegweiser")))))
+	{
+		Post->SetStaticMesh(Model);
+		Post->SetRelativeLocation(FVector::ZeroVector);
+		Post->SetRelativeScale3D(FVector::OneVector);
+		return;
+	}
+	// Ohne Baukasten: Grundformen
 	Post->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("Cylinder")));
 	Board->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("Cube")));
 	if (UMaterialInterface* Wood = Cast<UMaterialInterface>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(TEXT("/Game/Environment/Materials/MI_Akad_Balken.MI_Akad_Balken")))))

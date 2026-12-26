@@ -104,12 +104,13 @@ void AEwigfelsMissionProp::BeginPlay()
 		// Leuchtender Leib, zwei Papierflügel
 		Flame->SetRelativeScale3D(FVector(0.09f, 0.045f, 0.045f));
 		Flame->SetVisibility(true);
-		EwigfelsSpellVisuals::ApplyGlow(Flame, MothColor, 12.f);
-		EwigfelsSpellVisuals::AddHalo(Flame, MothColor, 60.f, 2.f);
+		EwigfelsSpellVisuals::ApplyGlow(Flame, MothColor, 5.f);
+		EwigfelsSpellVisuals::AddHalo(Flame, MothColor, 26.f, 0.8f);
+		UStaticMesh* WingMesh = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(TEXT("/Game/Environment/Prolog/SM_Falterfluegel.SM_Falterfluegel"))));
 		for (UStaticMeshComponent* Wing : { WingL.Get(), WingR.Get() })
 		{
-			Wing->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("cube")));
-			Wing->SetRelativeScale3D(FVector(0.11f, 0.13f, 0.004f));
+			Wing->SetStaticMesh(WingMesh ? WingMesh : EwigfelsSpellVisuals::GetShape(TEXT("cube")));
+			Wing->SetRelativeScale3D(WingMesh ? FVector(1.f, Wing == WingL ? -1.f : 1.f, 1.f) : FVector(0.11f, 0.13f, 0.004f));
 			Wing->SetVisibility(true);
 			EwigfelsSpellVisuals::ApplyGlow(Wing, FLinearColor(0.95f, 0.88f, 0.7f), 1.2f);
 		}
@@ -157,8 +158,8 @@ void AEwigfelsMissionProp::Tick(float DeltaSeconds)
 	SetActorLocationAndRotation(Next, FMath::RInterpTo(GetActorRotation(), Heading, DeltaSeconds, 6.f));
 
 	const float Flap = 20.f + 45.f * FMath::Sin(T * 26.f);
-	WingL->SetRelativeLocationAndRotation(FVector(0.f, -7.f, 2.f), FRotator(0.f, 0.f, Flap));
-	WingR->SetRelativeLocationAndRotation(FVector(0.f, 7.f, 2.f), FRotator(0.f, 0.f, -Flap));
+	WingL->SetRelativeLocationAndRotation(FVector(0.f, -0.8f, 1.f), FRotator(0.f, 0.f, Flap));
+	WingR->SetRelativeLocationAndRotation(FVector(0.f, 0.8f, 1.f), FRotator(0.f, 0.f, -Flap));
 }
 
 FText AEwigfelsMissionProp::GetInteractPrompt_Implementation() const

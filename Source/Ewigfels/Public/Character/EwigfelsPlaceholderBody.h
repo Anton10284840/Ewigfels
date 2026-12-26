@@ -31,6 +31,9 @@ public:
 	/** Farben: Robe, Akzent (Hände, Saum), Augen. Größe 1 = 180 cm. */
 	void SetLook(const FLinearColor& InBody, const FLinearColor& InAccent, const FLinearColor& InEyes, float InHeight, bool bInHood);
 
+	/** Eigener Körper statt Kegel und Kugeln, vor BeginPlay. Motion: hop, float, stomp, sway, trot, slither. */
+	void SetBodyMesh(UStaticMesh* InMesh, FName InMotion);
+
 	/** Hände nach vorne (0–1) und Handfarbe der aktuellen Weise. */
 	void SetCastPose(float Alpha, const FLinearColor& Color, bool bTwoHanded);
 
@@ -56,6 +59,7 @@ public:
 private:
 	UStaticMeshComponent* MakePart(FName Name, FName Shape, const FVector& Location, const FVector& Scale, USceneComponent* Parent);
 	void RefreshMaterials();
+	void TickMesh(float DeltaTime, float Speed);
 
 	UPROPERTY(Transient) TObjectPtr<USceneComponent> Pivot;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Robe;
@@ -68,6 +72,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HandR;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shield;
 	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> HandLight;
+	UPROPERTY(Transient) TObjectPtr<UStaticMesh> BodyMesh;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> BodyPart;
 
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> BodyMat;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> AccentMat;
@@ -89,6 +95,9 @@ private:
 	float HitKick = 0.f;
 	float DeathTime = -1.f;
 	float Clock = 0.f;
+	float StepClock = 0.f;
+	float MoveAlpha = 0.f;
+	FName Motion;
 	bool bActive = false;
 	bool bBuilt = false;
 };

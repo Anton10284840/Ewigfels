@@ -89,7 +89,7 @@ bool FEwigfelsLookCatalogTest::RunTest(const FString& Parameters)
 		AddError(Error);
 	}
 	const FEwigfelsLookCatalog& Cat = Game.Catalog();
-	TestEqual(TEXT("12 fertige Köpfe"), Cat.GetOptions(EwigfelsLook::Cat::Face).Num(), 12);
+	TestEqual(TEXT("16 fertige Köpfe"), Cat.GetOptions(EwigfelsLook::Cat::Face).Num(), 16);
 	TestEqual(TEXT("10 Kleidungs-Slots"), Cat.OutfitSlots.Num(), 10);
 	TestEqual(TEXT("keine Feinregler"), Cat.Sliders.Num(), 0);
 	TestTrue(TEXT("Würfel-Namen"), Cat.RandomNames.Num() >= 10);

@@ -202,6 +202,14 @@ class Plan:
             h = next(q for q in self.cfg["haeuser"] if q["name"] == haus)
             o, n = self.ort(h, x, y)
             out.append(("Akad_Efeu_" + teil, o, n, 0, h["dreh"] + wand, s, "Rasen"))
+        r2 = random.Random(self.cfg["seed"] + 5)   # eigener Zufall: alles andere bleibt, wo es war
+        for h in self.cfg["haeuser"]:   # Kletterpflanze an einer Ecke, Strauch und Blumen an der anderen
+            halb, s = self.cfg["haustypen"][h["typ"]]["w"] / 2, r2.choice((-1, 1))
+            o, n = self.ort(h, -s * (halb - 0.3), -0.03)
+            out.append(("Akad_Efeu_%s_%s" % (r2.choice(("Rosen", "Rosen", "Wein")), "L" if s > 0 else "R"), o, n, 0, h["dreh"], r2.uniform(0.85, 1.05), "Rasen"))
+            for teil, x, y, gr in ((r2.choice(("Hortensie", "Hortensie", "Busch")), halb - 0.45, -0.5, 0.75), ("Margerite", halb - 1.2, -0.35, 0.8), ("Glocken", halb - 0.1, -0.95, 0.7), ("Farn", -halb + 0.1, -0.4, 0.6)):
+                o, n = self.ort(h, s * x, y)
+                out.append(("Akad_Gras_" + teil, o, n, 0, r2.uniform(0, 360), gr * r2.uniform(0.85, 1.2), "Rasen"))
         zahl = 0
         while zahl < 70:
             p = r.choice(self.cfg["pflaster"])

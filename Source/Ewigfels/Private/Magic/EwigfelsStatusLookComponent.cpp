@@ -12,6 +12,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "NiagaraComponent.h"
 
 UEwigfelsStatusLookComponent::UEwigfelsStatusLookComponent()
 {
@@ -111,11 +112,13 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	float Half = 90.f;
 	GetBodySize(Radius, Half);
 
+	UStaticMesh* Model = nullptr; // gesetzt: Modell statt Grundform
+	auto LoadModel = [&Model](const TCHAR* Path) { return (Model = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(Path)))) != nullptr; };
 	auto Add = [&](FName Shape, const FVector& Offset, const FVector& Scale, const FRotator& Rot, float Glow, float Opacity, float Phase,
-		int32 Kind = 0) // 0 = Leuchten, 1 = Eis (Lichtbrechung), 2 = Hitzeflimmern
+		int32 Kind = 0) // 0 = Leuchten, 1 = Eis (Lichtbrechung), 2 = Hitzeflimmern, 3 = eigenes Material des Modells
 	{
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(Owner);
-		C->SetStaticMesh(EwigfelsSpellVisuals::GetShape(Shape));
+		C->SetStaticMesh(Model ? Model : EwigfelsSpellVisuals::GetShape(Shape));
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetCastShadow(false);
 		C->SetupAttachment(Root);
@@ -124,6 +127,7 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 		C->SetRelativeScale3D(Scale);
 		UMaterialInstanceDynamic* M = Kind == 1 ? EwigfelsSpellVisuals::ApplyIce(C, Color)
 			: Kind == 2 ? EwigfelsSpellVisuals::ApplyHeat(C, 0.08f)
+			: Kind == 3 ? C->CreateDynamicMaterialInstance(0)
 			: EwigfelsSpellVisuals::ApplyGlow(C, Color, Glow);
 		if (Kind == 2 && !M)
 		{
@@ -139,6 +143,13 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 		{
 			Keep.Add(M);
 		}
+		if (M && Kind == 3)
+		{
+			C->SetCastShadow(true);
+			M->SetVectorParameterValue(TEXT("Haut"), FLinearColor(0.17f, 0.09f, 0.045f));
+			M->SetVectorParameterValue(TEXT("Akzent"), FLinearColor(0.62f, 0.5f, 0.38f));
+			M->SetVectorParameterValue(TEXT("Augen"), FLinearColor(0.02f, 0.01f, 0.005f));
+		}
 		FLookPiece& P = Look.Pieces.AddDefaulted_GetRef();
 		P.Comp = C;
 		P.Mat = M;
@@ -150,10 +161,15 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	const float D = Radius * 2.6f / 100.f; // BasicShapes = 100 cm
 	if (Look.Look == TEXT("ice"))
 	{
-		// Eisblock um den Körper + zwei schräge Zacken
-		Add(TEXT("cube"), FVector(0.f, 0.f, 0.f), FVector(D, D, Half * 2.2f / 100.f), FRotator(0.f, 20.f, 0.f), 1.6f, 0.38f, 0.f, 1);
-		Add(TEXT("cone"), FVector(Radius * 0.9f, 0.f, Half * 0.7f), FVector(0.25f, 0.25f, 0.7f), FRotator(-35.f, 0.f, 0.f), 3.f, 0.5f, 0.f, 1);
-		Add(TEXT("cone"), FVector(-Radius * 0.7f, Radius * 0.6f, Half * 0.4f), FVector(0.2f, 0.2f, 0.55f), FRotator(30.f, 60.f, 0.f), 3.f, 0.5f, 0.f, 1);
+		// Kristalle wachsen vom Boden um den Körper (Modell: Radius 50, Höhe 200)
+		if (LoadModel(TEXT("/Game/Environment/Kreaturen/SM_Kreatur_Eis.SM_Kreatur_Eis")))
+		{
+			Add(NAME_None, FVector(0.f, 0.f, -Half), FVector(D, D, Half / 100.f), FRotator::ZeroRotator, 1.6f, 0.38f, 0.f, 1);
+		}
+		else
+		{
+			Add(TEXT("cube"), FVector::ZeroVector, FVector(D, D, Half * 2.2f / 100.f), FRotator(0.f, 20.f, 0.f), 1.6f, 0.38f, 0.f, 1);
+		}
 	}
 	else if (Look.Look == TEXT("notes"))
 	{
@@ -165,11 +181,11 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	}
 	else if (Look.Look == TEXT("flames"))
 	{
-		for (int32 i = 0; i < 5; ++i)
+		Look.Fire = EwigfelsSpellVisuals::SpawnNiagaraAttached(Root, FSoftObjectPath(TEXT("/Game/NiagaraExamples/FX_Misc/NS_Fire.NS_Fire")), Color, Half / 110.f);
+		if (Look.Fire)
 		{
-			const float A = i * 2.f * PI / 5.f;
-			Add(TEXT("cone"), FVector(FMath::Cos(A) * Radius * 0.6f, FMath::Sin(A) * Radius * 0.6f, -Half * 0.3f + (i % 3) * Half * 0.35f),
-				FVector(0.22f, 0.22f, 0.5f), FRotator::ZeroRotator, 14.f, 0.8f, i * 1.3f);
+			Look.Fire->SetRelativeLocation(FVector(0.f, 0.f, -Half));
+			Keep.Add(Look.Fire);
 		}
 		// Hitzeflimmern um den ganzen Körper
 		Add(TEXT("cylinder"), FVector(0.f, 0.f, Half * 0.2f), FVector(D * 1.1f, D * 1.1f, Half * 2.6f / 100.f), FRotator::ZeroRotator, 0.f, 0.f, 0.f, 2);
@@ -196,14 +212,9 @@ void UEwigfelsStatusLookComponent::BuildLook(FLook& Look, const FLinearColor& Co
 	}
 	else if (Look.Look == TEXT("critter"))
 	{
-		// Rundes Hoppeltier: Bauch, Kopf, zwei lange Ohren, Schwänzchen
-		const float Floor = -Half;
-		Add(TEXT("sphere"), FVector(0.f, 0.f, Floor + 20.f), FVector(0.48f, 0.34f, 0.36f), FRotator::ZeroRotator, 0.8f, 0.95f, 0.f);
-		Add(TEXT("sphere"), FVector(24.f, 0.f, Floor + 40.f), FVector(0.25f), FRotator::ZeroRotator, 0.9f, 0.95f, 0.f);
-		Add(TEXT("sphere"), FVector(-25.f, 0.f, Floor + 24.f), FVector(0.12f), FRotator::ZeroRotator, 1.6f, 1.f, 0.f);
-		for (const float Side : { -1.f, 1.f })
+		if (LoadModel(TEXT("/Game/Environment/Kreaturen/SM_Kreatur_Hase.SM_Kreatur_Hase")))
 		{
-			Add(TEXT("cone"), FVector(20.f, Side * 6.f, Floor + 62.f), FVector(0.07f, 0.07f, 0.3f), FRotator(0.f, 0.f, Side * 12.f), 1.1f, 0.95f, 0.f);
+			Add(NAME_None, FVector(0.f, 0.f, -Half), FVector(1.1f), FRotator(0.f, -90.f, 0.f), 0.f, 1.f, 0.f, 3);
 		}
 	}
 	else if (Look.Look == TEXT("veil"))
@@ -232,6 +243,12 @@ void UEwigfelsStatusLookComponent::DestroyLook(FLook& Look)
 			Keep.Remove(P.Mat);
 			P.Comp->DestroyComponent();
 		}
+	}
+	if (Look.Fire)
+	{
+		Keep.Remove(Look.Fire);
+		Look.Fire->Deactivate(); // Flammen laufen aus, danach räumt sich das System selbst auf
+		Look.Fire = nullptr;
 	}
 	if (Look.Lamp)
 	{
@@ -311,12 +328,6 @@ void UEwigfelsStatusLookComponent::TickComponent(float DeltaTime, ELevelTick Tic
 			{
 				const float A = Age * 3.4f + P.Phase;
 				P.Comp->SetRelativeLocation(P.Offset + FVector(FMath::Cos(A) * 38.f, FMath::Sin(A) * 38.f, FMath::Sin(A * 2.f) * 8.f));
-			}
-			else if (L.Look == TEXT("flames"))
-			{
-				const float F = 0.75f + 0.35f * FMath::Abs(FMath::Sin(Age * 11.f + P.Phase * 3.f));
-				P.Comp->SetRelativeScale3D(FVector(P.BaseScale.X, P.BaseScale.Y, P.BaseScale.Z * F));
-				P.Comp->SetRelativeLocation(P.Offset + FVector(0.f, 0.f, FMath::Fmod(Age * 60.f + P.Phase * 20.f, 30.f)));
 			}
 			else if (L.Look == TEXT("rings"))
 			{

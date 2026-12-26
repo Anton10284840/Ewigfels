@@ -18,6 +18,7 @@
 AEwigfelsMirror::AEwigfelsMirror()
 {
 	PrimaryActorTick.bCanEverTick = false;
+	MirrorMesh = FSoftObjectPath(TEXT("/Game/Environment/Prolog/SM_Standspiegel.SM_Standspiegel"));
 	bReplicates = true; // im Koop sehen alle den Spiegel (der Server prüft die Nähe)
 
 	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));

@@ -273,6 +273,8 @@ bool EwigfelsCreatures::ParseCreatureFile(const FString& JsonText, const FString
 			if ((*Look)->TryGetBoolField(TEXT("hood"), bHood)) { Def.Look.bHood = bHood; }
 			if ((*Look)->TryGetStringField(TEXT("mesh"), S)) { Def.Look.Mesh = FSoftObjectPath(S); }
 			if ((*Look)->TryGetStringField(TEXT("static_mesh"), S)) { Def.Look.StaticMesh = FSoftObjectPath(S); }
+			if ((*Look)->TryGetStringField(TEXT("body_mesh"), S)) { Def.Look.BodyMesh = FSoftObjectPath(S); }
+			if ((*Look)->TryGetStringField(TEXT("motion"), S)) { Def.Look.Motion = FName(*S); }
 			if ((*Look)->TryGetStringField(TEXT("shield_mesh"), S)) { Def.Look.ShieldMesh = FSoftObjectPath(S); }
 			if ((*Look)->TryGetStringField(TEXT("anim_set"), S))
 			{

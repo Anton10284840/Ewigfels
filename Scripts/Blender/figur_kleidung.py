@@ -230,7 +230,47 @@ class Schrank:
         del größt
         return self.haengend(x, z0 - 0.04, z1, stark)
 
-    def umhang(self, saum, halb=2.35, weit=0.10, tiefe=0.022, falten=11, mat=S1, reihen=40, n=121, saat=0, off=0.028,
+    def fallen(self, x, halt, bilder=70):
+        """Stoff in Blender über Körper und Hemd fallen lassen; halt = 1 bleibt fest."""
+        sc = bpy.context.scene
+        weg = []
+
+        def netz(name, t):
+            me = bpy.data.meshes.new(name)
+            me.from_pydata(t.v.tolist(), [], t.t.tolist())
+            o = bpy.data.objects.new(name, me)
+            sc.collection.objects.link(o)
+            weg.append(o)
+            return o
+        arm = lambda t: self.F.anteil(t, "lowerarm", "hand", *FINGER)
+        for i, t in enumerate((self.K.nur(arm(self.K) < 0.05), self.hemd.nur(arm(self.hemd) < 0.05), self.hose_roh.verschweisst(1e-4).glaetten(25, 0.5))):   # Unterarme und Taschen würden den Stoff festhalten
+            o = netz("Stoss%d" % i, t)
+            o.modifiers.new("C", "COLLISION")
+            o.collision.thickness_outer, o.collision.cloth_friction = 0.010, 5
+        o = netz("Stoff", x)
+        g = o.vertex_groups.new(name="halt")
+        for i in np.nonzero(halt > 0)[0]:
+            g.add([int(i)], float(halt[i]), "REPLACE")
+        c = o.modifiers.new("Stoff", "CLOTH")
+        e = c.settings
+        e.quality, e.mass, e.air_damping = 8, 0.35, 1.5
+        e.tension_stiffness = e.compression_stiffness = 25
+        e.shear_stiffness, e.bending_stiffness, e.vertex_group_mass, e.shrink_min = 8, 1.2, "halt", -0.05
+        c.collision_settings.distance_min, c.collision_settings.use_self_collision = 0.008, True
+        c.collision_settings.self_distance_min = 0.003   # kleiner als die Maschen, sonst bläht sich der Stoff auf
+        c.point_cache.frame_end = bilder
+        for f in range(1, bilder + 1):
+            sc.frame_set(f)
+        me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        aus = np.array([p.co[:] for p in me.vertices])
+        sc.frame_set(0)
+        for q in weg:
+            bpy.data.objects.remove(q)
+        d = np.linalg.norm(aus - x.v, axis=1)
+        assert np.isfinite(aus).all() and d.max() < 0.8, "Stoff ist weggeflogen: %.2f m bei %s" % (d.max(), x.v[d.argmax()].round(2))
+        return aus
+
+    def umhang(self, saum, halb=2.35, weit=0.10, tiefe=0.022, falten=11, mat=S1, reihen=56, n=181, saat=0, off=0.028,
                vorn_offen=True):
         """Umhang über den Schultern, hinten lang. halb = Winkel ab Rückenmitte, den er unten bedeckt."""
         s = np.linspace(-1, 1, n)
@@ -254,11 +294,12 @@ class Schrank:
                 ko.append(np.array((r, min(h, ko[-1][1] - 0.004))))
             top = ko[-1]
             f = 0.55 * math.sin(falten * s[j] * math.pi + saat) + 0.45 * math.sin(falten * 0.57 * s[j] * math.pi + 1.3 + saat)
+            f = math.copysign(abs(f) ** 0.75, f) + 0.3 * math.sin(falten * 1.9 * s[j] * math.pi + 2.1 * saat)   # schmale Täler, breite Rücken
             for q in np.linspace(0, 1, 26)[1:]:
                 z = top[1] + (zend - top[1]) * q
                 koerper = self.strahl(self.b_lage, t, max(z, 0.62)) + 0.03
                 frei = top[0] + 0.018 * math.sin(min(q * 5, 1) * math.pi / 2) + weit * q ** 1.3
-                ko.append(np.array((max(koerper if z > 0.6 else 0, frei) + tiefe * f * stufe(np.array(q), 0.02, 0.6), z)))
+                ko.append(np.array((max(koerper if z > 0.6 else 0, frei) + tiefe * f * (0.35 * stufe(np.array(q), 0.0, 0.2) + 0.65 * stufe(np.array(q), 0.1, 0.9)), z)))
             ko = np.array(ko)
             l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ko, axis=0), axis=1))]
             u = np.linspace(0, l[-1], reihen)
@@ -270,6 +311,12 @@ class Schrank:
         if x.normalen()[(reihen // 2) * n + n // 2][1] < 0:
             x.t = x.t[:, ::-1]
         x.abstand(self.unter_umhang, off * 0.85, 1)
+        if saum < 1:
+            f = self.fallen(x, np.clip(1.5 - np.repeat(np.arange(reihen), n) / reihen * 9, 0, 1))
+            hinten = 1 - stufe(np.abs(np.tile(s, reihen)), 0.55, 0.85)   # vorn verhakt sich der Stoff am Saum des Hemds
+            x.v += (f - x.v) * hinten[:, None]
+            weit_unten = 0.07 * stufe(-x.v[:, 2], -0.85, -0.35) * hinten   # Platz für die Beine beim Laufen
+            x.v[:, 1] += weit_unten
         F = self.F
         ohne = self.rumpf.kopie()
         for i, name in enumerate(F.knochen):
@@ -278,6 +325,10 @@ class Schrank:
                 ohne.w[:, i] = 0
         x.gewichte_von(ohne, 6)
         z = x.v[:, 2]
+        # über der Schulter geht der Stoff mit dem Arm mit, sonst stößt der Ärmel durch
+        arm = x.kopie().gewichte_von(self.unter_umhang, 6).w
+        a = (stufe(z, 1.16, 1.30) * stufe(np.abs(x.v[:, 0]), 0.13, 0.21))[:, None]
+        x.w = x.w * (1 - a) + arm * a
         tief = stufe(-z, -1.25, -0.95)[:, None]
         p = np.zeros_like(x.w)
         p[:, F.nr["spine_03"]] = 0.45
@@ -517,7 +568,7 @@ class Schrank:
                 s = j / (n - 1) * 2 - 1
                 t = math.pi + s * 2.0
                 hinten = (1 - math.cos(t)) / 2
-                r0 = 0.078 + 0.02 * abs(math.sin(t))
+                r0 = 0.099 + 0.02 * abs(math.sin(t))
                 a = q * math.pi
                 bauch = 0.045 * hinten ** 1.5 + 0.012
                 r = r0 + bauch * math.sin(a) + 0.03 * hinten * (1 - q)
@@ -528,10 +579,10 @@ class Schrank:
         return self.F.fest(x, spine_05=0.8, neck_01=0.2)
 
     def umhang_reise(self):
-        return plus(self.umhang(0.22, 2.2, 0.10, 0.022, 10), self._kapuze_unten(), self._schliesse()), 0.005
+        return plus(self.umhang(0.22, 2.2, 0.17, 0.034, 9, saat=0.6), self._kapuze_unten(), self._schliesse()), 0.005
 
     def umhang_turm(self):
-        u = self.umhang(0.14, 2.45, 0.14, 0.026, 12, saat=1.7)
+        u = self.umhang(0.14, 2.45, 0.19, 0.036, 11, saat=1.7)
         kr = self.kragen(0.075, 0.030, 0.030, S2, offen=0.75, z0=1.425)
         s = self.umhang(1.20, 2.55, 0.012, 0.004, 6, S2, reihen=16, off=0.046)
         s.abstand(u, 0.009, 2)
@@ -580,32 +631,61 @@ class Schrank:
         return plus(b, e), 0.003
 
     def hals_schal(self):
-        pfad, n = [], 90
-        for i in range(n):
-            t = -0.5 + i / (n - 1) * TAU * 1.75
-            q = i / (n - 1)
-            hinten = (1 - math.cos(t)) / 2
-            z = 1.405 + 0.030 * hinten + 0.026 * q + 0.004 * math.sin(3 * t)
-            r = self.strahl(self.b_rumpf, t, max(z, 1.44)) + 0.036 + 0.010 * math.sin(2.3 * t)
-            pfad.append((r * math.sin(t), 0.018 - r * math.cos(t), z))
-        w = schlauch(pfad, 0.030, 12, S1, flach=0.72)
+        """Zwei Windungen mit Falten, die längs um den Hals laufen, vorn zwei Enden mit Fransen."""
+        n, ring = 260, 64
+        s, w = np.linspace(0, 1, n), np.linspace(0, TAU, ring, endpoint=False)
+        t = -math.pi + s * TAU * 2.12          # Anfang und Ende liegen hinten, eins über dem anderen
+        lage = stufe(s, 0.36, 0.60)            # hinten steigt die erste Windung in die zweite
+        vorn = (1 + np.cos(t)) / 2
+        z = 1.412 + 0.034 * lage + 0.028 * (1 - vorn) - 0.016 * vorn * (1 - lage) + 0.003 * np.sin(5 * t + 9 * s)
+        r = np.array([self.strahl(self.b_rumpf, a, max(b, 1.44)) for a, b in zip(t, z)])
+        r = np.convolve(np.pad(r, 8, mode="edge"), np.ones(17) / 17, "valid") + 0.040 - 0.012 * lage + 0.006 * np.sin(1.7 * t + 1)
+        dick = 0.033 * np.sqrt(np.clip(np.minimum(s, 1 - s) / 0.03, 0.02, 1)) * (1 + 0.10 * np.sin(3.1 * t))
+        lauf = 2.6 * np.sin(1.3 * t) + 1.1 * np.sin(2.9 * t + 2)   # Falten wandern langsam um den Querschnitt
+        tal = lambda k, v, ph: np.abs(np.sin((w[None] * k + lauf[:, None] * v + ph) / 2)) ** 0.7
+        f = dick[:, None] * (0.70 + 0.20 * tal(5, 1.0, 0) + 0.13 * tal(8, -0.8, 1.7) + 0.07 * tal(13, 1.5, 4))
+        aus, hoch = f * np.cos(w)[None] * 0.80, f * np.sin(w)[None]
+        R = r[:, None] + aus
+        v = np.stack([R * np.sin(t)[:, None], 0.018 - R * np.cos(t)[:, None], z[:, None] + hoch], -1).reshape(-1, 3)
+        i, j = (x.ravel() for x in np.meshgrid(np.arange(n - 1), np.arange(ring), indexing="ij"))
+        e = lambda a, b: a * ring + b % ring
+        tri = np.concatenate([np.stack([e(i, j), e(i + 1, j), e(i + 1, j + 1)], -1), np.stack([e(i, j), e(i + 1, j + 1), e(i, j + 1)], -1)])
+        kn = len(self.F.knochen)
+        teil = lambda v, tri, m: Teil(v, tri, np.zeros((len(v), kn), np.float32), np.full(len(tri), m), np.zeros((len(tri), 3, 2)))
+        wickel = teil(v, tri, S3)
+        c = v[tri]   # Außenseite nach außen
+        mitte = np.stack([r * np.sin(t), 0.018 - r * np.cos(t), z], -1)[np.concatenate([i, i])]
+        if (np.cross(c[:, 1] - c[:, 0], c[:, 2] - c[:, 0]) * (c.mean(1) - mitte)).sum() < 0:
+            wickel.t = wickel.t[:, ::-1]
         enden = []
-        for t0, l, d in ((0.33, 0.36, 0.020), (-0.10, 0.27, 0.026)):
-            p, o = [], []
-            for q in np.linspace(0, 1, 26):
-                z = 1.425 - l * q
-                t = t0 * (0.55 + 0.45 * q)
-                r = self.strahl(self.b_lage, t, min(z, 1.38)) + d
-                p.append((r * math.sin(t), 0.02 - r * math.cos(t), z)); o.append((math.sin(t), -math.cos(t), 0))
-            y = schlauch(p, np.interp(np.linspace(0, 1, 26), [0, .15, 1], [.026, .034, .041]), 10, S1, flach=0.17, oben=o)
-            ende = 1.425 - l
-            for lo, hi in ((0.03, 0.055), (0.075, 0.10)):
-                y = y.band(lambda b: b.v[:, 2] - ende, lo, hi, S2)
-            enden.append(y)
-        falten = 0.0022 * np.sin(np.arange(len(w.v)) % 12 * TAU / 12 * 4)
-        w.v += w.normalen() * falten[:, None]
-        w.gewichte_von(self.K, 6)
-        return plus(w, plus(*enden).gewichte_von(self.rumpf, 6)), 0
+        for t0, lang, d, ph in ((0.36, 0.36, 0.022, 0.0), (-0.10, 0.27, 0.030, 2.2)):
+            nq, nb = 60, 41
+            q, b = np.linspace(0, 1, nq), np.linspace(-1, 1, nb)
+            Q, Bq = np.meshgrid(q, b, indexing="ij")
+            zz = 1.43 - lang * Q
+            breit = np.interp(Q, [0, .2, 1], [.020, .040, .052])
+            w0 = t0 * (0.5 + 0.5 * Q)
+            grund = np.array([self.strahl(self.b_lage, t0 * (0.5 + 0.5 * a), min(1.43 - lang * a, 1.38)) for a in q])
+            grund = np.convolve(np.pad(grund, 4, mode="edge"), np.ones(9) / 9, "valid")
+            falte = 0.0085 * np.sin(Bq * 8.5 + ph + 0.9 * np.sin(Q * 3 + ph)) * (1.15 - 0.5 * Q) + 0.003 * np.sin(Bq * 17 + ph * 2 - Q * 2)
+            rr = grund[:, None] + d + falte + 0.010 * (1 - Q) ** 4
+            quer = Bq * breit
+            p = np.stack([rr * np.sin(w0) + quer * np.cos(w0), 0.02 - rr * np.cos(w0) + quer * np.sin(w0), zz], -1).reshape(-1, 3)
+            i, j = (x.ravel() for x in np.meshgrid(np.arange(nq - 1), np.arange(nb - 1), indexing="ij"))
+            k = lambda a, c: a * nb + c
+            tri = np.concatenate([np.stack([k(i, j), k(i + 1, j), k(i + 1, j + 1)], -1), np.stack([k(i, j), k(i + 1, j + 1), k(i, j + 1)], -1)])
+            y = teil(p, tri, S3)
+            m = q[i]
+            y.m[np.isin((m * 100).astype(int), [*range(78, 83), *range(87, 91)]).repeat(2).reshape(-1, 2).T.ravel()] = S1
+            if ((y.normalen() * (p - (0, 0.02, 0))).sum() < 0):
+                y.t = y.t[:, ::-1]
+            fransen = []
+            for h in range(1, nb, 2):   # gedrehte Fransen am Saum
+                a = p[k(nq - 1, h)]
+                fransen.append(schlauch([a + (0.0015 * math.sin(h * 7 + u * 3), -0.001 * u, 0.004 - 0.034 * u) for u in np.linspace(0, 1, 5)], 0.0021, 5, S3))
+            enden += [y, plus(*fransen)]
+        wickel.gewichte_von(self.K, 6)
+        return plus(wickel, plus(*enden).gewichte_von(self.rumpf, 6)), 0
 
     def hals_kette_quarz(self):
         p = []
