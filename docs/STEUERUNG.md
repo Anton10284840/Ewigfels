@@ -30,7 +30,9 @@ Holt ein Gegner gegen dich aus, erscheint über deinem Kopf ein Symbol mit Ring,
 - Mehrere Angriffe gleichzeitig: „x2“ daneben und kurze Zeitlupe (nur Einzelspiel).
 Schild und Ausweichen gehen immer, auch mitten im Zaubern (das Siegel wird abgebrochen).
 Der Schild ist ein blaues Licht-Sechseck vor dir, gespannt aus der linken Hand; er blitzt bei jedem Block auf, bei der Parade hell.
-Ausweichen: nach vorn = Rolle, zur Seite/zurück (oder ohne Richtung) = schneller Ausweichschritt, der Blick bleibt beim Gegner. Animationen: `/Game/Animations/Combat/AM_Rolle_Vor` (Rolle) und `AM_Rolle_Zurueck|Links|Rechts` (Schritte) – fehlen sie, bewegt sich der Körper selbst.
+Ausweichen: immer eine Rolle in Laufrichtung (ohne Richtung: nach vorn), Figur dreht sich dafür hin. Animation: `/Game/Animations/Combat/AM_Rolle_Vor`; fehlt sie, dreht sich der Körper selbst.
+
+Kamera kreist frei um die Figur, sie dreht sich nur beim Laufen, Zaubern und mit Schild. Soll sie sich beim Umsehen immer mitdrehen: `bTurnWithCamera` an der Figur. Zauber mit Ziel treffen immer: Geschosse biegen ein, Strahl und Kegel reichen bis zum Ziel.
 
 ## Kombo und Finisher
 Rechts zählt die Kombo jeden Treffer. Wirst du ungeblockt getroffen oder triffst 3 Sekunden nichts, endet sie.

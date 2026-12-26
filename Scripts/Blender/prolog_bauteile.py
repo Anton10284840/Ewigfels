@@ -928,7 +928,11 @@ def uferhoehe(x, y):
     z = -0.75 + 0.17 * d if d < 0 else -0.75 + 0.95 * (1 - math.exp(-d / 3.2)) + 0.012 * d ** 1.6
     frei = math.exp(-(x / 3.2) ** 4)
     z += (0.42 * rausch((x, y, 0), 0.16) + 0.13 * rausch((x, y, 3), 0.6) + 0.035 * rausch((x, y, 6), 2.3)) * (1 - 0.75 * frei)
-    return z * (1 - frei) + min(z, -0.09) * frei if y < 0.5 else z
+    if y < 0.5:
+        z = z * (1 - frei) + min(z, -0.09) * frei
+    # Damm am Steg: der Weg läuft bündig unter die ersten Bohlen und fällt erst dahinter ins Wasser
+    damm = math.exp(-(x / 2.3) ** 6) * min(1, max(0, (y + 7) / 3)) * min(1, max(0, (2.4 - y) / 2.0)) ** 0.7
+    return z * (1 - damm) + max(z, -0.045 + 0.012 * rausch((x, y, 11), 1.4)) * damm
 
 
 def ufer():
@@ -954,6 +958,18 @@ def ufer():
                 k = 1 + 0.42 * rausch(d, 1.1, s0) + 0.16 * rausch(d, 2.7, s0) + 0.05 * rausch(d, 7, s0) - 0.13 * abs(rausch(d, 2.0, s0 + 9))
                 reihe.append((x + d.x * k * r, y + d.y * k * r * 0.85, uferhoehe(x, y) + r * 0.12 + d.z * k * r * fl))
             pts.append(reihe[::-1])
+        t.gitter(pts, "Uferfels", zu=True)
+    # Schwelle: flache Trittplatten vor der ersten Bohle, Randsteine am Damm (eigener Zufall, damit die Steine oben gleich bleiben)
+    zr = random.Random(7)
+    for x, y, rx, ry in [(-0.95, -0.42, 0.52, 0.36), (0.12, -0.36, 0.5, 0.33), (1.08, -0.45, 0.46, 0.38), (-0.4, -1.2, 0.5, 0.36), (0.72, -1.3, 0.56, 0.4),
+                         (-0.05, -2.15, 0.48, 0.36), (0.3, -3.2, 0.5, 0.34)] + [(s * zr.uniform(2.0, 2.3), y, zr.uniform(0.2, 0.36), zr.uniform(0.2, 0.32)) for s in (-1, 1) for y in (-1.7, -0.9, -0.1, 0.6, 1.3)]:
+        platte, s0 = abs(x) < 1.9, zr.random() * 99
+        hoch = 0.075 if platte else 0.24
+        pts = []
+        for j in range(17):
+            a = math.pi * j / 16
+            pts.append([(x + rx * k * math.sin(a) ** 0.55 * math.cos(b), y + ry * k * math.sin(a) ** 0.55 * math.sin(b), uferhoehe(x, y) + hoch * (math.cos(a) * 0.5 + (0.12 if platte else 0.2)) + 0.012 * math.sin(a) * rausch((math.sin(a) * math.cos(b), math.sin(a) * math.sin(b), s0), 2))
+                        for b in (T2 * i / 40 for i in range(40)) for k in (1 + 0.24 * rausch((math.cos(b), math.sin(b), s0), 1.5),)][::-1])
         t.gitter(pts, "Uferfels", zu=True)
     # Pflanzplätze für Scripts/Tools/prolog_welt.py: [Art, x, y, z, Drehung, Größe]
     plaetze = []

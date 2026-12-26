@@ -57,7 +57,7 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	bool bGround = false;
 	/** 1 = erwachsen. */
 	float Height = 1.f;
-	float WalkSpeed = 330.f;
+	float WalkSpeed = 220.f;
 	/** Führt den Spieler: läuft die Punkte ab und wartet, wenn er zurückbleibt. */
 	TArray<FVector> Path;
 	TArray<FName> Stages;

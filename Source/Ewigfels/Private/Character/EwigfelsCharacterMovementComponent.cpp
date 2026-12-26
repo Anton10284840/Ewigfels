@@ -107,6 +107,21 @@ void UEwigfelsCharacterMovementComponent::UpdateFromCompressedFlags(uint8 Flags)
 	bWantsToSprint = (Flags & FSavedMove_Character::FLAG_Custom_0) != 0;
 }
 
+void UEwigfelsCharacterMovementComponent::PhysicsRotation(float DeltaTime)
+{
+	if (!FacingYaw.IsSet() || !HasValidData() || MovementMode == MOVE_None)
+	{
+		Super::PhysicsRotation(DeltaTime);
+		return;
+	}
+	FRotator Rotation = UpdatedComponent->GetComponentRotation();
+	const float Rest = FMath::FindDeltaAngleDegrees(static_cast<float>(Rotation.Yaw), FacingYaw.GetValue());
+	const float MaxStep = FacingSpeed * DeltaTime;
+	// Schnell los, zum Ende hin auslaufen
+	Rotation.Yaw += FMath::Clamp(Rest * FMath::Min(1.f, 14.f * DeltaTime), -MaxStep, MaxStep);
+	MoveUpdatedComponent(FVector::ZeroVector, Rotation, false);
+}
+
 bool UEwigfelsCharacterMovementComponent::IsSprinting() const
 {
 	if (!bWantsToSprint || !IsMovingOnGround() || Velocity.SizeSquared2D() < 100.f)

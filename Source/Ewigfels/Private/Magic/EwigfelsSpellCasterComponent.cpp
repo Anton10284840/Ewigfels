@@ -622,15 +622,24 @@ void UEwigfelsSpellCasterComponent::FireBurstShot(FName SpellId, bool bChainEnd,
 	}
 }
 
+float UEwigfelsSpellCasterComponent::ReachOf(const FEwigfelsSpellDef& Spell) const
+{
+	const AActor* Target = PendingTarget.Get();
+	const UEwigfelsCombatComponent* Combat = GetCombat();
+	const bool bSure = Target && Combat && Combat->GetTeam() == EEwigfelsTeam::Player;
+	return bSure ? FMath::Max(Spell.Delivery.Range, FVector::Dist(Target->GetActorLocation(), GetOwner()->GetActorLocation()) + 100.f) : Spell.Delivery.Range;
+}
+
 FVector UEwigfelsSpellCasterComponent::ResolveGroundPoint(const FEwigfelsSpellDef& Spell, const FVector& AimPoint) const
 {
 	const AActor* Owner = GetOwner();
 	const FVector From = Owner->GetActorLocation();
 	FVector Flat = AimPoint - From;
 	Flat.Z = 0.f;
-	if (Flat.Size() > Spell.Delivery.Range)
+	const float Reach = ReachOf(Spell);
+	if (Flat.Size() > Reach)
 	{
-		Flat = Flat.GetSafeNormal() * Spell.Delivery.Range;
+		Flat = Flat.GetSafeNormal() * Reach;
 	}
 	FVector Point = From + Flat;
 	Point.Z = AimPoint.Z;
@@ -723,7 +732,7 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	{
 		const FVector Flat = FVector(Direction.X, Direction.Y, 0.f).GetSafeNormal();
 		const FVector ConeOrigin = Owner->GetActorLocation();
-		for (AActor* Target : EwigfelsSpellEffects::GatherCone(Owner, ConeOrigin, Flat, Spell.Delivery.Range, Spell.Delivery.Angle))
+		for (AActor* Target : EwigfelsSpellEffects::GatherCone(Owner, ConeOrigin, Flat, ReachOf(Spell), Spell.Delivery.Angle))
 		{
 			FEwigfelsSpellHit Hit;
 			Hit.Caster = Owner;
@@ -793,7 +802,7 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	{
 		FVector End;
 		FVector Normal;
-		const TArray<AActor*> Targets = EwigfelsSpellEffects::TraceBeam(Owner, Origin, Direction, Spell.Delivery.Range,
+		const TArray<AActor*> Targets = EwigfelsSpellEffects::TraceBeam(Owner, Origin, Direction, ReachOf(Spell),
 			Spell.Delivery.Radius, 1 + Spell.Delivery.Pierce, End, Normal);
 		for (AActor* Target : Targets)
 		{
@@ -815,7 +824,9 @@ void UEwigfelsSpellCasterComponent::ExecuteDelivery(const FEwigfelsSpellDef& Spe
 	}
 	case EEwigfelsSpellDelivery::Ground:
 	{
-		const FVector Point = ResolveGroundPoint(Spell, AimPoint);
+		// Vorhalten: der Kreis liegt dort, wo das Ziel beim Einschlag steht
+		const FVector Lead = PendingTarget.IsValid() ? PendingTarget->GetVelocity() * FMath::Min(Spell.Delivery.Delay, 1.f) : FVector::ZeroVector;
+		const FVector Point = ResolveGroundPoint(Spell, AimPoint + FVector(Lead.X, Lead.Y, 0.0));
 		Multicast_GroundFx(Spell.Id, Point, -1);
 		if (Spell.Delivery.Delay <= 0.f)
 		{

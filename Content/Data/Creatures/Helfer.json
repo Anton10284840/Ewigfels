@@ -2,8 +2,8 @@
   "_doc": "Helfer aus Siegeln (Belebung, Stummer Kreis). Kämpfen auf der Seite der Zaubernden und verschwinden nach delivery.duration.",
   "anim_sets": {
     "mensch": {
-      "path": "/Game/Characters/UEFN_Mannequin/Animations", "physics": "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.PA_UEFN_Mannequin", "clip_speed": 450,
-      "idle": "Idle/M_Neutral_Stand_Idle_Loop", "fwd": "Run/M_Neutral_Run_Loop_F", "bwd": "Run/M_Neutral_Run_Loop_B", "left": "Run/M_Neutral_Run_Loop_LL", "right": "Run/M_Neutral_Run_Loop_RR",
+      "path": "/Game/Characters/UEFN_Mannequin/Animations", "physics": "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.PA_UEFN_Mannequin", "clip_speed": 200, "run_speed": 500,
+      "idle": "Idle/M_Neutral_Stand_Idle_Loop", "fwd": "Walk/M_Neutral_Walk_Loop_F", "run": "Run/M_Neutral_Run_Loop_F", "bwd": "Walk/M_Neutral_Walk_Loop_B", "left": "Walk/M_Neutral_Walk_Loop_LL", "right": "Walk/M_Neutral_Walk_Loop_RR",
       "air": "Jump/M_Neutral_Jump_Loop_Fall", "stun": "Idle/M_Neutral_Crouch_Idle_Loop",
       "cast": [{"clip": "/Game/Animations/Magic/Gesten/Retarget/A_Geste_flick", "release": 0.3}, {"clip": "/Game/Animations/Magic/Gesten/Retarget/A_Geste_punch", "release": 0.3}],
       "cast_two": [{"clip": "/Game/Animations/Magic/Gesten/Retarget/A_Geste_clap", "release": 0.4}]

@@ -72,7 +72,7 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->TargetArmLength = DefaultArmLength;
-	CameraBoom->SocketOffset = FVector(0.f, 45.f, 60.f); // über die rechte Schulter
+	CameraBoom->SocketOffset = FVector(0.f, 48.f, 58.f); // über die rechte Schulter
 	CameraBoom->bUsePawnControlRotation = true;
 	CameraBoom->bEnableCameraLag = true;
 	CameraBoom->CameraLagSpeed = 11.f;
@@ -361,20 +361,19 @@ void AEwigfelsCharacter::InputDodge()
 	FVector Dir = GetLastMovementInputVector().GetSafeNormal2D();
 	if (Dir.IsNearlyZero())
 	{
-		Dir = -GetActorForwardVector(); // ohne Richtung: Schritt zurück
+		Dir = GetActorForwardVector();
 	}
 	LastDodgeTime = Now;
-	const bool bRoll = IsRollDirection(Dir);
 	if (!HasAuthority())
 	{
-		StartDodge(Dir, bRoll); // Vorhersage
-		PlayDodgeFx(Dir, bRoll);
+		StartDodge(Dir); // Vorhersage
+		PlayDodgeFx(Dir);
 	}
-	Server_Dodge(Dir, bRoll);
+	Server_Dodge(Dir);
 	NoteTutorialStep(StepDodge);
 }
 
-void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal Direction, bool bRoll)
+void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal Direction)
 {
 	if (!Combat->CanAct() || IsDodging() || !Caster->TrySpendAtem(DodgeAtemCost))
 	{
@@ -383,48 +382,39 @@ void AEwigfelsCharacter::Server_Dodge_Implementation(FVector_NetQuantizeNormal D
 	Caster->CancelForDefense();
 	Caster->RequestShield(false);
 	Combat->SetInvulnerableFor(DodgeInvulnerability);
-	StartDodge(FVector(Direction).GetSafeNormal2D(), bRoll);
-	Multicast_DodgeFx(Direction, bRoll);
+	StartDodge(FVector(Direction).GetSafeNormal2D());
+	Multicast_DodgeFx(Direction);
 }
 
-void AEwigfelsCharacter::Multicast_DodgeFx_Implementation(FVector_NetQuantizeNormal Direction, bool bRoll)
+void AEwigfelsCharacter::Multicast_DodgeFx_Implementation(FVector_NetQuantizeNormal Direction)
 {
 	// Der eigene Client hat schon bei der Eingabe gerollt
 	if (HasAuthority() || !IsLocallyControlled())
 	{
-		PlayDodgeFx(FVector(Direction).GetSafeNormal2D(), bRoll);
+		PlayDodgeFx(FVector(Direction).GetSafeNormal2D());
 	}
 }
 
-bool AEwigfelsCharacter::IsRollDirection(const FVector& Direction) const
-{
-	const FVector Ahead = FRotator(0.f, GetControlRotation().Yaw, 0.f).Vector();
-	return FVector::DotProduct(Ahead, Direction.GetSafeNormal2D()) > 0.5f;
-}
-
-void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction, bool bRoll)
+void AEwigfelsCharacter::PlayDodgeFx(const FVector& Direction)
 {
 	if (GetNetMode() == NM_DedicatedServer)
 	{
 		return;
 	}
 	USceneComponent* Body = (GetMesh() && GetMesh()->GetSkeletalMeshAsset()) ? static_cast<USceneComponent*>(GetMesh()) : PlaceholderBody.Get();
-	DodgeRoll->PlayRoll(Direction, bRoll ? DodgeDuration : SidestepDuration, Body, bRoll);
+	DodgeRoll->PlayRoll(Direction, DodgeDuration, Body);
 	UEwigfelsSoundSubsystem::PlayAt(GetWorld(), TEXT("Ausweichen"), GetActorLocation());
 	// Bewusst ohne Lichtblitz: die Scheibe am Boden überstrahlte die Figur
 }
 
-void AEwigfelsCharacter::StartDodge(const FVector& Direction, bool bRoll)
+void AEwigfelsCharacter::StartDodge(const FVector& Direction)
 {
 	TSharedPtr<FRootMotionSource_ConstantForce> Force = MakeShared<FRootMotionSource_ConstantForce>();
 	Force->InstanceName = DodgeSourceName;
 	Force->AccumulateMode = ERootMotionAccumulateMode::Override;
 	Force->Priority = 5;
-	bDodgeIsRoll = bRoll;
-	const float Distance = bRoll ? DodgeDistance : SidestepDistance;
-	const float Duration = bRoll ? DodgeDuration : SidestepDuration;
-	Force->Force = Direction * (Distance / Duration);
-	Force->Duration = Duration;
+	Force->Force = Direction * (DodgeDistance / DodgeDuration);
+	Force->Duration = DodgeDuration;
 	Force->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
 	Force->FinishVelocityParams.ClampVelocity = GetCharacterMovement()->MaxWalkSpeed;
 	GetCharacterMovement()->ApplyRootMotionSource(Force);
@@ -465,11 +455,11 @@ void AEwigfelsCharacter::CastSlot(int32 Slot)
 	{
 		return;
 	}
-	// Ziel: Lock-On, sonst weiche Zielhilfe (kleiner Kegel um die Bildmitte)
+	// Ziel: Lock-On, sonst der Gegner an der Bildmitte, sonst der nächste weiter außen im Bild
 	AActor* Target = LockOn->GetTarget();
 	if (!Target)
 	{
-		Target = AimAssist->GetTarget() ? AimAssist->GetTarget() : LockOn->FindSoftTarget(AimAssist->GetConeDeg());
+		Target = AimAssist->GetTarget() ? AimAssist->GetTarget() : LockOn->FindSoftTarget(CastCone);
 	}
 	Caster->SetAimTarget(Target);
 	Caster->RequestCastSlot(Slot);
@@ -810,13 +800,47 @@ void AEwigfelsCharacter::UpdateRotationMode()
 {
 	const bool bLocked = IsLocallyControlled() ? LockOn->GetTarget() != nullptr : bLockedOnReplicated;
 	const bool bCasting = Caster->IsCasting() || GetWorld()->GetTimeSeconds() < LocalCastPoseUntil;
-	// Rolle: Figur dreht sich in Laufrichtung; Ausweichschritt: Blick bleibt nach vorn
-	const bool bNewStrafe = IsDodging() ? !bDodgeIsRoll : (bLocked || bCasting || Caster->IsShieldUp());
-	if (bNewStrafe != bStrafing)
+	const bool bDodging = IsDodging();
+	const bool bFacing = !bDodging && (bLocked || bCasting || Caster->IsShieldUp());
+	bStrafing = bFacing || (bTurnWithCamera && !bDodging);
+	GetCharacterMovement()->bOrientRotationToMovement = !bStrafing;
+	GetCharacterMovement()->bUseControllerDesiredRotation = bStrafing;
+	SetBlueprintStrafe(bStrafing);
+	if (UEwigfelsCharacterMovementComponent* Move = GetEwigfelsMovement())
 	{
-		bStrafing = bNewStrafe;
-		GetCharacterMovement()->bOrientRotationToMovement = !bStrafing;
-		GetCharacterMovement()->bUseControllerDesiredRotation = bStrafing;
+		Move->FacingYaw.Reset();
+		if (bFacing)
+		{
+			// Zum Ziel hin, sonst dorthin, wohin die Kamera schaut
+			const AActor* Target = Caster->GetAimTarget();
+			const UEwigfelsCombatComponent* Other = UEwigfelsCombatComponent::Find(Target);
+			const bool bAtTarget = (bLocked || bCasting) && Other && !Other->IsDead();
+			Move->FacingYaw = bAtTarget ? (Target->GetActorLocation() - GetActorLocation()).Rotation().Yaw : GetControlRotation().Yaw;
+		}
+	}
+}
+
+void AEwigfelsCharacter::SetBlueprintStrafe(bool bStrafe)
+{
+	// Der Blueprint des Beispielprojekts setzt Drehung und Schrittart jedes Bild aus seinem Eingabe-Zustand; ohne das hier drehte er die Figur immer mit der Kamera
+	if (!bStrafeSearched)
+	{
+		bStrafeSearched = true;
+		if (const FStructProperty* State = CastField<FStructProperty>(GetClass()->FindPropertyByName(TEXT("CharacterInputState"))))
+		{
+			for (TFieldIterator<FBoolProperty> It(State->Struct); It; ++It)
+			{
+				if (It->GetName().StartsWith(TEXT("WantsToStrafe")))
+				{
+					StrafeProperty = *It;
+					StrafeContainer = State->ContainerPtrToValuePtr<void>(this);
+				}
+			}
+		}
+	}
+	if (StrafeProperty)
+	{
+		StrafeProperty->SetPropertyValue_InContainer(StrafeContainer, bStrafe);
 	}
 }
 
@@ -913,12 +937,12 @@ void AEwigfelsCharacter::UpdateCamera(float DeltaSeconds)
 	}
 	if (GetWorld()->GetTimeSeconds() < CombatViewUntil)
 	{
-		TargetArm += 45.f;
+		TargetArm += 35.f;
 	}
 	if (LockOn->GetTarget())
 	{
 		TargetArm = DefaultArmLength + 60.f;
-		TargetOffset = DefaultSocketOffset + FVector(0.f, 15.f, 20.f);
+		TargetOffset = DefaultSocketOffset + FVector(0.f, 12.f, 12.f);
 	}
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, 3.f);
 	CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOffset, DeltaSeconds, 3.f);

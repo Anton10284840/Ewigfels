@@ -20,13 +20,10 @@ void UEwigfelsDodgeRollComponent::BeginPlay()
 	{
 		return;
 	}
-	for (const FSoftObjectPath& Path : {MontageForward, MontageBackward, MontageLeft, MontageRight})
-	{
-		PreloadedMontages.Add(EwigfelsSpellVisuals::LoadIfExists(Path));
-	}
+	PreloadedMontage = EwigfelsSpellVisuals::LoadIfExists(MontageForward);
 }
 
-void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body, bool bRoll)
+void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body)
 {
 	ACharacter* Character = Cast<ACharacter>(GetOwner());
 	if (!Character || GetNetMode() == NM_DedicatedServer)
@@ -41,31 +38,14 @@ void UEwigfelsDodgeRollComponent::PlayRoll(const FVector& Direction, float InDur
 	}
 	Duration = FMath::Max(0.1f, InDuration);
 
-	bSpin = bRoll;
-	UAnimMontage* Montage = nullptr;
-	if (bRoll)
+	// Immer die Vorwärtsrolle: Figur dreht sich dafür in die Ausweichrichtung
+	if (Character->HasAuthority() || Character->IsLocallyControlled())
 	{
-		// Rolle: immer die Vorwärtsrolle, Figur dreht sich dafür in die Ausweichrichtung
-		Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(MontageForward));
-		if (Montage && (Character->HasAuthority() || Character->IsLocallyControlled()))
-		{
-			Character->SetActorRotation(WorldDirection.Rotation());
-		}
+		Character->SetActorRotation(WorldDirection.Rotation());
 	}
-	else
+	if (UAnimMontage* Montage = Cast<UAnimMontage>(PreloadedMontage))
 	{
-		// Ausweichschritt: Blickrichtung bleibt, Montage passend zur Seite
-		const FVector Local = Character->GetActorRotation().UnrotateVector(WorldDirection);
-		const FSoftObjectPath& Path = FMath::Abs(Local.X) >= FMath::Abs(Local.Y)
-			? MontageBackward
-			: (Local.Y >= 0.f ? MontageRight : MontageLeft);
-		Montage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(Path));
-	}
-	if (Montage)
-	{
-		// Montage auf die Rollzeit strecken; der Schritt darf danach kurz ausfedern (Bewegung ist dann schon vorbei)
-		const float PlayTime = bRoll ? Duration * 1.1f : Duration * 1.4f;
-		Character->PlayAnimMontage(Montage, Montage->GetPlayLength() / PlayTime);
+		Character->PlayAnimMontage(Montage, Montage->GetPlayLength() / (Duration * 1.1f));
 		return;
 	}
 
@@ -121,9 +101,8 @@ void UEwigfelsDodgeRollComponent::TickComponent(float DeltaTime, ELevelTick Tick
 	const FVector Dir = Owner->GetActorRotation().UnrotateVector(WorldDirection).GetSafeNormal2D();
 	const FVector Axis = FVector::CrossProduct(FVector::UpVector, Dir).GetSafeNormal();
 	const float Arc = FMath::Sin(PI * T);
-	// Rolle: eine volle Drehung; Ausweichschritt: nur kurz in die Richtung lehnen
-	const float Angle = bSpin ? TWO_PI * FMath::InterpEaseInOut(0.f, 1.f, T, 1.6f) : FMath::DegreesToRadians(14.f) * Arc;
-	const float Scale = bSpin ? 1.f - Tuck * Arc : 1.f;
+	const float Angle = TWO_PI * FMath::InterpEaseInOut(0.f, 1.f, T, 1.6f);
+	const float Scale = 1.f - Tuck * Arc;
 	const FVector Drop(0.f, 0.f, -Sink * Arc);
 
 	const FTransform Spin(FQuat(Axis, Angle), Drop, FVector(Scale));

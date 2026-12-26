@@ -72,6 +72,15 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Movement")
 	float ShieldSpeedMultiplier = 0.5f;
 
+	/** Blickrichtung (Gier, Grad), zu der sich die Figur weich hindreht: Zauberziel, Schild. Ohne Wert dreht sie sich in Laufrichtung. */
+	TOptional<float> FacingYaw;
+
+	/** Höchstes Drehtempo zu FacingYaw (Grad/s). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Movement")
+	float FacingSpeed = 900.f;
+
+	virtual void PhysicsRotation(float DeltaTime) override;
+
 	/** Vom Client gewünscht, per Saved Move zum Server. */
 	uint8 bWantsToSprint : 1;
 
