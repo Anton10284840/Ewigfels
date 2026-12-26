@@ -20,8 +20,8 @@ from mathutils import Matrix, Vector, noise
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import akademie_bauteile as ab  # noqa: E402
 import hochschloss_bauteile as hs  # noqa: E402
-from akademie_bauteile import Teil, _pfeiler, _stab, bogen, gedreht, gesims, helm, orient, platte_schraeg, profil, stein_farbe  # noqa: E402
-from hochschloss_bauteile import T2, band, fenster_auf, kranz, rund  # noqa: E402
+from akademie_bauteile import Teil, _pfeiler, _stab, bogen, gedreht, gesims, orient, platte_schraeg, profil, stein_farbe  # noqa: E402
+from hochschloss_bauteile import T2, band, bogensteine, eckquader, fenster_auf, kranz, rund  # noqa: E402
 
 SEE = -40.0
 # Terrassen: x hinten, x vorne (dort steht die Stützmauer), halbe Breite, Höhe
@@ -169,10 +169,43 @@ def plaetze():
         tannen.append((x, y, z - 0.5 - g * 0.5, r.uniform(0.55, 1.25), r.uniform(0, 360)))
     aus = {"tannen": [["Tanne_" + "AB"[i % 2], round(x * 100), round(-y * 100), round(z * 100), round(w), round(s, 2)] for i, (x, y, z, s, w) in enumerate(tannen)],
            "laternen": [["Laterne", round(x * 100), round(-(y + 3.1) * 100), round(z * 100), 0, 1.0] for x, y, z in weg[2::4]],
+           "brocken": brocken_orte(r), "buesche": buesche_orte(r, weg),
            "gischt": [[round(x * 100), round(-(fallbahn(x, top)[-1][0] + 1) * 100), round(b * 100)] for x, top, b in FAELLE]}
     with open(os.path.join(ab.OUT, "berg_plaetze.json"), "w") as f:
         json.dump(aus, f)
     print("PLAETZE", {k: len(v) for k, v in aus.items()})
+
+
+def brocken_orte(r):
+    """Findlinge am Ufer der Seeseite, in Gruppen, halb im Wasser; Bootsfahrt (x -30..30, y über 330) bleibt frei."""
+    aus = []
+    while len(aus) < 90:
+        x0 = r.uniform(-330, 60)
+        for _ in range(r.randint(2, 6)):
+            x = x0 + r.gauss(0, 7)
+            if any(abs(x - f[0]) < 9 for f in FAELLE) or 28 < x < 48:
+                continue
+            y = ufer(x, SEE + 0.3) + abs(r.gauss(1.0, 4.0))
+            aus.append(["Brocken_" + r.choice("ABC"), round(x * 100), round(-y * 100), round((SEE + r.uniform(-0.6, 0.5)) * 100), round(r.uniform(0, 360)), round(r.choice((0.35, 0.5, 0.8, 1.3, 2.0)) * r.uniform(0.8, 1.2), 2)])
+    return aus
+
+
+def buesche_orte(r, weg):
+    """Büsche in Gruppen auf Felsbändern und an den Kanten der Terrassen, vor allem zum See hin."""
+    aus = []
+    while len(aus) < 420:
+        x0, y0 = r.uniform(-330, 40), r.uniform(-130, 150)
+        z0, d0 = hoehe(x0, y0)
+        if z0 < SEE + 2 or d0 < -6:
+            continue
+        for _ in range(r.randint(3, 8)):
+            x, y = x0 + r.gauss(0, 4), y0 + r.gauss(0, 4)
+            z, d = hoehe(x, y)
+            g = math.hypot(hoehe(x + 1.5, y)[0] - hoehe(x - 1.5, y)[0], hoehe(x, y + 1.5)[0] - hoehe(x, y - 1.5)[0]) / 3
+            if g > 1.7 or z < SEE + 1.5 or (x > -62 and abs(y) < 48) or x > 42 or any(abs(x - a) < 5 and -5 < y - b < 5 for a, b, _ in weg) or any(abs(x - w[0]) < 7 and y > 40 for w in FAELLE):
+                continue
+            aus.append(["Gras_Busch", round(x * 100), round(-y * 100), round((z - 0.3 - g * 0.6) * 100), round(r.uniform(0, 360)), round(r.choice((0.9, 1.4, 2.0, 2.8)) * r.uniform(0.85, 1.2), 2)])
+    return aus
 
 
 def bergweg():
@@ -461,6 +494,7 @@ def viadukt():
             cx = -L / 2 + w * (i + 0.5)
             b = bogen(w - 3.4, Z - 11.5, 0.62, 22, Z - 14, cx)
             f.sweep(b, profil(0.7, 0.4), "Zier", stones=3)
+            bogensteine(f, b, 1.05, 0.7)
             for k in range(44):
                 x0 = cx - w / 2 + w * k / 44
                 xm = x0 + w / 88
@@ -472,6 +506,7 @@ def viadukt():
                     f.box(x0 + 0.01, x0 + w / 44 - 0.01, 0.0, 0.5, zz, e - 0.015, "Stein", 0.02, stein_farbe())
                     zz = e
             f.sweep(bogen(w - 3.4, 34, 0.62, 18, None, cx), profil(0.6, 0.35), "Zier", stones=3)
+            bogensteine(f, bogen(w - 3.4, 34, 0.62, 18, None, cx), 0.9, 0.6)
         gesims(f, -L / 2, L / 2, Z - 0.9, 0, 0.6, 0.5)
         for i in range(40):
             x = -L / 2 + L / 40 * (i + 0.5)
@@ -487,6 +522,8 @@ def viadukt():
             for z0, z1, d in ((0, 30, 1.9), (30, 54, 1.0)):
                 p.join(_pfeiler(x, 2.2, z0, z1, d))
                 platte_schraeg(p, x, 2.3, z1, d)
+                for z in range(int(z0) + 2, int(z1) - 2, 4):
+                    eckquader(p, x, 2.2, z, d)
             t.join(gedreht(p, 0 if s < 0 else math.pi, (0 if s < 0 else 2 * x, s * 2.9, 0)))
     return t
 
