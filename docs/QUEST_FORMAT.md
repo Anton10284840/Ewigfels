@@ -121,3 +121,22 @@ Ewigfels.Save Slot_1 / Ewigfels.Load Slot_1 / Ewigfels.Save.List / Ewigfels.Auto
 - XP wird gezählt (`Player_XP`), Stufen gibt es noch nicht. Kronen und Gegenstände landen in der Tasche (`UEwigfelsInventorySubsystem`); jede Id aus `rewards.items` braucht einen Eintrag in `Content/Data/Items/Gegenstaende.json` (prüft `validate_data.py`).
 - Dialog-Kamera und Mimik über `OnCue` (Phase 3).
 - Quest-Texte kommen zurzeit direkt aus dem JSON (Sprache beim Laden). Später per Python-Skript in String Tables überführen, damit der Sprachwechsel im laufenden Spiel klappt.
+
+## 7. Missions-Welten (`Content/Data/World/Missionen/<ID>.json`)
+
+Die Quest sagt WAS, diese Datei sagt WO. Der Server baut je Etappe auf, was in `stages` steht (fehlt `stages`: immer). Orte in cm, Drehung `rot` = [Pitch, Yaw, Roll]. `validate_data.py` prüft, ob jedes Ziel in seiner Etappe erfüllbar ist.
+M101 `scenery`/`lights` schreibt `prolog_welt.py`, **M102 und M103 ganz `schule_welt.py`: dort ändern, nicht in der JSON.** Vorschau ohne Unreal: `Scripts/Blender/mission_vorschau.py`.
+
+| Liste | Felder |
+|---|---|
+| `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
+| `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` |
+| `props` | `id`, `kind`, `report` + `target` (Quest-Ziel), `marker`, `prompt`, `spots`, `steps`, `says`, `mesh`, `yaw`, `flame_height`, `strokes` (vorher Rune mit so vielen Strichen nachzeichnen) |
+| `zones` | `target`, `loc`, `radius` für `reach`-Ziele |
+| `enemies` | `creature`, `loc`, `wave` (0, 1, 2 …: nächste Welle, wenn die vorige besiegt ist) |
+| `scenery` | `mesh` oder `shape`, `loc`, `rot`, `scale`, `collision`, `shadow`; Bewegung: `circle` [Radius x, Radius y, Sekunden], `phase` 0–1, `bob` cm, `spin` Grad/s |
+| `lights` | `loc`, `color`, `lumens`, `radius`, `rot` + `cone` (Strahler), `shadow`, `haze` |
+
+- **`if`** in allen Listen außer `stages`: Bedingung wie in §1, z. B. `flag:Tower_Moosgrund`. Geprüft beim Betreten der Etappe.
+- **Arten von `props`:** `moth` (flattert von spot zu spot), `lantern` (anschnippen, brennt), `item` (mitnehmen, verschwindet), `runes` (Platten `spots` in Reihenfolge ablaufen, `wrong` = falsche, `plates` = Zeichen je Platte), `runner` (läuft mit `speed` durch die `spots`, fliegt gefangen nach `home`).
+- Perfekte Parade des Spielers meldet `custom Reinklang_Erfolg`.

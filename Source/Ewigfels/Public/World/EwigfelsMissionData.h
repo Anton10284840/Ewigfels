@@ -24,7 +24,19 @@ struct EWIGFELS_API FEwigfelsMissionPart
 	bool bCollision = true;
 	/** Fensterscheiben lassen das Licht durch. */
 	bool bShadow = true;
+	/** Kreist um Transform: Halbachsen x, y in cm, Sekunden je Runde (z). z = 0: steht. */
+	FVector Circle = FVector::ZeroVector;
+	/** Platz auf dem Kreis zu Beginn, 0..1. */
+	float Phase = 0.f;
+	/** Schweben: cm auf und ab. */
+	float Bob = 0.f;
+	/** Dreht sich um die Senkrechte, Grad je Sekunde. */
+	float Spin = 0.f;
 	TArray<FName> Stages;
+	/** Nur da, wenn diese Bedingung beim Betreten der Etappe stimmt ("flag:Tower_Moosgrund"). Leer = immer. */
+	FString If;
+
+	bool Moves() const { return Circle.Z > 0.f || Bob > 0.f || Spin != 0.f; }
 };
 
 struct EWIGFELS_API FEwigfelsMissionLight
@@ -41,6 +53,7 @@ struct EWIGFELS_API FEwigfelsMissionLight
 	/** Wie stark das Licht im Dunst sichtbar wird. */
 	float Haze = 1.f;
 	TArray<FName> Stages;
+	FString If;
 };
 
 struct EWIGFELS_API FEwigfelsMissionNpc
@@ -61,6 +74,7 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	/** Führt den Spieler: läuft die Punkte ab und wartet, wenn er zurückbleibt. */
 	TArray<FVector> Path;
 	TArray<FName> Stages;
+	FString If;
 
 	// Aussehen aus dem Katalog des Charakter-Editors (leer = Standard)
 	FName BodyType;
@@ -82,7 +96,10 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 struct EWIGFELS_API FEwigfelsMissionProp
 {
 	FName Id;
-	/** moth (flattert, muss gefangen werden), lantern (wird angezündet) oder runes (Trittplatten in der richtigen Reihenfolge). */
+	/**
+	 * moth (flattert, muss gefangen werden), lantern (wird angezündet), runes (Trittplatten in der richtigen Reihenfolge),
+	 * item (liegt da, wird mitgenommen) oder runner (läuft im Kreis durch spots, fliegt nach dem Fangen nach home).
+	 */
 	FName Kind = TEXT("lantern");
 	/** Meldung ans Questsystem, wenn fertig. */
 	FName Report = TEXT("interact");
@@ -93,6 +110,14 @@ struct EWIGFELS_API FEwigfelsMissionProp
 	TArray<FVector> Spots;
 	/** Nur runes: falsche Platten. Wer drauftritt, rutscht zum Start der Etappe zurück. */
 	TArray<FVector> Wrong;
+	/** Nur runes: Zeichen auf den Platten, reihum erst für spots, dann für wrong. Leer = schlichte Scheiben. */
+	TArray<FSoftObjectPath> PlateMeshes;
+	/** > 0: Vorher wird im Fenster eine Rune mit so vielen Strichen nachgezeichnet. */
+	int32 Strokes = 0;
+	float Yaw = 0.f;
+	/** Nur runner: Tempo in cm/s und der Platz, an den er gehört. */
+	float Speed = 230.f;
+	FVector Home = FVector::ZeroVector;
 	/** So oft drücken bis fertig. */
 	int32 Steps = 1;
 	/** Hinweis nach jedem Versuch. */
@@ -103,6 +128,7 @@ struct EWIGFELS_API FEwigfelsMissionProp
 	/** Höhe der Flamme über dem Ort. */
 	float FlameHeight = 0.f;
 	TArray<FName> Stages;
+	FString If;
 };
 
 struct EWIGFELS_API FEwigfelsMissionZone
@@ -111,13 +137,17 @@ struct EWIGFELS_API FEwigfelsMissionZone
 	FVector Location = FVector::ZeroVector;
 	float Radius = 300.f;
 	TArray<FName> Stages;
+	FString If;
 };
 
 struct EWIGFELS_API FEwigfelsMissionEnemy
 {
 	FName Creature;
 	FVector Location = FVector::ZeroVector;
+	/** Erscheint erst, wenn alle Gegner mit kleinerer Welle besiegt sind. */
+	int32 Wave = 0;
 	TArray<FName> Stages;
+	FString If;
 };
 
 struct EWIGFELS_API FEwigfelsMissionStage

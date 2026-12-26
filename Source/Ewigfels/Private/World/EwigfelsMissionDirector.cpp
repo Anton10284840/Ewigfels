@@ -58,7 +58,8 @@ namespace
 
 AEwigfelsMissionDirector::AEwigfelsMissionDirector()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
 	bReplicates = true;
 	bAlwaysRelevant = true;
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
@@ -70,6 +71,7 @@ void AEwigfelsMissionDirector::GetLifetimeReplicatedProps(TArray<FLifetimeProper
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(AEwigfelsMissionDirector, MissionId);
 	DOREPLIFETIME(AEwigfelsMissionDirector, StageId);
+	DOREPLIFETIME(AEwigfelsMissionDirector, MetConditions);
 }
 
 void AEwigfelsMissionDirector::BeginPlay()
@@ -294,7 +296,8 @@ void AEwigfelsMissionDirector::Update()
 			ChangeSeenAt = Now;
 		}
 		// Beim ersten Aufbau (Spielstart, Laden) gibt es nichts, was nachwirken müsste
-		const float Delay = WantMission.IsNone() ? MissionEndDelay : (MissionId == WantMission && !StageId.IsNone() && Stage ? Stage->Delay : 0.f);
+		// (die erste Etappe einer Folgemission wirkt mit ihrem delay auf die letzte Etappe davor)
+		const float Delay = WantMission.IsNone() ? MissionEndDelay : (!MissionId.IsNone() && !StageId.IsNone() && Stage ? Stage->Delay : 0.f);
 		if (Now - ChangeSeenAt < Delay)
 		{
 			return;
@@ -325,6 +328,7 @@ void AEwigfelsMissionDirector::Update()
 		}
 		CheckRescue(*Def);
 		CheckTutorial();
+		SpawnEnemies(*Def); // nächste Welle
 		CheckZones(*Def); // zuletzt: kann die Etappe weiterschalten
 	}
 }
@@ -359,6 +363,7 @@ void AEwigfelsMissionDirector::ApplyStage(FName NewMission, FName NewStage)
 	{
 		Quests->GetQuestDefinition(MissionId, Quest);
 	}
+	CheckConditions(FEwigfelsMissionDef::Find(MissionId));
 	SetArenaPaused(!bLeave); // vor den Missions-Gegnern: räumt den Platz
 	OnRep_Stage();           // Boden zuerst, sonst fallen Figuren durch
 
@@ -408,10 +413,9 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 			}
 		}
 	};
-	const FName Stage = StageId;
-	Prune(Npcs, [Def, Stage](int32 i) { return Def && Def->Npcs.IsValidIndex(i) && FEwigfelsMissionDef::IsInStage(Def->Npcs[i].Stages, Stage); });
-	Prune(Props, [Def, Stage](int32 i) { return Def && Def->Props.IsValidIndex(i) && FEwigfelsMissionDef::IsInStage(Def->Props[i].Stages, Stage); });
-	Prune(Enemies, [Def, Stage](int32 i) { return Def && Def->Enemies.IsValidIndex(i) && FEwigfelsMissionDef::IsInStage(Def->Enemies[i].Stages, Stage); });
+	Prune(Npcs, [this, Def](int32 i) { return Def && Def->Npcs.IsValidIndex(i) && IsHere(Def->Npcs[i].Stages, Def->Npcs[i].If); });
+	Prune(Props, [this, Def](int32 i) { return Def && Def->Props.IsValidIndex(i) && IsHere(Def->Props[i].Stages, Def->Props[i].If); });
+	Prune(Enemies, [this, Def](int32 i) { return Def && Def->Enemies.IsValidIndex(i) && IsHere(Def->Enemies[i].Stages, Def->Enemies[i].If); });
 	if (!Def)
 	{
 		return;
@@ -422,7 +426,7 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 	for (int32 i = 0; i < Def->Npcs.Num(); ++i)
 	{
 		const FEwigfelsMissionNpc& N = Def->Npcs[i];
-		if (Npcs.Contains(i) || !FEwigfelsMissionDef::IsInStage(N.Stages, StageId))
+		if (Npcs.Contains(i) || !IsHere(N.Stages, N.If))
 		{
 			continue;
 		}
@@ -438,7 +442,7 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 	for (int32 i = 0; i < Def->Props.Num(); ++i)
 	{
 		const FEwigfelsMissionProp& P = Def->Props[i];
-		if (Props.Contains(i) || !FEwigfelsMissionDef::IsInStage(P.Stages, StageId))
+		if (Props.Contains(i) || !IsHere(P.Stages, P.If))
 		{
 			continue;
 		}
@@ -450,7 +454,7 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 		{
 			continue;
 		}
-		const FTransform At(P.bGround ? FindFloor(P.Spots[0]) : P.Spots[0]);
+		const FTransform At(FRotator(0.f, P.Yaw, 0.f), P.bGround ? FindFloor(P.Spots[0]) : P.Spots[0]);
 		if (AEwigfelsMissionProp* Prop = World->SpawnActorDeferred<AEwigfelsMissionProp>(AEwigfelsMissionProp::StaticClass(), At, this, nullptr, Always))
 		{
 			Prop->Setup(MissionId, P.Id);
@@ -458,15 +462,42 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 			Props.Add(i, Prop);
 		}
 	}
-	for (int32 i = 0; i < Def->Enemies.Num(); ++i)
+	SpawnEnemies(*Def);
+}
+
+void AEwigfelsMissionDirector::SpawnEnemies(const FEwigfelsMissionDef& Def)
+{
+	// Kleinste Welle, in der noch jemand steht oder noch nicht da ist
+	int32 OpenWave = MAX_int32;
+	bool bMissing = false;
+	for (int32 i = 0; i < Def.Enemies.Num(); ++i)
 	{
-		const FEwigfelsMissionEnemy& E = Def->Enemies[i];
-		if (Enemies.Contains(i) || !FEwigfelsMissionDef::IsInStage(E.Stages, StageId))
+		const FEwigfelsMissionEnemy& E = Def.Enemies[i];
+		if (!IsHere(E.Stages, E.If))
+		{
+			continue;
+		}
+		const TObjectPtr<AActor>* Known = Enemies.Find(i);
+		const AEwigfelsEnemy* Enemy = Known ? Cast<AEwigfelsEnemy>(Known->Get()) : nullptr;
+		bMissing |= !Known;
+		if (!Known || (IsValid(Enemy) && !Enemy->IsDefeated()))
+		{
+			OpenWave = FMath::Min(OpenWave, E.Wave);
+		}
+	}
+	if (!bMissing)
+	{
+		return;
+	}
+	for (int32 i = 0; i < Def.Enemies.Num(); ++i)
+	{
+		const FEwigfelsMissionEnemy& E = Def.Enemies[i];
+		if (Enemies.Contains(i) || E.Wave > OpenWave || !IsHere(E.Stages, E.If))
 		{
 			continue;
 		}
 		const FTransform At(FRotator::ZeroRotator, FindFloor(E.Location) + FVector(0.f, 0.f, 100.f));
-		if (AEwigfelsEnemy* Enemy = World->SpawnActorDeferred<AEwigfelsEnemy>(AEwigfelsEnemy::StaticClass(), At, this, nullptr,
+		if (AEwigfelsEnemy* Enemy = GetWorld()->SpawnActorDeferred<AEwigfelsEnemy>(AEwigfelsEnemy::StaticClass(), At, this, nullptr,
 			ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn))
 		{
 			Enemy->SetCreatureId(E.Creature);
@@ -474,6 +505,43 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 			Enemies.Add(i, Enemy);
 		}
 	}
+}
+
+bool AEwigfelsMissionDirector::IsHere(const TArray<FName>& Stages, const FString& If) const
+{
+	return FEwigfelsMissionDef::IsInStage(Stages, StageId) && (If.IsEmpty() || MetConditions.Contains(If));
+}
+
+void AEwigfelsMissionDirector::CheckConditions(const FEwigfelsMissionDef* Def)
+{
+	MetConditions.Reset();
+	const UEwigfelsWorldStateSubsystem* State = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsWorldStateSubsystem>() : nullptr;
+	if (!Def || !State)
+	{
+		return;
+	}
+	TSet<FString> Asked;
+	auto Ask = [this, State, &Asked](const auto& List)
+	{
+		for (const auto& Item : List)
+		{
+			bool bKnown = Item.If.IsEmpty();
+			if (!bKnown)
+			{
+				Asked.Add(Item.If, &bKnown);
+			}
+			if (!bKnown && State->CheckConditionText(Item.If))
+			{
+				MetConditions.Add(Item.If);
+			}
+		}
+	};
+	Ask(Def->Scenery);
+	Ask(Def->Lights);
+	Ask(Def->Npcs);
+	Ask(Def->Props);
+	Ask(Def->Zones);
+	Ask(Def->Enemies);
 }
 
 void AEwigfelsMissionDirector::SetArenaPaused(bool bPaused)
@@ -600,7 +668,7 @@ void AEwigfelsMissionDirector::CheckZones(const FEwigfelsMissionDef& Def)
 {
 	for (const FEwigfelsMissionZone& Zone : Def.Zones)
 	{
-		if (!FEwigfelsMissionDef::IsInStage(Zone.Stages, StageId) || !HasOpenObjective(TEXT("reach"), Zone.Target))
+		if (!IsHere(Zone.Stages, Zone.If) || !HasOpenObjective(TEXT("reach"), Zone.Target))
 		{
 			continue;
 		}
@@ -699,7 +767,7 @@ bool AEwigfelsMissionDirector::GetMarkerLocation(FName Marker, FVector& OutLocat
 	}
 	for (const FEwigfelsMissionZone& Zone : Def->Zones)
 	{
-		if (Zone.Target == Name && FEwigfelsMissionDef::IsInStage(Zone.Stages, StageId))
+		if (Zone.Target == Name && IsHere(Zone.Stages, Zone.If))
 		{
 			OutLocation = Zone.Location + FVector(0.f, 0.f, 160.f);
 			return true;
@@ -729,7 +797,7 @@ void AEwigfelsMissionDirector::OnRep_Stage()
 		for (int32 i = 0; i < Def->Scenery.Num(); ++i)
 		{
 			const FEwigfelsMissionPart& P = Def->Scenery[i];
-			const bool bWant = FEwigfelsMissionDef::IsInStage(P.Stages, StageId);
+			const bool bWant = IsHere(P.Stages, P.If);
 			if (!bWant && SceneryParts[i])
 			{
 				SceneryParts[i]->DestroyComponent();
@@ -771,7 +839,7 @@ void AEwigfelsMissionDirector::OnRep_Stage()
 		for (int32 i = 0; i < Def->Lights.Num(); ++i)
 		{
 			const FEwigfelsMissionLight& L = Def->Lights[i];
-			const bool bWant = FEwigfelsMissionDef::IsInStage(L.Stages, StageId);
+			const bool bWant = IsHere(L.Stages, L.If);
 			if (!bWant && LightParts[i])
 			{
 				LightParts[i]->DestroyComponent();
@@ -807,8 +875,38 @@ void AEwigfelsMissionDirector::OnRep_Stage()
 			LightParts[i] = Light;
 		}
 	}
+	bool bMoves = false;
+	for (int32 i = 0; Def && i < SceneryParts.Num(); ++i)
+	{
+		bMoves |= SceneryParts[i] && Def->Scenery[i].Moves();
+	}
+	SetActorTickEnabled(bMoves);
 	const FEwigfelsMissionStage* Stage = Def ? Def->Stages.Find(StageId) : nullptr;
 	StartFog(Stage ? Stage->Fog : 1.f);
+}
+
+void AEwigfelsMissionDirector::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	const FEwigfelsMissionDef* Def = FEwigfelsMissionDef::Find(BuiltMission);
+	const float T = GetWorld()->GetTimeSeconds();
+	for (int32 i = 0; Def && i < SceneryParts.Num() && i < Def->Scenery.Num(); ++i)
+	{
+		const FEwigfelsMissionPart& P = Def->Scenery[i];
+		if (!SceneryParts[i] || !P.Moves())
+		{
+			continue;
+		}
+		const float Turn = P.Phase + (P.Circle.Z > 0.f ? T / P.Circle.Z : 0.f);
+		FVector At = P.Transform.GetLocation();
+		if (P.Circle.Z > 0.f)
+		{
+			At += FVector(P.Circle.X * FMath::Cos(Turn * UE_TWO_PI), P.Circle.Y * FMath::Sin(Turn * UE_TWO_PI), 0.f);
+		}
+		At.Z += P.Bob * FMath::Sin(T * 1.3f + P.Phase * UE_TWO_PI * 3.f);
+		const FQuat Rotation = FQuat(FVector::UpVector, FMath::DegreesToRadians(FMath::Fmod(P.Spin * T, 360.f))) * P.Transform.GetRotation();
+		SceneryParts[i]->SetRelativeLocationAndRotation(At, Rotation);
+	}
 }
 
 void AEwigfelsMissionDirector::StartFog(float Scale)

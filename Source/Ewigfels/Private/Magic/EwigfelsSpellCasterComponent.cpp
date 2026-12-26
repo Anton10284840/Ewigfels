@@ -1270,6 +1270,13 @@ EEwigfelsHitResult UEwigfelsSpellCasterComponent::InterceptDamage(FEwigfelsDamag
 			CastSpellInternal(Shield->CounterSpell, Attacker->GetActorLocation(), Attacker, true);
 		}
 		Multicast_Parried(Attacker, Info.HitLocation);
+		// Quest-Ziel {kind: custom, target: Reinklang_Erfolg}
+		const APawn* Pawn = Cast<APawn>(Owner);
+		if (UEwigfelsQuestSubsystem* Quests = Pawn && Pawn->IsPlayerControlled() && GetWorld()->GetGameInstance()
+			? GetWorld()->GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
+		{
+			Quests->ReportEvent(TEXT("custom"), TEXT("Reinklang_Erfolg"));
+		}
 		return EEwigfelsHitResult::Parried;
 	}
 

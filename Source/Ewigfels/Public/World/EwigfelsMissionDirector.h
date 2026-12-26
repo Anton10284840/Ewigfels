@@ -47,6 +47,8 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	/** Nur solange sich Kulisse bewegt (schwebende Teller, Lichtkrone). */
+	virtual void Tick(float DeltaSeconds) override;
 
 	static AEwigfelsMissionDirector* Find(const UWorld* World);
 
@@ -102,7 +104,16 @@ protected:
 	UPROPERTY(ReplicatedUsing = OnRep_Stage)
 	FName StageId;
 
+	/** Erfüllte "if"-Bedingungen der Missions-Daten, beim Betreten der Etappe vom Server geprüft. */
+	UPROPERTY(ReplicatedUsing = OnRep_Stage)
+	TArray<FString> MetConditions;
+
 private:
+	/** Gehört das Teil in die laufende Etappe (und stimmt seine Bedingung)? */
+	bool IsHere(const TArray<FName>& Stages, const FString& If) const;
+	void CheckConditions(const FEwigfelsMissionDef* Def);
+	/** Gegner der Etappe, Welle für Welle. */
+	void SpawnEnemies(const FEwigfelsMissionDef& Def);
 	void Update();
 	/** Spielstand laden oder neues Spiel. false = Figur ist noch nicht da. */
 	bool Boot();
