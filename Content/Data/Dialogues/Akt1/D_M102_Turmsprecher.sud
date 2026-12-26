@@ -106,4 +106,4 @@ Lio: Und? Leg die Hand auf die Glocke. Sie gibt dann eine Rune dazu. Das ist die
     Hannes: Schön! Ich mach dir heute Abend ein Bett direkt am Ofen klar.
 [set flag.Tower_Chosen true]
 [event emotion `happy`]
-Lio: Siehst du? Die Glocke leuchtet jetzt ein bisschen wie du.
+Lio: Na los, deine Glocke wartet. Hand drauf!
