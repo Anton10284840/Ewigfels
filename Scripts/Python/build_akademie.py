@@ -270,7 +270,7 @@ class Graph:
         return (self.node("TextureObjectParameter", parameter_name=name, texture=default, sampler_type=st), "")
 
     def wetter(self, name):
-        return (self.node("CollectionParameter", collection=unreal.load_asset(MAT + "/MPC_Weather"), parameter_name=name), "")
+        return (self.node("CollectionParameter", collection=unreal.load_asset("/Game/Environment/Materials/MPC_Weather"), parameter_name=name), "")
 
     def out(self, node, pin, prop):
         mel.connect_material_property(node, pin, getattr(unreal.MaterialProperty, prop))

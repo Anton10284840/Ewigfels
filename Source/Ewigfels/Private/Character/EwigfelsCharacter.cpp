@@ -40,6 +40,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "InputActionValue.h"
 #include "NiagaraComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
 #include "World/EwigfelsSound.h"
@@ -84,6 +85,18 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 	FollowCamera->SetFieldOfView(DefaultFov);
+	// Schwaches Aufhelllicht von der Kamera her: in Räumen mit Gegenlicht wäre die Figur sonst nur ein schwarzer Umriss
+	FillLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("FillLight"));
+	FillLight->SetupAttachment(FollowCamera);
+	FillLight->SetRelativeLocation(FVector(-150.f, 30.f, 60.f));
+	FillLight->SetIntensityUnits(ELightUnits::Lumens);
+	FillLight->SetIntensity(260.f);
+	FillLight->SetLightColor(FLinearColor(1.f, 0.93f, 0.85f));
+	FillLight->SetAttenuationRadius(650.f);
+	FillLight->SetCastShadows(false);
+	FillLight->SetSpecularScale(0.f);
+	FillLight->SetVolumetricScatteringIntensity(0.f);
+	FillLight->SetVisibility(false);
 
 	Combat = CreateDefaultSubobject<UEwigfelsCombatComponent>(TEXT("Combat"));
 	Combat->SetTeam(EEwigfelsTeam::Player);
@@ -953,6 +966,7 @@ void AEwigfelsCharacter::UpdateCamera(float DeltaSeconds)
 void AEwigfelsCharacter::UpdateCameraFade()
 {
 	// Schiebt eine Wand die Kamera in die Figur, wird die Figur für die eigene Sicht ausgeblendet statt von innen gezeigt
+	FillLight->SetVisibility(true); // nur beim eigenen Spieler
 	const APlayerController* PC = GetController<APlayerController>();
 	const APlayerCameraManager* View = PC ? PC->PlayerCameraManager.Get() : nullptr;
 	const FVector Off = View ? View->GetCameraLocation() - GetActorLocation() : FVector(1000.0);
