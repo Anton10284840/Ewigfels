@@ -169,6 +169,60 @@
         "hood": false,
         "static_mesh": "/Game/Environment/Academy/SM_Kampf_Puppe.SM_Kampf_Puppe"
       }
+    },
+    {
+      "id": "Sandsackpuppe",
+      "name": {
+        "de": "Sandsackpuppe",
+        "en": "Sandbag Dummy"
+      },
+      "faction": "Akademie",
+      "behavior": "ranged",
+      "health": 70,
+      "walk_speed": 0,
+      "run_speed": 0,
+      "aggro_radius": 3000,
+      "attack_range": 2600,
+      "preferred_range": 900,
+      "spells": [
+        "puppe_sandsack"
+      ],
+      "stagger_threshold": 9999,
+      "look": {
+        "body": "#8A6A44",
+        "accent": "#FFD27A",
+        "eyes": "#FFE7B0",
+        "height": 1.0,
+        "hood": false,
+        "static_mesh": "/Game/Environment/Academy/SM_Kampf_Puppe.SM_Kampf_Puppe"
+      }
+    },
+    {
+      "id": "Sandsackpuppe_Meister",
+      "name": {
+        "de": "Meister Grells Lieblingspuppe",
+        "en": "Master Grell's Favourite Dummy"
+      },
+      "faction": "Akademie",
+      "behavior": "ranged",
+      "health": 100000,
+      "walk_speed": 0,
+      "run_speed": 0,
+      "aggro_radius": 3000,
+      "attack_range": 2600,
+      "preferred_range": 900,
+      "spells": [
+        "puppe_sandsack"
+      ],
+      "stagger_threshold": 9999,
+      "look": {
+        "body": "#8A6A44",
+        "accent": "#FFD27A",
+        "eyes": "#FFE7B0",
+        "height": 1.0,
+        "hood": false,
+        "static_mesh": "/Game/Environment/Academy/SM_Kampf_Puppe.SM_Kampf_Puppe"
+      }
     }
   ]
 }

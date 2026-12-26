@@ -44,6 +44,8 @@ public:
 	virtual void Deinitialize() override;
 
 	void Open(UEwigfelsSpellCasterComponent* InHands, UEwigfelsSpellTargetComponent* InLock);
+	/** Beliebige Rune nachzeichnen lassen (Missionen). InOnSolved läuft nur beim Gelingen, nach dem Schließen. */
+	void OpenRune(int32 Seed, int32 Strokes, TFunction<void()> InOnSolved);
 	void Close();
 
 	void Stroke(const FIntPoint& Direction);
@@ -56,8 +58,7 @@ private:
 	void ShowPreview();
 
 	FEwigfelsRunePuzzle Puzzle;
-	TWeakObjectPtr<UEwigfelsSpellCasterComponent> Hands;
-	TWeakObjectPtr<UEwigfelsSpellTargetComponent> Lock;
+	TFunction<void()> OnSolved;
 	double PreviewEnd = 0.0;
 	TSharedPtr<SEwigfelsRuneLockWidget> Widget;
 };

@@ -14,6 +14,7 @@
 #include "World/EwigfelsMissionDirector.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/GameInstance.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
@@ -84,10 +85,17 @@ void AEwigfelsStoryNPC::BeginPlay()
 		GetCapsuleComponent()->SetCapsuleSize(FMath::Min(34.f, 34.f * Def->Height + 4.f), HalfHeightOf(*Def));
 		GetCharacterMovement()->MaxWalkSpeed = Def->WalkSpeed;
 		PlaceholderBody->SetLook(FLinearColor(0.08f, 0.16f, 0.1f), FLinearColor(0.55f, 1.f, 0.6f), FLinearColor(0.85f, 1.f, 0.85f), Def->Height, false);
-		BuildBody(*Def);
+		if (UStaticMesh* Mesh = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(Def->Mesh)))
+		{
+			PlaceholderBody->SetBodyMesh(Mesh, Def->Motion);
+		}
+		else
+		{
+			BuildBody(*Def);
+		}
 	}
 	Super::BeginPlay();
-	if (Def && HasAuthority())
+	if (Def && Def->Mesh.IsNull() && HasAuthority())
 	{
 		DressAs(*Def, this, Appearance);
 	}

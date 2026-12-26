@@ -1,0 +1,107 @@
+{
+ "_quelle": "Content/Data/Dialogues/Akt1/D_M103_Edda_Griffel.sud",
+ "texte": [
+  {
+   "line": 3,
+   "kind": "set",
+   "de": "Magistra Vornholt",
+   "en": "Magistra Vornholt"
+  },
+  {
+   "line": 4,
+   "kind": "set",
+   "de": "Lio",
+   "en": "Lio"
+  },
+  {
+   "line": 5,
+   "kind": "set",
+   "de": "Magister Ollendorf",
+   "en": "Magister Ollendorf"
+  },
+  {
+   "line": 7,
+   "kind": "line",
+   "de": "Nun? Welche Grundrune ist das?",
+   "en": "Well? Which Prime Rune is it?"
+  },
+  {
+   "line": 8,
+   "kind": "choice",
+   "de": "Firn. Er leuchtet kalt und hell.",
+   "en": "Rime. It glows cold and bright."
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Richtig. Woher wissen Sie das?",
+   "en": "Correct. How do you know that?"
+  },
+  {
+   "line": 11,
+   "kind": "line",
+   "de": "... Gleichgültig. Weiter.",
+   "en": "... Never mind. Moving on."
+  },
+  {
+   "line": 12,
+   "kind": "choice",
+   "de": "Keine Ahnung. Glut?",
+   "en": "No idea. Ember?"
+  },
+  {
+   "line": 13,
+   "kind": "line",
+   "de": "Falsch. Aber Sie haben geraten, statt zu schweigen. Das ist ein Anfang.",
+   "en": "Wrong. But you guessed instead of staying silent. That's a start."
+  },
+  {
+   "line": 14,
+   "kind": "choice",
+   "de": "Er leuchtet wie ... Wasser, das gefriert.",
+   "en": "It glows like ... water as it freezes."
+  },
+  {
+   "line": 15,
+   "kind": "line",
+   "de": "Firn. Hübsch formuliert. Nächstes Mal bitte nur der Name.",
+   "en": "Rime. Nicely put. Next time, just the name, please."
+  },
+  {
+   "line": 16,
+   "kind": "line",
+   "de": "Nun: Leichtschein. Drei Grundrunen. Strom, Glanz, Wachs. Mit diesem Siegel heben Sie eine Feder an. Nur eine Feder. Nicht den Tisch.",
+   "en": "Now: Feather Shine. Three Prime Runes. Surge, Gleam, Growth. With this Sigil you lift a feather. One feather. Not the desk."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Verzeihung! Verzeihung, Edda, meine Tische sind ... ach du liebe Güte, die sind hier?",
+   "en": "Excuse me! Excuse me, Edda, my desks are ... oh, good gracious, they're here?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Ihre Tische stehen auf meinen Schülern, Pim.",
+   "en": "Your desks are sitting on my students, Pim."
+  },
+  {
+   "line": 20,
+   "kind": "line",
+   "de": "Sie langweilen sich so schnell! Ich hab nur kurz über Grenzflächenwandlung gesprochen!",
+   "en": "They get bored so quickly! I only talked about interface transmutation for a moment!"
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Klasse. Leichtschein. Nicht auf die Feder. Auf die Tische. Bringen Sie sie Magister Ollendorf zurück.",
+   "en": "Class. Feather Shine. Not on the feather. On the desks. Return them to Magister Ollendorf."
+  },
+  {
+   "line": 22,
+   "kind": "line",
+   "de": "Das ist die beste erste Stunde aller Zeiten.",
+   "en": "Best first lesson ever."
+  }
+ ]
+}

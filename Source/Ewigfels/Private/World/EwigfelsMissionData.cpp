@@ -140,7 +140,10 @@ FEwigfelsMissionNpc FEwigfelsMissionNpc::Parse(const TSharedPtr<FJsonObject>& O,
 	N.Height = FMath::Clamp(Read::Num(O, TEXT("height"), 1.f), 0.4f, 1.3f);
 	N.WalkSpeed = Read::Num(O, TEXT("walk_speed"), N.WalkSpeed);
 	N.Path = Read::VecList(O, TEXT("path"));
+	N.Mesh = Read::Asset(O, TEXT("mesh"));
+	N.Motion = Read::Name(O, TEXT("motion"));
 	N.Stages = Read::Stages(O);
+	N.If = Read::Str(O, TEXT("if"));
 	const Read::FObj* Look = nullptr;
 	if (O->TryGetObjectField(TEXT("look"), Look))
 	{
@@ -190,7 +193,12 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		P.Transform = FTransform(FRotator(Rot.X, Rot.Y, Rot.Z), Vec(O, TEXT("loc")), Vec(O, TEXT("scale"), FVector::OneVector));
 		P.bCollision = Flag(O, TEXT("collision"), true);
 		P.bShadow = Flag(O, TEXT("shadow"), true);
+		P.Circle = Vec(O, TEXT("circle"));
+		P.Phase = Num(O, TEXT("phase"), 0.f);
+		P.Bob = Num(O, TEXT("bob"), 0.f);
+		P.Spin = Num(O, TEXT("spin"), 0.f);
 		P.Stages = EwigfelsMissionJson::Stages(O);
+		P.If = Str(O, TEXT("if"));
 	});
 	bOk = bOk && Each(Root, TEXT("lights"), OutError, [&Out](const FObj& O)
 	{
@@ -205,6 +213,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		L.bShadow = Flag(O, TEXT("shadow"), false);
 		L.Haze = Num(O, TEXT("haze"), L.Haze);
 		L.Stages = EwigfelsMissionJson::Stages(O);
+		L.If = Str(O, TEXT("if"));
 	});
 	bOk = bOk && Each(Root, TEXT("npcs"), OutError, [&Out, &OutError](const FObj& O)
 	{
@@ -220,12 +229,24 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		P.Marker = Name(O, TEXT("marker"));
 		P.Prompt = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("prompt")));
 		P.Spots = VecList(O, TEXT("spots"));
+		P.Wrong = VecList(O, TEXT("wrong"));
+		TArray<FString> PlateMeshes;
+		O->TryGetStringArrayField(TEXT("plates"), PlateMeshes);
+		for (const FString& PlateMesh : PlateMeshes)
+		{
+			P.PlateMeshes.Add(FSoftObjectPath(PlateMesh));
+		}
+		P.Strokes = FMath::RoundToInt(Num(O, TEXT("strokes"), 0.f));
+		P.Yaw = Num(O, TEXT("yaw"), 0.f);
+		P.Speed = Num(O, TEXT("speed"), P.Speed);
+		P.Home = Vec(O, TEXT("home"));
 		P.Steps = FMath::Max(1, FMath::RoundToInt(Num(O, TEXT("steps"), 1.f)));
 		P.Says = Texts(O, TEXT("says"));
 		P.bGround = Flag(O, TEXT("ground"), false);
 		P.Mesh = Asset(O, TEXT("mesh"));
 		P.FlameHeight = Num(O, TEXT("flame_height"), 0.f);
 		P.Stages = EwigfelsMissionJson::Stages(O);
+		P.If = Str(O, TEXT("if"));
 	});
 	bOk = bOk && Each(Root, TEXT("zones"), OutError, [&Out](const FObj& O)
 	{
@@ -234,13 +255,16 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		Z.Location = Vec(O, TEXT("loc"));
 		Z.Radius = Num(O, TEXT("radius"), Z.Radius);
 		Z.Stages = EwigfelsMissionJson::Stages(O);
+		Z.If = Str(O, TEXT("if"));
 	});
 	bOk = bOk && Each(Root, TEXT("enemies"), OutError, [&Out](const FObj& O)
 	{
 		FEwigfelsMissionEnemy& E = Out.Enemies.AddDefaulted_GetRef();
 		E.Creature = Name(O, TEXT("creature"));
 		E.Location = Vec(O, TEXT("loc"));
+		E.Wave = FMath::RoundToInt(Num(O, TEXT("wave"), 0.f));
 		E.Stages = EwigfelsMissionJson::Stages(O);
+		E.If = Str(O, TEXT("if"));
 	});
 	bOk = bOk && Each(Root, TEXT("stages"), OutError, [&Out](const FObj& O)
 	{
