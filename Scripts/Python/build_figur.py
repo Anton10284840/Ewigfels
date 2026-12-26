@@ -1,9 +1,10 @@
 """Baut die Spielfigur aus den Blender-Teilen (Scripts/Blender/figur_*.py) in Unreal ein.
 
-Im Editor:  py Scripts/Python/build_figur.py [import] [material]   (ohne Angabe: beides)
-Quelle: Saved/Figur/*.fbx + T_Haar.png. Ziel: /Game/Characters/Player/** (Pfade wie in Appearance.json).
+Im Editor:  py Scripts/Python/build_figur.py [import] [material] [nur=<Stück,…>]   (ohne Angabe: beides)
+Quelle: Saved/Figur/*.fbx + T_*.png (Haarkarten) + koepfe.json, Hautbilder in Saved/MH. Ziel: /Game/Characters/Player/** (Pfade wie in Appearance.json).
 Gesicht, Augen und Haut-Texturen kommen vom MetaHuman „Kellan“ im Projekt.
 """
+import json
 import os
 import sys
 
@@ -63,14 +64,15 @@ STOFF = RAUSCH + BUMP + """
 float3 a = abs(PN); float2 u = a.x > max(a.y, a.z) ? P.yz : (a.y > a.z ? P.xz : P.xy);
 float3 d1 = Zone < 0.5 ? Dye1 : (Zone < 1.5 ? Dye2 : Dye3);
 float gross = R.f(P / 13), fein = R.n(P * 3.1);
-float f = FabricIndex; float nah = saturate(1.6 - fwidth(u.x) * 9);
+float f = FabricIndex; float gr = max(a.x, max(a.y, a.z));   // wo die Projektion kippt (Falten), blendet das Muster aus
+float nah = saturate(1.6 - fwidth(u.x) * 9) * smoothstep(0.02, 0.2, gr - (a.x + a.y + a.z - gr - min(a.x, min(a.y, a.z))));
 // Wolle: Fischgrat, Leinen: Leinwand, Leder: Narben, Samt: Flor
 float2 q = u * 5.2; float grat = frac(q.y + abs(frac(q.x * 0.25) - 0.5) * 4); float wolle = smoothstep(0, 0.5, grat) * smoothstep(1, 0.5, grat);
 float2 l = u * 14; float leinen = 0.5 + 0.25 * sin(l.x * 3.14159) * sin(l.y * 3.14159) + 0.25 * R.n(float3(u.x * 1.3, u.y * 17, 1));
 float leder = R.f(P * 1.7) * 0.7 + R.n(P * 6) * 0.3;
 float h = f < 0.5 ? wolle : (f < 1.5 ? leinen : (f < 2.5 ? leder : fein * 0.3));
 float3 V1 = normalize(V); float sein = pow(1 - saturate(abs(dot(N, V1))), f > 2.5 ? 2.0 : 3.5);
-float3 col = d1 * lerp(1, lerp(0.62, 1.22, h), f > 2.5 ? 0.25 : 0.75 * nah + 0.1) * lerp(0.80, 1.14, gross);
+float3 col = d1 * lerp(1, lerp(0.62, 1.22, h), (f > 2.5 ? 0.25 : 0.6) * nah) * lerp(0.80, 1.14, gross);
 // Muster nur auf der Hauptfarbe
 if (Zone < 0.5 && PatternIndex > 0.5) {
   float m = 0;
@@ -101,10 +103,8 @@ return saturate(c) * lerp(1, 0.7, Wet);
 HAUT = """
 float3 c = Texture2DSample(Tex, TexSampler, UV).rgb, m = Texture2DSampleLevel(Tex, TexSampler, float2(Mx, My), 7).rgb;
 float3 d = c / max(m, 0.004); float hell = dot(SkinColor, float3(0.3, 0.59, 0.11));
-d = pow(max(d, 0.02), lerp(1.0, 0.62, saturate(hell * 2)));
-float3 col = lerp(dot(SkinColor, 0.333), SkinColor, 0.92) * d * 0.62;   // echte Haut wirft höchstens rund 60 % zurück
-col.r *= lerp(1.0, 1.02, saturate(hell * 2));
-Rout = lerp(saturate(0.50 - (dot(d, 0.333) - 1) * 0.10), 0.26, Wet * 0.6);
+float3 col = pow(SkinColor, 0.8) * float3(0.45, 0.32, 0.30) * d;   // Farbfeld -> Rückstrahlung echter Haut (an den Vorlagen gemessen)
+Rout = lerp(saturate(0.54 - (dot(d, 0.333) - 1) * 0.10), 0.26, Wet * 0.6);
 Oout = lerp(0.42, 0.62, saturate(hell * 2));
 return saturate(col);
 """
@@ -117,19 +117,18 @@ float q = saturate(r / Iris);
 float3 c = Farbe * lerp(0.55, 1.55, f1 * 0.6 + f2 * 0.4) * lerp(1.5, 0.75, q);
 c = lerp(c, c * 0.18, smoothstep(0.80, 1.0, q)); c = lerp(c, 0.004, pupille);
 float ader = smoothstep(0.5, 0.0, abs(sin(w * 7 + r * 18) + 0.6 * sin(w * 19 + r * 33))) * smoothstep(0.2, 0.45, r);
-float3 weiss = float3(0.62, 0.58, 0.55) * lerp(1, 0.72, smoothstep(0.2, 0.42, r)); weiss = lerp(weiss, float3(0.5, 0.2, 0.17), ader * 0.22);
+float3 weiss = float3(0.42, 0.39, 0.37) * lerp(1, 0.72, smoothstep(0.2, 0.42, r)); weiss = lerp(weiss, float3(0.5, 0.2, 0.17), ader * 0.22);
 Eout = Farbe * iris * (1 - pupille) * 0.03;
 return lerp(weiss, c, iris);
 """
 
 HAAR = """
 float4 t = Texture2DSample(Tex, TexSampler, UV);
-float tiefe = 1 - UV.y;
-float3 c = lerp(HairColor, HairTipColor, smoothstep(0.35, 1, tiefe));
-c *= lerp(0.55, 1.45, t.g) * lerp(0.62, 1.1, smoothstep(0, 0.3, tiefe));
+float3 c = lerp(HairColor, HairTipColor, smoothstep(0.35, 1, t.b));   // t: Deckung, Strähne, Wurzel -> Spitze
+c *= lerp(0.7, 1.35, t.g) * lerp(0.6, 1.1, smoothstep(0, 0.3, t.b));
 float n = frac(52.9829189 * frac(dot(SP.xy, float2(0.06711056, 0.00583715))) + 0.618 * fmod(FI, 8));
 float3 hk = (P - float3(0, -1.2, 160)) / float3(8.9, 10.8, 11.6); bool weg = HutSchnitt < 0 ? (dot(hk, hk) > 1 || P.z < 148) : P.z > HutSchnitt;
-Aout = weg ? 0 : saturate(t.r * 1.7 - 0.12) - (n - 0.5) * 0.5;
+Aout = weg ? 0 : saturate(t.r * Deckung) - (n - 0.5) * 0.5;
 return saturate(c);
 """
 
@@ -144,6 +143,37 @@ return saturate(c);
 
 def tex(pfad):
     return ak.load(pfad)
+
+
+def inst(name, eltern, scal=None, vec=None, texs=None):
+    n = "MI_Figur_" + name
+    p = "%s/%s" % (MAT, n)
+    mi = unreal.load_asset(p) if eal.does_asset_exist(p) else tools.create_asset(n, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.clear_all_material_instance_parameters(mi)
+    mel.set_material_instance_parent(mi, eltern)
+    for k, v in (scal or {}).items():
+        mel.set_material_instance_scalar_parameter_value(mi, k, v)
+    for k, v in (vec or {}).items():
+        mel.set_material_instance_vector_parameter_value(mi, k, unreal.LinearColor(*v, 1))
+    for k, v in (texs or {}).items():
+        mel.set_material_instance_texture_parameter_value(mi, k, v)
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi)
+    return mi
+
+
+def bild(datei, name, wohin, art):
+    """PNG -> Textur; art: haar, haut oder normal."""
+    t = unreal.AssetImportTask()
+    t.filename, t.destination_path, t.destination_name, t.automated, t.replace_existing, t.save = datei, wohin, name, True, True, False
+    tools.import_asset_tasks([t])
+    x, C = ak.load("%s/%s" % (wohin, name)), unreal.TextureCompressionSettings
+    x.set_editor_property("compression_settings", {"haar": C.TC_MASKS, "haut": C.TC_DEFAULT, "normal": C.TC_NORMALMAP}[art])
+    x.set_editor_property("srgb", art == "haut")
+    if art == "haar":
+        x.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_SHARPEN4)
+    eal.save_loaded_asset(x)
+    return x
 
 
 def bau_material():
@@ -204,7 +234,7 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
     g.out(c, "return", "MP_BASE_COLOR"); g.out(c, "Rout", "MP_ROUGHNESS"); g.out(c, "Oout", "MP_OPACITY")
     nt = g.node("TextureSampleParameter2D", parameter_name="Normal", texture=tex(KELLAN + "/Face/Textures/T_HeadLOD1_Normal"), sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
     g.out(nt, "RGB", "MP_NORMAL")
-    g.out(g.scalar("Spec", .38)[0], "", "MP_SPECULAR")
+    g.out(g.scalar("Spec", .30)[0], "", "MP_SPECULAR")
     haut = g.fertig()
 
     def auge(name, param):
@@ -225,9 +255,9 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
         i = {"UV": (g.node("TextureCoordinate"), ""), "HairColor": g.farbe("HairColor", (.06, .03, .015)), "P": g.fest("Position"), "HutSchnitt": g.scalar("HutSchnitt", 1000),
              "SP": (g.node("Custom", code="return Parameters.SvPosition.xyz;", output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3), ""), "FI": (fi, "")}
         if name.endswith("Haar"):
-            i.update(HairTipColor=g.farbe("HairTipColor", (.06, .03, .015)), Tex=g.textur("Straehnen", tex(ZIEL + "/Hair/T_Haar"), "m"))
+            i.update(HairTipColor=g.farbe("HairTipColor", (.06, .03, .015)), Tex=g.textur("Straehnen", tex(ZIEL + "/Hair/T_Haar"), "m"), Deckung=g.scalar("Deckung", 1.5))
         else:
-            i.update(Dichte=g.scalar("Dichte", 1.6))
+            i.update(Dichte=g.scalar("Dichte", 1.0))
         c = g.custom(code, i, {"Aout": 1})
         g.out(c, "return", "MP_BASE_COLOR"); g.out(c, "Aout", "MP_OPACITY_MASK")
         g.out(g.scalar("Rau", .42 if name.endswith("Haar") else .8)[0], "", "MP_ROUGHNESS"); g.out(g.scalar("Spec", .35)[0], "", "MP_SPECULAR")
@@ -246,53 +276,43 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
     g.out(c, "", "MP_EMISSIVE_COLOR"); g.out(g.farbe("Tint", (.3, .2, .1))[0], "", "MP_BASE_COLOR"); g.out(g.scalar("Rau", .1)[0], "", "MP_ROUGHNESS")
     g.fertig()
 
-    def inst(name, eltern, scal=None, vec=None, texs=None):
-        n = "MI_Figur_" + name
-        p = "%s/%s" % (MAT, n)
-        mi = unreal.load_asset(p) if eal.does_asset_exist(p) else tools.create_asset(n, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-        mel.clear_all_material_instance_parameters(mi)
-        mel.set_material_instance_parent(mi, eltern)
-        for k, v in (scal or {}).items():
-            mel.set_material_instance_scalar_parameter_value(mi, k, v)
-        for k, v in (vec or {}).items():
-            mel.set_material_instance_vector_parameter_value(mi, k, unreal.LinearColor(*v, 1))
-        for k, v in (texs or {}).items():
-            mel.set_material_instance_texture_parameter_value(mi, k, v)
-        mel.update_material_instance(mi)
-        eal.save_loaded_asset(mi)
     for z in (1, 2, 3):
         inst("Stoff%d" % z, stoff, {"Zone": z - 1})
         inst("Wind%d" % z, stoff, {"Zone": z - 1, "Wind": 1.6})
     inst("Leder", leder)
     inst("Metall", leder, {"Art": 1}, {"Tint": (.78, .52, .22)})
-    inst("Haut_Kopf", haut)
     inst("Haut_Koerper", haut, None, None, {"Farbe": tex(KELLAN + "/Body/Textures/T_Body_BaseColor"), "Normal": tex(KELLAN + "/Body/Textures/T_Body_Normal")})
-    kappe = unreal.load_asset(MAT + "/M_Figur_Kappe")
-    inst("Stoppeln", kappe, {"Dichte": .30})
-    inst("Flaum", kappe, {"Dichte": .20})
     log("Materialien fertig")
 
 
-EIGEN = {"Haut": "MI_Figur_Haut_Kopf", "AugeL": "M_Figur_AugeL", "AugeR": "M_Figur_AugeR", "Haar": "M_Figur_Haar", "Kappe": "M_Figur_Kappe",
+EIGEN = {"AugeL": "M_Figur_AugeL", "AugeR": "M_Figur_AugeR", "Haar": "M_Figur_Haar", "Kappe": "M_Figur_Kappe",
          "Glas": "M_Figur_Glas", "Quarz": "M_Figur_Quarz"}
 FREMD = {"Zaehne": "teeth_shader", "Traenen": "saliva_shader", "Traenen2": "eyeEdge", "Augenschatten": "eyeshell", "Wimpern": "eyelashes_HiLOD", "Knorpel": "cartilage"}
 
 
+HAARIG = ("haar_", "bart_", "brauen_")
+
+
 def bau_import():
     nur = [a[4:].split(",") for a in sys.argv if a.startswith("nur=")]
-    tx = unreal.AssetImportTask()
-    tx.filename, tx.destination_path, tx.automated, tx.replace_existing, tx.save = os.path.join(QUELLE, "T_Haar.png"), ZIEL + "/Hair", True, True, False
-    tools.import_asset_tasks([tx])
-    t = unreal.load_asset(ZIEL + "/Hair/T_Haar")
-    t.set_editor_property("srgb", False)
-    t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
-    t.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_SHARPEN4)
-    eal.save_loaded_asset(t)
+    if not eal.does_asset_exist(ZIEL + "/Hair/T_Haar"):   # Vorgabe im Grundmaterial
+        bild(os.path.join(QUELLE, "T_haar_kurz_wirr.png"), "T_Haar", ZIEL + "/Hair", "haar")
     if not eal.does_asset_exist(MAT + "/M_Figur_Haar"):
         bau_material()
     kellan = {str(m.material_slot_name): m.material_interface for m in unreal.load_asset(KELLAN + "/Face/Kellan_FaceMesh").materials}
     skel = unreal.load_asset(SKELETT)
     dateien = sorted(f[:-4] for f in os.listdir(QUELLE) if f.endswith(".fbx") and (not nur or f[:-4] in nur[0]))
+    with open(os.path.join(QUELLE, "koepfe.json")) as f:
+        vorlage = json.load(f)
+    eigen = {}   # Stück -> eigenes Material mit seinen Bildern
+    for n in dateien:
+        kopf = vorlage.get(n[3:].lower()) if n.startswith("SK_Kopf_") else None
+        if kopf:
+            mh = os.path.join(os.path.dirname(QUELLE), "MH", kopf)
+            eigen[n] = inst("Haut_" + n[3:], ak.load(MAT + "/M_Figur_Haut"), None, None, {"Farbe": bild(mh + "_BASECOLOR.png", "T_%s_Farbe" % n[3:], ordner(n), "haut"),
+                                                                                         "Normal": bild(mh + "_NORMAL.png", "T_%s_Normal" % n[3:], ordner(n), "normal")})
+        elif n.startswith(HAARIG):
+            eigen[n] = inst("Haar_" + n, ak.load(MAT + "/M_Figur_Haar"), {"Deckung": 1.5 if n.startswith("haar_") else 3.5}, None, {"Straehnen": bild(os.path.join(QUELLE, "T_%s.png" % n), "T_" + n, ordner(n), "haar")})
     aufgaben = []
     for n in dateien:
         ui = unreal.FbxImportUI()
@@ -304,7 +324,7 @@ def bau_import():
         d.set_editor_property("update_skeleton_reference_pose", False)
         d.set_editor_property("use_t0_as_ref_pose", False)
         d.set_editor_property("preserve_smoothing_groups", True)
-        d.set_editor_property("import_morph_targets", n.startswith(("bart_", "brauen_")))
+        d.set_editor_property("import_morph_targets", n.startswith(HAARIG + ("SK_kopf_", "SK_gesicht_")))
         a = unreal.AssetImportTask()
         a.filename, a.destination_path = os.path.join(QUELLE, n + ".fbx"), ordner(n)
         a.automated, a.replace_existing, a.save, a.options = True, True, False, ui
@@ -326,15 +346,15 @@ def bau_import():
                 mi = ak.load(MAT + "/MI_Figur_Haut_Koerper")
             elif name.startswith("Stoff") and n.split("SK_")[-1].split("_")[0] in ("umhang",):
                 mi = ak.load(MAT + "/MI_Figur_" + name.replace("Stoff", "Wind"))
-            elif name == "Kappe" and n in ("bart_flaum", "bart_dreitage"):
-                mi = ak.load(MAT + "/MI_Figur_" + ("Flaum" if n == "bart_flaum" else "Stoppeln"))
+            elif name in ("Haut", "Haar") and n in eigen:
+                mi = eigen[n]
             else:
                 mi = ak.load(MAT + "/" + EIGEN.get(name, "MI_Figur_" + name))
             s.material_interface = mi
             liste.append(s)
         m.set_editor_property("materials", liste)
         try:
-            if not n.startswith(("haar_", "bart_", "brauen_")):   # Haarkarten zerfallen beim Ausdünnen
+            if not n.startswith(HAARIG):   # Haarkarten zerfallen beim Ausdünnen
                 sms.regenerate_lod(m, 3, True, False)
         except Exception as e:
             ak.warn("LOD %s: %s" % (n, e))
@@ -346,8 +366,6 @@ def bau_import():
 if __name__ == "__main__":
     was = [a for a in sys.argv[1:] if a in ("import", "material")] or ["material", "import"]
     eal.make_directory(MAT)
-    if "import" in was and not eal.does_asset_exist(ZIEL + "/Hair/T_Haar"):
-        pass
     if "material" in was and eal.does_asset_exist(ZIEL + "/Hair/T_Haar"):
         bau_material()
     if "import" in was:

@@ -59,7 +59,7 @@
     "en": "Sunny"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_01.SK_Kopf_01",
-   "skin": "#F6DCC8",
+   "skin": "#F0D2BE",
    "unlock": "start",
    "morph": "kopf_01"
   },
@@ -70,7 +70,7 @@
     "en": "Dreamy"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_02.SK_Kopf_02",
-   "skin": "#EFC9AE",
+   "skin": "#E6BEA4",
    "unlock": "start",
    "morph": "kopf_02"
   },
@@ -81,7 +81,7 @@
     "en": "Cheeky"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_03.SK_Kopf_03",
-   "skin": "#E3B28F",
+   "skin": "#CF9E7C",
    "unlock": "start",
    "morph": "kopf_03"
   },
@@ -92,7 +92,7 @@
     "en": "Gentle"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_04.SK_Kopf_04",
-   "skin": "#D49E78",
+   "skin": "#B98261",
    "unlock": "start",
    "morph": "kopf_04"
   },
@@ -114,7 +114,7 @@
     "en": "Curious"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_06.SK_Kopf_06",
-   "skin": "#A86E4A",
+   "skin": "#D3A488",
    "unlock": "start",
    "morph": "kopf_06"
   },
@@ -125,7 +125,7 @@
     "en": "Calm"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_07.SK_Kopf_07",
-   "skin": "#8E5A3B",
+   "skin": "#A86E4A",
    "unlock": "start",
    "morph": "kopf_07"
   },
@@ -136,7 +136,7 @@
     "en": "Radiant"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_08.SK_Kopf_08",
-   "skin": "#74472D",
+   "skin": "#DDC0AE",
    "unlock": "start",
    "morph": "kopf_08"
   },
@@ -147,7 +147,7 @@
     "en": "Wild"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_09.SK_Kopf_09",
-   "skin": "#5B3622",
+   "skin": "#B98A6A",
    "unlock": "start",
    "morph": "kopf_09"
   },
@@ -158,7 +158,7 @@
     "en": "Noble"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_10.SK_Kopf_10",
-   "skin": "#432719",
+   "skin": "#E3BFA3",
    "unlock": "start",
    "morph": "kopf_10"
   },
@@ -169,7 +169,7 @@
     "en": "Impish"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_11.SK_Kopf_11",
-   "skin": "#F2D5C4",
+   "skin": "#74472D",
    "unlock": "start",
    "morph": "kopf_11"
   },
@@ -180,9 +180,53 @@
     "en": "Serious"
    },
    "asset": "/Game/Characters/Player/Heads/SK_Kopf_12.SK_Kopf_12",
-   "skin": "#C9967A",
+   "skin": "#D8A98A",
    "unlock": "start",
    "morph": "kopf_12"
+  },
+  {
+   "id": "kopf_13",
+   "name": {
+    "de": "Stolz",
+    "en": "Proud"
+   },
+   "asset": "/Game/Characters/Player/Heads/SK_Kopf_13.SK_Kopf_13",
+   "skin": "#5B3622",
+   "unlock": "start",
+   "morph": "kopf_13"
+  },
+  {
+   "id": "kopf_14",
+   "name": {
+    "de": "Leise",
+    "en": "Quiet"
+   },
+   "asset": "/Game/Characters/Player/Heads/SK_Kopf_14.SK_Kopf_14",
+   "skin": "#E6BEA4",
+   "unlock": "start",
+   "morph": "kopf_14"
+  },
+  {
+   "id": "kopf_15",
+   "name": {
+    "de": "Kühn",
+    "en": "Daring"
+   },
+   "asset": "/Game/Characters/Player/Heads/SK_Kopf_15.SK_Kopf_15",
+   "skin": "#D8A98A",
+   "unlock": "start",
+   "morph": "kopf_15"
+  },
+  {
+   "id": "kopf_16",
+   "name": {
+    "de": "Klar",
+    "en": "Clear"
+   },
+   "asset": "/Game/Characters/Player/Heads/SK_Kopf_16.SK_Kopf_16",
+   "skin": "#F0D2BE",
+   "unlock": "start",
+   "morph": "kopf_16"
   }
  ],
  "palettes": {
