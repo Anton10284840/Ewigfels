@@ -1,0 +1,101 @@
+"""
+Tiere aus Scripts/Blender/tiere.py (Saved/Tiere/<Name>/SK_*.fbx, A_*.fbx) nach /Game/Characters/Tiere/<Name> holen: Netz mit Nanite, Ragdoll-Körper, Bewegungen, Material.
+Aufruf im Editor: build_tiere.py <Name> ... [nurbewegung]
+"""
+import glob
+import os
+import sys
+
+import unreal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+alt_argv, sys.argv = sys.argv, ["x", "nichts"]
+import build_akademie as ak  # noqa: E402
+
+sys.argv = alt_argv
+eal, tools = unreal.EditorAssetLibrary, unreal.AssetToolsHelpers.get_asset_tools()
+ZIEL = "/Game/Characters/Tiere"
+QUELLE = os.path.join(unreal.SystemLibrary.get_project_directory(), "Saved", "Tiere")
+ak.MAT = ZIEL + "/Materialien"
+
+# Farbe steckt fertig in den UV-Sätzen (sRGB), siehe tiere.py. Nässe dunkelt das Fell und macht es glänzend.
+TIER = """
+float3 c = pow(saturate(float3(RG, B.x)), 2.2) * Hell;
+Rout = lerp(Rau, 0.22, Wet * 0.6);
+Eout = c * Glut;
+return c * lerp(1, 0.6, Wet);
+"""
+
+
+def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0):
+    g = ak.Graph(name)
+    g.m.set_editor_property("used_with_skeletal_mesh", True)
+    g.m.set_editor_property("two_sided", zweiseitig)
+    wet = (g.node("CollectionParameter", collection=unreal.load_asset("/Game/Environment/Materials/MPC_Weather"), parameter_name="Wetness"), "")
+    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut)}, {"Rout": 1, "Eout": 3})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Rout", "MP_ROUGHNESS"), ("Eout", "MP_EMISSIVE_COLOR")):
+        g.out(c, pin, p)
+    g.out(g.scalar("Spec", spec)[0], "", "MP_SPECULAR")
+    return g.fertig()
+
+
+def aufgabe(datei, ziel, ui):
+    t = unreal.AssetImportTask()
+    t.filename, t.destination_path, t.options = datei, ziel, ui
+    t.automated, t.replace_existing, t.save = True, True, False
+    tools.import_asset_tasks([t])
+
+
+def netz(name, stoffe):
+    ordner = "%s/%s" % (ZIEL, name)
+    ui = unreal.FbxImportUI()
+    for k, v in dict(import_mesh=True, import_as_skeletal=True, import_animations=False, import_materials=False, import_textures=False, create_physics_asset=False,
+                     automated_import_should_detect_type=False, mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH).items():
+        ui.set_editor_property(k, v)
+    d = ui.skeletal_mesh_import_data
+    d.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+    aufgabe(os.path.join(QUELLE, name, "SK_%s.fbx" % name), ordner, ui)
+    m = unreal.load_asset("%s/SK_%s" % (ordner, name))
+    liste = []
+    for s in m.materials:
+        s.set_editor_property("material_interface", stoffe[str(s.material_slot_name).split(".")[0]])
+        liste.append(s)
+    m.set_editor_property("materials", liste)
+    n = m.get_editor_property("nanite_settings")
+    n.set_editor_property("enabled", True)
+    m.set_editor_property("nanite_settings", n)
+    pa = "%s/PA_%s" % (ordner, name)
+    if not eal.does_asset_exist(pa):                             # Ragdoll-Körper am Netz bauen und umbenennen
+        neu = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem).create_physics_asset(m, True)
+        eal.rename_loaded_asset(neu, pa)
+    m.set_editor_property("physics_asset", unreal.load_asset(pa))
+    koerper = [str(b.get_editor_property("bone_name")) for b in (unreal.find_object(unreal.load_asset(pa), "SkeletalBodySetup_%d" % i) for i in range(80)) if b]
+    eal.save_directory(ordner, only_if_is_dirty=False)
+    unreal.log("TIERE %s Netz, Grenzen %s, Körper %d: %s" % (name, m.get_bounds().box_extent, len(koerper), ",".join(koerper)))
+    return m
+
+
+def bewegungen(name):
+    ordner = "%s/%s" % (ZIEL, name)
+    skelett = unreal.load_asset("%s/SK_%s" % (ordner, name)).get_editor_property("skeleton")
+    for datei in sorted(glob.glob(os.path.join(QUELLE, name, "A_*.fbx"))):
+        ui = unreal.FbxImportUI()
+        for k, v in dict(import_animations=True, import_mesh=False, import_materials=False, import_textures=False, automated_import_should_detect_type=False,
+                         skeleton=skelett, mesh_type_to_import=unreal.FBXImportType.FBXIT_ANIMATION).items():
+            ui.set_editor_property(k, v)
+        ui.anim_sequence_import_data.set_editor_property("import_bone_tracks", True)
+        ui.anim_sequence_import_data.set_editor_property("remove_redundant_keys", False)
+        aufgabe(datei, ordner, ui)
+        a = unreal.load_asset("%s/%s" % (ordner, os.path.basename(datei)[:-4]))
+        eal.save_loaded_asset(a)
+        unreal.log("TIERE %s %.2f s" % (a.get_name(), a.get_play_length()))
+
+
+unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
+arg = sys.argv[1:]
+if "nurbewegung" not in arg:
+    STOFFE = {"TierHaut": material("M_Tier_Haut", 0.55, 0.35), "TierFell": material("M_Tier_Fell", 0.62, 0.25, zweiseitig=True), "TierAuge": material("M_Tier_Auge", 0.06, 0.6, glut=0.10)}
+for tier in [a for a in arg if a != "nurbewegung"]:
+    if "nurbewegung" not in arg:
+        netz(tier, STOFFE)
+    bewegungen(tier)

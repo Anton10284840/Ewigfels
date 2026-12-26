@@ -1,6 +1,24 @@
 {
   "_doc": "Kampfwerte aller Gegner und Bosse aus Akt 1. id = Quest-Ziel. Bosse haben hier nur ihre Grundwerte, Phasen brauchen noch Code. Ohne mesh steht der Platzhalter-Körper. anim_sets gilt nur für die eigene Datei, darum die Kopie aus Phase3_Gegner.json.",
   "anim_sets": {
+    "firnfuchs": {
+      "path": "/Game/Characters/Tiere/Firnfuchs",
+      "physics": "/Game/Characters/Tiere/Firnfuchs/PA_Firnfuchs.PA_Firnfuchs",
+      "clip_speed": 225, "run_speed": 480,
+      "idle": "A_Firnfuchs_Stehen", "fwd": "A_Firnfuchs_Gehen", "run": "A_Firnfuchs_Rennen", "bwd": "A_Firnfuchs_Rueckwaerts", "left": "A_Firnfuchs_Links", "right": "A_Firnfuchs_Rechts",
+      "air": "A_Firnfuchs_Luft", "stun": "A_Firnfuchs_Benommen", "get_up": "A_Firnfuchs_Aufstehen",
+      "hit": ["A_Firnfuchs_TrefferVorn", "A_Firnfuchs_TrefferHinten", "A_Firnfuchs_TrefferLinks", "A_Firnfuchs_TrefferRechts"],
+      "cast": [{ "clip": "A_Firnfuchs_Biss", "release": 0.46 }]
+    },
+    "borkenbaer": {
+      "path": "/Game/Characters/Tiere/Borkenbaer",
+      "physics": "/Game/Characters/Tiere/Borkenbaer/PA_Borkenbaer.PA_Borkenbaer",
+      "clip_speed": 132, "run_speed": 547,
+      "idle": "A_Borkenbaer_Stehen", "fwd": "A_Borkenbaer_Gehen", "run": "A_Borkenbaer_Rennen", "bwd": "A_Borkenbaer_Rueckwaerts", "left": "A_Borkenbaer_Links", "right": "A_Borkenbaer_Rechts",
+      "air": "A_Borkenbaer_Luft", "stun": "A_Borkenbaer_Benommen", "get_up": "A_Borkenbaer_Aufstehen",
+      "hit": ["A_Borkenbaer_TrefferVorn", "A_Borkenbaer_TrefferHinten", "A_Borkenbaer_TrefferLinks", "A_Borkenbaer_TrefferRechts"],
+      "cast": [{ "clip": "A_Borkenbaer_Hieb", "release": 0.50 }, { "clip": "A_Borkenbaer_Biss", "release": 0.46 }]
+    },
     "gideon": {
       "path": "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations",
       "physics": "/Game/Characters/Gegner/PA_Gideon.PA_Gideon",
@@ -71,7 +89,7 @@
       "spells": ["fuchs_biss", "fuchs_satz"],
       "element_mult": {"Glut": 1.5, "Strom": 1.25, "Firn": 0.5},
       "stagger_threshold": 12,
-      "look": {"body": "#DCEBF5", "accent": "#9AD8FF", "eyes": "#FF4040", "height": 0.6, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Fuchs.SM_Kreatur_Fuchs", "motion": "trot"}
+      "look": {"body": "#DCEBF5", "accent": "#9AD8FF", "eyes": "#FF4040", "height": 0.6, "hood": false, "mesh": "/Game/Characters/Tiere/Firnfuchs/SK_Firnfuchs.SK_Firnfuchs", "anim_set": "firnfuchs" }
     },
     {
       "id": "Borkenbaer",
@@ -88,7 +106,7 @@
       "spells": ["baer_pranke", "baer_ansturm"],
       "element_mult": {"Glut": 1.5, "Wachs": 0.5, "Grund": 0.75},
       "stagger_threshold": 30,
-      "look": {"body": "#5A4028", "accent": "#8FA85A", "eyes": "#FFC860", "height": 1.5, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Baer.SM_Kreatur_Baer", "motion": "trot"}
+      "look": {"body": "#5A4028", "accent": "#8FA85A", "eyes": "#FFC860", "height": 1.5, "hood": false, "mesh": "/Game/Characters/Tiere/Borkenbaer/SK_Borkenbaer.SK_Borkenbaer", "anim_set": "borkenbaer" }
     },
     {
       "id": "Fluchsaenger_Lehrling",

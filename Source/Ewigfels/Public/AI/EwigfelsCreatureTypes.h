@@ -36,6 +36,8 @@ struct EWIGFELS_API FEwigfelsAnimSet
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Idle;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Fwd;
+	/** Galopp der Vierbeiner (optional), dazu RunSpeed. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Run;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Bwd;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Left;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Right;
@@ -50,6 +52,7 @@ struct EWIGFELS_API FEwigfelsAnimSet
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath Physics;
 	/** Tempo (cm/s), für das die Lauf-Clips gemacht sind. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float ClipSpeed = 480.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float RunSpeed = 0.f;
 };
 
 USTRUCT(BlueprintType)

@@ -16,7 +16,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import akademie_bauteile as ab  # noqa: E402
-from akademie_bauteile import Teil, _pfeiler, _stab, bogen, dachflaeche, fiale, gaube, gedreht, gesims, helm, orient, platte_schraeg, profil, stein_farbe  # noqa: E402
+from akademie_bauteile import Teil, _pfeiler, _stab, bogen, dachflaeche, fiale, gaube, gedreht, gesims, orient, platte_schraeg, profil, stein_farbe  # noqa: E402
 
 rng = ab.rng
 T2 = 2 * math.pi
@@ -37,7 +37,7 @@ def rund(t, r, z0, z1, segs, reihe=0.75, cx=0.0, cy=0.0, r1=None):
         for e in range(segs):
             a0 = (e + 0.5 * (k % 2)) * T2 / segs + 0.0035
             a1 = a0 + T2 / segs - 0.007
-            o = rng.uniform(-0.03, 0.03)
+            o = rng.uniform(-0.03, 0.03) + (rng.choice((-0.09, 0.08, 0.12)) if rng.random() < 0.09 else 0.0)   # einzelne Steine stehen vor oder fehlen halb
             loop = [(cx + (rr + o) * math.cos(a), cy + (rr + o) * math.sin(a)) for a in (a0, (a0 + a1) / 2, a1)]
             loop += [(cx + (rr - 0.35) * math.cos(a), cy + (rr - 0.35) * math.sin(a)) for a in (a1, a0)]
             vs = [(x, y, z + 0.012) for x, y in loop] + [(x, y, z + h - 0.012) for x, y in loop]
@@ -46,6 +46,51 @@ def rund(t, r, z0, z1, segs, reihe=0.75, cx=0.0, cy=0.0, r1=None):
         z += h
         k += 1
     t.lathe([(r - 0.06, z0), (r1 - 0.06, z1)], cx, cy, segs, "Moertel", (0.35, 0.4, 0.5))
+
+
+def bogensteine(t, weg, breit, tief, mat="Zier"):
+    """Keilsteine um einen Bogen (x, z): jeder ein eigener Quader, abwechselnd lang und kurz, leicht versetzt. Wand bei y = 0."""
+    lang = [0.0]
+    for a, b in zip(weg[:-1], weg[1:]):
+        lang.append(lang[-1] + math.dist(a, b))
+
+    def punkt(s):
+        i = max(k for k in range(len(weg) - 1) if lang[k] <= s + 1e-6)
+        q = min((s - lang[i]) / max(lang[i + 1] - lang[i], 1e-6), 1.0)
+        (x0, z0), (x1, z1) = weg[i], weg[i + 1]
+        n = Vector((-(z1 - z0), x1 - x0)).normalized()   # nach außen
+        return Vector((x0 + (x1 - x0) * q, z0 + (z1 - z0) * q)), n
+    n = max(3, round(lang[-1] / (0.62 * (breit / 0.5) ** 0.4)))
+    for i in range(n):
+        (pa, na), (pb, nb) = punkt(lang[-1] * i / n + 0.012), punkt(lang[-1] * (i + 1) / n - 0.012)
+        b = breit * (1.0 if i % 2 else 0.68) * rng.uniform(0.93, 1.1)
+        y0, y1 = -tief * rng.uniform(0.3, 0.42) - 0.05, 0.12
+        vs = [(q.x, y, q.y) for y in (y0, y1) for q in (pa - na * 0.06, pb - nb * 0.06, pb + nb * b, pa + na * b)]
+        t.add(vs, orient(vs, [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]], sum((Vector(v) for v in vs), Vector()) / 8), mat, stein_farbe(0.9))
+
+
+def eckquader(t, x, w, z, d):
+    """Ein Paar kräftige Läufer an den Kanten eines Pfeilers der Breite w und Tiefe d."""
+    for s in (-1, 1):
+        for k in range(3):
+            l = (0.62, 0.4)[k % 2] * rng.uniform(0.9, 1.1)
+            a, b = sorted((x + s * (w / 2 + 0.05), x + s * (w / 2 + 0.05 - l)))
+            t.box(a, b, -d - 0.06, -d + 0.7, z + k * 0.5, z + k * 0.5 + 0.47, "Zier", 0.04, stein_farbe(0.9))
+
+
+def helm(t, cx, cy, z0, h, r, segs=8, mat="Kupfer"):
+    """Spitzhelm aus dem Baukasten, dazu überlappende Kupferbahnen quer zum Falz, je Bahn eigener Ton."""
+    ab.helm(t, cx, cy, z0, h, r, segs, mat)
+    lagen = max(6, round(h / 1.5))
+    radius = lambda k: max(r * (1 - k) ** 1.08 * (1 + 0.14 * max(0, 0.12 - k) / 0.12), 0.05)
+    for i in range(lagen - 1):
+        k0, k1 = i / lagen, (i + 0.93) / lagen
+        for s in range(segs):
+            a0, a1 = math.pi / segs + T2 * s / segs, math.pi / segs + T2 * (s + 1) / segs
+            if rng.random() < 0.25:
+                continue
+            q = lambda k, a, o: (cx + (radius(k) + o) * math.cos(a), cy + (radius(k) + o) * math.sin(a), z0 + h * k)
+            t.add([q(k0, a0, 0.09), q(k0, a1, 0.09), q(k1, a1, 0.03), q(k1, a0, 0.03), q(k0, a0, 0), q(k0, a1, 0)], [[0, 1, 2, 3], [4, 5, 1, 0]], mat, stein_farbe(0.9))
 
 
 def band(t, r, z, h=0.6, d=0.45, segs=40, cx=0.0, cy=0.0):
@@ -156,6 +201,7 @@ def halle():
     front.add(vs, [[0, 1, 2, 3, 4]], "Moertel", (0.35, 0.4, 0.5))
     for x in (-4.6, 0.0, 4.6):
         fenster_auf(front, 3.2 if x == 0 else 2.6, 3.0, 13.0 if x == 0 else 11.0, -math.pi / 2, 0.0, x, 0, lichter=3 if x == 0 else 2)
+        bogensteine(front, bogen(4.0 if x == 0 else 3.3, 13.0 if x == 0 else 11.0, 1.0, 12, 3.0, x), 0.6, 0.5)
     # Rosette: 9 m, zwölf Blätter
     cz, r = 24.0, 4.5
     kreis = lambda q, n, x=0.0, zz=cz: [(x + q * math.cos(T2 * k / n), zz + q * math.sin(T2 * k / n)) for k in range(n)]
@@ -190,6 +236,7 @@ def halle():
     for i in range(5):
         x = -L / 2 + joch * (i + 0.5)
         fenster_auf(seite, 3.0, 9.0, 21.0, -math.pi / 2, 0.0, x, 0, lichter=2)
+        bogensteine(seite, bogen(3.7, 21.0, 1.0, 12, 9.0, x), 0.55, 0.5)
         fenster_auf(seite, 1.4, 3.0, 5.0, -math.pi / 2, 0.0, x, 0)
     for i in range(6):
         x = -L / 2 + joch * i
@@ -229,12 +276,15 @@ def terrasse():
         x = -B / 2 + B / 3 * (i + 0.5)
         b = bogen(4.4, 13.0, 0.9, 16, 1.0, x)
         t.sweep(b, profil(0.7, 0.45), "Zier", stones=4)
+        bogensteine(t, b, 1.05, 0.75)
         fenster_auf(t, 1.6, 5.0, 9.0, -math.pi / 2, 0.0, x, 0, glas="Glas" if i != 1 else "GlasDunkel", lichter=2)
     for i in range(3):
         x = -B / 2 + B / 3 * i
         for z0, z1, d in ((0, 9, 2.6), (9, 18, 1.5)):
             t.join(_pfeiler(x, 1.5, z0, z1, d))
             platte_schraeg(t, x, 1.6, z1, d)
+            for z in (z0 + 1.0, z0 + 4.0, z0 + 7.0):
+                eckquader(t, x, 1.5, z, d)
         fiale(t, x, -0.4, H + 1.4, 3.5, 0.8)
     gesims(t, -B / 2, B / 2, H - 0.4, 0, 0.7, 0.6)
     for i in range(12):
@@ -254,6 +304,7 @@ def bruecke():
             cx = m * L / 4
             b = bogen(L / 2 - 2.2, Z - 9.0, 0.62, 20, Z - 12.0, cx)
             f.sweep(b, profil(0.6, 0.35), "Zier", stones=3)
+            bogensteine(f, b, 0.95, 0.6)
             for i in range(40):   # Zwickel: Streifen vom Bogen bis zum Gesims
                 x0 = cx - L / 4 + L / 2 * i / 40
                 xm = x0 + L / 160 * 2
