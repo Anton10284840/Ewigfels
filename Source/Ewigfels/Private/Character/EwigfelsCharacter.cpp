@@ -76,7 +76,7 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	CameraBoom->bUsePawnControlRotation = true;
 	CameraBoom->bEnableCameraLag = true;
 	CameraBoom->CameraLagSpeed = 11.f;
-	CameraBoom->CameraLagMaxDistance = 60.f;
+	CameraBoom->CameraLagMaxDistance = 35.f;
 	CameraBoom->ProbeSize = 14.f;
 	DefaultSocketOffset = CameraBoom->SocketOffset;
 
@@ -764,6 +764,7 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 	{
 		UpdateLook(DeltaSeconds);
 		UpdateCamera(DeltaSeconds);
+		UpdateCameraFade();
 		UpdateCameraPunch(DeltaSeconds);
 		UpdateInteractFocus();
 		UpdateInputDevice();
@@ -947,6 +948,30 @@ void AEwigfelsCharacter::UpdateCamera(float DeltaSeconds)
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, 3.f);
 	CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOffset, DeltaSeconds, 3.f);
 	FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, TargetFov, DeltaSeconds, 6.f));
+}
+
+void AEwigfelsCharacter::UpdateCameraFade()
+{
+	// Schiebt eine Wand die Kamera in die Figur, wird die Figur für die eigene Sicht ausgeblendet statt von innen gezeigt
+	const APlayerController* PC = GetController<APlayerController>();
+	const APlayerCameraManager* View = PC ? PC->PlayerCameraManager.Get() : nullptr;
+	const FVector Off = View ? View->GetCameraLocation() - GetActorLocation() : FVector(1000.0);
+	const bool bInside = View && View->GetViewTarget() == this && Off.Size2D() < (bBodyFaded ? 75.0 : 60.0) && FMath::Abs(Off.Z) < 120.0;
+	if (bInside == bBodyFaded || !GetMesh())
+	{
+		return;
+	}
+	bBodyFaded = bInside;
+	TArray<USceneComponent*> Parts;
+	GetMesh()->GetChildrenComponents(true, Parts);
+	Parts.Add(GetMesh());
+	for (USceneComponent* Part : Parts)
+	{
+		if (UMeshComponent* Shape = Cast<UMeshComponent>(Part))
+		{
+			Shape->SetOwnerNoSee(bInside);
+		}
+	}
 }
 
 void AEwigfelsCharacter::UpdateInteractFocus()
@@ -1134,8 +1159,11 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 		// Platten zerspringen (Release-Effekt) an der Stelle, an der der Schild gerade stand
 		if (Shield)
 		{
-			EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ReleaseNiagara, ShieldFx->GetComponentLocation(), ShieldFx->GetComponentRotation(),
-				Shield->Visual.Color, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
+			if (UNiagaraComponent* Break = EwigfelsSpellVisuals::SpawnNiagaraAt(GetWorld(), Shield->Visual.ReleaseNiagara, ShieldFx->GetComponentLocation(), ShieldFx->GetComponentRotation(),
+				Shield->Visual.Color, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor))
+			{
+				Break->SetWorldScale3D(ShieldFx->GetComponentScale());
+			}
 		}
 		ShieldFx->DestroyComponent();
 		ShieldFx = nullptr;
@@ -1145,10 +1173,12 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 	{
 		// An der Wurzel statt an HandShield: dessen Ausblenden würde den Effekt mit verstecken
 		ShieldFx = EwigfelsSpellVisuals::SpawnNiagaraAttached(RootComponent, Shield->Visual.Niagara,
-			UEwigfelsHandShieldComponent::ProtectColor, Shield->Visual.Scale, Shield->Visual.GlowColor, Shield->Visual.SparkColor);
+			UEwigfelsHandShieldComponent::ProtectColor, Shield->Visual.Scale, Shield->Visual.GlowColor * 0.6f, Shield->Visual.SparkColor); // gedämpft: man soll hindurchsehen
 		if (ShieldFx)
 		{
-			ShieldFx->SetRelativeLocation(HandShield->GetRelativeLocation());
+			ShieldFx->SetRelativeLocation(FVector(60.0, 0.0, 6.0)); // die Platten wölben sich von hier aus nach vorn
+			// Flacher als gebaut: sonst reicht der Rand bis hinter den Kopf und die Platten schneiden durchs Gesicht
+			ShieldFx->SetRelativeScale3D(ShieldFx->GetRelativeScale3D() * FVector(0.75, 1.0, 1.0));
 		}
 	}
 	HandShield->SetShieldUp(bUp && !ShieldFx);

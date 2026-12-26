@@ -688,6 +688,9 @@ void EwigfelsSpellVisuals::PlayTracer(UWorld* World, const FEwigfelsSpellDef& Sp
 		{
 			N->Deactivate();
 			W->GetTimerManager().ClearTimer(*Handle);
+			// Kopf und Licht sind Dauerpartikel: ohne Zerstören leuchten sie sekundenlang am Ziel weiter. Die Spur braucht 0,2 s.
+			FTimerHandle Fade;
+			W->GetTimerManager().SetTimer(Fade, FTimerDelegate::CreateWeakLambda(N, [N]() { N->DestroyComponent(); }), 0.25f, false);
 		}
 	}), 1.f / 120.f, true);
 }

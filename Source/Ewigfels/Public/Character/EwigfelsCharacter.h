@@ -382,6 +382,7 @@ private:
 	void UpdateRotationMode();
 	void SetBlueprintStrafe(bool bStrafe);
 	void UpdateCamera(float DeltaSeconds);
+	void UpdateCameraFade();
 	/** Umsehen mit dem Stick: Kurve, Anlauf, Glättung, Folgekamera. */
 	void UpdateLook(float DeltaSeconds);
 	FVector2D LookStick = FVector2D::ZeroVector;
@@ -449,6 +450,7 @@ private:
 	bool bStickFlickArmed = true;
 	bool bUsingGamepad = false;
 	float LastDodgeTime = -100.f;
+	bool bBodyFaded = false;
 	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
 	bool bStrafeSearched = false;
 	const FBoolProperty* StrafeProperty = nullptr;
