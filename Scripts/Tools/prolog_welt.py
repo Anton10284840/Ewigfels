@@ -73,6 +73,11 @@ def steg():
     teil("SM_Kampf_Fass", -112, -48870, -3880, 0, STEG, AKADEMIE)
     boot(-47620, STEG)
     teil("SM_Ufer", 0, -50500, -3880, 180, STEG)
+    teil("SM_Akad_Uferwasser", 0, -50500, -3999, 180, STEG, AKADEMIE, collision=False, shadow=False)
+    teil("SM_Akad_Baum_Bluete_Weide", -640, -50560, -3905, 20, STEG, AKADEMIE, collision=False)
+    teil("SM_Akad_Laub_Pollen", 0, -49900, -3900, 0, STEG, AKADEMIE, collision=False, shadow=False)
+    for x, y, yaw in ((-420, -49750, 0), (430, -50050, 80), (520, -49300, 200), (-560, -49050, 130), (330, -48500, 20)):
+        teil("SM_Akad_Laub_Seerosen", x, y, -3999, yaw, STEG, AKADEMIE, collision=False)
     mesh = {"gras": ("SM_Akad_Gras_A", "SM_Akad_Gras_B"), "hoch": ("SM_Akad_Gras_Hoch",), "tanne": ("SM_Akad_Tanne_A", "SM_Akad_Tanne_B"), "schilf": ("SM_Schilf",)}
     for art, x, y, z, yaw, g in json.loads(Path(sys.argv[1]).read_text()):   # Modell um 180 Grad gedreht, Y gespiegelt
         name = rng.choice(mesh[art])

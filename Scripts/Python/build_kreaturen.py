@@ -59,7 +59,7 @@ def material():
         g.out(c, pin, p)
     s = g.custom(SCHWUNG, {"P": i["P"], "VC": (g.node("VertexColor"), ""), "T": i["T"], "Schritt": g.scalar("Schritt", 0.0), "Lauf": g.scalar("Lauf", 0.0), "Schlange": g.scalar("Schlange", 0.0)}, {})
     w = g.node("Transform", -100, transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL, transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
-    g.link(s, w, "", "return")
+    g.link(s, w, "")
     g.out(w, "", "MP_WORLD_POSITION_OFFSET")
     m = g.fertig()
     ak.inst("KreaturHaut", m, {"Art": 0.0, "Rau": 0.34, "Relief": 0.3})

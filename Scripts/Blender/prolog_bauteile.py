@@ -932,7 +932,7 @@ def uferhoehe(x, y):
 
 
 def ufer():
-    """Uferstreifen 60 x 26 m, fällt nach +Y ins Wasser; Stegebene z = 0, Wasser z = -0,7."""
+    """Uferstreifen 60 x 26 m, fällt nach +Y ins Wasser; Stegebene z = 0, Wasser z = -1,2."""
     t = Teil()
     ni, nj = 240, 120
     t.gitter([[(x, y, uferhoehe(x, y)) for x in np.linspace(-30, 30, ni + 1)] for y in np.linspace(-20, 6, nj + 1)], "Ufererde", farbe=(0.5, 0, 0.5))
@@ -1069,4 +1069,5 @@ def main():
         print("TEIL %s: %d Flächen, %s" % (name, len(teil.f), teil.mats), flush=True)
 
 
-main()
+if __name__ == "__main__":   # hof_bauteile.py nutzt nur die Helfer
+    main()

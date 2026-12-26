@@ -76,7 +76,7 @@ def do_import():
             continue
         ns = m.get_editor_property("nanite_settings")
         ns.set_editor_property("enabled", not any(k in f for k in ("Regen", "Dampf")))   # Nanite kann nicht durchsichtig
-        if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Wiese", "Kuebel", "Tanne")):   # dünne Blätter behalten in der Ferne ihre Fläche
+        if any(k in f for k in ("Gras", "gras", "Efeu", "Laub", "Bluete", "Wiese", "Kuebel", "Tanne")):   # dünne Blätter behalten in der Ferne ihre Fläche
             try:
                 ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
             except Exception:
@@ -123,6 +123,7 @@ float2 ux = P.yz / Tile, uy = P.xz / Tile, uz = P.xy / Tile;
 float3 c = w.x * Texture2DSample(TexC, TexCSampler, ux).rgb + w.y * Texture2DSample(TexC, TexCSampler, uy).rgb + w.z * Texture2DSample(TexC, TexCSampler, uz).rgb;
 float3 mw = Texture2DSampleLevel(TexC, TexCSampler, float2(0.5, 0.5), 11).rgb;
 c = lerp(c, dot(c, float3(0.3, 0.6, 0.1)) * float3(1.03, 1.0, 0.95), Fels * 0.8);   // Fels: Rostadern des Fotos dämpfen
+c = lerp(c, dot(c, float3(0.3, 0.6, 0.1)) * float3(1.03, 1.0, 0.95), Ader); mw = lerp(mw, dot(mw, float3(0.3, 0.6, 0.1)) * float3(1.03, 1.0, 0.95), Ader);
 float3 detail = lerp(1, c / max(mw, 0.02), Detail);
 float ro = w.x * Texture2DSample(TexR, TexRSampler, ux).r + w.y * Texture2DSample(TexR, TexRSampler, uy).r + w.z * Texture2DSample(TexR, TexRSampler, uz).r;
 float ao = w.x * Texture2DSample(TexA, TexASampler, ux).r + w.y * Texture2DSample(TexA, TexASampler, uy).r + w.z * Texture2DSample(TexA, TexASampler, uz).r;
@@ -130,6 +131,13 @@ float3 tx = UnpackNormalMap(Texture2DSample(TexN, TexNSampler, ux)).xyz, ty = Un
 float gross = R.f(P / 420), mittel = R.f(P / 95 + 31), fein = R.n(P / 11);
 float3 col = Tint * detail * lerp(1 - Streuung, 1 + Streuung, VC.r) * lerp(float3(0.93, 0.98, 1.06), float3(1.08, 1.0, 0.88), VC.g);
 col *= lerp(0.74, 1.2, gross);
+// Mauerfugen auf glatten Flächen: 42 cm hohe Lagen, versetzte Quader, jeder mit eigenem Ton und gebrochener Kante
+float3 U = abs(N.x) > abs(N.y) ? float3(0, 1, 0) : float3(1, 0, 0);
+float px = max(length(ddx(P)), length(ddy(P))), ft = Fuge * (1 - saturate(abs(N.z) * 1.6)) * saturate(1.5 - px / 3);
+float lage = P.z / 42, zeile = floor(lage), laenge = dot(P, U) / 86 + R.h(float3(zeile, 5, 1)), spalte = floor(laenge);
+float2 fr = float2(frac(laenge), frac(lage)), fd = min(fr, 1 - fr) * float2(86, 42) + (mittel - 0.5) * 1.6;
+col *= lerp(1, lerp(0.76, 1.22, R.h(float3(zeile, spalte, 9))), ft) * (1 - 0.62 * ft * smoothstep(1.5, 0.4, min(fd.x, fd.y)));
+float2 fase = saturate(1 - fd / 3.5) * (step(0.5, fr) * 2 - 1) * 0.5 * ft;
 float lauf = R.f(float3(P.x / 26, P.y / 26, P.z / 480)) * (1 - abs(N.z));      // Regenspuren
 col *= lerp(1, 0.5, smoothstep(0.5, 0.8, lauf) * Schmutz);
 float unten = saturate(1 - P.z / 230) * (1 - saturate(N.z));
@@ -138,7 +146,15 @@ float moos = smoothstep(0.56, 0.74, mittel * 0.62 + gross * 0.24 + saturate(N.z)
 col = lerp(col, float3(0.055, 0.075, 0.022) * lerp(0.6, 1.6, fein) * lerp(0.8, 1.25, detail.g), moos);
 float weit = R.f(P / 2600 + 5);                                               // Fels in der Ferne: Gesteinsbänke und Bergwiese
 col *= lerp(1, lerp(0.62, 1.22, smoothstep(0.35, 0.65, R.f(float3(P.xy / 5200, P.z / 340)))), Fels);
-float wiese = smoothstep(0.62, 0.8, N.z + (weit - 0.5) * 0.5) * Fels;
+float3 felsN = 0;
+if (Fels > 0.5) {   // Klippen: grobe Brüche als Relief, tiefe senkrechte Risse, helle Kanten
+  float3 q = float3(P.xy / 480, P.z / 260), q2 = float3(P.xy / 1500, P.z / 900) + 7; float e = 0.14, a = R.f(q), b = R.f(q2);
+  felsN = -float3(R.f(q + float3(e, 0, 0)) - a, R.f(q + float3(0, e, 0)) - a, R.f(q + float3(0, 0, e)) - a) * 3.2
+        - float3(R.f(q2 + float3(e, 0, 0)) - b, R.f(q2 + float3(0, e, 0)) - b, R.f(q2 + float3(0, 0, e)) - b) * 3.0;
+  float riss = smoothstep(0.045, 0.0, abs(R.f(float3(P.xy / 620, P.z / 2400) + 3) - 0.5));
+  col *= (1 - 0.6 * riss) * lerp(0.62, 1.3, smoothstep(0.3, 0.68, a));
+}
+float wiese = smoothstep(0.5, 0.72, N.z + felsN.z * 0.25 + (weit - 0.5) * 0.7) * Fels;
 col = lerp(col, lerp(float3(0.05, 0.068, 0.018), float3(0.13, 0.14, 0.04), weit) * lerp(0.75, 1.25, mittel), wiese); moos = max(moos, wiese);
 float rough = lerp(saturate(ro * RauMul), 0.95, moos);
 float oben = saturate(N.z * 1.6 - 0.5);
@@ -148,6 +164,7 @@ rough = lerp(rough, rough * 0.42 + 0.05, nass);
 float pf = smoothstep(0.52, 0.6, R.f(float3(P.xy / 210, 3.3)) + 0.05 * mittel) * saturate(N.z * 6 - 5) * Puddle * step(P.z, 30) * PfuetzeAn;
 rough = lerp(rough, 0.03, pf); col *= lerp(1, 0.6, pf); ao = lerp(ao, 1, pf);
 float3 nn = N + NStr * (w.x * float3(0, tx.x, tx.y) + w.y * float3(ty.x, 0, ty.y) + w.z * float3(tz.x, tz.y, 0)) * (1 - 0.94 * pf) * (1 - 0.5 * moos);
+nn += U * fase.x + float3(0, 0, fase.y) + felsN * (1 - 0.6 * wiese);
 Nout = normalize(lerp(nn, float3(0, 0, 1), pf * 0.9));
 Rout = rough; Aout = lerp(1, ao, 0.8);
 return saturate(col);
@@ -277,7 +294,7 @@ def mat_stein(name, code, extra):
     if extra:
         i.update(TexR=g.textur("TexR", tex("Rock058", "Roughness"), "m"), TexA=g.textur("TexA", tex("Rock058", "AO"), "m"), Tint=g.farbe("Tint", (0.3, 0.3, 0.3)),
                  Detail=g.scalar("Detail", 0.7), Streuung=g.scalar("Streuung", 0.25), Schmutz=g.scalar("Schmutz", 0.8), Moos=g.scalar("Moos", 0.8),
-                 RauMul=g.scalar("RauMul", 1.0), PfuetzeAn=g.scalar("PfuetzeAn", 0.0), Fels=g.scalar("Fels", 0.0))
+                 RauMul=g.scalar("RauMul", 1.0), PfuetzeAn=g.scalar("PfuetzeAn", 0.0), Fels=g.scalar("Fels", 0.0), Ader=g.scalar("Ader", 0.65), Fuge=g.scalar("Fuge", 0.0))
     c = g.custom(code, i, {"Nout": 3, "Rout": 1, "Aout": 1})
     g.out(c, "return", "MP_BASE_COLOR")
     g.out(c, "Nout", "MP_NORMAL")
@@ -363,9 +380,15 @@ def mat_see():
     g = Graph("M_Akad_See")
     g.m.set_editor_property("tangent_space_normal", False)
     i = g.basis()
-    i.update(T=(g.node("Time"), ""), Weit=(g.node("PixelDepth"), ""), Ufer=(g.node("DistanceToNearestSurface"), ""), Wet=g.wetter("Wetness"),
+    i.update(V=(g.node("CameraVectorWS"), ""), Klar=g.scalar("Klar", 0.0), T=(g.node("Time"), ""), Weit=(g.node("PixelDepth"), ""), Ufer=(g.node("DistanceToNearestSurface"), ""), Wet=g.wetter("Wetness"),
              Fall1=g.farbe("Fall1", (0, 0, 1)), Fall2=g.farbe("Fall2", (0, 0, 1)))   # Wasserfälle: x, y, Breite
     c = g.custom(RAUSCH + """
+struct KI {   // Kiesel: Voronoi-Zellen; x = Rand, yz = Zufall je Stein
+  float3 k(float2 q) { float2 i = floor(q), f = frac(q); float a = 9, b = 9; float2 id = 0;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float2 c = i + float2(x, y); FR R; float2 h = float2(R.h(float3(c, 1)), R.h(float3(c, 4)));
+      float2 d = float2(x, y) + 0.15 + 0.7 * h - f; float l = dot(d, d); if (l < a) { b = a; a = l; id = h; } else if (l < b) b = l; }
+    return float3(sqrt(b) - sqrt(a), id); }
+}; KI K;
 float2 k = 0; float e = 0.3, boe = smoothstep(0.35, 0.7, R.f(float3(P.xy / 9000 + T * 0.01, T * 0.02)));
 float3 p; float a;
 p = float3((P.xy + T * float2(60, 35)) / 420, T * 0.25); a = R.n(p); k += float2(R.n(p + float3(e, 0, 0)) - a, R.n(p + float3(0, e, 0)) - a) * 0.10;
@@ -381,7 +404,21 @@ for (int n = 0; n < 2; n++) {   // Schaum und Ringwellen am Fuß der Wasserfäll
 }
 Nout = normalize(float3(-k, 1));
 Rout = lerp(lerp(0.05, 0.16, saturate(Weit / 60000)), 0.6, saum);
-return lerp(float3(0.002, 0.008, 0.009), float3(0.7, 0.76, 0.76), saum);
+float3 tiefblau = float3(0.002, 0.008, 0.009);
+if (Klar > 0.5) {   // Grund durchs Wasser: Blick gebrochen, Kiesel, Lichtnetz, mit der Tiefe grün und dunkel
+  float t = VC.r * 300;
+  float2 q = P.xy - k * t * 0.7 - V.xy / max(V.z, 0.18) * t * 0.72;
+  float3 g1 = K.k(q / 34), g2 = K.k(q / 11 + 5); float gross = step(0.45, g1.y);
+  float3 st = lerp(g2, g1, gross);
+  float3 grund = lerp(float3(0.11, 0.095, 0.07), float3(0.30, 0.27, 0.21), st.y) * lerp(1, float3(0.75, 0.95, 0.7), st.z * 0.7) * lerp(0.28, 1, smoothstep(0.02, 0.22, st.x));
+  grund *= lerp(0.6, 1.2, R.f(float3(q / 130, 1)));
+  float2 w = q / 48 + float2(R.f(float3(q / 60, T * 0.35)), R.f(float3(q / 60 + 9, T * 0.3))) * 1.6;
+  grund *= 1 + 1.6 * exp(-t / 110) * pow(1 - abs(2 * R.n(float3(w, T * 0.4)) - 1), 7);
+  tiefblau = lerp(grund * 0.85, tiefblau, 1 - exp(-(t + 4) * float3(0.017, 0.0095, 0.012)));
+  tiefblau = lerp(tiefblau, tiefblau * 0.5, smoothstep(9, 0, t));   // nasser Rand
+  saum *= 0.55;
+}
+return lerp(tiefblau, float3(0.7, 0.76, 0.76), saum);
 """, i, {"Nout": 3, "Rout": 1})
     for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS")):
         g.out(c, pin, p)
@@ -530,8 +567,8 @@ def do_material():
     kies = "/Game/NiagaraExamples/Gallery/Megascans/Surfaces/Gravel_Ground_xbnefjm/Medium/xbnefjm_tier_2/Textures/T_xbnefjm_2K_"
     e = mat_stein("M_Akad_Erde", ERDE, False)
     inst("Stein", s, {"Tile": 210, "Detail": 0.75, "NStr": 0.8, "Streuung": 0.3}, {"Tint": (0.27, 0.262, 0.245)})
-    inst("Zier", s, {"Tile": 160, "Detail": 0.45, "NStr": 0.4, "Streuung": 0.14, "Moos": 0.55, "Schmutz": 0.9}, {"Tint": (0.42, 0.385, 0.32)})
-    inst("Moertel", s, {"Tile": 120, "Detail": 0.6, "NStr": 0.5}, {"Tint": (0.13, 0.125, 0.115)})
+    inst("Zier", s, {"Tile": 160, "Detail": 0.45, "NStr": 0.4, "Streuung": 0.14, "Moos": 0.55, "Schmutz": 0.9, "Fuge": 0.75, "Ader": 0.95}, {"Tint": (0.42, 0.385, 0.32)})
+    inst("Moertel", s, {"Tile": 120, "Detail": 0.6, "NStr": 0.5, "Fuge": 1.0, "Ader": 0.95}, {"Tint": (0.13, 0.125, 0.115)})
     inst("Dach", s, {"Tile": 130, "Detail": 0.6, "NStr": 0.4, "Streuung": 0.4, "Moos": 0.4, "Schmutz": 0.3, "RauMul": 0.75}, {"Tint": (0.085, 0.1, 0.115)})
     inst("Kupfer", s, {"Tile": 200, "Detail": 0.35, "NStr": 0.15, "Streuung": 0.12, "Moos": 0.0, "Schmutz": 1.0, "RauMul": 0.7, "Metall": 0.15}, {"Tint": (0.12, 0.27, 0.215)})
     inst("Pflaster", s, {"Tile": 190, "Detail": 0.7, "NStr": 0.55, "Streuung": 0.32, "Moos": 0.45, "Schmutz": 0.0, "PfuetzeAn": 1.0}, {"Tint": (0.25, 0.235, 0.21)})
@@ -544,7 +581,9 @@ def do_material():
     inst("Wasser", mat_wasser())
     pfad = os.path.join(FBX_DIR, "berg_plaetze.json")
     faelle = json.load(open(pfad)).get("gischt", []) if os.path.exists(pfad) else []
-    inst("See", mat_see(), None, {"Fall%d" % (i + 1): f for i, f in enumerate(faelle)})
+    see = mat_see()
+    inst("Uferwasser", see, {"Klar": 1.0})
+    inst("See", see, None, {"Fall%d" % (i + 1): f for i, f in enumerate(faelle)})
     ru = mat_rune()
     inst("Rune", ru)
     inst("RuneFern", ru, {"Glow": 9.0})
@@ -557,7 +596,7 @@ def do_material():
     inst("Gischt", rg, {"Fall": 0.0, "Deckung": 0.55})
     b = mat_blatt()
     inst("Gras", b, {"Halm": 1.0, "Selten": 0.07}, {"FarbeA": (0.07, 0.125, 0.022), "FarbeB": (0.15, 0.21, 0.045), "FarbeC": (0.34, 0.28, 0.12)})
-    inst("Efeu", b, {"Selten": 0.05, "Durch": 0.5}, {"FarbeA": (0.018, 0.042, 0.012), "FarbeB": (0.05, 0.088, 0.022), "FarbeC": (0.2, 0.045, 0.02)})
+    inst("Efeu", b, {"Selten": 0.05, "Durch": 0.8}, {"FarbeA": (0.028, 0.062, 0.015), "FarbeB": (0.08, 0.135, 0.03), "FarbeC": (0.2, 0.045, 0.02)})
     inst("Laub", b, {"Selten": 0.25, "Durch": 0.6}, {"FarbeA": (0.16, 0.06, 0.018), "FarbeB": (0.32, 0.15, 0.035), "FarbeC": (0.3, 0.05, 0.02)})
     inst("Nadel", b, {"Selten": 0.06, "Durch": 0.35}, {"FarbeA": (0.014, 0.034, 0.016), "FarbeB": (0.034, 0.066, 0.026), "FarbeC": (0.085, 0.075, 0.03)})
     d = mat_ding()
