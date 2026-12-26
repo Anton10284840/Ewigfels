@@ -62,6 +62,9 @@ public:
 	/** Alle Pflichtziele der laufenden Etappe abhaken. */
 	void SkipStage();
 
+	/** Zurück zum Startpunkt der Etappe (falsche Rune auf der Treppe). */
+	void ReturnToStageStart();
+
 	/** Kurzer Hinweis für alle Spieler. */
 	void Say(const FText& Text, float Seconds);
 

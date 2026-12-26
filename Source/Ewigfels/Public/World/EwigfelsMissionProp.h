@@ -82,8 +82,16 @@ protected:
 
 private:
 	bool IsMoth() const;
+	bool IsRunes() const;
+	void TickRunes(const FEwigfelsMissionProp& Def);
 	void RefreshLook();
 	FVector GetSpot() const;
+
+	/** Trittplatten: erst die richtigen in Reihenfolge, dann die falschen. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UStaticMeshComponent>> Plates;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> PlateMats;
 
 	uint8 ShownStep = 0;
 	bool bShownDone = false;

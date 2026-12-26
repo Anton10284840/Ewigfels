@@ -140,6 +140,8 @@ FEwigfelsMissionNpc FEwigfelsMissionNpc::Parse(const TSharedPtr<FJsonObject>& O,
 	N.Height = FMath::Clamp(Read::Num(O, TEXT("height"), 1.f), 0.4f, 1.3f);
 	N.WalkSpeed = Read::Num(O, TEXT("walk_speed"), N.WalkSpeed);
 	N.Path = Read::VecList(O, TEXT("path"));
+	N.Mesh = Read::Asset(O, TEXT("mesh"));
+	N.Motion = Read::Name(O, TEXT("motion"));
 	N.Stages = Read::Stages(O);
 	const Read::FObj* Look = nullptr;
 	if (O->TryGetObjectField(TEXT("look"), Look))
@@ -220,6 +222,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		P.Marker = Name(O, TEXT("marker"));
 		P.Prompt = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("prompt")));
 		P.Spots = VecList(O, TEXT("spots"));
+		P.Wrong = VecList(O, TEXT("wrong"));
 		P.Steps = FMath::Max(1, FMath::RoundToInt(Num(O, TEXT("steps"), 1.f)));
 		P.Says = Texts(O, TEXT("says"));
 		P.bGround = Flag(O, TEXT("ground"), false);
