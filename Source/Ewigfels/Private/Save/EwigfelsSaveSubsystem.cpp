@@ -13,6 +13,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Serialization/MemoryReader.h"
 #include "Serialization/MemoryWriter.h"
 #include "UObject/UObjectGlobals.h"
@@ -68,6 +69,7 @@ UEwigfelsSaveGame* UEwigfelsSaveSubsystem::CreateSnapshot(const FString& SlotNam
 		Writer << Vars;
 	}
 
+	SaveGame->SpellLoadout = SpellLoadout;
 	SaveGame->LevelName = GetLevelPackageName(World);
 	if (APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr)
 	{
@@ -223,9 +225,22 @@ void UEwigfelsSaveSubsystem::ApplySnapshot(const UEwigfelsSaveGame* SaveGame)
 			Suds->ResetGlobalState(true);
 		}
 	}
+	SpellLoadout = SaveGame->SpellLoadout;
+	ApplySpellLoadout();
 	Records = SaveGame->Actors;
 	PlayTimeBeforeSession = SaveGame->Info.PlayTimeSeconds;
 	SessionStartSeconds = FPlatformTime::Seconds();
+}
+
+void UEwigfelsSaveSubsystem::ApplySpellLoadout() const
+{
+	const UWorld* World = GetGameInstance()->GetWorld();
+	const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	if (UEwigfelsSpellCasterComponent* Caster = Pawn ? Pawn->FindComponentByClass<UEwigfelsSpellCasterComponent>() : nullptr)
+	{
+		Caster->RestoreLoadout();
+	}
 }
 
 void UEwigfelsSaveSubsystem::HandlePostLoadMap(UWorld* World)
@@ -355,6 +370,12 @@ void UEwigfelsSaveSubsystem::StartNewGame(bool bStartStory)
 {
 	bHasLoadedAppearance = false;
 	LoadedAppearance = FEwigfelsAppearance();
+	SpellLoadout.Reset();
+	ApplySpellLoadout();
+	if (Quests && !bStartStory)
+	{
+		Quests->HoldAutoQuests(); // sonst startet die nächste Änderung am Weltstatus M101
+	}
 	if (WorldState)
 	{
 		WorldState->ReplaceData(FEwigfelsWorldStateData());
