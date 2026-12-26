@@ -19,7 +19,20 @@
         {"teile": ["Leuchtpilz_Riese"], "ort": [101, -6.6, 200, 0.8, 0.05], "platz": 4},
         {"teile": ["Leuchtpilz_Riese"], "ort": [66.5, -8.0, 100, 0.7, 0.05], "platz": 3},
         {"teile": ["Totholz_Moos"], "ort": [94.5, 6.9, 55, 1.0, 0.05], "platz": 4},
-        {"teile": ["Totholz_Moos"], "ort": [58.5, -7.0, -35, 0.9, 0.05], "platz": 4}
+        {"teile": ["Totholz_Moos"], "ort": [58.5, -7.0, -35, 0.9, 0.05], "platz": 4},
+        {"teile": ["Wichtelhaus"], "ort": [83.4, 4.3, -48, 1.0, 0.04], "platz": 3},
+        {"teile": ["Wichtelhaus"], "ort": [104.5, 5.6, -70, 0.8, 0.04], "platz": 2.5},
+        {"teile": ["Mondquell"], "ort": [83.6, -4.3, 0, 1.0, 0.05], "platz": 3},
+        {"teile": ["Schwebelaterne"], "ort": [87.0, 2.7, 0, 1.25, -2.9]},
+        {"teile": ["Schwebelaterne"], "ort": [85.0, 3.6, 50, 1.0, -2.2]},
+        {"teile": ["Schwebelaterne"], "ort": [82.2, -2.7, 20, 1.3, -3.3]},
+        {"teile": ["Schwebelaterne"], "ort": [79.0, 2.6, 80, 1.1, -3.6]},
+        {"teile": ["Schwebelaterne"], "ort": [96.0, -2.9, 10, 1.25, -2.8]},
+        {"teile": ["Schwebelaterne"], "ort": [98.4, 3.0, 45, 1.1, -3.3]},
+        {"teile": ["Schwebelaterne"], "ort": [103.6, 3.6, 70, 1.0, -2.3]},
+        {"teile": ["Schwebelaterne"], "ort": [107.5, -2.8, 30, 1.2, -3.0]},
+        {"teile": ["Schwebelaterne"], "ort": [65.5, 2.8, 0, 1.2, -3.1]},
+        {"teile": ["Schwebelaterne"], "ort": [61.0, -2.9, 60, 1.1, -2.8]}
       ],
       "gruppen": [
         {"name": "Raunbaeume", "teile": [["Raunbaum_A", "Laub_Raunbaum_A"], ["Raunbaum_B", "Laub_Raunbaum_B"]], "anzahl": 13, "x": [56, 118], "quer": [9, 24], "groesse": [0.8, 1.15], "abstand": 10, "baum": true, "tief": 0.15},
@@ -29,6 +42,8 @@
         {"name": "Mondfarn", "teile": [["Gras_Mondfarn_A"], ["Gras_Mondfarn_B"], ["Gras_Mondfarn_B"]], "anzahl": 340, "x": [52, 119], "quer": [2.6, 16], "groesse": [0.7, 1.5], "inseln": 60, "streu": 1.7, "tief": 0.03},
         {"name": "Mondgras", "teile": [["Gras_Mond"]], "anzahl": 560, "x": [52, 119], "quer": [2.0, 13], "groesse": [0.7, 1.4], "inseln": 70, "streu": 1.6, "tief": 0.02},
         {"name": "Moos", "teile": [["Gras_Moos"]], "anzahl": 520, "x": [52, 119], "quer": [1.5, 10], "groesse": [0.8, 1.7], "inseln": 60, "streu": 1.6},
+        {"name": "Wegrand", "teile": [["Gras_Teppich_A"], ["Gras_Teppich_B"]], "anzahl": 230, "x": [52, 119], "quer": [1.55, 3.6], "groesse": [0.75, 1.2], "tief": 0.01},
+        {"name": "Teppich", "teile": [["Gras_Teppich_A"], ["Gras_Teppich_A"], ["Gras_Teppich_B"]], "anzahl": 520, "x": [52, 119], "quer": [1.7, 13], "groesse": [0.8, 1.35], "inseln": 90, "streu": 1.8, "tief": 0.01},
         {"name": "Glimmlichter", "teile": [["Laub_Glimmlichter"]], "anzahl": 14, "x": [56, 116], "quer": [0.5, 9], "groesse": [1, 1.2], "hoch": 0.2}
       ],
       "lichter": [
@@ -38,10 +53,15 @@
         {"ort": [101, -6, 1.1], "farbe": [0.2, 0.85, 0.95], "lumen": 80, "radius": 8},
         {"ort": [89, -7.6, 2.0], "farbe": [0.25, 0.8, 1.0], "lumen": 90, "radius": 9},
         {"ort": [62, 8.6, 2.0], "farbe": [0.25, 0.8, 1.0], "lumen": 80, "radius": 9},
-        {"ort": [66.5, -7.4, 0.9], "farbe": [0.45, 0.35, 1.0], "lumen": 60, "radius": 7}
+        {"ort": [66.5, -7.4, 0.9], "farbe": [0.45, 0.35, 1.0], "lumen": 60, "radius": 7},
+        {"ort": [84.6, 3.2, 1.0], "farbe": [1.0, 0.58, 0.22], "lumen": 45, "radius": 5},
+        {"ort": [83.6, -4.3, 0.9], "farbe": [0.35, 0.75, 1.0], "lumen": 60, "radius": 6},
+        {"ort": [87.0, 2.7, 3.1], "farbe": [1.0, 0.62, 0.28], "lumen": 40, "radius": 6},
+        {"ort": [96.0, -2.9, 3.0], "farbe": [1.0, 0.62, 0.28], "lumen": 40, "radius": 6}
       ],
       "kameras": [
         {"name": "tor", "x": 91.5, "quer": 0.7, "hoch": 1.75, "dreh": 180, "neigung": 5, "fov": 74},
+        {"name": "haus", "x": 88.0, "quer": 0.2, "hoch": 1.35, "dreh": 146, "neigung": 3, "fov": 58},
         {"name": "pilze", "x": 79.5, "quer": 1.2, "hoch": 1.1, "dreh": 38, "neigung": 4, "fov": 66},
         {"name": "weg", "x": 110, "quer": -0.6, "hoch": 1.8, "dreh": 187, "neigung": 3, "fov": 72}
       ]
@@ -57,11 +77,14 @@
         {"teile": ["Bruecke"], "ort": [52, 0, 0, 1, 0], "platz": 2.0, "am_bach": true},
         {"teile": ["Schaukelbaum", "Laub_Schaukelbaum"], "ort": [84, -8.5, 0, 1.0, 0.15], "platz": 11},
         {"teile": ["Fliegenpilz_B"], "ort": [72, 5.0, 0, 1.0, 0.03], "platz": 2},
+        {"teile": ["Wichtelhaus"], "ort": [79.5, 3.9, 215, 1.0, 0.04], "platz": 2.6},
+        {"teile": ["Wichtelhaus"], "ort": [81.6, 6.3, 190, 0.75, 0.04], "platz": 2},
         {"teile": ["Fliegenpilz_B"], "ort": [29, -4.6, 70, 0.8, 0.03], "platz": 2},
         {"teile": ["Totholz_Moos"], "ort": [36, 6.4, 40, 1, 0.05], "platz": 4},
         {"teile": ["Totholz_Moos"], "ort": [103, 7, -60, 1, 0.05], "platz": 4}
       ],
       "gruppen": [
+        {"name": "Wegrand", "teile": [["Gras_Teppich_B"], ["Gras_Wiese_D"], ["Gras_Teppich_B"]], "anzahl": 420, "x": [6, 142], "quer": [1.6, 4.2], "groesse": [0.75, 1.15], "tief": 0.01},
         {
           "name": "Birken",
           "teile": [["Birke_A", "Laub_Birke_A"], ["Birke_B", "Laub_Birke_B"], ["Birke_C", "Laub_Birke_C"], ["Birke_D", "Laub_Birke_D"]],
@@ -125,7 +148,7 @@
       },
       "nebel": [],
       "kameras": [
-        {"name": "baum", "x": 73.5, "quer": 1.3, "hoch": 1.6, "dreh": -36, "neigung": 9, "fov": 84},
+        {"name": "baum", "x": 73.5, "quer": 0.4, "hoch": 1.6, "dreh": -24, "neigung": 7, "fov": 88},
         {"name": "bach", "x": 42.5, "quer": 2.6, "hoch": 1.7, "dreh": -10, "neigung": -2, "fov": 74},
         {"name": "weg", "x": 12, "quer": 0, "hoch": 1.75, "dreh": 8, "neigung": 4, "fov": 72}
       ]
@@ -242,7 +265,7 @@
     "RindeZweig": {"art": "rinde", "A": [0.05, 0.03, 0.022], "B": [0.14, 0.085, 0.055], "Moos": 0},
     "RindeLinde": {"art": "rinde", "A": [0.05, 0.036, 0.026], "B": [0.24, 0.18, 0.125], "Moos": 0.55},
     "RindeDorn": {"art": "rinde", "A": [0.014, 0.013, 0.013], "B": [0.095, 0.088, 0.082], "Moos": 0.18},
-    "LaubRaun": {"art": "blatt", "A": [0.012, 0.055, 0.04], "B": [0.035, 0.125, 0.075], "C": [0.1, 0.18, 0.09], "Selten": 0.1, "Durch": 0.9, "Wind": 6},
+    "LaubRaun": {"art": "blatt", "A": [0.016, 0.07, 0.045], "B": [0.05, 0.16, 0.085], "C": [0.1, 0.18, 0.09], "Selten": 0.1, "Durch": 0.9, "Wind": 6},
     "LaubBirke": {"art": "blatt", "A": [0.12, 0.21, 0.025], "B": [0.24, 0.33, 0.05], "C": [0.45, 0.4, 0.06], "Selten": 0.15, "Durch": 1.1, "Wind": 9},
     "LaubLinde": {"art": "blatt", "A": [0.075, 0.175, 0.02], "B": [0.17, 0.31, 0.045], "C": [0.3, 0.33, 0.06], "Selten": 0.12, "Durch": 1.0, "Wind": 6},
     "LaubBuche": {"art": "blatt", "A": [0.03, 0.075, 0.014], "B": [0.075, 0.14, 0.028], "C": [0.17, 0.19, 0.04], "Selten": 0.12, "Durch": 0.9, "Wind": 6},
@@ -269,6 +292,11 @@
     "Glimm": {"art": "glimm", "A": [0.03, 0.62, 0.72], "Glow": 2.2, "Puls": 0.25},
     "GlimmLila": {"art": "glimm", "A": [0.42, 0.2, 0.95], "Glow": 5.0, "Puls": 0.25},
     "GlimmBlume": {"art": "glimm", "A": [0.1, 0.34, 1.0], "Glow": 1.3, "Puls": 0.25},
+    "MondWasser": {"art": "glimm", "A": [0.12, 0.5, 0.75], "Glow": 0.9, "Puls": 0.3, "Haut": [0.015, 0.06, 0.09]},
+    "SchwebLicht": {"art": "glimm", "A": [1.0, 0.45, 0.08], "Glow": 3.0, "Puls": 0.15, "Schweb": 9},
+    "SchwebHolz": {"art": "ding", "A": [0.14, 0.09, 0.05], "Rau": 0.75, "Metall": 0, "Schweb": 9},
+    "Klee": {"art": "blatt", "A": [0.02, 0.08, 0.03], "B": [0.05, 0.15, 0.055], "C": [0.09, 0.2, 0.08], "Selten": 0.12, "Durch": 0.8, "Wind": 2},
+    "LaubNacht": {"art": "blatt", "A": [0.035, 0.028, 0.02], "B": [0.085, 0.055, 0.03], "C": [0.16, 0.08, 0.025], "Selten": 0.15, "Durch": 0.4, "Wind": 0},
     "Rune": {"art": "glimm", "A": [0.1, 0.8, 0.85], "Glow": 7.0, "Puls": 0.45},
     "LichtRot": {"art": "glimm", "A": [1.0, 0.07, 0.03], "Glow": 1.3, "Puls": 0.08},
     "LichtGelb": {"art": "glimm", "A": [1.0, 0.42, 0.05], "Glow": 1.5, "Puls": 0.08},
@@ -276,7 +304,7 @@
     "LichtGruen": {"art": "glimm", "A": [0.1, 0.65, 0.08], "Glow": 1.2, "Puls": 0.08},
     "PilzNacht": {"art": "glimm", "A": [0.07, 0.32, 0.42], "Glow": 0.9, "Puls": 0.25, "Haut": [0.1, 0.16, 0.24]},
     "PilzStiel": {"art": "ding", "A": [0.42, 0.5, 0.5], "Rau": 0.6, "Metall": 0},
-    "PilzRot": {"art": "ding", "A": [0.62, 0.025, 0.015], "Rau": 0.28, "Metall": 0},
+    "PilzRot": {"art": "ding", "A": [0.62, 0.025, 0.015], "Rau": 0.45, "Metall": 0},
     "PilzWeiss": {"art": "ding", "A": [0.78, 0.74, 0.64], "Rau": 0.6, "Metall": 0},
     "PilzBleich": {"art": "ding", "A": [0.52, 0.47, 0.38], "Rau": 0.55, "Metall": 0},
     "Findling": {"art": "stein", "A": [0.23, 0.225, 0.21], "Moos": 0.85},

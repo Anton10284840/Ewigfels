@@ -2,8 +2,8 @@
 
 | Wald | Ort | Stimmung | Blickfang | Bäume und Boden |
 |---|---|---|---|---|
-| **Magisch** | Waldweg zum Tor der Akademie (`L_Benchmark_Hof`, erste Mission M101) | Dämmerlicht, türkises Leuchten, schwebende Lichter | Wurzelbogen mit Runensteinen, dahinter das Schloss | verdrehte Raunbäume mit Licht in den Spalten, Leuchtpilze, Glockenblumen, Mondfarn |
-| **Fröhlich** | Birkenhain bei Kesselbrunn (`L_Wald_Froehlich`) | Sonne, bunte Blüten, Schmetterlinge | Schaukelbaum mit Laternen und Wimpeln | Birken und Buchen, Blumenwiesen, Fliegenpilze, Bach mit Holzbrücke |
+| **Magisch** | Waldweg zum Tor der Akademie (`L_Benchmark_Hof`, erste Mission M101) | Dämmerlicht, türkises Leuchten, schwebende Lichter und Laternen | Wurzelbogen mit Runensteinen, dahinter das Schloss; Wichtelhaus, Mondquelle | verdrehte Raunbäume mit Licht in den Spalten, Leuchtpilze, Glockenblumen, Mondfarn |
+| **Fröhlich** | Birkenhain bei Kesselbrunn (`L_Wald_Froehlich`) | Sonne, bunte Blüten, Schmetterlinge | Schaukelbaum mit Laternen und Wimpeln, Wichtelhäuser | Birken und Buchen, Blumenwiesen, Fliegenpilze, Bach mit Holzbrücke |
 | **Düster** | Dornpfad im Raunwald, Richtung Krähenhain (`L_Wald_Duester`, [RAUNWALD §3](regionen/RAUNWALD.md)) | grauer Nebel, kaum Farbe | zwei Dornbäume, die über dem Weg zusammenwachsen, darin Puppen | tote Dornbäume mit Bartflechten, kahle Fichten, Dornengestrüpp |
 
 | Datei | Zweck |
@@ -30,7 +30,9 @@ Voraussetzung: Akademie-Hof fertig gebaut (`build_akademie.py`, danach `build_ho
 - M101 einmal spielen: Lio läuft unter dem Wurzelbogen durch, beide Pilzbrut und die drei Laternen sind erreichbar
 - Wurzelbogen: Kamera und Figur bleiben nicht an den Wurzeln hängen
 - Wegweiser: Hof nach Raunwald, Kesselbrunn nach Birkenhain, jeweils zurück
-- Zu langsam: zuerst `anzahl` der Gruppen Mondgras, Wiese oder Duerrgras senken, dann `WEIT` in `build_waelder.py`
+- Schwebelaternen schaukeln sanft und verbiegen sich dabei nicht (Regler `Schweb` in `Waelder.json`)
+- Wichtelhaus, Mondquelle und Wegweiser im Hof stehen nicht in vorhandenen Requisiten
+- Zu langsam: zuerst `anzahl` der Gruppen Teppich, Wegrand, Mondgras, Wiese oder Duerrgras senken, dann `WEIT` in `build_waelder.py`
 
 Wird der Akademie-Hof neu gebaut (`build_akademie.py hof`), danach auch `build_waelder.py Magisch` laufen lassen: Es nimmt die vorhandenen Bäume weg, die den großen Raunbäumen im Weg stehen.
 

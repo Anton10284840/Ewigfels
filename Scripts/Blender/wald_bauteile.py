@@ -44,11 +44,27 @@ def kreis(a, z=0.0):
     return Vector((math.cos(a), math.sin(a), z))
 
 
-def ast_form(t, punkte, radien, mat, segs=9, knorrig=0.0, rillen=0):
-    """Runder Ast durch die Punkte. radien = (Anfang, Ende) oder Liste; rillen = Längswülste alter Stämme."""
+def verfeinert(werte, f):
+    """Zwischenwerte auf einer weichen Kurve (Catmull-Rom), für Punkte und Radien."""
+    out, n = [], len(werte)
+    for i in range(n - 1):
+        a, b, c, d = werte[max(i - 1, 0)], werte[i], werte[i + 1], werte[min(i + 2, n - 1)]
+        for k in range(f):
+            t = k / f
+            out.append(b + (c - a) * 0.5 * t + (a * 2 - b * 5 + c * 4 - d) * 0.5 * t * t + (b * 3 - a - c * 3 + d) * 0.5 * t * t * t)
+    return out + [werte[-1]]
+
+
+def ast_form(t, punkte, radien, mat, segs=9, knorrig=0.0, rillen=0, borke=0.0):
+    """Runder Ast durch die Punkte. radien = (Anfang, Ende) oder Liste; rillen = Längswülste alter Stämme;
+    borke = Tiefe der Rindenfurchen als echte Form (verfeinert den Ast, nur für Stämme nah am Weg)."""
     n, vs, m = None, [], len(punkte)
     if isinstance(radien, tuple):
         radien = [radien[0] + (radien[1] - radien[0]) * i / (m - 1) for i in range(m)]
+    fein = 4 if borke else 1
+    if borke:
+        punkte, radien = verfeinert(punkte, fein), verfeinert(radien, fein)
+        m = len(punkte)
     s0 = r.random() * 40
     for i, q in enumerate(punkte):
         w = (punkte[min(i + 1, m - 1)] - punkte[max(i - 1, 0)]).normalized()
@@ -56,7 +72,11 @@ def ast_form(t, punkte, radien, mat, segs=9, knorrig=0.0, rillen=0):
         b = w.cross(n)
         for k in range(segs):
             a = T2 * k / segs
-            e = 1 + knorrig * rausch((math.cos(a), math.sin(a), i * 0.35), 1.3, s0) + (0.09 * math.sin(a * rillen + i * 0.12 + s0) if rillen else 0)
+            h = i / fein
+            e = 1 + knorrig * rausch((math.cos(a), math.sin(a), h * 0.35), 1.3, s0) + (0.09 * math.sin(a * rillen + h * 0.12 + s0) if rillen else 0)
+            if borke:   # lange Furchen, dazwischen quer gerissene Schuppen
+                furche = 1 - abs(rausch((math.cos(a) * 2.1, math.sin(a) * 2.1, h * 0.22), 1.7, s0 + 9)) * 3.2
+                e += borke * (0.5 * rausch((math.cos(a) * 3, math.sin(a) * 3, h * 0.9), 1.9, s0 + 5) - max(furche, 0) ** 2)
             vs.append(q + (n * math.cos(a) + b * math.sin(a)) * radien[i] * e)
     fs = [[i * segs + k, i * segs + (k + 1) % segs, (i + 1) * segs + (k + 1) % segs, (i + 1) * segs + k] for i in range(m - 1) for k in range(segs)]
     fs.append([(m - 1) * segs + k for k in range(segs)])
@@ -153,7 +173,8 @@ def zweige(holz, laub, p, d, rad, lang, stufe, a):
         d = (d + richtung() * a["krumm"] * (1 + 0.4 * stufe) + OBEN * a["zug"][min(stufe, len(a["zug"]) - 1)]).normalized()
         pts.append(pts[-1] + d * lang / n)
     ende = a["stufen"] - 1
-    ast_form(holz, pts, (rad, rad * (0.62 if stufe < ende else 0.25)), a["rinde"], (12, 9, 7, 5, 4)[min(stufe, 4)], 0.25 if stufe < 2 else 0)
+    ast_form(holz, pts, (rad, rad * (0.62 if stufe < ende else 0.25)), a["rinde"], ((20, 14) if a.get("borke") and stufe < 2 else (12, 9, 7, 5, 4))[min(stufe, 4)], 0.25 if stufe < 2 else 0,
+             borke=a.get("borke", 0) if stufe < 2 else 0)
     if stufe >= ende - a.get("frueh", 1):
         a["blaetter"](laub, pts, stufe == ende)
     if stufe == ende:
@@ -176,11 +197,32 @@ def buschig(mat, zahl, s, streu, haengt=0.3):
     return los
 
 
-def wurzeln(t, zahl, rad, weit, mat, hoch=0.5):
+def wurzeln(t, zahl, rad, weit, mat, hoch=0.5, borke=0.0):
     for k in range(zahl):
         a, l = T2 * (k + r.uniform(-0.3, 0.3)) / zahl, r.uniform(0.6, 1.2) * weit
         q = [kreis(a + r.uniform(-0.12, 0.12) * i) * (rad * 0.5 + (l + rad) * v) + OBEN * (hoch * (1 - v) ** 2.6 - 0.12 * v * 1.6 + 0.05) for i, v in enumerate([j / 8 for j in range(9)])]
-        ast_form(t, q, (rad * 0.42, rad * 0.08), mat, 9, 0.35)
+        ast_form(t, q, (rad * 0.42, rad * 0.08), mat, 16 if borke else 9, 0.35, borke=borke)
+
+
+def bewuchs(t, pts, rad, seite, zahl):
+    """Efeublätter, die in Büscheln an der Rinde kleben; seite = Wetterseite."""
+    mitten = [r.randrange(len(pts)) for _ in range(4)]
+    for _ in range(zahl):
+        i = min(max(round(r.gauss(r.choice(mitten), 1.6)), 0), len(pts) - 1)
+        n = (seite + richtung() * 0.9).normalized()
+        blatt(t, pts[i] + n * rad[i] * 1.02 + richtung() * 0.05, n + richtung() * 0.4, richtung() * 0.6 - OBEN, r.uniform(0.07, 0.13), "Ranke", 0.42, 0.25)
+
+
+def baumpilze(t, pts, rad, aussen, hell):
+    """Treppe aus Porlingen am Stamm, Unterseite leuchtet beim Runenbaum."""
+    for p, q, w in zip(pts, rad, aussen):   # aussen = Richtung vom Stamm weg
+        if r.random() < 0.3:
+            continue
+        n, g = kreis(w + r.uniform(-0.5, 0.5)), r.choice((0.1, 0.16, 0.22, 0.3)) * r.uniform(0.85, 1.15)
+        o = p + n * q * 0.6 + OBEN * r.uniform(-0.16, 0.16)
+        for prof, mat, glut in (([(1.0, 0.0), (0.97, 0.07), (0.7, 0.2), (0.3, 0.29), (0.01, 0.31)], "PilzNacht", [0.8, 0.45, 0.12, 0.04, 0.0]),
+                                ([(0.98, 0.0), (0.5, -0.07), (0.01, -0.1)], "Glimm" if hell else "PilzStiel", [0.8, 0.5, 0.2])):
+            dreh(t, [(a * g, z * g) for a, z in prof], o, mat, 16, (OBEN + n * 0.12).normalized(), beule=0.16, glut=glut)
 
 
 def raunbaum(glut):
@@ -203,7 +245,10 @@ def raunbaum(glut):
             quer = (1.05 - 0.34 * glatt(v * 2.2) + 0.25 * v ** 3) * (1 + 0.10 * math.sin(v * 9 + k * 2.4))
             pts.append(m + kreis(a + drall * v) * quer + richtung() * 0.03)
             rad.append(dick * (1 - 0.32 * v))
-        ast_form(holz, pts, rad, "RindeRaun", 14, 0.55, 5)
+        ast_form(holz, pts, rad, "RindeRaun", 30, 0.55, 5, 0.13)
+        bewuchs(laub, pts[4:22], rad[4:22], kreis(a), 70 if k % 2 else 25)
+        if k % 3 == 0:
+            baumpilze(laub, pts[9:17], rad[9:17], [a + drall * (2 + i) / 22 for i in range(8)], glut)
         d = (kreis(a + drall) * r.uniform(0.7, 1.3) + OBEN * r.uniform(0.5, 1.0)).normalized()
         zweige(holz, laub, pts[-1], d, dick * 0.72, r.uniform(2.6, 3.4), 0, plan)
     if glut:
@@ -278,13 +323,13 @@ def dornbaum():
     for i in range(16):
         d = (d + kreis(w + i * 0.75) * 0.17 + richtung() * 0.07 + OBEN * 0.06).normalized()
         pts.append(pts[-1] + d * hoch / 16)
-    ast_form(holz, pts, [dick * ((1.5, 1.2, 1.05)[i] if i < 3 else 1 - 0.5 * i / 16) for i in range(17)], "RindeDorn", 16, 0.7, 4)
-    plan = {"krumm": 0.33, "zug": (0.05, -0.05, -0.13, -0.16), "kinder": (3, 3, 3), "offen": 0.95, "kuerzer": 0.66, "stufen": 4, "rinde": "RindeDorn", "blaetter": flechten, "frueh": 1}
+    ast_form(holz, pts, [dick * ((1.5, 1.2, 1.05)[i] if i < 3 else 1 - 0.5 * i / 16) for i in range(17)], "RindeDorn", 34, 0.7, 4, 0.15)
+    plan = {"krumm": 0.33, "zug": (0.05, -0.05, -0.13, -0.16), "kinder": (3, 3, 3), "offen": 0.95, "kuerzer": 0.66, "stufen": 4, "rinde": "RindeDorn", "borke": 0.13, "blaetter": flechten, "frueh": 1}
     for i, a in ((16, 0.2), (16, 2.3), (16, 4.3), (13, -0.35), (11, 1.4), (9, 3.4), (12, 5.0)):
         a += r.uniform(-0.35, 0.35)
         zug = 1.25 if math.cos(a) > 0.6 else 0.85
         zweige(holz, laub, pts[i], (kreis(a) + OBEN * r.uniform(0.15, 0.9)).normalized(), dick * 0.42, 2.5 * zug * r.uniform(0.8, 1.2), 0, plan)
-    wurzeln(holz, 8, dick * 1.25, 1.7, "RindeDorn", 0.75)
+    wurzeln(holz, 8, dick * 1.25, 1.7, "RindeDorn", 0.75, 0.13)
     return holz, laub
 
 
@@ -321,8 +366,8 @@ def schaukelbaum():
     """Riesige alte Linde, 14 m, mit Schaukel, bunten Laternen und Wimpeln: Blickfang des fröhlichen Waldes."""
     holz, laub = Teil(), Teil()
     stamm = [Vector((0.12 * math.sin(i * 0.5), 0.1 * math.cos(i * 0.6), -0.3 + i * 0.36)) for i in range(12)]
-    ast_form(holz, stamm, [1.15, 0.98, 0.88, 0.82, 0.78, 0.76, 0.75, 0.75, 0.76, 0.78, 0.8, 0.7], "RindeLinde", 26, 0.35, 7)
-    wurzeln(holz, 9, 0.95, 1.9, "RindeLinde", 0.8)
+    ast_form(holz, stamm, [1.15, 0.98, 0.88, 0.82, 0.78, 0.76, 0.75, 0.75, 0.76, 0.78, 0.8, 0.7], "RindeLinde", 56, 0.35, 7, 0.09)
+    wurzeln(holz, 9, 0.95, 1.9, "RindeLinde", 0.8, 0.12)
     plan = {"krumm": 0.13, "zug": (0.04, 0.06, 0.02, -0.03), "kinder": (4, 4, 4, 0), "offen": 0.85, "kuerzer": 0.64, "stufen": 4, "rinde": "RindeLinde",
             "blaetter": buschig("LaubLinde", 120, (0.13, 0.2), 0.34)}
     kopf, haken = stamm[-1], []
@@ -334,7 +379,7 @@ def schaukelbaum():
     arme = []
     for a in (-math.pi / 2, 0.35, math.pi * 0.8):   # drei starke, waagrechte Arme zum Aufhängen
         q = [stamm[-3] + kreis(a) * (0.4 + 6.0 * v) + OBEN * (1.5 * v ** 0.6 - 0.75 * v * v + 0.08 * math.sin(v * 9)) for v in [i / 14 for i in range(15)]]
-        ast_form(holz, q, (0.34, 0.12), "RindeLinde", 12, 0.3, 4)
+        ast_form(holz, q, (0.34, 0.12), "RindeLinde", 26, 0.3, 4, 0.12)
         arme.append(q)
         for i in range(7, 15, 2):
             zweige(holz, laub, q[i], (kreis(a + r.uniform(-1, 1)) + OBEN * 0.7).normalized(), 0.09, 1.5, 2, plan)
@@ -405,7 +450,9 @@ def wurzelbogen():
             pts.append(q - OBEN * 0.4 * fuss ** 3)
             rand = min(1, min(j, 43 - j) / 9 + (0.55 if (j < 22 and von == 0) or (j >= 22 and bis == 1) else 0.12))
             rad.append(dick * rand * (1 + 0.55 * fuss))
-        ast_form(t, pts, rad, "RindeRaun", 11, 0.5, 3)
+        ast_form(t, pts, rad, "RindeRaun", 20 if dick > 0.09 else 11, 0.5, 3, 0.14 if dick > 0.09 else 0.0)
+        if k % 2 == 0:
+            bewuchs(laub, pts[2:-2], rad[2:-2], OBEN, 90)
         for _ in range(r.randrange(1, 4)):   # Triebe nach oben
             i = r.randrange(12, 32)
             o = [pts[i]]
@@ -499,6 +546,142 @@ def pilzgruppe(zahl, h, hut, stiel, lamellen, punkte=None, flach=0.5):
                 pilz(t, Vector((x, y, -0.03)), g, hut, stiel, lamellen, punkte, flach)
                 break
     moospolster(t, Vector((0, 0, 0)), min(h * 0.9, 0.6))
+    return t
+
+
+def waldteppich(blumen):
+    """Flecken Waldboden, 2,4 m: Klee, Moos, dunkles Laub, Zweige und (blumen) weiße Sternblüten. Schließt die nackte Erde."""
+    t = Teil()
+    ort = lambda streu: kreis(r.random() * T2) * min(abs(r.gauss(0, streu)), 1.5)
+    for _ in range(150):   # Klee: drei Blätter auf einem Stiel
+        p, h, a = ort(0.62), r.uniform(0.035, 0.10), r.random() * T2
+        halm(t, p, h, "Moos", 0.002, 0.2, 0.1)
+        for k in range(3):
+            d = kreis(a + T2 * k / 3)
+            blatt(t, p + OBEN * h, OBEN + d * 0.25, d + OBEN * 0.12, r.uniform(0.028, 0.045), "Klee", 0.48, 0.3, True)
+    for _ in range(7):
+        moospolster(t, ort(0.6), r.uniform(0.25, 0.5))
+    for _ in range(110):
+        blatt(t, ort(0.75) + OBEN * r.uniform(0.008, 0.03), OBEN + richtung() * 0.4, kreis(r.random() * T2), r.uniform(0.06, 0.12), "LaubNacht", 0.34, 0)
+    for _ in range(7):
+        p, a, l = ort(0.7) + OBEN * 0.015, kreis(r.random() * T2), r.uniform(0.15, 0.5)
+        ast_form(t, [p, p + a * l * 0.5 + OBEN * 0.03 + richtung() * 0.03, p + a * l], (0.010, 0.003), "RindeDorn", 5)
+    for _ in range(26 if blumen else 0):
+        p, h = ort(0.5), r.uniform(0.07, 0.15)
+        halm(t, p, h, "Moos", 0.002, 0.3, 0.1)
+        bluete(t, p + OBEN * h, OBEN + richtung() * 0.4, r.uniform(0.02, 0.032), "BlumeWeiss", 6, 0.9, 0.24, "BlumeGelb")
+    return t
+
+
+def wichtelhaus():
+    """Hohler Baumstumpf mit Pilzdach, Tür, Fenstern und Treppchen: hier wohnt jemand, der nur 30 cm groß ist. Tür zeigt nach +x."""
+    t = Teil()
+    rad, hoch = 0.62, 1.25
+    for k in range(11):   # Stumpf aus Wurzelsträngen; vorn bleibt Platz für die Tür
+        a = T2 * (k + 0.5) / 11
+        l = r.uniform(0.35, 0.95) * (0.35 if math.cos(a) > 0.75 else 1)
+        q = [kreis(a) * (rad - 0.12 + (0.12 + l) * (1 - v) ** 2.2) + OBEN * (hoch * v - 0.15 * (1 - v) ** 3) for v in [i / 9 for i in range(10)]]
+        ast_form(t, q, [0.10 + 0.13 * min(1, v * 3) for v in [i / 9 for i in range(10)]], "RindeRaun", 20, 0.4, 3, 0.12)
+    dreh(t, [(rad, -0.1), (rad, hoch * 0.5), (rad * 0.97, hoch)], Vector((0, 0, 0)), "RindeRaun", 24, beule=0.1)
+    R, o = 1.12, Vector((0.02, 0, hoch - 0.06))   # Pilzhut als Dach
+    dach = (OBEN + Vector((-0.10, 0.07, 0))).normalized()
+    dreh(t, [(0.5, 0.0), (0.85, -0.04), (1.08, -0.12), (R, -0.07), (R * 0.98, 0.06), (0.95, 0.25), (0.7, 0.46), (0.4, 0.60), (0.15, 0.66), (0.002, 0.67)], o, "PilzRot", 48, dach, beule=0.10)
+    m = OBEN.rotation_difference(dach).to_matrix()
+    for k in range(44):
+        s = m @ kreis(T2 * k / 44)
+        t.add([o + s * 0.5 + dach * 0.0, o + s * 1.06 - dach * 0.12, o + s * 0.8 - dach * 0.13], [[0, 1, 2]], "PilzWeiss", (r.random(), 0.5, 0))
+    for _ in range(26):   # Tupfen
+        v, b = r.uniform(0.32, 0.98), r.random() * T2
+        x, z = 1.09 * math.sin(v * 1.42), 0.655 * math.cos(v * 1.5)
+        n = m @ (kreis(b) * math.sin(v * 1.0) + OBEN * math.cos(v * 1.0)).normalized()
+        g = r.uniform(0.04, 0.10)
+        dreh(t, [(g, -0.01), (g * 0.85, g * 0.22), (0.001, g * 0.34)], o + m @ (kreis(b) * x + OBEN * z), "PilzWeiss", 10, n, beule=0.25)
+
+    def scheibe(w, z, g, mat, tief, ecken=18, oben=1.0, farbe=(0.5, 0.5, 1.0)):   # flache Platte an der Wand; oben > 1 macht einen Rundbogen
+        n, q = kreis(w), kreis(w + math.pi / 2)
+        c = n * (rad + tief) + OBEN * z
+        vs = [c + q * math.cos(T2 * k / ecken) * g + OBEN * math.sin(T2 * k / ecken) * g * (oben if math.sin(T2 * k / ecken) < 0 else 1) for k in range(ecken)]
+        t.add(vs, [list(range(ecken))], mat, farbe)
+
+    def rahmen(w, z, g, dick, tief, unten=1.0):
+        n, q = kreis(w), kreis(w + math.pi / 2)
+        c = n * (rad + tief) + OBEN * z
+        pts = [c + q * math.cos(T2 * k / 20) * g + OBEN * math.sin(T2 * k / 20) * g * (unten if math.sin(T2 * k / 20) < 0 else 1) for k in range(22)]
+        ast_form(t, pts, (dick, dick), "HolzHell", 8, 0.2)
+    q = Vector((0, 1, 0))   # Tür aus Brettern mit rundem Sturz
+    for k in range(5):
+        y = -0.17 + 0.068 * k
+        h = 0.44 + math.sqrt(max(0.17 ** 2 - (y + 0.034) ** 2, 0)) * 0.9
+        brett(t, Vector((rad + 0.13, y, 0.06)), OBEN * h, q * 0.064, 0.05, "HolzHell")
+    bogen = [Vector((rad + 0.17, math.cos(a) * 0.205, 0.5 + math.sin(a) * 0.2)) for a in [math.pi * i / 10 for i in range(11)]]
+    ast_form(t, [Vector((rad + 0.17, 0.205, 0.0))] + bogen + [Vector((rad + 0.17, -0.205, 0.0))], (0.035, 0.035), "HolzDunkel", 9, 0.3)
+    dreh(t, [(0.018, 0), (0.022, 0.015), (0.001, 0.03)], Vector((rad + 0.19, 0.10, 0.34)), "LichtGelb", 8, Vector((1, 0, 0)), (0.5, 0.5, 0.6))
+    for w, z, g in ((0.60, 0.66, 0.105), (-0.57, 0.72, 0.095), (0.0, 0.92, 0.075), (2.28, 0.6, 0.11), (-2.28, 0.66, 0.11)):   # Fenster mit Kreuz
+        tief = 0.165 if w == 0 else 0.235
+        scheibe(w, z, g, "LichtGelb", tief)
+        rahmen(w, z, g, 0.024, tief + 0.005)
+        n, s = kreis(w), kreis(w + math.pi / 2)
+        c = n * (rad + tief + 0.01) + OBEN * z
+        ast_form(t, [c - s * g, c, c + s * g], (0.009, 0.009), "HolzHell", 5)
+        ast_form(t, [c - OBEN * g, c, c + OBEN * g], (0.009, 0.009), "HolzHell", 5)
+    for k in range(4):   # Stufen aus flachen Steinen und ein kurzer Pfad
+        dreh(t, [(0.20 - 0.01 * k, -0.05), (0.21 - 0.01 * k, 0.03 - 0.008 * k), (0.17, 0.045 - 0.008 * k), (0.001, 0.05 - 0.008 * k)], Vector((rad + 0.36 + 0.36 * k, 0.05 * math.sin(k * 2.1), 0)), "Findling", 12, beule=0.35)
+    kamin = o + m @ Vector((-0.42, 0.34, 0.46))   # schiefer Schornstein
+    dreh(t, [(0.085, -0.1), (0.08, 0.26), (0.11, 0.28), (0.11, 0.34), (0.06, 0.35), (0.055, 0.2)], kamin, "Findling", 12, (OBEN + Vector((0.18, 0, 0))).normalized(), beule=0.25)
+    a = Vector((rad + 0.18, -0.30, 0.86))   # Laternchen am Haken
+    ast_form(t, [Vector((rad + 0.02, -0.30, 0.80)), a + OBEN * 0.06, a + Vector((0.12, 0, 0.04)), a + Vector((0.14, 0, -0.02))], (0.013, 0.008), "HolzDunkel", 6)
+    dreh(t, [(0.012, 0), (0.035, -0.02), (0.04, -0.07), (0.03, -0.11), (0.001, -0.115)], a + Vector((0.14, 0, -0.03)), "LichtGelb", 10, farbe=(0.5, 0.5, 1.0))
+    for _ in range(9):
+        w = r.uniform(0.6, T2 - 0.6)
+        moospolster(t, kreis(w) * r.uniform(0.85, 1.25), r.uniform(0.25, 0.45))
+    for k in range(6):
+        w = r.uniform(0.7, T2 - 0.7)
+        pilz(t, kreis(w) * r.uniform(1.05, 1.5) - OBEN * 0.02, r.uniform(0.12, 0.3), "PilzRot", "PilzWeiss", "PilzWeiss", ("PilzWeiss", 12))
+    return t
+
+
+def mondquell():
+    """Quelle in einem Ring aus Findlingen und Wurzeln; das Wasser schimmert, Seerosen treiben darauf. 2,6 m breit."""
+    t = Teil()
+    dreh(t, [(1.02, -0.2), (1.02, 0.20), (0.001, 0.20)], Vector((0, 0, 0)), "MondWasser", 40, farbe=(0.5, 0.5, 0.55))
+    t.c = [tuple((0.5, 0.5, max(0.12, 1 - Vector(t.v[i]).xy.length)) for i in f) for f in t.f]
+    for k in range(15):
+        a, st = T2 * (k + r.uniform(-0.2, 0.2)) / 15, fels(r.uniform(0.17, 0.29))
+        m = Matrix.Translation(kreis(a) * r.uniform(1.08, 1.2) + OBEN * r.uniform(-0.02, 0.06)) @ Matrix.Rotation(r.random() * T2, 4, "Z")
+        t.add([m @ Vector(v) for v in st.v], st.f, "Findling", (0.5, r.random(), 0.0), True)
+    for k in range(4):   # Wurzeln klettern über den Rand
+        a = T2 * (k + r.uniform(-0.3, 0.3)) / 4
+        q = [kreis(a + 0.16 * math.sin(v * 5 + k)) * (2.0 - 1.3 * v) + OBEN * (0.62 * math.sin(math.pi * min(v * 1.15, 1)) ** 1.3 - 0.12) for v in [i / 10 for i in range(11)]]
+        ast_form(t, q, (0.085, 0.02), "RindeRaun", 16, 0.4, 3, 0.12)
+    for k in range(8):   # Seerosenblätter und zwei Blüten
+        p, g, a0 = kreis(r.random() * T2) * r.uniform(0.25, 0.8) + OBEN * (0.205 + 0.002 * k), r.uniform(0.08, 0.16), r.random() * T2
+        t.add([p] + [p + kreis(a0 + 0.25 + (T2 - 0.5) * i / 14) * g + OBEN * 0.008 for i in range(15)], [[0, i, i + 1] for i in range(1, 15)], "Klee", (r.random(), r.random(), 0))
+        if k < 3:
+            for lage, offen in ((9, 0.8), (7, 0.55), (5, 0.3)):
+                bluete(t, p + OBEN * 0.01, OBEN, 0.085, "BlumeWeiss" if k else "BlumeRosa", lage, offen, 0.2)
+            dreh(t, [(0.018, 0), (0.014, 0.02), (0.001, 0.025)], p + OBEN * 0.012, "LichtGelb", 7, farbe=(0.5, 0.5, 1.0))
+    for _ in range(14):
+        moospolster(t, kreis(r.random() * T2) * r.uniform(1.25, 1.6), r.uniform(0.25, 0.45))
+    for _ in range(3):
+        pilz(t, kreis(r.random() * T2) * 1.45, r.uniform(0.2, 0.42), "PilzNacht", "PilzStiel", "Glimm")
+    return t
+
+
+def schwebelaterne():
+    """Laterne aus geflochtenen Ruten, in der ein warmes Licht wohnt. Hängt an nichts und schaukelt in der Luft (Stoffe mit Schweb)."""
+    t = Teil()
+    prof = [(0.03, 0.0), (0.12, 0.05), (0.17, 0.15), (0.165, 0.25), (0.11, 0.36), (0.035, 0.42)]
+    for k in range(9):
+        for dr in (-1.1, 1.1):
+            q = [kreis(T2 * k / 9 + dr * z / 0.42) * rad + OBEN * z for rad, z in verfeinert([Vector(p) for p in prof], 2)]
+            ast_form(t, q, (0.0085, 0.0085), "SchwebHolz", 5)
+    dreh(t, [(0.002, 0.10), (0.06, 0.13), (0.085, 0.20), (0.06, 0.28), (0.002, 0.33)], Vector((0, 0, 0)), "SchwebLicht", 16, farbe=(0.5, 0.5, 1.0))
+    dreh(t, [(0.055, 0.40), (0.06, 0.42), (0.03, 0.46), (0.002, 0.47)], Vector((0, 0, 0)), "SchwebHolz", 10)
+    ring = [Vector((math.cos(a) * 0.045, 0, 0.51 + math.sin(a) * 0.045)) for a in [T2 * i / 12 for i in range(14)]]
+    ast_form(t, ring, (0.007, 0.007), "SchwebHolz", 5)
+    for k in range(5):   # Fähnchen aus Blättern unten
+        a = T2 * k / 5
+        blatt(t, kreis(a) * 0.05 + OBEN * 0.03, kreis(a) + OBEN * 0.2, kreis(a) * 0.35 - OBEN, r.uniform(0.09, 0.14), "Ranke", 0.4, 0.4)
     return t
 
 
@@ -661,7 +844,7 @@ def fels(gross):
     """Runder, bemooster Stein."""
     import bmesh
     t, bm, s0 = Teil(), bmesh.new(), r.random() * 60
-    bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1)
+    bmesh.ops.create_icosphere(bm, subdivisions=5 if gross > 0.4 else 3, radius=1)
     f = Vector((r.uniform(0.9, 1.4), r.uniform(0.75, 1.1), r.uniform(0.55, 0.8))) * gross
     vs = []
     for v in bm.verts:
@@ -810,6 +993,7 @@ TEILE = {
     "Fliegenpilz_A": lambda: pilzgruppe(5, 0.3, "PilzRot", "PilzWeiss", "PilzWeiss", ("PilzWeiss", 22)), "Fliegenpilz_B": lambda: pilzgruppe(3, 1.1, "PilzRot", "PilzWeiss", "PilzWeiss", ("PilzWeiss", 40)),
     "Bleichpilz": lambda: pilzgruppe(16, 0.17, "PilzBleich", "PilzBleich", "PilzBleich", flach=0.8),
     "Gras_Mondfarn_A": lambda: farn("Farn", 0.85, rand="Glimm"), "Gras_Mondfarn_B": lambda: farn("Farn", 1.25, 16), "Gras_Farn_Tot": lambda: farn("FarnTot", 0.9, 11), "Gras_Farn_Hell": lambda: farn("FarnHell", 0.8),
+    "Gras_Teppich_A": lambda: waldteppich(False), "Gras_Teppich_B": lambda: waldteppich(True), "Wichtelhaus": wichtelhaus, "Mondquell": mondquell, "Schwebelaterne": schwebelaterne,
     "Laub_Tot": laubreste, "Gras_Glocken": glockenblumen, "Gras_Mond": lambda: gras("GrasMond", 170, 0.32, 0.8), "Gras_Duerr": lambda: gras("GrasDuerr", 150, 0.6, 0.8, 0.005, 0.7), "Gras_Moos": lambda: gras("Moos", 420, 0.07, 0.7, 0.007, 0.9),
     "Gras_Wiese_A": lambda: wiese(("Mohn", "Margerite", "Kornblume")), "Gras_Wiese_B": lambda: wiese(("Margerite", "Butterblume", "LupineRosa")), "Gras_Wiese_C": lambda: wiese(("LupineLila", "Kornblume", "Butterblume", "Mohn")),
     "Gras_Wiese_D": lambda: gras("GrasWiese", 420, 0.36, 1.4), "Busch_Rosa": lambda: bluetenbusch("BlumeRosa"), "Busch_Weiss": lambda: bluetenbusch("BlumeWeiss"),

@@ -29,9 +29,9 @@ HOEHEN = os.path.join(SAVED, "Akademie", "waldhoehe.json")
 DEST = "/Game/Environment/Waelder"
 ak.DEST, ak.PRAEFIX, ak.FBX_DIR = DEST, "MI_Wald_", os.path.join(SAVED, "Waelder")
 GLUT = 5.0   # Leuchtstärke aus der Vorschau auf die Belichtung im Spiel umgerechnet; hier drehen, wenn alles zu hell oder dunkel leuchtet
-FEST = ("Raunbaum", "Wurzelbogen", "Birke", "Schaukelbaum", "Buche", "Dornbaum", "Kahlfichte", "Runenstein", "Leuchtpilz_Riese", "Fliegenpilz_B", "Totholz", "Fels", "Bruecke", "Schild", "Boden")
-WEIT = {"Gras": 7000, "Leuchtpilz": 9000, "Bleichpilz": 4000, "Laub_Tot": 5000, "Laub_Falter": 5000, "Laub_Sonnenstaub": 4000, "Laub_Glimmlichter": 7000, "Fliegenpilz_A": 6000, "Dornranke": 9000}   # ab hier unsichtbar (cm)
-OHNE_SCHATTEN = ("Gras_Moos", "Laub_Tot", "Laub_Glimmlichter", "Laub_Falter", "Laub_Sonnenstaub", "Bach")
+FEST = ("Raunbaum", "Wurzelbogen", "Birke", "Schaukelbaum", "Buche", "Dornbaum", "Kahlfichte", "Runenstein", "Leuchtpilz_Riese", "Fliegenpilz_B", "Totholz", "Fels", "Wichtelhaus", "Mondquell", "Bruecke", "Schild", "Boden")
+WEIT = {"Gras_Teppich": 4500, "Gras": 7000, "Schwebelaterne": 12000, "Leuchtpilz": 9000, "Bleichpilz": 4000, "Laub_Tot": 5000, "Laub_Falter": 5000, "Laub_Sonnenstaub": 4000, "Laub_Glimmlichter": 7000, "Fliegenpilz_A": 6000, "Dornranke": 9000}   # ab hier unsichtbar (cm)
+OHNE_SCHATTEN = ("Gras_Moos", "Gras_Teppich", "Laub_Tot", "Laub_Glimmlichter", "Laub_Falter", "Laub_Sonnenstaub", "Bach")
 
 
 def log(msg):
@@ -107,12 +107,15 @@ class Material(ak.Graph):
         return {k: i[k] for k in namen.split()}
 
 
-def mat_flaeche(name, code, zahlen, farben, relief=True, extra="", ausgaben=None, ziele=None):
+def mat_flaeche(name, code, zahlen, farben, relief=True, extra="", ausgaben=None, ziele=None, schweb=False):
     g = Material("M_Wald_" + name)
     g.m.set_editor_property("tangent_space_normal", False)
     i = g.nimm(g.eingaben(), "P WP N VC Wet" + extra)
     i.update({k: g.farbe(k, v) for k, v in farben.items()})
     i.update({k: g.scalar(k, v) for k, v in zahlen.items()})
+    if schweb:   # ganzes Teil hebt und senkt sich; auf 30 cm Breite bleibt die Welle praktisch gleich
+        g.out(g.custom("float w = (WP.x + WP.y) / 700; return float3(0.35 * sin(T * 0.5 + w), 0.35 * cos(T * 0.43 + w), sin(T * 0.8 + w)) * Schweb;",
+                       dict(WP=g.basis()["P"], T=(g.node("Time"), ""), Schweb=g.scalar("Schweb", 9.0)), {}), "", "MP_WORLD_POSITION_OFFSET")
     aus, wohin = {"Rout": 1}, {"Rout": "ROUGHNESS"}
     if relief:
         i["NStr"] = g.scalar("NStr", 0.6)
@@ -177,6 +180,8 @@ def do_material():
         "rinde": mat_flaeche("Rinde", RINDE, {"Moos": 0.5, "Birke": 0.0}, {"A": (0.03, 0.025, 0.02), "B": (0.2, 0.15, 0.11)}),
         "ding": mat_flaeche("Ding", DING, {"Rau": 0.8}, {"A": (0.3, 0.2, 0.1)}),
         "glimm": mat_flaeche("Glimm", GLIMM, {"Glow": 10.0, "Puls": 0.25}, {"A": (0.1, 0.8, 0.9), "Haut": (0.05, 0.3, 0.35)}, False, " T", {"Eout": 3}, {"Eout": "EMISSIVE_COLOR"}),
+        "ding_schweb": mat_flaeche("DingSchweb", DING, {"Rau": 0.8}, {"A": (0.3, 0.2, 0.1)}, schweb=True),
+        "glimm_schweb": mat_flaeche("GlimmSchweb", GLIMM, {"Glow": 10.0, "Puls": 0.25}, {"A": (1.0, 0.5, 0.1), "Haut": (0.5, 0.25, 0.05)}, False, " T", {"Eout": 3}, {"Eout": "EMISSIVE_COLOR"}, True),
         "blatt": mat_blatt(), "schwebend": mat_schwebend(), "boden": mat_boden(), "stein": hol("M_Akad_Stein"), "bach": hol("M_Akad_See")}
     fest = {"stein": {"Tile": 130, "Detail": 0.9, "NStr": 1.0, "Streuung": 0.15, "Schmutz": 0.6}, "bach": {"Klar": 1.0}}
     for name, s in wp.lade()["stoffe"].items():
@@ -189,7 +194,7 @@ def do_material():
             farben.setdefault("Haut", [c * 0.5 for c in s["A"]])
         if "Glow" in zahlen and not s.get("Flattern"):   # Falter leuchten nicht
             zahlen["Glow"] *= GLUT
-        ak.inst(name, eltern[art], zahlen, farben)
+        ak.inst(name, eltern[art + ("_schweb" if "Schweb" in s else "")], zahlen, farben)
     log("Materialien fertig")
 
 

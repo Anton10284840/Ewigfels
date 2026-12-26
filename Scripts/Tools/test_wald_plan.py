@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(HIER, "..", "Python"))
 import wald_plan as wp  # noqa: E402
 
 DICK = {"Raunbaum": 2.2, "Birke": 0.6, "Buche": 0.6, "Dornbaum": 0.9, "Kahlfichte": 0.5, "Schaukelbaum": 1.6, "Fels_A": 1.3, "Fels_B": 0.7, "Fels_C": 2.3, "Runenstein": 0.6,
-        "Leuchtpilz_Riese": 1.2, "Fliegenpilz_B": 0.6, "Totholz": 2.6, "Busch": 0.8}   # Radius um die Mitte, der im Weg steht
+        "Leuchtpilz_Riese": 1.2, "Fliegenpilz_B": 0.6, "Totholz": 2.6, "Wichtelhaus": 1.6, "Mondquell": 1.9, "Busch": 0.8}   # Radius um die Mitte, der im Weg steht
 
 
 class WaldTest(unittest.TestCase):
