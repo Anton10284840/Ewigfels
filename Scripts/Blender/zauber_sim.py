@@ -19,8 +19,8 @@ RES = int(rest[0]) if rest else 112
 KACHEL, N = 256, 8
 # Bilder: erstes Simulationsbild, Abstand; Quelle: Radius, Höhe, letztes Bild; Domäne: Breite, Höhe
 ART = {
-    "explosion": dict(start=3, schritt=1, quelle=(0.34, 0.0, 10), dom=(3.4, 3.4), brenn=0.55, wirbel=0.55, auftrieb=0.6, stoss=5.5, dichte=13, glut=34, loest=34),
-    "flamme": dict(start=40, schritt=1, quelle=(0.26, -1.25, 999), dom=(1.9, 3.4), brenn=0.8, wirbel=0.35, auftrieb=1.4, stoss=1.2, dichte=9, glut=26, loest=22),
+    "explosion": dict(start=3, schritt=1, quelle=(0.34, 0.0, 10), dom=(4.2, 4.2), brenn=0.55, wirbel=0.55, auftrieb=0.6, stoss=5.5, dichte=13, glut=34, loest=17),
+    "flamme": dict(start=40, schritt=1, quelle=(0.26, -1.25, 999), dom=(3.0, 3.4), brenn=0.75, wirbel=0.6, auftrieb=1.6, stoss=1.6, dichte=4, glut=26, loest=9),
     "rauch": dict(start=4, schritt=1, quelle=(0.36, -0.5, 9), dom=(3.0, 3.0), brenn=0, wirbel=0.5, auftrieb=0.5, stoss=1.6, dichte=20, glut=0, loest=60),
     "welle": dict(start=2, schritt=1, quelle=(0.42, -0.45, 12), dom=(4.4, 1.5), brenn=0, wirbel=0.6, auftrieb=0.1, stoss=8.0, dichte=11, glut=0, loest=40),
 }[name]
@@ -188,6 +188,8 @@ f = np.where(a > 1e-3, ks / np.maximum(a, 1e-3), 0)      # Licht ohne Dichte, de
 for c, p in ((0, 99.0), (2, 99.0)):
     ks[..., c] = np.clip(f[..., c] / max(np.percentile(f[..., c][a[..., 0] > 0.2], p) if (a > 0.2).any() else 1, 1e-3), 0, 1)
 ks[..., 1] = np.clip(ks[..., 1] / max(np.percentile(ks[..., 1][ks[..., 1] > 0.01], 99.2) if (ks[..., 1] > 0.01).any() else 1, 1e-3), 0, 1) ** 0.6
+if name != "flamme":                                    # am Ende ganz verschwinden
+    ks[..., 3] *= np.clip((N * N - 1 - np.arange(N * N)) / 26, 0, 1)[:, None, None]
 ks = np.clip(ks, 0, 1)
 blatt = np.zeros((KACHEL * N, KACHEL * N, 4), np.float32)
 for i in range(N * N):
