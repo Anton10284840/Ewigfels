@@ -24,11 +24,13 @@ KAMERAS = {
     "see": ((150, -540, -24), (-110, 0, 112), 62),
     "hof": ((37, -7, 2.0), (-120, -2, 92), 84),
     "waldweg": ((118, -5, 6), (0, 0, 42), 60),
+    "bastion": ((-60, -215, 8), (-135, 0, 72), 58),
     "luft": ((250, -440, 200), (-130, 0, 135), 60),
     "rueck": ((-560, 260, 60), (-150, 0, 80), 56),
     "spitze": ((-60, -190, 215), (-250, 0, 225), 62),
 }
-kv.STOFF.update({"Fels": ((0.2, 0.185, 0.165), 0.95), "Nadel": ((0.03, 0.062, 0.028), 0.8), "Pflaster": ((0.25, 0.235, 0.21), 0.8)})
+kv.STOFF.update({"Fels": ((0.2, 0.185, 0.165), 0.95), "Nadel": ((0.03, 0.062, 0.028), 0.8), "Pflaster": ((0.25, 0.235, 0.21), 0.8), "Fernberg": ((0.17, 0.17, 0.175), 0.95), "Banner": ((0.36, 0.022, 0.03), 0.9), "Vogel": ((0.02, 0.02, 0.022), 0.9),
+                 "Busch": ((0.055, 0.1, 0.025), 0.7), "Kirsche": ((0.78, 0.2, 0.3), 0.7)})
 
 
 def netz(teil):
@@ -42,9 +44,17 @@ def setze(teil, ort, yaw=0, g=1.0, neig=0.0):
     return ob
 
 
-def fels_material():
-    """Fels wie M_Akad_Stein mit Wiese: Gras auf flachen Stellen, Schichten im Steilhang."""
-    m = kv.material("Fels")
+def anbauten(t):
+    """„dran“: Efeu, Banner und Wimpel, die mit Turm oder Mauer mitwandern. [Teil, x, y, z, yaw] im Maß und in der Drehung des Trägers."""
+    g, w = t.get("groesse", 1.0), math.radians(t.get("yaw", 0))
+    for teil, x, y, z, *yaw in t.get("dran", []):
+        ort = (t["ort"][0] + g * (x * math.cos(w) - y * math.sin(w)), t["ort"][1] + g * (x * math.sin(w) + y * math.cos(w)), t["ort"][2] + g * z)
+        setze(teil, ort, t.get("yaw", 0) + (yaw[0] if yaw else 0), g)
+
+
+def fels_material(name="Fels", gras=(0.78, 0.94), schnee=None):
+    """Fels wie M_Akad_Stein mit Wiese: Gras auf flachen Stellen, Bänke und Risse im Steilhang, auf Wunsch Schnee ab einer Höhe."""
+    m = kv.material(name)
     N, L = m.node_tree.nodes, m.node_tree.links
     b = N["Principled BSDF"]
     stein = b.inputs["Base Color"].links[0].from_socket
@@ -56,19 +66,64 @@ def fels_material():
     add.inputs[1].default_value = 0.7
     L.new(no.outputs[0], add.inputs[0])
     L.new(sep.outputs[2], add.inputs[2])
-    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.94, 1.0
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = gras
     s = N.new("ShaderNodeMath")
     s.operation = "MULTIPLY"
     s.inputs[1].default_value = 0.93
     L.new(add.outputs[0], s.inputs[0])
     L.new(s.outputs[0], ramp.inputs[0])
-    gr.color_ramp.elements[0].color, gr.color_ramp.elements[1].color = (0.03, 0.05, 0.012, 1), (0.13, 0.15, 0.04, 1)
+    gr.color_ramp.elements[0].color, gr.color_ramp.elements[1].color = ((0.012, 0.024, 0.014, 1), (0.06, 0.08, 0.03, 1)) if schnee else ((0.03, 0.05, 0.012, 1), (0.13, 0.15, 0.04, 1))
     L.new(no.outputs[0], gr.inputs[0])
     mix.data_type = "RGBA"
     L.new(ramp.outputs[0], mix.inputs[0])
-    L.new(stein, mix.inputs[6])
+    mp, ba, rs, rr, ab, mu = (N.new("ShaderNode" + k) for k in ("Mapping", "TexNoise", "TexNoise", "MapRange", "Math", "Mix"))   # Gesteinsbänke und dunkle Risse
+    fern = 12.0 if schnee else 1.0
+    mp.inputs["Scale"].default_value = (0.03 / fern, 0.03 / fern, 0.11 / fern)
+    L.new(geo.outputs["Position"], mp.inputs[0])
+    L.new(mp.outputs[0], ba.inputs["Vector"])
+    ba.inputs["Detail"].default_value = 6
+    m2 = N.new("ShaderNodeMapping")
+    m2.inputs["Scale"].default_value = (0.16 / fern, 0.16 / fern, 0.04 / fern)
+    L.new(geo.outputs["Position"], m2.inputs[0])
+    L.new(m2.outputs[0], rs.inputs["Vector"])
+    rs.inputs["Detail"].default_value = 5
+    ab.operation = "SUBTRACT"
+    ab.inputs[1].default_value = 0.5
+    be = N.new("ShaderNodeMath")
+    be.operation = "ABSOLUTE"
+    L.new(rs.outputs[0], ab.inputs[0])
+    L.new(ab.outputs[0], be.inputs[0])
+    rr.inputs[1].default_value, rr.inputs[2].default_value, rr.inputs[3].default_value, rr.inputs[4].default_value = 0.0, 0.035, 0.42, 1.0
+    L.new(be.outputs[0], rr.inputs[0])
+    rb = N.new("ShaderNodeMapRange")
+    rb.inputs[1].default_value, rb.inputs[2].default_value, rb.inputs[3].default_value, rb.inputs[4].default_value = 0.3, 0.7, 0.72, 1.35
+    L.new(ba.outputs[0], rb.inputs[0])
+    pr = N.new("ShaderNodeMath")
+    pr.operation = "MULTIPLY"
+    L.new(rr.outputs[0], pr.inputs[0])
+    L.new(rb.outputs[0], pr.inputs[1])
+    mu.data_type, mu.blend_type = "RGBA", "MULTIPLY"
+    mu.inputs[0].default_value = 1.0
+    L.new(stein, mu.inputs[6])
+    L.new(pr.outputs[0], mu.inputs[7])
+    L.new(mu.outputs[2], mix.inputs[6])
     L.new(gr.outputs[0], mix.inputs[7])
-    L.new(mix.outputs[2], b.inputs["Base Color"])
+    farbe = mix.outputs[2]
+    if schnee:   # über der Schneegrenze weiß, außer in Steilwänden
+        sp, hm, sm, sr = (N.new("ShaderNode" + k) for k in ("SeparateXYZ", "Math", "Mix", "MapRange"))
+        L.new(geo.outputs["Position"], sp.inputs[0])
+        hm.operation = "MULTIPLY_ADD"
+        hm.inputs[1].default_value = 900.0
+        L.new(sep.outputs[2], hm.inputs[0])
+        L.new(sp.outputs[2], hm.inputs[2])
+        sr.inputs[1].default_value, sr.inputs[2].default_value = schnee + 330, schnee + 420
+        L.new(hm.outputs[0], sr.inputs[0])
+        sm.data_type = "RGBA"
+        sm.inputs[7].default_value = (0.75, 0.79, 0.86, 1)
+        L.new(sr.outputs[0], sm.inputs[0])
+        L.new(farbe, sm.inputs[6])
+        farbe = sm.outputs[2]
+    L.new(farbe, b.inputs["Base Color"])
     for n in N:
         if n.type == "BUMP":
             n.inputs["Distance"].default_value, n.inputs["Strength"].default_value = 0.6, 0.8
@@ -104,6 +159,7 @@ def szene():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     fels_material()
+    fels_material("Fernberg", (0.74, 0.88), 860)
     wasserfall_material()
     g = CFG["gebaeude"]
     for liste, z0 in ((g["fluegel"], 0), (g["schloss_fluegel"], None)):
@@ -115,10 +171,11 @@ def szene():
             setze("Mauer", (s["start"][0] + s["schritt"][0] * i, s["start"][1] + s["schritt"][1] * i, 0), s["yaw"])
     for t in g["einzeln"] + g["schloss"]:
         setze(t["teil"], t["ort"], t.get("yaw", 0), t.get("groesse", 1.0), t.get("neig", 0))
+        anbauten(t)
     setze("Waldboden", (4800, 0, 0))
     with open(os.path.join(kv.AKAD, "berg_plaetze.json")) as f:
         p = json.load(f)
-    for teil, x, y, z, yaw, s in p["tannen"] + p["laternen"]:
+    for teil, x, y, z, yaw, s in p["tannen"] + p["laternen"] + p.get("brocken", []) + p.get("buesche", []):
         setze(teil, (x, y, z), yaw, s)
     r = random.Random(3)   # Wald und Hofbäume nur angedeutet
     baum = ["/Tree_%d" % i for i in range(4)]
@@ -133,7 +190,7 @@ def szene():
     boden.materials.append(kv.material("Gras"))
     bpy.context.scene.collection.objects.link(bpy.data.objects.new("b", boden))
     see = bpy.data.meshes.new("s")
-    see.from_pydata([(-4000, -4000, -40), (4000, -4000, -40), (4000, 4000, -40), (-4000, 4000, -40)], [], [[0, 1, 2, 3]])
+    see.from_pydata([(-3500, -3500, -40), (3500, -3500, -40), (3500, 3500, -40), (-3500, 3500, -40)], [], [[0, 1, 2, 3]])
     see.materials.append(kv.material("Wasser"))
     bpy.context.scene.collection.objects.link(bpy.data.objects.new("s", see))
 
@@ -191,8 +248,8 @@ def dunst(sc, bild):
     im.pixels.foreach_get(a)
     ti.pixels.foreach_get(d)
     a, d = a.reshape(-1, 4), d.reshape(-1, ti.channels)[:, 0]
-    f = np.where(d < 1, 0, np.minimum(1 - np.exp(-d / (3200 if kv.NACHT else 4500)), 0.35))[:, None]
-    a[:, :3] = a[:, :3] * (1 - f) + np.array((0.09, 0.12, 0.19) if kv.NACHT else (0.75, 0.69, 0.63)) * f
+    f = np.where(d < 1, 0, np.minimum(1 - np.exp(-d / (3200 if kv.NACHT else 6500)), 0.5))[:, None]
+    a[:, :3] = a[:, :3] * (1 - f) + np.array((0.09, 0.12, 0.19) if kv.NACHT else (0.6, 0.66, 0.74)) * f
     im.pixels.foreach_set(a.ravel())
     im.save()
     os.remove(bild_t)
@@ -212,7 +269,7 @@ def main():
     cam = bpy.data.objects.new("K", bpy.data.cameras.new("K"))
     sc.collection.objects.link(cam)
     sc.camera = cam
-    cam.data.clip_end = 9000
+    cam.data.clip_end = 12000
     for name, (o, z, fov) in KAMERAS.items():
         if kv.NUR and name not in kv.NUR:
             continue
