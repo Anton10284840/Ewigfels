@@ -18,6 +18,7 @@
 #include "Ewigfels.h"
 #include "GameFramework/HUD.h"
 #include "GameFramework/PlayerController.h"
+#include "GameMapsSettings.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
@@ -39,6 +40,7 @@ namespace
 	const FVector TitleLook(-10500.f, -3000.f, 8600.f); // Schloss rechts der Mitte, links steht das Menü
 	constexpr float TitleFov = 78.f;
 	const FName PracticeBlock(TEXT("Uebungshof"));
+	const FName TitleBlock(TEXT("Startbildschirm"));
 }
 
 void UEwigfelsTitleMenuSubsystem::Deinitialize()
@@ -95,6 +97,10 @@ bool UEwigfelsTitleMenuSubsystem::OpenAtStart(UEwigfelsAppearanceComponent* InTa
 	Clock = 0.f;
 	InTarget->Server_SetAtMirror(true, NAME_None); // solange unverwundbar
 	SetArenaPaused(true);
+	if (UEwigfelsSaveSubsystem* Save = GetSave())
+	{
+		Save->BlockAutosave(TitleBlock); // sonst verdrängt der leere Stand hinter dem Menü die echten
+	}
 
 	FActorSpawnParameters Params;
 	Params.ObjectFlags |= RF_Transient;
@@ -205,6 +211,10 @@ void UEwigfelsTitleMenuSubsystem::Close()
 			T->Server_SetAtMirror(false, NAME_None);
 		}
 		SetArenaPaused(false);
+		if (UEwigfelsSaveSubsystem* Save = GetSave())
+		{
+			Save->UnblockAutosave(TitleBlock);
+		}
 	}
 	if (IsValid(Camera))
 	{
@@ -281,7 +291,10 @@ void UEwigfelsTitleMenuSubsystem::ContinueGame()
 			break;
 		}
 	}
-	OpenCreator(); // nur, falls der Stand keine fertige Figur hat
+	if (!Save || !Save->IsLoadPending()) // sonst wechselt gerade die Karte, diese Figur verschwindet gleich
+	{
+		OpenCreator(); // nur, falls der Stand keine fertige Figur hat
+	}
 }
 
 void UEwigfelsTitleMenuSubsystem::NewGame()
@@ -333,7 +346,8 @@ void UEwigfelsTitleMenuSubsystem::BackToTitle()
 	bShown = false;
 	if (World)
 	{
-		UGameplayStatics::OpenLevel(World, FName(*UWorld::RemovePIEPrefix(World->GetPackage()->GetName())));
+		// Immer die Startkarte: Nur dort stimmen Titelbild und Spielbeginn
+		UGameplayStatics::OpenLevel(World, FName(*FPackageName::ObjectPathToPackageName(UGameMapsSettings::GetGameDefaultMap())));
 	}
 }
 

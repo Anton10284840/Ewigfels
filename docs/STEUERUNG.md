@@ -17,6 +17,7 @@ Die Anzeige wechselt die Tasten-Symbole automatisch auf das zuletzt benutzte Ger
 | Sprechen / Dialog weiter | X | E |
 | **Reisebuch** (Aufträge und Karte, hält das Spiel an) | View | J = Aufträge, M = Karte |
 | Steuerung anzeigen | View, dann Y | H |
+| Pausenmenü (Einstellungen, Startbildschirm, Beenden) | View, dann Menü-Taste | Esc |
 
 Raute unten: Plätze 1–6 um den Mittelpunkt (1 oben, 2 rechts, 3 unten, 4 links, 5 über RT, 6 über LT) – genau wie Y/B/A/X/RT/LT und das Steuerkreuz.
 Abklingzeit = leuchtender Ring um die Kugel, der sich bis „bereit“ füllt. Die sechs Perlen in der Mitte zeigen das aktive Set.
