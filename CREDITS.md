@@ -65,4 +65,6 @@ Lizenz-Details und Bewertung der Tools: [`docs/KI_LIZENZEN.md`](docs/KI_LIZENZEN
 
 | Name | Urheber | Quelle | Lizenz | Verwendung |
 |---|---|---|---|---|
-| 97 Geräusche (`Content/Audio/SFX`) | selbst erzeugt | `Scripts/Audio/klang_bauen.py` (reine Rechenformeln, keine Aufnahmen) | eigenes Werk | Zauber, Kampf, Schritte, Wetter, Menü |
+| 210 Geräusche (`Content/Audio/SFX`) | selbst erzeugt | `Scripts/Audio/klang_bauen.py` (reine Rechenformeln, keine Aufnahmen) | eigenes Werk | Zauber, Kampf, Tiere, Schritte, Orte, Wetter, Menü |
+| 15 Musikstücke (`Content/Audio/Music`) | selbst komponiert (Claude) | `Scripts/Audio/musik_bauen.py` (Noten im Skript) | eigenes Werk, Instrumente siehe nächste Zeile | Menü, Missionen, Orte, Kampf, Boss |
+| SoundFont MuseScore General HQ 0.2 | S. Christian Collins, Frank Wen (Fluid R3), Michael Cowgill, Ethan Winer, Michael Schorsch, Versilian Studios u. a. | Ubuntu-Paket `musescore-general-soundfont-lossless` | MIT, Teile CC0/gemeinfrei (kommerziell erlaubt) | Instrumentenklänge der Musik; die SoundFont selbst wird nicht mitgeliefert |
