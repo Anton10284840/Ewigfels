@@ -1,4 +1,5 @@
 """Prüft den Dorfplan von Kesselbrunn: python Scripts/Tools/test_kesselbrunn_plan.py"""
+import json
 import math
 import os
 import sys
@@ -7,7 +8,8 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Python"))
 import kesselbrunn_plan as kp  # noqa: E402
 
-GROSS = {"Stand_Obst": 1.6, "Stand_Brot": 1.6, "Stand_Quarz": 1.6, "Stand_Stoff": 1.6, "Brunnen": 3.1, "Handkarren": 1.2, "Podest": 1.3}
+GROSS = {"Stand_Obst": 1.6, "Stand_Brot": 1.6, "Stand_Quarz": 1.6, "Stand_Stoff": 1.6, "Brunnen": 3.1, "Handkarren": 1.2, "Podest": 1.3,
+         "Topf": 0.7, "Topf_Gross": 1.4}
 
 
 def trennt(P, Q):
@@ -62,8 +64,30 @@ class PlanTest(unittest.TestCase):
                 if z in "TB":
                     x, y = self.p.ort(h, -m["w"] / 2 + f * (i + 0.5), -1.0)
                     for t, o, n, *_, g in self.t:
-                        if g in ("Requisiten", "Laternen") and t not in ("Wandlaterne", "Gully") and not t.startswith("Wimpel"):
+                        if (g in ("Requisiten", "Laternen") or t == "Besen") and t not in ("Wandlaterne", "Gully") and not t.startswith("Wimpel"):
                             self.assertGreater(math.dist((x, y), (o, n)), 0.75, "%s vor der Tür von %s" % (t, h["name"]))
+
+    def test_laeden_haben_ware_und_schild(self):
+        """Jedes Schaufenster hat eine Ware, jeder Laden ein Schild; schwebende Laternen bleiben über Kopfhöhe und außerhalb der Häuser."""
+        for h in self.p.cfg["haeuser"]:
+            if "V" in self.p.cfg["haustypen"][h["typ"]]["stock"][0][1]:
+                self.assertTrue(h.get("ware") and h.get("schild"), h["name"])
+        self.assertGreaterEqual(sum(1 for h in self.p.cfg["haeuser"] if h.get("schild")), 30)
+        for t, o, n, z, *_ in self.t:
+            if t.startswith("Lampion_"):
+                self.assertGreater(z, 3.5)
+                self.assertFalse(self.p.im_haus(o, n, 0.3), "%s %.1f/%.1f" % (t, o, n))
+
+    def test_haendler_stehen_frei(self):
+        """Die Leute aus Laeden.json stehen nicht in einer Wand oder einem Kessel."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Content", "Data", "World", "Laeden.json"), encoding="utf-8") as f:
+            leute = json.load(f)["places"]["L_Kesselbrunn"]["people"]
+        for m in leute:
+            o, n = m["loc"][0] / 100, -m["loc"][1] / 100
+            self.assertFalse(self.p.im_haus(o, n, 0.2), m["id"])
+            for t, x, y, *_ in self.t:
+                if t in ("Topf", "Topf_Gross", "Akad_Laterne", "Kuebel", "Gassenbogen"):
+                    self.assertGreater(math.dist((o, n), (x, y)), 0.7, "%s / %s" % (m["id"], t))
 
     def test_plan_ist_wiederholbar(self):
         self.assertEqual(self.t, self.p.teile_fest())

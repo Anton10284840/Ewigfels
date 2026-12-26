@@ -34,6 +34,89 @@
     "Holunderlimonade",
     "kraeuter_bund"
    ]
+  },
+  {
+   "id": "zuckerwirbel",
+   "name": {
+    "de": "Zuckerwirbel",
+    "en": "Sugar Swirl"
+   },
+   "greeting": {
+    "de": "Probier ruhig, aber halt die Watte gut fest!",
+    "en": "Go on, try one, but hold on to that floss!"
+   },
+   "wares": [
+    "Knisterbonbons",
+    "Drehlolli",
+    "Wolkenwatte",
+    "Zimtschnecke"
+   ]
+  },
+  {
+   "id": "blubber",
+   "name": {
+    "de": "Blubber und Dunst",
+    "en": "Bubble and Haze"
+   },
+   "greeting": {
+    "de": "Nicht schütteln. Wirklich nicht schütteln.",
+    "en": "Do not shake it. Really, do not shake it."
+   },
+   "wares": [
+    "Trank_Morgenrot",
+    "Trank_Tiefblau",
+    "Trank_Waldmeister",
+    "kraeuter_bund"
+   ]
+  },
+  {
+   "id": "dampfnase",
+   "name": {
+    "de": "Teestube Dampfnase",
+    "en": "Steamy Nose Tearoom"
+   },
+   "greeting": {
+    "de": "Setz dich, die Kanne kommt gleich angeflogen.",
+    "en": "Take a seat, the teapot will fly over in a moment."
+   },
+   "wares": [
+    "Kaminfeuertee",
+    "Pfefferminztee",
+    "Kesselkuchen",
+    "Holunderlimonade"
+   ]
+  },
+  {
+   "id": "rundlich",
+   "name": {
+    "de": "Käserei Rundlich",
+    "en": "Rundlich's Cheesery"
+   },
+   "greeting": {
+    "de": "Hör mal hin: Der hier summt schon.",
+    "en": "Listen closely: this one is already humming."
+   },
+   "wares": [
+    "Summkaese",
+    "Kaesestange",
+    "Honigbrot"
+   ]
+  },
+  {
+   "id": "kunterbunt",
+   "name": {
+    "de": "Spielzeug Kunterbunt",
+    "en": "Topsy-Turvy Toys"
+   },
+   "greeting": {
+    "de": "Anfassen erlaubt! Fangen auch.",
+    "en": "Touching is allowed! So is catching."
+   },
+   "wares": [
+    "Papiervogel",
+    "Kreisel_Ewig",
+    "Windrad_Bunt"
+   ]
   }
  ],
  "places": {
@@ -218,6 +301,186 @@
        }
       ]
      }
+    },
+    {
+     "id": "Pippa",
+     "name": {
+      "de": "Pippa",
+      "en": "Pippa"
+     },
+     "shop": "zuckerwirbel",
+     "loc": [
+      -2395,
+      -5555,
+      0
+     ],
+     "yaw": 90,
+     "look": {
+      "body": "koerper_schmal",
+      "face": "kopf_05",
+      "hair": "haar_locken",
+      "beard": "bart_keiner",
+      "hair_color": "C4552D",
+      "skin_color": "F0C8A8",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_strickpulli",
+        "color": "D9577F"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_rock",
+        "color": "5B7FB0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Orlo",
+     "name": {
+      "de": "Orlo",
+      "en": "Orlo"
+     },
+     "shop": "blubber",
+     "loc": [
+      -4499,
+      -5557,
+      0
+     ],
+     "yaw": 90,
+     "look": {
+      "body": "koerper_schmal",
+      "face": "kopf_09",
+      "hair": "haar_wild",
+      "beard": "bart_kinn",
+      "hair_color": "D8D4CC",
+      "skin_color": "C99A78",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_samtjacke",
+        "color": "5A3A8C"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_reisehose",
+        "color": "2E2A3A"
+       },
+       {
+        "slot": "kopf",
+        "item": "kopf_spitzhut",
+        "color": "4A2E78"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Theres",
+     "name": {
+      "de": "Theres",
+      "en": "Theres"
+     },
+     "shop": "dampfnase",
+     "loc": [
+      1694,
+      -6354,
+      0
+     ],
+     "yaw": 90,
+     "look": {
+      "body": "koerper_kraeftig",
+      "face": "kopf_03",
+      "hair": "haar_knoten",
+      "beard": "bart_keiner",
+      "hair_color": "7A4A2A",
+      "skin_color": "B98060",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_weste",
+        "color": "2F7F7A"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_rock",
+        "color": "8A5A3A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Gundo",
+     "name": {
+      "de": "Gundo",
+      "en": "Gundo"
+     },
+     "shop": "rundlich",
+     "loc": [
+      -3399,
+      -4847,
+      0
+     ],
+     "yaw": -90,
+     "look": {
+      "body": "koerper_kraeftig",
+      "face": "kopf_11",
+      "hair": "haar_kahl",
+      "beard": "bart_schnurr",
+      "hair_color": "9A6A3A",
+      "skin_color": "E8BE9C",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_reisehemd",
+        "color": "E0B040"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_kniehose",
+        "color": "6A4A30"
+       }
+      ]
+     }
+    },
+    {
+     "id": "Jorin",
+     "name": {
+      "de": "Jorin",
+      "en": "Jorin"
+     },
+     "shop": "kunterbunt",
+     "loc": [
+      3584,
+      -5554,
+      0
+     ],
+     "yaw": 91,
+     "look": {
+      "body": "koerper_mittel",
+      "face": "kopf_08",
+      "hair": "haar_dreadlocks",
+      "beard": "bart_flaum",
+      "hair_color": "2A1E1A",
+      "skin_color": "7A4E36",
+      "outfit": [
+       {
+        "slot": "oberkoerper",
+        "item": "ober_weste",
+        "color": "C8402E"
+       },
+       {
+        "slot": "beine",
+        "item": "beine_samthose",
+        "color": "2F5FA0"
+       },
+       {
+        "slot": "kopf",
+        "item": "kopf_federhut",
+        "color": "E0A030"
+       }
+      ]
+     }
     }
    ],
    "mirrors": [
@@ -325,6 +588,42 @@
       0
      ],
      "yaw": 180
+    },
+    {
+     "name": {
+      "de": "Kesselplatz",
+      "en": "Cauldron Square"
+     },
+     "loc": [
+      650,
+      -5450,
+      0
+     ],
+     "yaw": -135
+    },
+    {
+     "name": {
+      "de": "Glimmgasse",
+      "en": "Glimmer Lane"
+     },
+     "loc": [
+      4600,
+      -200,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "name": {
+      "de": "Tintengasse",
+      "en": "Ink Lane"
+     },
+     "loc": [
+      -5400,
+      -300,
+      0
+     ],
+     "yaw": -90
     }
    ]
   },

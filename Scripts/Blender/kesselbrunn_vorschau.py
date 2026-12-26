@@ -36,7 +36,17 @@ STOFF = {
     "Efeu": ((0.035, 0.075, 0.018), 0.6), "Gras": ((0.09, 0.15, 0.03), 0.7), "Laub": ((0.26, 0.11, 0.03), 0.7), "Bluete": ((0.6, 0.05, 0.07), 0.6),
     "DingHolz": ((0.17, 0.09, 0.042), 0.72), "DingEisen": ((0.2, 0.2, 0.2), 0.45), "DingGold": ((0.75, 0.48, 0.19), 0.3), "Bronze": ((0.32, 0.19, 0.08), 0.4),
     "Krone": ((0.09, 0.13, 0.03), 0.8), "Rinde": ((0.11, 0.09, 0.07), 0.9),
+    "Mauer": ((0.33, 0.29, 0.235), 0.9), "Flussstein": ((0.3, 0.29, 0.27), 0.75), "Mauerfuge": ((0.2, 0.17, 0.13), 0.95),
+    "PutzGelb": ((0.68, 0.46, 0.15), 0.95), "PutzGruen": ((0.3, 0.42, 0.24), 0.95), "PutzBlau": ((0.24, 0.37, 0.48), 0.95), "PutzLila": ((0.4, 0.27, 0.45), 0.95),
+    "LadenLila": ((0.2, 0.07, 0.27), 0.6), "LadenTuerkis": ((0.03, 0.27, 0.27), 0.6), "LadenGelb": ((0.58, 0.34, 0.05), 0.6),
+    "DachRot": ((0.3, 0.09, 0.05), 0.7), "DachGruen": ((0.07, 0.17, 0.12), 0.65), "DachBlau": ((0.06, 0.12, 0.23), 0.6), "DachLila": ((0.16, 0.08, 0.2), 0.65),
+    "Busch": ((0.045, 0.09, 0.02), 0.6), "Farn": ((0.07, 0.14, 0.03), 0.6), "Blume": ((0.75, 0.7, 0.55), 0.6), "Rose": ((0.6, 0.07, 0.12), 0.6), "Hortensie": ((0.4, 0.3, 0.65), 0.6), "Kirsche": ((0.85, 0.42, 0.52), 0.6),
 }
+# Eigenes Leuchten: Farbe, Stärke am Abend, Stärke nachts (Farben wie in build_kesselbrunn.py)
+LEUCHT = {"TrankRot": ((0.9, 0.06, 0.08), 0.35, 1.5), "TrankGruen": ((0.12, 0.8, 0.2), 0.3, 1.4), "TrankBlau": ((0.08, 0.35, 0.95), 0.35, 1.5), "TrankLila": ((0.5, 0.12, 0.9), 0.35, 1.5),
+          "LampionRot": ((1.0, 0.07, 0.025), 0.8, 2.2), "LampionGold": ((1.0, 0.4, 0.05), 1.0, 2.6), "LampionBlau": ((0.05, 0.25, 1.0), 0.8, 2.2), "LampionGruen": ((0.1, 0.75, 0.12), 0.6, 1.6),
+          "SudGruen": ((0.2, 1.0, 0.25), 1.6, 5.0), "SudLila": ((0.65, 0.2, 1.0), 1.8, 5.5)}
+RAUCH = {"Dampf": (0.9, 0.9, 0.9), "Rauch": (0.6, 0.6, 0.62), "RauchRosa": (0.95, 0.35, 0.6), "RauchGruen": (0.35, 0.85, 0.4), "RauchBlau": (0.3, 0.55, 0.95), "RauchGold": (0.95, 0.7, 0.25), "RauchLila": (0.62, 0.35, 0.95)}
 METALL = ("DingEisen", "DingGold", "Bronze", "Eisen")
 
 
@@ -52,6 +62,8 @@ def material(name):
     b = N["Principled BSDF"]
     leucht = {"Glas": ((1.0, 0.55, 0.22), 5.0 if NACHT else 0.22), "GlasDunkel": ((1.0, 0.5, 0.2), 0.3 if NACHT else 0.02), "Lampe": ((1.0, 0.45, 0.13), 60 if NACHT else 22),
               "Quarz": ((0.35, 0.75, 1.0), 1.6 if NACHT else 0.35), "Rune": ((0.35, 0.8, 1.0), 10), "RuneFern": ((0.3, 0.8, 1.0), 2.5)}
+    if n in LEUCHT:
+        leucht[n] = (LEUCHT[n][0], LEUCHT[n][2 if NACHT else 1])
     if n in leucht:
         b.inputs["Base Color"].default_value = (0.03, 0.035, 0.04, 1) if n.startswith("Glas") else (*leucht[n][0], 1)
         b.inputs["Roughness"].default_value = 0.08
@@ -68,10 +80,10 @@ def material(name):
             L.new(w.outputs[0], u.inputs["Height"])
             L.new(u.outputs[0], b.inputs["Normal"])
         return m
-    if n in ("Dampf", "Rauch"):
+    if n in RAUCH:
         N.remove(b)
         tr, em, mi = N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeBsdfDiffuse"), N.new("ShaderNodeMixShader")
-        em.inputs[0].default_value = (0.9, 0.9, 0.9, 1)
+        em.inputs[0].default_value = (*RAUCH[n], 1)
         vc, sp, no, ma = N.new("ShaderNodeVertexColor"), N.new("ShaderNodeSeparateColor"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeMath")
         vc.layer_name = "Col"
         no.inputs["Scale"].default_value = 1.6
@@ -81,7 +93,7 @@ def material(name):
         rx = N.new("ShaderNodeMapRange")
         rx.inputs[1].default_value, rx.inputs[2].default_value, rx.inputs[3].default_value, rx.inputs[4].default_value = 1, 0, 0, 1
         ry = N.new("ShaderNodeMapRange")
-        ry.inputs[1].default_value, ry.inputs[2].default_value, ry.inputs[3].default_value, ry.inputs[4].default_value = 1, 0.1, 0, 0.3
+        ry.inputs[1].default_value, ry.inputs[2].default_value, ry.inputs[3].default_value, ry.inputs[4].default_value = 1, 0.1, 0, 0.3 if n in ("Dampf", "Rauch") else 0.6
         rn = N.new("ShaderNodeMapRange")
         rn.inputs[1].default_value, rn.inputs[2].default_value = 0.42, 0.75
         L.new(sp.outputs[0], rx.inputs[0]); L.new(sp.outputs[2], ry.inputs[0]); L.new(no.outputs[0], rn.inputs[0])
@@ -163,9 +175,32 @@ def material(name):
     L.new(quelle, f.inputs[6])
     L.new(comb.outputs[0], f.inputs[7])
     L.new(f.outputs[2], b.inputs["Base Color"])
+    if n in ("Mauer", "Flussstein", "Zier", "Stein") or n.startswith("Dach"):   # jeder Stein eigener Ton: grau, ocker, rostig, moosig
+        r = N.new("ShaderNodeValToRGB")
+        e = r.color_ramp.elements
+        e[0].position, e[0].color = 0.0, (0.72, 0.86, 1.05, 1)
+        e[1].position, e[1].color = 1.0, (1.35, 1.0, 0.68, 1)
+        for ort, c in ((0.35, (1, 1, 1, 1)), (0.7, (1.12, 1.0, 0.85, 1))):
+            e.new(ort).color = c
+        L.new(sep.outputs[1], r.inputs[0])
+        x = N.new("ShaderNodeMix")
+        x.data_type, x.blend_type = "RGBA", "MULTIPLY"
+        x.inputs[0].default_value = 0.45 if n.startswith("Dach") or n == "Zier" else 0.9
+        L.new(f.outputs[2], x.inputs[6]); L.new(r.outputs[0], x.inputs[7])
+        flecken = N.new("ShaderNodeMix")   # Flechten und Moos
+        flecken.data_type = "RGBA"
+        mr = N.new("ShaderNodeMapRange")
+        mr.inputs[1].default_value, mr.inputs[2].default_value, mr.inputs[4].default_value = 0.6, 0.72, 0.55
+        L.new(rausch(3.3, 9), mr.inputs[0]); L.new(mr.outputs[0], flecken.inputs[0]); L.new(x.outputs[2], flecken.inputs[6])
+        flecken.inputs[7].default_value = (0.1, 0.115, 0.04, 1)
+        L.new(flecken.outputs[2], b.inputs["Base Color"])
+        poren = rausch(38, 4)
+        hoehe = rechne("MULTIPLY_ADD", poren, 0.45, fein)
+    if n.startswith("Putz"):
+        hoehe = rechne("MULTIPLY_ADD", rausch(55, 3), 0.35, fein)
     b.inputs["Roughness"].default_value = rau
     b.inputs["Metallic"].default_value = 0.85 if n in METALL else 0
-    if n in ("Efeu", "Gras", "Laub", "Bluete", "Krone"):
+    if n in ("Efeu", "Gras", "Laub", "Bluete", "Krone", "Busch", "Farn", "Blume", "Rose", "Hortensie", "Kirsche"):
         b.inputs["Subsurface Weight"].default_value = 0.0
         b.inputs["Transmission Weight"].default_value = 0.0
     else:
@@ -276,9 +311,20 @@ def szene():
     for i, (teil, o, n, z, dreh, s, gruppe) in enumerate(PLAN.teile_fest()):
         me = netz(teil)
         g = s[1] if isinstance(s, tuple) else s
+        b = kp.bewegung(teil)
+        if b:   # Standbild einer Bewegung: Schild schwingt gerade, Vogel ist irgendwo auf seinem Kreis
+            w = i * 2.4
+            if b[0] == "Kreisen":
+                o, n, dreh = o + b[3] / 100 * math.cos(w), n + b[3] / 100 * math.sin(w), math.degrees(w) + 180
         ob = bpy.data.objects.new("%s_%04d" % (teil.split("/")[-1], i), me)
-        ob.matrix_world = Matrix.Translation((o, n, z)) @ Matrix.Rotation(math.radians(dreh), 4, "Z") @ Matrix.Scale(g, 4)
+        ob.matrix_world = Matrix.Translation((o, n, z)) @ Matrix.Rotation(math.radians(dreh), 4, "Z") @ Matrix.Rotation(math.radians(b[1] * math.sin(i * 2.4)) if b and b[0] == "Tanzen" else 0, 4, "Y") @ Matrix.Scale(g, 4)
         col.objects.link(ob)
+    for muster, start, ende, radius, anzahl, phase in PLAN.girlanden():
+        for i in range(anzahl):
+            o, n, z, dreh, flattern = PLAN.girlande_ort(ende, radius, anzahl, i, phase)
+            ob = bpy.data.objects.new("Girlande", netz(muster[i % len(muster)]))
+            ob.matrix_world = Matrix.Translation((start[0] + o, start[1] + n, start[2] + z)) @ Matrix.Rotation(math.radians(dreh), 4, "Z") @ Matrix.Rotation(math.radians(flattern), 4, "X")
+            col.objects.link(ob)
 
 
 def licht():
@@ -317,7 +363,7 @@ def licht():
     d = Vector((math.cos(yaw) * math.cos(pitch), math.sin(yaw) * math.cos(pitch), math.sin(pitch)))
     so.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(so)
-    for o, n, z in PLAN.lampen():
+    for o, n, z, *_ in PLAN.lampen() + PLAN.kleinlichter():
         p = bpy.data.lights.new("L", "POINT")
         p.energy, p.color, p.shadow_soft_size = (55 if NACHT else 14), (1.0, 0.5, 0.18), 0.1
         ob = bpy.data.objects.new("L", p)
