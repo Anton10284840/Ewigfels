@@ -276,6 +276,19 @@ def tor():
     return t
 
 
+def hausranke(rosen, seite):
+    """Kletterpflanze an einer Hausecke: steigt schmal auf und breitet sich über dem Erdgeschoss zur Seite aus. Wand bei y = 0."""
+    t, vorn = Teil(), Vector((0, -1, 0))
+    for k in range(9):
+        x, h = r.uniform(-0.15, 0.2), r.uniform(2.2, 3.1)
+        weg = linie((seite * x, -0.04, 0), (seite * (x + 0.1), -0.05, h), n=16)
+        weit = r.uniform(0.5, 3.2)
+        weg += [Vector((seite * (x + 0.1 + weit * v), -0.05, h + 0.35 * math.sin(v * 2.6) + 0.12 * rausch((v * 3, k, 0)))) for v in [i / 16 for i in range(1, 17)]]
+        ranke(t, weg, lambda p: vorn, dicht=44, breit=0.13, rosen=rosen, gross=(0.05, 0.1))
+    fuss(t, 1.6, lambda: (r.gauss(0, 0.4), -0.12 - abs(r.gauss(0, 0.1))))
+    return t
+
+
 # ---------- Kleine Pflanzen ----------
 
 def fuss(t, laenge, ort):
@@ -443,6 +456,48 @@ def runenbogen():
         x = r.uniform(-1.9, -1.3)
         ranke(o, linie((x, -0.3, 0), (x * 0.95, -0.42, 1.0), (x * 0.6, -0.5, 1.6), n=9), lambda p: Vector((0, -1, 0)), dicht=60, breit=0.14)
     fuss(o, 7, lambda: (r.uniform(-2.2, 2.2), r.gauss(0, 0.32)))
+    return o
+
+
+def wegplatte():
+    """Eine unregelmäßige, ausgetretene Platte des alten Wegs, etwa 1 m, mit Gras am Rand."""
+    t, n = Teil(), r.choice((5, 6, 7))
+    ecken = [(k + r.uniform(-0.22, 0.22)) / n * T2 for k in range(n)]
+    ecken = [Vector((math.cos(a) * r.uniform(0.46, 0.62), math.sin(a) * r.uniform(0.36, 0.5), 0)) for a in ecken]
+    rand = [ecken[k].lerp(ecken[(k + 1) % n], i / 6) * (1 + 0.03 * rausch((k, i * 0.7, 3), 1.0)) for k in range(n) for i in range(6)]   # Kanten leicht angeschlagen
+    m, f = len(rand), stein_farbe()
+    ringe = [(1.0, -0.16), (1.0, 0.0), (0.985, 0.022), (0.94, 0.036), (0.7, 0.036), (0.35, 0.026)]   # Mitte ausgetreten
+    v = [Vector((p.x * s, p.y * s, z + (0.008 * rausch((p.x * s, p.y * s, 7), 4.0) if z > 0.03 else 0))) for s, z in ringe for p in rand] + [Vector((0, 0, 0.022))]
+    q = [[a * m + i, a * m + (i + 1) % m, (a + 1) * m + (i + 1) % m, (a + 1) * m + i] for a in range(len(ringe) - 1) for i in range(m)]
+    t.add(v, q + [[(len(ringe) - 1) * m + i, (len(ringe) - 1) * m + (i + 1) % m, len(v) - 1] for i in range(m)], "Stein", f)
+    for _ in range(9):
+        p = r.choice(rand) * r.uniform(0.98, 1.1)
+        bueschel(t, p.x, p.y, r.uniform(0.04, 0.16), 5)
+    return t
+
+
+def wegstein():
+    """Alter Wegweiser-Stein mit Rune, schief eingesunken, Farn und Moos am Fuß."""
+    t, o = Teil(), Teil()
+    segs, hoch, v = 36, 44, []
+    for j in range(hoch + 1):   # weicher Quader, oben rund, vom Wetter zerfressen
+        u = j / hoch
+        z, eng = -0.4 + 1.6 * u, (1 - 0.18 * u) * math.sqrt(max(0.0, 1 - max(0, (u - 0.82) / 0.18) ** 2.4))
+        for i in range(segs):
+            w = T2 * i / segs
+            c, q = math.cos(w), math.sin(w)
+            p = Vector((0.23 * eng * math.copysign(abs(c) ** 0.45, c), 0.155 * eng * math.copysign(abs(q) ** 0.45, q), z))
+            v.append(p * (1 + (0.09 * rausch(p, 3.0) + 0.035 * rausch(p, 11.0, 5)) * (0.25 if q < -0.5 and 0.45 < z < 0.95 else 1)) if j else p)
+    t.add(v, [[j * segs + i, j * segs + (i + 1) % segs, (j + 1) * segs + (i + 1) % segs, (j + 1) * segs + i] for j in range(hoch) for i in range(segs)], "Stein", stein_farbe())
+    for a, b in (((0, 0.55), (0, 0.92)), ((0, 0.92), (0.09, 0.8)), ((0, 0.74), (-0.09, 0.64)), ((-0.07, 0.5), (0.07, 0.5))):
+        p, q = Vector((a[0], -0.162, a[1])), Vector((b[0], -0.162, b[1]))
+        quer = (q - p).cross(Vector((0, 1, 0))).normalized() * 0.009
+        t.add([p - quer, p + quer, q + quer, q - quer], [[0, 1, 2, 3]], "Rune")
+    kipp = Matrix.Rotation(0.1, 4, "X") @ Matrix.Rotation(-0.13, 4, "Y")
+    t.v = [tuple(kipp @ Vector(p)) for p in t.v]
+    o.join(t)
+    ranke(o, linie((-0.2, -0.17, 0), (-0.05, -0.17, 0.45), (0.16, -0.2, 0.8), n=8), lambda p: Vector((0, -1, 0)), dicht=60, breit=0.07)
+    fuss(o, 1.0, lambda: (r.gauss(0, 0.3), r.gauss(0, 0.24)))
     return o
 
 
@@ -665,8 +720,9 @@ def banner():
 STEIN = {
     "SM_Akad_Baum_Bluete": bluetenbaum, "SM_Akad_Laub_Bluete": bluetenteppich, "SM_Akad_Efeu_Tor": tor,
     "SM_Akad_Efeu_Joch_A": lambda: joch(0), "SM_Akad_Efeu_Joch_B": lambda: joch(1), "SM_Akad_Efeu_Joch_C": lambda: joch(2), "SM_Akad_Efeu_Joch_D": lambda: joch(3),
+    "SM_Akad_Efeu_Rosen_L": lambda: hausranke(11, 1), "SM_Akad_Efeu_Rosen_R": lambda: hausranke(11, -1), "SM_Akad_Efeu_Wein_L": lambda: hausranke(0, 1), "SM_Akad_Efeu_Wein_R": lambda: hausranke(0, -1),
     "SM_Akad_Gras_Busch": busch, "SM_Akad_Gras_Hortensie": lambda: busch(True), "SM_Akad_Gras_Farn": farn, "SM_Akad_Gras_Margerite": lambda: blumen(0), "SM_Akad_Gras_Glocken": lambda: blumen(1),
-    "SM_Akad_Gras_Fuge_A": fugengruen, "SM_Akad_Gras_Fuge_B": fugengruen, "SM_Akad_Gras_Polster": polster, "SM_Akad_Gras_Wild": wildwuchs, "SM_Akad_Runenbogen": runenbogen,
+    "SM_Akad_Gras_Fuge_A": fugengruen, "SM_Akad_Gras_Fuge_B": fugengruen, **{"SM_Akad_Weg_Platte_" + k: wegplatte for k in "ABCDE"}, "SM_Akad_Weg_Stein": wegstein, "SM_Akad_Gras_Polster": polster, "SM_Akad_Gras_Wild": wildwuchs, "SM_Akad_Runenbogen": runenbogen,
     "SM_Akad_Baum_Bluete_Weide": weide, "SM_Akad_Laub_Fallend": lambda: fallend("Fallend", 170, 0.045, PETALE), "SM_Akad_Laub_Pollen": lambda: fallend("Pollen", 420, 0.011, BUCHE),
     "SM_Akad_Laub_Seerosen": seerosen, "SM_Akad_Uferwasser": uferwasser,
     "SM_Akad_Statue_Sockel": sockel, "SM_Akad_Statue_Heil": lambda: statue(True), "SM_Akad_Statue_Kaputt": lambda: statue(False), "SM_Akad_Brueckenkopf": brueckenkopf, "SM_Akad_Schale": schale,

@@ -83,7 +83,7 @@ class Bewuchs(ak.Bau):
             alt = "Hornbeam" in a.get_actor_label() and any(math.hypot(ort.x - x, ort.y - y) < 100 for x, y in self.b["faellen"])
             if alt or str(a.get_folder_path()) == ak.FOLDER + "/" + GRUPPE:
                 self.eas.destroy_actor(a)
-        for schritt in (self.fassaden, self.einzeln, self.beete_fuellen, self.fugen):
+        for schritt in (self.fassaden, self.einzeln, self.beete_fuellen, self.fugen, self.waldweg):
             schritt()
         ak.log("Hof-Bewuchs: %d Teile gesetzt" % self.n)
 
@@ -153,6 +153,45 @@ class Bewuchs(ak.Bau):
             if not self.im_beet(x, y, -30) and math.hypot(x, y) > 480 and math.sin(x / 300.0 + 1) * math.sin(y / 260.0) > -0.1:
                 self.pflanze("Gras_Polster", x, y, 0, zufall.choice((0, 90, 180, 270)), zufall.uniform(0.5, 1.4))
                 n += 1
+
+    def am_boden(self, teil, x, y, tief=0.0, yaw=None, s=1.0, schraeg=False, fest=False):
+        """Auf den Waldboden setzen; anderes als der Boden (Fels, Baum, Bauwerk) bleibt frei."""
+        welt = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+        t = unreal.SystemLibrary.line_trace_single(welt, unreal.Vector(x, y, 1500), unreal.Vector(x, y, -1500), unreal.TraceTypeQuery.ECC_VISIBILITY, True, [], unreal.DrawDebugTrace.NONE, True)
+        t = t and t.to_tuple()
+        if not t or not t[9] or "Waldboden" not in t[9].get_actor_label():
+            return False
+        yaw = self.rng.uniform(0, 360) if yaw is None else yaw
+        a = self.setze(teil, x, y, t[4].z - tief, yaw, s, gruppe=GRUPPE)
+        if a and schraeg:
+            c = math.radians(yaw)
+            a.set_actor_rotation(unreal.MathLibrary.make_rot_from_zx(t[7], unreal.Vector(math.cos(c), math.sin(c), 0)), False)
+        if a and not fest:
+            self.nur_ansehen(a, True)
+        return bool(a)
+
+    def waldweg(self):
+        """Der Weg vom Ufer zum Tor: eingesunkene Platten, Wegsteine, am Rand Blumen, Farn und hohes Gras."""
+        b, z, vorher = self.b["waldweg"], self.rng, self.n
+        mitte = lambda x: -600 * math.sin((x - self.cfg["wald"]["ursprung_x"]) / 100 * 0.035)   # wie im Blender-Gelände
+        x0, x1 = b["x"]
+        for x in range(x0, x1, 92):
+            for quer in (-105, 0, 105):
+                if z.random() < b["platten"] - 0.18 * (quer != 0):   # Lücken: der Wald holt sich den Weg zurück
+                    xx = x + z.uniform(-14, 14) + (46 if quer == 0 else 0)
+                    self.am_boden("Weg_Platte_" + z.choice("ABCDE"), xx, mitte(xx) + quer + z.uniform(-12, 12), z.uniform(1.0, 3.0), z.choice((0, 180)) + z.uniform(-15, 15), z.uniform(0.88, 1.05), True)
+        for x, seite in b["steine"]:
+            self.am_boden("Weg_Stein", x, mitte(x) + seite * 235, 4, z.uniform(70, 110), z.uniform(0.95, 1.2), fest=True)
+        for teil, zahl, klein, gross, nah, fern in b["rand"]:
+            inseln = [(z.uniform(x0, x1), z.choice((-1, 1))) for _ in range(max(3, zahl // 7))]
+            n = versuch = 0
+            while n < zahl and versuch < zahl * 20:
+                versuch += 1
+                mx, seite = z.choice(inseln)
+                x = z.gauss(mx, 150)
+                if x0 < x < x1:
+                    n += self.am_boden(teil, x, mitte(x) + seite * z.uniform(nah, fern), 2, None, z.uniform(klein, gross))
+        ak.log("Waldweg: %d Teile" % (self.n - vorher))
 
 
 was = sys.argv[1:] or ["material", "import", "setzen"]

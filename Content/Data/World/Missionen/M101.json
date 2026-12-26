@@ -51,6 +51,12 @@
     {"loc": [-140, -50300, -3694], "color": "FFA24E", "lumens": 420, "radius": 1300, "shadow": true, "haze": 1.5, "stages": ["s1_boot", "s2_lio"]},
     {"loc": [140, -49150, -3694], "color": "FFA24E", "lumens": 420, "radius": 1300, "shadow": true, "haze": 1.5, "stages": ["s1_boot", "s2_lio"]},
     {"loc": [-140, -48150, -3694], "color": "FFA24E", "lumens": 420, "radius": 1300, "shadow": true, "haze": 1.5, "stages": ["s1_boot", "s2_lio"]},
+    {"loc": [12300, -690, 1150], "color": "FFD9A0", "lumens": 26000, "radius": 2300, "rot": [-45, 158, 0], "cone": 13, "shadow": false, "haze": 0.9, "stages": ["s4_tor", "s5_edda"]},
+    {"loc": [11400, -1050, 1150], "color": "FFD9A0", "lumens": 26000, "radius": 2300, "rot": [-45, 158, 0], "cone": 13, "shadow": false, "haze": 0.9, "stages": ["s4_tor", "s5_edda"]},
+    {"loc": [10400, -850, 1150], "color": "FFD9A0", "lumens": 26000, "radius": 2300, "rot": [-45, 158, 0], "cone": 13, "shadow": false, "haze": 0.9, "stages": ["s4_tor", "s5_edda"]},
+    {"loc": [9350, -1050, 1150], "color": "FFD9A0", "lumens": 26000, "radius": 2300, "rot": [-45, 158, 0], "cone": 13, "shadow": false, "haze": 0.9, "stages": ["s4_tor", "s5_edda"]},
+    {"loc": [8250, -690, 1150], "color": "FFD9A0", "lumens": 26000, "radius": 2300, "rot": [-45, 158, 0], "cone": 13, "shadow": false, "haze": 0.9, "stages": ["s4_tor", "s5_edda"]},
+    {"loc": [7150, -760, 1150], "color": "FFD9A0", "lumens": 26000, "radius": 2300, "rot": [-45, 158, 0], "cone": 13, "shadow": false, "haze": 0.9, "stages": ["s4_tor", "s5_edda"]},
     {"loc": [0, -38290, -3730], "color": "9FB8E8", "lumens": 70, "radius": 900, "stages": ["s3_laterne"]}
   ],
   "scenery": [

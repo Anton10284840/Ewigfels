@@ -87,6 +87,8 @@ def steg():
 schlafsaal()
 steg()
 boot(-38000, FAHRT)
+for x, y in ((11250, -260), (10350, -620), (9350, -420), (8300, -620), (7200, -260), (6100, -330)):   # Lichtbahnen durchs Blätterdach, hinter dem Spieler her
+    licht(x + 1050, y - 430, 1150, "FFD9A0", 26000, 2300, ["s4_tor", "s5_edda"], rot=[-45, 158, 0], cone=13, shadow=False, haze=0.9)
 licht(0, -38290, -3730, "9FB8E8", 70, 900, FAHRT)
 welt = json.loads(M101.read_text(encoding="utf-8"))
 for e in welt["stages"]:
