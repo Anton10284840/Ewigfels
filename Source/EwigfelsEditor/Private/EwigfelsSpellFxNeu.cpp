@@ -259,7 +259,10 @@ namespace EwigfelsFxNeu
 		{
 			Fx(V, S::Puff(V, TEXT("Stoss"), 6, 35.f, 70.f, 0.3f, 0.6f, 40.f, 150.f, 10.f, Wolke(L.Stoff)), TEXT("Rauch"));
 		}
-		Form(V, S::Flash(V, TEXT("Wirbel"), 1.f, 0.3f, Glueh(9.f)), TEXT("Wirbel"), 0.6f, TEXT("Band"));
+		if (L.Stoff != EStoff::Feuer && L.Stoff != EStoff::Eis && L.Stoff != EStoff::Erde)
+		{
+			Form(V, S::Flash(V, TEXT("Wirbel"), 1.f, 0.22f, Glueh(5.f)), TEXT("Wirbel"), 0.45f, TEXT("Band"));
+		}
 		const FName Spray = Fx(V, S::Sparks(V, TEXT("Spruehen"), 30, 300.f, 900.f, 1.f, Funke(12.f)), TEXT("Streak"));
 		Stretch(V, Spray, 1.f, 11.f);
 		Fx(V, S::Flash(V, TEXT("Flimmern"), 60.f, 0.25f, White), TEXT("Distort"));
@@ -281,7 +284,7 @@ namespace EwigfelsFxNeu
 		{
 		case EStoff::Feuer:
 			Fx(V, S::Puff(V, TEXT("Rauch"), 7, 130.f * Mass, 240.f * Mass, 1.4f, 2.4f, 30.f, 110.f, 60.f, Qualm), TEXT("Rauch"));
-			Fx(V, S::Flash(V, TEXT("Feuerball"), 430.f * Mass, 1.25f, Glueh(3.6f)), TEXT("Explosion"));
+			Fx(V, S::Flash(V, TEXT("Feuerball"), 430.f * Mass, 1.25f, Glueh(2.6f)), TEXT("Explosion"));
 			Fx(V, S::Puff(V, TEXT("Feuerzungen"), 5, 120.f * Mass, 210.f * Mass, 0.6f, 1.1f, 90.f * Mass, 320.f * Mass, 90.f, Glueh(3.f)), TEXT("Explosion"));
 			Truemmer(V, TEXT("Brocken"), 14, TEXT("Brocken1"), 0.6f * Mass, TEXT("Fels"), 200.f, 620.f, Glueh(16.f), 1.3f);
 			break;
@@ -312,7 +315,7 @@ namespace EwigfelsFxNeu
 		if (L.Kind == EKind::Shield)
 		{
 			// Abgewehrt: Lichtring läuft über die Platten, Funken spritzen nach vorn
-			Form(V, S::Flash(V, TEXT("Welle"), 1.f, 0.5f, Glueh(9.f)), TEXT("Schild"), 1.0f, TEXT("Schildwelle"));
+			Form(V, S::Flash(V, TEXT("Welle"), 1.f, 0.55f, Glueh(3.5f)), TEXT("Schild"), 1.0f, TEXT("Schildwelle"));
 			Lampe(V, TEXT("Licht"), 500.f, 0.15f, 3.f);
 			const FName Funken = Fx(V, S::Sparks(V, TEXT("Funken"), 60, 250.f, 900.f, 1.f, Funke(13.f)), TEXT("Streak"));
 			Stretch(V, Funken, 1.2f, 13.f);
@@ -365,7 +368,10 @@ namespace EwigfelsFxNeu
 			}
 			Mantel(V, L.Stoff, L.Stoff == EStoff::Feuer ? 40.f : 30.f, true);
 			Fx(V, S::Core(V, TEXT("Schein"), 130.f, Glueh(1.2f, 0.5f)), TEXT("Glow"));
-			Form(V, S::Core(V, TEXT("Wirbel"), 1.f, Glueh(6.f)), TEXT("Wirbel"), 0.55f, TEXT("Band"), EFace::Fix, FRotator(0.f, 180.f, 0.f));
+			if (L.Stoff != EStoff::Feuer && L.Stoff != EStoff::Eis && L.Stoff != EStoff::Erde)
+			{
+				Form(V, S::Core(V, TEXT("Wirbel"), 1.f, Glueh(3.5f)), TEXT("Wirbel"), 0.5f, TEXT("Band"), EFace::Fix, FRotator(0.f, 180.f, 0.f));
+			}
 			Lampe(V, TEXT("Licht"), 520.f, 0.f, 1.8f);
 			break;
 		case EKind::Cone:
@@ -535,6 +541,63 @@ namespace EwigfelsFxNeu
 
 	// ---------------------------------------------------------------- Wetter: Regen (Benchmark-Szene, kein Zauber)
 
+	// ---------------------------------------------------------------- Zustände (NS_Status_<look>, Ursprung = Füße, Figur 180 cm)
+
+	/** Zustand am Körper; User-Farben setzt das Spiel (UEwigfelsStatusLookComponent). */
+	template <int32 Look>
+	bool Status()
+	{
+		static const TCHAR* Namen[] = { TEXT("NS_Status_flames"), TEXT("NS_Status_ice"), TEXT("NS_Status_notes"), TEXT("NS_Status_rings") };
+		B V;
+		if (!V.Begin(Namen[Look], NeuFolder)) { return false; }
+		const int32 Kategorie[] = { 0, 2, 2, 1 };
+		FLinearColor C, G, Sp;
+		CatColors(Kategorie[Look], C, G, Sp);
+		S::StandardUser(V, C, G, Sp);
+		// Ellipsoid um den Körper statt Kugel
+		auto Koerper = [&V](FName E, float Radius, float Hoch, float Mitte)
+		{
+			V.Set(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Sphere Radius"), B::F(Radius));
+			V.Set(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Non Uniform Scale"), B::V3(FVector3f(1.f, 1.f, Hoch)));
+			V.SetEnum(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Offset Mode"), TEXT("Default"));
+			V.Set(E, ScriptPS, TEXT("ShapeLocation"), TEXT("Offset"), B::V3(FVector3f(0.f, 0.f, Mitte)));
+		};
+		switch (Look)
+		{
+		case 0:
+			Koerper(Fx(V, S::Stream(V, TEXT("Rauch"), 14.f, 50.f, 110.f, 0.8f, 1.6f, 5.f, 25.f, 110.f, B::Col(FLinearColor(0.06f, 0.053f, 0.049f, 0.5f)), 22.f), TEXT("Rauch")), 22.f, 2.5f, 120.f);
+			Koerper(Fx(V, S::Stream(V, TEXT("Flammen"), 70.f, 38.f, 78.f, 0.35f, 0.7f, 5.f, 30.f, 190.f, Glueh(3.f), 24.f), TEXT("Flamme")), 24.f, 3.f, 85.f);
+			{
+				const FName Glut = Fx(V, S::Stream(V, TEXT("Glut"), 34.f, 1.f, 2.f, 0.6f, 1.3f, 20.f, 70.f, 170.f, Funke(9.f), 26.f), TEXT("Streak"));
+				Koerper(Glut, 26.f, 3.f, 90.f);
+				Stretch(V, Glut, 1.f, 5.f);
+				Curl(V, Glut, 420.f, 0.03f);
+			}
+			break;
+		case 1:
+			Koerper(Fx(V, S::Stream(V, TEXT("Kaelte"), 16.f, 45.f, 95.f, 0.8f, 1.6f, 5.f, 20.f, -30.f, B::Col(FLinearColor(0.42f, 0.5f, 0.6f, 0.35f)), 34.f), TEXT("Rauch")), 34.f, 2.f, 70.f);
+			Koerper(Form(V, S::Stream(V, TEXT("Splitter"), 9.f, 1.f, 1.f, 0.6f, 1.1f, 5.f, 40.f, -300.f, Glueh(0.8f), 36.f), TEXT("Splitter0"), 0.45f, TEXT("Kristall"), EFace::Flug), 36.f, 2.2f, 100.f);
+			break;
+		case 2:
+		{
+			const FName Tanz = Fx(V, S::Stream(V, TEXT("Tanz"), 16.f, 1.5f, 3.f, 0.7f, 1.3f, 15.f, 40.f, 14.f, Funke(6.f), 18.f), TEXT("Streak"));
+			Koerper(Tanz, 18.f, 0.3f, 196.f);
+			Stretch(V, Tanz, 1.f, 5.f);
+			Curl(V, Tanz, 300.f, 0.04f);
+			break;
+		}
+		default:
+		{
+			const FName Auf = Fx(V, S::Stream(V, TEXT("Auftrieb"), 40.f, 1.f, 2.f, 0.4f, 0.8f, 5.f, 25.f, 210.f, Funke(8.f), 34.f), TEXT("Streak"));
+			Koerper(Auf, 34.f, 0.1f, -10.f);
+			Stretch(V, Auf, 1.f, 9.f);
+			Form(V, S::Core(V, TEXT("Kreisel"), 1.f, Glueh(4.f)), TEXT("Kreisel"), 1.3f, TEXT("Band"), EFace::Fix, FRotator(90.f, 0.f, 0.f));
+			break;
+		}
+		}
+		return V.Finish();
+	}
+
 	/** NS_Regen: Tropfen fallen aus 25 m Höhe als dünne Striche, am Boden kurze Spritzer. Actor bei Z = 2500 setzen. */
 	bool Regen()
 	{
@@ -556,7 +619,8 @@ namespace EwigfelsFxNeu
 	int32 Build(TArray<FString> Ids)
 	{
 		struct FEntry { const TCHAR* Id; bool (*Fn)(); };
-		const FEntry All[] = { { TEXT("regen"), &Regen } };
+		const FEntry All[] = { { TEXT("regen"), &Regen },
+			{ TEXT("status"), &Status<0> }, { TEXT("status"), &Status<1> }, { TEXT("status"), &Status<2> }, { TEXT("status"), &Status<3> } };
 		if (!EwigfelsFxMaterials::AllExist() || Ids.Contains(TEXT("materialien")))
 		{
 			EwigfelsFxMaterials::BuildAll();

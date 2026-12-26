@@ -316,7 +316,9 @@ def pose(rh, t):
         vz = 0.0 if s == "r" else 0.015
         h = lambda n, v=0.0: Vector([w(n + s + str(i), vz + v) for i in range(3)])
         q = h("pos")
-        soll = P(*q)
+        # Hände gehen mit Schritt und Neigung mit, sonst stößt die Hand beim Vorbeugen gegen die Brust
+        mit = (ort(M, "spine_05") - ort(RUHEPOSE, "spine_05")) * 0.85
+        soll = P(*q) + Vector((mit.x, mit.y, mit.z * 0.5))
         # Schlüsselbein greift mit
         cl, ob = "clavicle_" + s, "upperarm_" + s
         zu = soll - ort(M, cl)
@@ -389,6 +391,13 @@ sc = bpy.context.scene
 sc.render.fps = BILDRATE
 nur = [g for g in rest if g != "bild"] or list(GESTEN)
 if "bild" in rest:
+    for teil in ("SK_ober_strickpulli", "SK_Kopf_01"):          # nur für die Vorschau
+        vorher = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=os.path.join(os.path.dirname(koerper), teil + ".fbx"))
+        for o in set(bpy.data.objects) - vorher:
+            for m in o.modifiers if o.type == "MESH" else ():
+                if m.type == "ARMATURE":
+                    m.object = arm
     sc.render.engine = "BLENDER_WORKBENCH"
     sc.display.shading.light, sc.display.shading.show_cavity = "STUDIO", True
     sc.render.resolution_x, sc.render.resolution_y = 300, 330
