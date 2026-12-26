@@ -2,6 +2,8 @@
 
 #include "World/EwigfelsSound.h"
 #include "Ewigfels.h"
+#include "AI/EwigfelsCreatureTypes.h"
+#include "AI/EwigfelsEnemy.h"
 #include "Combat/EwigfelsCombatTypes.h"
 #include "Magic/EwigfelsSpellTypes.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
@@ -35,15 +37,19 @@ namespace
 	const FName LoopCrickets(TEXT("Grillen"));
 	const FName LoopBirds(TEXT("Voegel"));
 
-	float GroupVolume(EEwigfelsSoundGroup Group)
+	/** Tierrufe weiter weg hört niemand. */
+	constexpr float VoiceRange = 4500.f;
+
+	FString FirstPrefix(const TArray<TPair<FString, FString>>& List, const FString& Name)
 	{
-		const UEwigfelsSettings* S = UEwigfelsSettings::Get();
-		switch (Group)
+		for (const TPair<FString, FString>& P : List)
 		{
-		case EEwigfelsSoundGroup::Ambience: return S->VolumeMaster * S->VolumeAmbience;
-		case EEwigfelsSoundGroup::Interface: return S->VolumeMaster * S->VolumeInterface;
-		default: return S->VolumeMaster * S->VolumeEffects;
+			if (Name.StartsWith(P.Key))
+			{
+				return P.Value;
+			}
 		}
+		return FString();
 	}
 
 	UEwigfelsSoundSubsystem* SoundsOf(const UWorld* World)
@@ -59,6 +65,17 @@ namespace
 				S->Report();
 			}
 		}));
+}
+
+FString FEwigfelsSoundData::FamilyFor(const FEwigfelsSpellDef& Spell) const
+{
+	const FString Own = FirstPrefix(Spells, Spell.Id.ToString());
+	return !Own.IsEmpty() ? Own : Spell.Chord.Num() > 0 ? Spell.Chord[0].ToString() : FString(TEXT("Hall"));
+}
+
+FString FEwigfelsSoundData::VoiceFor(FName Creature) const
+{
+	return FirstPrefix(Voices, Creature.ToString());
 }
 
 bool FEwigfelsSoundData::Parse(const FString& JsonText, FEwigfelsSoundData& Out, FString& OutError)
@@ -109,6 +126,24 @@ bool FEwigfelsSoundData::Parse(const FString& JsonText, FEwigfelsSoundData& Out,
 			Add(FString::Printf(TEXT("%s%02d"), *Base, i));
 		}
 	}
+	auto ReadPairs = [&Root](const TCHAR* Field, TArray<TPair<FString, FString>>& List)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
+		if (!Root->TryGetArrayField(Field, Rows))
+		{
+			return;
+		}
+		for (const TSharedPtr<FJsonValue>& Row : *Rows)
+		{
+			const TArray<TSharedPtr<FJsonValue>>* Cells = nullptr;
+			if (Row->TryGetArray(Cells) && Cells->Num() == 2)
+			{
+				List.Emplace((*Cells)[0]->AsString(), (*Cells)[1]->AsString());
+			}
+		}
+	};
+	ReadPairs(TEXT("spells"), Out.Spells);
+	ReadPairs(TEXT("voices"), Out.Voices);
 	const TSharedPtr<FJsonObject>* Surfaces = nullptr;
 	if (Root->TryGetObjectField(TEXT("surfaces"), Surfaces))
 	{
@@ -154,6 +189,18 @@ FName FEwigfelsSoundData::StepFor(const FString& SurfaceName) const
 		}
 	}
 	return TEXT("SchrittStein");
+}
+
+float UEwigfelsSoundSubsystem::GetGroupVolume(EEwigfelsSoundGroup Group)
+{
+	const UEwigfelsSettings* S = UEwigfelsSettings::Get();
+	switch (Group)
+	{
+	case EEwigfelsSoundGroup::Ambience: return S->VolumeMaster * S->VolumeAmbience;
+	case EEwigfelsSoundGroup::Interface: return S->VolumeMaster * S->VolumeInterface;
+	case EEwigfelsSoundGroup::Music: return S->VolumeMaster * S->VolumeMusic;
+	default: return S->VolumeMaster * S->VolumeEffects;
+	}
 }
 
 bool UEwigfelsSoundSubsystem::DoesSupportWorldType(const EWorldType::Type WorldType) const
@@ -227,7 +274,7 @@ USoundBase* UEwigfelsSoundSubsystem::Prepare(FName Id, const FEwigfelsSoundDef*&
 		return nullptr;
 	}
 	Last = Time;
-	InOutVolume *= OutDef->Volume * GroupVolume(OutDef->Group);
+	InOutVolume *= OutDef->Volume * GetGroupVolume(OutDef->Group);
 	InOutPitch *= 1.f + FMath::FRandRange(-OutDef->Pitch, OutDef->Pitch);
 	if (InOutVolume < 0.005f)
 	{
@@ -285,15 +332,29 @@ void UEwigfelsSoundSubsystem::Play(const UWorld* World, FName Id, float Volume, 
 
 void UEwigfelsSoundSubsystem::PlaySpell(const UWorld* World, const FEwigfelsSpellDef& Spell, bool bImpact, const FVector& Location, float Volume)
 {
-	// Einfache Angriffe und Gegner-Weisen haben keinen Dreiklang: Hall, der schlichte Druckstoß
-	const FString Tone = Spell.Chord.Num() > 0 ? Spell.Chord[0].ToString() : FString(TEXT("Hall"));
-	PlayAt(World, FName(*(Tone + (bImpact ? TEXT("_Ein") : TEXT("_Los")))), Location, Volume);
+	const TCHAR* Part = bImpact ? TEXT("_Ein") : TEXT("_Los");
+	const FString Family = FEwigfelsSoundData::Get().FamilyFor(Spell);
+	PlayAt(World, FName(*(Family + Part)), Location, Volume);
+	// Die zweite Grundrune färbt den Klang, so klingt jedes Gefüge anders
+	if (Spell.Chord.Num() > 1 && Spell.Chord[1].ToString() != Family)
+	{
+		PlayAt(World, FName(*(Spell.Chord[1].ToString() + Part)), Location, Volume * 0.35f);
+	}
 }
 
 void UEwigfelsSoundSubsystem::PlayHit(const AActor* Victim, EEwigfelsHitResult Result, const FVector& Location)
 {
 	const UWorld* World = Victim ? Victim->GetWorld() : nullptr;
 	const APawn* Pawn = Cast<APawn>(Victim);
+	const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Victim);
+	if (Enemy && (Result == EEwigfelsHitResult::Hit || Result == EEwigfelsHitResult::Killed))
+	{
+		const FString Voice = FEwigfelsSoundData::Get().VoiceFor(Enemy->GetCreatureId());
+		if (!Voice.IsEmpty())
+		{
+			PlayAt(World, FName(*(Voice + TEXT("_Schmerz"))), Location, 1.f, Result == EEwigfelsHitResult::Killed ? 0.8f : 1.f);
+		}
+	}
 	switch (Result)
 	{
 	case EEwigfelsHitResult::Hit:
@@ -339,6 +400,7 @@ void UEwigfelsSoundSubsystem::Tick(float DeltaTime)
 	FRotator Unused;
 	PC->GetPlayerViewPoint(Ear, Unused);
 	UpdateSteps(Ear);
+	UpdateVoices(Ear);
 	UpdateAmbience(DeltaTime, Ear);
 	for (int32 i = ThunderAt.Num() - 1; i >= 0; --i)
 	{
@@ -440,6 +502,49 @@ void UEwigfelsSoundSubsystem::UpdateSteps(const FVector& Ear)
 	}
 }
 
+void UEwigfelsSoundSubsystem::UpdateVoices(const FVector& Ear)
+{
+	const double Time = GetWorld()->GetTimeSeconds();
+	for (TActorIterator<AEwigfelsEnemy> It(GetWorld()); It; ++It)
+	{
+		AEwigfelsEnemy* E = *It;
+		const FEwigfelsCreatureDef* Def = E->GetCreatureDef();
+		FString Voice;
+		if (Def && Def->Behavior != EEwigfelsCreatureBehavior::Dummy && !E->IsHidden() && !E->IsDefeated()
+			&& FVector::DistSquared(E->GetActorLocation(), Ear) < FMath::Square(VoiceRange))
+		{
+			Voice = FEwigfelsSoundData::Get().VoiceFor(E->GetCreatureId());
+		}
+		if (Voice.IsEmpty())
+		{
+			Animals.Remove(E);
+			continue;
+		}
+		FVoice* V = Animals.Find(E);
+		if (!V)
+		{
+			V = &Animals.Add(E);
+			V->NextCall = Time + FMath::FRandRange(1.f, 8.f);
+		}
+		const bool bTelegraph = E->IsTelegraphing();
+		const bool bStrikes = bTelegraph && !V->bTelegraph && FMath::FRand() < 0.6f;
+		V->bTelegraph = bTelegraph;
+		if (bStrikes || Time >= V->NextCall)
+		{
+			// Riesen klingen tiefer
+			PlayAt(GetWorld(), FName(*(Voice + TEXT("_Ruf"))), E->GetActorLocation(), bStrikes ? 1.f : 0.7f, Def->Look.Height >= 2.5f ? 0.75f : 1.f);
+			V->NextCall = Time + FMath::FRandRange(7.f, 18.f);
+		}
+	}
+	for (auto It = Animals.CreateIterator(); It; ++It)
+	{
+		if (!It.Key().IsValid())
+		{
+			It.RemoveCurrent();
+		}
+	}
+}
+
 void UEwigfelsSoundSubsystem::UpdateAmbience(float DeltaTime, const FVector& Ear)
 {
 	const float Time = GetWorld()->GetTimeSeconds();
@@ -462,18 +567,27 @@ void UEwigfelsSoundSubsystem::UpdateAmbience(float DeltaTime, const FVector& Ear
 	const float Birds = FMath::GetMappedRangeValueClamped(FVector2f(4.8f, 6.f), FVector2f(0.f, 1.f), Hour)
 		* FMath::GetMappedRangeValueClamped(FVector2f(9.f, 12.f), FVector2f(1.f, 0.55f), Hour) * FMath::GetMappedRangeValueClamped(FVector2f(18.f, 19.8f), FVector2f(1.f, 0.f), Hour);
 
-	const TPair<FName, float> Wanted[] = {
-		{ LoopRain, Rain }, { LoopWind, 0.35f + 0.65f * (Sky ? Sky->GetWind() : 0.3f) }, { LoopCrickets, Crickets * Dry }, { LoopBirds, Birds * Dry } };
+	const float Nature = bPlaceSilent ? 0.f : Dry;
+	TMap<FName, float> Wanted;
+	for (const TPair<FName, float>& L : LoopVolume) // klingt noch vom letzten Ort: ausblenden
+	{
+		Wanted.Add(L.Key, 0.f);
+	}
+	Wanted.Append(PlaceLoops);
+	Wanted.Add(LoopRain, Rain);
+	Wanted.Add(LoopWind, 0.35f + 0.65f * (Sky ? Sky->GetWind() : 0.3f));
+	Wanted.Add(LoopCrickets, Crickets * Nature);
+	Wanted.Add(LoopBirds, Birds * Nature);
 	for (const TPair<FName, float>& W : Wanted)
 	{
 		const FEwigfelsSoundDef* Def = FEwigfelsSoundData::Get().Sounds.Find(W.Key);
-		if (!Def)
+		if (!Def || !Def->bLoop)
 		{
 			continue;
 		}
 		float& Now = LoopVolume.FindOrAdd(W.Key);
 		Now = FMath::FInterpConstantTo(Now, FMath::Clamp(W.Value, 0.f, 1.f), DeltaTime, 0.35f);
-		const float Volume = Now * Def->Volume * GroupVolume(Def->Group) * (1.f - 0.55f * Muffle);
+		const float Volume = Now * Def->Volume * GetGroupVolume(Def->Group) * (1.f - 0.55f * Muffle);
 		TObjectPtr<UAudioComponent>& Comp = Loops.FindOrAdd(W.Key);
 		if (!Comp)
 		{

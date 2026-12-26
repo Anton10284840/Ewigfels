@@ -12,6 +12,7 @@ class USoundAttenuation;
 class USoundBase;
 struct FEwigfelsSpellDef;
 struct FStreamableHandle;
+class AEwigfelsEnemy;
 enum class EEwigfelsHitResult : uint8;
 enum class EEwigfelsQuestEvent : uint8;
 
@@ -19,7 +20,8 @@ enum class EEwigfelsSoundGroup : uint8
 {
 	Effects,
 	Ambience,
-	Interface
+	Interface,
+	Music
 };
 
 /** Ein Geräusch mit seinen Varianten (Content/Data/World/Klang.json). */
@@ -41,7 +43,15 @@ struct EWIGFELS_API FEwigfelsSoundData
 	/** Schritt-Geräusch → Wortteile im Namen des Bodens. Passt nichts: Stein. */
 	TArray<TPair<FName, TArray<FString>>> Surfaces;
 
+	/** Anfang des Siegelnamens → Klangfamilie, Anfang der Gegner-Kennung → Tierstimme. Erster Treffer zählt. */
+	TArray<TPair<FString, FString>> Spells;
+	TArray<TPair<FString, FString>> Voices;
+
 	static bool Parse(const FString& JsonText, FEwigfelsSoundData& Out, FString& OutError);
+	/** Klangfamilie eines Siegels: eigene Zuordnung, sonst erste Grundrune, sonst Hall. */
+	FString FamilyFor(const FEwigfelsSpellDef& Spell) const;
+	/** Tierstimme oder leer (Menschen). */
+	FString VoiceFor(FName Creature) const;
 	static const FEwigfelsSoundData& Get();
 	FName StepFor(const FString& SurfaceName) const;
 };
@@ -67,7 +77,9 @@ public:
 	static void PlayAt(const UWorld* World, FName Id, const FVector& Location, float Volume = 1.f, float Pitch = 1.f);
 	/** Klang ohne Ort (Menü, Donner). */
 	static void Play(const UWorld* World, FName Id, float Volume = 1.f, float Pitch = 1.f);
-	/** Klang einer Weise nach ihrem ersten Grundton. */
+	/** Lautstärke einer Gruppe aus den Einstellungen. */
+	static float GetGroupVolume(EEwigfelsSoundGroup Group);
+	/** Klang einer Weise nach ihrer Familie, die zweite Grundrune klingt leise mit. */
 	static void PlaySpell(const UWorld* World, const FEwigfelsSpellDef& Spell, bool bImpact, const FVector& Location, float Volume = 1.f);
 	static void PlayHit(const AActor* Victim, EEwigfelsHitResult Result, const FVector& Location);
 
@@ -75,6 +87,9 @@ public:
 	void Thunder();
 
 	void Report() const;
+
+	/** Umgebungsklänge des Orts (Musik.json), Name → Stärke. bInSilent: keine Vögel und Grillen. */
+	void SetPlaceLoops(const TMap<FName, float>& InLoops, bool bInSilent) { PlaceLoops = InLoops; bPlaceSilent = bInSilent; }
 
 protected:
 	virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
@@ -88,10 +103,18 @@ private:
 		bool bGround = true;
 	};
 
+	struct FVoice
+	{
+		double NextCall = 0.0;
+		bool bTelegraph = false;
+	};
+
 	USoundBase* Prepare(FName Id, const FEwigfelsSoundDef*& OutDef, float& InOutVolume, float& InOutPitch);
 	USoundAttenuation* AttenuationFor(FName Id, const FEwigfelsSoundDef& Def);
 	void UpdateSteps(const FVector& Ear);
 	void UpdateAmbience(float DeltaTime, const FVector& Ear);
+	/** Tiere rufen ab und zu und wenn sie zum Angriff ausholen. */
+	void UpdateVoices(const FVector& Ear);
 
 	UFUNCTION()
 	void HandleQuestEvent(FName QuestId, EEwigfelsQuestEvent Event, FName StageOrObjective);
@@ -107,6 +130,9 @@ private:
 	TMap<FName, int32> Counts;
 	TMap<TWeakObjectPtr<ACharacter>, FSteps> Walkers;
 	TSharedPtr<FStreamableHandle> Loaded;
+	TMap<TWeakObjectPtr<AEwigfelsEnemy>, FVoice> Animals;
+	TMap<FName, float> PlaceLoops;
+	bool bPlaceSilent = false;
 	TArray<double> ThunderAt;
 	float Muffle = 0.f;
 	float NextRoofCheck = 0.f;
