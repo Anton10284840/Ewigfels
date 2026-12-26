@@ -41,7 +41,7 @@ Bewegung: `BEWEGUNG` in `kesselbrunn_plan.py` (Art, Weite, Tempo, Radius). Licht
 - **Schiefe Häuser:** `schief` (Neigung quer, längs, Drehung), `beule` (bauchige Wände), `knick` (Dachspitze zur Seite).
 - **Girlanden:** hängen an keiner Schnur, sondern fliegen (`girlanden` im JSON: `art` = `wimpel` oder `licht`, dazu `von` + `nach` oder `radius`). Im Spiel bewegt sie `AEwigfelsMagicGarland`; die Bahn ist dieselbe wie `Plan.girlande_ort` (bei Änderungen immer beide anpassen). Der Test prüft, dass keine ein Haus streift.
 
-Am PC: C++ bauen, **alle** FBX neu erzeugen und einlesen (Häuser und `Girlande_*`), dann `build_kesselbrunn.py`. Ein Haus hat jetzt 200 000 bis 690 000 Dreiecke, darum Nanite an und die Bildrate vorher und nachher messen. Stand ohne Runde 2: Commit `c09ab3a`.
+Am PC: C++ bauen, **alle** FBX neu erzeugen und einlesen (Häuser und `Girlande_*`), dann `build_kesselbrunn.py`. Ein Haus hat jetzt 200 000 bis 840 000 Dreiecke, darum Nanite an und die Bildrate vorher und nachher messen. Stand ohne Runde 2: Commit `c09ab3a`.
 
 ## Offen
 Ausbau (Ring, Läden, Magie) in Unreal noch nicht gelaufen: Bildrate vorher und nachher messen. Quellbad, Innenräume, weitere Bewohner und Russgrube folgen später.

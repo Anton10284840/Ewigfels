@@ -180,6 +180,11 @@ def do_material():
     for n, t in (("Rosa", (0.95, 0.35, 0.6)), ("Gruen", (0.35, 0.85, 0.4)), ("Blau", (0.3, 0.55, 0.95)), ("Gold", (0.95, 0.7, 0.25)), ("Lila", (0.62, 0.35, 0.95))):
         I("Rauch" + n, d, {"Tempo": 0.5, "Deckung": 0.5}, {"Tint": t})
     I("Boden", mat_boden(), {"Tile": 220, "NStr": 1.2}, None, {"TexC": ak.load(kies + "B"), "TexN": ak.load(kies + "N")})
+    # Girlandenstücke sind Instanzen: ohne die Freigabe wären sie im gepackten Spiel grau
+    for m in (stein, ding, rune, b):
+        m.set_editor_property("used_with_instanced_static_meshes", True)
+        mel.recompile_material(m)
+        eal.save_loaded_asset(m)
     log("Materialien fertig")
 
 

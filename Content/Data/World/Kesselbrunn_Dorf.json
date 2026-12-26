@@ -200,7 +200,7 @@
   "nacht": {"basis": "regen", "aendern": {"name": "Kesselbrunn Nacht", "rain": false, "weather": {"Wetness": 0.25, "Puddles": 0.15, "WindStrength": 0.2}, "fog": {"density": 0.025}, "rune": {"lumen": 260, "color": [1.0, 0.55, 0.2], "radius": 900}, "lanterns": {"lumen": 160, "kelvin": 2100, "radius": 850}, "windows": {"lumen": 0}, "camera": {"loc": [-1650, 900, 210], "rot": [4.0, -24.0, 0.0], "focal": 22.0, "fstop": 2.8}}}
  },
  "kameras": [
-  {"name": "markt", "o": -9.6, "n": -12.2, "z": 1.9, "dreh": 52, "neigung": 5, "fov": 82},
+  {"name": "markt", "o": -11.0, "n": -9.4, "z": 1.9, "dreh": 44, "neigung": 5, "fov": 82},
   {"name": "zunfthaus", "o": 5.5, "n": -5.5, "z": 1.8, "dreh": 116, "neigung": 12, "fov": 78},
   {"name": "gasse", "o": -30.0, "n": 0.6, "z": 1.75, "dreh": -4, "neigung": 4, "fov": 72},
   {"name": "werkstatt", "o": 1.0, "n": 7.0, "z": 1.8, "dreh": -66, "neigung": 6, "fov": 76},

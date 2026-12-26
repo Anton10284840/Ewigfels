@@ -89,7 +89,7 @@ def strebe(t, a, b, breit=0.15, y=0.0, tief=0.18, bauch=0.0, mat="Balken"):
     A, B = Vector(a), Vector(b)
     d = B - A
     n = Vector((-d.y, d.x)).normalized()
-    k = 8 if bauch else 1
+    k = max(8 if bauch else 1, round(d.length / 0.3))   # genug Stücke, damit der Balken der bauchigen Wand folgt
     weg = [tuple(A + d * (i / k) + n * (bauch * math.sin(math.pi * i / k))) for i in range(k + 1)]
     h = breit / 2
     prof = [(-h, y + tief), (-h, y + 0.012), (-h + 0.012, y), (h - 0.012, y), (h, y + 0.012), (h, y + tief)]
@@ -134,7 +134,7 @@ def gefach(t, x0, x1, z0, z1, mat, y=0.0):
             wolb = (1 - (2 * u - 1) ** 6) * (1 - (2 * v - 1) ** 6)
             x, z = x0 + b * u, z0 + h * v
             kelle = noise.noise(Vector((x * 6 + z * 3.1, z * 2.2 - x * 1.4, s + 7)))
-            q = y + 0.065 - 0.04 * wolb - 0.014 * noise.noise(Vector((x * 1.9, z * 1.9, s))) - 0.006 * kelle - 0.003 * noise.noise(Vector((x * 17, z * 17, s)))
+            q = y + 0.085 - 0.04 * wolb - 0.014 * noise.noise(Vector((x * 1.9, z * 1.9, s))) - 0.006 * kelle - 0.003 * noise.noise(Vector((x * 17, z * 17, s)))
             hell = grund[0] + 0.16 * kelle
             if loch:
                 d = abstand(x, z)
@@ -153,12 +153,12 @@ def gefach(t, x0, x1, z0, z1, mat, y=0.0):
             while x < x1:
                 a, e = max(x, x0) + 0.005, min(x + 0.235, x1) - 0.005
                 if e - a > 0.04 and abstand((a + e) / 2, zz + 0.035) < 1.0:
-                    t.box(a, e, y + 0.045 + rng.uniform(-0.006, 0.012), y + 0.12, zz + 0.005, zz + 0.067, "Ziegel", 0.01, jitter=0.004)
+                    t.box(a, e, y + 0.06 + rng.uniform(-0.006, 0.012), y + 0.135, zz + 0.005, zz + 0.067, "Ziegel", 0.01, jitter=0.004)
                 x += 0.245
             zz += 0.072
             reihe += 1
     elif ZIERFARBE and 0.6 < b < 1.8 and h > 1.1 and rng.random() < 0.3:
-        malerei(t, (x0 + x1) / 2, (z0 + z1) / 2 + h * 0.24, min(b, h) * 0.17, y + 0.012, rng.choice(("stern", "mond", "sonne", "blume")))
+        malerei(t, (x0 + x1) / 2, (z0 + z1) / 2 + h * 0.24, min(b, h) * 0.17, y + 0.03, rng.choice(("stern", "mond", "sonne", "blume")))
 
 
 def malerei(t, cx, cz, r, y, art):
