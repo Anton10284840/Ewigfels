@@ -288,6 +288,7 @@ void AEwigfelsSky::Remember()
 		Fog = *It;
 		MapFog = It->GetComponent()->FogDensity;
 		MapFogColor = It->GetComponent()->FogInscatteringLuminance;
+		bMapMood = It->ActorHasTag(TEXT("Stimmung"));
 	}
 	for (TActorIterator<APostProcessVolume> It(GetWorld()); It && !Post.IsValid(); ++It)
 	{
@@ -541,7 +542,8 @@ void AEwigfelsSky::Apply(float DeltaSeconds)
 	{
 		Fog->GetComponent()->SetFogDensity(MapFog * Mix(A->Fog, B->Fog) * Now.Fog);
 		// Unter dichten Wolken ist auch der Dunst grau statt hell
-		const FLinearColor Haze = FMath::Lerp(A->FogColor.Get(MapFogColor), B->FogColor.Get(MapFogColor), T);
+		FLinearColor Haze = FMath::Lerp(A->FogColor.Get(MapFogColor), B->FogColor.Get(MapFogColor), T);
+		if (bMapMood) { Haze *= MapFogColor * (1.f / 0.6f); } // Wälder mit eigener Stimmung färben den Dunst der Tageszeit ein; 0.6 = heller Dunst am Tag
 		Fog->GetComponent()->SetFogInscatteringColor(FMath::Lerp(Haze, FLinearColor(FVector(Haze.GetLuminance() * 0.5f)), Now.Clouds * 0.8f));
 	}
 	if (Post.IsValid())

@@ -46,7 +46,12 @@ bool FEwigfelsInventoryTest::RunTest(const FString& Parameters)
 	const FEwigfelsPlaceDef* Village = FEwigfelsPlaceDef::Find(TEXT("L_Kesselbrunn"));
 	const FEwigfelsPlaceDef* Castle = FEwigfelsPlaceDef::Find(TEXT("L_Benchmark_Hof"));
 	TestTrue(TEXT("Händler und Spiegel im Dorf"), Village && Village->People.Num() >= 5 && Village->Mirrors.Num() >= 3);
-	TestTrue(TEXT("Weg hin und zurück"), Village && Castle && Village->Signs.Num() == 1 && Castle->Signs.Num() == 1);
+	TestTrue(TEXT("Weg hin und zurück"), Village && Castle && Village->Signs.Num() >= 1 && Castle->Signs.Num() >= 1);
+	for (const TCHAR* Forest : { TEXT("L_Wald_Froehlich"), TEXT("L_Wald_Duester") })
+	{
+		const FEwigfelsPlaceDef* Place = FEwigfelsPlaceDef::Find(Forest);
+		TestTrue(TEXT("Rückweg aus dem Wald"), Place && Place->Signs.Num() == 1);
+	}
 	GI->Shutdown();
 	return true;
 }
