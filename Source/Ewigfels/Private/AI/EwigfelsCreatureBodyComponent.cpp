@@ -126,7 +126,7 @@ void UEwigfelsCreatureBodyComponent::PlayCast(float CastTime, uint8 Chain, bool 
 				USceneComponent* Point = NewObject<USceneComponent>(GetOwner());
 				Point->SetupAttachment(Mesh, Bone);
 				Point->RegisterComponent();
-				if (UMaterialInstanceDynamic* Halo = EwigfelsSpellVisuals::AddHalo(Point, Color, 26.f, 0.f))
+				if (UMaterialInstanceDynamic* Halo = EwigfelsSpellVisuals::AddHalo(Point, Color, FCString::Strcmp(Bone, TEXT("maul")) == 0 ? 13.f * Look.Height : 26.f, 0.f))
 				{
 					HandGlow.Add(Halo);
 				}
