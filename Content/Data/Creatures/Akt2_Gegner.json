@@ -284,7 +284,7 @@
       "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge"],
       "element_mult": {"Firn": 1.5, "Strom": 1.25, "Quell": 0.25},
       "stagger_threshold": 65,
-      "look": {"body": "#2E3A26", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Moorkoenigin.SM_Kreatur_Moorkoenigin", "motion": "hop"},
+      "look": {"body": "#46583A", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Moorkoenigin.SM_Kreatur_Moorkoenigin", "motion": "hop"},
       "master_spell": "moorkoenigin_krallenlicht",
       "phases": [
         {"at": 0.66, "name": {"de": "Irrlichter erwachen", "en": "The wisps awaken"}, "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge", "moorkoenigin_irrlichter"]},
@@ -323,7 +323,7 @@
       "spells": ["waechter_schlag", "waechter_stampf"],
       "element_mult": {"Hall": 1.5, "Grund": 0.5, "Glut": 0.75},
       "stagger_threshold": 38,
-      "look": {"body": "#6A6A70", "accent": "#8AD8FF", "eyes": "#BFE8FF", "height": 1.8, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Klangwaechter.SM_Kreatur_Klangwaechter", "motion": "stomp"}
+      "look": {"body": "#5A5A60", "accent": "#8AD8FF", "eyes": "#BFE8FF", "height": 1.8, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Klangwaechter.SM_Kreatur_Klangwaechter", "motion": "stomp"}
     },
     {
       "id": "Scherbengolem",
@@ -339,7 +339,7 @@
       "spells": ["golem_wirbel", "golem_hagel"],
       "element_mult": {"Grund": 1.5, "Hall": 1.25, "Firn": 0.5},
       "stagger_threshold": 36,
-      "look": {"body": "#5A88A8", "accent": "#D0F0FF", "eyes": "#FFFFFF", "height": 1.6, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Scherbengolem.SM_Kreatur_Scherbengolem", "motion": "stomp"}
+      "look": {"body": "#2E4C60", "accent": "#A8D4E8", "eyes": "#FFFFFF", "height": 1.6, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Scherbengolem.SM_Kreatur_Scherbengolem", "motion": "stomp"}
     },
     {
       "id": "Stummling",

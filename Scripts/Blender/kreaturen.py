@@ -58,7 +58,7 @@ class Feld:
         self.lo, self.v = np.array(lo, np.float32), v
         self.n = np.ceil((np.array(hi) - self.lo) / v).astype(int) + 1
         self.d = np.full(self.n, 1.0, np.float32)
-        self.akzent, self.licht, self.moos, self.glieder = [], [], 0.0, []
+        self.akzent, self.licht, self.moos, self.glieder, self.pelz = [], [], 0.0, [], None
 
     def fenster(self, lo, hi, rand):
         a = np.clip(np.floor((np.array(lo) - rand - self.lo) / self.v).astype(int), 0, self.n)
@@ -281,9 +281,61 @@ class Feld:
         col.data.foreach_set("color", np.stack([R, G, B, 128 / 255 + A * 127 / 255], -1).astype(np.float32).ravel())
         me.color_attributes.active_color = col
         me.shade_smooth()
+        if self.pelz:
+            me = self.behaare(me, *self.pelz)
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
         return ob
+
+    def behaare(self, me, n, laenge, breite, lang, strich):
+        """Fell aus n feinen Haarbüscheln (je 3 Dreiecke). lang(p): Längenfaktor (0 = kahl), strich(p): Richtung, beide je Punkt."""
+        me.calc_loop_triangles()
+        rng = np.random.default_rng(5)
+        t = np.empty(len(me.loop_triangles) * 3, np.int32)
+        me.loop_triangles.foreach_get("vertices", t)
+        t = t.reshape(-1, 3)
+        v, nv, c = (np.empty(len(me.vertices) * k, np.float32) for k in (3, 3, 4))
+        me.vertices.foreach_get("co", v)
+        me.vertex_normals.foreach_get("vector", nv)
+        me.color_attributes["Col"].data.foreach_get("color", c)
+        v, nv, c = v.reshape(-1, 3), nv.reshape(-1, 3), c.reshape(-1, 4)
+        fl = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1)
+        w = t[rng.choice(len(t), n, p=fl / fl.sum())]
+        b = rng.dirichlet((1, 1, 1), n).astype(np.float32)
+        p, m, f = ((x[w] * b[..., None]).sum(1) for x in (v, nv, c))
+        gut = (lang(p) > 0.02) & (f[:, 2] < 0.08)
+        p, m, f = p[gut], m[gut], f[gut]
+        m /= np.linalg.norm(m, axis=1, keepdims=True)
+        n = len(p)
+        d = strich(p).astype(np.float32)
+        d = d - m * (d * m).sum(1, keepdims=True) * 0.85
+        d = d / (np.linalg.norm(d, axis=1, keepdims=True) + 1e-6) + m * rng.uniform(0.12, 0.42, (n, 1)) + rng.normal(0, 0.16, (n, 3))
+        d /= np.linalg.norm(d, axis=1, keepdims=True)
+        q = np.cross(d, m)
+        q *= breite * rng.uniform(0.6, 1.3, (n, 1)) / (np.linalg.norm(q, axis=1, keepdims=True) + 1e-6)
+        l = laenge * lang(p)[:, None] * rng.uniform(0.6, 1.25, (n, 1))
+        fuss, mitte, spitze = p - m * 0.004, p + d * l * 0.55, p + d * l - m * l * 0.16 + (0, 0, -0.08) * l
+        ecken = np.stack([fuss - q, fuss + q, mitte - q * 0.75, mitte + q * 0.75, spitze], 1).reshape(-1, 3)
+        o = len(v) + np.arange(n)[:, None] * 5
+        neu = np.concatenate([o + (0, 1, 3), o + (0, 3, 2), o + (2, 3, 4)])
+        a = ecken.reshape(-1, 5, 3)
+        if (np.cross(a[:, 1] - a[:, 0], a[:, 3] - a[:, 0]) * m).sum(1).mean() < 0:
+            neu = neu[:, ::-1]
+        ton = rng.normal(0, 0.09, (n, 1))
+        far = np.repeat(f[:, None], 5, 1)
+        far[..., 0] = np.clip(np.array((0.30, 0.30, 0.55, 0.55, 0.86)) + ton + (f[:, :1] - 0.55) * 0.4, 0, 1)
+        far[..., 1] = np.clip(far[..., 1] + ton * 0.8, 0, 1)
+        far[..., 2] = 0
+        alt = me.name
+        ne = bpy.data.meshes.new(alt + "_Fell")
+        ne.from_pydata(np.concatenate([v, ecken]).tolist(), [], np.concatenate([t, neu]).tolist())
+        col = ne.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        col.data.foreach_set("color", np.concatenate([c, far.reshape(-1, 4)]).astype(np.float32).ravel())
+        ne.color_attributes.active_color = col
+        ne.shade_smooth()
+        weich = m[:, None] * 0.8 + rng.normal(0, 0.16, (n, 1, 3)) + d[:, None] * np.array((0, 0, 0.1, 0.1, 0.35))[None, :, None]
+        ne.normals_split_custom_set_from_vertices(np.concatenate([nv, (weich / np.linalg.norm(weich, axis=2, keepdims=True)).reshape(-1, 3)]).tolist())
+        return ne
 
 
 def krumm(a, b, rng, n=5, wild=0.1):
@@ -632,10 +684,23 @@ def vierbeiner(art):
         f.ast([(0, 0.70, 0.98), (0, 0.92, 1.0), (0, 1.10, 1.1), (0, 1.2, 1.24)], (0.055, 0.045, 0.036, 0.014), 0.04)
     fl = {"hund": 0.055, "fuchs": 0.085, "echo": 0.05, "baer": 0.10}[art]
     rumpf = lambda q: (q[:, 2] > 0.5) & (q[:, 1] > -0.72)
-    f.fell(rng, 750 if not echo else 250, fl, 0.017 if not baer else 0.024, rumpf)
-    f.fell(rng, 130, fl * 1.5, 0.018, lambda q: (q[:, 1] < -0.45) & (q[:, 1] > -0.8) & (q[:, 2] < 1.2) & (q[:, 2] > 0.6), (0, -0.25, -0.9))
+    kopfende = -0.72 if not baer else -0.80
+
+    def lang(p):
+        k = np.where(p[:, 1] < kopfende, np.clip(1 + (p[:, 1] - kopfende) * 3.2, 0, 1) * 0.55, 1.0)           # Schnauze kahl, Kopf kurz
+        k = k * np.clip((p[:, 2] - 0.07) / 0.55, 0.0, 1) ** 0.7                                              # Läufe kurz, Pfoten kahl
+        hals = np.clip(1 - np.abs(p[:, 1] + 0.55) / 0.25, 0, 1) * (p[:, 2] < 1.25)
+        rute = (p[:, 1] > 0.82) * (0.9 if fuchs else 0.25)
+        return k * (1 + 0.55 * hals + rute)
+
+    def strich(p):
+        bein, kopfteil = (p[:, 2] < 0.62)[:, None], (p[:, 1] < kopfende)[:, None]
+        r = np.where(bein, (0, 0.25, -1.0), (0, 0.85, -0.5))
+        return np.where(kopfteil, (0, 1.0, 0.05), r)
+    f.pelz = (70000 if baer else 60000, fl * (1.0 if fuchs else 1.15), 0.0055 if not baer else 0.0075, lang, strich)
+    if echo:
+        f.pelz = (34000,) + f.pelz[1:]
     if fuchs:
-        f.fell(rng, 260, 0.13, 0.02, lambda q: q[:, 1] > 0.85, (0, 0.95, 0.05))
         for i in range(9):                                                  # Eiskristalle auf Nacken und Rücken
             y = -0.55 + i * 0.13
             for _ in range(2):
@@ -1007,7 +1072,8 @@ def hase():
         f.ei((s * 0.088, 0.10, 0.12), (0.052, 0.105, 0.095), 0.03)       # Keule
         f.ast([(s * 0.095, 0.13, 0.03), (s * 0.095, -0.03, 0.022)], [0.026, 0.021], 0.02, akzent=0.3)
         f.ast([(s * 0.048, -0.11, 0.18), (s * 0.046, -0.13, 0.09), (s * 0.044, -0.155, 0.02)], [0.036, 0.022, 0.019], 0.02, akzent=0.3)
-    f.fell(rng, 900, 0.030, 0.0050)
+    f.pelz = (52000, 0.030, 0.0021, lambda p: np.where(p[:, 2] > 0.42, 0.35, np.where(p[:, 1] < -0.24, 0.4, 1.0)) * np.clip(p[:, 2] / 0.06, 0.2, 1),
+              lambda p: np.where((p[:, 2] > 0.41)[:, None], (0, 0.2, 1.0), (0, 0.9, -0.35)))
     return f
 
 
@@ -1026,14 +1092,14 @@ def eis():
 
 MODELLE = {"Moorkoenigin": (lambda: kroete(True), "KreaturHaut"), "Kroete": (kroete, "KreaturHaut"), "Seeglocke": (glocke, "KreaturBronze"),
            "Wurzelvater": (wurzelvater, "KreaturBorke"), "Schmelzer": (schmelzer, "KreaturEisen"),
-           "Hund": (lambda: vierbeiner("hund"), "KreaturMatt"), "Fuchs": (lambda: vierbeiner("fuchs"), "KreaturMatt"),
-           "Echohund": (lambda: vierbeiner("echo"), "KreaturMatt"), "Baer": (lambda: vierbeiner("baer"), "KreaturMatt"),
+           "Hund": (lambda: vierbeiner("hund"), "KreaturFell"), "Fuchs": (lambda: vierbeiner("fuchs"), "KreaturFell"),
+           "Echohund": (lambda: vierbeiner("echo"), "KreaturFell"), "Baer": (lambda: vierbeiner("baer"), "KreaturFell"),
            "Pilzbrut": (pilzbrut, "KreaturHaut"), "Pilzmutter": (lambda: pilzbrut(True), "KreaturHaut"),
-           "Steinwache": (lambda: golem("stein"), "KreaturMatt"), "Klangwaechter": (lambda: golem("saiten"), "KreaturMatt"),
-           "Scherbengolem": (lambda: golem("scherben"), "KreaturGlatt"), "Erzkriecher": (erzkriecher, "KreaturMatt"),
-           "Glasnatter": (glasnatter, "KreaturSchlange"), "Marionette": (marionette, "KreaturMatt"),
-           "Blassling": (blassling, "KreaturGlatt"), "Echogestalt": (echogestalt, "KreaturMatt"),
-           "Hase": (hase, "KreaturMatt"), "Eis": (eis, "KreaturGlatt")}
+           "Steinwache": (lambda: golem("stein"), "KreaturStein"), "Klangwaechter": (lambda: golem("saiten"), "KreaturStein"),
+           "Scherbengolem": (lambda: golem("scherben"), "KreaturGlatt"), "Erzkriecher": (erzkriecher, "KreaturStein"),
+           "Glasnatter": (glasnatter, "KreaturSchlange"), "Marionette": (marionette, "KreaturHolz"),
+           "Blassling": (blassling, "KreaturHaut"), "Echogestalt": (echogestalt, "KreaturMatt"),
+           "Hase": (hase, "KreaturFell"), "Eis": (eis, "KreaturGlatt")}
 
 
 # ---------- Ausgabe ----------

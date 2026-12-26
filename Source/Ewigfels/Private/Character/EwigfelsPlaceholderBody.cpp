@@ -359,5 +359,5 @@ void UEwigfelsPlaceholderBody::TickMesh(float DeltaTime, float Speed)
 		EyeMat->SetScalarParameterValue(TEXT("Lauf"), MoveAlpha);
 	}
 	HandLight->SetLightColor(FMath::Lerp(EyeColor, CastColor, CastAlpha));
-	HandLight->SetIntensity(CastAlpha * 900.f + Telegraph * 500.f + 50.f);
+	HandLight->SetIntensity(CastAlpha * 500.f + Telegraph * 300.f + 8.f);
 }

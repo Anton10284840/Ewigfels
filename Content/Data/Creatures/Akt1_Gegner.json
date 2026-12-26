@@ -293,7 +293,7 @@
       "spells": ["wurzel_ranken", "wurzel_schlag"],
       "element_mult": {"Glut": 1.5, "Wachs": 0.5, "Quell": 0.75},
       "stagger_threshold": 60,
-      "look": {"body": "#3E2E1E", "accent": "#8FA85A", "eyes": "#8A4DFF", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Wurzelvater.SM_Kreatur_Wurzelvater", "motion": "sway"},
+      "look": {"body": "#5E4934", "accent": "#8FA85A", "eyes": "#8A4DFF", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Wurzelvater.SM_Kreatur_Wurzelvater", "motion": "sway"},
       "master_spell": "wurzel_dornenwall",
       "phases": [
         {"at": 0.5, "name": {"de": "Der kranke Kern", "en": "The sick core"}, "ward": "kraft", "spells": ["wurzel_ranken", "wurzel_schlag", "wurzel_sporenregen"], "summon": {"creature": "Pilzbrut", "count": 4}}
@@ -387,7 +387,7 @@
       "spells": ["schmelzer_lavawurf", "schmelzer_hammer"],
       "element_mult": {"Firn": 1.75, "Quell": 1.25, "Glut": 0.25, "Wachs": 0.5},
       "stagger_threshold": 65,
-      "look": {"body": "#2A2420", "accent": "#FF5A1E", "eyes": "#FFD27A", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Schmelzer.SM_Kreatur_Schmelzer", "motion": "stomp"},
+      "look": {"body": "#4C443E", "accent": "#FF5A1E", "eyes": "#FFD27A", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Schmelzer.SM_Kreatur_Schmelzer", "motion": "stomp"},
       "master_spell": "schmelzer_kernbruch",
       "phases": [
         {"at": 0.66, "name": {"de": "Überdruck", "en": "Overpressure"}, "spells": ["schmelzer_lavawurf", "schmelzer_hammer", "schmelzer_glutregen"]},
