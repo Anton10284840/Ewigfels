@@ -9,6 +9,7 @@
 #include "Magic/EwigfelsSpellTypes.h"
 #include "EwigfelsSpellCasterComponent.generated.h"
 
+class UEwigfelsSaveSubsystem;
 class UEwigfelsSpellSubsystem;
 class UEwigfelsCombatComponent;
 class UEwigfelsSpellTargetComponent;
