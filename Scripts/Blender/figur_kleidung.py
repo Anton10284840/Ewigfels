@@ -230,6 +230,46 @@ class Schrank:
         del größt
         return self.haengend(x, z0 - 0.04, z1, stark)
 
+    def fallen(self, x, halt, bilder=70):
+        """Stoff in Blender über Körper und Hemd fallen lassen; halt = 1 bleibt fest."""
+        sc = bpy.context.scene
+        weg = []
+
+        def netz(name, t):
+            me = bpy.data.meshes.new(name)
+            me.from_pydata(t.v.tolist(), [], t.t.tolist())
+            o = bpy.data.objects.new(name, me)
+            sc.collection.objects.link(o)
+            weg.append(o)
+            return o
+        arm = lambda t: self.F.anteil(t, "lowerarm", "hand", *FINGER)
+        for i, t in enumerate((self.K.nur(arm(self.K) < 0.05), self.hemd.nur(arm(self.hemd) < 0.05), self.hose_roh.verschweisst(1e-4).glaetten(25, 0.5))):   # Unterarme und Taschen würden den Stoff festhalten
+            o = netz("Stoss%d" % i, t)
+            o.modifiers.new("C", "COLLISION")
+            o.collision.thickness_outer, o.collision.cloth_friction = 0.010, 5
+        o = netz("Stoff", x)
+        g = o.vertex_groups.new(name="halt")
+        for i in np.nonzero(halt > 0)[0]:
+            g.add([int(i)], float(halt[i]), "REPLACE")
+        c = o.modifiers.new("Stoff", "CLOTH")
+        e = c.settings
+        e.quality, e.mass, e.air_damping = 8, 0.35, 1.5
+        e.tension_stiffness = e.compression_stiffness = 25
+        e.shear_stiffness, e.bending_stiffness, e.vertex_group_mass, e.shrink_min = 8, 1.2, "halt", -0.05
+        c.collision_settings.distance_min, c.collision_settings.use_self_collision = 0.008, True
+        c.collision_settings.self_distance_min = 0.003   # kleiner als die Maschen, sonst bläht sich der Stoff auf
+        c.point_cache.frame_end = bilder
+        for f in range(1, bilder + 1):
+            sc.frame_set(f)
+        me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        aus = np.array([p.co[:] for p in me.vertices])
+        sc.frame_set(0)
+        for q in weg:
+            bpy.data.objects.remove(q)
+        d = np.linalg.norm(aus - x.v, axis=1)
+        assert np.isfinite(aus).all() and d.max() < 0.8, "Stoff ist weggeflogen: %.2f m bei %s" % (d.max(), x.v[d.argmax()].round(2))
+        return aus
+
     def umhang(self, saum, halb=2.35, weit=0.10, tiefe=0.022, falten=11, mat=S1, reihen=56, n=181, saat=0, off=0.028,
                vorn_offen=True):
         """Umhang über den Schultern, hinten lang. halb = Winkel ab Rückenmitte, den er unten bedeckt."""
@@ -271,6 +311,12 @@ class Schrank:
         if x.normalen()[(reihen // 2) * n + n // 2][1] < 0:
             x.t = x.t[:, ::-1]
         x.abstand(self.unter_umhang, off * 0.85, 1)
+        if saum < 1:
+            f = self.fallen(x, np.clip(1.5 - np.repeat(np.arange(reihen), n) / reihen * 9, 0, 1))
+            hinten = 1 - stufe(np.abs(np.tile(s, reihen)), 0.55, 0.85)   # vorn verhakt sich der Stoff am Saum des Hemds
+            x.v += (f - x.v) * hinten[:, None]
+            weit_unten = 0.07 * stufe(-x.v[:, 2], -0.85, -0.35) * hinten   # Platz für die Beine beim Laufen
+            x.v[:, 1] += weit_unten
         F = self.F
         ohne = self.rumpf.kopie()
         for i, name in enumerate(F.knochen):
@@ -533,10 +579,10 @@ class Schrank:
         return self.F.fest(x, spine_05=0.8, neck_01=0.2)
 
     def umhang_reise(self):
-        return plus(self.umhang(0.22, 2.2, 0.10, 0.030, 10, saat=0.6), self._kapuze_unten(), self._schliesse()), 0.005
+        return plus(self.umhang(0.22, 2.2, 0.17, 0.034, 9, saat=0.6), self._kapuze_unten(), self._schliesse()), 0.005
 
     def umhang_turm(self):
-        u = self.umhang(0.14, 2.45, 0.14, 0.034, 12, saat=1.7)
+        u = self.umhang(0.14, 2.45, 0.19, 0.036, 11, saat=1.7)
         kr = self.kragen(0.075, 0.030, 0.030, S2, offen=0.75, z0=1.425)
         s = self.umhang(1.20, 2.55, 0.012, 0.004, 6, S2, reihen=16, off=0.046)
         s.abstand(u, 0.009, 2)

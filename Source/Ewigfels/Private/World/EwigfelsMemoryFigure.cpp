@@ -31,8 +31,17 @@ void AEwigfelsMemoryFigure::Play(const FVector& InFrom, const FVector& InTo, flo
 	Seconds = FMath::Max(1.f, InSeconds);
 	SetActorLocation(From);
 	SetActorScale3D(FVector(Height));
-	Body->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("cone")));
-	Head->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("sphere")));
+	if (UStaticMesh* Shade = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(TEXT("/Game/Environment/Kreaturen/SM_Kreatur_Echogestalt.SM_Kreatur_Echogestalt")))))
+	{
+		Body->SetStaticMesh(Shade);
+		Body->SetRelativeTransform(FTransform(FRotator(0.0, (To - From).Rotation().Yaw - 90.0, 0.0)));
+		Head->SetVisibility(false);
+	}
+	else
+	{
+		Body->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("cone")));
+		Head->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("sphere")));
+	}
 	for (UStaticMeshComponent* Part : { Body.Get(), Head.Get() })
 	{
 		if (UMaterialInstanceDynamic* Mat = EwigfelsSpellVisuals::ApplyGlow(Part, FLinearColor(0.55f, 1.f, 0.72f), 1.8f))

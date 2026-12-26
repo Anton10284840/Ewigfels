@@ -987,6 +987,43 @@ def echogestalt():
 
 
 # Name: (Bau, Materialplatz = MI_Akad_Kreatur… aus build_kreaturen.py)
+def hase():
+    """Verwandlung ("critter"): Hase in echter Größe, sitzt auf den Hinterläufen."""
+    rng = random.Random(41)
+    f = Feld((-0.24, -0.36, -0.02), (0.24, 0.34, 0.68), 0.0042)
+    f.ei((0, 0.10, 0.17), (0.115, 0.15, 0.14))
+    f.ei((0, -0.04, 0.20), (0.085, 0.13, 0.11), 0.06)
+    f.ei((0, -0.13, 0.20), (0.062, 0.06, 0.085), 0.04, akzent=0.6)      # helle Brust
+    f.ast([(0, -0.10, 0.25), (0, -0.17, 0.33)], [0.06, 0.05], 0.05)
+    f.ei((0, -0.20, 0.36), (0.056, 0.078, 0.058), 0.03, dreh(x=12))
+    f.ei((0, -0.265, 0.342), (0.034, 0.035, 0.03), 0.02, akzent=0.7)     # Schnauze
+    f.ei((0, -0.299, 0.352), (0.009, 0.007, 0.007), 0.004)
+    f.ei((0, 0.25, 0.17), 0.045, 0.012, akzent=1.0)                      # Blume
+    for s in (-1, 1):
+        f.ast([(s * 0.026, -0.165, 0.40), (s * 0.045, -0.125, 0.50), (s * 0.055, -0.10, 0.60)], [0.017, 0.027, 0.011], 0.012)
+        f.ast([(s * 0.030, -0.188, 0.42), (s * 0.050, -0.158, 0.50), (s * 0.058, -0.128, 0.58)], [0.006, 0.017, 0.005], 0.004, weg=True)
+        f.ei((s * 0.049, -0.225, 0.372), (0.013, 0.016, 0.016), 0.003, licht=0.12)
+        f.ei((s * 0.040, -0.262, 0.335), (0.022, 0.024, 0.020), 0.012, akzent=0.6)
+        f.ei((s * 0.088, 0.10, 0.12), (0.052, 0.105, 0.095), 0.03)       # Keule
+        f.ast([(s * 0.095, 0.13, 0.03), (s * 0.095, -0.03, 0.022)], [0.026, 0.021], 0.02, akzent=0.3)
+        f.ast([(s * 0.048, -0.11, 0.18), (s * 0.046, -0.13, 0.09), (s * 0.044, -0.155, 0.02)], [0.036, 0.022, 0.019], 0.02, akzent=0.3)
+    f.fell(rng, 900, 0.030, 0.0050)
+    return f
+
+
+def eis():
+    """Eingefroren: Kristalle wachsen vom Boden um die Figur (Radius 0,5, Höhe 2)."""
+    rng = random.Random(9)
+    f = Feld((-0.95, -0.95, -0.03), (0.95, 0.95, 2.1), 0.0125)
+    for i in range(26):
+        a = i * 2.39996
+        r = 0.30 + 0.24 * rng.random()
+        l = (1.55 if i % 5 == 0 else rng.uniform(0.35, 1.05)) * (1.15 - r * 0.5)
+        kipp = rng.uniform(0.10, 0.42)
+        f.splitter((r * math.cos(a), r * math.sin(a), -0.02), (kipp * math.cos(a + rng.uniform(-0.5, 0.5)), kipp * math.sin(a), 1), rng.uniform(0.06, 0.13) * (0.7 + l * 0.35), l, rng.choice((5, 6, 6)), rng.uniform(0.18, 0.35), dreh0=rng.uniform(0, 1))
+    return f
+
+
 MODELLE = {"Moorkoenigin": (lambda: kroete(True), "KreaturHaut"), "Kroete": (kroete, "KreaturHaut"), "Seeglocke": (glocke, "KreaturBronze"),
            "Wurzelvater": (wurzelvater, "KreaturBorke"), "Schmelzer": (schmelzer, "KreaturEisen"),
            "Hund": (lambda: vierbeiner("hund"), "KreaturMatt"), "Fuchs": (lambda: vierbeiner("fuchs"), "KreaturMatt"),
@@ -995,7 +1032,8 @@ MODELLE = {"Moorkoenigin": (lambda: kroete(True), "KreaturHaut"), "Kroete": (kro
            "Steinwache": (lambda: golem("stein"), "KreaturMatt"), "Klangwaechter": (lambda: golem("saiten"), "KreaturMatt"),
            "Scherbengolem": (lambda: golem("scherben"), "KreaturGlatt"), "Erzkriecher": (erzkriecher, "KreaturMatt"),
            "Glasnatter": (glasnatter, "KreaturSchlange"), "Marionette": (marionette, "KreaturMatt"),
-           "Blassling": (blassling, "KreaturGlatt"), "Echogestalt": (echogestalt, "KreaturMatt")}
+           "Blassling": (blassling, "KreaturGlatt"), "Echogestalt": (echogestalt, "KreaturMatt"),
+           "Hase": (hase, "KreaturMatt"), "Eis": (eis, "KreaturGlatt")}
 
 
 # ---------- Ausgabe ----------
@@ -1005,7 +1043,8 @@ FARBEN = {"Moorkoenigin": ("2E3A26", "8FD860", "C8FF60"), "Kroete": ("3A4A30", "
           "Hund": ("5A4030", "C89A6A", "FFD080"), "Fuchs": ("DCEBF5", "9AD8FF", "FF4040"), "Echohund": ("D8E8E4", "40FFD0", "40FFD0"), "Baer": ("5A4028", "8FA85A", "FFC860"),
           "Pilzbrut": ("8A6A4A", "C9E06A", "F4FFB0"), "Pilzmutter": ("6A4A38", "B6D458", "F4FFB0"), "Steinwache": ("8C8476", "FFD27A", "FFD27A"), "Klangwaechter": ("6A6A70", "8AD8FF", "BFE8FF"),
           "Scherbengolem": ("5A88A8", "D0F0FF", "FFFFFF"), "Erzkriecher": ("5A5048", "FF7A30", "FFB060"), "Glasnatter": ("7AB8B0", "BFF0E8", "FFFFFF"), "Marionette": ("8A6A48", "F0C8E0", "F0C8E0"),
-          "Blassling": ("E8E8EC", "B0B0C0", "101014"), "Echogestalt": ("12301F", "8CFFB8", "D8FFE6")}
+          "Blassling": ("E8E8EC", "B0B0C0", "101014"), "Echogestalt": ("12301F", "8CFFB8", "D8FFE6"),
+          "Hase": ("7A5A3C", "E8D8C0", "100804"), "Eis": ("6AA8D0", "E0F6FF", "FFFFFF")}
 
 
 def bild(obs, ziel):

@@ -1098,8 +1098,8 @@ void AEwigfelsLightningBolt::Tick(float DeltaSeconds)
 		}
 		const float Tail = Age > Life * 0.75f ? 1.f - (Age - Life * 0.75f) / (Life * 0.25f) : 1.f;
 		Place(Bright * Tail, false);
-		StartLight->SetIntensity((4000.f + 3000.f * BaseWidth) * Bright * Tail);
-		EndLight->SetIntensity((9000.f + 7000.f * BaseWidth) * Bright * Tail);
+		StartLight->SetIntensity((1500.f + 1000.f * BaseWidth) * Bright * Tail);
+		EndLight->SetIntensity((2200.f + 1500.f * BaseWidth) * Bright * Tail);
 		return;
 	}
 	const float T = (Age - Life) / AfterLife;
@@ -1111,7 +1111,7 @@ void AEwigfelsLightningBolt::Tick(float DeltaSeconds)
 	// Nachbild: schwach, bläulich, blendet aus
 	Place(1.f - T, true);
 	StartLight->SetIntensity(0.f);
-	EndLight->SetIntensity(1500.f * (1.f - T));
+	EndLight->SetIntensity(500.f * (1.f - T));
 }
 
 // ---------------------------------------------------------------------------
@@ -1258,9 +1258,9 @@ void AEwigfelsSpellFlash::Setup(UStaticMesh* Shape, const FLinearColor& Color, c
 	From = StartScale;
 	To = EndScale;
 	Length = FMath::Max(0.05f, Duration);
-	PeakLight = LightIntensity;
+	PeakLight = FMath::Min(LightIntensity, 4000.f); // mehr brennt nahe Figuren weiß aus
 	Light->SetLightColor(Color);
-	Light->SetIntensity(LightIntensity);
+	Light->SetIntensity(PeakLight);
 	Light->SetAttenuationRadius(LightRadius);
 	SetActorScale3D(From);
 	SetLifeSpan(Length + 0.1f);

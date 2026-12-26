@@ -3,6 +3,7 @@
 // Test-Befehl "Ewigfels.Test.Kampf [quit]": spielt Farbschild, Turmschild, Jonglieren, Wegschleudern, Aufstehen, Wurfobjekt
 // und Tod einmal durch. Bilder nach Saved/Screenshots/Kampf, Messwerte im Log unter "[Kampf-Test]". Nur Entwicklungs-Builds.
 // "Ewigfels.Test.Gefecht [quit] [boss=Id]": alle Arena-Wellen (oder nur dieser Boss) gegen die echte Gegner-KI, die Figur zaubert von selbst die passende Farbe.
+// "Ewigfels.Test.Kreaturen <Id>[:<Status>] … [quit]": Nahaufnahme je Gegner nach Saved/Screenshots/Kreaturen.
 
 #include "AI/EwigfelsBossComponent.h"
 #include "Settings/EwigfelsSettings.h"
@@ -16,6 +17,8 @@
 #include "UI/EwigfelsCharacterCreator.h"
 #include "World/EwigfelsTestArena.h"
 #include "World/EwigfelsThrowable.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/OverlapResult.h"
@@ -418,6 +421,64 @@ namespace
 				if (A.StartsWith(TEXT("boss="))) { Boss = *A.RightChop(5); }
 			}
 			RunGefecht(World, Args.Contains(TEXT("quit")), Boss);
+		}));
+
+	/** Stellt einen Gegner nach dem anderen vor eine eigene Kamera. */
+	void RunKreaturen(UWorld* World, TArray<FString> Ids, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		FTimerHandle Handle;
+		if (!Hero || World->GetTimeSeconds() < 8.f)
+		{
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, Ids, bQuit]() { RunKreaturen(World, Ids, bQuit); }), 1.f, false);
+			return;
+		}
+		if (Ids.Num() == 0)
+		{
+			if (bQuit) { FPlatformMisc::RequestExit(false); }
+			return;
+		}
+		FKampfTest T;
+		T.World = World;
+		T.Hero = Hero;
+		FString Id = Ids[0], Status;
+		Ids[0].Split(TEXT(":"), &Id, &Status);
+		AEwigfelsEnemy* Foe = T.Put(*Id, 700.f, 0.f);
+		const float Size = 1.8f * 100.f * (Foe->GetCreatureDef() ? Foe->GetCreatureDef()->Look.Height : 1.f);
+		const FVector Mid = T.Ahead(700.f) + FVector(0.0, 0.0, Size * 0.5f - 90.f);
+		const FVector Eye = Mid + (Hero->GetActorLocation() - T.Ahead(700.f)).GetSafeNormal2D().RotateAngleAxis(28.0, FVector::UpVector) * (Size * 1.7f + 60.f) + FVector(0.0, 0.0, Size * 0.2f);
+		ACameraActor* Cam = World->SpawnActor<ACameraActor>(Eye, (Mid - Eye).Rotation());
+		Cam->GetCameraComponent()->SetFieldOfView(60.f);
+		Hero->SetActorHiddenInGame(true);
+		PC->SetViewTarget(Cam);
+		if (!Status.IsEmpty())
+		{
+			Foe->GetCombat()->ApplyStatus(*Status, 8.f, Hero);
+		}
+		T.At(2.2f, [Id, Status]()
+		{
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Screenshots/Kreaturen") / (Id + Status + TEXT(".png")), false, false);
+		});
+		Ids.RemoveAt(0);
+		T.At(2.7f, [World, Ids, bQuit, WeakFoe = TWeakObjectPtr<AActor>(Foe), WeakCam = TWeakObjectPtr<AActor>(Cam)]()
+		{
+			if (WeakFoe.IsValid()) { WeakFoe->Destroy(); }
+			RunKreaturen(World, Ids, bQuit);
+			if (WeakCam.IsValid()) { WeakCam->Destroy(); }
+		});
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GKreaturenTest(TEXT("Ewigfels.Test.Kreaturen"), TEXT("Nahaufnahme je Gegner <Id>[:<Status>] … [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			TArray<FString> Ids = Args;
+			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
+			RunKreaturen(World, Ids, bQuit);
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),

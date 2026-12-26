@@ -39,9 +39,9 @@ return saturate(col) * lerp(1, 0.65, Wet) * (1 - 0.7 * VC.b);
 """
 
 
-# Vorne ist +Y im Modell. Schritt (Bogenmaß) und Lauf (0-1) setzt das Spiel; Schlange schlängelt auch im Stand ein wenig.
+# VA = Eckenfarbe A (eigener Ausgang, der Hauptausgang hat nur RGB). Vorne ist +Y im Modell. Schritt (Bogenmaß) und Lauf (0-1) setzt das Spiel; Schlange schlängelt auch im Stand ein wenig.
 SCHWUNG = """
-float g = (VC.a - 0.502) * 2; g = abs(g) < 0.01 ? 0 : g;
+float g = (VA - 0.502) * 2; g = abs(g) < 0.01 ? 0 : g;
 float3 o = float3(0, sin(Schritt) * g * 17, max(0, cos(Schritt) * sign(g)) * abs(g) * 8) * Lauf;
 o.x += Schlange * sin(P.y / 17 - T * lerp(1.2, 6, Lauf)) * saturate(1.2 - P.z / 45) * lerp(0.35, 1, Lauf);
 return o;
@@ -57,7 +57,7 @@ def material():
     c = g.custom(KREATUR, i, {"Nout": 3, "Rout": 1, "Mout": 1, "Eout": 3})
     for pin, p in (("return", "MP_BASE_COLOR"), ("Nout", "MP_NORMAL"), ("Rout", "MP_ROUGHNESS"), ("Mout", "MP_METALLIC"), ("Eout", "MP_EMISSIVE_COLOR")):
         g.out(c, pin, p)
-    s = g.custom(SCHWUNG, {"P": i["P"], "VC": (g.node("VertexColor"), ""), "T": i["T"], "Schritt": g.scalar("Schritt", 0.0), "Lauf": g.scalar("Lauf", 0.0), "Schlange": g.scalar("Schlange", 0.0)}, {})
+    s = g.custom(SCHWUNG, {"P": i["P"], "VA": (g.node("VertexColor"), "A"), "T": i["T"], "Schritt": g.scalar("Schritt", 0.0), "Lauf": g.scalar("Lauf", 0.0), "Schlange": g.scalar("Schlange", 0.0)}, {})
     w = g.node("Transform", -100, transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL, transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
     g.link(s, w, "")
     g.out(w, "", "MP_WORLD_POSITION_OFFSET")
