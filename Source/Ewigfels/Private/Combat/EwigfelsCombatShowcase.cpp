@@ -610,8 +610,8 @@ namespace
 		const float Size = 180.f * (Def ? Def->Look.Height : 1.f);
 		const FVector2D Walk(Def ? Def->WalkSpeed : 200.f, Def ? Def->RunSpeed : 400.f);
 		const FVector Mitte = T.Ahead(60.f);
-		ACameraActor* Cam = World->SpawnActor<ACameraActor>(Mitte, FRotator::ZeroRotator);
-		Cam->GetCameraComponent()->SetFieldOfView(50.f);
+		ACameraActor* Cam = World->SpawnActor<ACameraActor>(Mitte + FVector(0.0, 0.0, 40.0) - (T.Ahead(1000.f) - T.Ahead(0.f)).GetSafeNormal() * (380.0 + Size * 1.6), FRotator::ZeroRotator);
+		Cam->GetCameraComponent()->SetFieldOfView(46.f);
 		Hero->SetActorHiddenInGame(true);
 		PC->SetViewTarget(Cam);
 		for (const float Zeit : { 6.6f, 8.6f })
@@ -641,17 +641,15 @@ namespace
 			if (Zeit > 1.4 && Zeit < 6.0)
 			{
 				const FVector Vor = (FVector(-Aussen.Y, Aussen.X, 0.0) + Aussen * (290.0 - FVector::Dist2D(WeakFoe->GetActorLocation(), Mitte)) * 0.005).GetSafeNormal2D();
-				WeakFoe->GetCharacterMovement()->MaxWalkSpeed = Zeit < 3.6 ? Walk.X : Walk.Y;
-				WeakFoe->SetActorRotation(Vor.Rotation());
+				float& Tempo = WeakFoe->GetCharacterMovement()->MaxWalkSpeed;
+				Tempo = Zeit < 1.45 ? 40.f : FMath::FInterpConstantTo(Tempo, Zeit < 3.6 ? Walk.X : Walk.Y, 1.f / 30.f, 420.f);
+				WeakFoe->SetActorRotation(FMath::RInterpTo(WeakFoe->GetActorRotation(), Vor.Rotation(), 1.f / 30.f, 7.f));
 				WeakFoe->AddMovementInput(Vor);
 			}
-			if (Zeit < 11.8)
-			{
-				// schräg von vorn, von innen nach außen gesehen
-				const FVector Ziel = WeakFoe->GetActorLocation() + FVector(0.0, 0.0, Size * 0.42 - WeakFoe->GetSimpleCollisionHalfHeight());
-				const FVector Auge = Ziel - Aussen.RotateAngleAxis(-35.0, FVector::UpVector) * (Size * 1.7 + 90.0) + FVector(0.0, 0.0, Size * 0.22);
-				WeakCam->SetActorLocationAndRotation(Auge, (Ziel - Auge).Rotation());
-			}
+			// Kamera steht fest wie auf einem Stativ und schwenkt träge mit
+			const FVector Ziel = WeakFoe->GetActorLocation() + FVector(0.0, 0.0, Size * 0.42 - WeakFoe->GetSimpleCollisionHalfHeight());
+			const FRotator Hin = (Ziel - WeakCam->GetActorLocation()).Rotation();
+			WeakCam->SetActorRotation(*Bild == 0 ? Hin : FMath::RInterpTo(WeakCam->GetActorRotation(), Hin, 1.f / 30.f, 3.5f));
 			if (Zeit > 0.4)
 			{
 				FScreenshotRequest::RequestScreenshot(Ordner / FString::Printf(TEXT("%04d.png"), (*Bild)++), false, false);
