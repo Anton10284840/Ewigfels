@@ -189,7 +189,7 @@ const FEwigfelsMusicPlace* FEwigfelsMusicData::PlaceFor(const FEwigfelsMusicSitu
 	{
 		for (const FEwigfelsMusicPlace& P : Missions)
 		{
-			if (P.Id == S.Quest && S.Stage.StartsWith(P.Stage))
+			if (P.Id == S.Quest && (P.Stage.IsEmpty() || S.Stage.StartsWith(P.Stage)))
 			{
 				return &P;
 			}
