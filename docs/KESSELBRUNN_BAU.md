@@ -32,7 +32,7 @@ Achtung: `MPC_Weather` gilt für alle Karten. Nach `licht nacht` ist auch der Ak
 2. Händler und Preise: `Content/Data/World/Laeden.json` und `Content/Data/Items/Gegenstaende.json`.
 3. `python Scripts/Tools/test_kesselbrunn_plan.py` prüft Abstände, Türen, Waren und Standplätze.
 
-Bewegung: `BEWEGUNG` in `kesselbrunn_plan.py` (Art, Weite, Tempo, Radius). Lichter: Straßenlaternen mit Schatten (`lampen`), Schaufenster und jeder vierte Lampion ohne (`kleinlichter`).
+Bewegung: `BEWEGUNG` in `kesselbrunn_plan.py` (Art, Weite, Tempo, Radius). Lichter: Standlaternen und Markt mit Schatten (`lampen`), übrige Wandlaternen, Schaufenster und jeder vierte Lampion ohne (`kleinlichter`).
 
 ## Offen
 Ausbau (Ring, Läden, Magie) in Unreal noch nicht gelaufen: Bildrate vorher und nachher messen. Quellbad, Innenräume, weitere Bewohner und Russgrube folgen später.

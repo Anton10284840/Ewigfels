@@ -298,24 +298,31 @@ class Plan:
 
     # --- Licht ---
     def lampen(self):
-        """Orte (o, n, z) der brennenden Laternen."""
+        """Orte (o, n, z) der Laternen mit Schatten: alle Standlaternen, Wandlaternen nur am Marktplatz."""
         out = []
         for t in self.teile_fest():
             if t[0] == "Akad_Laterne":
                 out.append((t[1], t[2], 3.05))
-            elif t[0] == "Wandlaterne":
+            elif t[0] == "Wandlaterne" and self.am_markt(t):
                 a = math.radians(t[4])
                 out.append((t[1] + 0.45 * math.sin(a), t[2] - 0.45 * math.cos(a), t[3] + 0.2))
         return out
 
+    @staticmethod
+    def am_markt(t):
+        return max(abs(t[1]), abs(t[2])) < 22
+
     def kleinlichter(self):
-        """Zusatzlichter ohne Schatten (o, n, z, Radius in m): beleuchtete Schaufenster und jeder vierte Lampion."""
+        """Zusatzlichter ohne Schatten (o, n, z, Radius in m): Wandlaternen der Gassen, Schaufenster und jeder vierte Lampion."""
         out, zahl = [], 0
         for t in self.teile_fest():
             if t[0].startswith("Lampion_"):
                 zahl += 1
                 if zahl % 4 == 1:
                     out.append((t[1], t[2], t[3] - 0.45, 5.0))
+            elif t[0] == "Wandlaterne" and not self.am_markt(t):
+                a = math.radians(t[4])
+                out.append((t[1] + 0.45 * math.sin(a), t[2] - 0.45 * math.cos(a), t[3] + 0.2, 6.0))
             elif t[0].startswith("Ware_"):
                 a = math.radians(t[4])
                 out.append((t[1] + 0.35 * math.sin(a), t[2] - 0.35 * math.cos(a), 1.95, 2.8))
