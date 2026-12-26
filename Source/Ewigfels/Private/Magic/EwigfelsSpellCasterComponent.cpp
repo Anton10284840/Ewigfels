@@ -7,6 +7,7 @@
 #include "Magic/EwigfelsSpellEffects.h"
 #include "Magic/EwigfelsSpellObject.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
+#include "Save/EwigfelsSaveSubsystem.h"
 #include "UI/EwigfelsRuneLock.h"
 #include "World/EwigfelsSpellTargetComponent.h"
 #include "World/EwigfelsThrowable.h"
@@ -71,9 +72,9 @@ void UEwigfelsSpellCasterComponent::BeginPlay()
 		MaxAtem = DefaultMaxAtem;
 		Atem = MaxAtem;
 		const UEwigfelsSpellSubsystem* Spells = GetSpells();
-		if (Loadout.Num() == 0 && Spells)
+		if (Loadout.Num() == 0)
 		{
-			Loadout = NormalizeSetLoadout(Spells->GetDefaultLoadout(), BasicSpell, ShieldSpell);
+			RestoreLoadout();
 		}
 		// Testarena: alle spielbaren Weisen gelten als gelernt (später aus dem Spielstand / Unterricht)
 		const APawn* Pawn = Cast<APawn>(Owner);
@@ -170,6 +171,13 @@ UEwigfelsSpellSubsystem* UEwigfelsSpellCasterComponent::GetSpells() const
 	const UWorld* World = GetWorld();
 	UGameInstance* GI = World ? World->GetGameInstance() : nullptr;
 	return GI ? GI->GetSubsystem<UEwigfelsSpellSubsystem>() : nullptr;
+}
+
+UEwigfelsSaveSubsystem* UEwigfelsSpellCasterComponent::GetPlayerSave() const
+{
+	const UWorld* World = GetWorld();
+	const UGameInstance* GI = World && IsLocallyControlledOwner() ? World->GetGameInstance() : nullptr;
+	return GI ? GI->GetSubsystem<UEwigfelsSaveSubsystem>() : nullptr;
 }
 
 const FEwigfelsSpellDef* UEwigfelsSpellCasterComponent::FindSpellDef(FName SpellId) const
@@ -1107,6 +1115,23 @@ void UEwigfelsSpellCasterComponent::SetLoadout(const TArray<FName>& NewLoadout)
 	}
 }
 
+void UEwigfelsSpellCasterComponent::RestoreLoadout()
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority())
+	{
+		return;
+	}
+	const UEwigfelsSaveSubsystem* Save = GetPlayerSave();
+	if (Save && Save->GetSpellLoadout().Num() > 0)
+	{
+		Loadout = NormalizeSetLoadout(Save->GetSpellLoadout(), BasicSpell, ShieldSpell);
+	}
+	else if (const UEwigfelsSpellSubsystem* Spells = GetSpells())
+	{
+		Loadout = NormalizeSetLoadout(Spells->GetDefaultLoadout(), BasicSpell, ShieldSpell);
+	}
+}
+
 void UEwigfelsSpellCasterComponent::LearnSpell(FName SpellId)
 {
 	if (GetOwner() && GetOwner()->HasAuthority() && FindSpellDef(SpellId))
@@ -1153,6 +1178,10 @@ void UEwigfelsSpellCasterComponent::Server_SetSetSlot_Implementation(uint8 SetIn
 		}
 	}
 	Loadout[Target] = SpellId;
+	if (UEwigfelsSaveSubsystem* Save = GetPlayerSave())
+	{
+		Save->SetSpellLoadout(Loadout);
+	}
 }
 
 void UEwigfelsSpellCasterComponent::RequestSelectSet(int32 SetIndex)

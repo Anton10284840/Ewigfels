@@ -56,7 +56,7 @@ AActor* AEwigfelsCharacter::FindFinisherTarget() const
 	{
 		AActor* A = O.GetActor();
 		const UEwigfelsCombatComponent* Other = A ? A->FindComponentByClass<UEwigfelsCombatComponent>() : nullptr;
-		if (!Other || A == this || Other->IsDead() || Other->GetTeam() == Combat->GetTeam())
+		if (!Other || A == this || Other->IsDead() || !UEwigfelsCombatComponent::AreHostile(this, A))
 		{
 			continue;
 		}
