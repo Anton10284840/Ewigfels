@@ -1,0 +1,54 @@
+{
+ "comment": "Welche Musik wann läuft (UEwigfelsMusicSubsystem). Vorrang: Startbildschirm, Boss, Kampf, Mission, Zone, Karte. Stücke: Scripts/Audio/musik_bauen.py",
+ "tracks_comment": "Asset /Game/Audio/Music/M_<Name>. volume 0-1, fade = Sekunden bis zur vollen Lautstärke, loop false = spielt einmal",
+ "tracks": {
+  "Menue": {"volume": 0.6, "fade": 1.5},
+  "Prolog": {"volume": 0.45, "fade": 4},
+  "Schloss_Tag": {"volume": 0.38, "fade": 4},
+  "Schloss_Nacht": {"volume": 0.38, "fade": 5},
+  "Halle": {"volume": 0.4, "fade": 3},
+  "Unterricht": {"volume": 0.38, "fade": 3},
+  "Kesselbrunn_Tag": {"volume": 0.36, "fade": 3},
+  "Kesselbrunn_Nacht": {"volume": 0.38, "fade": 4},
+  "Wald_Magisch": {"volume": 0.42, "fade": 5},
+  "Wald_Duester": {"volume": 0.42, "fade": 5},
+  "Wald_Froehlich": {"volume": 0.36, "fade": 4},
+  "Kampf": {"volume": 0.5, "fade": 0.8},
+  "Boss": {"volume": 0.55, "fade": 0.6},
+  "Sieg": {"volume": 0.5, "loop": false},
+  "Entdeckung": {"volume": 0.45, "loop": false}
+ },
+ "title": "Menue",
+ "combat": "Kampf",
+ "boss": "Boss",
+ "victory": "Sieg",
+ "discovery": "Entdeckung",
+ "missions_comment": "stage = Anfang der Etappen-Kennung, fehlt = alle. Erster Treffer zählt.",
+ "missions": [
+  {"quest": "M101", "stage": "s0", "day": "Prolog", "loops": {"Kamin": 0.5}},
+  {"quest": "M101", "stage": "s4", "day": "Schloss_Tag"},
+  {"quest": "M101", "stage": "s5", "day": "Schloss_Tag"},
+  {"quest": "M101", "day": "Prolog", "loops": {"See": 1}},
+  {"quest": "M102", "stage": "s1", "day": "Halle", "loops": {"Kamin": 1}},
+  {"quest": "M102", "stage": "s2", "day": "Halle", "loops": {"Kamin": 1}},
+  {"quest": "M102", "day": "Schloss_Nacht"},
+  {"quest": "M103", "stage": "s4", "day": "Schloss_Nacht", "loops": {"Kamin": 1}},
+  {"quest": "M103", "day": "Unterricht"}
+ ],
+ "places_comment": "zones: beliebiges Objekt im Level mit dem Tag Klang.<Name>, seine Ausdehnung ist die Zone. maps: Wortteil im Kartennamen. night gilt von 20 bis 5:30 Uhr. loops = Umgebungsklänge aus Klang.json, night_loops nachts. silent = keine Vögel und Grillen.",
+ "zones": {
+  "Wald_Magisch": {"day": "Wald_Magisch", "loops": {"WaldMagisch": 1}},
+  "Wald_Duester": {"day": "Wald_Duester", "loops": {"WaldDuester": 1}, "silent": true},
+  "Wald_Froehlich": {"day": "Wald_Froehlich", "night": "Wald_Magisch", "night_loops": {"WaldNacht": 1}},
+  "Dorf": {"day": "Kesselbrunn_Tag", "night": "Kesselbrunn_Nacht", "loops": {"Dorf": 1}, "night_loops": {"Dorf": 0.3}},
+  "Halle": {"day": "Halle", "loops": {"Kamin": 1}},
+  "See": {"day": "Prolog", "loops": {"See": 1}}
+ },
+ "maps": {
+  "Kesselbrunn": {"day": "Kesselbrunn_Tag", "night": "Kesselbrunn_Nacht", "loops": {"Dorf": 1}, "night_loops": {"Dorf": 0.3}},
+  "Wald_Magisch": {"day": "Wald_Magisch", "loops": {"WaldMagisch": 1}},
+  "Wald_Duester": {"day": "Wald_Duester", "loops": {"WaldDuester": 1}, "silent": true},
+  "Wald_Froehlich": {"day": "Wald_Froehlich", "night": "Wald_Magisch", "night_loops": {"WaldNacht": 1}},
+  "Benchmark_Hof": {"day": "Schloss_Tag", "night": "Schloss_Nacht"}
+ }
+}

@@ -2,6 +2,7 @@
 
 #include "Character/EwigfelsHandShieldComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
+#include "World/EwigfelsSound.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -124,6 +125,10 @@ void UEwigfelsHandShieldComponent::SetShieldUp(bool bUp, const FLinearColor& Col
 	}
 	Build();
 	ShieldColor = Color;
+	if (bUp != bWantUp)
+	{
+		UEwigfelsSoundSubsystem::PlayAt(GetWorld(), bUp ? TEXT("SchildAuf") : TEXT("SchildZu"), GetComponentLocation());
+	}
 	bWantUp = bUp;
 	if (bUp)
 	{

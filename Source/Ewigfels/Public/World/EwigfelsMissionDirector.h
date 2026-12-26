@@ -68,6 +68,8 @@ public:
 	// --- Abfragen (Figuren, HUD) ---
 
 	bool IsMissionActive() const { return !MissionId.IsNone(); }
+	FName GetMissionId() const { return MissionId; }
+	FName GetStageId() const { return StageId; }
 
 	/** Offenes Ziel dieser Art in der aufgebauten Etappe? */
 	bool HasOpenObjective(FName Kind, const FString& Target) const;

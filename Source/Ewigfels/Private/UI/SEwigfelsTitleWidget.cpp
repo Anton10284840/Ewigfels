@@ -238,6 +238,7 @@ void SEwigfelsTitleWidget::BuildSettings()
 		break;
 	case EPage::Sound:
 		AddSlider(LOCTEXT("VolMaster", "Gesamtlautstärke"), S->VolumeMaster, 0.f, 1.f);
+		AddSlider(LOCTEXT("VolMusic", "Musik"), S->VolumeMusic, 0.f, 1.f);
 		AddSlider(LOCTEXT("VolEffects", "Zauber, Kampf und Schritte"), S->VolumeEffects, 0.f, 1.f);
 		AddSlider(LOCTEXT("VolAmbience", "Wetter und Natur"), S->VolumeAmbience, 0.f, 1.f);
 		AddSlider(LOCTEXT("VolInterface", "Menü und Aufträge"), S->VolumeInterface, 0.f, 1.f);

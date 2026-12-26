@@ -78,6 +78,9 @@ public:
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Ton", meta = (ClampMin = 0, ClampMax = 1))
 	float VolumeInterface = 1.f;
 
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Ton", meta = (ClampMin = 0, ClampMax = 1))
+	float VolumeMusic = 1.f;
+
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen")
 	bool bInvertLookY = false;
 

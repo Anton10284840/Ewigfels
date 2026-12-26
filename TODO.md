@@ -103,7 +103,7 @@ Leben einhauchen:
 - [ ] 48. 👤 Stimmen: selbst aufnehmen oder Computerstimme (Piper/Thorsten) wählen
 - [ ] 49. 🤝 Zwischensequenzen M101, M106, M108
 - [ ] 50. 👤 Akkordeon-Leitmotiv einspielen (Handy-Aufnahme reicht)
-- [ ] 51. 🟨 🤖 Musik und Geräusche einbauen (Geräusche fertig 22.12.: `UEwigfelsSoundSubsystem`, `Content/Data/World/Klang.json`; Musik wartet auf 50)
+- [ ] 51. 🟨 🤖 Musik und Geräusche einbauen (geschrieben 26.12.: 15 Stücke, 210 Geräusche, `UEwigfelsMusicSubsystem`, `Content/Data/World/Musik.json`; am PC bauen, importieren, anhören. Eigene Akkordeon-Aufnahme aus 50 kann das Leitmotiv später ersetzen)
 
 Testen:
 - [ ] 52. 👤 Akt 1 komplett durchspielen, alles aufschreiben, was stört
