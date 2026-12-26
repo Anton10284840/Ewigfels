@@ -156,6 +156,9 @@ bool FEwigfelsSaveRoundTripTest::RunTest(const FString& Parameters)
 	Game.Quests()->StartQuest(TEXT("T_Haupt"));
 	Game.Quests()->ReportEvent(TEXT("collect"), TEXT("Pilz"), 2);
 
+	const TArray<FName> Sets = { TEXT("A"), NAME_None, TEXT("B") };
+	Game.Save()->SetSpellLoadout(Sets);
+
 	UEwigfelsSaveGame* Snapshot = Game.Save()->CreateSnapshot(Slot, TEXT("Test"), false);
 	TestNotNull(TEXT("Snapshot"), Snapshot);
 	if (!Snapshot)
@@ -167,6 +170,7 @@ bool FEwigfelsSaveRoundTripTest::RunTest(const FString& Parameters)
 	// Alles kaputtmachen …
 	Game.Save()->StartNewGame();
 	TestFalse(TEXT("nach Neustart leer"), Game.State()->HasFlag(TEXT("E1_TrustEdda")));
+	TestEqual(TEXT("Zauber-Sets nach Neustart Standard"), Game.Save()->GetSpellLoadout().Num(), 0);
 
 	// … und wieder laden
 	UEwigfelsSaveGame* Loaded = Cast<UEwigfelsSaveGame>(UGameplayStatics::LoadGameFromSlot(Slot, 0));
@@ -181,9 +185,24 @@ bool FEwigfelsSaveRoundTripTest::RunTest(const FString& Parameters)
 		const TArray<FEwigfelsObjectiveView> Objectives = Game.Quests()->GetCurrentObjectives(TEXT("T_Haupt"));
 		const FEwigfelsObjectiveView* Pilze = Objectives.FindByPredicate([](const FEwigfelsObjectiveView& V) { return V.Id == FName(TEXT("o_pilze")); });
 		TestTrue(TEXT("Zielfortschritt zurück (2/3)"), Pilze && Pilze->Current == 2);
+		TestTrue(TEXT("Zauber-Sets zurück"), Game.Save()->GetSpellLoadout() == Sets);
 		TestEqual(TEXT("Version"), Loaded->SaveVersion, EwigfelsSave::CurrentVersion);
 	}
 	UGameplayStatics::DeleteGameInSlot(Slot, 0);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsPracticeTest, "Ewigfels.Save.PracticeHoldsStory",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsPracticeTest::RunTest(const FString& Parameters)
+{
+	FTestGame Game;
+	Game.Save()->StartNewGame(false);
+	Game.State()->SetFlag(TEXT("T_Muenzen")); // Übungshof: Das Taschengeld ändert den Weltstatus
+	TestEqual(TEXT("M101 startet im Übungshof nicht"), static_cast<int32>(Game.Quests()->GetQuestStatus(TEXT("M101"))), static_cast<int32>(EEwigfelsQuestStatus::NotStarted));
+	Game.Save()->StartNewGame();
+	TestEqual(TEXT("neues Spiel startet M101"), static_cast<int32>(Game.Quests()->GetQuestStatus(TEXT("M101"))), static_cast<int32>(EEwigfelsQuestStatus::Active));
 	return true;
 }
 
