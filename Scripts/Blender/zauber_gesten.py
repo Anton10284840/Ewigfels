@@ -422,7 +422,7 @@ for g in nur:
     bpy.ops.object.select_all(action="DESELECT")
     arm.select_set(True)
     bpy.context.view_layer.objects.active = arm
-    arm.name = "Armature"                                       # sonst legt Unreal einen zusätzlichen Wurzelknochen an
+    arm.name = "root"                                           # das Objekt selbst ist in Unreal der Wurzelknochen
     bpy.ops.export_scene.fbx(filepath=os.path.join(ziel, "A_Zauber_%s.fbx" % g), use_selection=True, object_types={"ARMATURE"}, add_leaf_bones=False,
                              bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=False, bake_anim_force_startend_keying=True,
                              bake_anim_simplify_factor=0.0, primary_bone_axis="Y", secondary_bone_axis="X", use_armature_deform_only=False, armature_nodetype="NULL")

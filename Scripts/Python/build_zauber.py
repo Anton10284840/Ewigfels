@@ -48,4 +48,4 @@ def importieren():
 
 if not os.environ.get("NURFX"):
     importieren()
-unreal.SystemLibrary.execute_console_command(None, "Ewigfels.FX.Neu materialien " + os.environ.get("EWIGFELS_VFX", ""))
+unreal.SystemLibrary.execute_console_command(None, "Ewigfels.FX.Neu " + ("" if os.environ.get("NURFX") else "materialien ") + os.environ.get("EWIGFELS_VFX", ""))

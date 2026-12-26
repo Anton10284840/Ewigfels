@@ -16,8 +16,10 @@
 #include "HAL/IConsoleManager.h"
 #include "Misc/PackageName.h"
 #include "Magic/EwigfelsAnimNotify_SpellRelease.h"
+#include "NiagaraEmitter.h"
 #include "NiagaraLightRendererProperties.h"
 #include "NiagaraMeshRendererProperties.h"
+#include "NiagaraSystem.h"
 
 // Bausteine aus EwigfelsSpellVfx.cpp (dort mit Standardwerten definiert; hier ohne, damit Unity-Builds nicht doppelt definieren)
 namespace EwigfelsSpellVfx
@@ -67,7 +69,7 @@ namespace EwigfelsFxNeu
 	void Light(B& V, FName E, float RadiusScale)
 	{
 		V.AddRenderer(E, UNiagaraLightRendererProperties::StaticClass(),
-			FString::Printf(TEXT("{\"RadiusScale\":%.2f,\"bUseInverseSquaredFalloff\":false,\"DefaultExponent\":2.0}"), RadiusScale));
+			FString::Printf(TEXT("{\"RadiusScale\":%.2f,\"bUseInverseSquaredFalloff\":false,\"DefaultExponent\":4.0,\"DiffuseScale\":0.4,\"SpecularScale\":0.4}"), RadiusScale));
 	}
 
 	/** Wirbel statt gerader Bahnen (Curl Noise): Glut und Funken tanzen. */
@@ -751,6 +753,42 @@ namespace EwigfelsFxNeu
 	FAutoConsoleCommand GMatNeu(TEXT("Ewigfels.FX.Materialien"),
 		TEXT("Materialien des neuen Looks /Game/VFX/Neu/Materials/M_EwFx_* neu bauen"),
 		FConsoleCommandDelegate::CreateLambda([]() { EwigfelsFxMaterials::BuildAll(); }));
+
+	/** Lichtstärke aller fertigen Effekte nachstellen, ohne sie neu zu bauen (gleiche Werte wie in Light()). */
+	void TuneLights(const TArray<FString>& Args)
+	{
+		const float Bright = Args.Num() > 0 ? FCString::Atof(*Args[0]) : 0.4f;
+		const float Exponent = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 4.f;
+		int32 Count = 0;
+		for (const FString& Path : UEditorAssetLibrary::ListAssets(TEXT("/Game/VFX/Neu"), false))
+		{
+			UNiagaraSystem* System = Cast<UNiagaraSystem>(UEditorAssetLibrary::LoadAsset(Path));
+			bool bFound = false;
+			for (const FNiagaraEmitterHandle& Handle : System ? System->GetEmitterHandles() : TArray<FNiagaraEmitterHandle>())
+			{
+				for (UNiagaraRendererProperties* Renderer : Handle.GetEmitterData() ? Handle.GetEmitterData()->GetRenderers() : TArray<UNiagaraRendererProperties*>())
+				{
+					if (UNiagaraLightRendererProperties* Lamp = Cast<UNiagaraLightRendererProperties>(Renderer))
+					{
+						Lamp->DefaultExponent = Exponent;
+						Lamp->DiffuseScale = Lamp->SpecularScale = Bright;
+						bFound = true;
+					}
+				}
+			}
+			if (bFound)
+			{
+				System->MarkPackageDirty();
+				UEditorAssetLibrary::SaveLoadedAsset(System, false);
+				++Count;
+			}
+		}
+		UE_LOG(LogTemp, Display, TEXT("[Ewigfels FX] Licht %.2f/%.1f in %d Effekten gesetzt"), Bright, Exponent, Count);
+	}
+
+	FAutoConsoleCommand GLicht(TEXT("Ewigfels.FX.Licht"),
+		TEXT("Ewigfels.FX.Licht [Helligkeit] [Exponent]: Lichter aller Effekte in /Game/VFX/Neu nachstellen"),
+		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args) { TuneLights(Args); }));
 
 	FAutoConsoleCommand GNotify(TEXT("Ewigfels.FX.Notify"),
 		TEXT("Ewigfels.FX.Notify <Montage> [l|b]: 'Zauber los' auf den schnellsten Moment der Fingerspitze setzen"),

@@ -975,29 +975,28 @@ void AEwigfelsCharacter::Landed(const FHitResult& Hit)
 
 void AEwigfelsCharacter::PlayBodyMontage(UAnimMontage* UpperBody, float Rate)
 {
+	PlayAnimMontage(UpperBody, Rate);
 	StandingMontage = nullptr;
-	if (GetVelocity().IsNearlyZero(20.f) && GetCharacterMovement()->IsMovingOnGround())
+	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (Anim && GetVelocity().IsNearlyZero(20.f) && GetCharacterMovement()->IsMovingOnGround())
 	{
+		// Im Stehen läuft dieselbe Bewegung auch für Hüfte und Beine mit (DefaultSlot, eigene Slotgruppe)
 		const FString Path = UpperBody->GetOutermost()->GetName() + TEXT("_Stand");
 		StandingMontage = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(Path + TEXT(".") + FPackageName::GetShortName(Path))));
+		if (StandingMontage)
+		{
+			Anim->Montage_Play(StandingMontage, Rate);
+		}
 	}
-	StandingUpperBody = UpperBody;
-	PlayAnimMontage(StandingMontage ? StandingMontage.Get() : UpperBody, Rate);
 }
 
 void AEwigfelsCharacter::UpdateBodyMontage()
 {
-	UAnimInstance* Anim = StandingMontage && GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
-	if (!Anim || (GetVelocity().IsNearlyZero(20.f) && GetCharacterMovement()->IsMovingOnGround()))
+	if (StandingMontage && (!GetVelocity().IsNearlyZero(20.f) || !GetCharacterMovement()->IsMovingOnGround()))
 	{
-		return;
+		StopAnimMontage(StandingMontage);
+		StandingMontage = nullptr;
 	}
-	if (Anim->Montage_IsPlaying(StandingMontage))
-	{
-		const float Position = Anim->Montage_GetPosition(StandingMontage);
-		Anim->Montage_Play(StandingUpperBody, Anim->Montage_GetPlayRate(StandingMontage), EMontagePlayReturnType::MontageLength, Position);
-	}
-	StandingMontage = nullptr;
 }
 
 void AEwigfelsCharacter::PlaySpellMontage(FName SpellId, uint8 ChainIndex, float CastTime)
@@ -1140,8 +1139,12 @@ void AEwigfelsCharacter::HandleShieldChanged(bool bUp)
 		}
 		else
 		{
-			Anim->Montage_Stop(0.25f, StandingMontage ? StandingMontage.Get() : Hold);
-			StandingMontage = nullptr;
+			Anim->Montage_Stop(0.25f, Hold);
+			if (StandingMontage)
+			{
+				Anim->Montage_Stop(0.25f, StandingMontage);
+				StandingMontage = nullptr;
+			}
 		}
 	}
 }

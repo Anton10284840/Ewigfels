@@ -119,14 +119,14 @@ void UEwigfelsCreatureBodyComponent::PlayCast(float CastTime, uint8 Chain, bool 
 	CastTotal = CastLeft = FMath::Max(0.05f, CastTime);
 	if (HandGlow.Num() == 0)
 	{
-		for (const TCHAR* Bone : { TEXT("hand_r"), TEXT("hand_l") })
+		for (const TCHAR* Bone : { TEXT("hand_r"), TEXT("hand_l"), TEXT("maul") })
 		{
 			if (Mesh->DoesSocketExist(Bone))
 			{
 				USceneComponent* Point = NewObject<USceneComponent>(GetOwner());
 				Point->SetupAttachment(Mesh, Bone);
 				Point->RegisterComponent();
-				if (UMaterialInstanceDynamic* Halo = EwigfelsSpellVisuals::AddHalo(Point, Color, 46.f, 0.f))
+				if (UMaterialInstanceDynamic* Halo = EwigfelsSpellVisuals::AddHalo(Point, Color, 26.f, 0.f))
 				{
 					HandGlow.Add(Halo);
 				}
@@ -327,7 +327,7 @@ void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick T
 		const float A = 1.f - CastLeft / CastTotal;
 		for (UMaterialInstanceDynamic* Halo : HandGlow)
 		{
-			Halo->SetScalarParameterValue(TEXT("Glow"), 1.5f + 9.f * A * A);
+			Halo->SetScalarParameterValue(TEXT("Glow"), 0.6f + 2.6f * A * A);
 		}
 	}
 	if (ShellMat && Flash > 0.f)
