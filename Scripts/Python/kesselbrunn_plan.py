@@ -14,6 +14,23 @@ UEBERSTAND = 0.25   # so weit kragt jedes Fachwerkgeschoss vor
 KLEIN = ("Dampf", "Akad_Laterne", "Kampf_Fass", "Kampf_Kiste")
 
 
+# Was sich von selbst bewegt (AEwigfelsMagicProp): Anfang des Teilnamens -> Art, Weite (Grad oder cm), Tempo, Kreisradius in cm
+BEWEGUNG = {
+    "Schild_": ("Tanzen", 13.0, 1.0, 0.0), "Lampion_": ("Schweben", 22.0, 0.5, 14.0), "Loeffel": ("Ruehren", 5.0, 0.8, 0.0), "Besen": ("Fegen", 16.0, 1.0, 45.0),
+    "Flugbuch_": ("Schweben", 16.0, 0.8, 35.0), "Papiervogel": ("Kreisen", 40.0, 0.35, 620.0), "Teespiel": ("Schweben", 7.0, 0.7, 0.0), "Windrad": ("Drehen", 0.0, 0.8, 0.0),
+}
+
+
+# Girlanden schweben Stück für Stück, ohne Schnur
+MUSTER = {"wimpel": ("Girlande_Rot", "Girlande_Creme", "Girlande_Blau", "Girlande_Gold", "Girlande_Stern"),
+          "licht": ("Girlande_LichtGold", "Girlande_LichtRot", "Girlande_LichtGold", "Girlande_LichtGruen", "Girlande_Stern", "Girlande_LichtBlau")}
+
+
+def bewegung(teil):
+    """(Art, Weite, Tempo, Radius) oder None für alles, was still steht."""
+    return None if teil == "Windradstab" else next((b for k, b in BEWEGUNG.items() if teil.startswith(k)), None)
+
+
 def lade(content_dir=None):
     d = content_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Content")
     with open(os.path.join(d, "Data", "World", "Kesselbrunn_Dorf.json"), encoding="utf-8") as f:
@@ -41,11 +58,6 @@ def stufe(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def q_von(o, n):
-    """Abstand zur Dorfmitte: 1 = Dorfrand, darüber beginnt der Hang."""
-    return math.hypot(o / 54.0, n / 50.0)
-
-
 def strecke(p, a, b):
     dx, dy = b[0] - a[0], b[1] - a[1]
     t = min(max(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / max(dx * dx + dy * dy, 1e-9), 0), 1)
@@ -58,6 +70,18 @@ class Plan:
         self.rng = random.Random(self.cfg["seed"])
 
     # --- Boden ---
+    def q_von(self, o, n):
+        """Abstand zur Dorfmitte: 1 = Dorfrand (Oval mit vollen Ecken), darüber beginnt der Hang."""
+        k = self.cfg["kessel"]
+        x, y = abs(o - k["mitte"][0]) / k["halb"][0], abs(n - k["mitte"][1]) / k["halb"][1]
+        return (x ** 3 + y ** 3) ** (1 / 3)
+
+    def punkt(self, q, winkel):
+        """Umkehrung von q_von: Ort in Richtung winkel (Bogenmaß)."""
+        k, c, s = self.cfg["kessel"], math.cos(winkel), math.sin(winkel)
+        r = q / (abs(c) ** 3 + abs(s) ** 3) ** (1 / 3)
+        return k["mitte"][0] + k["halb"][0] * r * c, k["mitte"][1] + k["halb"][1] * r * s
+
     def weg_abstand(self, o, n):
         return min(strecke((o, n), a, b) for w in self.cfg["wege"] for a, b in zip(w["punkte"][:-1], w["punkte"][1:]))
 
@@ -65,7 +89,7 @@ class Plan:
         return any(p["o"][0] - rand <= o <= p["o"][1] + rand and p["n"][0] - rand <= n <= p["n"][1] + rand for p in self.cfg["pflaster"])
 
     def hoehe(self, o, n):
-        q = q_von(o, n)
+        q = self.q_von(o, n)
         k = max(q - 1.02, 0.0)
         berg = 30.0 * stufe(0.0, 1.75, k) + 9.0 * k * (rauschen(o / 31, n / 31) - 0.35) + 2.2 * min(k * 3, 1) * (rauschen(o / 9 + 5, n / 9) - 0.5)
         if k > 0:   # Wege schneiden sich flacher in den Hang
@@ -115,6 +139,33 @@ class Plan:
         ab = abs(s["kamin"][0] if s["first"] == "giebel" else s["kamin"][1])
         return min(H + 0.85, H - ab * math.tan(math.radians(s["neigung"])) + 2.3)
 
+    @staticmethod
+    def first_hoehe_dach(s):
+        """Höhe des Dachs über der Wandkrone."""
+        k = 2 * UEBERSTAND * (len(s["stock"]) - 1)
+        return ((s["w"] if s["first"] == "giebel" else s["d"]) + k) / 2 * math.tan(math.radians(s["neigung"]))
+
+    def schief(self, s, x, y, z):
+        """Hauspunkt (Mitte des Hauses = 0/0) nach dem Verziehen: s["schief"] = [Neigung quer, Neigung längs in m je 10 m Höhe, Drehung in Grad je 10 m], First hängt durch. Dazu "beule" (Wölbung, Anteil) und "knick" (Dachspitze zur Seite, m)."""
+        if "schief" not in s:
+            return x, y, z
+        lx, ly, dreh = s["schief"]
+        k = max(z, 0) / 10
+        a = math.radians(dreh) * k
+        bauch = k ** 1.4   # unten fast gerade, oben immer schiefer
+        wand = sum(g[2] for g in s["stock"])
+        dick = 1 + s.get("beule", 0) * math.sin(math.pi * min(max(z / wand, 0), 1))   # Stockwerke wölben sich wie ein Fass
+        x, y = x * dick, y * dick
+        if z > wand:
+            quer = s["first"] == "giebel"
+            q, t = (y / s["d"] if quer else x / s["w"]) * 2, (z - wand) / max(self.first_hoehe_dach(s), 1)
+            z -= 0.32 * min((z - wand) / 3, 1) * max(1 - q * q, 0)
+            if quer:   # Dachspitze knickt zur Seite wie ein alter Hut
+                x += s.get("knick", 0) * t * t
+            else:
+                y += s.get("knick", 0) * t * t
+        return x * math.cos(a) - y * math.sin(a) + lx * bauch, x * math.sin(a) + y * math.cos(a) + ly * bauch, z
+
     # --- Alle Teile ---
     def teile(self):
         """Liste aus (Teil, o, n, z, dreh, Größe, Gruppe). Teil beginnt mit / = fremder Asset-Pfad."""
@@ -127,9 +178,16 @@ class Plan:
             muster = s["stock"][0][1]
             feld = s["w"] / len(muster)
             tuer = [-s["w"] / 2 + feld * (i + 0.5) for i, m in enumerate(muster) if m in "TB"][-1]
-            if h.get("schild"):   # hängt neben der Tür unter dem ersten Vorsprung
-                x, y = self.ort(h, tuer + (feld * 0.5 if tuer < 0 else -feld * 0.5), 0.0)
-                out.append(("Schild_" + h["schild"], x, y, s["stock"][0][2] - 0.55, h["dreh"], 1.0, "Schilder"))
+            if h.get("schild"):   # hängt neben der Tür unter dem ersten Vorsprung, über Schaufenster-Erkern ein Stockwerk höher
+                hoch = "V" in muster
+                x, z, y = tuer + (feld * 0.5 if tuer < 0 else -feld * 0.5), s["stock"][0][2] + (0.8 if hoch else -0.55), -UEBERSTAND * hoch
+                for t, dy in (("Ausleger", 0.0), ("Schild_" + h["schild"], -0.71)):
+                    o, n = self.ort(h, x, y + dy)
+                    out.append((t, o, n, z, h["dreh"], 1.0, "Schilder"))
+            for i, m in enumerate(muster):   # Ware im Schaufenster
+                if m == "V":
+                    x, y = self.ort(h, -s["w"] / 2 + feld * (i + 0.5), 0.0)
+                    out.append(("Ware_" + h["ware"], x, y, 0, h["dreh"], 1.0, "Laeden"))
             if "laube" not in s:
                 x, y = self.ort(h, tuer + 1.0, 0.0)
                 out.append(("Wandlaterne", x, y, 1.95, h["dreh"], 1.0, "Laternen"))
@@ -137,17 +195,17 @@ class Plan:
                 if s["stock"][0][0] == "stein":
                     out.append(("Stufe", x, y, 0, h["dreh"], 1.0, "Haeuser"))
             kx, ky = s["kamin"]
-            x, y = self.ort(h, kx, s["d"] / 2 + ky)
-            if r.random() < 0.7:
-                out.append(("Dampf_Rauch", x, y, self.kamin_hoehe(h["typ"]) + 0.3, r.uniform(0, 180), r.uniform(0.8, 1.2), "Dampf"))
+            x, y, z = self.schief(s, kx, ky, self.kamin_hoehe(h["typ"]) + 0.3)
+            x, y = self.ort(h, x, s["d"] / 2 + y)
+            if r.random() < 0.7 or h.get("rauch"):
+                out.append(("Dampf_" + h.get("rauch", "Rauch"), x, y, z, r.uniform(0, 180), r.uniform(0.8, 1.2), "Dampf"))
         self._pflaster(out)
         for t in self.cfg["teile"]:
             for p in t["orte"]:
                 z = p[3] if len(p) > 3 else 0.0
-                g = "Dampf" if t["teil"] == "Dampf" else ("Laternen" if "aterne" in t["teil"] else "Requisiten")
+                g = "Magie" if "bewegung" in t or bewegung(t["teil"]) else "Dampf" if t["teil"].startswith("Dampf") else ("Laternen" if "aterne" in t["teil"] else "Requisiten")
                 out.append((t["teil"], p[0], p[1], z, p[2], p[4] if len(p) > 4 else 1.0, g))
-        for i in range(len(self.cfg["wimpel"])):
-            out.append(("Wimpel_%d" % i, 0, 0, 0, 0, 1.0, "Requisiten"))
+        self._magie(out)
         self._gras(out)
         self._bewuchs(out)
         self._wald(out)
@@ -165,14 +223,57 @@ class Plan:
         for i, j in self.kacheln():   # Kachel liegt mittig, darum einfach drehbar
             out.append(("Kopfstein_" + self.rng.choice("ABC"), i * 4 + 2, j * 4 + 2, 0, self.rng.randrange(4) * 90, 1.0, "Boden"))
 
+    def _magie(self, out):
+        """Schwebende Laternen über den Gassen, versetzt und in wechselnder Höhe; eigener Zufall."""
+        r = random.Random(self.cfg["seed"] + 9)
+        stoert = [(t[1], t[2]) for t in out if t[0] in ("Akad_Laterne", "Gassenbogen")]
+        for z in self.cfg["schweben"]:
+            (o0, n0), (o1, n1) = z["von"], z["nach"]
+            l = math.dist((o0, n0), (o1, n1))
+            for i in range(z["anzahl"]):
+                for _ in range(8):   # Abstand zu Standlaternen und Bögen
+                    k, seit = (i + r.uniform(0.25, 0.75)) / z["anzahl"], r.uniform(-1, 1) * z["breit"]
+                    o, n = o0 + (o1 - o0) * k - (n1 - n0) / l * seit, n0 + (n1 - n0) * k + (o1 - o0) / l * seit
+                    if all(math.dist((o, n), q) > 1.3 for q in stoert):
+                        break
+                out.append((r.choice(z["teile"]), o, n, r.uniform(*z["hoehe"]), r.uniform(0, 360), r.uniform(0.85, 1.35), "Magie"))
+
+    # --- Fliegende Girlanden ---
+    def girlanden(self):
+        """Alle Girlanden: (Teile im Wechsel, Anfang (o, n, z), Ende relativ dazu, Kreisradius oder 0, Anzahl, Phase)."""
+        out = []
+        for i, g in enumerate(self.cfg["girlanden"]):
+            r = g.get("radius", 0.0)
+            ende = (0.0, 0.0, 0.0) if r else tuple(b - a for a, b in zip(g["von"], g["nach"]))
+            l = 2 * math.pi * r if r else math.sqrt(sum(e * e for e in ende))
+            out.append((MUSTER[g["art"]], tuple(g["von"]), ende, r, round(l / 0.62), i * 7.3))
+        return out
+
+    @staticmethod
+    def girlande_ort(ende, radius, anzahl, i, t):
+        """Lage des Stücks i zur Zeit t: (o, n, z, Richtung in Grad, Flattern in Grad), relativ zum Anfang. Gleiche Formel wie AEwigfelsMagicGarland::Place."""
+        T = 2 * math.pi
+
+        def punkt(u):
+            welle, hub = math.sin(T * 1.4 * u - t * 0.9), math.sin(T * 1.9 * u - t * 1.3)
+            if radius:
+                a, r = T * u + t * 0.12, radius + 0.35 * math.sin(T * 3 * u - t * 0.9)
+                return r * math.cos(a), r * math.sin(a), 0.4 * math.sin(T * 2 * u + t * 0.7)
+            l = math.hypot(ende[0], ende[1])
+            s = 0.55 * welle * min(1, 4 * u, 4 * (1 - u))
+            return ende[0] * u - ende[1] / l * s, ende[1] * u + ende[0] / l * s, ende[2] * u + 0.38 * hub
+        u = (i + 0.5) / anzahl
+        p, q = punkt(u), punkt(u + 0.004)
+        return p[0], p[1], p[2], math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 24 * math.sin(t * 3.1 - i * 0.9)
+
     def _gras(self, out):
         """Rasen auf den freien Flächen im Dorf, dicht am Pflaster."""
         r = self.rng
-        for i in range(-40, 40):
-            for j in range(-37, 37):
+        for i in range(-58, 58):
+            for j in range(-42, 58):
                 o, n = i * 1.6 + r.uniform(-0.6, 0.6), j * 1.6 + r.uniform(-0.6, 0.6)
                 s = r.uniform(0.75, 1.15)
-                if q_von(o, n) > 1.25 or self.im_haus(o, n, 0.8 * s) or self.weg_abstand(o, n) < 1.7 + s:
+                if self.q_von(o, n) > 1.2 or self.im_haus(o, n, 0.8 * s) or self.weg_abstand(o, n) < 1.7 + s:
                     continue
                 if any(self.gepflastert(o + 1.15 * s * math.cos(a), n + 1.15 * s * math.sin(a)) for a in (0, 0.785, 1.571, 2.356, 3.142, 3.927, 4.712, 5.498)):
                     continue
@@ -220,15 +321,15 @@ class Plan:
             zahl += 1
 
     def _wald(self, out):
-        w, r, belegt = self.cfg["wald"], self.rng, []
+        w, r, belegt, gel = self.cfg["wald"], self.rng, [], self.cfg["kessel"]["gelaende"]
         for g in w["gruppen"]:
             arten, zahl, versuche = w["arten"][g["art"]], 0, 0
             ab = g.get("abstand", 0)
             while zahl < g["anzahl"] and versuche < g["anzahl"] * 60:
                 versuche += 1
                 a, q = r.uniform(0, 2 * math.pi), math.sqrt(r.uniform(g["q"][0] ** 2, g["q"][1] ** 2))
-                o, n = 54 * q * math.cos(a), 50 * q * math.sin(a)
-                if max(abs(o), abs(n)) > 128 or self.weg_abstand(o, n) < g["weg_frei"] or self.gepflastert(o, n, 1.2) or self.im_haus(o, n, 1.0):
+                o, n = self.punkt(q, a)
+                if not (gel[0] + 4 < o < gel[1] - 4 and gel[2] + 4 < n < gel[3] - 4) or self.weg_abstand(o, n) < g["weg_frei"] or self.gepflastert(o, n, 1.2) or self.im_haus(o, n, 1.0):
                     continue
                 if ab and any((o - x) ** 2 + (n - y) ** 2 < max(ab, c) ** 2 for x, y, c in belegt):
                     continue
@@ -241,14 +342,34 @@ class Plan:
 
     # --- Licht ---
     def lampen(self):
-        """Orte (o, n, z) der brennenden Laternen."""
+        """Orte (o, n, z) der Laternen mit Schatten: alle Standlaternen, Wandlaternen nur am Marktplatz."""
         out = []
         for t in self.teile_fest():
             if t[0] == "Akad_Laterne":
                 out.append((t[1], t[2], 3.05))
-            elif t[0] == "Wandlaterne":
+            elif t[0] == "Wandlaterne" and self.am_markt(t):
                 a = math.radians(t[4])
                 out.append((t[1] + 0.45 * math.sin(a), t[2] - 0.45 * math.cos(a), t[3] + 0.2))
+        return out
+
+    @staticmethod
+    def am_markt(t):
+        return max(abs(t[1]), abs(t[2])) < 22
+
+    def kleinlichter(self):
+        """Zusatzlichter ohne Schatten (o, n, z, Radius in m): Wandlaternen der Gassen, Schaufenster und jeder vierte Lampion."""
+        out, zahl = [], 0
+        for t in self.teile_fest():
+            if t[0].startswith("Lampion_"):
+                zahl += 1
+                if zahl % 4 == 1:
+                    out.append((t[1], t[2], t[3] - 0.45, 5.0))
+            elif t[0] == "Wandlaterne" and not self.am_markt(t):
+                a = math.radians(t[4])
+                out.append((t[1] + 0.45 * math.sin(a), t[2] - 0.45 * math.cos(a), t[3] + 0.2, 6.0))
+            elif t[0].startswith("Ware_"):
+                a = math.radians(t[4])
+                out.append((t[1] + 0.35 * math.sin(a), t[2] - 0.35 * math.cos(a), 1.95, 2.8))
         return out
 
     def teile_fest(self):
@@ -258,8 +379,8 @@ class Plan:
 
     def rand(self):
         """Unsichtbare Wand am Kesselrand: (o, n, dreh, Länge)."""
-        out, zahl, q = [], 40, 2.3
-        P = [(54 * q * math.cos(2 * math.pi * i / zahl), 50 * q * math.sin(2 * math.pi * i / zahl)) for i in range(zahl + 1)]
+        out, zahl, q = [], 48, 1.9
+        P = [self.punkt(q, 2 * math.pi * i / zahl) for i in range(zahl + 1)]
         for a, b in zip(P[:-1], P[1:]):
             out.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), math.dist(a, b) + 1.0))
         return out
