@@ -23,7 +23,10 @@ import kesselbrunn_plan as kp  # noqa: E402
 from akademie_bauteile import Teil, _stab, bogen, dachflaeche, gedreht, gesims, orient, prisma, profil, stein_farbe  # noqa: E402
 
 NEU = ["Balken", "PutzOcker", "PutzCreme", "PutzRose", "LadenGruen", "LadenBlau", "LadenRot", "LadenBraun", "Rahmen", "Ziegel", "Kopfstein", "Fuge", "Boden",
-       "Bluete", "StoffRot", "StoffCreme", "StoffBlau", "StoffGold", "Brot", "Apfel", "Kohl", "Kuerbis", "Quarz", "Papier", "Bronze", "Dampf", "Rauch", "Lampe"]
+       "Bluete", "StoffRot", "StoffCreme", "StoffBlau", "StoffGold", "Brot", "Apfel", "Kohl", "Kuerbis", "Quarz", "Papier", "Bronze", "Dampf", "Rauch", "Lampe",
+       "PutzGelb", "PutzGruen", "PutzBlau", "PutzLila", "LadenLila", "LadenTuerkis", "LadenGelb", "DachRot", "DachGruen", "DachBlau", "DachLila",
+       "TrankRot", "TrankGruen", "TrankBlau", "TrankLila", "LampionRot", "LampionGold", "LampionBlau", "LampionGruen", "SudGruen", "SudLila",
+       "RauchRosa", "RauchGruen", "RauchBlau", "RauchGold", "RauchLila"]
 ab.MATS += [m for m in NEU if m not in ab.MATS]
 ab.MI.update({n: i for i, n in enumerate(ab.MATS)})
 
@@ -78,6 +81,15 @@ def brett(t, p, dicke, mat="Balken", maser=WAAG):
     vs = P + [q + n for q in P]
     fs = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]
     t.add([tuple(v) for v in vs], orient([tuple(v) for v in vs], fs, sum(vs, Vector()) / 8), mat, ton(maser))
+
+
+def schalung(t, p, dicke, n=10, m=4):
+    """Wie brett, aber fein unterteilt: biegt sich mit, wenn das Dach durchhängt."""
+    P = [Vector(q) for q in p]
+    punkt = lambda i, j: P[0].lerp(P[1], i / n).lerp(P[3].lerp(P[2], i / n), j / m)
+    for i in range(n):
+        for j in range(m):
+            brett(t, [punkt(i, j), punkt(i + 1, j), punkt(i + 1, j + 1), punkt(i, j + 1)], dicke)
 
 
 def gefach(t, x0, x1, z0, z1, mat, y=0.0):
@@ -268,7 +280,7 @@ def pruefe_oeffnungen(wand, w, muster):
     """Der Boolean lässt manchmal Steine stehen: dann lieber laut abbrechen als eine zugemauerte Tür liefern."""
     f = w / len(muster)
     for i, m in enumerate(muster):
-        if m in "TSB":
+        if m in "TSBV":
             cx, b = -w / 2 + f * (i + 0.5), 0.35
             for g in wand.f:
                 P = [wand.v[k] for k in g]
@@ -276,7 +288,13 @@ def pruefe_oeffnungen(wand, w, muster):
                     raise RuntimeError("Öffnung %d (%s) ist nicht frei" % (i, m))
 
 
-def steinwand(w, h, muster, laden_mat, ecken=True):
+def laeden():
+    """Erst beim Bauen laden: kesselbrunn_laeden.py braucht selbst die Helfer von hier."""
+    import kesselbrunn_laeden
+    return kesselbrunn_laeden
+
+
+def steinwand(w, h, muster, laden_mat, ecken=True, markise=None):
     """Erdgeschoss aus Bruchstein mit Türen, Schaufenstern und Fenstern, Front bei y=0."""
     t, cuts = Teil(), []
     n = len(muster)
@@ -315,6 +333,10 @@ def steinwand(w, h, muster, laden_mat, ecken=True):
             fensterkreuz(t, cx, 1.0, fw, fh, 0.07)
             for s in (-1, 1):
                 laden(t, cx + s * (fw / 2 + 0.03), 1.0, fw / 2, fh, -0.02, laden_mat, s)
+        elif m == "V":   # Schaufenster-Erker
+            p = [(cx - 0.95, 0.6), (cx + 0.95, 0.6), (cx + 0.95, 2.36), (cx - 0.95, 2.36)]
+            cuts.append(prisma(p, -0.6, 0.5))
+            laeden().schaufenster(t, cx, laden_mat, markise)
         elif m == "B":   # Laubenbogen, offen
             b = f - 1.0
             p = bogen(b, 1.7, 0.5, 14, 0.0, cx)
@@ -405,7 +427,7 @@ def dach(L, S, neigung, gauben, putz, laden_mat, beide=True):
         dachflaeche(h, x0, x1, B[0], B[1] + 0.05, C[0], C[1] + 0.05)
         dachflaeche(h, x0, x1, A[0], A[1] + 0.05, B[0] + 0.1, B[1] + 0.05 + 0.1 * k)
         for P, Q in ((A, B), (B, C)):
-            brett(h, [(x0 + 0.02, P[0], P[1] + 0.03), (x1 - 0.02, P[0], P[1] + 0.03), (x1 - 0.02, Q[0], Q[1] + 0.03), (x0 + 0.02, Q[0], Q[1] + 0.03)], 0.06)
+            schalung(h, [(x0 + 0.02, P[0], P[1] + 0.03), (x1 - 0.02, P[0], P[1] + 0.03), (x1 - 0.02, Q[0], Q[1] + 0.03), (x0 + 0.02, Q[0], Q[1] + 0.03)], 0.06)
         n = round(L / 0.75)
         for i in range(n + 1):   # Sparrenköpfe unter der Traufe
             x = -L / 2 + 0.08 + (L - 0.16) * i / n
@@ -502,7 +524,7 @@ def haus(typ):
             br, ti = (w, d) if a % 2 == 0 else (d, w)
             if art == "stein":
                 m = muster if a == 0 else (".F." if a == 2 else "F..F" if a == 1 else ".F.F")
-                seite = steinwand(br, h, m, s["laden"])
+                seite = steinwand(br, h, m, s["laden"], markise=s.get("markise") if a == 0 else None)
             else:
                 n = max(4, round(br / 1.3))
                 m = muster if a == 0 else "/" + "".join("FWF"[j % 3] if n > 5 else "FX"[j % 2] for j in range(n - 2)) + "\\"
@@ -543,6 +565,11 @@ def haus(typ):
         o.join(gedreht(verschoben(g, 0, -L / 2), math.pi / 2 + a * math.pi))
     # nach der Drehung um 90 Grad zeigt der Giebel mit a = 1 (-X) nach vorn (-Y)
     t.join(verschoben(gedreht(o, math.pi / 2 if quer else 0), 0, 0, z))
+    if s.get("dach"):   # farbig gedeckt
+        t.m = [ab.MI[s["dach"]] if m == ab.MI["Dach"] else m for m in t.m]
+    for x, stock, spitz in s.get("tuerme", []):   # Erkertürmchen an der Front
+        zt = sum(g[2] for g in s["stock"][:stock])
+        laeden().tuermchen(t, x, -D / 2 - 0.25 * stock, zt + 0.05, sum(g[2] for g in s["stock"][stock:]) + 0.3, 0.95, spitz, s["putz"], s["laden"], s.get("dach", "Kupfer"))
     kx, ky = s["kamin"]
     kamin(t, kx, ky, z + 0.3, PLAN.kamin_hoehe(typ) - 0.37)
     if s.get("reiter"):
@@ -552,6 +579,7 @@ def haus(typ):
     t.v = [(x + amp * min(q / 3, 1.6) * noise.noise(Vector((x * 0.21, y * 0.21, q * 0.16 + n))),
             y + amp * min(q / 3, 1.6) * noise.noise(Vector((x * 0.21 + 40, y * 0.21, q * 0.16 + n))),
             q + amp * min(q / 3, 1.8) * noise.noise(Vector((x * 0.3, y * 0.3 + 80, n)))) for x, y, q in t.v]
+    t.v = [PLAN.schief(s, *p) for p in t.v]
     return verschoben(t, 0, D / 2)
 
 
@@ -582,14 +610,10 @@ def _rohr(t, pts, r, mat):
 
 
 def schild(art):
-    """Ausleger mit rundem Holzschild und goldenem Zeichen, Wand bei y=0, Schild hängt vor der Wand (-Y)."""
+    """Rundes Holzschild mit goldenem Zeichen, hängt quer zur Wand; Aufhängung im Ursprung (Arm: kesselbrunn_laeden.ausleger)."""
     saat(300 + sum(map(ord, art)))
     t = Teil()
-    _rohr(t, [(0, 0.05, 0.0), (0, -1.15, 0.0)], 0.018, "Eisen")
-    _rohr(t, [(0, 0.05, -0.55)] + [(0, -0.85 * math.sin(a), -0.55 + 0.55 * (1 - math.cos(a))) for a in [math.pi / 2 * k / 8 for k in range(1, 9)]], 0.013, "Eisen")
-    spirale = [(0, -1.15 - 0.09 * (1 - k / 22) * math.sin(k * 0.45), 0.09 - 0.09 * (1 - k / 22) * math.cos(k * 0.45)) for k in range(20)]
-    _rohr(t, spirale, 0.012, "Eisen")
-    for y in (-0.5, -0.92):
+    for y in (-0.21, 0.21):
         _rohr(t, [(0, y, 0), (0, y, -0.2)], 0.007, "Eisen")
     m = Teil()   # Schild in der XZ-Ebene um (0, -0.6), danach quer zur Wand gedreht
     R = 0.36
@@ -624,7 +648,7 @@ def schild(art):
     r = Teil()
     r.join(m)
     r.join(gedreht(m, math.pi))   # Zeichen auf beiden Seiten
-    t.join(verschoben(gedreht(r, math.pi / 2), 0, -0.71, -0.2 - R))
+    t.join(verschoben(gedreht(r, math.pi / 2), 0, 0, -0.2 - R))
     return t
 
 
@@ -901,6 +925,10 @@ def wimpel(i):
     n = round(L / 0.42)
     P = [a.lerp(b, k / n) - Vector((0, 0, 0.055 * L * 4 * (k / n) * (1 - k / n))) for k in range(n + 1)]
     _rohr(t, P, 0.008, "Balken")
+    if w.get("art") == "licht":   # bunte Lämpchen statt Wimpel
+        for k in range(1, n):
+            _kugel(t, P[k] - Vector((0, 0, 0.07)), 0.045, ("LampionGold", "LampionRot", "LampionGold", "LampionGruen", "LampionGold", "LampionBlau")[k % 6], 1.2, (1, 1, 1), 8)
+        return t
     for k in range(1, n):
         p, q = P[k].lerp(P[k + 1], 0.12), P[k].lerp(P[k + 1], 0.88)
         d = (q - p).cross(Vector((0, 0, 1))).normalized()
@@ -1087,21 +1115,21 @@ def dampf(mat, h, w):
 
 
 def gelaende():
-    """Talkessel 264 x 264 m; Eckenfarbe G = Weg, B = Wiese."""
+    """Talkessel (Maße: "kessel" im Dorfplan); Eckenfarbe G = Weg, B = Wiese."""
     t = Teil()
-    st, R = 1.0, 132
-    n = int(2 * R / st)
+    o0, o1, n0, n1 = CFG["kessel"]["gelaende"]
+    m, n = o1 - o0, n1 - n0   # Raster 1 m
     vs, farbe = [], []
-    for i in range(n + 1):
+    for i in range(m + 1):
         for j in range(n + 1):
-            o, q = -R + i * st, -R + j * st
+            o, q = o0 + i, n0 + j
             vs.append((o, q, PLAN.hoehe(o, q)))
             weg = min(max(1.3 - PLAN.weg_abstand(o, q) / 2.3, 0), 1)
             if PLAN.gepflastert(o, q, 1.4) or PLAN.im_haus(o, q, 0.6):
                 weg = 1.0
-            wiese = (1 - kp.stufe(0.0, 0.75, kp.q_von(o, q) - 1.05 + 0.7 * (kp.rauschen(o / 11 + 9, q / 11) - 0.5))) * (1 - weg)
+            wiese = (1 - kp.stufe(0.0, 0.75, PLAN.q_von(o, q) - 1.05 + 0.7 * (kp.rauschen(o / 11 + 9, q / 11) - 0.5))) * (1 - weg)
             farbe.append((kp.rauschen(o / 7, q / 7), weg, wiese))
-    fs = [[i * (n + 1) + j, (i + 1) * (n + 1) + j, (i + 1) * (n + 1) + j + 1, i * (n + 1) + j + 1] for i in range(n) for j in range(n)]
+    fs = [[i * (n + 1) + j, (i + 1) * (n + 1) + j, (i + 1) * (n + 1) + j + 1, i * (n + 1) + j + 1] for i in range(m) for j in range(n)]
     t.add(vs, fs, "Boden", (0.5, 0.5, 0.5), True)
     t.c = [tuple(farbe[e] for e in f) for f in fs]
     return t
@@ -1122,4 +1150,5 @@ TEILE.update({
 })
 
 if __name__ == "__main__":
-    ab.main(TEILE)
+    import kesselbrunn_bauteile as kb   # dieselbe Fassung, die auch kesselbrunn_laeden benutzt
+    ab.main({**kb.TEILE, **kb.laeden().TEILE})

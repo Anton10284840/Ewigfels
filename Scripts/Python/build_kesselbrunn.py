@@ -142,16 +142,20 @@ def do_material():
     stein, ding, blatt, rune = hol("M_Akad_Stein"), hol("M_Akad_Ding"), hol("M_Akad_Blatt"), hol("M_Akad_Rune")
     kies = "/Game/NiagaraExamples/Gallery/Megascans/Surfaces/Gravel_Ground_xbnefjm/Medium/xbnefjm_tier_2/Textures/T_xbnefjm_2K_"
     I = ak.inst
-    for n, t in (("PutzOcker", (0.56, 0.37, 0.17)), ("PutzCreme", (0.62, 0.54, 0.4)), ("PutzRose", (0.53, 0.32, 0.22))):
+    for n, t in (("PutzOcker", (0.56, 0.37, 0.17)), ("PutzCreme", (0.62, 0.54, 0.4)), ("PutzRose", (0.53, 0.32, 0.22)), ("PutzGelb", (0.66, 0.44, 0.14)),
+                 ("PutzGruen", (0.29, 0.4, 0.23)), ("PutzBlau", (0.23, 0.35, 0.46)), ("PutzLila", (0.39, 0.26, 0.43))):
         I(n, stein, {"Tile": 170, "Detail": 0.3, "NStr": 0.22, "Streuung": 0.07, "Moos": 0.08, "Schmutz": 0.75, "RauMul": 1.15}, {"Tint": t})
     I("Kopfstein", stein, {"Tile": 60, "Detail": 0.65, "NStr": 0.4, "Streuung": 0.42, "Moos": 0.3, "Schmutz": 0.0, "PfuetzeAn": 1.0}, {"Tint": (0.21, 0.195, 0.175)})
     I("Fuge", stein, {"Tile": 45, "Detail": 0.9, "NStr": 0.7, "Streuung": 0.1, "Moos": 0.6, "Schmutz": 0.0, "PfuetzeAn": 1.0}, {"Tint": (0.15, 0.125, 0.092)})
     I("Ziegel", stein, {"Tile": 70, "Detail": 0.6, "NStr": 0.5, "Streuung": 0.4, "Moos": 0.2, "Schmutz": 0.6}, {"Tint": (0.3, 0.125, 0.075)})
+    for n, t in (("DachRot", (0.29, 0.085, 0.05)), ("DachGruen", (0.065, 0.16, 0.115)), ("DachBlau", (0.055, 0.115, 0.22)), ("DachLila", (0.155, 0.08, 0.195))):
+        I(n, stein, {"Tile": 130, "Detail": 0.6, "NStr": 0.4, "Streuung": 0.4, "Moos": 0.3, "Schmutz": 0.3, "RauMul": 0.75}, {"Tint": t})
     I("Bronze", stein, {"Tile": 80, "Detail": 0.35, "NStr": 0.15, "Streuung": 0.15, "Moos": 0.0, "Schmutz": 0.5, "RauMul": 0.5, "Metall": 0.9}, {"Tint": (0.4, 0.23, 0.09)})
     b = mat_balken()
     I("Balken", b, {"Alter": 1.0}, {"Tint": (0.105, 0.063, 0.037)})
     I("Rahmen", b, {"Alter": 0.35, "Rau": 0.6, "NStr": 0.25}, {"Tint": (0.46, 0.41, 0.32)})
-    for n, t in (("LadenGruen", (0.06, 0.13, 0.07)), ("LadenBlau", (0.07, 0.135, 0.21)), ("LadenRot", (0.27, 0.05, 0.035)), ("LadenBraun", (0.16, 0.08, 0.036))):
+    for n, t in (("LadenGruen", (0.06, 0.13, 0.07)), ("LadenBlau", (0.07, 0.135, 0.21)), ("LadenRot", (0.27, 0.05, 0.035)), ("LadenBraun", (0.16, 0.08, 0.036)),
+                 ("LadenLila", (0.2, 0.07, 0.27)), ("LadenTuerkis", (0.03, 0.26, 0.26)), ("LadenGelb", (0.56, 0.33, 0.05))):
         I(n, b, {"Alter": 0.45, "Rau": 0.6, "NStr": 0.3}, {"Tint": t})
     for n, t in (("StoffRot", (0.42, 0.05, 0.035)), ("StoffCreme", (0.66, 0.58, 0.43)), ("StoffBlau", (0.06, 0.14, 0.27)), ("StoffGold", (0.6, 0.34, 0.07)), ("Papier", (0.6, 0.52, 0.37))):
         I(n, ding, {"Art": 2.0, "Rau": 0.92}, {"Tint": t})
@@ -161,9 +165,16 @@ def do_material():
     I("Bluete", blatt, {"Selten": 0.12, "Durch": 0.5}, {"FarbeA": (0.45, 0.02, 0.03), "FarbeB": (0.75, 0.22, 0.3), "FarbeC": (0.8, 0.75, 0.65)})
     I("Lampe", rune, {"Glow": 30.0}, {"Color": (1.0, 0.45, 0.13)})
     I("Quarz", rune, {"Glow": 0.6}, {"Color": (0.35, 0.75, 1.0)})
+    # Eigenes Leuchten: Zaubertränke schwach, Lampions kräftig, Sud dazwischen
+    for n, t, glow in (("TrankRot", (0.9, 0.06, 0.08), 0.9), ("TrankGruen", (0.12, 0.8, 0.2), 0.8), ("TrankBlau", (0.08, 0.35, 0.95), 0.9), ("TrankLila", (0.5, 0.12, 0.9), 0.9),
+                       ("LampionRot", (1.0, 0.07, 0.025), 5.0), ("LampionGold", (1.0, 0.4, 0.05), 6.0), ("LampionBlau", (0.05, 0.25, 1.0), 5.0), ("LampionGruen", (0.1, 0.75, 0.12), 4.0),
+                       ("SudGruen", (0.2, 1.0, 0.25), 4.0), ("SudLila", (0.65, 0.2, 1.0), 4.5)):
+        I(n, rune, {"Glow": glow}, {"Color": t})
     d = mat_dampf()
     I("Dampf", d, {"Tempo": 0.35, "Deckung": 0.38}, {"Tint": (0.86, 0.88, 0.9)})
     I("Rauch", d, {"Tempo": 0.5, "Deckung": 0.3}, {"Tint": (0.42, 0.42, 0.44)})
+    for n, t in (("Rosa", (0.95, 0.35, 0.6)), ("Gruen", (0.35, 0.85, 0.4)), ("Blau", (0.3, 0.55, 0.95)), ("Gold", (0.95, 0.7, 0.25)), ("Lila", (0.62, 0.35, 0.95))):
+        I("Rauch" + n, d, {"Tempo": 0.5, "Deckung": 0.5}, {"Tint": t})
     I("Boden", mat_boden(), {"Tile": 220, "NStr": 1.2}, None, {"TexC": ak.load(kies + "B"), "TexN": ak.load(kies + "N")})
     log("Materialien fertig")
 
@@ -197,12 +208,27 @@ class Dorf(ak.Bau):
             bb = m.get_bounding_box()
             s = s[1] * 100 / max(bb.max.z - bb.min.z, 1)
             z += -bb.min.z * s - 0.18 * (bb.max.z - bb.min.z) * s
+        b = kp.bewegung(teil)
+        if b and hasattr(unreal, "EwigfelsMagicProp"):
+            return self.zauberding(m, teil, b, unreal.Vector(o * 100.0, -n * 100.0, z), -dreh, s, gruppe)
         a = self.setze(p, o * 100.0, -n * 100.0, z, -dreh, s, gruppe)
-        if a and (gruppe in ("Dampf", "Rasen") or gruppe.startswith(("Wald/Farn", "Wald/Hochgras", "Wald/Laub"))):   # nichts zum Hängenbleiben
+        if a and (gruppe in ("Dampf", "Rasen", "Schilder", "Magie", "Laeden") or gruppe.startswith(("Wald/Farn", "Wald/Hochgras", "Wald/Laub"))):   # nichts zum Hängenbleiben
             a.set_actor_enable_collision(False)
         if a and gruppe == "Dampf":
             a.static_mesh_component.set_editor_property("cast_shadow", False)
         return bool(a)
+
+    def zauberding(self, mesh, teil, b, ort, yaw, s, gruppe):
+        """Teil, das sich im Spiel von selbst bewegt (AEwigfelsMagicProp)."""
+        a = self.eas.spawn_actor_from_class(unreal.EwigfelsMagicProp, ort, unreal.Rotator(roll=0, pitch=0, yaw=yaw))
+        art, weite, tempo, radius = b
+        a.setup(mesh, getattr(unreal.EwigfelsMagicMotion, art.upper()), weite, tempo, radius)
+        a.set_actor_scale3d(unreal.Vector(s, s, s))
+        a.set_editor_property("tags", [unreal.Name(TAG)])
+        a.set_folder_path(TAG + "/" + gruppe)
+        a.set_actor_label("%s_%04d" % (teil, self.n))
+        self.n += 1
+        return True
 
     def grenzen(self):
         """Unsichtbare Wand am Kesselrand."""
@@ -226,8 +252,9 @@ class Dorf(ak.Bau):
         a.set_actor_label("Start_Marktplatz")
 
     def wege(self):
-        v = self.eas.spawn_actor_from_class(unreal.NavMeshBoundsVolume, unreal.Vector(0, 0, 400), unreal.Rotator(0, 0, 0))
-        v.set_actor_scale3d(unreal.Vector(70, 64, 10))   # Grundwürfel 2 m
+        (o, n), (b, t) = self.cfg["kessel"]["mitte"], self.cfg["kessel"]["halb"]
+        v = self.eas.spawn_actor_from_class(unreal.NavMeshBoundsVolume, unreal.Vector(o * 100, -n * 100, 400), unreal.Rotator(0, 0, 0))
+        v.set_actor_scale3d(unreal.Vector(b * 1.15, t * 1.15, 10))   # Grundwürfel 2 m
         v.set_actor_label("Dorf_Wegfindung")
         v.set_folder_path(TAG)
         v.tags = [TAG]
@@ -243,6 +270,8 @@ class Dorf(ak.Bau):
         self.grenzen()
         self.start()
         self.wege()
+        if not hasattr(unreal, "EwigfelsMagicProp"):
+            warn("AEwigfelsMagicProp fehlt: erst C++ bauen, sonst stehen Schilder, Laternen und Löffel still")
         for k, v in fehlt.items():
             warn("nicht gesetzt, Asset fehlt: %s (%d x)" % (k, v))
         log("Dorf: %d Teile gesetzt" % self.n)
@@ -266,6 +295,8 @@ def do_licht(name):
     szene.RUNE = (0, 0, 345)   # Grubenlampe auf dem Marktbrunnen
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     szene.build_light(eas, pr)
+    for i, (o, n, z, radius) in enumerate(plan.kleinlichter()):   # Schaufenster und Lampions, ohne Schatten
+        szene.point(eas, (o * 100, -n * 100, z * 100), pr["lanterns"]["lumen"] * 0.6, "Kleinlicht_%02d" % i, kelvin=pr["lanterns"]["kelvin"] + 300, radius=radius * 100, shadows=False)
     szene.apply_weather(pr["weather"])
     szene.build_camera(eas, pr["camera"])
 
