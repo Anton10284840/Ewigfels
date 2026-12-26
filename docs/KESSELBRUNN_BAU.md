@@ -34,18 +34,14 @@ Achtung: `MPC_Weather` gilt für alle Karten. Nach `licht nacht` ist auch der Ak
 
 Bewegung: `BEWEGUNG` in `kesselbrunn_plan.py` (Art, Weite, Tempo, Radius). Lichter: Standlaternen und Markt mit Schatten (`lampen`), übrige Wandlaternen, Schaufenster und jeder vierte Lampion ohne (`kleinlichter`).
 
-## Runde 2, pausiert am 26.12.2026
-Wünsche des Nutzers (26.12., 16:20 Uhr): Dorf noch schöner, bunter, verspielter; Girlanden hängen nicht, sondern fliegen magisch; manche Häuser schief; Texturen der Häuser und die Mauersteine viel detaillierter, mehr Formen aus Blender.
+## Runde 2 (26.12.2026, Wünsche des Nutzers)
+- **Mauersteine:** jeder Stein ist einzeln geformt und um Türen und Fenster gelegt. Je Haustyp `mauer`: `bruch`, `fluss`, `quader` oder `ziegel`, mit kleinen Zwickelsteinen in den Fugen.
+- **Dächer:** Schindeln je Haustyp (`schindel`: `schiefer`, `biber`, `spitz`, `schuppe`).
+- **Fachwerk:** behauene Balken mit Holznägeln, Putz mit Kellenspuren, Schadstellen und Stuckfiguren.
+- **Schiefe Häuser:** `schief` (Neigung quer, längs, Drehung), `beule` (bauchige Wände), `knick` (Dachspitze zur Seite).
+- **Girlanden:** hängen an keiner Schnur, sondern fliegen (`girlanden` im JSON: `art` = `wimpel` oder `licht`, dazu `von` + `nach` oder `radius`). Im Spiel bewegt sie `AEwigfelsMagicGarland`; die Bahn ist dieselbe wie `Plan.girlande_ort` (bei Änderungen immer beide anpassen). Der Test prüft, dass keine ein Haus streift.
 
-Geschrieben (Zwischenstand, Bilder noch nicht angesehen): einzeln geformte Mauersteine (`mauer`), Schindelformen (`schindel`), behauene Balken, Putz mit Schadstellen und Stuckfiguren, stärker schiefe Häuser (`schief`, `beule`, `knick`), Teile und Bahn der fliegenden Girlanden (`girlanden`, `Plan.girlande_ort`), Farben in der Vorschau.
-
-Fehlt noch, **vorher nicht in Unreal bauen**:
-1. C++-Klasse für die Girlanden (`AEwigfelsMagicGarland`, gleiche Formel wie `Plan.girlande_ort`) und ihr Setzen in `build_kesselbrunn.py`
-2. Materialien `Mauer`, `Flussstein`, `Mauerfuge` in `build_kesselbrunn.py`
-3. Alle Häuser neu als FBX bauen, Vorschaubilder ansehen, nachbessern
-4. Dreiecke je Haus stiegen auf rund 350 000 bis 450 000: Bildrate messen
-
-Letzter vollständiger Stand ohne Runde 2: Commit `c09ab3a`.
+Am PC: C++ bauen, **alle** FBX neu erzeugen und einlesen (Häuser und `Girlande_*`), dann `build_kesselbrunn.py`. Ein Haus hat jetzt 200 000 bis 690 000 Dreiecke, darum Nanite an und die Bildrate vorher und nachher messen. Stand ohne Runde 2: Commit `c09ab3a`.
 
 ## Offen
 Ausbau (Ring, Läden, Magie) in Unreal noch nicht gelaufen: Bildrate vorher und nachher messen. Quellbad, Innenräume, weitere Bewohner und Russgrube folgen später.

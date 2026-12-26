@@ -205,7 +205,7 @@ def material(name):
         b.inputs["Transmission Weight"].default_value = 0.0
     else:
         u = N.new("ShaderNodeBump")
-        u.inputs["Strength"].default_value = 0.35
+        u.inputs["Strength"].default_value = 0.8 if n in ("Mauer", "Flussstein", "Zier") else 0.35
         u.inputs["Distance"].default_value = 0.02
         L.new(hoehe, u.inputs["Height"])
         L.new(u.outputs[0], b.inputs["Normal"])

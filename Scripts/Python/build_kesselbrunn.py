@@ -144,7 +144,11 @@ def do_material():
     I = ak.inst
     for n, t in (("PutzOcker", (0.56, 0.37, 0.17)), ("PutzCreme", (0.62, 0.54, 0.4)), ("PutzRose", (0.53, 0.32, 0.22)), ("PutzGelb", (0.66, 0.44, 0.14)),
                  ("PutzGruen", (0.29, 0.4, 0.23)), ("PutzBlau", (0.23, 0.35, 0.46)), ("PutzLila", (0.39, 0.26, 0.43))):
-        I(n, stein, {"Tile": 170, "Detail": 0.3, "NStr": 0.22, "Streuung": 0.07, "Moos": 0.08, "Schmutz": 0.75, "RauMul": 1.15}, {"Tint": t})
+        I(n, stein, {"Tile": 120, "Detail": 0.45, "NStr": 0.4, "Streuung": 0.16, "Moos": 0.08, "Schmutz": 0.75, "RauMul": 1.15}, {"Tint": t})
+    # Einzeln geformte Mauersteine: starke Farbwechsel von Stein zu Stein, kräftiges Relief, Flechten; Mauerfuge = Kalkmörtel dazwischen
+    I("Mauer", stein, {"Tile": 75, "Detail": 0.85, "NStr": 0.95, "Streuung": 0.42, "Moos": 0.35, "Schmutz": 0.55, "RauMul": 1.05, "Ader": 0.25}, {"Tint": (0.33, 0.285, 0.225)})
+    I("Flussstein", stein, {"Tile": 55, "Detail": 0.6, "NStr": 0.5, "Streuung": 0.5, "Moos": 0.25, "Schmutz": 0.5, "RauMul": 0.8, "Ader": 0.3}, {"Tint": (0.3, 0.285, 0.26)})
+    I("Mauerfuge", stein, {"Tile": 40, "Detail": 0.9, "NStr": 0.8, "Streuung": 0.1, "Moos": 0.45, "Schmutz": 0.6}, {"Tint": (0.2, 0.17, 0.13)})
     I("Kopfstein", stein, {"Tile": 60, "Detail": 0.65, "NStr": 0.4, "Streuung": 0.42, "Moos": 0.3, "Schmutz": 0.0, "PfuetzeAn": 1.0}, {"Tint": (0.21, 0.195, 0.175)})
     I("Fuge", stein, {"Tile": 45, "Detail": 0.9, "NStr": 0.7, "Streuung": 0.1, "Moos": 0.6, "Schmutz": 0.0, "PfuetzeAn": 1.0}, {"Tint": (0.15, 0.125, 0.092)})
     I("Ziegel", stein, {"Tile": 70, "Detail": 0.6, "NStr": 0.5, "Streuung": 0.4, "Moos": 0.2, "Schmutz": 0.6}, {"Tint": (0.3, 0.125, 0.075)})
@@ -230,6 +234,22 @@ class Dorf(ak.Bau):
         self.n += 1
         return True
 
+    def girlanden(self):
+        """Fliegende Girlanden (AEwigfelsMagicGarland): ein Darsteller je Girlande, die Stücke bewegt das Spiel."""
+        if not hasattr(unreal, "EwigfelsMagicGarland"):
+            return warn("AEwigfelsMagicGarland fehlt: erst C++ bauen, sonst gibt es keine Girlanden")
+        cm = lambda p: unreal.Vector(p[0] * 100.0, -p[1] * 100.0, p[2] * 100.0)
+        for i, (muster, start, ende, radius, anzahl, phase) in enumerate(self.plan.girlanden()):
+            teile = [self.mesh(pfad(m)) for m in muster]
+            if not all(teile):
+                warn("Girlande %d: Teil fehlt" % i)
+                continue
+            a = self.eas.spawn_actor_from_class(unreal.EwigfelsMagicGarland, cm(start), unreal.Rotator(roll=0, pitch=0, yaw=0))
+            a.setup(teile, cm(ende), radius * 100.0, anzahl, phase)
+            a.set_editor_property("tags", [unreal.Name(TAG)])
+            a.set_folder_path(TAG + "/Magie")
+            a.set_actor_label("Girlande_%02d" % i)
+
     def grenzen(self):
         """Unsichtbare Wand am Kesselrand."""
         wuerfel = unreal.load_asset("/Engine/BasicShapes/Cube")
@@ -267,6 +287,7 @@ class Dorf(ak.Bau):
         for t in self.plan.teile_fest():
             if not self.teil(*t):
                 fehlt[t[0]] = fehlt.get(t[0], 0) + 1
+        self.girlanden()
         self.grenzen()
         self.start()
         self.wege()

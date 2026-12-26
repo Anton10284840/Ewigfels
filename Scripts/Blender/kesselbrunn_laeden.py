@@ -512,6 +512,12 @@ def stern():
     vs = [(r[k] * math.sin(TAU * k / n), 0, r[k] * math.cos(TAU * k / n)) for k in range(n)] + [(0, -0.05, 0), (0, 0.05, 0)]
     fs = [[k, (k + 1) % n, n] for k in range(n)] + [[(k + 1) % n, k, n + 1] for k in range(n)]
     t.add(vs, ab.orient(vs, fs, Vector((0, 0, 0))), "LampionGold", (1, 1, 1))
+    kb.saat(630)
+    for _ in range(26):   # Funkenstaub ringsum
+        p = Vector((kb.rng.gauss(0, 0.32), kb.rng.gauss(0, 0.12), kb.rng.gauss(-0.05, 0.16)))
+        q = kb.rng.uniform(0.004, 0.011)
+        e = [p + Vector(v) * q for v in ((1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 1.6), (0, 0, -1.6))]
+        t.add(e, [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4], [1, 0, 5], [2, 1, 5], [3, 2, 5], [0, 3, 5]], "LampionGold", (1, 1, 1))
     return t
 
 

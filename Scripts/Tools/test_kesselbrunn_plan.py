@@ -45,6 +45,31 @@ class PlanTest(unittest.TestCase):
                 for a in range(8):
                     self.assertFalse(self.p.im_haus(x + 1.2 * math.cos(a * math.pi / 4), y + 1.2 * math.sin(a * math.pi / 4), 0.0), "%s bei %.1f/%.1f" % (w["name"], x, y))
 
+    def test_girlanden_fliegen_frei(self):
+        """Kein Stück streift zu irgendeiner Zeit ein Haus (Vorsprung oben eingerechnet) oder die Köpfe der Leute."""
+        for k, (_, (o, n, z), ende, radius, anzahl, phase) in enumerate(self.p.girlanden()):
+            schlimm = set()
+            for t in range(0, 60, 3):
+                for i in range(anzahl):
+                    x, y, h, *_ = self.p.girlande_ort(ende, radius, anzahl, i, phase + t)
+                    self.assertGreater(z + h, 3.0, "Girlande %d zu tief" % k)
+                    schlimm |= {a["name"] for a in self.p.cfg["haeuser"] if not trennt(self.p.ecken(a, 0.5), [(o + x - .2, n + y - .2), (o + x + .2, n + y - .2), (o + x + .2, n + y + .2), (o + x - .2, n + y + .2)])}
+            with self.subTest(girlande=k):
+                self.assertFalse(schlimm)
+
+    def test_kameras_stehen_frei(self):
+        """Kein Haus und kein Baum direkt vor oder um eine Kamera auf Augenhöhe."""
+        for c in self.p.cfg["kameras"]:
+            if c["z"] < 5:
+                a = math.radians(c["dreh"])
+                with self.subTest(kamera=c["name"]):
+                    self.assertFalse(self.p.im_haus(c["o"], c["n"], 0.3))
+                    for t, o, n, *_ in self.t:
+                        if "aum" in t:
+                            v = (o - c["o"]) * math.cos(a) + (n - c["n"]) * math.sin(a)
+                            q = abs((n - c["n"]) * math.cos(a) - (o - c["o"]) * math.sin(a))
+                            self.assertFalse(-1 < v < 7 and q < 2.5, "%s bei %.1f/%.1f" % (t, o, n))
+
     def test_start_und_requisiten_stehen_frei(self):
         s = self.p.cfg["start"]
         self.assertFalse(self.p.im_haus(s["o"], s["n"], 1.0))

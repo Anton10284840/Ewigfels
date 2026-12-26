@@ -38,7 +38,7 @@ public:
 	void Setup(UStaticMesh* InMesh, EEwigfelsMagicMotion InMotion, float InAmount, float InSpeed, float InRadius);
 
 	/** Lage gegenüber dem Ruhepunkt nach Time Sekunden. */
-	static FTransform Pose(EEwigfelsMagicMotion Motion, float Amount, float Speed, float Radius, float Time);
+	static FTransform Pose(EEwigfelsMagicMotion InMotion, float InAmount, float InSpeed, float InRadius, float InTime);
 
 private:
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels")

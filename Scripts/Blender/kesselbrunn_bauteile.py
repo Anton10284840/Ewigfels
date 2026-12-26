@@ -417,13 +417,13 @@ def bruchstein(w, h, loecher=()):
                         stein(t, x + 0.004, x + l - 0.004, z + 0.003, z + hh - 0.003, 0.5, "Mauer", vor)
                 elif MAUER == "bruch" and hh > 0.25 and l < 0.55 and rng.random() < 0.45:   # zwei flache statt eines hohen
                     m = z + hh * rng.uniform(0.38, 0.62)
-                    stein(t, x + g, x + l - g, z + g, m - g / 2, 0.4, "Mauer", vor)
-                    stein(t, x + g, x + l - g, m + g / 2, z + hh - g, 0.4, "Mauer", vor + 0.012)
+                    stein(t, x + g, x + l - g, z + g, m - g / 2, 0.3, "Mauer", vor)
+                    stein(t, x + g, x + l - g, m + g / 2, z + hh - g, 0.3, "Mauer", vor + 0.012)
                 else:
                     if rng.random() < 0.06:   # einzelner Stein steht weit vor
                         vor -= 0.035
-                    stein(t, x + g, x + l - g, z + g, z + hh - g, {"bruch": 0.42, "fluss": 0.95, "quader": 0.18}[MAUER], "Flussstein" if MAUER == "fluss" else "Mauer", vor, 0.02 if MAUER == "quader" else 0.013)
-                    if MAUER != "fluss" and rng.random() < 0.35:   # kleiner Zwickelstein in der Fuge
+                    stein(t, x + g, x + l - g, z + g, z + hh - g, {"bruch": 0.3, "fluss": 0.72, "quader": 0.14}[MAUER], "Flussstein" if MAUER == "fluss" else "Mauer", vor, 0.02 if MAUER != "fluss" else 0.009)
+                    if rng.random() < (0.35 if MAUER != "fluss" else 0.95) and x + l < b - 0.05 and hh < h - z:   # kleiner Zwickelstein in der Fuge
                         q = rng.uniform(0.022, 0.04)
                         stein(t, x + l - q, x + l + q, z + hh - q * 1.2, z + hh + q * 0.8, 0.9, "Flussstein", 0.022, 0.004, 0.09)
                 x += l
