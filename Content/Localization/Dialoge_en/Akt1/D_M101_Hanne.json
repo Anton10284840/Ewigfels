@@ -14,19 +14,25 @@
    "en": "Jost Brook"
   },
   {
-   "line": 7,
+   "line": 6,
+   "kind": "set",
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "line": 8,
    "kind": "line",
    "de": "Gib her. Das ist die dritte Kerze diese Woche, die sich davonmacht.",
    "en": "Hand it over. That's the third candle this week to make a run for it."
   },
   {
-   "line": 8,
+   "line": 9,
    "kind": "line",
    "de": "Bestimmt Zugluft.",
    "en": "Must be a draught."
   },
   {
-   "line": 9,
+   "line": 10,
    "kind": "line",
    "de": "Jost. Die Zugluft hatte Flügel.",
    "en": "Jost. The draught had wings."
@@ -34,74 +40,86 @@
   {
    "line": 11,
    "kind": "line",
+   "de": "Ich hab sie nur angeguckt. Da ist sie losgeflogen.",
+   "en": "I only looked at it. Then it flew off."
+  },
+  {
+   "line": 13,
+   "kind": "line",
    "de": "Sag mal ehrlich, Kind. Wie machst du das?",
    "en": "Tell me honestly, child. How do you do it?"
   },
   {
-   "line": 12,
+   "line": 14,
    "kind": "choice",
    "de": "Ich weiß es nicht. Es kribbelt, und dann passiert was.",
    "en": "I don't know. It tingles, and then something happens."
   },
   {
-   "line": 13,
+   "line": 15,
    "kind": "line",
    "de": "Hm. Bei mir kribbelt es, wenn ich auf dem Bein gesessen habe. Dann fliegt aber nichts.",
    "en": "Hm. I tingle when I've been sitting on my leg. Nothing flies, though."
   },
   {
-   "line": 14,
+   "line": 16,
    "kind": "choice",
    "de": "Ich wollte nur, dass sie nicht so allein ist.",
    "en": "I just didn't want it to be so lonely."
   },
   {
-   "line": 16,
+   "line": 18,
    "kind": "line",
    "de": "... Die Kerze. Du wolltest, dass die Kerze nicht allein ist.",
    "en": "... The candle. You didn't want the candle to be lonely."
   },
   {
-   "line": 17,
+   "line": 19,
    "kind": "choice",
    "de": "Das war ich nicht!",
    "en": "That wasn't me!"
   },
   {
-   "line": 18,
+   "line": 20,
    "kind": "line",
    "de": "Das hast du bei der Suppe auch gesagt. Die Suppe hat uns angeguckt.",
    "en": "You said that about the soup too. The soup looked at us."
   },
   {
-   "line": 19,
+   "line": 21,
    "kind": "line",
    "de": "So was gibt es nicht. Zauberei. Das sind Geschichten für den Winter.",
    "en": "There's no such thing. Magic. Those are stories for winter nights."
   },
   {
-   "line": 20,
+   "line": 22,
    "kind": "line",
    "de": "Und wenn doch, dann ist es unsere Geschichte. Du bist unser Kind, mit Kerze oder ohne.",
    "en": "And if there is, then it's our story. You're our child, candles or no candles."
   },
   {
-   "line": 22,
+   "line": 24,
    "kind": "line",
    "de": "Hanne. Draußen stehen Leute.",
    "en": "Hanne. There are people outside."
   },
   {
-   "line": 23,
+   "line": 25,
    "kind": "line",
    "de": "Um diese Zeit? Wer denn?",
    "en": "At this hour? Who?"
   },
   {
-   "line": 24,
+   "line": 26,
    "kind": "line",
    "de": "Sie haben keine Gesichter.",
    "en": "They have no faces."
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Mama? Die gucken alle zu mir.",
+   "en": "Mum? They are all looking at me."
   }
  ]
 }

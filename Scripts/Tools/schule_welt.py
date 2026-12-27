@@ -7,6 +7,7 @@ Stellt die Schulräume aus Scripts/Blender/schule_bauteile.py auf und schreibt d
 import json
 import math
 from pathlib import Path
+from ablauf import tut  # noqa: E402
 
 ZIEL = Path(__file__).resolve().parents[2] / "Content/Data/World/Missionen"
 SCHULE, PROLOG, AKADEMIE = "/Game/Environment/Schule/SM_Schul_", "/Game/Environment/Prolog/", "/Game/Environment/Academy/"
@@ -115,8 +116,26 @@ LEUTE = {
 }
 
 
-def person(raum, wer, x, y, yaw, dialog=None, etappen=None, z=0, **mehr):
+# Beim Willkommensabend und am Rand des Duellsaals: jeder schaut auf seine Art zu
+ZUSCHAUER = {
+    "Lio": [("Anfeuern", 7, 11), ("Klatschen", 5, 8), ("Ducken", 3, 5), ("Lachen", 4, 6)],
+    "Greta": [("Anfeuern", 8, 12), ("Klatschen", 5, 8), ("Verschraenkt", 6, 9)],
+    "Jonte": [("Schreiben", 9, 14), ("Klatschen", 4, 6), ("Gruebeln", 6, 9)],
+    "Fenja": [("Lachen", 4, 6), ("Anfeuern", 6, 10), ("Staunen", 5, 8)],
+    "Hannes": [("Klatschen", 6, 9), ("Dehnen", 4, 6), ("Zuhoeren", 7, 10)],
+    "Aurelia": [("Verschraenkt", 9, 14), ("Schreiben", 7, 11), ("Klatschen", 3, 5)],
+    "Bertil": [("Ducken", 5, 8), ("Staunen", 5, 8), ("Anfeuern", 5, 8)],
+}
+
+
+def person(raum, wer, x, y, yaw, dialog=None, etappen=None, z=0, arbeit=(), **mehr):
+    """arbeit: Tagesablauf (docs/QUEST_FORMAT.md §11) als (was, von, bis, Blick, dx, dy), dx/dy = Schritte vom Platz weg, fehlt = am Platz."""
     name, hoch, aussehen = LEUTE[wer]
+    if arbeit:
+        wandert = any(len(a) > 4 for a in arbeit)
+        mehr["routine"] = [tut(a[0], a[1], a[2], yaw=round((a[3] if len(a) > 3 else yaw) % 360), path=[raum.ort(x + (a[4] if len(a) > 4 else 0), y + (a[5] if len(a) > 5 else 0), z)] if wandert else None) for a in arbeit]
+        if wandert:
+            mehr.setdefault("walk_speed", 120)
     e = {"id": wer, "name": name, **({"dialogue": dialog} if dialog else {}), "loc": raum.ort(x, y, z), "yaw": round(yaw % 360, 1), "height": hoch, **mehr, "stages": etappen or raum.e}
     if aussehen:
         e["look"] = aussehen
@@ -322,7 +341,10 @@ def m102():
          says=[T("Die Teller heben ab! Moment. Warum haben die ZÄHNE?", "The platters take off! Hang on. Why do they have TEETH?")])
     for i in range(7):   # vier, dann drei
         a = math.radians(51 * i + 20)
-        gegner(h, "Tollteller", 390 * math.cos(a), 390 * math.sin(a), "s1_halle", i // 4, after="o_tischlied")
+        gegner(h, "Tollteller", 390 * math.cos(a), 390 * math.sin(a), "s1_halle", i // 4, after="o_tischlied", **({"ward": "kraft"} if i in (3, 6) else {}))
+    # Freiwillig: Die Suppenschüssel rennt im Kreis, während gekämpft wird
+    ding(h, "Terrine", "runner", "interact", "Suppenterrine", T("Suppenschüssel packen", "Grab the soup tureen"), [(435 * math.cos(math.radians(30 * i)), 435 * math.sin(math.radians(30 * i)), 0) for i in range(12)], ["s1_halle"], marker="M102_Terrine",
+         after="o_tischlied", mesh=mesh("SM_Kessel_Topf", "/Game/Environment/Kesselbrunn/"), speed=430, home=h.ort(0, -120), flame_height=70, says=[T("Schwapp. Die Suppe gehört jetzt dir. Größtenteils.", "Slosh. The soup is yours now. Most of it.")])
     for a in (60, 180, 300):
         a = math.radians(a)
         gegner(h, "Tollteller", 400 * math.cos(a), 400 * math.sin(a), "s1_halle", after="o_teller", until="o_schalen", respawn=6)
@@ -337,21 +359,21 @@ def m102():
     riss(h, "Riss_Halle", -150, -170, "s1_halle", after="o_schalen", says=[T("Nicht jetzt! Es flackert nur!", "Not now! It only flickers!"), T("Die ganze Halle hält den Atem an.", "The whole hall holds its breath.")])
     zone(h, "Grosse_Halle_Neue", -330, 0, 380, etappen=["s1_halle"])
     person(h, "Lio", -190, 130, 215, "D_M102_Turmsprecher", abend[1:])
-    person(h, "Lio", -190, 130, 215, None, ["s1_halle"])
-    person(h, "Varga", 760, 0, 180)
-    person(h, "Edda", 740, 190, 190)
+    person(h, "Lio", -190, 130, 215, None, ["s1_halle"], arbeit=[("Winken", 4, 7), ("Staunen", 5, 8, 90), ("Anfeuern", 6, 10)])
+    person(h, "Varga", 760, 0, 180, arbeit=[("Verschraenkt", 10, 16), ("Klatschen", 4, 6), ("Reden", 6, 9, 90), ("Spaehen", 5, 8)])
+    person(h, "Edda", 740, 190, 190, arbeit=[("Verschraenkt", 8, 14), ("Schreiben", 9, 14), ("Zuhoeren", 6, 9, 270)])
     for wer, turm in zip(("Greta", "Jonte", "Fenja", "Hannes"), TUERME):
         a = math.radians(TURMWINKEL[turm] + 9)
-        person(h, wer, 800 * math.cos(a), 800 * math.sin(a), TURMWINKEL[turm] + 180)
+        person(h, wer, 800 * math.cos(a), 800 * math.sin(a), TURMWINKEL[turm] + 180, arbeit=ZUSCHAUER[wer])
     a = math.radians(TURMWINKEL["Silberquell"] - 12)
-    person(h, "Aurelia", 790 * math.cos(a), 790 * math.sin(a), TURMWINKEL["Silberquell"] + 170)
+    person(h, "Aurelia", 790 * math.cos(a), 790 * math.sin(a), TURMWINKEL["Silberquell"] + 170, arbeit=ZUSCHAUER["Aurelia"])
     for turm in TUERME:
         a = math.radians(TURMWINKEL[turm])
         x, y = 835 * math.cos(a), 835 * math.sin(a)
         h.teil("Glocke", x, y, 0, TURMWINKEL[turm] + 90)
         ding(h, "Glocke_" + turm, "lantern", "interact", "Turmglocke", T("Hand auf die Glocke legen", "Lay your hand on the bell"), [(x, y, 0)], ["s2b_glocke"], marker="M102_Glocke", flame_height=100,
              says=[T(f"Eine neue Rune glimmt auf. Willkommen in {turm}!", f"A new rune lights up. Welcome to {EN_TURM[turm]}!")], **{"if": "flag:Tower_" + turm})
-    etappe(w, "s1_halle", h, -820, 0, 0, T("Willkommensabend! Alle starren dich an. Geh in die Mitte und zeichne den Tischzauber mit.", "Welcome evening! Everyone is staring at you. Step into the middle and trace the Table Charm."), delay=4)
+    etappe(w, "s1_halle", h, -820, 0, 0, T("Lio: „Hand flach, dann drücken. Mein bester Trick!“ Geh in die Mitte und zeichne den Tischzauber mit.", "Lio: “Hand flat, then push. My best trick!” Step into the middle and trace the Table Charm."), delay=4)
     etappe(w, "s2_sprecher", say=T("Varga: „Hier lernt man sehen, bevor man zeichnet.“", "Varga: “Here one learns to see before one draws.”"), delay=1.5)
     etappe(w, "s2b_glocke", say=T("Such die Glocke unter dem Banner deines Turms", "Find the bell beneath your tower's banner"), delay=0.5)
 
@@ -367,15 +389,16 @@ def m102():
     ding(t, "Turmlicht", "lantern", "cast", "A_Turmmelodie", T("Turmlicht zeichnen", "Draw the Towerlight"), [(745, 0, 150)], marker="Turmtuer", strokes=5, flame_height=150, after="o_treppe_teller",
          says=[T("Klack. Die Tür kennt dich jetzt.", "Click. The door knows you now.")])
     for wer, turm in zip(("Greta", "Jonte", "Fenja", "Hannes"), TUERME):
-        person(t, wer, 640, 300, 190, z=150, **{"if": "flag:Tower_" + turm})
-    person(t, "Lio", -420, -270, 30)
+        person(t, wer, 640, 300, 190, z=150, arbeit=[("Winken", 5, 8), ("Anfeuern", 6, 10), ("Lachen", 4, 6)], **{"if": "flag:Tower_" + turm})
+    person(t, "Lio", -420, -270, 30, arbeit=[("Anfeuern", 6, 10), ("Gruebeln", 5, 8), ("Staunen", 5, 8)])
     for y in (-170, 0, 170):   # Reste vom Abendessen lauern oben
         gegner(t, "Tollteller", 640, y, "s3_treppe", after="o_treppe", z=162)
+    gegner(t, "Siegelteller", 690, 60, "s3_treppe", after="o_treppe", z=162)
     etappe(w, "s3_treppe", t, -640, 0, 0, T("Nur die weißen Zeichen zählen, die roten lügen. Dann lauf sie in derselben Folge!", "Only the white sigils count, the red ones lie. Then run them in the same order!"), delay=3)
 
     g = gemeinschaftsraum(w, ["s4_zimmer"])
     person(g, "KesselKlaus", 200, 0, 180, "D_M102_KesselKlaus", z=74)
-    person(g, "Lio", 60, -230, 60)
+    person(g, "Lio", 60, -230, 60, arbeit=[("Lachen", 4, 6), ("Staunen", 6, 9, 0), ("Dehnen", 4, 6)])
     zone(g, "Turmzimmer_Treppe", 0, 520, 130)
     etappe(w, "s4_zimmer", g, -480, 0, 0, T("Auf dem Tisch klappert jemand mit dem Deckel", "Someone on the table is rattling their lid"), delay=2.5)
 
@@ -385,7 +408,7 @@ def m102():
     ding(z, "Falter", "moth", "interact", "Falter_Willkommen", T("Glimmfalter lesen", "Read the glimmermoth"), [(230, 330, 130)], marker="M102_Falter",
          says=[T("Von Hanne: „Acht Jahre haben wir jeden Abend eine Kerze ins Fenster gestellt. Komm uns besuchen. Jost weint, sagt aber, es ist Zugluft.“", "From Hanne: “For eight years we put a candle in the window every evening. Come and visit. Jost is crying but says it's a draught.”")])
     etappe(w, "s5_turmzimmer", z, -400, 0, 0, T("Dein eigenes Zimmer. Mit Blick auf den See.", "Your very own room. With a view of the lake."), delay=0.5)
-    w.d["reward_lines"] = [T("Schuluniform und Turmschal", "School uniform and tower scarf"), T("Du hast den Geschirrgolem zerlegt", "You took the Crockery Golem apart"), T("Neue Siegel: Tischzauber, Turmlicht", "New sigils: Table Charm, Towerlight"), T("Dein eigenes Turmzimmer", "Your very own tower room")]
+    w.d["reward_lines"] = [T("Schuluniform und Turmschal", "School uniform and tower scarf"), T("Du hast den Geschirrgolem zerlegt", "You took the Crockery Golem apart"), T("Neue Zauber: Windstoß, Haltesiegel", "New spells: Gust, Holding Sigil"), T("Dein eigenes Turmzimmer", "Your very own tower room")]
     w.schreibe()
 
 
@@ -402,11 +425,11 @@ def m103():
     k = klassenzimmer(w, stunde)
     dialog = {"s1_klangkunde": "D_M103_Edda", "s1c_antwort": "D_M103_Edda_Griffel", "s2b_probieren": "D_M103_Probieren"}
     for e in stunde:
-        person(k, "Edda", 680, 0, 180, dialog.get(e), [e])
-    person(k, "Lio", 150, 180, 10)
-    person(k, "Aurelia", 400, -190, 0)
-    person(k, "Bertil", 400, 350, 350)
-    person(k, "Ollendorf", -740, 90, 0, None, ["s2_tische", "s2b_probieren"])
+        person(k, "Edda", 680, 0, 180, dialog.get(e), [e], arbeit=[("Unterrichten", 10, 16, 180, 0, 0), ("Verschraenkt", 6, 9, 190, 0, 110), ("Unterrichten", 9, 14, 180, 0, 20), ("Schreiben", 7, 11, 170, 0, -110)])
+    person(k, "Lio", 150, 180, 10, arbeit=[("Schuetteln", 8, 12), ("Lachen", 4, 6, 60), ("Zauber_Ueben", 8, 12), ("Zuhoeren", 6, 9)])
+    person(k, "Aurelia", 400, -190, 0, arbeit=[("Schreiben", 10, 16), ("Zuhoeren", 7, 10), ("Zauber_Ueben", 6, 9)])
+    person(k, "Bertil", 400, 350, 350, arbeit=[("Gruebeln", 7, 11), ("Zauber_Ueben", 8, 12), ("Ducken", 4, 6), ("Zuhoeren", 6, 9)])
+    person(k, "Ollendorf", -740, 90, 0, None, ["s2_tische", "s2b_probieren"], arbeit=[("Schuetteln", 8, 12, 0, 0, 0), ("Gruebeln", 6, 9, 20, 0, 90), ("Staunen", 4, 6, 0, 0, 40), ("Lachen", 4, 6, 340, 0, -60)])
     griffel = Raum(w, k.m, ["s1_klangkunde", "s1c_antwort", "s2_tische", "s2b_probieren"])
     griffel.teil("Griffel", 575, -45, 94.5, 90, collision=False)
     ding(k, "Griffel", "lantern", "cast", "K_Stimmgabel", T("Runengriffel anschlagen", "Strike the Rune Stylus"), [(575, -45, 94.5)], ["s1b_griffel"], marker="M103_Griffel", mesh=mesh("Griffel"), yaw=90, strokes=3, flame_height=45,
@@ -419,6 +442,9 @@ def m103():
              speed=(300, 380, 270, 340)[i], home=k.ort(*HEIM[i]), flame_height=85,
              says=[(T("Ollendorf: „Braves Tischlein! Hier herüber!“", "Ollendorf: “Good little table! Over here!”"), T("Ollendorf: „Vorsicht, der da beißt!“", "Ollendorf: “Careful, that one bites!”"),
                     T("Lio: „Er schwebt! Er SCHWEBT!“", "Lio: “It floats! It FLOATS!”"), T("Edda: „Nicht gegen die Tafel, bitte.“", "Edda: “Not into the blackboard, please.”"))[i]])
+    # Freiwillig: Ollendorfs Hut flitzt durch den Gang zwischen den Runden
+    ding(k, "Hut", "runner", "interact", "Ollendorfs_Hut", T("Hut schnappen", "Snatch the hat"), [(-375, -360, 0), (-375, 360, 0), (-375, 0, 0), (-160, 0, 0), (-375, 0, 0)], ["s2_tische"], marker="M103_Hut", mesh=mesh("SM_Kessel_Ware_hut", "/Game/Environment/Kesselbrunn/"),
+         speed=430, home=k.ort(-700, 0), flame_height=60, says=[T("Ollendorf: „Mein Hut! Sein Name ist Gustav.“", "Ollendorf: “My hat! His name is Gustav.”")])
     verbund(w, "Tische_Herde", 24, T("Einer reißt aus, und alle hinterher!", "One breaks loose and the rest follow!"), T("Alle vier stehen. Ollendorf verbeugt sich vor ihnen.", "All four stand still. Ollendorf bows to them."),
             T("Tipp: Fang den schnellsten zuerst, die langsamen holst du am Ende ein.", "Tip: Catch the fastest first, the slow ones are easy at the end."))
     verbund(w, "Graue_Kerzen", 11, T("Das Grau frisst sie wieder. Schneller!", "The grey eats them again. Faster!"), T("Farbe! Das Grau zischt durchs Fenster davon.", "Colour! The grey hisses away through the window."),
@@ -437,20 +463,21 @@ def m103():
     duell = ["s3_duell", "s3b_parade", "s3c_puppen"]
     d = duellsaal(w, duell)
     person(d, "Grell", -620, 170, 0, "D_M103_Grell", ["s3_duell"])
-    person(d, "Grell", -620, 170, 0, None, duell[1:])
+    person(d, "Grell", -620, 170, 0, None, duell[1:], arbeit=[("Verschraenkt", 9, 14, 0, 0, 0), ("Spaehen", 5, 8, 10, 0, 90), ("Anfeuern", 4, 6, 0, 0, 0), ("Schreiben", 6, 9, 350, 0, -90)])
     for wer, a in (("Bertil", 118), ("Lio", 135), ("Aurelia", 235), ("Fenja", 250)):
         q = math.radians(a)
-        person(d, wer, 690 * math.cos(q), 690 * math.sin(q), a + 180)
+        person(d, wer, 690 * math.cos(q), 690 * math.sin(q), a + 180, arbeit=ZUSCHAUER[wer])
     gegner(d, "Sandsackpuppe_Meister", 400, 0, "s3b_parade")
-    for art, x, y, welle in (("Sandsackpuppe", 380, 0, 0), ("Sandsackpuppe", 330, -260, 0), ("Sandsackpuppe", 330, 260, 0),
-                             ("Rammpuppe", 350, -120, 1), ("Rammpuppe", 350, 120, 1), ("Sandsackpuppe", 480, 0, 1),
-                             ("Rammpuppe", 400, 0, 2), ("Rammpuppe", 0, -420, 2), ("Rammpuppe", 0, 420, 2), ("Sandsackpuppe", 480, 0, 2),
-                             ("Puppen_Goliath", 420, 0, 3)):
-        gegner(d, art, x, y, "s3c_puppen", welle)
+    # Jede Welle bringt mehr Schildfarben: Wer nur einen Zauber benutzt, kommt nicht durch
+    for art, x, y, welle, farbe in (("Sandsackpuppe", 380, 0, 0, None), ("Sandsackpuppe", 330, -260, 0, "kontrolle"), ("Sandsackpuppe", 330, 260, 0, None),
+                                    ("Rammpuppe", 350, -120, 1, "kraft"), ("Rammpuppe", 350, 120, 1, None), ("Sandsackpuppe", 480, 0, 1, "schaden"),
+                                    ("Rammpuppe", 400, 0, 2, "schaden"), ("Rammpuppe", 0, -420, 2, "kraft"), ("Rammpuppe", 0, 420, 2, "kontrolle"), ("Sandsackpuppe", 480, 0, 2, None),
+                                    ("Puppen_Goliath", 420, 0, 3, None)):
+        gegner(d, art, x, y, "s3c_puppen", welle, **({"ward": farbe} if farbe else {}))
     riss(d, "Riss_Duell", -60, -200, "s3c_puppen", after="o_puppen", says=[T("Es flackert! Vor allen Leuten!", "It flickers! In front of everyone!"), T("Grell: „… Das stand in keinem Lehrbuch.“", "Grell: “… That was not in any textbook.”")])
     etappe(w, "s3_duell", d, -820, 0, 0, T("Der Duellsaal riecht nach Holz und blauen Flecken", "The duelling hall smells of wood and bruises"), delay=2.5)
     etappe(w, "s3b_parade", d, -300, 0, 0, T("Heb den Schild erst, kurz bevor der Sandsack dich trifft. Dreimal!", "Raise your shield only just before the sandbag hits you. Three times!"), z=20, delay=0.5)
-    etappe(w, "s3c_puppen", say=T("Grell nickt. Einmal. „Jetzt alle. Und holt den Großen.“", "Grell nods. Once. “Now all of them. And fetch the big one.”"), delay=1.5)
+    etappe(w, "s3c_puppen", say=T("Violett: Windstoß. Gelb: Haltesiegel. Rot: Glutsiegel. Grell: „Und holt den Großen.“", "Violet: Gust. Yellow: Holding Sigil. Red: Ember Sigil. Grell: “And fetch the big one.”"), delay=1.5)
 
     g = gemeinschaftsraum(w, ["s4_abend"])
     person(g, "KesselKlaus", 200, 0, 180, z=74)
@@ -459,7 +486,7 @@ def m103():
          says=[T("Er lässt Asche fallen!", "It is shedding ash!"), T("Lio: „Der ist nicht von hier!“", "Lio: “That one's not from here!”"), T("Klaus: „NICHT in meinen Tee!“", "Klaus: “NOT in my tea!”"), T("Fast!", "Almost!"),
                T("Auf den Flügeln steht: „Wir wissen, wo du schläfst.“ Dann zerfällt er zu Staub.", "On its wings: “We know where you sleep.” Then it crumbles to dust.")])
     etappe(w, "s4_abend", g, -480, 0, 0, T("Lio winkt dich zum Kamin. Und kichert.", "Lio waves you over to the fire. And giggles."), delay=3)
-    w.d["reward_lines"] = [T("Neue Siegel: Runengriffel, Leichtschein", "New sigils: Rune Stylus, Feather Shine"), T("Deine erste eigene Mischung", "Your first mixture of your own"), T("Edda hat „gut“ gesagt", "Edda said “good”"), T("Grells Goliath liegt am Boden", "Grell's Goliath is on the floor")]
+    w.d["reward_lines"] = [T("Neue Zauber: Leichtschein, Glutsiegel", "New spells: Feather Shine, Ember Sigil"), T("Deine erste eigene Mischung", "Your first mixture of your own"), T("Edda hat „gut“ gesagt", "Edda said “good”"), T("Grells Goliath liegt am Boden", "Grell's Goliath is on the floor")]
     w.schreibe()
 
 

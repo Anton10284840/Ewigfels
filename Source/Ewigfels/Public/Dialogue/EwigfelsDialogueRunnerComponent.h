@@ -9,6 +9,7 @@
 class AEwigfelsMissionProp;
 class AEwigfelsStoryNPC;
 class UEwigfelsDialogueCameraComponent;
+class UAudioComponent;
 class USUDSDialogue;
 
 /** Was das HUD vom laufenden Gespräch zeigt. */
@@ -54,8 +55,15 @@ public:
 	UFUNCTION(Server, Reliable)
 	void Server_UseProp(AEwigfelsMissionProp* Prop);
 
+	/** Mitspieler spricht eine Figur an (nur kurze Sätze). */
+	UFUNCTION(Server, Reliable)
+	void Server_Chat(AEwigfelsStoryNPC* Npc);
+
 private:
 	void Refresh();
+	/** Gesprochene Antwort ist fertig: jetzt erst weiter im Skript. */
+	void TakePendingChoice();
+	void PlayVoice(const AActor* Speaker, const FString& SpeakerId, const FText& Text);
 	void Finish();
 	void SetPlayerHeld(bool bHeld);
 	AActor* FindSpeaker(const FString& SpeakerId) const;
@@ -75,4 +83,8 @@ private:
 	bool bFirstLine = true;
 	bool bPlayerHeld = false;
 	float LineShownAt = 0.f;
+	/** Diese Antwort spricht die Spielfigur gerade aus. */
+	int32 PendingChoice = INDEX_NONE;
+	FTimerHandle ChoiceTimer;
+	TWeakObjectPtr<UAudioComponent> Voice;
 };

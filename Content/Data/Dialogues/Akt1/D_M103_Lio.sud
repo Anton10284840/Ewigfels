@@ -2,6 +2,7 @@
 ===
 [set SpeakerName.Lio "Lio"]
 [set SpeakerName.KesselKlaus "Kessel Klaus"]
+[set SpeakerName.Player "Du"]
 ===
 [event emotion `smirk`]
 Lio: Pssst. Komm her. Ich hab heute was gelernt. Nicht im Unterricht. Von einem Drittklässler. Gegen Rosinenschnecke.
@@ -22,4 +23,6 @@ KesselKlaus: Ich merk mir eure Gesichter. Ich merk mir ALLE Gesichter.
 Lio: Er sagt das jeden Abend. Glaub ich. Ich bin seit zwei Tagen hier.
 [event emotion `sad`]
 Lio: Weißt du ... meine Schwester hat mir das Schnippen beigebracht. Mit sechs. Ich hab mir dabei fast die Augenbrauen abgefackelt.
+Player: Was ist mit deiner Schwester?
+Lio: ... Ein andermal. Versprochen.
 Lio: Egal. Sag mal ... gehört der Falter da dir? Der graue?

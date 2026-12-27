@@ -184,12 +184,21 @@ FName AEwigfelsShopkeeper::GetShop() const
 
 FText AEwigfelsShopkeeper::GetInteractPrompt_Implementation() const
 {
+	if (GetShop().IsNone())
+	{
+		return Super::GetInteractPrompt_Implementation();
+	}
 	const FEwigfelsMissionNpc* Def = GetDef();
 	return Def ? FText::Format(LOCTEXT("Shop", "Bei {0} einkaufen"), Def->Name) : FText::GetEmpty();
 }
 
 void AEwigfelsShopkeeper::Interact_Implementation(APawn* InstigatorPawn)
 {
+	if (GetShop().IsNone())
+	{
+		Super::Interact_Implementation(InstigatorPawn);
+		return;
+	}
 	APlayerController* PC = InstigatorPawn ? Cast<APlayerController>(InstigatorPawn->GetController()) : nullptr;
 	const ULocalPlayer* LP = PC ? PC->GetLocalPlayer() : nullptr;
 	const UEwigfelsInventorySubsystem* Bag = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsInventorySubsystem>() : nullptr;
@@ -197,6 +206,7 @@ void AEwigfelsShopkeeper::Interact_Implementation(APawn* InstigatorPawn)
 	{
 		return;
 	}
+	if (HasAuthority()) { Say(TEXT("shop"), InstigatorPawn); }
 	if (Bag->FindShop(GetShop()))
 	{
 		LP->GetSubsystem<UEwigfelsJournalSubsystem>()->OpenShop(GetShop());

@@ -14,13 +14,19 @@
    "en": "Lio"
   },
   {
-   "line": 6,
+   "line": 5,
+   "kind": "set",
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "line": 7,
    "kind": "line",
    "de": "Moment. Sie waren doch eben noch auf der ANDEREN Seite vom See!",
    "en": "Hang on. You were on the OTHER side of the lake just now!"
   },
   {
-   "line": 7,
+   "line": 8,
    "kind": "line",
    "de": "Ich kenne eine Abkürzung.",
    "en": "I know a shortcut."
@@ -28,62 +34,80 @@
   {
    "line": 9,
    "kind": "line",
+   "de": "Durch den SEE?",
+   "en": "Through the LAKE?"
+  },
+  {
+   "line": 10,
+   "kind": "line",
+   "de": "Darunter.",
+   "en": "Under it."
+  },
+  {
+   "line": 12,
+   "kind": "line",
    "de": "Kord hat gesehen, was Sie können. Er wird es weitertragen. Ab heute sind Sie kein Gerücht mehr.",
    "en": "Kord saw what you can do. He will pass it on. As of today, you are no longer a rumour."
   },
   {
-   "line": 11,
+   "line": 14,
    "kind": "line",
    "de": "Kord fiel um, ohne dass ihn etwas berührt hat. Zugluft, nehme ich an.",
    "en": "Kord fell over without anything touching him. A draught, I assume."
   },
   {
-   "line": 13,
+   "line": 16,
    "kind": "choice",
    "de": "Was wollen die von mir?",
    "en": "What do they want from me?"
   },
   {
-   "line": 14,
+   "line": 17,
    "kind": "line",
    "de": "Dasselbe wie alle, die Angst haben. Dass es aufhört.",
    "en": "The same as everyone who is afraid. They want it to stop."
   },
   {
-   "line": 15,
+   "line": 18,
    "kind": "choice",
    "de": "Ich wollte nicht, dass jemand verletzt wird.",
    "en": "I didn't want anyone to get hurt."
   },
   {
-   "line": 17,
+   "line": 20,
    "kind": "line",
    "de": "Behalten Sie das. Es ist mehr wert als die Kraft.",
    "en": "Hold on to that. It is worth more than the power."
   },
   {
-   "line": 18,
+   "line": 21,
    "kind": "choice",
    "de": "Kriege ich hier was zu essen?",
    "en": "Do I get something to eat here?"
   },
   {
-   "line": 19,
+   "line": 22,
    "kind": "line",
    "de": "Endlich stellt jemand die richtigen Fragen.",
    "en": "Finally, someone's asking the right questions."
   },
   {
-   "line": 21,
+   "line": 24,
    "kind": "line",
    "de": "Kommen Sie. Sie sind spät. Wie immer.",
    "en": "Come along. You are late. As always."
   },
   {
-   "line": 23,
+   "line": 26,
    "kind": "line",
    "de": "Wie immer?",
    "en": "As always?"
+  },
+  {
+   "line": 27,
+   "kind": "line",
+   "de": "Das wüsste ich auch gern.",
+   "en": "I would like to know that too."
   }
  ]
 }

@@ -70,6 +70,10 @@ struct EWIGFELS_API FEwigfelsObjectiveDef
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Quest")
 	bool bOptional = false;
 
+	/** Kronen, sobald das Ziel geschafft ist (für freiwillige Ziele). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Quest")
+	int32 Gold = 0;
+
 	/** Nur bei Kind = condition, vorab geparst. */
 	UPROPERTY()
 	FEwigfelsCondition Condition;

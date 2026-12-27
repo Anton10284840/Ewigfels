@@ -74,8 +74,20 @@
           "kind": "defeat",
           "target": "Geschirrgolem",
           "text": {
-            "de": "Zerleg den Geschirrgolem",
-            "en": "Take the Crockery Golem apart"
+            "de": "Zerleg den Geschirrgolem. Violetter Schild? Windstoß!",
+            "en": "Take the Crockery Golem apart. Violet shield? Gust!"
+          }
+        },
+        {
+          "id": "o_terrine",
+          "kind": "interact",
+          "target": "Suppenterrine",
+          "marker": "M102_Terrine",
+          "gold": 25,
+          "optional": true,
+          "text": {
+            "de": "Fang die ausgebüxte Suppenschüssel",
+            "en": "Catch the runaway soup tureen"
           }
         }
       ],
@@ -164,6 +176,15 @@
           "text": {
             "de": "Räum die letzten Teller vom Treppenabsatz",
             "en": "Clear the last plates off the landing"
+          }
+        },
+        {
+          "id": "o_siegelteller",
+          "kind": "defeat",
+          "target": "Siegelteller",
+          "text": {
+            "de": "Halt den Goldrand-Teller fest (Kontrolle), dann zerschlag ihn",
+            "en": "Hold the Gold-Rimmed Plate still (control), then smash it"
           }
         },
         {

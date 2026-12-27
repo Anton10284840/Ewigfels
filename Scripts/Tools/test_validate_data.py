@@ -111,6 +111,66 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("Etappe 'fehlt' gibt es in der Quest nicht", out)
         self.assertIn("braucht einen spawn", out)
 
+    def test_kurze_saetze(self):
+        self.quest("Q1")
+        text = {"de": "Hallo", "en": "Hello"}
+        (self.tmp / "Content/Data/World/Laeden.json").write_text(json.dumps({"shops": [], "places": {"L_Dorf": {"people": [
+            {"id": "Marta", "name": text, "role": "buerger", "loc": [0, 0, 0]}, {"id": "Stumm", "name": text, "loc": [0, 0, 0]}]}}}), encoding="utf-8")
+        gut = [{"id": "a", "kind": "talk", "who": ["buerger"], "where": ["L_Dorf"], "text": text},
+               {"id": "b", "kind": "tip", "who": ["Marta"], "where": ["Q1/s1"], "objective": "o1", "text": text}, {"id": "c", "kind": "hero_fight", "text": text}]
+        datei = self.tmp / "Content/Data/World/Gerede.json"
+        datei.write_text(json.dumps({"lines": gut}), encoding="utf-8")
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        self.assertIn("'Stumm' hat nichts zu sagen", out)
+        datei.write_text(json.dumps({"lines": gut + [{"id": "a", "kind": "talk", "who": ["Niemand"], "where": ["Q1/fehlt"], "text": {"de": "x" * 81, "en": "x"}},
+                                                     {"id": "d", "kind": "tip", "who": ["Marta"], "where": ["Q1"], "objective": "o9", "text": text}]}), encoding="utf-8")
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        for text in ("fehlt oder ist doppelt", "who 'Niemand' gibt es nicht", "where 'Q1/fehlt' gibt es nicht", "81 Zeichen", "objective 'o9' gibt es dort nicht"):
+            self.assertIn(text, out)
+
+    def test_lehrplan(self):
+        text = {"de": "x", "en": "x"}
+        ziel = [{"id": "o", "kind": "defeat", "target": "Golem", "text": text}]
+        self.quest("Q1", stages=[{"id": "s1", "text": text, "objectives": ziel, "next": [{"stage": "s2"}]}, {"id": "s2", "text": text, "objectives": ziel}])
+        for ordner in ("Spells", "Creatures", "World/Missionen"):
+            (self.tmp / "Content/Data" / ordner).mkdir(parents=True)
+        daten = lambda pfad, inhalt: (self.tmp / "Content/Data" / pfad).write_text(json.dumps(inhalt), encoding="utf-8")
+        daten("Spells/a.json", {"spells": [{"id": "stoss", "category": "kraft"}, {"id": "glut", "category": "schaden"}, {"id": "geheim", "unlock": "hidden"}]})
+        daten("Creatures/a.json", {"creatures": [{"id": "Golem", "phases": [{"at": 0.5, "summon": {"creature": "Diener", "count": 1}}]}, {"id": "Diener", "ward": "kraft"}]})
+        daten("World/Missionen/Q1.json", {"quest": "Q1", "stages": [{"id": "s1", "spawn": [0, 0, 0]}], "enemies": [{"creature": "Golem", "loc": [0, 0, 0]}]})
+        stunde = lambda spell, stage: {"spell": spell, "quest": "Q1", "stage": stage, "who": text}
+        daten("World/Zauber_Lernen.json", {"lessons": [stunde("stoss", "s1"), stunde("glut", "s2")]})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        daten("World/Zauber_Lernen.json", {"lessons": [stunde("stoss", "s2"), stunde("stoss", "s9"), stunde("neu", "s1")]})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        for text in ("s1: Golem hat Schildfarbe 'kraft'", "wird zweimal gelernt", "Etappe 's9' gibt es in Q1 nicht", "neu: Zauber gibt es nicht", "glut: spielbarer Zauber fehlt im Lehrplan"):
+            self.assertIn(text, out)
+
+    def test_tagesablauf(self):
+        text = {"de": "x", "en": "x"}
+        welt = self.tmp / "Content/Data/World"
+        daten = lambda name, inhalt: (welt / name).write_text(json.dumps(inhalt), encoding="utf-8")
+        satz = lambda i, wer: {"id": i, "kind": "scene", "scene": "sz", "who": [wer], "where": ["L_Dorf"], "text": text}
+        plauder = {"id": "p", "kind": "talk", "who": ["A", "B"], "text": text}
+        leute = lambda a, b: daten("Laeden.json", {"shops": [], "places": {"L_Dorf": {"people": [
+            {"id": "A", "name": text, "loc": [0, 0, 0], "routine": a}, {"id": "B", "name": text, "loc": [100, 0, 0], **({"routine": b} if b else {})}]}}})
+        daten("Taetigkeiten.json", {"activities": [{"id": "Fegen"}]})
+        daten("Gerede.json", {"lines": [plauder, satz("s1", "A"), satz("s2", "B")]})
+        treffen = {"do": "Fegen", "path": [[0, 0, 0]], "with": "B", "scene": "sz"}
+        leute([treffen], [{"do": "Fegen"}])
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        leute([{**treffen, "path": [[900, 0, 0]]}, {"do": "Tanzen", "time": "abends"}, {"do": "Zuhause"}], None)
+        daten("Gerede.json", {"lines": [plauder, satz("s1", "A")]})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        for text in ("trifft 'B' nicht", "Tätigkeit 'Tanzen' gibt es nicht", "time nur day oder night", "braucht Sätze von A und B", "B: steht nur herum"):
+            self.assertIn(text, out)
+
     def test_spielzeit(self):
         self.quest("Q1", type="main", duration_min=120)
         code, out = run(self.tmp)

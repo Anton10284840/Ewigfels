@@ -18,5 +18,7 @@ Lio: Bei allen Monden. Wer WAR das?
     Lio: ... sagte sie. Egal.
 [event emotion `happy`]
 Lio: Ich bin Lio. Du fährst nach Nocturna, oder? Schule für Leute, bei denen was brennt, das nicht brennen sollte.
+Player: Bei mir brennt ständig was. Nur nie das Richtige.
+Lio: Perfekt. Dann passt du genau da hin.
 Lio: Halt dich fest. Der Nebel ist heute komisch.
 [event camera `wide`]

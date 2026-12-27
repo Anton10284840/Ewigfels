@@ -75,10 +75,10 @@ bool FEwigfelsMissionM101Test::RunTest(const FString& Parameters)
 		{ TEXT("custom"), TEXT("Tutorial_Movement") }, { TEXT("interact"), TEXT("Kerzenfalter") }, { TEXT("dialogue"), TEXT("D_M101_Hanne") },
 		{ TEXT("interact"), TEXT("Riss_Ausbruch") }, { TEXT("interact"), TEXT("Riss_Versagt") }, { TEXT("reach"), TEXT("M101_Haustuer") },
 		{ TEXT("reach"), TEXT("M101_Wald_1") }, { TEXT("reach"), TEXT("M101_Wald_2") }, { TEXT("reach"), TEXT("M101_Wald_3") },
-		{ TEXT("cast"), TEXT("A_Funkenschnipp") }, { TEXT("interact"), TEXT("Lagerkreis") }, { TEXT("defeat"), TEXT("Pilzbrut"), 6 },
-		{ TEXT("defeat"), TEXT("Haescher"), 7 }, { TEXT("dialogue"), TEXT("D_M101_Wald") }, { TEXT("reach"), TEXT("M101_Steg") },
+		{ TEXT("cast"), TEXT("A_Funkenschnipp") }, { TEXT("interact"), TEXT("Lagerkreis") }, { TEXT("defeat"), TEXT("Pilzbrut"), 8 },
+		{ TEXT("defeat"), TEXT("Haescher"), 7 }, { TEXT("defeat"), TEXT("Schildtraeger"), 2 }, { TEXT("dialogue"), TEXT("D_M101_Wald") }, { TEXT("reach"), TEXT("M101_Steg") },
 		{ TEXT("dialogue"), TEXT("D_M101_Lio") }, { TEXT("cast"), TEXT("A_Funkenschnipp") }, { TEXT("interact"), TEXT("Irrlichter") },
-		{ TEXT("defeat"), TEXT("Haescher"), 5 }, { TEXT("reach"), TEXT("M101_Tor") }, { TEXT("interact"), TEXT("Torlaternen") },
+		{ TEXT("defeat"), TEXT("Haescher"), 5 }, { TEXT("defeat"), TEXT("Schildtraeger") }, { TEXT("reach"), TEXT("M101_Tor") }, { TEXT("interact"), TEXT("Torlaternen") },
 		{ TEXT("defeat"), TEXT("Haescher_Kord") }, { TEXT("dialogue"), TEXT("D_M101_Edda") } });
 	TestTrue(TEXT("Siegel gelernt"), State->HasFlag(TEXT("Weise_A_Funkenschnipp")));
 	TestTrue(TEXT("Lio mag den Spieler"), State->GetValue(EEwigfelsStateDomain::Relationship, TEXT("Lio")) >= 5);
@@ -131,7 +131,7 @@ bool FEwigfelsMissionSchoolTest::RunTest(const FString& Parameters)
 	Play(*this, *Quests, TEXT("M102"), {
 		{ TEXT("reach"), TEXT("Grosse_Halle_Neue") }, { TEXT("cast"), TEXT("A_Tischlied") },
 		{ TEXT("defeat"), TEXT("Tollteller"), 7 }, { TEXT("interact"), TEXT("Bannschalen") }, { TEXT("defeat"), TEXT("Geschirrgolem") }, { TEXT("dialogue"), TEXT("D_M102_Turmsprecher") },
-		{ TEXT("interact"), TEXT("Turmglocke") }, { TEXT("custom"), TEXT("Notentreppe_Melodie") }, { TEXT("defeat"), TEXT("Tollteller"), 3 }, { TEXT("cast"), TEXT("A_Turmmelodie") },
+		{ TEXT("interact"), TEXT("Turmglocke") }, { TEXT("custom"), TEXT("Notentreppe_Melodie") }, { TEXT("defeat"), TEXT("Tollteller"), 3 }, { TEXT("defeat"), TEXT("Siegelteller") }, { TEXT("cast"), TEXT("A_Turmmelodie") },
 		{ TEXT("dialogue"), TEXT("D_M102_KesselKlaus") }, { TEXT("reach"), TEXT("Turmzimmer_Treppe") },
 		{ TEXT("interact"), TEXT("Uniform_Bett") }, { TEXT("interact"), TEXT("Falter_Willkommen") } });
 	TestTrue(TEXT("Uniform frei"), State->HasFlag(TEXT("Look_Uniform")));

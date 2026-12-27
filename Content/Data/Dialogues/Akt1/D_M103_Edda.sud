@@ -2,6 +2,7 @@
 ===
 [set SpeakerName.Edda "Magistra Vornholt"]
 [set SpeakerName.Lio "Lio"]
+[set SpeakerName.Player "Du"]
 ===
 [event camera `wide`]
 Edda: Setzen. Hände auf den Tisch. Nicht auf den Nachbarn, Herr Vandermeer.
@@ -14,3 +15,5 @@ Edda: Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet.
     Edda: Und wer in die Luft greift, tut das hier drin bitte nicht. Niemand Bestimmtes ist gemeint.
 [endif]
 Edda: Sie da. Spätberufen, nicht wahr? Nehmen Sie die Runengriffel. Schlagen Sie sie an. Und sagen Sie mir, welcher Grundrune das ist.
+Player: Ich? Jetzt gleich?
+Edda: Nein. Gestern.

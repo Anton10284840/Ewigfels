@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Game\n"
-"POT-Creation-Date: 2026-12-27 11:20\n"
-"PO-Revision-Date: 2026-12-27 11:20\n"
+"POT-Creation-Date: 2026-12-27 15:46\n"
+"PO-Revision-Date: 2026-12-27 15:46\n"
 "Language-Team: \n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -29,27 +29,130 @@ msgstr "Lio"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
-#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
 msgctxt "D_M101_EddaStrings,@0003@"
-msgid "..."
-msgstr "..."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
 msgctxt "D_M101_EddaStrings,@0004@"
-msgid "Sie sind spät. Wie immer."
-msgstr "You're late. As always."
+msgid "Moment. Sie waren doch eben noch auf der ANDEREN Seite vom See!"
+msgstr "Hang on. You were on the OTHER side of the lake just now!"
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
 msgctxt "D_M101_EddaStrings,@0005@"
+msgid "Ich kenne eine Abkürzung."
+msgstr "I know a shortcut."
+
+#. Key:	@0006@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0006@"
+msgid "Durch den SEE?"
+msgstr "Through the LAKE?"
+
+#. Key:	@0007@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0007@"
+msgid "Darunter."
+msgstr "Under it."
+
+#. Key:	@0008@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0008@"
+msgid "Kord hat gesehen, was Sie können. Er wird es weitertragen. Ab heute sind Sie kein Gerücht mehr."
+msgstr "Kord saw what you can do. He will pass it on. As of today, you are no longer a rumour."
+
+#. Key:	@0009@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0009@"
+msgid "Kord fiel um, ohne dass ihn etwas berührt hat. Zugluft, nehme ich an."
+msgstr "Kord fell over without anything touching him. A draught, I assume."
+
+#. Key:	@000a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@000a@"
+msgid "Was wollen die von mir?"
+msgstr "What do they want from me?"
+
+#. Key:	@000b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@000b@"
+msgid "Ich wollte nicht, dass jemand verletzt wird."
+msgstr "I didn't want anyone to get hurt."
+
+#. Key:	@000c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@000c@"
+msgid "Kriege ich hier was zu essen?"
+msgstr "Do I get something to eat here?"
+
+#. Key:	@000d@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@000d@"
+msgid "Dasselbe wie alle, die Angst haben. Dass es aufhört."
+msgstr "The same as everyone who is afraid. They want it to stop."
+
+#. Key:	@000e@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@000e@"
+msgid "Behalten Sie das. Es ist mehr wert als die Kraft."
+msgstr "Hold on to that. It is worth more than the power."
+
+#. Key:	@000f@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@000f@"
+msgid "Endlich stellt jemand die richtigen Fragen."
+msgstr "Finally, someone's asking the right questions."
+
+#. Key:	@0010@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0010@"
+msgid "Kommen Sie. Sie sind spät. Wie immer."
+msgstr "Come along. You are late. As always."
+
+#. Key:	@0011@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0011@"
 msgid "Wie immer?"
 msgstr "As always?"
+
+#. Key:	@0012@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M101_EddaStrings.D_M101_EddaStrings
+msgctxt "D_M101_EddaStrings,@0012@"
+msgid "Das wüsste ich auch gern."
+msgstr "I would like to know that too."
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
@@ -62,168 +165,151 @@ msgstr "Hanne Brook"
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0002@"
-msgid "Kleine Fritzi"
-msgstr "Little Fritzi"
+msgid "Jost Brook"
+msgstr "Jost Brook"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0003@"
-msgid "Gebt das Ding her. Fritzi, nicht reinbeißen, das ist Post."
-msgstr "Hand that thing over. Fritzi, don't bite it, that's post."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Kind"
+#. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0004@"
-msgid "Der glimmt!"
-msgstr "It's glowing!"
+msgid "Gib her. Das ist die dritte Kerze diese Woche, die sich davonmacht."
+msgstr "Hand it over. That's the third candle this week to make a run for it."
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
+#. InfoMetaData:	"Speaker" : "Jost"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0005@"
-msgid "Glimmfalter glimmen. Das machen die so. Wie Glühwürmchen, nur mit Briefmarke."
-msgstr "Glimmermoths glimmer. That's what they do. Like fireflies, only with a stamp."
+msgid "Bestimmt Zugluft."
+msgstr "Must be a draught."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0006@"
-msgid "\"An das Kind im dritten Bett links, Waisenhaus Kesselbrunn. Die Akademie Nocturna lädt dich ein, zur Herbst-Ilse dein erstes Jahr bei uns zu beginnen.\""
-msgstr "“To the child in the third bed on the left, Kettlewell orphanage. Nocturna Academy invites you to begin your first year with us at Autumn Ilse.”"
+msgid "Jost. Die Zugluft hatte Flügel."
+msgstr "Jost. The draught had wings."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
+#. InfoMetaData:	"Speaker" : "Player"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0007@"
-msgid "... Das bist du. Dritte Bett links. Das bist eindeutig du."
-msgstr "... That's you. Third bed on the left. That is definitely you."
+msgid "Ich hab sie nur angeguckt. Da ist sie losgeflogen."
+msgstr "I only looked at it. Then it flew off."
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0008@"
-msgid "Das ist ein Streich. Von Bertram, oder?"
-msgstr "This is a prank. Bertram, right?"
+msgid "Sag mal ehrlich, Kind. Wie machst du das?"
+msgstr "Tell me honestly, child. How do you do it?"
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0009@"
-msgid "Ich hab noch nie gezaubert."
-msgstr "I've never done magic in my life."
+msgid "Ich weiß es nicht. Es kribbelt, und dann passiert was."
+msgstr "I don't know. It tingles, and then something happens."
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@000a@"
-msgid "(Den Brief nehmen und lange anschauen)"
-msgstr "(Take the letter and stare at it for a long time)"
+msgid "Ich wollte nur, dass sie nicht so allein ist."
+msgstr "I just didn't want it to be so lonely."
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@000b@"
-msgid "Bertram kann nicht mal seinen eigenen Namen schreiben. Das hier hat ein Siegel. Mit zwei Monden drauf."
-msgstr "Bertram can't even write his own name. This has a sigil on it. With two moons."
+msgid "Das war ich nicht!"
+msgstr "That wasn't me!"
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@000c@"
-msgid "Du hast letzten Winter die Suppe zum Kochen gebracht, indem du sie angestarrt hast. Ich hab's gesehen. Ich hab nur nichts gesagt."
-msgstr "Last winter you brought the soup to the boil by staring at it. I saw. I just didn't say anything."
+msgid "Hm. Bei mir kribbelt es, wenn ich auf dem Bein gesessen habe. Dann fliegt aber nichts."
+msgstr "Hm. I tingle when I've been sitting on my leg. Nothing flies, though."
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@000d@"
-msgid "Ja. Mir ging's auch so. Und ich musste ihn nur vorlesen."
-msgstr "Yes. I felt the same. And I only had to read it out."
+msgid "... Die Kerze. Du wolltest, dass die Kerze nicht allein ist."
+msgstr "... The candle. You didn't want the candle to be lonely."
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
+#. InfoMetaData:	"Speaker" : "Jost"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@000e@"
-msgid "Unten steht: \"Das Boot legt bei Sonnenuntergang am Steg ab. Warme Kleidung empfohlen. Der Ilsensee ist ehrlich.\""
-msgstr "At the bottom it says: “The boat leaves the jetty at sunset. Warm clothing recommended. Lake Ilsen is honest.”"
+msgid "Das hast du bei der Suppe auch gesagt. Die Suppe hat uns angeguckt."
+msgstr "You said that about the soup too. The soup looked at us."
 
 #. Key:	@000f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Kind"
+#. InfoMetaData:	"Speaker" : "Jost"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@000f@"
-msgid "Was heißt \"der See ist ehrlich\"?"
-msgstr "What does “the lake is honest” mean?"
+msgid "So was gibt es nicht. Zauberei. Das sind Geschichten für den Winter."
+msgstr "There's no such thing. Magic. Those are stories for winter nights."
 
 #. Key:	@0010@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 #. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0010@"
-msgid "Dass er kalt ist, Fritzi. Seen sind immer ehrlich."
-msgstr "That it's cold, Fritzi. Lakes are always honest."
+msgid "Und wenn doch, dann ist es unsere Geschichte. Du bist unser Kind, mit Kerze oder ohne."
+msgstr "And if there is, then it's our story. You're our child, candles or no candles."
 
 #. Key:	@0011@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
+#. InfoMetaData:	"Speaker" : "Jost"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0011@"
-msgid "Hier. Mein Schal. Der ist dir zu groß, also passt er genau. Du wächst schon rein."
-msgstr "Here. My scarf. It's too big for you, so it fits perfectly. You'll grow into it."
+msgid "Hanne. Draußen stehen Leute."
+msgstr "Hanne. There are people outside."
 
 #. Key:	@0012@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hanne"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0012@"
-msgid "Danke, Hanne."
-msgstr "Thanks, Hanne."
+msgid "Um diese Zeit? Wer denn?"
+msgstr "At this hour? Who?"
 
 #. Key:	@0013@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Jost"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0013@"
-msgid "Ich komm in den Ferien wieder."
-msgstr "I'll come back for the holidays."
+msgid "Sie haben keine Gesichter."
+msgstr "They have no faces."
 
 #. Key:	@0014@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
+#. InfoMetaData:	"Speaker" : "Player"
 #: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
 msgctxt "D_M101_HanneStrings,@0014@"
-msgid "Nicht danke sagen. Briefe schreiben. Einmal im Monat, sonst schick ich Fritzi."
-msgstr "Don't say thanks. Write letters. Once a month, or I'll send Fritzi."
-
-#. Key:	@0015@
-#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
-#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-msgctxt "D_M101_HanneStrings,@0015@"
-msgid "Das will ich hoffen. Wer soll sonst die Dachrinne freimachen?"
-msgstr "I should hope so. Who else is going to clear the gutters?"
-
-#. Key:	@0016@
-#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-#. InfoMetaData:	"Speaker" : "Hanne"
-#: /Game/Data/Dialogues/Akt1/D_M101_HanneStrings.D_M101_HanneStrings
-msgctxt "D_M101_HanneStrings,@0016@"
-msgid "Und merk dir: Wer schnippen kann, kann zaubern. Du pfeifst schief. Aber laut."
-msgstr "And remember: if you can snap your fingers, you can do magic. You whistle off-key. But loudly."
+msgid "Mama? Die gucken alle zu mir."
+msgstr "Mum? They are all looking at me."
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
@@ -244,72 +330,342 @@ msgstr "You"
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0003@"
-msgid "Du bist das neue Gesicht fürs Nebelboot, oder? Ich hab mit dem Fährmann gewettet, dass du umkippst, sobald du die Klippe siehst."
-msgstr "You're the new face for the mist boat, right? I bet the ferryman you'd keel over the moment you saw the cliff."
+msgid "Hand! Gib mir die Hand! Und ... hopp!"
+msgstr "Hand! Give me your hand! And ... hup!"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0004@"
-msgid "Fast. Das ist ja riesig."
-msgstr "Almost. It's enormous."
+msgid "Bei allen Monden. Wer WAR das?"
+msgstr "By all the moons. Who WAS that?"
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0005@"
-msgid "Ich kippe nicht so schnell um."
-msgstr "I don't keel over that easily."
+msgid "Leute ohne Gesicht. Lange Geschichte."
+msgstr "People without faces. Long story."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0006@"
-msgid "(Schweigen und nicken)"
-msgstr "(Stay silent and nod)"
+msgid "Ich wohne im Wald. Da ist immer was los."
+msgstr "I live in the forest. There's always something going on."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0007@"
-msgid "Warte, bis du die Treppe hochmusst. Dreihundertzwölf Stufen. Ich hab sie gezählt. Zweimal."
-msgstr "Wait till you have to climb the stairs. Three hundred and twelve steps. I counted. Twice."
+msgid "(Nach Luft schnappen)"
+msgstr "(Gasp for air)"
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0008@"
-msgid "Hm. Mutig. Oder hallköpfig. Wir finden's raus."
-msgstr "Hm. Brave. Or rune-addled. We'll find out."
+msgid "Wir haben einen ganzen See lang Zeit. Und er ist sehr breit."
+msgstr "We've got a whole lake's worth of time. And it's a very wide lake."
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@0009@"
-msgid "Auch gut. Ich red für zwei, das sagt jedenfalls meine Schwester."
-msgstr "That works too. I talk enough for two, or so my sister says."
+msgid "Du WOHNST im ... okay. Ich wollte heute einen interessanten Menschen treffen. Erledigt."
+msgstr "You LIVE in the ... okay. I wanted to meet one interesting person today. Done."
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@000a@"
-msgid "... sagte sie. Egal."
-msgstr "... said. Whatever."
+msgid "Auch gut. Ich red für zwei, das sagt jedenfalls meine Schwester."
+msgstr "That works too. I talk enough for two, or so my sister says."
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
 msgctxt "D_M101_LioStrings,@000b@"
-msgid "Ich bin Lio. Komm, bevor die Glocke schlägt, sonst steht die Rektorin wieder mit diesem Blick da."
-msgstr "I'm Lio. Come on, before the bell strikes, or the headmistress will be standing there with that look again."
+msgid "... sagte sie. Egal."
+msgstr "... said. Whatever."
+
+#. Key:	@000c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@000c@"
+msgid "Ich bin Lio. Du fährst nach Nocturna, oder? Schule für Leute, bei denen was brennt, das nicht brennen sollte."
+msgstr "I'm Lio. You're going to Nocturna, right? School for people around whom things burn that shouldn't."
+
+#. Key:	@000d@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@000d@"
+msgid "Bei mir brennt ständig was. Nur nie das Richtige."
+msgstr "Something is always burning around me. Just never the right thing."
+
+#. Key:	@000e@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@000e@"
+msgid "Perfekt. Dann passt du genau da hin."
+msgstr "Perfect. Then you will fit right in."
+
+#. Key:	@000f@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M101_LioStrings.D_M101_LioStrings
+msgctxt "D_M101_LioStrings,@000f@"
+msgid "Halt dich fest. Der Nebel ist heute komisch."
+msgstr "Hold on tight. The fog is strange today."
+
+#. Key:	@0001@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0001@"
+msgid "Unbekannte Frau"
+msgstr "Unknown Woman"
+
+#. Key:	@0002@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0002@"
+msgid "Du"
+msgstr "You"
+
+#. Key:	@0003@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0003@"
+msgid "Sieben. Mit einem Schnippen und schlechtem Schuhwerk."
+msgstr "Seven. With a snap and poor footwear."
+
+#. Key:	@0004@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0004@"
+msgid "Stecken Sie die Hand weg. Wäre ich eine von denen, hätten Sie mich nicht gehört."
+msgstr "Put that hand down. If I were one of them, you would not have heard me."
+
+#. Key:	@0005@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0005@"
+msgid "Wer sind Sie?"
+msgstr "Who are you?"
+
+#. Key:	@0006@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0006@"
+msgid "Wer sind DIE?"
+msgstr "Who are THEY?"
+
+#. Key:	@0007@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0007@"
+msgid "(Die Hand oben lassen)"
+msgstr "(Keep your hand up)"
+
+#. Key:	@0008@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0008@"
+msgid "Magistra Vornholt. Ich unterrichte Leute, die sonst Wälder anzünden."
+msgstr "Magistra Vornholt. I teach people who would otherwise set forests on fire."
+
+#. Key:	@0009@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0009@"
+msgid "Die Stille Hand. Sie sammeln Begabte ein. Zurückgebracht haben sie noch keinen."
+msgstr "The Silent Hand. They collect the gifted. They have never brought one back."
+
+#. Key:	@000a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@000a@"
+msgid "Gut. Misstrauen. Damit kann ich arbeiten."
+msgstr "Good. Distrust. I can work with that."
+
+#. Key:	@000b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@000b@"
+msgid "Eine Frage. Eben haben Sie in die Luft gegriffen. Dort war nichts. Und dann lagen drei Mann am Boden."
+msgstr "One question. Just now you reached into the air. There was nothing there. And then three men were on the ground."
+
+#. Key:	@000c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@000c@"
+msgid "Da war ein Riss. Ich sehe sie, seit ich klein bin."
+msgstr "There was a rift. I've seen them since I was little."
+
+#. Key:	@000d@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@000d@"
+msgid "Keine Ahnung, was Sie meinen."
+msgstr "No idea what you mean."
+
+#. Key:	@000e@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@000e@"
+msgid "... Einen Riss."
+msgstr "... A rift."
+
+#. Key:	@000f@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@000f@"
+msgid "Erzählen Sie das niemandem. Auch nicht denen, die nett fragen. Vor allem denen nicht."
+msgstr "Tell nobody. Not even those who ask nicely. Especially not those."
+
+#. Key:	@0010@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0010@"
+msgid "Sie lügen schlecht. Aber Sie lügen zum richtigen Thema. Bleiben Sie dabei."
+msgstr "You lie badly. But you lie about the right thing. Keep it up."
+
+#. Key:	@0011@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0011@"
+msgid "Acht Jahre haben wir nach Ihnen gesucht. Dieser Wald wollte Sie nicht hergeben. Er mag Sie offenbar."
+msgstr "We have been looking for you for eight years. This forest would not give you up. It seems to like you."
+
+#. Key:	@0012@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0012@"
+msgid "Meine Eltern ..."
+msgstr "My parents ..."
+
+#. Key:	@0013@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0013@"
+msgid "Leben. Beide. Ich kam in jener Nacht zu spät für Sie, aber nicht zu spät für die zwei. Sie wohnen in Kesselbrunn, unter unserem Schutz."
+msgstr "Are alive. Both of them. That night I came too late for you, but not too late for them. They live in Kesselbrunn, under our protection."
+
+#. Key:	@0014@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0014@"
+msgid "Das hier ist von Hanne. Acht Winter hat sie ihn mir mitgegeben. Für den Fall, dass ich Sie finde."
+msgstr "This is from Hanne. Eight winters she has sent it along with me. In case I found you."
+
+#. Key:	@0015@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0015@"
+msgid "Acht Winter. Und ich dachte, keiner sucht nach mir."
+msgstr "Eight winters. And I thought nobody was looking for me."
+
+#. Key:	@0016@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0016@"
+msgid "Ich soll ausrichten: Wer schnippen kann, kann zaubern. Und Sie sollen laut pfeifen, egal wie schief."
+msgstr "I am to tell you: if you can snap, you can do magic. And you are to whistle loudly, however crooked."
+
+#. Key:	@0017@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0017@"
+msgid "Kommen Sie nach Nocturna. Dort lernt man, dass das, was in Ihnen steckt, Ihnen gehorcht. Und nicht umgekehrt."
+msgstr "Come to Nocturna. There you learn to make what is inside you obey you. And not the other way round."
+
+#. Key:	@0018@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0018@"
+msgid "Und wenn ich nicht will?"
+msgstr "And if I don't want to?"
+
+#. Key:	@0019@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@0019@"
+msgid "Ich komme mit."
+msgstr "I'm coming."
+
+#. Key:	@001a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@001a@"
+msgid "Dann haben Sie noch etwa zwei Minuten, um sich das zu überlegen. Hören Sie?"
+msgstr "Then you have about two minutes to think it over. Do you hear that?"
+
+#. Key:	@001b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@001b@"
+msgid "Vernünftig. Das wird sich legen."
+msgstr "Sensible. That will pass."
+
+#. Key:	@001c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@001c@"
+msgid "Es kommen noch mehr. Ich halte sie auf. Am Ufer liegt ein Boot. Steigen Sie ein. Laufen Sie!"
+msgstr "More of them are coming. I will hold them off. There is a boat at the shore. Get in. Run!"
+
+#. Key:	@001d@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@001d@"
+msgid "Und Sie?"
+msgstr "And you?"
+
+#. Key:	@001e@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M101_WaldStrings.D_M101_WaldStrings
+msgctxt "D_M101_WaldStrings,@001e@"
+msgid "Ich komme nach. Ich komme immer nach."
+msgstr "I will catch up. I always catch up."
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
@@ -320,107 +676,130 @@ msgstr "Kettle Klaus"
 
 #. Key:	@0002@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
-#. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0002@"
-msgid "Hmpf. Noch einer. Füße vom Kaminsims, Hände weg vom Deckel, Tee gibt's um sieben. Ich bin Klaus. Der Älteste. Merk dir das."
-msgstr "Hmph. Another one. Feet off the mantelpiece, hands off the lid, tea's at seven. I'm Klaus. The eldest. Remember that."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0003@"
-msgid "Und sag nie \"Blechkanne\" zu mir. Der Letzte, der das gesagt hat, hat drei Wochen lauwarmen Tee getrunken."
-msgstr "And never call me “tin pot”. The last one who did drank lukewarm tea for three weeks."
+msgid "Hmpf. Noch einer. Füße vom Kaminsims, Hände weg vom Deckel, Tee gibt's um sieben. Ich bin Klaus. Der Älteste. Merk dir das."
+msgstr "Hmph. Another one. Feet off the mantelpiece, hands off the lid, tea's at seven. I'm Klaus. The eldest. Remember that."
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0004@"
-msgid "Ah, ein neuer Geist. Ich bin Klaus der Zweite, der gebildete Bruder. Wusstest du, dass Wasser bei uns auf dem Fels zwei Grad früher kocht? Natürlich nicht. Darum bist du ja hier."
-msgstr "Ah, a new mind. I am Klaus the Second, the educated brother. Did you know that up here on the rock, water boils two degrees early? Of course you didn't. That's why you're here."
+msgid "Und sag nie \"Blechkanne\" zu mir. Der Letzte, der das gesagt hat, hat drei Wochen lauwarmen Tee getrunken."
+msgstr "And never call me “tin pot”. The last one who did drank lukewarm tea for three weeks."
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0005@"
-msgid "Heyyy! Frischfleisch! Ich bin Klausi, der Coole. Willst du einen Trick sehen? Ich kann \"Seemannsgarn\" pfeifen, rückwärts."
-msgstr "Heyyy! Fresh meat! I'm Klausi, the cool one. Wanna see a trick? I can whistle “Sailor's Yarn”. Backwards."
+msgid "Ah, ein neuer Geist. Ich bin Klaus der Zweite, der gebildete Bruder. Wusstest du, dass Wasser bei uns auf dem Fels zwei Grad früher kocht? Natürlich nicht. Darum bist du ja hier."
+msgstr "Ah, a new mind. I am Klaus the Second, the educated brother. Did you know that up here on the rock, water boils two degrees early? Of course you didn't. That's why you're here."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0006@"
-msgid "Okay, eigentlich kann ich's nur vorwärts. Aber sehr laut."
-msgstr "Okay, really I can only do it forwards. But very loudly."
+msgid "Heyyy! Frischfleisch! Ich bin Klausi, der Coole. Willst du einen Trick sehen? Ich kann \"Seemannsgarn\" pfeifen, rückwärts."
+msgstr "Heyyy! Fresh meat! I'm Klausi, the cool one. Wanna see a trick? I can whistle “Sailor's Yarn”. Backwards."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0007@"
-msgid "Ach Gottchen, komm rein, du bist ja ganz kalt vom See! Ich bin Klärchen. Ja, ich weiß, ich bin auch ein Klaus, aber mich nennen alle Klärchen. Setz dich, ich mach dir was Warmes."
-msgstr "Oh, goodness me, come in, you're frozen from the lake! I'm Clara. Yes, I know, I'm a Klaus too, but everyone calls me Clara. Sit down, I'll make you something warm."
+msgid "Okay, eigentlich kann ich's nur vorwärts. Aber sehr laut."
+msgstr "Okay, really I can only do it forwards. But very loudly."
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0008@"
-msgid "Hallo, Klaus. Freut mich."
-msgstr "Hello, Klaus. Nice to meet you."
+msgid "Ach Gottchen, komm rein, du bist ja ganz kalt vom See! Ich bin Klärchen. Ja, ich weiß, ich bin auch ein Klaus, aber mich nennen alle Klärchen. Setz dich, ich mach dir was Warmes."
+msgstr "Oh, goodness me, come in, you're frozen from the lake! I'm Clara. Yes, I know, I'm a Klaus too, but everyone calls me Clara. Sit down, I'll make you something warm."
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@0009@"
-msgid "Ein sprechender Teekessel. Natürlich."
-msgstr "A talking kettle. Of course."
+msgid "Hallo, Klaus. Freut mich."
+msgstr "Hello, Klaus. Nice to meet you."
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@000a@"
-msgid "(Den Deckel anheben und reinschauen)"
-msgstr "(Lift the lid and peek inside)"
+msgid "Ein sprechender Teekessel. Natürlich."
+msgstr "A talking kettle. Of course."
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
-#. InfoMetaData:	"Speaker" : "KesselKlaus"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@000b@"
-msgid "Na also. Höflich. Das gibt einen Pluspunkt in meinem Buch. Ich hab kein Buch. Aber wenn ich eins hätte."
-msgstr "There we go. Polite. That's a gold star in my book. I don't have a book. But if I did."
+msgid "(Den Deckel anheben und reinschauen)"
+msgstr "(Lift the lid and peek inside)"
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@000c@"
-msgid "Und du bist ein sprechender Mensch. Natürlich. Wir sind quitt."
-msgstr "And you're a talking human. Of course. We're even."
+msgid "Na also. Höflich. Das gibt einen Pluspunkt in meinem Buch. Ich hab kein Buch. Aber wenn ich eins hätte."
+msgstr "There we go. Polite. That's a gold star in my book. I don't have a book. But if I did."
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@000d@"
-msgid "HEY! Privatsphäre! Ich guck dir doch auch nicht in die Ohren!"
-msgstr "HEY! Privacy! I don't go looking in your ears!"
+msgid "Und du bist ein sprechender Mensch. Natürlich. Wir sind quitt."
+msgstr "And you're a talking human. Of course. We're even."
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 #. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
 msgctxt "D_M102_KesselKlausStrings,@000e@"
+msgid "HEY! Privatsphäre! Ich guck dir doch auch nicht in die Ohren!"
+msgstr "HEY! Privacy! I don't go looking in your ears!"
+
+#. Key:	@000f@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
+#. InfoMetaData:	"Speaker" : "KesselKlaus"
+#: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
+msgctxt "D_M102_KesselKlausStrings,@000f@"
 msgid "Dein Zimmer ist die Treppe hoch, dritte Tür. Morgen um halb sieben pfeif ich. Laut. Gewöhn dich dran."
 msgstr "Your room's up the stairs, third door. Tomorrow at half six I whistle. Loudly. Get used to it."
+
+#. Key:	@0010@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
+msgctxt "D_M102_KesselKlausStrings,@0010@"
+msgid "Im Wald gab es kein halb sieben."
+msgstr "There was no half past six in the forest."
+
+#. Key:	@0011@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
+#. InfoMetaData:	"Speaker" : "KesselKlaus"
+#: /Game/Data/Dialogues/Akt1/D_M102_KesselKlausStrings.D_M102_KesselKlausStrings
+msgctxt "D_M102_KesselKlausStrings,@0011@"
+msgid "Siehst du. Und genau darum gibt es mich."
+msgstr "You see. And that is exactly why I exist."
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
@@ -466,505 +845,536 @@ msgstr "Lio"
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0007@"
-msgid "Vier Tische, vier Türme. Ich bin schon Sturmkamm, aber du musst nicht, nur weil ich unwiderstehlich bin."
-msgstr "Four tables, four towers. I'm already Stormcrest, but you don't have to be just because I'm irresistible."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0008@"
-msgid "Zu Greta (Aschenhain, Glutorange)"
-msgstr "To Greta (Ashgrove, ember orange)"
+msgid "Du hast einen GOLEM aus GESCHIRR verhauen. Am ersten Abend. Siehst du, wie die gucken?"
+msgstr "You beat up a GOLEM made of CROCKERY. On your first evening. See how they're looking at you?"
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0009@"
-msgid "Zu Jonte (Silberquell, Tiefblau)"
-msgstr "To Jonte (Silverspring, deep blue)"
+msgid "Vier Türme, und alle wollen dich. Ich bin schon Sturmkamm, aber du musst nicht, nur weil ich unwiderstehlich bin."
+msgstr "Four towers, and they all want you. I'm already Stormcrest, but you don't have to be just because I'm irresistible."
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@000a@"
-msgid "Zu Fenja (Sturmkamm, Sturmgrau und Gelb)"
-msgstr "To Fenja (Stormcrest, storm grey and yellow)"
+msgid "Zu Greta (Aschenhain, Glutorange)"
+msgstr "To Greta (Ashgrove, ember orange)"
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@000b@"
-msgid "Zu Hannes (Moosgrund, Moosgrün)"
-msgstr "To Hannes (Mossdeep, moss green)"
+msgid "Zu Jonte (Silberquell, Tiefblau)"
+msgstr "To Jonte (Silverspring, deep blue)"
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@000c@"
-msgid "Ich weiß, wo ich hingehöre."
-msgstr "I know where I belong."
+msgid "Zu Fenja (Sturmkamm, Sturmgrau und Gelb)"
+msgstr "To Fenja (Stormcrest, storm grey and yellow)"
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Greta"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@000d@"
-msgid "Na endlich! Komm her!"
-msgstr "Finally! Come here!"
+msgid "Zu Hannes (Moosgrund, Moosgrün)"
+msgstr "To Hannes (Mossdeep, moss green)"
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Greta"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@000e@"
-msgid "... Entschuldige. Ich umarm zu fest. Sagen alle. Ich bin Greta, Aschenhain, Ostturm."
-msgstr "... Sorry. I hug too hard. Everyone says so. I'm Greta, Ashgrove, East Tower."
+msgid "Ich weiß, wo ich hingehöre."
+msgstr "I know where I belong."
 
 #. Key:	@000f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@000f@"
-msgid "Unser Turm wurde von Köhlern und Schmieden gestiftet, nachdem ihr Wald abgebrannt war. Sie haben ihn wieder aufgeforstet. Mit bloßen Händen."
-msgstr "Our tower was founded by charcoal burners and smiths after their forest burned down. They replanted it. With their bare hands."
+msgid "DU! Du hast das Ding einfach umgehauen! Komm her!"
+msgstr "YOU! You just knocked that thing over! Come here!"
 
 #. Key:	@0010@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0010@"
-msgid "Bei uns gibt man nicht auf. Wir haben einen offenen Kamin, Ambosse als Tische und einen Sessel, der beißt, wenn er dich nicht mag."
-msgstr "We don't give up. We've got an open hearth, anvils for tables and an armchair that bites if it doesn't like you."
+msgid "... Entschuldige. Ich umarm zu fest. Sagen alle. Ich bin Greta, Aschenhain, Ostturm."
+msgstr "... Sorry. I hug too hard. Everyone says so. I'm Greta, Ashgrove, East Tower."
 
 #. Key:	@0011@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0011@"
-msgid "Frage an dich: Dein Haus brennt ab. Was machst du am nächsten Morgen?"
-msgstr "Question for you: your house burns down. What do you do the next morning?"
+msgid "Unser Turm wurde von Köhlern und Schmieden gestiftet, nachdem ihr Wald abgebrannt war. Sie haben ihn wieder aufgeforstet. Mit bloßen Händen."
+msgstr "Our tower was founded by charcoal burners and smiths after their forest burned down. They replanted it. With their bare hands."
 
 #. Key:	@0012@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0012@"
-msgid "Ich bau es wieder auf. Besser."
-msgstr "I rebuild it. Better."
+msgid "Bei uns gibt man nicht auf. Wir haben einen offenen Kamin, Ambosse als Tische und einen Sessel, der beißt, wenn er dich nicht mag."
+msgstr "We don't give up. We've got an open hearth, anvils for tables and an armchair that bites if it doesn't like you."
 
 #. Key:	@0013@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0013@"
-msgid "Ich such mir ein neues."
-msgstr "I find a new one."
+msgid "Frage an dich: Dein Haus brennt ab. Was machst du am nächsten Morgen?"
+msgstr "Question for you: your house burns down. What do you do the next morning?"
 
 #. Key:	@0014@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0014@"
-msgid "Ich frag, wer es angezündet hat."
-msgstr "I ask who set it on fire."
+msgid "Ich bau es wieder auf. Besser."
+msgstr "I rebuild it. Better."
 
 #. Key:	@0015@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Greta"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0015@"
-msgid "Ha! Siehst du, das ist Aschenhain-Gerede."
-msgstr "Ha! See, that's Ashgrove talk."
+msgid "Ich such mir ein neues."
+msgstr "I find a new one."
 
 #. Key:	@0016@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Greta"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0016@"
-msgid "Auch ehrlich. Wir würden dir trotzdem beim Tragen helfen."
-msgstr "Honest, too. We'd still help you carry your things."
+msgid "Ich frag, wer es angezündet hat."
+msgstr "I ask who set it on fire."
 
 #. Key:	@0017@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0017@"
-msgid "Hm. Das klingt eher nach Silberquell. Oder nach Ärger."
-msgstr "Hm. That sounds more like Silverspring. Or like trouble."
+msgid "Ha! Siehst du, das ist Aschenhain-Gerede."
+msgstr "Ha! See, that's Ashgrove talk."
 
 #. Key:	@0018@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Jonte"
+#. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0018@"
-msgid "Moment, ich bin gleich am Ende der Seite."
-msgstr "One moment, I'm nearly at the end of the page."
+msgid "Auch ehrlich. Wir würden dir trotzdem beim Tragen helfen."
+msgstr "Honest, too. We'd still help you carry your things."
 
 #. Key:	@0019@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Jonte"
+#. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0019@"
-msgid "... So. Jonte Weißdorn, Silberquell, Nordturm. Gestiftet von Gelehrten und Sternkundigen."
-msgstr "... There. Jonte Weißdorn, Silverspring, North Tower. Founded by scholars and stargazers."
+msgid "Hm. Das klingt eher nach Silberquell. Oder nach Ärger."
+msgstr "Hm. That sounds more like Silverspring. Or like trouble."
 
 #. Key:	@001a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@001a@"
-msgid "Unser Gemeinschaftsraum liegt unter der Kuppel des Observatoriums. Nachts sieht man beide Monde durch das Glas. Es ist der schönste Raum der Akademie. Das ist keine Meinung, ich habe es gemessen."
-msgstr "Our common room sits beneath the observatory dome. At night you can see both moons through the glass. It's the most beautiful room in the Academy. That's not an opinion, I measured it."
+msgid "Moment, ich notiere noch. „Golem, Porzellan, vier Komma zwei Minuten.“ Beachtlich."
+msgstr "One moment, I'm still taking notes. “Golem, porcelain, four point two minutes.” Remarkable."
 
 #. Key:	@001b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Aurelia"
+#. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@001b@"
-msgid "Er braucht nicht weiterzureden, Jonte. Silberquell nimmt die Besten. Spätberufene sind selten die Besten."
-msgstr "He needn't go on, Jonte. Silverspring takes the best. Late bloomers are rarely the best."
+msgid "... So. Jonte Weißdorn, Silberquell, Nordturm. Gestiftet von Gelehrten und Sternkundigen."
+msgstr "... There. Jonte Weißdorn, Silverspring, North Tower. Founded by scholars and stargazers."
 
 #. Key:	@001c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@001c@"
-msgid "Aurelia, bitte. Das war unhöflich und statistisch falsch."
-msgstr "Aurelia, please. That was rude and statistically wrong."
+msgid "Unser Gemeinschaftsraum liegt unter der Kuppel des Observatoriums. Nachts sieht man beide Monde durch das Glas. Es ist der schönste Raum der Akademie. Das ist keine Meinung, ich habe es gemessen."
+msgstr "Our common room sits beneath the observatory dome. At night you can see both moons through the glass. It's the most beautiful room in the Academy. That's not an opinion, I measured it."
 
 #. Key:	@001d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Jonte"
+#. InfoMetaData:	"Speaker" : "Aurelia"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@001d@"
-msgid "Meine Frage: Wenn du etwas nicht verstehst, was tust du?"
-msgstr "My question: when you don't understand something, what do you do?"
+msgid "Er braucht nicht weiterzureden, Jonte. Silberquell nimmt die Besten. Spätberufene sind selten die Besten."
+msgstr "He needn't go on, Jonte. Silverspring takes the best. Late bloomers are rarely the best."
 
 #. Key:	@001e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@001e@"
-msgid "Ich lese, bis ich es verstehe."
-msgstr "I read until I understand it."
+msgid "Aurelia, bitte. Das war unhöflich und statistisch falsch."
+msgstr "Aurelia, please. That was rude and statistically wrong."
 
 #. Key:	@001f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@001f@"
-msgid "Ich probier es aus, bis es klappt."
-msgstr "I keep trying until it works."
+msgid "Meine Frage: Wenn du etwas nicht verstehst, was tust du?"
+msgstr "My question: when you don't understand something, what do you do?"
 
 #. Key:	@0020@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0020@"
-msgid "Ich frag jemanden, der es weiß."
-msgstr "I ask someone who knows."
+msgid "Ich lese, bis ich es verstehe."
+msgstr "I read until I understand it."
 
 #. Key:	@0021@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Jonte"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0021@"
-msgid "Wunderbar. Du kannst mein Lesezeichen haben. Ich habe vierzehn."
-msgstr "Wonderful. You can have one of my bookmarks. I have fourteen."
+msgid "Ich probier es aus, bis es klappt."
+msgstr "I keep trying until it works."
 
 #. Key:	@0022@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Jonte"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0022@"
-msgid "Das nennt man auch Experiment. Wir mögen Experimente. Nur nicht in der Bibliothek."
-msgstr "That's also called an experiment. We like experiments. Just not in the library."
+msgid "Ich frag jemanden, der es weiß."
+msgstr "I ask someone who knows."
 
 #. Key:	@0023@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0023@"
-msgid "Kluge Wahl. Am besten mich."
-msgstr "Wise choice. Ideally me."
+msgid "Wunderbar. Du kannst mein Lesezeichen haben. Ich habe vierzehn."
+msgstr "Wonderful. You can have one of my bookmarks. I have fourteen."
 
 #. Key:	@0024@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Fenja"
+#. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0024@"
-msgid "Ich wette zwei Rosinenschnecken, dass du am Ende zu uns kommst."
-msgstr "Two raisin buns says you end up with us."
+msgid "Das nennt man auch Experiment. Wir mögen Experimente. Nur nicht in der Bibliothek."
+msgstr "That's also called an experiment. We like experiments. Just not in the library."
 
 #. Key:	@0025@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Fenja"
+#. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0025@"
-msgid "Fenja Brise. Sturmkamm, Westturm. Gestiftet von Seeleuten und Bergführern aus Tiedmar."
-msgstr "Fenja Brise. Stormcrest, West Tower. Founded by sailors and mountain guides from Tiedmar."
+msgid "Kluge Wahl. Am besten mich."
+msgstr "Wise choice. Ideally me."
 
 #. Key:	@0026@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0026@"
-msgid "Wir haben Hängematten statt Betten, Fenster, die nie zugehen, und ein Windglockenspiel, das man bis Uferlicht hört."
-msgstr "We've got hammocks instead of beds, windows that never close and wind chimes you can hear all the way to Shorelight."
+msgid "Ich wette zwei Rosinenschnecken, dass du am Ende zu uns kommst."
+msgstr "Two raisin buns says you end up with us."
 
 #. Key:	@0027@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0027@"
-msgid "Und mich. Ihr habt mich."
-msgstr "And me. You've got me."
+msgid "Fenja Brise. Sturmkamm, Westturm. Gestiftet von Seeleuten und Bergführern aus Tiedmar."
+msgstr "Fenja Brise. Stormcrest, West Tower. Founded by sailors and mountain guides from Tiedmar."
 
 #. Key:	@0028@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0028@"
-msgid "Ja. Das steht auch im Kleingedruckten."
-msgstr "Yes. That's in the small print too."
+msgid "Wir haben Hängematten statt Betten, Fenster, die nie zugehen, und ein Windglockenspiel, das man bis Uferlicht hört."
+msgstr "We've got hammocks instead of beds, windows that never close and wind chimes you can hear all the way to Shorelight."
 
 #. Key:	@0029@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Fenja"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0029@"
-msgid "Meine Frage: Jemand sagt dir, du darfst etwas nicht. Kein Grund. Einfach nicht."
-msgstr "My question: someone tells you you're not allowed to do something. No reason. Just not."
+msgid "Und mich. Ihr habt mich."
+msgstr "And me. You've got me."
 
 #. Key:	@002a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@002a@"
-msgid "Dann mach ich's erst recht."
-msgstr "Then I definitely do it."
+msgid "Ja. Das steht auch im Kleingedruckten."
+msgstr "Yes. That's in the small print too."
 
 #. Key:	@002b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@002b@"
-msgid "Ich frag nach dem Grund."
-msgstr "I ask for the reason."
+msgid "Meine Frage: Jemand sagt dir, du darfst etwas nicht. Kein Grund. Einfach nicht."
+msgstr "My question: someone tells you you're not allowed to do something. No reason. Just not."
 
 #. Key:	@002c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@002c@"
-msgid "Dann lass ich's."
-msgstr "Then I leave it."
+msgid "Dann mach ich's erst recht."
+msgstr "Then I definitely do it."
 
 #. Key:	@002d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Fenja"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@002d@"
-msgid "Eine von uns! Ich hab's gewusst. Gib mir die Schnecken, Lio."
-msgstr "One of us! I knew it. Hand over the buns, Lio."
+msgid "Ich frag nach dem Grund."
+msgstr "I ask for the reason."
 
 #. Key:	@002e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Fenja"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@002e@"
-msgid "Auch gut. Laut fragen ist bei uns schon halber Widerstand."
-msgstr "Good too. Asking out loud is half a rebellion with us."
+msgid "Dann lass ich's."
+msgstr "Then I leave it."
 
 #. Key:	@002f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@002f@"
-msgid "Ehrlich? Na gut. Du bist trotzdem eingeladen. Unsere Hängematten sind nicht nachtragend."
-msgstr "Really? Fair enough. You're still invited. Our hammocks don't hold grudges."
+msgid "Eine von uns! Ich hab's gewusst. Gib mir die Schnecken, Lio."
+msgstr "One of us! I knew it. Hand over the buns, Lio."
 
 #. Key:	@0030@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Hannes"
+#. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0030@"
-msgid "Hier, nimm eine. Die mit der Rosine obendrauf ist die beste. Hab ich heute Morgen gebacken."
-msgstr "Here, take one. The one with the raisin on top is the best. Baked them this morning."
+msgid "Auch gut. Laut fragen ist bei uns schon halber Widerstand."
+msgstr "Good too. Asking out loud is half a rebellion with us."
 
 #. Key:	@0031@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Hannes"
+#. InfoMetaData:	"Speaker" : "Fenja"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0031@"
-msgid "Hannes Wurzel, Moosgrund, Südturm. Gestiftet von Hütern und Bauern. Unser Gemeinschaftsraum ist halb in der Erde. Da riecht's nach Kräutern und frischem Brot."
-msgstr "Hannes Wurzel, Mossdeep, South Tower. Founded by keepers and farmers. Our common room is half underground. It smells of herbs and fresh bread."
+msgid "Ehrlich? Na gut. Du bist trotzdem eingeladen. Unsere Hängematten sind nicht nachtragend."
+msgstr "Really? Fair enough. You're still invited. Our hammocks don't hold grudges."
 
 #. Key:	@0032@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0032@"
-msgid "Bei uns muss keiner der Beste sein. Man muss nur da sein, wenn einer fällt."
-msgstr "With us, nobody has to be the best. You just have to be there when someone falls."
+msgid "Du blutest an der Hand. Halt mal still. So."
+msgstr "Your hand is bleeding. Hold still. There."
 
 #. Key:	@0033@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 #. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0033@"
-msgid "Meine Frage: Ein Freund hat Mist gebaut. Großen Mist. Was machst du?"
-msgstr "My question: a friend has messed up. Badly. What do you do?"
+msgid "Hier, nimm eine. Die mit der Rosine obendrauf ist die beste. Hab ich heute Morgen gebacken."
+msgstr "Here, take one. The one with the raisin on top is the best. Baked them this morning."
 
 #. Key:	@0034@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0034@"
-msgid "Ich halte zu ihm."
-msgstr "I stand by them."
+msgid "Hannes Wurzel, Moosgrund, Südturm. Gestiftet von Hütern und Bauern. Unser Gemeinschaftsraum ist halb in der Erde. Da riecht's nach Kräutern und frischem Brot."
+msgstr "Hannes Wurzel, Mossdeep, South Tower. Founded by keepers and farmers. Our common room is half underground. It smells of herbs and fresh bread."
 
 #. Key:	@0035@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0035@"
-msgid "Ich sag ihm die Wahrheit, auch wenn's wehtut."
-msgstr "I tell them the truth, even if it hurts."
+msgid "Bei uns muss keiner der Beste sein. Man muss nur da sein, wenn einer fällt."
+msgstr "With us, nobody has to be the best. You just have to be there when someone falls."
 
 #. Key:	@0036@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0036@"
-msgid "Kommt drauf an, wie groß der Mist ist."
-msgstr "Depends how badly they messed up."
+msgid "Meine Frage: Ein Freund hat Mist gebaut. Großen Mist. Was machst du?"
+msgstr "My question: a friend has messed up. Badly. What do you do?"
 
 #. Key:	@0037@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Hannes"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0037@"
-msgid "Das ist Moosgrund. So einfach ist das."
-msgstr "That's Mossdeep. Simple as that."
+msgid "Ich halte zu ihm."
+msgstr "I stand by them."
 
 #. Key:	@0038@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Hannes"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0038@"
-msgid "Das auch. Danach backt man was zusammen."
-msgstr "That too. Then you bake something together."
+msgid "Ich sag ihm die Wahrheit, auch wenn's wehtut."
+msgstr "I tell them the truth, even if it hurts."
 
 #. Key:	@0039@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Hannes"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0039@"
-msgid "Hm. Fair. Ein bisschen Moos bleibt trotzdem an dir hängen."
-msgstr "Hm. Fair. A bit of moss will still stick to you."
+msgid "Kommt drauf an, wie groß der Mist ist."
+msgstr "Depends how badly they messed up."
 
 #. Key:	@003a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@003a@"
-msgid "Und? Leg die Hand auf die Glocke. Sie gibt dann eine Rune dazu. Das ist die ganze Zeremonie. Kein Hut, keine Rede, nur eine Rune."
-msgstr "Well? Put your hand on the bell. It'll give you a rune. That's the whole ceremony. No hat, no speech, just a rune."
+msgid "Das ist Moosgrund. So einfach ist das."
+msgstr "That's Mossdeep. Simple as that."
 
 #. Key:	@003b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@003b@"
-msgid "Aschenhain."
-msgstr "Ashgrove."
+msgid "Das auch. Danach backt man was zusammen."
+msgstr "That too. Then you bake something together."
 
 #. Key:	@003c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Hannes"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@003c@"
-msgid "Silberquell."
-msgstr "Silverspring."
+msgid "Hm. Fair. Ein bisschen Moos bleibt trotzdem an dir hängen."
+msgstr "Hm. Fair. A bit of moss will still stick to you."
 
 #. Key:	@003d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Player"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@003d@"
-msgid "Sturmkamm."
-msgstr "Stormcrest."
+msgid "Ich hab noch nie irgendwo dazugehört. Also gut. Tief Luft holen."
+msgstr "I have never belonged anywhere. All right then. Deep breath."
 
 #. Key:	@003e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@003e@"
-msgid "Moosgrund."
-msgstr "Mossdeep."
+msgid "Und? DU suchst aus, nicht der Turm. Hand auf die Glocke, sie gibt eine Rune dazu, fertig."
+msgstr "So? YOU choose, not the tower. Hand on the bell, it adds a rune, done."
 
 #. Key:	@003f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Greta"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@003f@"
-msgid "JA! Komm her, ich muss dich jetzt umarmen, das ist Pflicht."
-msgstr "YES! Come here, I have to hug you now, it's mandatory."
+msgid "Aschenhain."
+msgstr "Ashgrove."
 
 #. Key:	@0040@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Jonte"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0040@"
-msgid "Herzlich willkommen. Ich hab dir schon ein Lesezeichen reserviert."
-msgstr "A warm welcome. I've already reserved a bookmark for you."
+msgid "Silberquell."
+msgstr "Silverspring."
 
 #. Key:	@0041@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Aurelia"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0041@"
-msgid "... Na schön. Dann sitzen wir eben am selben Tisch."
-msgstr "... Very well. Then we'll just have to sit at the same table."
+msgid "Sturmkamm."
+msgstr "Stormcrest."
 
 #. Key:	@0042@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Fenja"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0042@"
-msgid "Schnecken, Lio. Her damit."
-msgstr "Buns, Lio. Hand them over."
+msgid "Moosgrund."
+msgstr "Mossdeep."
 
 #. Key:	@0043@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Greta"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0043@"
-msgid "Ich hab nie gegen dich gewettet! Ich hab auf dich gewettet!"
-msgstr "I never bet against you! I bet on you!"
+msgid "JA! Komm her, ich muss dich jetzt umarmen, das ist Pflicht."
+msgstr "YES! Come here, I have to hug you now, it's mandatory."
 
 #. Key:	@0044@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Hannes"
+#. InfoMetaData:	"Speaker" : "Jonte"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0044@"
-msgid "Schön! Ich mach dir heute Abend ein Bett direkt am Ofen klar."
-msgstr "Lovely! I'll make you up a bed right by the oven tonight."
+msgid "Herzlich willkommen. Ich hab dir schon ein Lesezeichen reserviert."
+msgstr "A warm welcome. I've already reserved a bookmark for you."
 
 #. Key:	@0045@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Aurelia"
 #: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
 msgctxt "D_M102_TurmsprecherStrings,@0045@"
+msgid "... Na schön. Dann sitzen wir eben am selben Tisch."
+msgstr "... Very well. Then we'll just have to sit at the same table."
+
+#. Key:	@0046@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+#. InfoMetaData:	"Speaker" : "Fenja"
+#: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+msgctxt "D_M102_TurmsprecherStrings,@0046@"
+msgid "Schnecken, Lio. Her damit."
+msgstr "Buns, Lio. Hand them over."
+
+#. Key:	@0047@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+msgctxt "D_M102_TurmsprecherStrings,@0047@"
+msgid "Ich hab nie gegen dich gewettet! Ich hab auf dich gewettet!"
+msgstr "I never bet against you! I bet on you!"
+
+#. Key:	@0048@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+#. InfoMetaData:	"Speaker" : "Hannes"
+#: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+msgctxt "D_M102_TurmsprecherStrings,@0048@"
+msgid "Schön! Ich mach dir heute Abend ein Bett direkt am Ofen klar."
+msgstr "Lovely! I'll make you up a bed right by the oven tonight."
+
+#. Key:	@0049@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M102_TurmsprecherStrings.D_M102_TurmsprecherStrings
+msgctxt "D_M102_TurmsprecherStrings,@0049@"
 msgid "Na los, deine Glocke wartet. Hand drauf!"
 msgstr "Go on, your bell is waiting. Hand on it!"
 
@@ -991,115 +1401,138 @@ msgstr "Magister Ollendorf"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0004@"
-msgid "Nun? Welche Grundrune ist das?"
-msgstr "Well? Which Prime Rune is it?"
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0005@"
-msgid "Firn. Er leuchtet kalt und hell."
-msgstr "Rime. It glows cold and bright."
+msgid "Nun? Welche Grundrune ist das?"
+msgstr "Well? Which Prime Rune is it?"
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0006@"
-msgid "Keine Ahnung. Glut?"
-msgstr "No idea. Ember?"
+msgid "Firn. Er leuchtet kalt und hell."
+msgstr "Rime. It glows cold and bright."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0007@"
-msgid "Er leuchtet wie ... Wasser, das gefriert."
-msgstr "It glows like ... water as it freezes."
+msgid "Keine Ahnung. Glut?"
+msgstr "No idea. Ember?"
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0008@"
-msgid "Richtig. Woher wissen Sie das?"
-msgstr "Correct. How do you know that?"
+msgid "Er leuchtet wie ... Wasser, das gefriert."
+msgstr "It glows like ... water as it freezes."
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0009@"
-msgid "... Gleichgültig. Weiter."
-msgstr "... Never mind. Moving on."
+msgid "Richtig. Woher wissen Sie das?"
+msgstr "Correct. How do you know that?"
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@000a@"
-msgid "Falsch. Aber Sie haben geraten, statt zu schweigen. Das ist ein Anfang."
-msgstr "Wrong. But you guessed instead of staying silent. That's a start."
+msgid "... Gleichgültig. Weiter."
+msgstr "... Never mind. Moving on."
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@000b@"
-msgid "Firn. Hübsch formuliert. Nächstes Mal bitte nur der Name."
-msgstr "Rime. Nicely put. Next time, just the name, please."
+msgid "Falsch. Aber Sie haben geraten, statt zu schweigen. Das ist ein Anfang."
+msgstr "Wrong. But you guessed instead of staying silent. That's a start."
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@000c@"
-msgid "Nun: Leichtschein. Drei Grundrunen. Strom, Glanz, Wachs. Mit diesem Siegel heben Sie eine Feder an. Nur eine Feder. Nicht den Tisch."
-msgstr "Now: Feather Shine. Three Prime Runes. Surge, Gleam, Growth. With this Sigil you lift a feather. One feather. Not the desk."
+msgid "Firn. Hübsch formuliert. Nächstes Mal bitte nur der Name."
+msgstr "Rime. Nicely put. Next time, just the name, please."
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Ollendorf"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@000d@"
-msgid "Verzeihung! Verzeihung, Edda, meine Tische sind ... ach du liebe Güte, die sind hier?"
-msgstr "Excuse me! Excuse me, Edda, my desks are ... oh, good gracious, they're here?"
+msgid "Nun: Leichtschein. Drei Grundrunen. Strom, Glanz, Wachs. Mit diesem Siegel heben Sie eine Feder an. Nur eine Feder. Nicht den Tisch."
+msgstr "Now: Feather Shine. Three Prime Runes. Surge, Gleam, Growth. With this Sigil you lift a feather. One feather. Not the desk."
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Ollendorf"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@000e@"
-msgid "Ihre Tische stehen auf meinen Schülern, Pim."
-msgstr "Your desks are sitting on my students, Pim."
+msgid "Verzeihung! Verzeihung, Edda, meine Tische sind ... ach du liebe Güte, die sind hier?"
+msgstr "Excuse me! Excuse me, Edda, my desks are ... oh, good gracious, they're here?"
 
 #. Key:	@000f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Ollendorf"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@000f@"
-msgid "Sie langweilen sich so schnell! Ich hab nur kurz über Grenzflächenwandlung gesprochen!"
-msgstr "They get bored so quickly! I only talked about interface transmutation for a moment!"
+msgid "Ihre Tische stehen auf meinen Schülern, Pim."
+msgstr "Your desks are sitting on my students, Pim."
 
 #. Key:	@0010@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Ollendorf"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0010@"
-msgid "Klasse. Leichtschein. Nicht auf die Feder. Auf die Tische. Bringen Sie sie Magister Ollendorf zurück."
-msgstr "Class. Feather Shine. Not on the feather. On the desks. Return them to Magister Ollendorf."
+msgid "Sie langweilen sich so schnell! Ich hab nur kurz über Grenzflächenwandlung gesprochen!"
+msgstr "They get bored so quickly! I only talked about interface transmutation for a moment!"
 
 #. Key:	@0011@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
 msgctxt "D_M103_Edda_GriffelStrings,@0011@"
+msgid "Klasse. Leichtschein. Nicht auf die Feder. Auf die Tische. Bringen Sie sie Magister Ollendorf zurück."
+msgstr "Class. Feather Shine. Not on the feather. On the desks. Return them to Magister Ollendorf."
+
+#. Key:	@0012@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
+msgctxt "D_M103_Edda_GriffelStrings,@0012@"
 msgid "Das ist die beste erste Stunde aller Zeiten."
 msgstr "Best first lesson ever."
+
+#. Key:	@0013@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
+msgctxt "D_M103_Edda_GriffelStrings,@0013@"
+msgid "Fliehen die öfter?"
+msgstr "Do they run away often?"
+
+#. Key:	@0014@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
+#. InfoMetaData:	"Speaker" : "Ollendorf"
+#: /Game/Data/Dialogues/Akt1/D_M103_Edda_GriffelStrings.D_M103_Edda_GriffelStrings
+msgctxt "D_M103_Edda_GriffelStrings,@0014@"
+msgid "Nur dienstags. Meistens dienstags. Heute ist Montag. Oje."
+msgstr "Only on Tuesdays. Mostly on Tuesdays. Today is Monday. Oh dear."
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
@@ -1117,51 +1550,82 @@ msgstr "Lio"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
-#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 msgctxt "D_M103_EddaStrings,@0003@"
-msgid "Setzen. Hände auf den Tisch. Nicht auf den Nachbarn, Herr Vandermeer."
-msgstr "Sit. Hands on the desk. Not on your neighbour, Mr Vandermeer."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 msgctxt "D_M103_EddaStrings,@0004@"
-msgid "Drei Gesetze. Wer sie heute nicht lernt, lernt sie später schmerzhaft."
-msgstr "Three laws. Whoever doesn't learn them today will learn them painfully later."
+msgid "Setzen. Hände auf den Tisch. Nicht auf den Nachbarn, Herr Vandermeer."
+msgstr "Sit. Hands on the desk. Not on your neighbour, Mr Vandermeer."
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 msgctxt "D_M103_EddaStrings,@0005@"
-msgid "Erstens: Alles trägt ein Muster. Zweitens: Jedes Siegel braucht Atem, Hände und eine Grundrune. Drittens: Kein Zeichen verlischt ganz."
-msgstr "First: everything bears a pattern. Second: every Sigil needs breath, hands and a Prime Rune. Third: no mark ever fades completely."
+msgid "Drei Gesetze. Wer sie heute nicht lernt, lernt sie später schmerzhaft."
+msgstr "Three laws. Whoever doesn't learn them today will learn them painfully later."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 msgctxt "D_M103_EddaStrings,@0006@"
-msgid "Und was passiert mit dem Zeichen, wenn es nicht verschwindet?"
-msgstr "And what happens to the mark if it doesn't disappear?"
+msgid "Erstens: Alles trägt ein Muster. Zweitens: Jedes Siegel braucht Atem, Hände und eine Grundrune. Drittens: Kein Zeichen verlischt ganz."
+msgstr "First: everything bears a pattern. Second: every Sigil needs breath, hands and a Prime Rune. Third: no mark ever fades completely."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 msgctxt "D_M103_EddaStrings,@0007@"
-msgid "Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet."
-msgstr "It keeps glowing. Somewhere. That is why one thinks before one draws."
+msgid "Und was passiert mit dem Zeichen, wenn es nicht verschwindet?"
+msgstr "And what happens to the mark if it doesn't disappear?"
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
 msgctxt "D_M103_EddaStrings,@0008@"
+msgid "Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet."
+msgstr "It keeps glowing. Somewhere. That is why one thinks before one draws."
+
+#. Key:	@0009@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+msgctxt "D_M103_EddaStrings,@0009@"
+msgid "Und wer in die Luft greift, tut das hier drin bitte nicht. Niemand Bestimmtes ist gemeint."
+msgstr "And anyone who reaches into thin air will kindly not do so in here. No one in particular is meant."
+
+#. Key:	@000a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+msgctxt "D_M103_EddaStrings,@000a@"
 msgid "Sie da. Spätberufen, nicht wahr? Nehmen Sie die Runengriffel. Schlagen Sie sie an. Und sagen Sie mir, welcher Grundrune das ist."
 msgstr "You there. A late bloomer, aren't you? Take the Rune Stylus. Strike it. And tell me which Prime Rune that is."
+
+#. Key:	@000b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+msgctxt "D_M103_EddaStrings,@000b@"
+msgid "Ich? Jetzt gleich?"
+msgstr "Me? Right now?"
+
+#. Key:	@000c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M103_EddaStrings.D_M103_EddaStrings
+msgctxt "D_M103_EddaStrings,@000c@"
+msgid "Nein. Gestern."
+msgstr "No. Yesterday."
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
@@ -1179,129 +1643,152 @@ msgstr "Classmate Bertil"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0003@"
-msgid "Kreis bilden. Nicht so. Kreis. Rund. Wie ein Schild."
-msgstr "Form a circle. Not like that. A circle. Round. Like a shield."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0004@"
-msgid "Ich bin Grell. Ich bringe Ihnen nicht bei zu gewinnen. Ich bringe Ihnen bei zu überleben. Das ist mehr wert."
-msgstr "I am Grell. I won't teach you to win. I'll teach you to survive. That's worth more."
+msgid "Kreis bilden. Nicht so. Kreis. Rund. Wie ein Schild."
+msgstr "Form a circle. Not like that. A circle. Round. Like a shield."
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0005@"
-msgid "Runenschild. Hand hoch, Finger gespreizt, Glanz, Grund, Firn. Und dann warten. Der Angriff kommt. Sie hören ihn, bevor Sie ihn sehen."
-msgstr "Rune Shield. Hand up, fingers spread, Gleam, Bedrock, Rime. And then wait. The attack is coming. You'll hear it before you see it."
+msgid "Ich bin Grell. Ich bringe Ihnen nicht bei zu gewinnen. Ich bringe Ihnen bei zu überleben. Das ist mehr wert."
+msgstr "I am Grell. I won't teach you to win. I'll teach you to survive. That's worth more."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0006@"
-msgid "Wer genau im richtigen Moment pariert, bekommt einen Reinschein. Wer zu früh pariert, bekommt einen Sandsack ins Gesicht."
-msgstr "Parry at exactly the right moment and you earn a Pure Shine. Parry too early and you earn a sandbag to the face."
+msgid "Runenschild. Hand hoch, Finger gespreizt, Glanz, Grund, Firn. Und dann warten. Der Angriff kommt. Sie hören ihn, bevor Sie ihn sehen."
+msgstr "Rune Shield. Hand up, fingers spread, Gleam, Bedrock, Rime. And then wait. The attack is coming. You'll hear it before you see it."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Schueler"
+#. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0007@"
-msgid "Meister Grell, haben Sie schon mal echt gekämpft? Also richtig?"
-msgstr "Master Grell, have you ever fought for real? I mean properly?"
+msgid "Wer genau im richtigen Moment pariert, bekommt einen Reinschein. Wer zu früh pariert, bekommt einen Sandsack ins Gesicht."
+msgstr "Parry at exactly the right moment and you earn a Pure Shine. Parry too early and you earn a sandbag to the face."
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Grell"
+#. InfoMetaData:	"Speaker" : "Player"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0008@"
-msgid "An einer Sperrzone."
-msgstr "At a Sealed Zone."
+msgid "Und wer gar nicht pariert?"
+msgstr "And if you do not parry at all?"
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0009@"
-msgid "Nächste Frage."
-msgstr "Next question."
+msgid "Zwei Sandsäcke."
+msgstr "Two sandbags."
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Schueler"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@000a@"
-msgid "Was ist eine Sperrz..."
-msgstr "What's a Sealed Zo..."
+msgid "Meister Grell, haben Sie schon mal echt gekämpft? Also richtig?"
+msgstr "Master Grell, have you ever fought for real? I mean properly?"
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@000b@"
-msgid "Nächste. Frage."
-msgstr "Next. Question."
+msgid "An einer Sperrzone."
+msgstr "At a Sealed Zone."
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 #. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@000c@"
-msgid "Sie. Vortreten. Puppen, los."
-msgstr "You. Step forward. Dummies, go."
+msgid "Nächste Frage."
+msgstr "Next question."
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Schueler"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@000d@"
-msgid "(Nicken und Hand heben)"
-msgstr "(Nod and raise a hand)"
+msgid "Was ist eine Sperrz..."
+msgstr "What's a Sealed Zo..."
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@000e@"
-msgid "Kann ich erst zuschauen?"
-msgstr "Can I watch first?"
+msgid "Nächste. Frage."
+msgstr "Next. Question."
 
 #. Key:	@000f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Grell"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@000f@"
-msgid "Ich bin bereit."
-msgstr "I'm ready."
+msgid "Sie. Vortreten. Puppen, los."
+msgstr "You. Step forward. Dummies, go."
 
 #. Key:	@0010@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Grell"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0010@"
-msgid "Gut. Kein Gerede."
-msgstr "Good. No chatter."
+msgid "(Nicken und Hand heben)"
+msgstr "(Nod and raise a hand)"
 
 #. Key:	@0011@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Grell"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0011@"
-msgid "Nein. Zuschauen lernt man im Grab."
-msgstr "No. Watching is what you learn in the grave."
+msgid "Kann ich erst zuschauen?"
+msgstr "Can I watch first?"
 
 #. Key:	@0012@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
-#. InfoMetaData:	"Speaker" : "Grell"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
 msgctxt "D_M103_GrellStrings,@0012@"
+msgid "Ich bin bereit."
+msgstr "I'm ready."
+
+#. Key:	@0013@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
+#. InfoMetaData:	"Speaker" : "Grell"
+#: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
+msgctxt "D_M103_GrellStrings,@0013@"
+msgid "Gut. Kein Gerede."
+msgstr "Good. No chatter."
+
+#. Key:	@0014@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
+#. InfoMetaData:	"Speaker" : "Grell"
+#: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
+msgctxt "D_M103_GrellStrings,@0014@"
+msgid "Nein. Zuschauen lernt man im Grab."
+msgstr "No. Watching is what you learn in the grave."
+
+#. Key:	@0015@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
+#. InfoMetaData:	"Speaker" : "Grell"
+#: /Game/Data/Dialogues/Akt1/D_M103_GrellStrings.D_M103_GrellStrings
+msgctxt "D_M103_GrellStrings,@0015@"
 msgid "Das sagen alle. Zeigen Sie es."
 msgstr "They all say that. Show me."
 
@@ -1321,115 +1808,138 @@ msgstr "Kettle Klaus"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0003@"
-msgid "Pssst. Komm her. Ich hab heute was gelernt. Nicht im Unterricht. Von einem Drittklässler. Gegen Rosinenschnecke."
-msgstr "Psst. Come here. I learned something today. Not in class. From a third-year. For a raisin bun."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0004@"
-msgid "Kitzelschein. Wachs und Strom, ganz leicht, mit dem kleinen Finger. Schau."
-msgstr "Tickleglow. Growth and Surge, really light, with your little finger. Watch."
+msgid "Pssst. Komm her. Ich hab heute was gelernt. Nicht im Unterricht. Von einem Drittklässler. Gegen Rosinenschnecke."
+msgstr "Psst. Come here. I learned something today. Not in class. From a third-year. For a raisin bun."
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "KesselKlaus"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0005@"
-msgid "Was machst du da mit deinem Fi... hihi... HIHIHI... hör auf... HÖR AUF... ich koche über... HIHIHI..."
-msgstr "What are you doing with your fi... hehe... HEHEHE... stop it... STOP IT... I'm boiling over... HEHEHE..."
+msgid "Kitzelschein. Wachs und Strom, ganz leicht, mit dem kleinen Finger. Schau."
+msgstr "Tickleglow. Growth and Surge, really light, with your little finger. Watch."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0006@"
-msgid "Ich bin ein Genie. Sag, dass ich ein Genie bin."
-msgstr "I'm a genius. Say I'm a genius."
+msgid "Was machst du da mit deinem Fi... hihi... HIHIHI... hör auf... HÖR AUF... ich koche über... HIHIHI..."
+msgstr "What are you doing with your fi... hehe... HEHEHE... stop it... STOP IT... I'm boiling over... HEHEHE..."
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0007@"
-msgid "Du bist ein Genie."
-msgstr "You're a genius."
+msgid "Ich bin ein Genie. Sag, dass ich ein Genie bin."
+msgstr "I'm a genius. Say I'm a genius."
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0008@"
-msgid "Du bist ein Spiegelkopf. Er kocht über!"
-msgstr "You're a menace. He's boiling over!"
+msgid "Du bist ein Genie."
+msgstr "You're a genius."
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0009@"
-msgid "Zeig's mir."
-msgstr "Show me."
+msgid "Du bist ein Spiegelkopf. Er kocht über!"
+msgstr "You're a menace. He's boiling over!"
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@000a@"
-msgid "Ich weiß. Danke. Das musste nur mal jemand laut sagen."
-msgstr "I know. Thanks. Someone just had to say it out loud."
+msgid "Zeig's mir."
+msgstr "Show me."
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@000b@"
-msgid "Ein genialer Spiegelkopf. Ich nehm beides."
-msgstr "A brilliant menace. I'll take both."
+msgid "Ich weiß. Danke. Das musste nur mal jemand laut sagen."
+msgstr "I know. Thanks. Someone just had to say it out loud."
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@000c@"
-msgid "Ha! Ich wusste, du bist einer von den Guten. Kleiner Finger. Leicht. Nicht wie Grell."
-msgstr "Ha! I knew you were one of the good ones. Little finger. Light. Not like Grell."
+msgid "Ein genialer Spiegelkopf. Ich nehm beides."
+msgstr "A brilliant menace. I'll take both."
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "KesselKlaus"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@000d@"
-msgid "Ich merk mir eure Gesichter. Ich merk mir ALLE Gesichter."
-msgstr "I'll remember your faces. I remember ALL the faces."
+msgid "Ha! Ich wusste, du bist einer von den Guten. Kleiner Finger. Leicht. Nicht wie Grell."
+msgstr "Ha! I knew you were one of the good ones. Little finger. Light. Not like Grell."
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "KesselKlaus"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@000e@"
-msgid "Er sagt das jeden Abend. Glaub ich. Ich bin seit zwei Tagen hier."
-msgstr "He says that every evening. I think. I've been here two days."
+msgid "Ich merk mir eure Gesichter. Ich merk mir ALLE Gesichter."
+msgstr "I'll remember your faces. I remember ALL the faces."
 
 #. Key:	@000f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@000f@"
-msgid "Weißt du ... meine Schwester hat mir das Schnippen beigebracht. Mit sechs. Ich hab mir dabei fast die Augenbrauen abgefackelt."
-msgstr "You know ... my sister taught me how to snap. When I was six. I nearly singed my eyebrows off."
+msgid "Er sagt das jeden Abend. Glaub ich. Ich bin seit zwei Tagen hier."
+msgstr "He says that every evening. I think. I've been here two days."
 
 #. Key:	@0010@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
 msgctxt "D_M103_LioStrings,@0010@"
-msgid "Egal. Morgen ist Schlagsiegel. Brams brüllt angeblich so laut, dass die Glocken mitschwingen."
-msgstr "Whatever. Tomorrow's Strike Sigil. Apparently Brams roars so loud the bells ring along."
+msgid "Weißt du ... meine Schwester hat mir das Schnippen beigebracht. Mit sechs. Ich hab mir dabei fast die Augenbrauen abgefackelt."
+msgstr "You know ... my sister taught me how to snap. When I was six. I nearly singed my eyebrows off."
+
+#. Key:	@0011@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
+#. InfoMetaData:	"Speaker" : "Player"
+#: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
+msgctxt "D_M103_LioStrings,@0011@"
+msgid "Was ist mit deiner Schwester?"
+msgstr "What happened to your sister?"
+
+#. Key:	@0012@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
+msgctxt "D_M103_LioStrings,@0012@"
+msgid "... Ein andermal. Versprochen."
+msgstr "... Another time. Promise."
+
+#. Key:	@0013@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M103_LioStrings.D_M103_LioStrings
+msgctxt "D_M103_LioStrings,@0013@"
+msgid "Egal. Sag mal ... gehört der Falter da dir? Der graue?"
+msgstr "Never mind. Say ... is that moth yours? The grey one?"
 
 #. Key:	@0001@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
@@ -1447,315 +1957,346 @@ msgstr "Lio"
 
 #. Key:	@0003@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0003@"
-msgid "Die Tische stehen. Die Klasse sitzt. Überraschend."
-msgstr "The desks are standing. The class is sitting. Surprising."
+msgid "Du"
+msgstr "You"
 
 #. Key:	@0004@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0004@"
-msgid "Letzte Übung. Kein Lehrbuch. Greifen Sie eine Grundrune und zeichnen Sie einfach irgendetwas auf Ihre Kerze."
-msgstr "Final exercise. No textbook. Reach for a Prime Rune and simply draw something onto your candle."
+msgid "Die Tische stehen. Die Klasse sitzt. Überraschend."
+msgstr "The desks are standing. The class is sitting. Surprising."
 
 #. Key:	@0005@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0005@"
-msgid "Einfach irgendwas? Das ist mein bestes Fach!"
-msgstr "Simply anything? That's my best subject!"
+msgid "Letzte Übung. Kein Lehrbuch. Greifen Sie eine Grundrune und zeichnen Sie einfach irgendetwas auf Ihre Kerze."
+msgstr "Final exercise. No textbook. Reach for a Prime Rune and simply draw something onto your candle."
 
 #. Key:	@0006@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0006@"
-msgid "Sie zuerst, Spätberufen. Welche Grundrune?"
-msgstr "You first, late bloomer. Which Prime Rune?"
+msgid "Einfach irgendwas? Das ist mein bestes Fach!"
+msgstr "Simply anything? That's my best subject!"
 
 #. Key:	@0007@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0007@"
-msgid "Glut"
-msgstr "Ember"
+msgid "Sie zuerst, Spätberufen. Welche Grundrune?"
+msgstr "You first, late bloomer. Which Prime Rune?"
 
 #. Key:	@0008@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0008@"
-msgid "Firn"
-msgstr "Rime"
+msgid "Glut"
+msgstr "Ember"
 
 #. Key:	@0009@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0009@"
-msgid "Strom"
-msgstr "Surge"
+msgid "Firn"
+msgstr "Rime"
 
 #. Key:	@000a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@000a@"
-msgid "Quell"
-msgstr "Spring"
+msgid "Strom"
+msgstr "Surge"
 
 #. Key:	@000b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@000b@"
-msgid "Grund"
-msgstr "Ground"
+msgid "Quell"
+msgstr "Spring"
 
 #. Key:	@000c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@000c@"
-msgid "Wachs"
-msgstr "Growth"
+msgid "Grund"
+msgstr "Ground"
 
 #. Key:	@000d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@000d@"
-msgid "Glanz"
-msgstr "Gleam"
+msgid "Wachs"
+msgstr "Growth"
 
 #. Key:	@000e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@000e@"
-msgid "Glut. Mutig. Die Augenbrauen wachsen nach."
-msgstr "Ember. Brave. Eyebrows grow back."
+msgid "Glanz"
+msgstr "Gleam"
 
 #. Key:	@000f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@000f@"
-msgid "Firn. Dann friert wenigstens nur die Tinte ein."
-msgstr "Rime. At least only the ink will freeze."
+msgid "Glut. Mutig. Die Augenbrauen wachsen nach."
+msgstr "Ember. Brave. Eyebrows grow back."
 
 #. Key:	@0010@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0010@"
-msgid "Strom. Bitte nicht in Richtung der Fenster."
-msgstr "Surge. Not towards the windows, please."
+msgid "Firn. Dann friert wenigstens nur die Tinte ein."
+msgstr "Rime. At least only the ink will freeze."
 
 #. Key:	@0011@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0011@"
-msgid "Quell. Herr Vandermeer, nehmen Sie das Heft vom Tisch."
-msgstr "Spring. Mr Vandermeer, move your notebook off the desk."
+msgid "Strom. Bitte nicht in Richtung der Fenster."
+msgstr "Surge. Not towards the windows, please."
 
 #. Key:	@0012@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0012@"
-msgid "Grund. Geduldig. Das sieht man hier selten."
-msgstr "Ground. Patient. One rarely sees that here."
+msgid "Quell. Herr Vandermeer, nehmen Sie das Heft vom Tisch."
+msgstr "Spring. Mr Vandermeer, move your notebook off the desk."
 
 #. Key:	@0013@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0013@"
-msgid "Wachs. Falls das Pult Blätter treibt, gehört es Ihnen."
-msgstr "Growth. If the desk sprouts leaves, it is yours."
+msgid "Grund. Geduldig. Das sieht man hier selten."
+msgstr "Ground. Patient. One rarely sees that here."
 
 #. Key:	@0014@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0014@"
-msgid "Glanz. Machen Sie die Augen zu, bevor es blitzt."
-msgstr "Gleam. Close your eyes before it flashes."
+msgid "Wachs. Falls das Pult Blätter treibt, gehört es Ihnen."
+msgstr "Growth. If the desk sprouts leaves, it is yours."
 
 #. Key:	@0015@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0015@"
-msgid "Und wie wecken Sie sie?"
-msgstr "And how will you wake it?"
+msgid "Glanz. Machen Sie die Augen zu, bevor es blitzt."
+msgstr "Gleam. Close your eyes before it flashes."
 
 #. Key:	@0016@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Player (Choice)"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0016@"
-msgid "Schnippen"
-msgstr "Snap"
+msgid "Und wie wecken Sie sie?"
+msgstr "And how will you wake it?"
 
 #. Key:	@0017@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0017@"
-msgid "Tippen"
-msgstr "Tap"
+msgid "Schnippen"
+msgstr "Snap"
 
 #. Key:	@0018@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0018@"
-msgid "Streichen"
-msgstr "Stroke"
+msgid "Tippen"
+msgstr "Tap"
 
 #. Key:	@0019@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0019@"
-msgid "Kreisen"
-msgstr "Circle"
+msgid "Streichen"
+msgstr "Stroke"
 
 #. Key:	@001a@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@001a@"
-msgid "Pusten"
-msgstr "Blow"
+msgid "Kreisen"
+msgstr "Circle"
 
 #. Key:	@001b@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@001b@"
-msgid "Summen"
-msgstr "Hum"
+msgid "Pusten"
+msgstr "Blow"
 
 #. Key:	@001c@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@001c@"
-msgid "Pfeifen"
-msgstr "Whistle"
+msgid "Summen"
+msgstr "Hum"
 
 #. Key:	@001d@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Player (Choice)"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@001d@"
-msgid "Der Schnipp-Meister von Boot sieben!"
-msgstr "The snapping champion of boat seven!"
+msgid "Pfeifen"
+msgstr "Whistle"
 
 #. Key:	@001e@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@001e@"
-msgid "Ganz sachte. Wie bei einem schlafenden Drachen."
-msgstr "Ever so gently. Like with a sleeping dragon."
+msgid "Der Schnipp-Meister von Boot sieben!"
+msgstr "The snapping champion of boat seven!"
 
 #. Key:	@001f@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@001f@"
-msgid "Sie schnurrt! Kerzen können schnurren?"
-msgstr "It purrs! Candles can purr?"
+msgid "Ganz sachte. Wie bei einem schlafenden Drachen."
+msgstr "Ever so gently. Like with a sleeping dragon."
 
 #. Key:	@0020@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0020@"
-msgid "Mir wird vom Zuschauen schwindelig."
-msgstr "I get dizzy just watching."
+msgid "Sie schnurrt! Kerzen können schnurren?"
+msgstr "It purrs! Candles can purr?"
 
 #. Key:	@0021@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0021@"
-msgid "Kerze anpusten, damit sie angeht. Klar. Warum nicht."
-msgstr "Blowing on a candle to light it. Sure. Why not."
+msgid "Mir wird vom Zuschauen schwindelig."
+msgstr "I get dizzy just watching."
 
 #. Key:	@0022@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0022@"
-msgid "Ich kenn das Lied! Glaub ich. Nein. Doch!"
-msgstr "I know that tune! I think. No. Yes!"
+msgid "Kerze anpusten, damit sie angeht. Klar. Warum nicht."
+msgstr "Blowing on a candle to light it. Sure. Why not."
 
 #. Key:	@0023@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0023@"
-msgid "Klausi wird neidisch."
-msgstr "Klausi is going to be jealous."
+msgid "Ich kenn das Lied! Glaub ich. Nein. Doch!"
+msgstr "I know that tune! I think. No. Yes!"
 
 #. Key:	@0024@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0024@"
-msgid "Es klappt! Deine Kerze tanzt! Meine raucht nur."
-msgstr "It works! Your candle is dancing! Mine just smokes."
+msgid "Klausi wird neidisch."
+msgstr "Klausi is going to be jealous."
 
 #. Key:	@0025@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0025@"
-msgid "... Moment. War die Flamme eben grau?"
-msgstr "... One moment. Was that flame just grey?"
+msgid "Es klappt! Deine Kerze tanzt! Meine raucht nur."
+msgstr "It works! Your candle is dancing! Mine just smokes."
 
 #. Key:	@0026@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0026@"
-msgid "Grau? Ich hab nichts gesehen."
-msgstr "Grey? I didn't see anything."
+msgid "... Moment. War die Flamme eben grau?"
+msgstr "... One moment. Was that flame just grey?"
 
 #. Key:	@0027@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Edda"
+#. InfoMetaData:	"Speaker" : "Lio"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0027@"
-msgid "... Nein. Das Licht. Es war das Licht."
-msgstr "... No. The light. It was the light."
+msgid "Grau? Ich hab nichts gesehen."
+msgstr "Grey? I didn't see anything."
 
 #. Key:	@0028@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 #. InfoMetaData:	"Speaker" : "Edda"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0028@"
-msgid "Das stand nicht im Lehrplan. Gut."
-msgstr "That was not in the curriculum. Good."
+msgid "... Nein. Das Licht. Es war das Licht."
+msgstr "... No. The light. It was the light."
 
 #. Key:	@0029@
 #. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
-#. InfoMetaData:	"Speaker" : "Lio"
+#. InfoMetaData:	"Speaker" : "Player"
 #: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
 msgctxt "D_M103_ProbierenStrings,@0029@"
-msgid "Sie hat „gut“ gesagt! Zu dir! Schreib dir das Datum auf!"
-msgstr "She said “good”! To you! Write down the date!"
+msgid "Ich hab es auch gesehen. Grau."
+msgstr "I saw it too. Grey."
+
+#. Key:	@002a@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+msgctxt "D_M103_ProbierenStrings,@002a@"
+msgid "Dann haben wir beide nichts gesehen."
+msgstr "Then neither of us saw anything."
+
+#. Key:	@002b@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+msgctxt "D_M103_ProbierenStrings,@002b@"
+msgid "Das stand nicht im Lehrplan. Gut."
+msgstr "That was not in the curriculum. Good."
+
+#. Key:	@002c@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+#. InfoMetaData:	"Speaker" : "Lio"
+#: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+msgctxt "D_M103_ProbierenStrings,@002c@"
+msgid "Sie hat „gut“ gesagt! Zu dir! Schreib dir das ... äh. Magistra? Jetzt sind ALLE Kerzen grau."
+msgstr "She said “good”! To you! Write down the ... er. Magistra? Now ALL the candles are grey."
+
+#. Key:	@002d@
+#. SourceLocation:	/Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+#. InfoMetaData:	"Speaker" : "Edda"
+#: /Game/Data/Dialogues/Akt1/D_M103_ProbierenStrings.D_M103_ProbierenStrings
+msgctxt "D_M103_ProbierenStrings,@002d@"
+msgid "Schnippen. Alle fünf. SOFORT."
+msgstr "Snap. All five. AT ONCE."
 
 #. Key:	Surrender
 #. SourceLocation:	Source/Ewigfels/Private/AI/EwigfelsBossComponent.cpp(232)
@@ -1765,29 +2306,29 @@ msgid "{0} gibt auf."
 msgstr "{0} gives up."
 
 #. Key:	DefaultName
-#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(185)
-#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(185)
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(186)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(186)
 msgctxt "EwigfelsLook,DefaultName"
 msgid "Novize"
 msgstr "Novice"
 
 #. Key:	NoCatalog
-#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(223)
-#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(223)
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(224)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(224)
 msgctxt "EwigfelsLook,NoCatalog"
 msgid "Kein Katalog geladen."
 msgstr "No catalogue loaded."
 
 #. Key:	TooFar
-#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(241)
-#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(241)
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(242)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(242)
 msgctxt "EwigfelsLook,TooFar"
 msgid "Du bist zu weit vom Spiegel weg."
 msgstr "You're too far from the mirror."
 
 #. Key:	NoMoney
-#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(253)
-#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(253)
+#. SourceLocation:	Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(254)
+#: Source/Ewigfels/Private/Appearance/EwigfelsAppearanceComponent.cpp(254)
 msgctxt "EwigfelsLook,NoMoney"
 msgid "Das kannst du dir noch nicht leisten."
 msgstr "You can't afford that yet."
@@ -1842,50 +2383,50 @@ msgid "„{0}“ ist noch nicht freigeschaltet."
 msgstr "\"{0}\" isn't unlocked yet."
 
 #. Key:	NoAtem
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1174)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1174)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1181)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1181)
 msgctxt "EwigfelsCharacter,NoAtem"
 msgid "Kein Atem"
 msgstr "Out of breath"
 
 #. Key:	Cooldown
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1177)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1177)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1184)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1184)
 msgctxt "EwigfelsCharacter,Cooldown"
 msgid "Siegel lädt noch"
 msgstr "Sigil still charging"
 
 #. Key:	CannotAct
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1180)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1180)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1187)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1187)
 msgctxt "EwigfelsCharacter,CannotAct"
 msgid "Gerade nicht möglich"
 msgstr "Not possible right now"
 
 #. Key:	Parry
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1253)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1253)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1260)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1260)
 msgctxt "EwigfelsCharacter,Parry"
 msgid "Reinschein!"
 msgstr "Pure Shine!"
 
 #. Key:	Dodged
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1277)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1277)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1289)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1289)
 msgctxt "EwigfelsCharacter,Dodged"
 msgid "Ausgewichen"
 msgstr "Dodged"
 
 #. Key:	Died
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1441)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1441)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1453)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(1453)
 msgctxt "EwigfelsCharacter,Died"
 msgid "Du sinkst zu Boden …"
 msgstr "You sink to the ground …"
 
 #. Key:	NoAtemDodge
-#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(373)
-#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(373)
+#. SourceLocation:	Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(374)
+#: Source/Ewigfels/Private/Character/EwigfelsCharacter.cpp(374)
 msgctxt "EwigfelsCharacter,NoAtemDodge"
 msgid "Kein Atem zum Ausweichen"
 msgstr "No breath to dodge"
@@ -1911,9 +2452,16 @@ msgctxt "EwigfelsCharacter,FinisherNoTarget"
 msgid "Kein Gegner in Reichweite"
 msgstr "No enemy in range"
 
+#. Key:	You
+#. SourceLocation:	Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(217)
+#: Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(217)
+msgctxt "EwigfelsDialogueRunner,You"
+msgid "Du"
+msgstr "You"
+
 #. Key:	Missing
-#. SourceLocation:	Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(66)
-#: Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(66)
+#. SourceLocation:	Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(71)
+#: Source/Ewigfels/Private/Dialogue/EwigfelsDialogueRunnerComponent.cpp(71)
 msgctxt "EwigfelsDialogueRunner,Missing"
 msgid "Gespräch fehlt noch (Dialog nicht importiert)"
 msgstr "Conversation missing (dialogue not imported)"
@@ -2171,176 +2719,176 @@ msgid "Nocturna"
 msgstr "Nocturna"
 
 #. Key:	ComboHits
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(624)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(624)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(626)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(626)
 msgctxt "EwigfelsHUD,ComboHits"
 msgid "Treffer"
 msgstr "Hits"
 
 #. Key:	ComboRank2
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(627)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(627)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(629)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(629)
 msgctxt "EwigfelsHUD,ComboRank2"
 msgid "Sturm"
 msgstr "Storm"
 
 #. Key:	ComboRank3
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(627)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(627)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(629)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(629)
 msgctxt "EwigfelsHUD,ComboRank3"
 msgid "Entfesselt"
 msgstr "Unleashed"
 
 #. Key:	ComboRank1
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(628)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(628)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(630)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(630)
 msgctxt "EwigfelsHUD,ComboRank1"
 msgid "Wirbel"
 msgstr "Vortex"
 
 #. Key:	Continue
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(832)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(832)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(834)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(834)
 msgctxt "EwigfelsHUD,Continue"
 msgid "weiter"
 msgstr "next"
 
 #. Key:	JournalHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(851)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(851)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(853)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(853)
 msgctxt "EwigfelsHUD,JournalHint"
 msgid "Reisebuch"
 msgstr "Travel journal"
 
 #. Key:	HelpHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(855)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(855)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(857)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(857)
 msgctxt "EwigfelsHUD,HelpHint"
 msgid "Steuerung"
 msgstr "Controls"
 
 #. Key:	QuestHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(856)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(856)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(858)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(858)
 msgctxt "EwigfelsHUD,QuestHint"
 msgid "Aufträge"
 msgstr "Quests"
 
 #. Key:	MapHint
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(857)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(857)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(859)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(859)
 msgctxt "EwigfelsHUD,MapHint"
 msgid "Karte"
 msgstr "Map"
 
 #. Key:	HMove
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(863)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(863)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(865)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(865)
 msgctxt "EwigfelsHUD,HMove"
 msgid "Laufen"
 msgstr "Move"
 
 #. Key:	HJump
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(864)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(864)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(866)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(866)
 msgctxt "EwigfelsHUD,HJump"
 msgid "Springen"
 msgstr "Jump"
 
 #. Key:	HDodge
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(865)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(865)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(867)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(867)
 msgctxt "EwigfelsHUD,HDodge"
 msgid "Ausweichen"
 msgstr "Dodge"
 
 #. Key:	HCast
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(866)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(866)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(868)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(868)
 msgctxt "EwigfelsHUD,HCast"
 msgid "Funkenstoß"
 msgstr "Spark Burst"
 
 #. Key:	HShield
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(867)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(867)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(869)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(869)
 msgctxt "EwigfelsHUD,HShield"
 msgid "Schild (kurz vor Treffer = Konter)"
 msgstr "Shield (just before a hit = counter)"
 
 #. Key:	HQuick
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(868)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(868)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(870)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(870)
 msgctxt "EwigfelsHUD,HQuick"
 msgid "Siegel 1–6 wirken"
 msgstr "Cast Sigils 1–6"
 
 #. Key:	HSets
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(869)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(869)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(871)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(871)
 msgctxt "EwigfelsHUD,HSets"
 msgid "Zauber-Set wechseln"
 msgstr "Switch spell set"
 
 #. Key:	HBook
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(870)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(870)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(872)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(872)
 msgctxt "EwigfelsHUD,HBook"
 msgid "Zauberbuch: 4 Sets belegen"
 msgstr "Sigil Book: fill 4 sets"
 
 #. Key:	HLock
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(871)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(871)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(873)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(873)
 msgctxt "EwigfelsHUD,HLock"
 msgid "Ziel aufschalten"
 msgstr "Lock on target"
 
 #. Key:	HSwitch
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(872)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(872)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(874)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(874)
 msgctxt "EwigfelsHUD,HSwitch"
 msgid "Ziel wechseln"
 msgstr "Switch target"
 
 #. Key:	HFinisher
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(873)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(873)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(875)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(875)
 msgctxt "EwigfelsHUD,HFinisher"
 msgid "Finisher (Leiste voll)"
 msgstr "Finisher (bar full)"
 
 #. Key:	HTalk
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(874)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(874)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(876)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(876)
 msgctxt "EwigfelsHUD,HTalk"
 msgid "Sprechen"
 msgstr "Talk"
 
 #. Key:	HJournal
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(875)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(875)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(877)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(877)
 msgctxt "EwigfelsHUD,HJournal"
 msgid "Reisebuch: Aufträge, Karte und Tasche"
 msgstr "Journal: quests, map and bag"
 
 #. Key:	HHide
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(876)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(876)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(878)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(878)
 msgctxt "EwigfelsHUD,HHide"
 msgid "Hilfe aus"
 msgstr "Hide help"
 
 #. Key:	HelpTitle
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(884)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(884)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(886)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(886)
 msgctxt "EwigfelsHUD,HelpTitle"
 msgid "Steuerung"
 msgstr "Controls"
 
 #. Key:	HTip
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(894)
-#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(894)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(896)
+#: Source/Ewigfels/Private/UI/EwigfelsHUD.cpp(896)
 msgctxt "EwigfelsHUD,HTip"
 msgid "Tipp: einfrieren, dann Hammerglanz = Zerspringen"
 msgstr "Tip: freeze, then Hammer Gleam = Shatter"
@@ -2451,92 +2999,92 @@ msgid "wählen"
 msgstr "choose"
 
 #. Key:	Gain
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(256)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(256)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(279)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(279)
 msgctxt "EwigfelsHUD,Gain"
 msgid "+{0} Kronen"
 msgstr "+{0} crowns"
 
 #. Key:	FinisherReady
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(282)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(282)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(305)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(305)
 msgctxt "EwigfelsHUD,FinisherReady"
 msgid "Finisher bereit"
 msgstr "Finisher ready"
 
 #. Key:	SetLabel
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(334)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(334)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(357)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(357)
 msgctxt "EwigfelsHUD,SetLabel"
 msgid "Set {0}"
 msgstr "Set {0}"
 
 #. Key:	BookOther
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(558)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(558)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(581)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(581)
 msgctxt "EwigfelsHUD,BookOther"
 msgid "Weitere"
 msgstr "More"
 
 #. Key:	Empty
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(572)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(572)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(595)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(595)
 msgctxt "EwigfelsHUD,Empty"
 msgid "leer"
 msgstr "empty"
 
 #. Key:	BookTitle
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(578)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(578)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(601)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(601)
 msgctxt "EwigfelsHUD,BookTitle"
 msgid "Zauberbuch"
 msgstr "Sigil Book"
 
 #. Key:	NoCards
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(671)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(671)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(694)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(694)
 msgctxt "EwigfelsHUD,NoCards"
 msgid "Noch keine Siegel gelernt – geh in den Unterricht!"
 msgstr "No Sigils learned yet – off to class!"
 
 #. Key:	BBack
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(684)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(684)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(707)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(707)
 msgctxt "EwigfelsHUD,BBack"
 msgid "zurück"
 msgstr "back"
 
 #. Key:	BDirect
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(684)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(684)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(707)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(707)
 msgctxt "EwigfelsHUD,BDirect"
 msgid "direkt auf Platz"
 msgstr "straight to slot"
 
 #. Key:	BPut
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(684)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(684)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(707)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(707)
 msgctxt "EwigfelsHUD,BPut"
 msgid "auf Platz legen"
 msgstr "place in slot"
 
 #. Key:	BClose
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(688)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(688)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(711)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(711)
 msgctxt "EwigfelsHUD,BClose"
 msgid "schließen"
 msgstr "close"
 
 #. Key:	BPick
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(688)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(688)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(711)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(711)
 msgctxt "EwigfelsHUD,BPick"
 msgid "Platz wählen"
 msgstr "Choose slot"
 
 #. Key:	BSet
-#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(688)
-#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(688)
+#. SourceLocation:	Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(711)
+#: Source/Ewigfels/Private/UI/EwigfelsHUDRunen.cpp(711)
 msgctxt "EwigfelsHUD,BSet"
 msgid "Set wählen"
 msgstr "Choose set"
@@ -4116,6 +4664,13 @@ msgctxt "EwigfelsTitle,Paused"
 msgid "PAUSE"
 msgstr "PAUSED"
 
+#. Key:	You
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsChatter.cpp(280)
+#: Source/Ewigfels/Private/World/EwigfelsChatter.cpp(280)
+msgctxt "EwigfelsChatter,You"
+msgid "Du"
+msgstr "You"
+
 #. Key:	Prompt
 #. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMirror.cpp(63)
 #: Source/Ewigfels/Private/World/EwigfelsMirror.cpp(63)
@@ -4124,50 +4679,64 @@ msgid "In den Spiegel schauen ({0})"
 msgstr "Look in the mirror ({0})"
 
 #. Key:	Done
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(983)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(983)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1032)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1032)
 msgctxt "EwigfelsMission,Done"
 msgid "Mission geschafft"
 msgstr "Mission complete"
 
 #. Key:	New
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(983)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(983)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1032)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1032)
 msgctxt "EwigfelsMission,New"
 msgid "Neue Mission"
 msgstr "New mission"
 
 #. Key:	Xp
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(987)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(987)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1036)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1036)
 msgctxt "EwigfelsMission,Xp"
 msgid "+{0} Erfahrung"
 msgstr "+{0} XP"
 
 #. Key:	Gold
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(988)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(988)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1037)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1037)
 msgctxt "EwigfelsMission,Gold"
 msgid "+{0} Gold"
 msgstr "+{0} gold"
 
 #. Key:	Wip
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(993)
-#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(993)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1042)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1042)
 msgctxt "EwigfelsMission,Wip"
 msgid "Diese Mission ist noch im Bau"
 msgstr "This mission is still under construction"
 
+#. Key:	BonusDone
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1092)
+#: Source/Ewigfels/Private/World/EwigfelsMissionDirector.cpp(1092)
+msgctxt "EwigfelsMission,BonusDone"
+msgid "Freiwilliges Ziel geschafft: +{0} Kronen"
+msgstr "Optional goal achieved: +{0} crowns"
+
 #. Key:	Shop
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsPlaces.cpp(188)
-#: Source/Ewigfels/Private/World/EwigfelsPlaces.cpp(188)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsPlaces.cpp(192)
+#: Source/Ewigfels/Private/World/EwigfelsPlaces.cpp(192)
 msgctxt "EwigfelsPlaces,Shop"
 msgid "Bei {0} einkaufen"
 msgstr "Shop with {0}"
 
+#. Key:	Chat
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(198)
+#: Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(198)
+msgctxt "EwigfelsStoryNPC,Chat"
+msgid "{0} ansprechen"
+msgstr "Greet {0}"
+
 #. Key:	Talk
-#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(185)
-#: Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(185)
+#. SourceLocation:	Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(198)
+#: Source/Ewigfels/Private/World/EwigfelsStoryNPC.cpp(198)
 msgctxt "EwigfelsStoryNPC,Talk"
 msgid "Mit {0} sprechen"
 msgstr "Talk to {0}"

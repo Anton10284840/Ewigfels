@@ -493,7 +493,7 @@ namespace
 					PC->SetControlRotation((-Who->GetActorForwardVector()).Rotation() + FRotator(-4.0, 14.0, 0.0));
 				};
 				TArray<AEwigfelsShopkeeper*> People;
-				for (TActorIterator<AEwigfelsShopkeeper> It(PC->GetWorld()); It; ++It) { People.Add(*It); }
+				for (TActorIterator<AEwigfelsShopkeeper> It(PC->GetWorld()); It; ++It) { if (!It->GetShop().IsNone()) { People.Add(*It); } }
 				AEwigfelsSignpost* Sign = nullptr;
 				for (TActorIterator<AEwigfelsSignpost> It(PC->GetWorld()); It; ++It) { Sign = *It; }
 				auto Find = [&People](FName Shop) { AEwigfelsShopkeeper** Found = People.FindByPredicate([Shop](const AEwigfelsShopkeeper* P) { return P->GetShop() == Shop; }); return Found ? *Found : nullptr; };

@@ -3,6 +3,7 @@
 ===
 [set SpeakerName.Edda "Magistra Vornholt"]
 [set SpeakerName.Lio "Lio"]
+[set SpeakerName.Player "Du"]
 ===
 [event camera `wide`]
 Edda: Die Tische stehen. Die Klasse sitzt. Überraschend.
@@ -44,6 +45,8 @@ Lio: Es klappt! Deine Kerze tanzt! Meine raucht nur.
 Edda: ... Moment. War die Flamme eben grau?
 Lio: Grau? Ich hab nichts gesehen.
 Edda: ... Nein. Das Licht. Es war das Licht.
+Player: Ich hab es auch gesehen. Grau.
+Edda: Dann haben wir beide nichts gesehen.
 [event emotion `neutral`]
 Edda: Das stand nicht im Lehrplan. Gut.
 Lio: Sie hat „gut“ gesagt! Zu dir! Schreib dir das ... äh. Magistra? Jetzt sind ALLE Kerzen grau.

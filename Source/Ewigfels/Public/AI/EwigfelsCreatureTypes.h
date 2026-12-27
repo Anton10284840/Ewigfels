@@ -46,6 +46,8 @@ struct EWIGFELS_API FEwigfelsAnimSet
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") FSoftObjectPath GetUp;
 	/** Treffer von vorn, hinten, links, rechts. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FSoftObjectPath> Hit;
+	/** Kleine Bewegungen im Stehen (umschauen, Gewicht verlagern), zufällig alle paar Sekunden. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FSoftObjectPath> Breaks;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FEwigfelsCastClip> Cast;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") TArray<FEwigfelsCastClip> CastTwo;
 	/** Eigene Ragdoll-Körper; leer = die des Meshs. */

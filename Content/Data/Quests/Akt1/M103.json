@@ -119,6 +119,18 @@
             "de": "Fang alle vier Tische, bevor sich einer wieder losreißt",
             "en": "Catch all four tables before one breaks loose again"
           }
+        },
+        {
+          "id": "o_hut",
+          "kind": "interact",
+          "target": "Ollendorfs_Hut",
+          "marker": "M103_Hut",
+          "gold": 25,
+          "optional": true,
+          "text": {
+            "de": "Fang auch Ollendorfs Hut",
+            "en": "Catch Ollendorf's hat as well"
+          }
         }
       ],
       "next": [
@@ -243,6 +255,18 @@
           "text": {
             "de": "Bring Grells Goliath zu Fall",
             "en": "Bring down Grell's Goliath"
+          }
+        },
+        {
+          "id": "o_meisterparade",
+          "kind": "custom",
+          "target": "Reinklang_Erfolg",
+          "count": 3,
+          "gold": 40,
+          "optional": true,
+          "text": {
+            "de": "Pariere mitten im Getümmel dreimal perfekt",
+            "en": "Parry perfectly three times in the middle of the brawl"
           }
         }
       ],
