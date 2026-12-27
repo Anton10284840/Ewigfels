@@ -89,7 +89,7 @@ Wunsch: Hunderte Zauber, lernbar im Unterricht oder bei Meistern, ohne Pflicht z
 | Plattform | Windows-PC, Tastatur/Maus + Gamepad |
 | Engine | Unreal Engine 5.8, C++ |
 | Ziel-Performance | 60 FPS in 1440p (RTX 5070), Presets Low–Cinematic |
-| Umfang | ca. 100 Std. (Main 45–50, Questreihen/Sidequests 35–40, Aktivitäten 10–15) |
+| Umfang | 25–30 Std. (Main 22–23, Sidequests 6, Erkunden freiwillig), Plan: [UMFANG.md](UMFANG.md) |
 | Sprache | Deutsch + Englisch (Text), Platzhalter-Sprachausgabe per TTS |
 | Altersfreigabe-Ziel | USK 12 / PEGI 12 (Fantasy-Gewalt, kein Blut, dunkle Themen) |
 
@@ -115,8 +115,8 @@ Wunsch: Hunderte Zauber, lernbar im Unterricht oder bei Meistern, ohne Pflicht z
 | Erkundung | 5–15 min | Ort entdecken → Rätselschrein / Kampf / Lore-Fund → Belohnung (Material, Siegel, Kodex) |
 | Quest | 45–60 min | Mission mit Dialog, Ort, Rätsel, Kampf, Entscheidung, Cutscene |
 | Siegel sammeln | laufend | Probieren (Grundrune × Wirkart) → Entdeckung; Meister finden → Bedingung erfüllen → Siegelbuch lernen; Siegelbuch füllen (430) |
-| Akademie-Woche | 2–4 Std. | Unterricht (Minispiel) → neue Siegel → Schulleben-Quests, Funkenball, Streiche, Nachtausflüge → Turmzimmer ausbauen → Story-Mission (AKT1_SCHULLEBEN §2) |
-| Akt | 8–10 Std. | Ein Schuljahr, neue Regionen, Akt-Boss, große Entscheidung |
+| Akademie-Woche | 1–2 Std. | Unterricht (Minispiel) → neue Siegel → Schulleben-Quests, Funkenball, Streiche, Nachtausflüge → Turmzimmer ausbauen → Story-Mission (AKT1_SCHULLEBEN §2) |
+| Akt | 4–6 Std. | Ein Schuljahr, neue Regionen, Akt-Boss, große Entscheidung |
 
 ## 4. Magiesystem (Spielmechanik)
 
@@ -274,18 +274,17 @@ Umsetzung über **Enhanced Input** mit Input-Mapping-Contexts: Erkundung, Kampf,
 
 | Bereich | Menge | Spielzeit |
 |---|---|---|
-| Hauptmissionen | 50 (10 je Akt) | 45–50 Std. |
-| Questreihen | 6 mit je 6–10 Quests (48 Quests) | 20–24 Std. |
-| Fraktions-Questlinien | 3 × 5 Quests | 6–8 Std. |
-| Sidequests | 60 (6 je Region) | 10–12 Std. |
-| Rätselschreine | 40+ | 4–5 Std. |
-| Schulleben-Quests Akt 1 (S101–S118) | 18 | ca. 8 Std. (Teil der Sidequests) |
-| Aktivitäten (Rennen, Arena, Zähmen, Housing, Unterricht, Funkenball, Siegel sammeln) | 430 Siegel | 6–10 Std. |
-| **Summe** | | **ca. 95–110 Std.** |
+| Hauptmissionen | 29 (aus 50 Entwürfen zusammengelegt) | 22–23 Std. |
+| Sidequests | 10 ausgewählte | ca. 6 Std. |
+| **Summe** | | **25–30 Std.** |
+| Rätselschreine | 12 | freiwillig |
+| Aktivitäten (Rennen, Arena, Zähmen, Housing, Unterricht, Funkenball, Siegel sammeln) | 430 Siegel | freiwillig |
+
+Questreihen, Fraktions-Linien, Treibende Inseln und 57 geschriebene Nebenquests sind für eine Erweiterung aufgehoben ([UMFANG.md](UMFANG.md)).
 
 ## 11. Produktionsplan und ehrliche Risiken
 
-**Realität:** 100 Stunden Spielzeit mit Cinematic-Grafik ist für ein großes Studio ein Mehrjahresprojekt. Allein (mit mir) ist es nur machbar, wenn wir **streng in Scheiben** arbeiten und Inhalte maximal datengetrieben und prozedural erzeugen. Darum:
+**Realität:** Auch 25 bis 30 Stunden mit Cinematic-Grafik sind viel. Allein (mit mir) ist es nur machbar, wenn wir **streng in Scheiben** arbeiten und Inhalte maximal datengetrieben und prozedural erzeugen. Darum:
 
 1. **Phase 4 (Benchmark-Szene)** ist der Qualitätsmaßstab. Erst wenn sie steht, wird in die Breite gebaut.
 2. **Phase 5 (Vertical Slice, Akt 1)** ist das erste echte Ziel. Alles danach ist Erweiterung.

@@ -1,5 +1,7 @@
 # Hauptgeschichte – Missionsdesign (Akt 1 bis 5)
 
+> **Umfang seit 27.12.2026: 29 statt 50 Missionen, siehe [../UMFANG.md](../UMFANG.md).** Die Dateien hier sind die ausführlichen Entwürfe, aus denen zusammengelegt wird.
+
 Stand: 27.11.2026 · Version 1.0 · baut auf [STORY_BIBLE §8](../STORY_BIBLE.md#8-hauptgeschichte) (verbindliche Missionsliste), [CHARACTER_BIBLE](../CHARACTER_BIBLE.md) und [AKT1_SCHULLEBEN](../AKT1_SCHULLEBEN.md) auf.
 
 | Datei | Inhalt |

@@ -681,9 +681,12 @@ def playtime(quests: dict) -> str:
     for t in ("main", "series", "faction", "side"):
         lines.append(f"  {names[t]:<15} {count[t]:>3} Quests  {minutes[t] / 60:6.1f} Std.")
     total = sum(minutes.values()) / 60
-    side = (minutes["series"] + minutes["faction"] + minutes["side"]) / 60
-    lines.append(f"  {'Gesamt':<15} {sum(count.values()):>3} Quests  {total:6.1f} Std.   (Ziel: ~100 Std.)")
-    lines.append(f"  Main {minutes['main'] / 60:.1f} von 45–50 Std. · Reihen+Fraktionen+Neben {side:.1f} von 35–40 Std.")
+    lines.append(f"  {'Gesamt':<15} {sum(count.values()):>3} Quests  {total:6.1f} Std.   (alles Geschriebene, auch für die Erweiterung)")
+    plan_path = ROOT / "Scripts" / "Tools" / "umfang.json"
+    if plan_path.exists():
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        main, extra = (sum(q["min"] for q in plan[k]) / 60 for k in ("main", "side"))
+        lines.append(f"  Plan (docs/UMFANG.md): {len(plan['main'])} Hauptmissionen {main:.1f} + {len(plan['side'])} Nebenmissionen {extra:.1f} = {main + extra:.1f} Std. (Ziel: 25–30)")
     return "\n".join(lines)
 
 

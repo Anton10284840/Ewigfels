@@ -190,6 +190,8 @@ Eigenes Zimmer im gewählten Turm, mit Fenster und Blick auf den See. Einrichten
 
 ## 14. Schulleben-Quests in Akt 1 (Sidequests, je 20–35 min)
 
+Im Spiel: S106, S111, S114. Die übrigen sind für die Erweiterung aufgehoben ([UMFANG.md](UMFANG.md)).
+
 | ID | Name | Wer | Inhalt | Lohn |
 |---|---|---|---|---|
 | S101 | Der erste Brief | Glimmfalter | Ein Falter hat sich in der Großen Halle verflogen, gemeinsam mit Lio einfangen | Glimmfalter-Post freigeschaltet |

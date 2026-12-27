@@ -26,11 +26,11 @@ Grafik-Ziel: „Cinematic AI-Video-Niveau“ (so wie die Clips aus Higgsfield, K
 
 Budget: 0 €. Nur kostenlose Software, kostenlose bzw. CC0-Assets und lokal laufende Open-Source-KI. Higgsfield und andere kostenpflichtige Dienste werden nicht benutzt.
 
-Umfang: ca. 100 Stunden Spielzeit.
+Umfang: 25 bis 30 Stunden Spielzeit (Entscheidung 27.12.2026, vorher ca. 100; Plan: `docs/UMFANG.md`).
 
-* Main Story: ca. 45–50 Std.
-* Questreihen & Sidequests: ca. 35–40 Std.
-* Erkundung & Aktivitäten: ca. 10–15 Std.
+* Main Story: ca. 22–23 Std.
+* Ausgewählte Sidequests: ca. 6 Std.
+* Erkundung & Aktivitäten: freiwillig, zählt nicht mit
 
 Plattform: Windows-PC. Ziel-Performance: 60 FPS in 1440p auf meiner Hardware, mit Skalierungsstufen von Low bis Cinematic.
 
@@ -270,10 +270,10 @@ Pro Region: eigene Optik, Farbpalette, Wetter, Gegner, Musik, 1 großer Dungeon,
 15. UI/UX: Hauptmenü mit animiertem Hintergrund, HUD (minimalistisch, ausblendbar), Questlog, Inventar, Talentbaum, Kodex/Lore-Buch, Optionen (Grafik, Audio, Steuerung, Barrierefreiheit, Untertitel). Gamepad- und Tastatursupport (Enhanced Input)
 16. Lokalisierung: alle Texte über String Tables; Sprachen Deutsch + Englisch
 
-# 8. STORY & QUESTS (ca. 100 Std.)
+# 8. STORY & QUESTS (25 bis 30 Std., Auswahl in `docs/UMFANG.md`)
 Lege `docs/STORY_BIBLE.md` an (Lore, Weltgeschichte, Zeitlinie, Magiesystem-Regeln, Fraktionen, Figuren-Beziehungen).
 
-## 8.1 Main Quest (ca. 45–50 Std.)
+## 8.1 Main Quest (ca. 22–23 Std.)
 Grundidee: Der Spieler beginnt als Neuling an der Akademie und entdeckt eine uralte, verbotene Magieform, die in ihm erwacht. Eine geheime Gruppe will diese Kraft für sich.
 
 Struktur: 5 Akte = 5 Akademiejahre
@@ -286,12 +286,14 @@ Struktur: 5 Akte = 5 Akademiejahre
 
 Liefere:
 
-* ca. 50 Hauptmissionen (je 45–60 Min.), jede mit Missionsdesign-Dokument: Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entscheidungen, Belohnungen
+* 29 Hauptmissionen (je 35–60 Min., aus 50 Entwürfen zusammengelegt), jede mit Missionsdesign-Dokument: Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entscheidungen, Belohnungen
 * mindestens 5 große Entscheidungen mit echten Konsequenzen (Figuren können sterben, Fraktionen sich abwenden, Regionen sich verändern)
 * 4 verschiedene Enden + Epilog-Varianten je nach Entscheidungen
 * komplette Dialogskripte im JSON-Format
 
-## 8.2 Questreihen & Sidequests (ca. 35–40 Std.)
+## 8.2 Sidequests (ca. 6 Std.)
+
+Im Spiel: 10 ausgewählte Sidequests. Alles Übrige aus dieser Liste ist für eine spätere Erweiterung aufgehoben, Geschriebenes wird nicht gelöscht.
 
 * 6 große Questreihen mit je 6–10 Quests und eigener Geschichte, z. B.:
    * Begleiter-Freundschaft (mit Entscheidungen, die den Begleiter verändern)
@@ -305,9 +307,9 @@ Liefere:
 * Regel: keine reinen Hol-und-Bring-Quests. Jede Quest braucht einen Twist, ein Rätsel oder eine Entscheidung
 * Jede Quest mit: ID, Name, NPC, Region, Voraussetzungen, Ablauf, Dauer, Belohnung, Dialoge, Konsequenzen
 
-## 8.3 Aktivitäten & Erkundung (ca. 10–15 Std.)
+## 8.3 Aktivitäten & Erkundung (freiwillig)
 
-* Rätselschreine (mind. 40, verschiedene Mechaniken)
+* Rätselschreine (12, verschiedene Mechaniken; weitere in der Erweiterung)
 * Sammelobjekte mit Lore (Seiten eines alten Tagebuchs, verlorene Artefakte, Kreaturen-Kodex)
 * Unterrichts-Minispiele (Zaubertränke, Verwandlung, Astronomie, Kreaturenkunde)
 * Kreaturen zähmen und pflegen
@@ -350,7 +352,7 @@ Dazu ein Validierungs-Skript, das alle Quest- und Dialog-JSONs prüft (fehlende 
 * **Phase 2 – Kernsysteme (datengetrieben):** Quest-, Dialog-, Entscheidungs- und Speichersystem plus Editor-Tools, damit neue Quests nur noch Daten sind.
 * **Phase 3 – Charakter & Animation:** Spieler-MetaHuman, Motion-Matching-Locomotion, Animation Blueprint, 5 Zauber mit VFX, Kampf gegen 2 Gegnertypen, Dialog-Kamera mit Lip-Sync.
 * **Phase 4 – Grafik-Benchmark-Szene:** Ein kleines, extrem polishtes Gebiet (Akademie-Innenhof + Waldrand bei goldener Stunde und bei Regennacht) auf finalem Cinematic-Niveau. Dieses Gebiet ist der Qualitätsmaßstab für alles Weitere. Dazu ein 60-Sekunden-Trailer-Shot per Movie Render Queue.
-* **Phase 5 – Vertical Slice:** Akt 1 komplett spielbar (ca. 8–10 Std.): Akademie, Wald, Bergdorf, alle Akt-1-Missionen, erste Sidequests, Cutscenes.
+* **Phase 5 – Vertical Slice:** Akt 1 komplett spielbar (ca. 5–6 Std. Hauptgeschichte): Akademie, Wald, Bergdorf, alle Akt-1-Missionen, erste Sidequests, Cutscenes.
 * **Phase 6–10 – Akte 2 bis 5:** Je Akt eine Phase: Regionen bauen, Quests umsetzen, Cutscenes, testen, polishen.
 * **Phase 11 – Finale:** Performance-Optimierung, Bugfixing, Balancing, Lokalisierung, Packaging als .exe.
 
