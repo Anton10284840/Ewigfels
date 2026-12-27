@@ -14,124 +14,40 @@
    "en": "Lio"
   },
   {
-   "line": 5,
-   "kind": "set",
-   "de": "Magister Ollendorf",
-   "en": "Magister Ollendorf"
-  },
-  {
-   "line": 8,
+   "line": 7,
    "kind": "line",
    "de": "Setzen. Hände auf den Tisch. Nicht auf den Nachbarn, Herr Vandermeer.",
    "en": "Sit. Hands on the desk. Not on your neighbour, Mr Vandermeer."
   },
   {
-   "line": 9,
+   "line": 8,
    "kind": "line",
    "de": "Drei Gesetze. Wer sie heute nicht lernt, lernt sie später schmerzhaft.",
    "en": "Three laws. Whoever doesn't learn them today will learn them painfully later."
   },
   {
-   "line": 10,
+   "line": 9,
    "kind": "line",
    "de": "Erstens: Alles trägt ein Muster. Zweitens: Jedes Siegel braucht Atem, Hände und eine Grundrune. Drittens: Kein Zeichen verlischt ganz.",
    "en": "First: everything bears a pattern. Second: every Sigil needs breath, hands and a Prime Rune. Third: no mark ever fades completely."
   },
   {
-   "line": 11,
+   "line": 10,
    "kind": "line",
    "de": "Und was passiert mit dem Zeichen, wenn es nicht verschwindet?",
    "en": "And what happens to the mark if it doesn't disappear?"
   },
   {
-   "line": 13,
+   "line": 12,
    "kind": "line",
    "de": "Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet.",
    "en": "It keeps glowing. Somewhere. That is why one thinks before one draws."
   },
   {
-   "line": 14,
+   "line": 13,
    "kind": "line",
    "de": "Sie da. Spätberufen, nicht wahr? Nehmen Sie die Runengriffel. Schlagen Sie sie an. Und sagen Sie mir, welcher Grundrune das ist.",
    "en": "You there. A late bloomer, aren't you? Take the Rune Stylus. Strike it. And tell me which Prime Rune that is."
-  },
-  {
-   "line": 15,
-   "kind": "choice",
-   "de": "Firn. Er leuchtet kalt und hell.",
-   "en": "Rime. It glows cold and bright."
-  },
-  {
-   "line": 17,
-   "kind": "line",
-   "de": "Richtig. Woher wissen Sie das?",
-   "en": "Correct. How do you know that?"
-  },
-  {
-   "line": 18,
-   "kind": "line",
-   "de": "... Gleichgültig. Weiter.",
-   "en": "... Never mind. Moving on."
-  },
-  {
-   "line": 19,
-   "kind": "choice",
-   "de": "Keine Ahnung. Glut?",
-   "en": "No idea. Ember?"
-  },
-  {
-   "line": 20,
-   "kind": "line",
-   "de": "Falsch. Aber Sie haben geraten, statt zu schweigen. Das ist ein Anfang.",
-   "en": "Wrong. But you guessed instead of staying silent. That's a start."
-  },
-  {
-   "line": 21,
-   "kind": "choice",
-   "de": "Er leuchtet wie ... Wasser, das gefriert.",
-   "en": "It glows like ... water as it freezes."
-  },
-  {
-   "line": 22,
-   "kind": "line",
-   "de": "Firn. Hübsch formuliert. Nächstes Mal bitte nur der Name.",
-   "en": "Rime. Nicely put. Next time, just the name, please."
-  },
-  {
-   "line": 24,
-   "kind": "line",
-   "de": "Nun: Leichtschein. Drei Grundrunen. Strom, Glanz, Wachs. Mit diesem Siegel heben Sie eine Feder an. Nur eine Feder. Nicht den Tisch.",
-   "en": "Now: Feather Shine. Three Prime Runes. Surge, Gleam, Growth. With this Sigil you lift a feather. One feather. Not the desk."
-  },
-  {
-   "line": 26,
-   "kind": "line",
-   "de": "Verzeihung! Verzeihung, Edda, meine Tische sind ... ach du liebe Güte, die sind hier?",
-   "en": "Excuse me! Excuse me, Edda, my desks are ... oh, good gracious, they're here?"
-  },
-  {
-   "line": 27,
-   "kind": "line",
-   "de": "Ihre Tische stehen auf meinen Schülern, Pim.",
-   "en": "Your desks are sitting on my students, Pim."
-  },
-  {
-   "line": 28,
-   "kind": "line",
-   "de": "Sie langweilen sich so schnell! Ich hab nur kurz über Grenzflächenwandlung gesprochen!",
-   "en": "They get bored so quickly! I only talked about interface transmutation for a moment!"
-  },
-  {
-   "line": 29,
-   "kind": "line",
-   "de": "Klasse. Leichtschein. Nicht auf die Feder. Auf die Tische. Bringen Sie sie Magister Ollendorf zurück.",
-   "en": "Class. Feather Shine. Not on the feather. On the desks. Return them to Magister Ollendorf."
-  },
-  {
-   "line": 30,
-   "kind": "line",
-   "de": "Das ist die beste erste Stunde aller Zeiten.",
-   "en": "Best first lesson ever."
   }
  ]
 }

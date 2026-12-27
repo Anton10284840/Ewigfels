@@ -34,7 +34,8 @@ AEwigfelsEnemy::AEwigfelsEnemy(const FObjectInitializer& ObjectInitializer)
 	bUseControllerRotationYaw = false;
 	UCharacterMovementComponent* Move = GetCharacterMovement();
 	Move->bOrientRotationToMovement = true;
-	Move->RotationRate = FRotator(0.f, 480.f, 0.f);
+	Move->RotationRate = FRotator(0.f, 330.f, 0.f);
+	Move->MaxAcceleration = 900.f; // weich anlaufen statt sofort volles Tempo
 	Move->bUseRVOAvoidance = true;
 	Move->AvoidanceConsiderationRadius = 300.f;
 	Move->MaxWalkSpeed = 260.f;

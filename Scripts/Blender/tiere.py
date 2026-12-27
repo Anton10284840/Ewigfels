@@ -19,7 +19,7 @@ ARG = sys.argv[sys.argv.index("--") + 1:]
 NAME, WAS = ARG[0], set(ARG[1:]) or {"netz", "bewegung"}
 BASIS = Path(__file__).resolve().parents[2] / "Saved" / "Tiere"
 ZIEL = BASIS / NAME
-RATE = 30
+RATE = 60
 
 # rumpf: Gelenke von hinten nach vorn; vorder/hinter: Schulterblatt, Oberarm, Ellbogen, Handgelenk, Ballen, Zehenspitze
 TIERE = {
@@ -32,7 +32,7 @@ TIERE = {
         hinter=[(0.32, 0.84), (0.20, 0.57), (0.49, 0.33), (0.40, 0.055), (0.32, 0.02)],
         auge=(-0.845, 1.208), schlitz=True, dunkel=((0.012, 0.012, 0.014), 0.10, 0.52), augradius=0.030, lid=(0.35, 0.35, 0.37), iris=(0.20, 0.46, 0.66), zahn=0.036,
         fell=dict(zahl=290000, breite=0.0025, laenge=dict(pelvis=.075, spine_02=.065, spine_03=.075, neck_01=.13, head=.030, maul=.012, ear=.022, tail=.15, clavicle=.06, upperarm=.035, lowerarm=.014, paw=.010, ball=.008, thigh=.05, calf=.02, foot=.012, toe=.008)),
-        gang=dict(schritt=("trab", 0.29, 0.34, 0.10, 12), lauf=("galopp", 0.42, 0.46, 0.13, 11)), wucht=1.0),
+        gang=dict(schritt=("trab", 0.33, 0.37, 0.10, 14), lauf=("galopp", 0.46, 0.52, 0.13, 14)), wucht=1.0),
     "Borkenbaer": dict(
         groesse=1.5,
         rumpf=[("pelvis", 0.48, 1.02), ("spine_02", 0.18, 1.02), ("spine_03", -0.12, 1.08), ("neck_01", -0.32, 1.05), ("head", -0.52, 1.10)], nase=(-0.90, 0.98),
@@ -42,7 +42,7 @@ TIERE = {
         hinter=[(0.58, 0.90), (0.52, 0.54), (0.76, 0.20), (0.66, 0.06), (0.50, 0.03)],
         auge=(-0.672, 1.096), dunkel=None, augradius=0.028, lid=(0.05, 0.03, 0.02), iris=(0.40, 0.17, 0.03), zahn=0.055,
         fell=dict(zahl=300000, breite=0.0034, laenge=dict(pelvis=.10, spine_02=.095, spine_03=.10, neck_01=.11, head=.035, maul=.012, ear=.03, tail=.06, clavicle=.10, upperarm=.085, lowerarm=.07, paw=.022, ball=.010, thigh=.09, calf=.06, foot=.022, toe=.010)),
-        borke=True, gang=dict(schritt=("schritt", 0.25, 0.26, 0.10, 28), lauf=("galopp", 0.30, 0.32, 0.12, 17)), wucht=1.35),
+        borke=True, gang=dict(schritt=("schritt", 0.30, 0.31, 0.10, 30), lauf=("galopp", 0.34, 0.36, 0.12, 20)), wucht=1.35),
 }
 T = TIERE[NAME]
 
@@ -465,21 +465,26 @@ ACHSE = {k: np.array(arm_d.bones[k].matrix_local.to_3x3()) for k in KNOCHEN}
 
 
 def kurve(t, *punkte):
-    """Weiche Kurve durch (Zeit, Wert)."""
+    """Weiche Kurve durch (Zeit, Wert): monotone Hermite-Kurve, die an Zwischenpunkten nicht stehen bleibt."""
     if t <= punkte[0][0]:
         return punkte[0][1]
-    for (a, x), (b, y) in zip(punkte, punkte[1:]):
-        if t <= b:
-            u = (t - a) / (b - a)
-            return x + (y - x) * u * u * (3 - 2 * u)
-    return punkte[-1][1]
+    if t >= punkte[-1][0]:
+        return punkte[-1][1]
+    st = [(y - x) / (b - a) for (a, x), (b, y) in zip(punkte, punkte[1:])]
+    m = [0.0] + [2 * p * q / (p + q) if p * q > 0 else 0.0 for p, q in zip(st, st[1:])] + [0.0]
+    k = next(i for i in range(len(st)) if t <= punkte[i + 1][0])
+    (a, x), (b, y) = punkte[k], punkte[k + 1]
+    h, u = b - a, (t - a) / (b - a)
+    return x * (1 + 2 * u) * (1 - u) ** 2 + m[k] * h * u * (1 - u) ** 2 + y * u * u * (3 - 2 * u) + m[k + 1] * h * u * u * (u - 1)
 
 
 def gelenk2(s, w, a0, b0):
     """Mittelgelenk zwischen s und w; Knickrichtung und Längen wie in Ruhe (a0 = s->m, b0 = m->w)."""
     la, lb = np.linalg.norm(a0), np.linalg.norm(b0)
     d = w - s
-    l = np.clip(np.linalg.norm(d), abs(la - lb) * 1.05, (la + lb) * 0.998)
+    l, ganz = max(np.linalg.norm(d), abs(la - lb) * 1.05), la + lb
+    if l > 0.92 * ganz:                                              # weich auslaufen, sonst schnappt das Knie beim Strecken
+        l = ganz * (0.92 + 0.075 * (1 - math.exp(-(l / ganz - 0.92) / 0.075)))
     e = d / (np.linalg.norm(d) + 1e-9)
     r0 = (a0 + b0) / np.linalg.norm(a0 + b0)
     knick = a0 - r0 * (a0 @ r0)
@@ -535,9 +540,9 @@ def pose(b):
 
 
 GANG = {  # Versatz je Bein, Bodenanteil
-    "schritt": (dict(hl=0.0, vl=0.25, hr=0.5, vr=0.75), 0.62),
-    "trab": (dict(hl=0.0, vr=0.02, hr=0.5, vl=0.52), 0.42),
-    "galopp": (dict(hl=0.0, hr=0.10, vl=0.48, vr=0.60), 0.30),
+    "schritt": (dict(hl=0.0, vl=0.25, hr=0.5, vr=0.75), 0.58),
+    "trab": (dict(hl=0.0, vr=0.02, hr=0.5, vl=0.52), 0.37),
+    "galopp": (dict(hl=0.0, hr=0.10, vl=0.48, vr=0.60), 0.25),
 }
 
 
@@ -547,19 +552,23 @@ def laufen(p, art, sv, sh, hub, richtung=(0, 1), rueck=False):
     p = -p if rueck else p
     zwei = 2 * math.pi
     pf, zeh = {}, {}
-    for bk, o in vers.items():
-        q, s = (p + o) % 1.0, (sv if bk[0] == "v" else sh)
+
+    def pfote(q, s, vorn):
+        """Weg, Höhe, Ballen- und Zehenkipp bei Beinphase q."""
+        q %= 1.0
         if q < boden:
             u = q / boden
-            weg, z, kipp = -s + 2 * s * u, 0.0, 0.55 * max(0, u - 0.62) / 0.38
-            zeh[bk] = 0.0
-        else:
-            u = (q - boden) / (1 - boden)
-            uu = u * u * (3 - 2 * u)
-            weg, z = s - 2 * s * uu, hub * math.sin(math.pi * u ** 0.8) ** 1.2
-            kipp = kurve(u, (0, 0.55), (0.35, 1.25 if bk[0] == "v" else 0.75), (0.8, 0.0), (1, 0.0))
-            zeh[bk] = kipp + kurve(u, (0, 0), (0.4, 0.5), (0.85, -0.15), (1, 0))
-        z += 0.10 * kipp * 0.35 if q < boden else 0
+            kipp = 0.55 * (max(0, u - 0.55) / 0.45) ** 2
+            return np.array((-s + 2 * s * u, 0.035 * kipp, kipp, 0.0))
+        u = (q - boden) / (1 - boden)
+        m = 0.7 * 2 * s * (1 - boden) / boden                        # schwingt mit dem Bodentempo aus und setzt mitlaufend auf
+        weg = s * (1 - 6 * u * u + 4 * u ** 3) + m * (u * (1 - u) ** 2 + u * u * (u - 1))
+        kipp = kurve(u, (0, 0.55), (0.35, 1.25 if vorn else 0.75), (0.8, 0.0), (1, 0.0))
+        return np.array((weg, hub * math.sin(math.pi * u ** 0.8) ** 1.5 + 0.019 * (1 - u) ** 3, kipp, kurve(u, (0, 0), (0.35, 1.3 if vorn else 0.9), (0.85, -0.12), (1, 0))))
+
+    for bk, o in vers.items():
+        # über ein kurzes Stück der Phase mitteln: nimmt die Knicke beim Abheben und Aufsetzen
+        weg, z, kipp, zeh[bk] = sum(g * pfote(p + o + d * 0.014, sv if bk[0] == "v" else sh, bk[0] == "v") for d, g in ((-2, 1 / 9), (-1, 2 / 9), (0, 3 / 9), (1, 2 / 9), (2, 1 / 9)))
         pf[bk] = (weg * richtung[0], weg * richtung[1], z, kipp)
     w = T["wucht"]
     if art == "galopp":
@@ -648,7 +657,7 @@ def bewegungen():
     (gs, sv, sh, hub, ts), (gl, lv, lh, lhub, tl) = T["gang"]["schritt"], T["gang"]["lauf"]
     lauf = lambda *a, **k: (lambda p: laufen(p, *a, **k))
     quer = 0.45 * sv
-    return {  # Name: (Bilder, Schleife, Funktion; Schleifen bekommen die Phase, die anderen Sekunden)
+    alle = {  # Name: (Bilder bei 30 je Sekunde, Schleife, Funktion; Schleifen bekommen die Phase, die anderen Sekunden)
         "Stehen": (150, True, stehen), "Gehen": (ts, True, lauf(gs, sv, sh, hub)), "Rennen": (tl, True, lauf(gl, lv, lh, lhub)),
         "Rueckwaerts": (ts + 6, True, lauf(gs, sv * 0.7, sh * 0.7, hub * 0.8, rueck=True)),
         "Links": (ts + 4, True, lauf(gs, quer, quer, hub * 0.8, richtung=(-1, 0))), "Rechts": (ts + 4, True, lauf(gs, quer, quer, hub * 0.8, richtung=(1, 0))),
@@ -656,6 +665,7 @@ def bewegungen():
         "TrefferVorn": (20, False, lambda t: treffer(t, 0, 1)), "TrefferHinten": (20, False, lambda t: treffer(t, 0, -1)),
         "TrefferLinks": (20, False, lambda t: treffer(t, -1, 0.2)), "TrefferRechts": (20, False, lambda t: treffer(t, 1, 0.2)),
     }
+    return {k: (n * RATE // 30, s, f) for k, (n, s, f) in alle.items()}
 
 
 def setze_pose(b, bild):
@@ -696,7 +706,7 @@ if "bewegung" in WAS:
     tempo = {}
     for k, n in (("schritt", "Gehen"), ("lauf", "Rennen")):
         art, a, b, _, bilder = T["gang"][k]
-        tempo[n] = round(2 * (a + b) / 2 * 100 * T["groesse"] / (GANG[art][1] * bilder / RATE))
+        tempo[n] = round(2 * (a + b) / 2 * 100 * T["groesse"] / (GANG[art][1] * bilder / 30))
     (ZIEL / (NAME + ".json")).write_text(json.dumps(tempo))
     print("TIER Bewegungen", len(BEW), tempo)
 if "bild" in WAS:
@@ -756,6 +766,6 @@ if "bild" in WAS:
             knips("%d_%s.jpg" % (k, n), (5.2, -0.9, 1.3), (0, 0, 0.72), 62, (600, 400))
             k += 1
     spiele("Biss")
-    s.frame_set(13)
+    s.frame_set(26)
     knips("%d_Maul.jpg" % k, (1.3, y - 1.9, z), (0, y - 0.15, z - 0.12), 75, (960, 640))
 print("TIER fertig", NAME)

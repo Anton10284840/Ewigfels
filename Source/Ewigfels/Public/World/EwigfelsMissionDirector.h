@@ -47,6 +47,8 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	/** Nur solange sich Kulisse bewegt (schwebende Teller, Lichtkrone). */
+	virtual void Tick(float DeltaSeconds) override;
 
 	static AEwigfelsMissionDirector* Find(const UWorld* World);
 
@@ -62,12 +64,17 @@ public:
 	/** Alle Pflichtziele der laufenden Etappe abhaken. */
 	void SkipStage();
 
+	/** Zurück zum Startpunkt der Etappe (falsche Rune auf der Treppe). */
+	void ReturnToStageStart();
+
 	/** Kurzer Hinweis für alle Spieler. */
 	void Say(const FText& Text, float Seconds);
 
 	// --- Abfragen (Figuren, HUD) ---
 
 	bool IsMissionActive() const { return !MissionId.IsNone(); }
+	FName GetMissionId() const { return MissionId; }
+	FName GetStageId() const { return StageId; }
 
 	/** Offenes Ziel dieser Art in der aufgebauten Etappe? */
 	bool HasOpenObjective(FName Kind, const FString& Target) const;
@@ -99,7 +106,16 @@ protected:
 	UPROPERTY(ReplicatedUsing = OnRep_Stage)
 	FName StageId;
 
+	/** Erfüllte "if"-Bedingungen der Missions-Daten, beim Betreten der Etappe vom Server geprüft. */
+	UPROPERTY(ReplicatedUsing = OnRep_Stage)
+	TArray<FString> MetConditions;
+
 private:
+	/** Gehört das Teil in die laufende Etappe (und stimmt seine Bedingung)? */
+	bool IsHere(const TArray<FName>& Stages, const FString& If) const;
+	void CheckConditions(const FEwigfelsMissionDef* Def);
+	/** Gegner der Etappe, Welle für Welle. */
+	void SpawnEnemies(const FEwigfelsMissionDef& Def);
 	void Update();
 	/** Spielstand laden oder neues Spiel. false = Figur ist noch nicht da. */
 	bool Boot();

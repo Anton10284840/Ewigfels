@@ -113,6 +113,7 @@ public:
 
 	/** Lock-On-Ziel des lokalen Spielers (für Zielsuche der Geschosse). */
 	void SetAimTarget(AActor* Target) { AimTarget = Target; }
+	AActor* GetAimTarget() const { return AimTarget.Get(); }
 
 	/** Zielpunkt für die nächste Weise (Spieler: Kamera-Mitte, KI: Gegner). Wird mitgeschickt. */
 	void SetAimPointProvider(TFunction<FVector()> Provider) { AimPointProvider = MoveTemp(Provider); }
@@ -273,7 +274,7 @@ public:
 
 	/** Schild wirkt nur gegen Treffer von vorne (voller Winkel in Grad). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
-	float ShieldArc = 220.f;
+	float ShieldArc = 280.f;
 
 	/** Zeitlupe bei Reinklang – nur im Einzelspiel (im Koop würde sie alle verlangsamen). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|Magic")
@@ -381,6 +382,8 @@ private:
 	/** Boden-Weise: eine Wirkung am Punkt, plant die nächste. */
 	void GroundTick(FName SpellId, FVector Point, int32 TickIndex);
 	/** Zielpunkt einer Boden-Weise: auf Reichweite begrenzt und auf den Boden gelegt. */
+	/** Reichweite; hat die Spielerseite ein Ziel, reicht der Zauber mindestens bis dorthin. */
+	float ReachOf(const FEwigfelsSpellDef& Spell) const;
 	FVector ResolveGroundPoint(const FEwigfelsSpellDef& Spell, const FVector& AimPoint) const;
 	void SpendAtem(float Amount);
 	void SetShieldServer(bool bUp);

@@ -33,7 +33,7 @@
           "id": "o_halle",
           "kind": "reach",
           "target": "Grosse_Halle_Neue",
-          "marker": "Grosse_Halle",
+          "marker": "Grosse_Halle_Neue",
           "text": {
             "de": "Geh in die Große Halle",
             "en": "Go to the Great Hall"
@@ -46,13 +46,17 @@
           "text": {
             "de": "Zeichne den Tischzauber mit",
             "en": "Trace along with the Table Charm"
-          }
+          },
+          "marker": "M102_Speisestein"
         }
       ],
       "next": [
         {
           "stage": "s2_sprecher"
         }
+      ],
+      "on_complete": [
+        "flag:Weise_A_Tischlied=1"
       ]
     },
     {
@@ -66,12 +70,39 @@
           "id": "o_wahl",
           "kind": "dialogue",
           "target": "D_M102_Turmsprecher",
-          "marker": "Turmsprecher",
+          "marker": "NPC_Lio",
           "text": {
             "de": "Sprich mit den Turmsprechern und wähle",
             "en": "Talk to the tower speakers and choose"
           }
         }
+      ],
+      "next": [
+        {
+          "stage": "s2b_glocke"
+        }
+      ]
+    },
+    {
+      "id": "s2b_glocke",
+      "text": {
+        "de": "Deine Glocke wartet. Leg die Hand darauf.",
+        "en": "Your bell is waiting. Lay your hand on it."
+      },
+      "objectives": [
+        {
+          "id": "o_glocke",
+          "kind": "interact",
+          "target": "Turmglocke",
+          "marker": "M102_Glocke",
+          "text": {
+            "de": "Leg die Hand auf die Glocke deines Turms",
+            "en": "Lay your hand on your tower's bell"
+          }
+        }
+      ],
+      "on_complete": [
+        "flag:Look_TowerCloak=1"
       ],
       "next": [
         {
@@ -111,13 +142,16 @@
         {
           "stage": "s4_zimmer"
         }
+      ],
+      "on_complete": [
+        "flag:Weise_A_Turmmelodie=1"
       ]
     },
     {
       "id": "s4_zimmer",
       "text": {
-        "de": "Dein Turm, dein Zimmer. Begrüße den Teekessel und richte dich ein.",
-        "en": "Your tower, your room. Greet the kettle and settle in."
+        "de": "Dein Turm, dein Zuhause. Begrüße den Teekessel.",
+        "en": "Your tower, your home. Greet the kettle."
       },
       "objectives": [
         {
@@ -133,13 +167,50 @@
         {
           "id": "o_zimmer",
           "kind": "reach",
-          "target": "Turmzimmer",
-          "marker": "Turmzimmer_Bett",
+          "target": "Turmzimmer_Treppe",
+          "marker": "Turmzimmer_Treppe",
           "text": {
-            "de": "Geh in dein Turmzimmer",
-            "en": "Go to your tower room"
+            "de": "Geh hinauf in dein Turmzimmer",
+            "en": "Go up to your tower room"
           }
         }
+      ],
+      "next": [
+        {
+          "stage": "s5_turmzimmer"
+        }
+      ]
+    },
+    {
+      "id": "s5_turmzimmer",
+      "text": {
+        "de": "Dein eigenes Zimmer. Auf dem Bett liegt etwas für dich.",
+        "en": "Your very own room. Something is waiting on the bed."
+      },
+      "objectives": [
+        {
+          "id": "o_uniform",
+          "kind": "interact",
+          "target": "Uniform_Bett",
+          "marker": "M102_Uniform",
+          "text": {
+            "de": "Nimm deine Uniform vom Bett",
+            "en": "Take your uniform from the bed"
+          }
+        },
+        {
+          "id": "o_falter",
+          "kind": "interact",
+          "target": "Falter_Willkommen",
+          "marker": "M102_Falter",
+          "text": {
+            "de": "Lies den Glimmfalter auf dem Kissen",
+            "en": "Read the glimmermoth on the pillow"
+          }
+        }
+      ],
+      "on_complete": [
+        "flag:Look_Uniform=1"
       ],
       "next": [
         {

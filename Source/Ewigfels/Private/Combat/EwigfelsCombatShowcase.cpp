@@ -30,6 +30,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "InputKeyEventArgs.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
@@ -610,8 +611,8 @@ namespace
 		const float Size = 180.f * (Def ? Def->Look.Height : 1.f);
 		const FVector2D Walk(Def ? Def->WalkSpeed : 200.f, Def ? Def->RunSpeed : 400.f);
 		const FVector Mitte = T.Ahead(60.f);
-		ACameraActor* Cam = World->SpawnActor<ACameraActor>(Mitte, FRotator::ZeroRotator);
-		Cam->GetCameraComponent()->SetFieldOfView(50.f);
+		ACameraActor* Cam = World->SpawnActor<ACameraActor>(Mitte + FVector(0.0, 0.0, 40.0) - (T.Ahead(1000.f) - T.Ahead(0.f)).GetSafeNormal() * (380.0 + Size * 1.6), FRotator::ZeroRotator);
+		Cam->GetCameraComponent()->SetFieldOfView(46.f);
 		Hero->SetActorHiddenInGame(true);
 		PC->SetViewTarget(Cam);
 		for (const float Zeit : { 6.6f, 8.6f })
@@ -641,17 +642,15 @@ namespace
 			if (Zeit > 1.4 && Zeit < 6.0)
 			{
 				const FVector Vor = (FVector(-Aussen.Y, Aussen.X, 0.0) + Aussen * (290.0 - FVector::Dist2D(WeakFoe->GetActorLocation(), Mitte)) * 0.005).GetSafeNormal2D();
-				WeakFoe->GetCharacterMovement()->MaxWalkSpeed = Zeit < 3.6 ? Walk.X : Walk.Y;
-				WeakFoe->SetActorRotation(Vor.Rotation());
+				float& Tempo = WeakFoe->GetCharacterMovement()->MaxWalkSpeed;
+				Tempo = Zeit < 1.45 ? 40.f : FMath::FInterpConstantTo(Tempo, Zeit < 3.6 ? Walk.X : Walk.Y, 1.f / 30.f, 420.f);
+				WeakFoe->SetActorRotation(FMath::RInterpTo(WeakFoe->GetActorRotation(), Vor.Rotation(), 1.f / 30.f, 7.f));
 				WeakFoe->AddMovementInput(Vor);
 			}
-			if (Zeit < 11.8)
-			{
-				// schräg von vorn, von innen nach außen gesehen
-				const FVector Ziel = WeakFoe->GetActorLocation() + FVector(0.0, 0.0, Size * 0.42 - WeakFoe->GetSimpleCollisionHalfHeight());
-				const FVector Auge = Ziel - Aussen.RotateAngleAxis(-35.0, FVector::UpVector) * (Size * 1.7 + 90.0) + FVector(0.0, 0.0, Size * 0.22);
-				WeakCam->SetActorLocationAndRotation(Auge, (Ziel - Auge).Rotation());
-			}
+			// Kamera steht fest wie auf einem Stativ und schwenkt träge mit
+			const FVector Ziel = WeakFoe->GetActorLocation() + FVector(0.0, 0.0, Size * 0.42 - WeakFoe->GetSimpleCollisionHalfHeight());
+			const FRotator Hin = (Ziel - WeakCam->GetActorLocation()).Rotation();
+			WeakCam->SetActorRotation(*Bild == 0 ? Hin : FMath::RInterpTo(WeakCam->GetActorRotation(), Hin, 1.f / 30.f, 3.5f));
 			if (Zeit > 0.4)
 			{
 				FScreenshotRequest::RequestScreenshot(Ordner / FString::Printf(TEXT("%04d.png"), (*Bild)++), false, false);
@@ -672,6 +671,86 @@ namespace
 			TArray<FString> Ids = Args;
 			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
 			RunLauf(World, Ids, bQuit);
+		}));
+
+	/** Filmt das Spielgefühl aus der Spielkamera: Umsehen, laufen, rollen, zaubern, Schild. Bilder nach Saved/Film/Gefuehl, Messwerte unter "[Gefuehl]". */
+	void RunGefuehl(UWorld* World, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!Hero || World->GetTimeSeconds() < 10.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, bQuit]() { RunGefuehl(World, bQuit); }), 1.f, false);
+			return;
+		}
+		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
+		TSharedRef<FKampfTest> T = MakeShared<FKampfTest>();
+		T->World = World;
+		T->Hero = Hero;
+		T->Clear();
+		for (TActorIterator<AEwigfelsTestArena> It(World); It; ++It) { World->GetTimerManager().ClearAllTimersForObject(*It); }
+		auto Taste = [T, WeakPC = TWeakObjectPtr<APlayerController>(PC)](float Zeit, FKey K, float Dauer)
+		{
+			auto Sende = [WeakPC, K](EInputEvent E) { if (WeakPC.IsValid()) { WeakPC->InputKey(FInputKeyEventArgs::CreateSimulated(K, E, E == IE_Pressed ? 1.f : 0.f)); } };
+			T->At(Zeit, [Sende]() { Sende(IE_Pressed); });
+			T->At(Zeit + Dauer, [Sende]() { Sende(IE_Released); });
+		};
+		// Laufen in alle Richtungen
+		Taste(3.2f, EKeys::W, 1.6f);
+		Taste(4.8f, EKeys::D, 1.0f);
+		Taste(5.8f, EKeys::S, 1.4f);
+		Taste(7.2f, EKeys::A, 1.0f);
+		// Rollen: vor, links, zurück, rechts, ohne Richtung
+		const FKey Richtungen[] = { EKeys::W, EKeys::A, EKeys::S, EKeys::D };
+		for (int32 i = 0; i < 5; ++i)
+		{
+			if (i < 4) { Taste(9.f + i * 1.3f, Richtungen[i], 0.5f); }
+			Taste(9.1f + i * 1.3f, EKeys::C, 0.1f);
+		}
+		// Zaubern auf einen Gegner weit neben der Bildmitte, danach Schild
+		T->At(16.f, [T]() { T->Foe = T->Put(TEXT("Schildtraeger"), 750.f, -420.f); });
+		for (int32 i = 0; i < 3; ++i) { Taste(17.f + i * 0.9f, EKeys::LeftMouseButton, 0.1f); }
+		for (const float Zeit : { 16.9f, 17.8f, 18.7f, 19.9f }) { T->At(Zeit, [T]() { T->Log(TEXT("Basiszauber")); }); }
+		Taste(20.6f, EKeys::RightMouseButton, 2.8f);
+		const TSharedRef<int32> Bild = MakeShared<int32>(0);
+		const double Start = World->GetTimeSeconds();
+		const double Yaw = 180.0; // vom Brunnen weg, freier Hof
+		PC->SetControlRotation(FRotator(-8.0, Yaw, 0.0));
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=, WeakPC = TWeakObjectPtr<APlayerController>(PC), WeakWorld = TWeakObjectPtr<UWorld>(World)](float)
+		{
+			const double Zeit = WeakWorld.IsValid() ? WeakWorld->GetTimeSeconds() - Start : 99.0;
+			if (Zeit > 24.0 || !WeakPC.IsValid() || !T->Hero.IsValid())
+			{
+				if (bQuit) { FPlatformMisc::RequestExit(false); }
+				return false;
+			}
+			// Kamera: im Stand einmal herum, beim Laufen leichter Schwenk, im Schild halb herum und zurück
+			const double Dreh = Zeit < 3.0 ? 360.0 * FMath::SmoothStep(0.3, 2.8, Zeit) : Zeit > 21.0 ? 100.0 * FMath::Sin(FMath::Clamp((Zeit - 21.0) / 2.2, 0.0, 1.0) * PI) : 0.0;
+			WeakPC->SetControlRotation(FRotator(-8.0, Yaw + Dreh, 0.0));
+			if (*Bild % 6 == 0)
+			{
+				const AEwigfelsCharacter* H = T->Hero.Get();
+				UE_LOG(LogTemp, Display, TEXT("[Gefuehl] %d t=%.1f Blick=%.0f Figur=%.0f Tempo=%.0f Ort=%s Huefte=%.0f"), *Bild, Zeit, FRotator::NormalizeAxis(Yaw + Dreh), H->GetActorRotation().Yaw,
+					H->GetVelocity().Size2D(), *H->GetActorLocation().ToCompactString(), FVector::Dist2D(H->GetMesh()->GetSocketLocation(TEXT("pelvis")), H->GetActorLocation()));
+			}
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Film/Gefuehl") / FString::Printf(TEXT("%04d.png"), (*Bild)++), false, false);
+			return true;
+		}));
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GGefuehl(TEXT("Ewigfels.Test.Gefuehl"), TEXT("Umsehen, laufen, rollen, zaubern, Schild aus der Spielkamera als Bildfolge nach Saved/Film/Gefuehl [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			RunGefuehl(World, Args.Contains(TEXT("quit")));
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),

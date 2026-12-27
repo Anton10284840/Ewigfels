@@ -4,12 +4,14 @@
     "gideon": {
       "path": "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations",
       "physics": "/Game/Characters/Gegner/PA_Gideon.PA_Gideon",
-      "clip_speed": 480,
+      "clip_speed": 200,
+      "run_speed": 500,
       "idle": "Idle",
-      "fwd": "Jog_Fwd",
-      "bwd": "Jog_Bwd",
-      "left": "Jog_Left",
-      "right": "Jog_Right",
+      "fwd": "/Game/Characters/Gegner/Gehen/M_Neutral_Walk_Loop_F_G",
+      "run": "/Game/Characters/Gegner/Gehen/M_Neutral_Run_Loop_F_G",
+      "bwd": "/Game/Characters/Gegner/Gehen/M_Neutral_Walk_Loop_B_G",
+      "left": "/Game/Characters/Gegner/Gehen/M_Neutral_Walk_Loop_LL_G",
+      "right": "/Game/Characters/Gegner/Gehen/M_Neutral_Walk_Loop_RR_G",
       "air": "Jump_In_Place_Fall_Loop",
       "stun": "Stun_Loop",
       "get_up": "Stun_End",
@@ -160,6 +162,60 @@
       "aggro_radius": 0,
       "attack_range": 0,
       "spells": [],
+      "stagger_threshold": 9999,
+      "look": {
+        "body": "#8A6A44",
+        "accent": "#FFD27A",
+        "eyes": "#FFE7B0",
+        "height": 1.0,
+        "hood": false,
+        "static_mesh": "/Game/Environment/Academy/SM_Kampf_Puppe.SM_Kampf_Puppe"
+      }
+    },
+    {
+      "id": "Sandsackpuppe",
+      "name": {
+        "de": "Sandsackpuppe",
+        "en": "Sandbag Dummy"
+      },
+      "faction": "Akademie",
+      "behavior": "ranged",
+      "health": 70,
+      "walk_speed": 0,
+      "run_speed": 0,
+      "aggro_radius": 3000,
+      "attack_range": 2600,
+      "preferred_range": 900,
+      "spells": [
+        "puppe_sandsack"
+      ],
+      "stagger_threshold": 9999,
+      "look": {
+        "body": "#8A6A44",
+        "accent": "#FFD27A",
+        "eyes": "#FFE7B0",
+        "height": 1.0,
+        "hood": false,
+        "static_mesh": "/Game/Environment/Academy/SM_Kampf_Puppe.SM_Kampf_Puppe"
+      }
+    },
+    {
+      "id": "Sandsackpuppe_Meister",
+      "name": {
+        "de": "Meister Grells Lieblingspuppe",
+        "en": "Master Grell's Favourite Dummy"
+      },
+      "faction": "Akademie",
+      "behavior": "ranged",
+      "health": 100000,
+      "walk_speed": 0,
+      "run_speed": 0,
+      "aggro_radius": 3000,
+      "attack_range": 2600,
+      "preferred_range": 900,
+      "spells": [
+        "puppe_sandsack"
+      ],
       "stagger_threshold": 9999,
       "look": {
         "body": "#8A6A44",

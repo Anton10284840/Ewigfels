@@ -14,6 +14,7 @@
 #include "World/EwigfelsMissionDirector.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/GameInstance.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
@@ -27,6 +28,8 @@ namespace
 {
 	/** So weit darf der Spieler zurückbleiben, bevor die Figur wartet (cm). */
 	constexpr float LeadWaitDistance = 800.f;
+	/** Tempo der Laufschleife: so schnell holt die Figur auf, wenn der Spieler schon weiter vorn ist. */
+	constexpr float CatchUpSpeed = 500.f;
 	const TCHAR* StoryAnimFolder = TEXT("/Game/Characters/UEFN_Mannequin/Animations");
 }
 
@@ -39,7 +42,10 @@ AEwigfelsStoryNPC::AEwigfelsStoryNPC()
 	GetMesh()->SetRelativeRotation(FRotator(0.f, -90.f, 0.f));
 	bUseControllerRotationYaw = false;
 	GetCharacterMovement()->bOrientRotationToMovement = true;
-	GetCharacterMovement()->RotationRate = FRotator(0.f, 420.f, 0.f);
+	GetCharacterMovement()->RotationRate = FRotator(0.f, 260.f, 0.f);
+	GetCharacterMovement()->MaxAcceleration = 600.f; // weich anlaufen und ausrollen
+	GetCharacterMovement()->BrakingDecelerationWalking = 500.f;
+	GetCharacterMovement()->BrakingFrictionFactor = 0.5f;
 	GetCharacterMovement()->bRunPhysicsWithNoController = true; // läuft und fällt ohne KI-Controller
 
 	Combat = CreateDefaultSubobject<UEwigfelsCombatComponent>(TEXT("Combat"));
@@ -84,10 +90,17 @@ void AEwigfelsStoryNPC::BeginPlay()
 		GetCapsuleComponent()->SetCapsuleSize(FMath::Min(34.f, 34.f * Def->Height + 4.f), HalfHeightOf(*Def));
 		GetCharacterMovement()->MaxWalkSpeed = Def->WalkSpeed;
 		PlaceholderBody->SetLook(FLinearColor(0.08f, 0.16f, 0.1f), FLinearColor(0.55f, 1.f, 0.6f), FLinearColor(0.85f, 1.f, 0.85f), Def->Height, false);
-		BuildBody(*Def);
+		if (UStaticMesh* Shape = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(Def->Mesh)))
+		{
+			PlaceholderBody->SetBodyMesh(Shape, Def->Motion);
+		}
+		else
+		{
+			BuildBody(*Def);
+		}
 	}
 	Super::BeginPlay();
-	if (Def && HasAuthority())
+	if (Def && Def->Mesh.IsNull() && HasAuthority())
 	{
 		DressAs(*Def, this, Appearance);
 	}
@@ -105,6 +118,8 @@ void AEwigfelsStoryNPC::BuildBody(const FEwigfelsMissionNpc& Def)
 	Figure.Look.Height = Def.Height;
 	Figure.AnimSet.Idle = FSoftObjectPath(FString::Printf(TEXT("%s/Idle/M_Neutral_Stand_Idle_Loop.M_Neutral_Stand_Idle_Loop"), StoryAnimFolder));
 	Figure.AnimSet.Fwd = FSoftObjectPath(FString::Printf(TEXT("%s/Walk/M_Neutral_Walk_Loop_F.M_Neutral_Walk_Loop_F"), StoryAnimFolder));
+	Figure.AnimSet.Run = FSoftObjectPath(FString::Printf(TEXT("%s/Run/M_Neutral_Run_Loop_F.M_Neutral_Run_Loop_F"), StoryAnimFolder));
+	Figure.AnimSet.RunSpeed = 500.f;
 	Figure.AnimSet.Bwd = Figure.AnimSet.Left = Figure.AnimSet.Right = Figure.AnimSet.Fwd;
 	Figure.AnimSet.ClipSpeed = 200.f;
 	if (BodyOption && EwigfelsSpellVisuals::LoadIfExists(BodyOption->Asset) && EwigfelsSpellVisuals::LoadIfExists(Figure.AnimSet.Idle))
@@ -222,6 +237,7 @@ void AEwigfelsStoryNPC::Tick(float DeltaSeconds)
 		const bool bPlayerAhead = FVector::Dist2D(Player->GetActorLocation(), Def->Path.Last()) < FVector::Dist2D(GetActorLocation(), Def->Path.Last());
 		if (Distance < LeadWaitDistance || bPlayerAhead)
 		{
+			GetCharacterMovement()->MaxWalkSpeed = bPlayerAhead && Distance > 300.f ? CatchUpSpeed : Def->WalkSpeed;
 			AddMovementInput(To.GetSafeNormal());
 			return;
 		}

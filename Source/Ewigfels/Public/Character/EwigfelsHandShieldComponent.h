@@ -39,13 +39,13 @@ public:
 
 	/** Abstand vor der Figur (cm), Höhe über der Kapselmitte, Radius des Schilds. */
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Schild")
-	float Forward = 70.f;
+	float Forward = 95.f;
 
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Schild")
-	float Height = 30.f;
+	float Height = 12.f;
 
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Schild")
-	float Radius = 62.f;
+	float Radius = 95.f;
 
 private:
 	void Build();

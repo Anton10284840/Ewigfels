@@ -1,0 +1,49 @@
+# M103 – Probier-Modus: eine Grundrune und eine Wirkart frei wählen, jede Mischung klappt.
+# Haken: Die Kerze flackert kurz grau. Nur Edda merkt es.
+===
+[set SpeakerName.Edda "Magistra Vornholt"]
+[set SpeakerName.Lio "Lio"]
+===
+[event camera `wide`]
+Edda: Die Tische stehen. Die Klasse sitzt. Überraschend.
+Edda: Letzte Übung. Kein Lehrbuch. Greifen Sie eine Grundrune und zeichnen Sie einfach irgendetwas auf Ihre Kerze.
+Lio: Einfach irgendwas? Das ist mein bestes Fach!
+Edda: Sie zuerst, Spätberufen. Welche Grundrune?
+  * Glut
+    Edda: Glut. Mutig. Die Augenbrauen wachsen nach.
+  * Firn
+    Edda: Firn. Dann friert wenigstens nur die Tinte ein.
+  * Strom
+    Edda: Strom. Bitte nicht in Richtung der Fenster.
+  * Quell
+    Edda: Quell. Herr Vandermeer, nehmen Sie das Heft vom Tisch.
+  * Grund
+    Edda: Grund. Geduldig. Das sieht man hier selten.
+  * Wachs
+    Edda: Wachs. Falls das Pult Blätter treibt, gehört es Ihnen.
+  * Glanz
+    Edda: Glanz. Machen Sie die Augen zu, bevor es blitzt.
+Edda: Und wie wecken Sie sie?
+  * Schnippen
+    Lio: Der Schnipp-Meister von Boot sieben!
+  * Tippen
+    Lio: Ganz sachte. Wie bei einem schlafenden Drachen.
+  * Streichen
+    Lio: Sie schnurrt! Kerzen können schnurren?
+  * Kreisen
+    Lio: Mir wird vom Zuschauen schwindelig.
+  * Pusten
+    Lio: Kerze anpusten, damit sie angeht. Klar. Warum nicht.
+  * Summen
+    Lio: Ich kenn das Lied! Glaub ich. Nein. Doch!
+  * Pfeifen
+    Lio: Klausi wird neidisch.
+[event camera `closeup`]
+Lio: Es klappt! Deine Kerze tanzt! Meine raucht nur.
+[event emotion `thoughtful`]
+Edda: ... Moment. War die Flamme eben grau?
+Lio: Grau? Ich hab nichts gesehen.
+Edda: ... Nein. Das Licht. Es war das Licht.
+[event emotion `neutral`]
+Edda: Das stand nicht im Lehrplan. Gut.
+Lio: Sie hat „gut“ gesagt! Zu dir! Schreib dir das Datum auf!

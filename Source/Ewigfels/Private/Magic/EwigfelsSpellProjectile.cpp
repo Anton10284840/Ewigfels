@@ -152,7 +152,8 @@ void AEwigfelsSpellProjectile::BeginPlay()
 		Collision->OnComponentHit.AddDynamic(this, &AEwigfelsSpellProjectile::OnBlockingHit);
 		if (const FEwigfelsSpellDef* Spell = GetSpell())
 		{
-			SetLifeSpan(Spell->Delivery.Range / FMath::Max(100.f, Spell->Delivery.Speed) + 0.1f);
+			const double Reach = HomingTarget.IsValid() ? FMath::Max<double>(Spell->Delivery.Range, 1.3 * GetDistanceTo(HomingTarget.Get())) : Spell->Delivery.Range;
+			SetLifeSpan(Reach / FMath::Max(100.f, Spell->Delivery.Speed) + 0.1f);
 		}
 		else
 		{
@@ -166,6 +167,24 @@ void AEwigfelsSpellProjectile::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	SweepTargets();
+	SteerToTarget(DeltaSeconds);
+}
+
+void AEwigfelsSpellProjectile::SteerToTarget(float DeltaSeconds)
+{
+	const AActor* Target = HomingTarget.Get();
+	const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Target);
+	const UEwigfelsCombatComponent* Own = UEwigfelsCombatComponent::Find(GetOwner());
+	if (bImpacted || bReflected || !Combat || Combat->IsDead() || !Own || Own->GetTeam() != EEwigfelsTeam::Player || AlreadyHit.Contains(Target))
+	{
+		return;
+	}
+	Movement->bIsHomingProjectile = false;
+	const FVector To = Target->GetActorLocation() - GetActorLocation();
+	const double Speed = Movement->Velocity.Size();
+	// Je näher, desto enger die Kurve: sonst kreist ein schnelles Geschoss um sein Ziel
+	const double DegPerSecond = 240.0 + FMath::RadiansToDegrees(4.0 * Speed / FMath::Max(To.Size(), 50.0));
+	Movement->Velocity = FMath::VInterpNormalRotationTo(Movement->Velocity.GetSafeNormal(), To.GetSafeNormal(), DeltaSeconds, DegPerSecond) * Speed;
 }
 
 void AEwigfelsSpellProjectile::SweepTargets()

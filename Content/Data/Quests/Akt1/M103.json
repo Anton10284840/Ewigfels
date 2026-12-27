@@ -19,6 +19,8 @@
   },
   "dialogues": [
     "D_M103_Edda",
+    "D_M103_Edda_Griffel",
+    "D_M103_Probieren",
     "D_M103_Grell",
     "D_M103_Lio"
   ],
@@ -34,21 +36,66 @@
           "id": "o_edda",
           "kind": "dialogue",
           "target": "D_M103_Edda",
-          "marker": "Klangsaal",
+          "marker": "NPC_Edda",
           "text": {
             "de": "Folge dem Unterricht",
             "en": "Follow the lesson"
           }
-        },
+        }
+      ],
+      "next": [
+        {
+          "stage": "s1b_griffel"
+        }
+      ]
+    },
+    {
+      "id": "s1b_griffel",
+      "text": {
+        "de": "Nimm den Runengriffel und zeichne die Rune nach.",
+        "en": "Take the Rune Stylus and trace the rune."
+      },
+      "objectives": [
         {
           "id": "o_stimmgabel",
           "kind": "cast",
           "target": "K_Stimmgabel",
+          "marker": "M103_Griffel",
           "text": {
-            "de": "Ordne die Runen mit dem Runengriffel zu",
-            "en": "Match the runes with the Rune Stylus"
+            "de": "Zeichne die Rune mit dem Runengriffel nach",
+            "en": "Trace the rune with the Rune Stylus"
           }
         }
+      ],
+      "on_complete": [
+        "flag:Weise_K_Stimmgabel=1"
+      ],
+      "next": [
+        {
+          "stage": "s1c_antwort"
+        }
+      ]
+    },
+    {
+      "id": "s1c_antwort",
+      "text": {
+        "de": "Magistra Vornholt wartet auf deine Antwort.",
+        "en": "Magistra Vornholt is waiting for your answer."
+      },
+      "objectives": [
+        {
+          "id": "o_antwort",
+          "kind": "dialogue",
+          "target": "D_M103_Edda_Griffel",
+          "marker": "NPC_Edda",
+          "text": {
+            "de": "Sag Edda, welche Grundrune es ist",
+            "en": "Tell Edda which Prime Rune it is"
+          }
+        }
+      ],
+      "on_complete": [
+        "flag:Weise_K_Leichtlauf=1"
       ],
       "next": [
         {
@@ -68,16 +115,31 @@
           "kind": "custom",
           "target": "Tische_Eingefangen",
           "count": 4,
-          "marker": "Wandelstube",
+          "marker": "M103_Tisch",
           "text": {
             "de": "Bring die Tische zurück",
             "en": "Bring the tables back"
           }
-        },
+        }
+      ],
+      "next": [
+        {
+          "stage": "s2b_probieren"
+        }
+      ]
+    },
+    {
+      "id": "s2b_probieren",
+      "text": {
+        "de": "Edda lässt euch einfach irgendetwas zeichnen. Trau dich.",
+        "en": "Edda lets you draw simply anything. Go on, dare to."
+      },
+      "objectives": [
         {
           "id": "o_probieren",
-          "kind": "custom",
-          "target": "Probier_Erste_Grundform",
+          "kind": "dialogue",
+          "target": "D_M103_Probieren",
+          "marker": "NPC_Edda",
           "text": {
             "de": "Entdecke im Probier-Modus dein erstes Siegel",
             "en": "Discover your first Sigil in Tinker Mode"
@@ -101,22 +163,26 @@
           "id": "o_grell",
           "kind": "dialogue",
           "target": "D_M103_Grell",
-          "marker": "Duellsaal",
+          "marker": "NPC_Grell",
           "text": {
             "de": "Hör Meister Grell zu",
             "en": "Listen to Master Grell"
           }
-        },
+        }
+      ],
+      "next": [
         {
-          "id": "o_puppen",
-          "kind": "defeat",
-          "target": "Uebungspuppe",
-          "count": 6,
-          "text": {
-            "de": "Besiege die Übungspuppen",
-            "en": "Defeat the training dummies"
-          }
-        },
+          "stage": "s3b_parade"
+        }
+      ]
+    },
+    {
+      "id": "s3b_parade",
+      "text": {
+        "de": "Der Sandsack kommt. Heb den Runenschild genau im richtigen Moment.",
+        "en": "Here comes the sandbag. Raise your Rune Shield at exactly the right moment."
+      },
+      "objectives": [
         {
           "id": "o_reinklang",
           "kind": "custom",
@@ -124,6 +190,30 @@
           "text": {
             "de": "Pariere einmal perfekt (Reinschein)",
             "en": "Parry perfectly once (Pure Shine)"
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "s3c_puppen"
+        }
+      ]
+    },
+    {
+      "id": "s3c_puppen",
+      "text": {
+        "de": "Jetzt werfen sie alle. Drei Wellen. Ausweichen erlaubt.",
+        "en": "Now they all throw. Three waves. Dodging allowed."
+      },
+      "objectives": [
+        {
+          "id": "o_puppen",
+          "kind": "defeat",
+          "target": "Sandsackpuppe",
+          "count": 6,
+          "text": {
+            "de": "Besiege die Übungspuppen",
+            "en": "Defeat the training dummies"
           }
         }
       ],

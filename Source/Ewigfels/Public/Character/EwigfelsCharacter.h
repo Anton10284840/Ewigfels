@@ -165,10 +165,18 @@ public:
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
-	float MouseSensitivity = 0.5f;
+	float MouseSensitivity = 0.42f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
-	float GamepadLookRate = 165.f;
+	float GamepadLookRate = 140.f;
+
+	/** false: Kamera kreist frei, die Figur dreht sich nur beim Laufen und Zaubern. true: Figur dreht sich beim Umsehen immer mit. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Camera")
+	bool bTurnWithCamera = false;
+
+	/** So weit neben der Bildmitte (Grad) sucht ein Zauber noch ein Ziel. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
+	float CastCone = 45.f;
 
 	/** Lock-On: so viel seitlicher Mausweg (Look-Werte) in kurzer Zeit wechselt das Ziel. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Input")
@@ -179,13 +187,6 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
 	float DodgeDuration = 0.55f;
-
-	/** Ausweichschritt (zur Seite/zurück): kürzer und schneller als die Rolle nach vorn. */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float SidestepDistance = 330.f;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
-	float SidestepDuration = 0.3f;
 
 	/** Unverwundbar ab Beginn des Ausweichens (i-Frames). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Dodge")
@@ -218,6 +219,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UCameraComponent> FollowCamera;
+
+	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|Character")
+	TObjectPtr<class UPointLightComponent> FillLight;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")
 	TObjectPtr<UEwigfelsCombatComponent> Combat;
@@ -299,7 +303,7 @@ protected:
 
 	// Netzwerk
 	UFUNCTION(Server, Reliable)
-	void Server_Dodge(FVector_NetQuantizeNormal Direction, bool bRoll);
+	void Server_Dodge(FVector_NetQuantizeNormal Direction);
 
 	UFUNCTION(Server, Reliable)
 	void Server_SetLockedOn(bool bLocked);
@@ -313,7 +317,7 @@ protected:
 
 	/** Ausweichrolle für alle anderen sichtbar machen (der eigene Client spielt sie schon bei der Eingabe). */
 	UFUNCTION(NetMulticast, Unreliable)
-	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction, bool bRoll);
+	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction);
 
 	// Finisher (EwigfelsCharacterFinisher.cpp): verbraucht alle vollen Segmente, Wucht wächst mit der Zahl
 	void InputFinisher();
@@ -375,12 +379,13 @@ protected:
 
 private:
 	void ApplyDefaultLook();
-	void StartDodge(const FVector& Direction, bool bRoll);
-	void PlayDodgeFx(const FVector& Direction, bool bRoll);
+	void StartDodge(const FVector& Direction);
+	void PlayDodgeFx(const FVector& Direction);
 	/** Nach vorn (Blickrichtung der Kamera) = Rolle, sonst Ausweichschritt. */
-	bool IsRollDirection(const FVector& Direction) const;
 	void UpdateRotationMode();
+	void SetBlueprintStrafe(bool bStrafe);
 	void UpdateCamera(float DeltaSeconds);
+	void UpdateCameraFade();
 	/** Umsehen mit dem Stick: Kurve, Anlauf, Glättung, Folgekamera. */
 	void UpdateLook(float DeltaSeconds);
 	FVector2D LookStick = FVector2D::ZeroVector;
@@ -448,10 +453,13 @@ private:
 	bool bStickFlickArmed = true;
 	bool bUsingGamepad = false;
 	float LastDodgeTime = -100.f;
+	bool bBodyFaded = false;
 	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
-	bool bDodgeIsRoll = true;
+	bool bStrafeSearched = false;
+	const FBoolProperty* StrafeProperty = nullptr;
+	void* StrafeContainer = nullptr;
 	float LocalCastPoseUntil = 0.f;
-	float DefaultArmLength = 310.f;
+	float DefaultArmLength = 235.f;
 	float DefaultFov = 70.f;
 	FVector DefaultSocketOffset = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> FocusedInteractable;

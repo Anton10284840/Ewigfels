@@ -1,6 +1,6 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 //
-// Mission M101: Welt-Daten lesbar, Ablauf von Anfang bis Ende mit den echten Quest-Daten.
+// Missionen M101 bis M103: Welt-Daten lesbar, Ablauf von Anfang bis Ende mit den echten Quest-Daten.
 
 #include "Misc/AutomationTest.h"
 #include "Engine/Engine.h"
@@ -62,6 +62,84 @@ bool FEwigfelsMissionM101Test::RunTest(const FString& Parameters)
 	TestTrue(TEXT("M101 fertig"), Quests->GetQuestStatus(TEXT("M101")) == EEwigfelsQuestStatus::Completed);
 	TestTrue(TEXT("Siegel gelernt"), State->HasFlag(TEXT("Weise_A_Funkenschnipp")));
 	TestTrue(TEXT("Lio mag den Spieler"), State->GetValue(EEwigfelsStateDomain::Relationship, TEXT("Lio")) >= 5);
+
+	Game->Shutdown();
+	Game->RemoveFromRoot();
+	return true;
+}
+
+namespace EwigfelsMissionTest
+{
+	struct FStep { const TCHAR* Kind; const TCHAR* Target; int32 Count = 1; };
+
+	/** Spielt die Ziele einer Mission der Reihe nach durch. */
+	bool Play(FAutomationTestBase& Test, UEwigfelsQuestSubsystem& Quests, FName Id, TConstArrayView<FStep> Steps)
+	{
+		Quests.StartQuest(Id, true);
+		for (const FStep& Step : Steps)
+		{
+			for (int32 i = 0; i < Step.Count; ++i)
+			{
+				Test.TestEqual(FString::Printf(TEXT("%s %s zaehlt"), Step.Kind, Step.Target), Quests.ReportEvent(Step.Kind, Step.Target), 1);
+			}
+		}
+		return Test.TestTrue(*FString::Printf(TEXT("%s fertig"), *Id.ToString()), Quests.GetQuestStatus(Id) == EEwigfelsQuestStatus::Completed);
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsMissionSchoolTest, "Ewigfels.Mission.M102_M103",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsMissionSchoolTest::RunTest(const FString& Parameters)
+{
+	using namespace EwigfelsMissionTest;
+	const FEwigfelsMissionDef* Hall = FEwigfelsMissionDef::Find(TEXT("M102"));
+	const FEwigfelsMissionDef* Lesson = FEwigfelsMissionDef::Find(TEXT("M103"));
+	if (!TestNotNull(TEXT("Missions-Welt M102 geladen"), Hall) || !TestNotNull(TEXT("Missions-Welt M103 geladen"), Lesson))
+	{
+		return false;
+	}
+	TestTrue(TEXT("Teller schweben"), Hall->Scenery.ContainsByPredicate([](const FEwigfelsMissionPart& P) { return P.Moves() && P.Circle.Z > 0.f; }));
+	int32 Bells = 0;
+	for (const FEwigfelsMissionProp& P : Hall->Props)
+	{
+		Bells += P.Target == TEXT("Turmglocke") && P.If.StartsWith(TEXT("flag:Tower_"));
+		if (P.Kind == TEXT("runes"))
+		{
+			TestEqual(TEXT("jede Platte hat ein Zeichen"), P.PlateMeshes.Num(), P.Spots.Num() + P.Wrong.Num());
+		}
+	}
+	TestEqual(TEXT("vier Turmglocken, je Turm eine"), Bells, 4);
+	int32 LastWave = 0;
+	for (const FEwigfelsMissionEnemy& E : Lesson->Enemies)
+	{
+		LastWave = FMath::Max(LastWave, E.Wave);
+	}
+	TestEqual(TEXT("drei Wellen Übungspuppen"), LastWave, 2);
+
+	UGameInstance* Game = NewObject<UGameInstance>(GEngine);
+	Game->AddToRoot();
+	Game->InitializeStandalone();
+	UEwigfelsQuestSubsystem* Quests = Game->GetSubsystem<UEwigfelsQuestSubsystem>();
+	UEwigfelsWorldStateSubsystem* State = Game->GetSubsystem<UEwigfelsWorldStateSubsystem>();
+	Game->GetSubsystem<UEwigfelsSaveSubsystem>()->SetAutosaveInterval(0.f);
+	Quests->ResetProgress();
+	State->ReplaceData(FEwigfelsWorldStateData());
+	Quests->HoldAutoQuests();
+
+	Play(*this, *Quests, TEXT("M102"), {
+		{ TEXT("reach"), TEXT("Grosse_Halle_Neue") }, { TEXT("cast"), TEXT("A_Tischlied") }, { TEXT("dialogue"), TEXT("D_M102_Turmsprecher") },
+		{ TEXT("interact"), TEXT("Turmglocke") }, { TEXT("custom"), TEXT("Notentreppe_Melodie") }, { TEXT("cast"), TEXT("A_Turmmelodie") },
+		{ TEXT("dialogue"), TEXT("D_M102_KesselKlaus") }, { TEXT("reach"), TEXT("Turmzimmer_Treppe") },
+		{ TEXT("interact"), TEXT("Uniform_Bett") }, { TEXT("interact"), TEXT("Falter_Willkommen") } });
+	TestTrue(TEXT("Uniform frei"), State->HasFlag(TEXT("Look_Uniform")));
+	TestTrue(TEXT("Tischzauber gelernt"), State->HasFlag(TEXT("Weise_A_Tischlied")));
+
+	Play(*this, *Quests, TEXT("M103"), {
+		{ TEXT("dialogue"), TEXT("D_M103_Edda") }, { TEXT("cast"), TEXT("K_Stimmgabel") }, { TEXT("dialogue"), TEXT("D_M103_Edda_Griffel") },
+		{ TEXT("custom"), TEXT("Tische_Eingefangen"), 4 }, { TEXT("dialogue"), TEXT("D_M103_Probieren") }, { TEXT("dialogue"), TEXT("D_M103_Grell") },
+		{ TEXT("custom"), TEXT("Reinklang_Erfolg") }, { TEXT("defeat"), TEXT("Sandsackpuppe"), 6 }, { TEXT("dialogue"), TEXT("D_M103_Lio") } });
+	TestTrue(TEXT("Leichtschein gelernt"), State->HasFlag(TEXT("Weise_K_Leichtlauf")));
 
 	Game->Shutdown();
 	Game->RemoveFromRoot();

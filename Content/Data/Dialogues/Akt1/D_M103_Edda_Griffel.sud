@@ -1,0 +1,22 @@
+# M103 – Nach dem Nachzeichnen: Antwort auf Eddas Frage, dann platzen Ollendorfs Tische herein.
+===
+[set SpeakerName.Edda "Magistra Vornholt"]
+[set SpeakerName.Lio "Lio"]
+[set SpeakerName.Ollendorf "Magister Ollendorf"]
+===
+Edda: Nun? Welche Grundrune ist das?
+  * Firn. Er leuchtet kalt und hell.
+    [event emotion `neutral`]
+    Edda: Richtig. Woher wissen Sie das?
+    Edda: ... Gleichgültig. Weiter.
+  * Keine Ahnung. Glut?
+    Edda: Falsch. Aber Sie haben geraten, statt zu schweigen. Das ist ein Anfang.
+  * Er leuchtet wie ... Wasser, das gefriert.
+    Edda: Firn. Hübsch formuliert. Nächstes Mal bitte nur der Name.
+Edda: Nun: Leichtschein. Drei Grundrunen. Strom, Glanz, Wachs. Mit diesem Siegel heben Sie eine Feder an. Nur eine Feder. Nicht den Tisch.
+[event camera `closeup`]
+Ollendorf: Verzeihung! Verzeihung, Edda, meine Tische sind ... ach du liebe Güte, die sind hier?
+Edda: Ihre Tische stehen auf meinen Schülern, Pim.
+Ollendorf: Sie langweilen sich so schnell! Ich hab nur kurz über Grenzflächenwandlung gesprochen!
+Edda: Klasse. Leichtschein. Nicht auf die Feder. Auf die Tische. Bringen Sie sie Magister Ollendorf zurück.
+Lio: Das ist die beste erste Stunde aller Zeiten.

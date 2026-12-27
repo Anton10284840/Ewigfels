@@ -89,6 +89,8 @@ private:
 	/** Schon getroffene Ziele (Durchschlag trifft niemanden doppelt). Nur Server. */
 	/** Nur Server: Ziele auf dem Weg seit dem letzten Aufruf treffen, mit der vollen Dicke des Geschosses. */
 	void SweepTargets();
+	/** Nur Server: Geschosse der Spielerseite biegen im Flug immer auf ihr Ziel ein. */
+	void SteerToTarget(float DeltaSeconds);
 	FVector LastSweep = FVector::ZeroVector;
 
 	UPROPERTY()

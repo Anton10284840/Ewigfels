@@ -23,25 +23,16 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	/** Rolle in Weltrichtung Direction (flach), Dauer in Sekunden. Body = sichtbarer Körper (Mesh oder Platzhalter). */
-	void PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body, bool bRoll = true);
+	void PlayRoll(const FVector& Direction, float InDuration, USceneComponent* Body);
 
 	/** Abbrechen (Treffer, Tod): Körper sofort wieder gerade. */
 	void StopRoll();
 
 	bool IsRolling() const { return Elapsed >= 0.f; }
 
-	/** Vor = Rolle (für alle Richtungen), zurück/links/rechts = Ausweichschritt. Fehlt eine, bewegt sich der Körper selbst. */
+	/** Vorwärtsrolle für alle Richtungen. Fehlt sie, dreht sich der Körper selbst. */
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
 	FSoftObjectPath MontageForward = FSoftObjectPath(TEXT("/Game/Animations/Combat/AM_Rolle_Vor.AM_Rolle_Vor"));
-
-	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
-	FSoftObjectPath MontageBackward = FSoftObjectPath(TEXT("/Game/Animations/Combat/AM_Rolle_Zurueck.AM_Rolle_Zurueck"));
-
-	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
-	FSoftObjectPath MontageLeft = FSoftObjectPath(TEXT("/Game/Animations/Combat/AM_Rolle_Links.AM_Rolle_Links"));
-
-	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
-	FSoftObjectPath MontageRight = FSoftObjectPath(TEXT("/Game/Animations/Combat/AM_Rolle_Rechts.AM_Rolle_Rechts"));
 
 	/** Selbst-Rolle: wie tief der Körper zur Mitte der Rolle absinkt (cm), wie stark er sich zusammenzieht (0–1). */
 	UPROPERTY(EditAnywhere, Category = "Ewigfels|Rolle")
@@ -53,7 +44,7 @@ public:
 private:
 	/** Ab Spielstart geladen, damit die erste Rolle nicht ruckelt. */
 	UPROPERTY(Transient)
-	TArray<TObjectPtr<UObject>> PreloadedMontages;
+	TObjectPtr<UObject> PreloadedMontage;
 
 	void RestoreBody();
 
@@ -64,5 +55,4 @@ private:
 	FVector WorldDirection = FVector::ForwardVector;
 	float Duration = 0.4f;
 	float Elapsed = -1.f; // < 0 = keine Rolle
-	bool bSpin = true; // false = Ausweichschritt (nur lehnen)
 };
