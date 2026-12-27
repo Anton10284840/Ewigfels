@@ -565,6 +565,19 @@ void UEwigfelsQuestSubsystem::LoadSaveData(const FEwigfelsQuestSaveData& InData)
 	}
 }
 
+bool UEwigfelsQuestSubsystem::HasReachedStage(FName QuestId, FName StageId) const
+{
+	const FEwigfelsQuestDef* Quest = Definitions.Find(QuestId);
+	const FEwigfelsQuestProgress* Progress = FindProgress(QuestId);
+	if (!Quest || !Progress)
+	{
+		return false;
+	}
+	auto IndexOf = [Quest](FName Id) { return Quest->Stages.IndexOfByPredicate([Id](const FEwigfelsStageDef& S) { return S.Id == Id; }); };
+	const int32 Wanted = IndexOf(StageId);
+	return Wanted != INDEX_NONE && IndexOf(Progress->StageId) >= Wanted;
+}
+
 void UEwigfelsQuestSubsystem::ResetProgress()
 {
 	SaveData = FEwigfelsQuestSaveData();

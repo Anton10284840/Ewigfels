@@ -113,6 +113,7 @@ bool UEwigfelsChatterSubsystem::Parse(const FString& Json, TArray<FEwigfelsChatt
 		Line.Where = Names(TEXT("where"));
 		Line.Objective = Name(TEXT("objective"));
 		Line.Time = Name(TEXT("time"));
+		Line.Scene = Name(TEXT("scene"));
 		Line.Text = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("text")));
 		Line.Hero = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("hero")));
 		if (Line.Id.IsNone() || Line.Kind.IsNone() || Line.Text.IsEmpty())
@@ -146,7 +147,17 @@ const FEwigfelsChatterLine* UEwigfelsChatterSubsystem::Find(FName Id)
 
 bool UEwigfelsChatterSubsystem::HasLines(FName NpcId, FName Role)
 {
-	return All().ContainsByPredicate([NpcId, Role](const FEwigfelsChatterLine& L) { return L.Who.Contains(NpcId) || (!Role.IsNone() && L.Who.Contains(Role)); });
+	return All().ContainsByPredicate([NpcId, Role](const FEwigfelsChatterLine& L) { return L.Scene.IsNone() && (L.Who.Contains(NpcId) || (!Role.IsNone() && L.Who.Contains(Role))); });
+}
+
+TArray<const FEwigfelsChatterLine*> UEwigfelsChatterSubsystem::SceneLines(FName Scene)
+{
+	TArray<const FEwigfelsChatterLine*> Result;
+	for (const FEwigfelsChatterLine& L : All())
+	{
+		if (!Scene.IsNone() && L.Scene == Scene) { Result.Add(&L); }
+	}
+	return Result;
 }
 
 TArray<const FEwigfelsChatterLine*> UEwigfelsChatterSubsystem::Match(const TArray<FEwigfelsChatterLine>& Lines, FName Kind, FName NpcId, FName Role,

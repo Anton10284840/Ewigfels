@@ -10,11 +10,13 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
+#include "World/EwigfelsActivity.h"
 #include "World/EwigfelsChatter.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionDirector.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/GameInstance.h"
 #include "Engine/SkeletalMesh.h"
@@ -35,6 +37,8 @@ namespace
 	/** Anrempeln: erst ab diesem Tempo der Spielfigur, ab BumpHardSpeed kräftig (Sprint). */
 	constexpr float BumpMinSpeed = 120.f, BumpHardSpeed = 520.f;
 	constexpr float BumpSeconds = 0.8f;
+	/** Treffen zweier Leute: Abstand, so lange wartet der Erste, Hörweite des Spielers, Pause bis zum nächsten Gespräch. */
+	constexpr float MeetDistance = 320.f, MeetWait = 45.f, OverhearDistance = 900.f, SceneCooldown = 240.f;
 	const TCHAR* StoryAnimFolder = TEXT("/Game/Characters/UEFN_Mannequin/Animations");
 }
 
@@ -67,6 +71,7 @@ void AEwigfelsStoryNPC::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION(AEwigfelsStoryNPC, MissionId, COND_InitialOnly);
 	DOREPLIFETIME_CONDITION(AEwigfelsStoryNPC, NpcIndex, COND_InitialOnly);
+	DOREPLIFETIME(AEwigfelsStoryNPC, Activity);
 }
 
 const FEwigfelsMissionNpc* AEwigfelsStoryNPC::GetDef() const
@@ -110,6 +115,7 @@ void AEwigfelsStoryNPC::BeginPlay()
 	{
 		DressAs(*Def, this, Appearance);
 	}
+	if (!Activity.IsNone()) { OnRep_Activity(); } // Mitspieler, der später dazukommt
 }
 
 void AEwigfelsStoryNPC::BuildBody(const FEwigfelsMissionNpc& Def)
@@ -187,7 +193,7 @@ bool AEwigfelsStoryNPC::CanTalk() const
 {
 	const FEwigfelsMissionNpc* Def = GetDef();
 	const AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld());
-	return Def && Director && !Def->Dialogue.IsNone()
+	return Def && Director && !IsHidden() && !Def->Dialogue.IsNone()
 		&& Director->HasOpenObjective(TEXT("dialogue"), Def->Dialogue.ToString())
 		&& (Def->After.IsNone() || Director->IsObjectiveDone(Def->After));
 }
@@ -221,7 +227,7 @@ void AEwigfelsStoryNPC::Interact_Implementation(APawn* InstigatorPawn)
 bool AEwigfelsStoryNPC::CanChat() const
 {
 	const FEwigfelsMissionNpc* Def = GetDef();
-	return Def && UEwigfelsChatterSubsystem::HasLines(Def->Id, Def->Role);
+	return Def && !IsHidden() && UEwigfelsChatterSubsystem::HasLines(Def->Id, Def->Role);
 }
 
 void AEwigfelsStoryNPC::Chat(APawn* Player)
@@ -312,27 +318,23 @@ void AEwigfelsStoryNPC::ShowChatLine(FName LineId, bool bHeroAnswer, TWeakObject
 	}
 }
 
-void AEwigfelsStoryNPC::Stroll(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance)
+bool AEwigfelsStoryNPC::StepTo(const FVector& Target, float Reach, float Speed, const APawn* Player, float Distance)
 {
 	const float Now = GetWorld()->GetTimeSeconds();
-	PathIndex %= Def.Path.Num();
-	const FVector To = (Def.Path[PathIndex] - GetActorLocation()) * FVector(1.f, 1.f, 0.f);
-	if (To.Size() < 70.f)
+	const FVector To = (Target - GetActorLocation()) * FVector(1.f, 1.f, 0.f);
+	if (To.Size() < Reach)
 	{
-		PathIndex = (PathIndex + 1) % Def.Path.Num();
-		RestUntil = Now + (FMath::FRand() < 0.35f ? FMath::FRandRange(2.f, 6.f) : 0.f);
 		StuckSince = -1.f;
-		return;
+		return true;
 	}
 	// Nicht in den Spieler hineinlaufen
 	const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
-	const bool bInWay = Distance < 130.f && FVector::DotProduct(ToPlayer.GetSafeNormal2D(), To.GetSafeNormal()) > 0.5f;
-	if (Now < RestUntil || bInWay)
+	if (Distance < 130.f && FVector::DotProduct(ToPlayer.GetSafeNormal2D(), To.GetSafeNormal()) > 0.5f)
 	{
 		StuckSince = -1.f;
-		return;
+		return false;
 	}
-	GetCharacterMovement()->MaxWalkSpeed = Def.WalkSpeed;
+	GetCharacterMovement()->MaxWalkSpeed = Speed;
 	AddMovementInput(To.GetSafeNormal());
 	if (GetVelocity().Size2D() > 25.f)
 	{
@@ -344,8 +346,221 @@ void AEwigfelsStoryNPC::Stroll(const FEwigfelsMissionNpc& Def, const APawn* Play
 	}
 	else if (Now - StuckSince > 2.f)
 	{
-		PathIndex = (PathIndex + 1) % Def.Path.Num(); // hängt an etwas: anderes Ziel
 		StuckSince = -1.f;
+		return true; // hängt an etwas: weiter mit dem nächsten Ziel
+	}
+	return false;
+}
+
+void AEwigfelsStoryNPC::Stroll(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance)
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+	PathIndex %= Def.Path.Num();
+	if (Now >= RestUntil && StepTo(Def.Path[PathIndex], 70.f, Def.WalkSpeed, Player, Distance))
+	{
+		PathIndex = (PathIndex + 1) % Def.Path.Num();
+		RestUntil = Now + (FMath::FRand() < 0.35f ? FMath::FRandRange(2.f, 6.f) : 0.f);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Tagesablauf
+
+bool AEwigfelsStoryNPC::FitsTime(const FEwigfelsNpcTask& Task) const
+{
+	const UEwigfelsChatterSubsystem* Chatter = GetWorld()->GetSubsystem<UEwigfelsChatterSubsystem>();
+	return Task.Time.IsNone() || (Task.Time == TEXT("night")) == (Chatter && Chatter->IsNight());
+}
+
+void AEwigfelsStoryNPC::NextTask(int32 Num)
+{
+	SetActivity(NAME_None);
+	TaskIndex = (TaskIndex + 1) % Num;
+	WayIndex = 0;
+	bWorking = bMet = false;
+	SceneLine = INDEX_NONE;
+}
+
+AEwigfelsStoryNPC* AEwigfelsStoryNPC::FindPartner(FName Id) const
+{
+	for (TActorIterator<AEwigfelsStoryNPC> It(GetWorld()); It && !Id.IsNone(); ++It)
+	{
+		if (*It != this && It->GetNpcId() == Id && !It->IsHidden() && FVector::Dist2D(It->GetActorLocation(), GetActorLocation()) < MeetDistance
+			&& It->GetVelocity().Size2D() < 25.f && GetWorld()->GetTimeSeconds() >= It->HoldUntil)
+		{
+			return *It;
+		}
+	}
+	return nullptr;
+}
+
+void AEwigfelsStoryNPC::TurnTo(float Yaw, float DeltaSeconds, float Speed)
+{
+	SetActorRotation(FMath::RInterpTo(GetActorRotation(), FRotator(0.f, Yaw, 0.f), DeltaSeconds, Speed));
+}
+
+void AEwigfelsStoryNPC::RunRoutine(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance, float DeltaSeconds)
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+	const int32 Num = Def.Routine.Num();
+	const FEwigfelsNpcTask& Task = Def.Routine[TaskIndex % Num];
+	if (!bWorking)
+	{
+		SetActivity(NAME_None);
+		if (Task.Path.IsValidIndex(WayIndex))
+		{
+			const bool bLast = WayIndex == Task.Path.Num() - 1;
+			if (StepTo(Task.Path[WayIndex], bLast ? 45.f : 70.f, Def.WalkSpeed, Player, Distance))
+			{
+				++WayIndex;
+			}
+			return;
+		}
+		if (!FitsTime(Task))
+		{
+			NextTask(Num);
+			return;
+		}
+		bWorking = true;
+		TaskUntil = Now + (Task.With.IsNone() ? FMath::FRandRange(Task.SecondsMin, Task.SecondsMax) : MeetWait);
+	}
+	if (Task.Activity == FEwigfelsActivity::Home)
+	{
+		// Kommt und geht nicht vor den Augen des Spielers
+		if (Distance > 600.f)
+		{
+			if (FitsTime(Task)) { SetActivity(FEwigfelsActivity::Home); }
+			else                { NextTask(Num); }
+		}
+		return;
+	}
+	if (Now >= TaskUntil)
+	{
+		NextTask(Num);
+		return;
+	}
+	AEwigfelsStoryNPC* Partner = FindPartner(Task.With);
+	if (Partner && !bMet)
+	{
+		bMet = true;
+		TaskUntil = Now + FMath::FRandRange(Task.SecondsMin, Task.SecondsMax);
+		if (Now >= SceneAgain && Distance < OverhearDistance && UEwigfelsChatterSubsystem::SceneLines(Task.Scene).Num() > 0)
+		{
+			SceneLine = 0;
+			SceneNext = Now + 1.f;
+			SceneAgain = Now + SceneCooldown;
+		}
+	}
+	if (Partner)
+	{
+		TurnTo((Partner->GetActorLocation() - GetActorLocation()).Rotation().Yaw, DeltaSeconds, 4.f);
+		RunScene(Task, *Partner, Distance);
+	}
+	else if (Now < PoseUntil && PoseToward.IsValid())
+	{
+		TurnTo((PoseToward->GetActorLocation() - GetActorLocation()).Rotation().Yaw, DeltaSeconds, 4.f);
+	}
+	else if (Task.bTurn)
+	{
+		TurnTo(Task.Yaw, DeltaSeconds, 4.f);
+	}
+	SetActivity(Now < PoseUntil ? PoseFromScene : Task.Activity);
+}
+
+void AEwigfelsStoryNPC::RunScene(const FEwigfelsNpcTask& Task, AEwigfelsStoryNPC& Partner, float PlayerDistance)
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (SceneLine == INDEX_NONE || Now < SceneNext)
+	{
+		return;
+	}
+	const TArray<const FEwigfelsChatterLine*> Lines = UEwigfelsChatterSubsystem::SceneLines(Task.Scene);
+	if (!Lines.IsValidIndex(SceneLine) || PlayerDistance > OverhearDistance * 1.5f)
+	{
+		SceneLine = INDEX_NONE;
+		return;
+	}
+	const FEwigfelsChatterLine& Line = *Lines[SceneLine++];
+	const bool bMine = Line.Who.Contains(GetNpcId());
+	AEwigfelsStoryNPC& Speaker = bMine ? *this : Partner;
+	AEwigfelsStoryNPC& Listener = bMine ? Partner : *this;
+	const float Seconds = EwigfelsVoice::ReadSeconds(Line.Text) + 0.4f;
+	SceneNext = Now + Seconds;
+	// Beide bleiben, bis es ausgeredet ist
+	for (AEwigfelsStoryNPC* Person : { &Speaker, &Listener })
+	{
+		Person->PoseFromScene = Person == &Speaker ? FName(TEXT("Reden")) : FName(TEXT("Zuhoeren"));
+		Person->PoseUntil = SceneNext;
+		Person->PoseToward = Person == &Speaker ? &Listener : &Speaker;
+		Person->TaskUntil = FMath::Max(Person->TaskUntil, SceneNext + 1.5f);
+	}
+	Speaker.Multicast_Overheard(Line.Id);
+}
+
+void AEwigfelsStoryNPC::Multicast_Overheard_Implementation(FName LineId)
+{
+	const FEwigfelsMissionNpc* Def = GetDef();
+	const FEwigfelsChatterLine* Line = UEwigfelsChatterSubsystem::Find(LineId);
+	if (!Def || !Line || GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	EwigfelsVoice::Play(this, LineId, Def->Voice);
+	for (TActorIterator<AEwigfelsCharacter> It(GetWorld()); It; ++It)
+	{
+		FText Speaker, Text;
+		float Alpha = 0.f;
+		const bool bBusy = It->GetDialogueRunner() && It->GetDialogueRunner()->IsActive();
+		if (It->IsLocallyControlled() && It->IsPlayerControlled() && !bBusy && FVector::Dist2D(It->GetActorLocation(), GetActorLocation()) < OverhearDistance
+			&& (!It->GetBark(Speaker, Text, Alpha) || Alpha < 1.f))
+		{
+			It->ShowBark(Def->Name, Line->Text, EwigfelsVoice::ReadSeconds(Line->Text));
+		}
+	}
+}
+
+void AEwigfelsStoryNPC::SetActivity(FName NewActivity)
+{
+	if (Activity != NewActivity)
+	{
+		Activity = NewActivity;
+		OnRep_Activity();
+	}
+}
+
+void AEwigfelsStoryNPC::OnRep_Activity()
+{
+	if (!HasActorBegunPlay() && !IsActorBeginningPlay())
+	{
+		return; // BeginPlay holt es nach, wenn der Körper steht
+	}
+	const bool bHome = Activity == FEwigfelsActivity::Home;
+	if (bHome != bAtHome)
+	{
+		bAtHome = bHome;
+		SetActorHiddenInGame(bHome);
+		SetActorEnableCollision(!bHome);
+		if (bHome) { GetCharacterMovement()->DisableMovement(); }
+		else       { GetCharacterMovement()->SetMovementMode(MOVE_Walking); }
+	}
+	const FEwigfelsActivity* Doing = bHome ? nullptr : FEwigfelsActivity::Find(Activity);
+	const bool bPlays = Doing && Body->PlayActivity(Doing->Clip, Doing->bLoop);
+	if (!bPlays)
+	{
+		Body->StopActivity();
+	}
+	UStaticMesh* Shape = bPlays ? Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(Doing->Tool)) : nullptr;
+	if (Shape && !Tool)
+	{
+		Tool = NewObject<UStaticMeshComponent>(this);
+		Tool->SetupAttachment(GetMesh(), Doing->Socket);
+		Tool->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Tool->RegisterComponent();
+	}
+	if (Tool)
+	{
+		Tool->SetStaticMesh(Shape);
+		if (Shape) { Tool->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, Doing->Socket); }
 	}
 }
 
@@ -388,6 +603,8 @@ void AEwigfelsStoryNPC::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UP
 	const FVector Push = (Ahead * 0.6f + Side * 0.8f).GetSafeNormal();
 	const bool bHard = Run.Size() >= BumpHardSpeed;
 	BumpedUntil = Now + BumpSeconds;
+	SetActivity(NAME_None);
+	SceneLine = INDEX_NONE;
 
 	// Kein Schritt vom Steg oder in eine Stufe: dort bleibt es bei der Bewegung
 	const FVector To = GetActorLocation() + Push * 90.f;
@@ -427,10 +644,28 @@ void AEwigfelsStoryNPC::Tick(float DeltaSeconds)
 		return;
 	}
 
+	auto Face = [this, DeltaSeconds](const APawn& Pawn, float Speed) { TurnTo((Pawn.GetActorLocation() - GetActorLocation()).Rotation().Yaw, DeltaSeconds, Speed); };
 	if (GetWorld()->GetTimeSeconds() < HoldUntil && HoldWith.IsValid())
 	{
-		const FRotator Want(0.f, (HoldWith->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.f);
-		SetActorRotation(FMath::RInterpTo(GetActorRotation(), Want, DeltaSeconds, 6.f));
+		Face(*HoldWith, 6.f);
+		SceneLine = INDEX_NONE;
+		SetActivity(TEXT("Reden"));
+		return;
+	}
+	if (Def->Routine.Num() == 0 || Def->Path.IsValidIndex(PathIndex))
+	{
+		SetActivity(NAME_None); // Gespräch vorbei
+	}
+	if (Def->Routine.Num() > 0 && !Def->Path.IsValidIndex(PathIndex))
+	{
+		// Zu Hause bleibt zu Hause, sonst hat der Spieler Vorrang
+		if (Distance < NoticeDistance() && !bAtHome)
+		{
+			Face(*Player, 5.f);
+			SetActivity(CanTalk() ? NAME_None : FName(TEXT("Begruessen"))); // einmal winken, dann ganz Ohr
+			return;
+		}
+		RunRoutine(*Def, Player, Distance, DeltaSeconds);
 		return;
 	}
 	if (Def->bLoop && Def->Path.Num() > 1)
@@ -458,8 +693,7 @@ void AEwigfelsStoryNPC::Tick(float DeltaSeconds)
 	// Steht: dem Spieler zuwenden, wenn er in der Nähe ist
 	if (Distance < 900.f)
 	{
-		const FRotator Want(0.f, (Player->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.f);
-		SetActorRotation(FMath::RInterpTo(GetActorRotation(), Want, DeltaSeconds, 5.f));
+		Face(*Player, 5.f);
 	}
 }
 

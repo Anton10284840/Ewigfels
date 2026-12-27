@@ -56,6 +56,27 @@ struct EWIGFELS_API FEwigfelsMissionLight
 	FString If;
 };
 
+/** Eine Aufgabe im Tagesablauf einer Figur: hingehen, etwas tun, weiter zur nächsten. Nach der letzten von vorn. */
+struct EWIGFELS_API FEwigfelsNpcTask
+{
+	/** Tätigkeit aus Taetigkeiten.json, "Zuhause" = im Haus verschwinden. */
+	FName Activity;
+	/** Weg dorthin (ab der vorigen Aufgabe), letzter Punkt = der Platz. Leer = bleibt, wo sie ist. */
+	TArray<FVector> Path;
+	/** Blickrichtung dort. */
+	bool bTurn = false;
+	float Yaw = 0.f;
+	/** So lange, zufällig dazwischen (s). */
+	float SecondsMin = 8.f;
+	float SecondsMax = 14.f;
+	/** "day", "night" oder leer: sonst geht sie hier nur vorbei. */
+	FName Time;
+	/** Trifft sich hier mit dieser Person: wartet kurz auf sie und schaut sie an. */
+	FName With;
+	/** Kleines Gespräch mit With (Gerede.json, kind "scene"), das der Spieler mithört. */
+	FName Scene;
+};
+
 struct EWIGFELS_API FEwigfelsMissionNpc
 {
 	/** = Sprecher-ID in der .sud und NPC-ID in WorldState.json. Marker heißt "NPC_<Id>". Mehrere Einträge je Id erlaubt (andere Etappe, anderer Ort). */
@@ -75,6 +96,8 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	TArray<FVector> Path;
 	/** Spaziert die Punkte im Kreis ab, statt zu führen. */
 	bool bLoop = false;
+	/** Tagesablauf. Hat Vorrang vor bLoop, beginnt erst, wenn Path abgelaufen ist. */
+	TArray<FEwigfelsNpcTask> Routine;
 	/** Rolle für kurze Sätze ("buerger", "schueler" …, Gerede.json) und Stimme der Aufnahme ("f"/"m"). */
 	FName Role;
 	FName Voice;

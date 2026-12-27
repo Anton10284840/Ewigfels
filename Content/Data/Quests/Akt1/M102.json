@@ -74,8 +74,8 @@
           "kind": "defeat",
           "target": "Geschirrgolem",
           "text": {
-            "de": "Zerleg den Geschirrgolem. Sein Schild wechselt die Farbe",
-            "en": "Take the Crockery Golem apart. Its shield changes colour"
+            "de": "Zerleg den Geschirrgolem. Violetter Schild? Windstoß!",
+            "en": "Take the Crockery Golem apart. Violet shield? Gust!"
           }
         },
         {

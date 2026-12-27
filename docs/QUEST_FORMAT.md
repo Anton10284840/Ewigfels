@@ -130,7 +130,7 @@ M101 schreibt `anfang_welt.py` (nur Steg und Bootsfahrt: `prolog_welt.py`), **M1
 | Liste | Felder |
 |---|---|
 | `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `checkpoint` (spawn gilt nur nach Niederlage oder Laden), `hour` (Licht dieser Uhrzeit aus `Himmel.json`, fehlt = Licht der Karte), `figure` (`Kind` = Kinderfigur, `Wald` = Teenager in Waldkleidung, fehlt = eigene), `magic` (`false` = eigene Zauber gesperrt, nur Risse), `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
-| `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` (führt den Spieler, mit `loop: true` spaziert sie im Kreis), `role` + `voice` (§9) |
+| `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` (führt den Spieler, mit `loop: true` spaziert sie im Kreis), `role` + `voice` (§9), `routine` (§11) |
 | `props` | `id`, `kind`, `report` + `target` (Quest-Ziel), `marker`, `prompt`, `spots`, `steps`, `says`, `mesh`, `yaw`, `flame_height`, `strokes` (vorher Rune mit so vielen Strichen nachzeichnen), `after`, `puzzle` + `links` + `lit` |
 | `puzzles` | `id`, `report` + `target`, `seconds` (Zeit ab dem ersten Licht), `fail`, `solved`, `hint` (nach zwei Fehlversuchen). Zählt als EIN Ziel, wenn alle Dinge mit diesem `puzzle` zugleich brennen |
 | `zones` | `target`, `loc`, `radius` für `reach`-Ziele, `after` |
@@ -159,10 +159,11 @@ Gilt für alle Haupt- und Nebenmissionen, auch für schon geschriebene, sobald s
 7. **Fair bleiben:** Vor jedem Endgegner ein `checkpoint`, Angriffe sind sichtbar angekündigt, Zeitlimits lassen beim zweiten Versuch Luft.
 8. **Gespräche höchstens zehn Zeilen am Stück** und immer mit einem Witz, einer Entscheidung oder einer neuen Gefahr.
 9. **Eigenständig:** nichts, was nach einer fremden Zauberschule klingt (kein Hut, der auswählt, kein Auserwählter mit Narbe, kein Stab). Hier wählt der Spieler, und Magie kommt aus den Fingern.
-10. **Ein Zauber reicht nie:** Jeder größere Kampf hat Gegner mit mindestens zwei Schildfarben (`ward`) oder einen Schildträger. Endgegner wechseln die Farbe je Phase.
+10. **Ein Zauber reicht nie:** Jeder größere Kampf hat Gegner mit mindestens zwei Schildfarben (`ward`) oder einen Schildträger. Endgegner wechseln die Farbe je Phase. Nur Farben, für die man schon einen Zauber gelernt hat (§10).
 11. **Mehrere Ziele zugleich:** Mindestens eine Etappe je Hauptmission verlangt zwei Dinge gleichzeitig (kämpfen und Lichter halten).
 12. **Freiwillig und schwer:** Jede Hauptmission hat ein bis drei Ziele mit `"optional": true` und `gold` (Kronen, sofort beim Schaffen). Sie laufen parallel und verfallen am Ende der Etappe. Freiwillige Gegner in die letzte Welle legen, sonst halten sie die nächste auf.
 13. **Alte Spielstände:** Etappen-Kennungen nie löschen oder umbenennen, nur neue dazwischensetzen. Ändert ein Ziel seine Bedeutung, bekommt es eine neue `id`.
+14. **Niemand steht herum:** Jede Figur bekommt einen `routine` (§11), auch Zuschauer im Kampf.
 
 ## 9. Kurze Sätze und Stimmen (`Content/Data/World/Gerede.json`)
 
@@ -171,7 +172,7 @@ Jede Figur ist ansprechbar. Hat sie kein offenes Gespräch (`dialogue`), grüßt
 | Feld | Bedeutung |
 |---|---|
 | `id` | feste Kennung, **nie ändern**: so heißt die Tonaufnahme |
-| `kind` | Leute: `tip`, `talk`, `bump` (angerempelt), `shop` (am Stand). Spielfigur: `hero_greet`, `hero_stage` (Etappe beginnt), `hero_done` (Ziel `objective` geschafft), `hero_fight`, `hero_kill`, `hero_won`, `hero_low` (wenig Leben), `hero_rift`, `hero_fizzle` |
+| `kind` | Leute: `tip`, `talk`, `bump` (angerempelt), `shop` (am Stand), `scene` (§11). Spielfigur: `hero_greet`, `hero_stage` (Etappe beginnt), `hero_done` (Ziel `objective` geschafft), `hero_fight`, `hero_kill`, `hero_won`, `hero_low` (wenig Leben), `hero_rift`, `hero_fizzle` |
 | `who` | Figuren-ID oder Rolle (`buerger`, `kind`, `wache`, `schueler`, `hausmeister`; Feld `role` der Figur) |
 | `where` | Karte (`L_Kesselbrunn`), Mission (`M101`) oder Etappe (`M101/s4_tor`). Fehlt = überall. Bei Rufen der Spielfigur schlägt der genauere Ort den allgemeinen |
 | `objective` | `tip`: nur solange dieses Ziel offen ist |
@@ -182,3 +183,29 @@ Jede Figur ist ansprechbar. Hat sie kein offenes Gespräch (`dialogue`), grüßt
 - **Stimmen:** Eine Aufnahme `/Game/Audio/Stimmen/<de|en>/<Kennung>` wird von selbst abgespielt, fehlt sie, bleibt der Untertitel. Zusatz `_f`, `_m`, `_kind` für verschiedene Stimmen desselben Satzes. Antwort der Spielfigur: `<id>_A`. Dialogzeilen: `<Sprecher>_<8 Stellen MD5 des deutschen Satzes>`; wird ein Satz geändert, braucht er eine neue Aufnahme. Liste aller Sätze: `python Scripts/Tools/stimmen_liste.py [--nur M101 M102 M103]`.
 - In Gesprächen spricht die Spielfigur gewählte Antworten aus (Antworten in Klammern bleiben stumm) und hat eigene Zeilen (`Player: …`, Kopf `[set SpeakerName.Player "Du"]`).
 - Anrempeln: `AEwigfelsStoryNPC::Say("bump", Spieler)` auf dem Server aufrufen, die Figur hält kurz an und beschwert sich.
+
+## 10. Zauber lernen (`Content/Data/World/Zauber_Lernen.json`)
+
+Je Zauber ein Eintrag: `spell`, `quest`, `stage` (kann ihn ab dieser Etappe, fehlt = nach Abschluss der Quest), `who` („von Lio“, steht in der Einblendung). Die Reihenfolge ist die Reihenfolge der Plätze in der Leiste.
+
+- Was die Figur kann, folgt aus dem Stand der Quests und wird nicht gespeichert (`EwigfelsSpellLessons`), alte Spielstände brauchen darum nichts. Eine spätere Hauptmission schließt alle früheren ein.
+- Ohne Geschichte (Übungshof, Werkzeug-Läufe) sind alle Zauber frei.
+- Neuer spielbarer Zauber = neuer Eintrag hier. `validate_data.py` meldet fehlende und jeden Gegner, dessen Schildfarbe (auch in Phasen und bei gerufenen Helfern) noch keiner brechen kann.
+- Schildträger brauchen keinen Kraftzauber, sie lassen sich umlaufen.
+
+## 11. Tagesablauf (`routine`)
+
+Liste von Aufgaben bei jeder Figur (Missionen und `Laeden.json`). Sie arbeitet sie der Reihe nach ab und fängt dann von vorn an; `path` in der Figur selbst (führen) kommt vorher.
+
+| Feld | Bedeutung |
+|---|---|
+| `do` | Tätigkeit aus `Taetigkeiten.json`, oder `Zuhause`: verschwindet im Haus, bis die Tageszeit vorbei ist (nie vor den Augen des Spielers) |
+| `path` | Weg dorthin ab der vorigen Aufgabe, letzter Punkt = Platz. Fehlt = bleibt stehen, wo sie ist |
+| `yaw`, `seconds` | Blick dort, Dauer [von, bis] |
+| `time` | `day` oder `night`, sonst geht sie hier nur vorbei |
+| `with` | trifft sich hier mit dieser Person (höchstens 270 cm entfernt), wartet bis 45 s auf sie |
+| `scene` | kleines Gespräch mit `with`: Sätze aus `Gerede.json` mit `kind: "scene"` und derselben `scene`, je Satz eine Person in `who`. Läuft, wenn der Spieler in Hörweite ist, höchstens alle vier Minuten |
+
+- Schreiben: Dorf und Hof `bewohner_welt.py` (sucht die Wege selbst), Schule `schule_welt.py` (`arbeit=`), M101 `anfang_welt.py`.
+- **Neue Tätigkeit:** Zeile in `Scripts/Tools/ablauf.py`, dann `python Scripts/Tools/ablauf.py`. Das schreibt `Taetigkeiten.json` und die Bestellliste für Animationen `docs/BEWEGUNGEN_LEUTE.md`. Fehlt der Clip noch, steht die Figur dort ruhig.
+- Händler lassen die Arbeit ruhen, wenn jemand an den Stand kommt; wer ein offenes Gespräch hat, wartet auf den Spieler.

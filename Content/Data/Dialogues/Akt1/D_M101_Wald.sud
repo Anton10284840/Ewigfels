@@ -35,6 +35,8 @@ Edda: Kommen Sie nach Nocturna. Dort lernt man, dass das, was in Ihnen steckt, I
     Edda: Dann haben Sie noch etwa zwei Minuten, um sich das zu überlegen. Hören Sie?
   * Ich komme mit.
     Edda: Vernünftig. Das wird sich legen.
+Edda: Bis dahin eins, für den Notfall. Hand hoch, Finger gespreizt. So fängt man einen Schlag ab.
+Player: Das ... leuchtet ja.
 [event emotion `angry`]
 Edda: Es kommen noch mehr. Ich halte sie auf. Am Ufer liegt ein Boot. Steigen Sie ein. Laufen Sie!
 Player: Und Sie?

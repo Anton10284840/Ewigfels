@@ -66,6 +66,8 @@ public:
 
 protected:
 	virtual const FEwigfelsMissionNpc* GetDef() const override;
+	/** Kundschaft: Arbeit ruhen lassen. */
+	virtual float NoticeDistance() const override { return GetShop().IsNone() ? Super::NoticeDistance() : 330.f; }
 
 private:
 	const FEwigfelsPlaceDef::FPerson* GetPerson() const;

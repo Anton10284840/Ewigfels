@@ -3,6 +3,7 @@
 // Kurze Sätze (Gerede.json): Auswahl nach Ort, Etappe, Ziel und Tageszeit, Kennungen der Tonaufnahmen.
 
 #include "Misc/AutomationTest.h"
+#include "World/EwigfelsActivity.h"
 #include "World/EwigfelsChatter.h"
 #include "World/EwigfelsPlaces.h"
 
@@ -56,6 +57,12 @@ bool FEwigfelsChatterTest::RunTest(const FString& Parameters)
 			for (const FEwigfelsPlaceDef::FPerson& P : Def->People)
 			{
 				TestTrue(*FString::Printf(TEXT("%s hat etwas zu sagen"), *P.Npc.Id.ToString()), S::HasLines(P.Npc.Id, P.Npc.Role));
+				TestTrue(*FString::Printf(TEXT("%s hat zu tun"), *P.Npc.Id.ToString()), P.Npc.Routine.Num() >= 3);
+				for (const FEwigfelsNpcTask& Task : P.Npc.Routine)
+				{
+					TestTrue(*FString::Printf(TEXT("Tätigkeit %s bekannt"), *Task.Activity.ToString()), Task.Activity == FEwigfelsActivity::Home || FEwigfelsActivity::Find(Task.Activity));
+					TestTrue(*FString::Printf(TEXT("Gespräch %s hat Sätze"), *Task.Scene.ToString()), Task.Scene.IsNone() || S::SceneLines(Task.Scene).Num() >= 2);
+				}
 			}
 		}
 	}

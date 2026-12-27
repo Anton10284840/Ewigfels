@@ -99,12 +99,12 @@ bool UEwigfelsCreatureBodyComponent::Build(const FEwigfelsCreatureDef& Def)
 	return bHasBody;
 }
 
-UAnimMontage* UEwigfelsCreatureBodyComponent::PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn, float BlendOut, float Start)
+UAnimMontage* UEwigfelsCreatureBodyComponent::PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn, float BlendOut, float Start, int32 Loops)
 {
 	USkeletalMeshComponent* Mesh = GetSkel();
 	UAnimInstance* Anim = Mesh ? Mesh->GetAnimInstance() : nullptr;
 	UAnimSequenceBase* Asset = Anim ? Cast<UAnimSequenceBase>(EwigfelsSpellVisuals::LoadIfExists(Clip)) : nullptr;
-	return Asset ? Anim->PlaySlotAnimationAsDynamicMontage(Asset, CreatureSlot, BlendIn, BlendOut, Rate, 1, -1.f, Start) : nullptr;
+	return Asset ? Anim->PlaySlotAnimationAsDynamicMontage(Asset, CreatureSlot, BlendIn, BlendOut, Rate, Loops, -1.f, Start) : nullptr;
 }
 
 void UEwigfelsCreatureBodyComponent::PlayCast(float CastTime, uint8 Chain, bool bTwoHanded, const FLinearColor& Color)
@@ -177,6 +177,31 @@ void UEwigfelsCreatureBodyComponent::PlayHit(const FVector& FromDirection, float
 	const FVector Local = GetOwner()->GetActorTransform().InverseTransformVectorNoScale(FromDirection);
 	const int32 Side = FMath::Abs(Local.X) >= FMath::Abs(Local.Y) ? (Local.X >= 0.f ? 0 : 1) : (Local.Y < 0.f ? 2 : 3); // vorn, hinten, links, rechts
 	PlayClip(Set.Hit[Side], Rate, 0.05f, 0.25f);
+}
+
+bool UEwigfelsCreatureBodyComponent::PlayActivity(const FSoftObjectPath& Clip, bool bLoop)
+{
+	StopActivity();
+	if (IsRagdoll())
+	{
+		return false;
+	}
+	// Schleifen versetzt beginnen, sonst fegen alle im Gleichschritt
+	const UAnimSequenceBase* Asset = bLoop ? Cast<UAnimSequenceBase>(EwigfelsSpellVisuals::LoadIfExists(Clip)) : nullptr;
+	const float Start = Asset ? FMath::FRandRange(0.f, Asset->GetPlayLength() * 0.9f) : 0.f;
+	ActivityMontage = PlayClip(Clip, FMath::FRandRange(0.94f, 1.06f), 0.35f, 0.35f, Start, bLoop ? 1000 : 1);
+	return ActivityMontage != nullptr;
+}
+
+void UEwigfelsCreatureBodyComponent::StopActivity()
+{
+	USkeletalMeshComponent* Mesh = GetSkel();
+	UAnimInstance* Anim = Mesh ? Mesh->GetAnimInstance() : nullptr;
+	if (Anim && ActivityMontage && Anim->Montage_IsPlaying(ActivityMontage))
+	{
+		Anim->Montage_Stop(0.3f, ActivityMontage);
+	}
+	ActivityMontage = nullptr;
 }
 
 // ---------------------------------------------------------------------------

@@ -88,41 +88,47 @@
   {
    "line": 21,
    "kind": "line",
+   "de": "Drei Farben. Violett weicht dem Windstoß. Gelb dem Haltesiegel. Rot dem Glutsiegel. Das lernen Sie jetzt. Schnell.",
+   "en": "Three colours. Violet yields to Gust. Yellow to the Holding Sigil. Red to the Ember Sigil. That one you learn now. Quickly."
+  },
+  {
+   "line": 22,
+   "kind": "line",
    "de": "Sie. Vortreten. Puppen, los.",
    "en": "You. Step forward. Dummies, go."
   },
   {
-   "line": 22,
+   "line": 23,
    "kind": "choice",
    "de": "(Nicken und Hand heben)",
    "en": "(Nod and raise a hand)"
   },
   {
-   "line": 23,
+   "line": 24,
    "kind": "line",
    "de": "Gut. Kein Gerede.",
    "en": "Good. No chatter."
   },
   {
-   "line": 24,
+   "line": 25,
    "kind": "choice",
    "de": "Kann ich erst zuschauen?",
    "en": "Can I watch first?"
   },
   {
-   "line": 25,
+   "line": 26,
    "kind": "line",
    "de": "Nein. Zuschauen lernt man im Grab.",
    "en": "No. Watching is what you learn in the grave."
   },
   {
-   "line": 26,
+   "line": 27,
    "kind": "choice",
    "de": "Ich bin bereit.",
    "en": "I'm ready."
   },
   {
-   "line": 27,
+   "line": 28,
    "kind": "line",
    "de": "Das sagen alle. Zeigen Sie es.",
    "en": "They all say that. Show me."
