@@ -6,6 +6,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Kismet/GameplayStatics.h"
+#include "Magic/EwigfelsSpellLessons.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Save/EwigfelsSaveGame.h"
 #include "Save/EwigfelsSaveSubsystem.h"
@@ -213,6 +214,37 @@ bool FEwigfelsPracticeTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("M101 startet im Übungshof nicht"), static_cast<int32>(Game.Quests()->GetQuestStatus(TEXT("M101"))), static_cast<int32>(EEwigfelsQuestStatus::NotStarted));
 	Game.Save()->StartNewGame();
 	TestEqual(TEXT("neues Spiel startet M101"), static_cast<int32>(Game.Quests()->GetQuestStatus(TEXT("M101"))), static_cast<int32>(EEwigfelsQuestStatus::Active));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEwigfelsSpellLessonsTest, "Ewigfels.Quest.ZauberLernen",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FEwigfelsSpellLessonsTest::RunTest(const FString& Parameters)
+{
+	FTestGame Game;
+	UEwigfelsQuestSubsystem* Quests = Game.Quests();
+	TArray<FString> Errors;
+	TestTrue(TEXT("Mission parst"), Quests->AddDefinitionFromJson(FString(TestQuestJson).Replace(TEXT("T_Haupt"), TEXT("M901")), TEXT("M901.json"), Errors));
+
+	TArray<FEwigfelsSpellLesson> Lessons;
+	FString Error;
+	TestTrue(TEXT("Lehrplan parst"), EwigfelsSpellLessons::Parse(TEXT("{\"lessons\":[{\"spell\":\"a\",\"quest\":\"M901\",\"stage\":\"s1\"},")
+		TEXT("{\"spell\":\"b\",\"quest\":\"M901\",\"stage\":\"s2_lio\"},{\"spell\":\"c\",\"quest\":\"M901\"},{\"spell\":\"d\",\"quest\":\"M902\"}]}"), Lessons, Error));
+	auto Knows = [&](int32 i) { return EwigfelsSpellLessons::IsLearned(Lessons[i], *Quests); };
+	TestFalse(TEXT("vor der Geschichte: Übungshof"), EwigfelsSpellLessons::IsStory(*Quests));
+	Quests->StartQuest(TEXT("M901"));
+	TestTrue(TEXT("Geschichte läuft"), EwigfelsSpellLessons::IsStory(*Quests));
+	TestTrue(TEXT("erste Etappe: nur der erste Zauber"), Knows(0) && !Knows(1) && !Knows(2) && !Knows(3));
+
+	Game.State()->SetValue(EEwigfelsStateDomain::Relationship, TEXT("Lio"), 60);
+	Quests->ReportEvent(TEXT("talk"), TEXT("Edda"), 1);
+	Quests->ReportEvent(TEXT("collect"), TEXT("Pilz"), 3);
+	TestTrue(TEXT("zweite Etappe: beide"), Knows(0) && Knows(1) && !Knows(2));
+	Game.State()->SetValue(EEwigfelsStateDomain::Reputation, TEXT("Hueter"), 25);
+	TestTrue(TEXT("Mission geschafft: alle drei"), Knows(0) && Knows(1) && Knows(2) && !Knows(3));
+
+	TestTrue(TEXT("Zauber_Lernen.json geladen"), EwigfelsSpellLessons::All().Num() >= 60);
 	return true;
 }
 

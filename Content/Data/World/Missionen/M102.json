@@ -4,7 +4,7 @@
   "map": "L_Benchmark_Hof",
   "dialogue_path": "/Game/Data/Dialogues/Akt1",
   "stages": [
-    {"id": "s1_halle", "spawn": [-30820, -60000, -3000], "yaw": 0, "delay": 4, "rescue_z": -3250, "say": {"de": "Willkommensabend! Alle starren dich an. Geh in die Mitte und zeichne den Tischzauber mit.", "en": "Welcome evening! Everyone is staring at you. Step into the middle and trace the Table Charm."}},
+    {"id": "s1_halle", "spawn": [-30820, -60000, -3000], "yaw": 0, "delay": 4, "rescue_z": -3250, "say": {"de": "Lio: „Hand flach, dann drücken. Mein bester Trick!“ Geh in die Mitte und zeichne den Tischzauber mit.", "en": "Lio: “Hand flat, then push. My best trick!” Step into the middle and trace the Table Charm."}},
     {"id": "s2_sprecher", "delay": 1.5, "rescue_z": -3250, "say": {"de": "Varga: „Hier lernt man sehen, bevor man zeichnet.“", "en": "Varga: “Here one learns to see before one draws.”"}},
     {"id": "s2b_glocke", "delay": 0.5, "rescue_z": -3250, "say": {"de": "Such die Glocke unter dem Banner deines Turms", "en": "Find the bell beneath your tower's banner"}},
     {"id": "s3_treppe", "spawn": [-30640, -56000, -3000], "yaw": 0, "delay": 3, "rescue_z": -3250, "say": {"de": "Nur die weißen Zeichen zählen, die roten lügen. Dann lauf sie in derselben Folge!", "en": "Only the white sigils count, the red ones lie. Then run them in the same order!"}},
@@ -61,7 +61,7 @@
     {"creature": "Tollteller", "loc": [-30387, -59952, -2988], "wave": 0, "after": "o_tischlied", "ward": "kraft", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-30281, -60271, -2988], "wave": 1, "after": "o_tischlied", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29966, -60389, -2988], "wave": 1, "after": "o_tischlied", "stages": ["s1_halle"]},
-    {"creature": "Tollteller", "loc": [-29677, -60218, -2988], "wave": 1, "after": "o_tischlied", "ward": "kontrolle", "stages": ["s1_halle"]},
+    {"creature": "Tollteller", "loc": [-29677, -60218, -2988], "wave": 1, "after": "o_tischlied", "ward": "kraft", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29800, -59654, -2988], "wave": 0, "after": "o_teller", "until": "o_schalen", "respawn": 6, "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-30400, -60000, -2988], "wave": 0, "after": "o_teller", "until": "o_schalen", "respawn": 6, "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29800, -60346, -2988], "wave": 0, "after": "o_teller", "until": "o_schalen", "respawn": 6, "stages": ["s1_halle"]},
@@ -71,7 +71,7 @@
     {"creature": "Tollteller", "loc": [-29360, -55830, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]},
     {"creature": "Siegelteller", "loc": [-29310, -55940, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]}
   ],
-  "reward_lines": [{"de": "Schuluniform und Turmschal", "en": "School uniform and tower scarf"}, {"de": "Du hast den Geschirrgolem zerlegt", "en": "You took the Crockery Golem apart"}, {"de": "Neue Siegel: Tischzauber, Turmlicht", "en": "New sigils: Table Charm, Towerlight"}, {"de": "Dein eigenes Turmzimmer", "en": "Your very own tower room"}],
+  "reward_lines": [{"de": "Schuluniform und Turmschal", "en": "School uniform and tower scarf"}, {"de": "Du hast den Geschirrgolem zerlegt", "en": "You took the Crockery Golem apart"}, {"de": "Neue Zauber: Windstoß, Haltesiegel", "en": "New spells: Gust, Holding Sigil"}, {"de": "Dein eigenes Turmzimmer", "en": "Your very own tower room"}],
   "lights": [
     {"loc": [-29140, -60000, -2570], "color": "8FAEF0", "lumens": 900.0, "radius": 1100.0, "haze": 0.4, "stages": ["s1_halle", "s2_sprecher", "s2b_glocke"]},
     {"loc": [-30000, -59140, -2570], "color": "8FAEF0", "lumens": 900.0, "radius": 1100.0, "haze": 0.4, "stages": ["s1_halle", "s2_sprecher", "s2b_glocke"]},

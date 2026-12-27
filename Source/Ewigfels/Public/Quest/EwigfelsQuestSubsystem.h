@@ -78,6 +78,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Quest")
 	EEwigfelsQuestStatus GetQuestStatus(FName QuestId) const;
 
+	/** Läuft die Quest in dieser oder einer späteren Etappe (Reihenfolge in der Datei)? */
+	bool HasReachedStage(FName QuestId, FName StageId) const;
+
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Quest")
 	bool CanStartQuest(FName QuestId) const;
 

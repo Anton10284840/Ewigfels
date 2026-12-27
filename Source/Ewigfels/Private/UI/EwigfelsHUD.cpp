@@ -202,7 +202,10 @@ void AEwigfelsHUD::HandleHit(const FEwigfelsHitEvent& Event)
 		// Falsche Weisen-Art: sagen, welche hilft
 		const UEwigfelsCombatComponent* Shielded = UEwigfelsCombatComponent::Find(Event.Victim.Get());
 		const EEwigfelsSpellCategory Needed = Shielded && Shielded->GetWard() != EEwigfelsSpellCategory::None ? Shielded->GetWard() : EEwigfelsSpellCategory::Force;
-		N.Text = FText::Format(LOCTEXT("Warded", "Braucht {0}!"), EwigfelsSpells::CategoryName(Needed)).ToString();
+		// Schildträger, bevor man einen Kraftzauber gelernt hat: umlaufen
+		const UEwigfelsSpellCasterComponent* MyCaster = Me ? Me->FindComponentByClass<UEwigfelsSpellCasterComponent>() : nullptr;
+		const bool bFromSide = Shielded && Shielded->IsGuardUp() && MyCaster && !MyCaster->KnowsCategory(Needed);
+		N.Text = (bFromSide ? LOCTEXT("FromSide", "Von der Seite!") : FText::Format(LOCTEXT("Warded", "Braucht {0}!"), EwigfelsSpells::CategoryName(Needed))).ToString();
 		N.Color = FLinearColor::LerpUsingHSV(EwigfelsSpells::CategoryColor(Needed), FLinearColor::White, 0.25f);
 		N.Scale = 1.05f;
 		break;

@@ -179,7 +179,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Magic")
 	TArray<FName> GetKnownSpells() const { return KnownSpells; }
 
-	/** Neue Weise gelernt (Unterricht, Meister). Nur Server. */
+	/** Hat die Spielfigur diese Weise schon gelernt? KI kennt immer alles. */
+	bool Knows(FName SpellId) const;
+
+	/** Kennt die Spielfigur schon eine Weise dieser Art (bricht deren Farbschild)? */
+	bool KnowsCategory(EEwigfelsSpellCategory Category) const;
+
+	/** Weise von Hand freischalten (Vorführung, Tests). In der Geschichte entscheidet EwigfelsSpellLessons. Nur Server. */
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void LearnSpell(FName SpellId);
 
@@ -336,6 +342,9 @@ protected:
 	void Client_OpenLock(UEwigfelsSpellTargetComponent* Lock);
 
 	UFUNCTION(Client, Reliable)
+	void Client_SpellsLearned(const TArray<FName>& SpellIds);
+
+	UFUNCTION(Client, Reliable)
 	void Client_CastRejected(FName SpellId, EEwigfelsCastFailReason Reason);
 
 	UFUNCTION(NetMulticast, Unreliable)
@@ -392,6 +401,10 @@ private:
 	/** Reichweite; hat die Spielerseite ein Ziel, reicht der Zauber mindestens bis dorthin. */
 	float ReachOf(const FEwigfelsSpellDef& Spell) const;
 	FVector ResolveGroundPoint(const FEwigfelsSpellDef& Spell, const FVector& AimPoint) const;
+	/** Gelernte Weisen aus dem Stand der Quests (EwigfelsSpellLessons). Nur Server, nur Spieler. */
+	void RefreshKnown();
+	/** Neue Weise auf den ersten freien Platz legen, außer sie liegt schon in einem Set. */
+	void PlaceLearned(FName SpellId);
 	void SpendAtem(float Amount);
 	void SetShieldServer(bool bUp);
 	EEwigfelsHitResult InterceptDamage(FEwigfelsDamageInfo& Info);
@@ -421,6 +434,12 @@ private:
 
 	UPROPERTY(Replicated)
 	TArray<FName> KnownSpells;
+
+	/** Geschichte läuft: nur Gelerntes, Sets füllen sich nach und nach. */
+	bool bStoryMagic = false;
+	/** Sets frisch geladen: Gelerntes ohne Einblendung übernehmen. */
+	bool bFreshLoadout = true;
+	float NextKnownCheck = 0.f;
 
 	UPROPERTY(Replicated)
 	TArray<FEwigfelsSpellCooldown> Cooldowns;

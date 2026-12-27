@@ -164,19 +164,31 @@
    "en": "Sensible. That will pass."
   },
   {
+   "line": 38,
+   "kind": "line",
+   "de": "Bis dahin eins, für den Notfall. Hand hoch, Finger gespreizt. So fängt man einen Schlag ab.",
+   "en": "Until then, one thing for emergencies. Hand up, fingers spread. That is how you catch a blow."
+  },
+  {
    "line": 39,
+   "kind": "line",
+   "de": "Das ... leuchtet ja.",
+   "en": "It ... it glows."
+  },
+  {
+   "line": 41,
    "kind": "line",
    "de": "Es kommen noch mehr. Ich halte sie auf. Am Ufer liegt ein Boot. Steigen Sie ein. Laufen Sie!",
    "en": "More of them are coming. I will hold them off. There is a boat at the shore. Get in. Run!"
   },
   {
-   "line": 40,
+   "line": 42,
    "kind": "line",
    "de": "Und Sie?",
    "en": "And you?"
   },
   {
-   "line": 41,
+   "line": 43,
    "kind": "line",
    "de": "Ich komme nach. Ich komme immer nach.",
    "en": "I will catch up. I always catch up."

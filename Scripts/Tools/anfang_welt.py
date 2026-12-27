@@ -142,7 +142,7 @@ def main():
         {"id": LAGER, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "delay": 3, "fog": 1.5, "rescue_z": FZ - 900,
          "say": T("Acht Jahre später. Der Wald ist dein Zuhause. Und heute klappt das mit dem Feuer.", "Eight years later. The forest is your home. And today the fire thing will work.")},
         {"id": ENTDECKT, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "checkpoint": True, "delay": 1.5, "fog": 1.5, "rescue_z": FZ - 900,
-         "say": T("Weiße Masken! Leuchtet ihr Schild violett: Kraftzauber. Gelb: Kontrolle. Rot: Schaden.", "White masks! If their shield glows violet: force spell. Yellow: control. Red: damage.")},
+         "say": T("Weiße Masken! Du kannst nur schnippen, also bleib in Bewegung. Hinter die Schilde kommst du nur von der Seite.", "White masks! All you can do is snap, so keep moving. The only way past those shields is from the side.")},
         {"id": EDDA, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "checkpoint": True, "delay": 1, "fog": 1.5, "rescue_z": FZ - 900, "say": T("Jemand klatscht. Langsam. Einmal.", "Someone claps. Slowly. Once.")},
         {"id": "s1_boot", "spawn": [0, -50400, -3880], "yaw": 90, "fog": 2.6, "rescue_z": -3960, "delay": 0.4, "say": T("Da ist das Boot! Edda hält sie auf, aber nicht alle. RENN!", "There is the boat! Edda is holding them off, but not all of them. RUN!")},
         {"id": "s2_lio", "fog": 2.6, "rescue_z": -3960},
@@ -227,23 +227,23 @@ def main():
     enemies += [gegner("Haescher", im_wald(x, q), flucht, after="o_wald2") for x, q in ((107, -2.5), (108, 0), (107, 2.5))]
     enemies += [gegner("Pilzbrut", im_wald(LAGER_X + x, q), LAGER, after="o_feuer", until="o_brut", respawn=5) for x, q in ((9, -2), (9.5, 1.5), (-9, 2), (-9.5, -1.5))]
     enemies += [gegner("Pilzbrut_Mutter", im_wald(LAGER_X + 13, 0), LAGER, after="o_feuer")]   # freiwillig
-    # Drei Wellen, jede mit einer Siegelmaske in einer anderen Farbe
+    # Drei Wellen. Keine Farbschilde: hier kann man erst einen Zauber (Zauber_Lernen.json)
     enemies += [gegner("Haescher", im_wald(LAGER_X + x, q), ENTDECKT, w) for x, q, w in ((10, -1.5, 0), (-10, 0, 0), (10, 0, 1), (11, -2, 1), (-10, 1.5, 1), (10, 1, 2), (-10, -1.5, 2))]
-    enemies += [gegner("Haescher_Siegel", im_wald(LAGER_X + x, q), ENTDECKT, w, ward=farbe) for x, q, w, farbe in ((10.5, 1.5, 0, "kraft"), (-10.5, -1.5, 1, "kontrolle"), (11, -1, 2, "schaden"))]
+    enemies += [gegner("Schildtraeger", im_wald(LAGER_X + x, q), ENTDECKT, w) for x, q, w in ((-10.5, -1.5, 1), (11, -1, 2))]
     enemies += [gegner("Haescher_Netz", im_wald(LAGER_X + x, q), ENTDECKT, w) for x, q, w in ((12, 2, 1), (-12, 1, 2))]
     enemies += [gegner("Haescher", (x, -50700, -3872), steg, until="o_steg", respawn=5) for x in (-120, 120)] + [gegner("Haescher", (0, -49050, -3880), steg)]
     enemies += [gegner("Pilzbrut", o, tor) for o in ((9500, -658, 0), (9250, -510, 0), (9380, -380, 0))]
     enemies += [gegner("Haescher", o, tor, 1) for o in ((8000, -600, 0), (7900, -380, 0))] + [gegner("Pilzbrut", (8100, -480, 0), tor, 1)]
     enemies += [gegner("Haescher", o, tor, 2) for o in ((6900, -480, 0), (6850, -260, 0), (6750, -380, 0))]
-    enemies += [gegner("Haescher_Netz", (7700, -470, 0), tor, 1), gegner("Schildtraeger", (6950, -370, 0), tor, 2), gegner("Haescher_Siegel", (6700, -300, 0), tor, 2, ward="kontrolle")]
+    enemies += [gegner("Haescher_Netz", (7700, -470, 0), tor, 1), gegner("Schildtraeger", (6950, -370, 0), tor, 2), gegner("Haescher_Netz", (6700, -300, 0), tor, 2)]
     enemies += [gegner("Haescher", o, WEG[1], until="o_torlicht", respawn=7) for o in ((5100, -350, 0), (5150, 220, 0))]
-    enemies += [gegner("Haescher_Siegel", (5050, -60, 0), WEG[1], until="o_torlicht", respawn=12, ward="kraft")]
+    enemies += [gegner("Haescher_Netz", (5050, -60, 0), WEG[1], until="o_torlicht", respawn=12)]
     enemies += [gegner("Haescher_Kord", (5250, -80, 0), WEG[1], 1, after="o_torlicht")]
 
     welt = {k: v for k, v in alt.items() if k not in ("stages", "npcs", "props", "puzzles", "zones", "enemies", "reward_lines", "scenery", "lights")}
     welt["_kommentar"] = "Welt der Mission M101. Erzeugt von Scripts/Tools/anfang_welt.py (alles außer Steg und Bootsfahrt: prolog_welt.py), dort ändern. Format: docs/QUEST_FORMAT.md §7."
     welt.update(stages=stages, npcs=npcs, puzzles=puzzles, props=props, zones=zones, enemies=enemies,
-                reward_lines=[T("Hannes Wollschal", "Hanne's wool scarf"), T("Selbst beigebracht: Funkenschnipp", "Self-taught: Spark Snap"), T("Du siehst Risse, die sonst niemand sieht", "You see rifts nobody else can see")],
+                reward_lines=[T("Hannes Wollschal", "Hanne's wool scarf"), T("Neue Zauber: Funkenstoß, Runenschild", "New spells: Spark Burst, Rune Shield"), T("Du siehst Risse, die sonst niemand sieht", "You see rifts nobody else can see")],
                 scenery=rest(alt["scenery"]) + kulisse, lights=lichter_rest + lichter)
     zeile = lambda v: json.dumps(v, ensure_ascii=False)
     block = lambda v: "[\n    " + ",\n    ".join(map(zeile, v)) + "\n  ]" if isinstance(v, list) and v and "de" not in v[0] else zeile(v)

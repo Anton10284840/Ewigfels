@@ -130,6 +130,26 @@ class ValidatorTest(unittest.TestCase):
         for text in ("fehlt oder ist doppelt", "who 'Niemand' gibt es nicht", "where 'Q1/fehlt' gibt es nicht", "81 Zeichen", "objective 'o9' gibt es dort nicht"):
             self.assertIn(text, out)
 
+    def test_lehrplan(self):
+        text = {"de": "x", "en": "x"}
+        ziel = [{"id": "o", "kind": "defeat", "target": "Golem", "text": text}]
+        self.quest("Q1", stages=[{"id": "s1", "text": text, "objectives": ziel, "next": [{"stage": "s2"}]}, {"id": "s2", "text": text, "objectives": ziel}])
+        for ordner in ("Spells", "Creatures", "World/Missionen"):
+            (self.tmp / "Content/Data" / ordner).mkdir(parents=True)
+        daten = lambda pfad, inhalt: (self.tmp / "Content/Data" / pfad).write_text(json.dumps(inhalt), encoding="utf-8")
+        daten("Spells/a.json", {"spells": [{"id": "stoss", "category": "kraft"}, {"id": "glut", "category": "schaden"}, {"id": "geheim", "unlock": "hidden"}]})
+        daten("Creatures/a.json", {"creatures": [{"id": "Golem", "phases": [{"at": 0.5, "summon": {"creature": "Diener", "count": 1}}]}, {"id": "Diener", "ward": "kraft"}]})
+        daten("World/Missionen/Q1.json", {"quest": "Q1", "stages": [{"id": "s1", "spawn": [0, 0, 0]}], "enemies": [{"creature": "Golem", "loc": [0, 0, 0]}]})
+        stunde = lambda spell, stage: {"spell": spell, "quest": "Q1", "stage": stage, "who": text}
+        daten("World/Zauber_Lernen.json", {"lessons": [stunde("stoss", "s1"), stunde("glut", "s2")]})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        daten("World/Zauber_Lernen.json", {"lessons": [stunde("stoss", "s2"), stunde("stoss", "s9"), stunde("neu", "s1")]})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        for text in ("s1: Golem hat Schildfarbe 'kraft'", "wird zweimal gelernt", "Etappe 's9' gibt es in Q1 nicht", "neu: Zauber gibt es nicht", "glut: spielbarer Zauber fehlt im Lehrplan"):
+            self.assertIn(text, out)
+
     def test_spielzeit(self):
         self.quest("Q1", type="main", duration_min=120)
         code, out = run(self.tmp)

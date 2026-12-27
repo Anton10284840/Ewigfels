@@ -159,7 +159,7 @@ Gilt für alle Haupt- und Nebenmissionen, auch für schon geschriebene, sobald s
 7. **Fair bleiben:** Vor jedem Endgegner ein `checkpoint`, Angriffe sind sichtbar angekündigt, Zeitlimits lassen beim zweiten Versuch Luft.
 8. **Gespräche höchstens zehn Zeilen am Stück** und immer mit einem Witz, einer Entscheidung oder einer neuen Gefahr.
 9. **Eigenständig:** nichts, was nach einer fremden Zauberschule klingt (kein Hut, der auswählt, kein Auserwählter mit Narbe, kein Stab). Hier wählt der Spieler, und Magie kommt aus den Fingern.
-10. **Ein Zauber reicht nie:** Jeder größere Kampf hat Gegner mit mindestens zwei Schildfarben (`ward`) oder einen Schildträger. Endgegner wechseln die Farbe je Phase.
+10. **Ein Zauber reicht nie:** Jeder größere Kampf hat Gegner mit mindestens zwei Schildfarben (`ward`) oder einen Schildträger. Endgegner wechseln die Farbe je Phase. Nur Farben, für die man schon einen Zauber gelernt hat (§10).
 11. **Mehrere Ziele zugleich:** Mindestens eine Etappe je Hauptmission verlangt zwei Dinge gleichzeitig (kämpfen und Lichter halten).
 12. **Freiwillig und schwer:** Jede Hauptmission hat ein bis drei Ziele mit `"optional": true` und `gold` (Kronen, sofort beim Schaffen). Sie laufen parallel und verfallen am Ende der Etappe. Freiwillige Gegner in die letzte Welle legen, sonst halten sie die nächste auf.
 13. **Alte Spielstände:** Etappen-Kennungen nie löschen oder umbenennen, nur neue dazwischensetzen. Ändert ein Ziel seine Bedeutung, bekommt es eine neue `id`.
@@ -182,3 +182,12 @@ Jede Figur ist ansprechbar. Hat sie kein offenes Gespräch (`dialogue`), grüßt
 - **Stimmen:** Eine Aufnahme `/Game/Audio/Stimmen/<de|en>/<Kennung>` wird von selbst abgespielt, fehlt sie, bleibt der Untertitel. Zusatz `_f`, `_m`, `_kind` für verschiedene Stimmen desselben Satzes. Antwort der Spielfigur: `<id>_A`. Dialogzeilen: `<Sprecher>_<8 Stellen MD5 des deutschen Satzes>`; wird ein Satz geändert, braucht er eine neue Aufnahme. Liste aller Sätze: `python Scripts/Tools/stimmen_liste.py [--nur M101 M102 M103]`.
 - In Gesprächen spricht die Spielfigur gewählte Antworten aus (Antworten in Klammern bleiben stumm) und hat eigene Zeilen (`Player: …`, Kopf `[set SpeakerName.Player "Du"]`).
 - Anrempeln: `AEwigfelsStoryNPC::Say("bump", Spieler)` auf dem Server aufrufen, die Figur hält kurz an und beschwert sich.
+
+## 10. Zauber lernen (`Content/Data/World/Zauber_Lernen.json`)
+
+Je Zauber ein Eintrag: `spell`, `quest`, `stage` (kann ihn ab dieser Etappe, fehlt = nach Abschluss der Quest), `who` („von Lio“, steht in der Einblendung). Die Reihenfolge ist die Reihenfolge der Plätze in der Leiste.
+
+- Was die Figur kann, folgt aus dem Stand der Quests und wird nicht gespeichert (`EwigfelsSpellLessons`), alte Spielstände brauchen darum nichts. Eine spätere Hauptmission schließt alle früheren ein.
+- Ohne Geschichte (Übungshof, Werkzeug-Läufe) sind alle Zauber frei.
+- Neuer spielbarer Zauber = neuer Eintrag hier. `validate_data.py` meldet fehlende und jeden Gegner, dessen Schildfarbe (auch in Phasen und bei gerufenen Helfern) noch keiner brechen kann.
+- Schildträger brauchen keinen Kraftzauber, sie lassen sich umlaufen.

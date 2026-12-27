@@ -35,7 +35,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 7. **`s4_tor`, `s4b_angriff`.** Mit Lio den Waldweg hinauf durch drei Wellen, dann drei Torlaternen auf Zeit unter Beschuss und **Harm Kord**, Jäger der Stillen Hand.
 8. **`s5_edda`.** Edda steht schon am Tor.
 
-**Schwer und freiwillig:** Siegelmasken mit Schild in drei Farben, Netzwerfer, ein Schildträger, Kord wechselt je Phase die Farbe. Freiwillig: drei Kerzen auf der Flucht, die Pilzmutter, drei Wegfeuer zugleich.
+**Schwer und freiwillig:** Netzwerfer, zwei Schildträger zum Umlaufen, Kord ruft je Phase Verstärkung. Farbschilde erst ab M102, wenn man die Zauber dafür lernt. Freiwillig: drei Kerzen auf der Flucht, die Pilzmutter, drei Wegfeuer zugleich.
 **Dialoge:** D_M101_Hanne (Stube), D_M101_Wald (Edda im Wald), D_M101_Lio (Boot), D_M101_Edda (Tor).
 **Belohnung:** 100 EP, Hannes Wollschal, Siegel *Funkenschnipp*, `rel:Lio+5`.
 **Fehlt noch:** Kindermodell `SK_Spieler_Kind` (bis dahin verkleinerte Spielfigur), fahrendes Boot, Glockenwels, Laternenkrähen.

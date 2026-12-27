@@ -11,7 +11,7 @@
     {"id": "s2b_probieren", "delay": 3, "rescue_z": -3250, "say": {"de": "Ollendorf: „Mein Hut ist ein Blumentopf. Schon wieder.“", "en": "Ollendorf: “My hat is a flowerpot. Again.”"}},
     {"id": "s3_duell", "spawn": [-34820, -64000, -3000], "yaw": 0, "delay": 2.5, "rescue_z": -3250, "say": {"de": "Der Duellsaal riecht nach Holz und blauen Flecken", "en": "The duelling hall smells of wood and bruises"}},
     {"id": "s3b_parade", "spawn": [-34300, -64000, -2980], "yaw": 0, "delay": 0.5, "rescue_z": -3250, "say": {"de": "Heb den Schild erst, kurz bevor der Sandsack dich trifft. Dreimal!", "en": "Raise your shield only just before the sandbag hits you. Three times!"}},
-    {"id": "s3c_puppen", "delay": 1.5, "rescue_z": -3250, "say": {"de": "Grell nickt. Einmal. „Jetzt alle. Und holt den Großen.“", "en": "Grell nods. Once. “Now all of them. And fetch the big one.”"}},
+    {"id": "s3c_puppen", "delay": 1.5, "rescue_z": -3250, "say": {"de": "Violett: Windstoß. Gelb: Haltesiegel. Rot: Glutsiegel. Grell: „Und holt den Großen.“", "en": "Violet: Gust. Yellow: Holding Sigil. Red: Ember Sigil. Grell: “And fetch the big one.”"}},
     {"id": "s4_abend", "spawn": [-34480, -60000, -3000], "yaw": 0, "delay": 3, "rescue_z": -3250, "say": {"de": "Lio winkt dich zum Kamin. Und kichert.", "en": "Lio waves you over to the fire. And giggles."}}
   ],
   "npcs": [
@@ -67,7 +67,7 @@
     {"creature": "Sandsackpuppe", "loc": [-33520, -64000, -2988], "wave": 2, "stages": ["s3c_puppen"]},
     {"creature": "Puppen_Goliath", "loc": [-33580, -64000, -2988], "wave": 3, "stages": ["s3c_puppen"]}
   ],
-  "reward_lines": [{"de": "Neue Siegel: Runengriffel, Leichtschein", "en": "New sigils: Rune Stylus, Feather Shine"}, {"de": "Deine erste eigene Mischung", "en": "Your first mixture of your own"}, {"de": "Edda hat „gut“ gesagt", "en": "Edda said “good”"}, {"de": "Grells Goliath liegt am Boden", "en": "Grell's Goliath is on the floor"}],
+  "reward_lines": [{"de": "Neue Zauber: Leichtschein, Glutsiegel", "en": "New spells: Feather Shine, Ember Sigil"}, {"de": "Deine erste eigene Mischung", "en": "Your first mixture of your own"}, {"de": "Edda hat „gut“ gesagt", "en": "Edda said “good”"}, {"de": "Grells Goliath liegt am Boden", "en": "Grell's Goliath is on the floor"}],
   "lights": [
     {"loc": [-30414, -64330, -2570], "color": "FFC890", "lumens": 3200, "radius": 1500, "haze": 0.5, "stages": ["s1_klangkunde", "s1b_griffel", "s1c_antwort", "s2_tische", "s2b_probieren"]},
     {"loc": [-29586, -64330, -2570], "color": "FFC890", "lumens": 3200, "radius": 1500, "haze": 0.5, "stages": ["s1_klangkunde", "s1b_griffel", "s1c_antwort", "s2_tische", "s2b_probieren"]},

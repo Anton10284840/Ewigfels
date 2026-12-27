@@ -245,13 +245,13 @@
           }
         },
         {
-          "id": "o_siegel",
+          "id": "o_schildtraeger",
           "kind": "defeat",
-          "target": "Haescher_Siegel",
-          "count": 3,
+          "target": "Schildtraeger",
+          "count": 2,
           "text": {
-            "de": "Brich die Siegelmasken: violett mit Kraft, gelb mit Kontrolle, rot mit Schaden",
-            "en": "Break the Sigil Masks: violet with force, yellow with control, red with damage"
+            "de": "Umlauf die Schildträger und triff sie von der Seite",
+            "en": "Circle the shield bearers and hit them from the side"
           }
         }
       ],
@@ -453,8 +453,8 @@
           "kind": "defeat",
           "target": "Haescher_Kord",
           "text": {
-            "de": "Besiege Harm Kord. Er wechselt die Farbe seines Schilds, wechsle deinen Zauber",
-            "en": "Defeat Harm Kord. He changes the colour of his shield, so change your spell"
+            "de": "Besiege Harm Kord. Er ruft Verstärkung, bleib in Bewegung",
+            "en": "Defeat Harm Kord. He calls for backup, so keep moving"
           }
         }
       ],

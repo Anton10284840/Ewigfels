@@ -535,6 +535,75 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
 
 
 # ---------------------------------------------------------------------------
+# Lehrplan der Zauber (Content/Data/World/Zauber_Lernen.json, docs/QUEST_FORMAT.md §10)
+
+def load_entries(folder: str, key: str) -> dict[str, dict]:
+    entries = {}
+    for f in sorted((ROOT / "Content" / "Data" / folder).glob("*.json")):
+        for e in json.loads(f.read_text(encoding="utf-8-sig")).get(key, []):
+            entries[e.get("id")] = e
+    return entries
+
+
+def wards_of(creature: str, creatures: dict, seen: frozenset = frozenset()) -> set[str]:
+    """Alle Schildfarben eines Gegners, auch die seiner Phasen und der Helfer, die er ruft."""
+    c = creatures.get(creature)
+    if not c or creature in seen:
+        return set()
+    wards = {c.get("ward")}
+    for part in [c, *c.get("phases", [])]:
+        wards.add(part.get("ward"))
+        if isinstance(part.get("summon"), dict):
+            wards |= wards_of(part["summon"].get("creature"), creatures, seen | {creature})
+    return wards - {None}
+
+
+def check_lessons(report: Report, quests: dict, planned: set[str]) -> int:
+    """Jeder spielbare Zauber wird genau einmal gelernt, und kein Gegner verlangt eine Farbe, die noch keiner kann."""
+    path = ROOT / "Content" / "Data" / "World" / "Zauber_Lernen.json"
+    if not path.exists():
+        return 0
+    rel = path.relative_to(ROOT).as_posix()
+    lessons = json.loads(path.read_text(encoding="utf-8")).get("lessons", [])
+    spells, creatures = load_entries("Spells", "spells"), load_entries("Creatures", "creatures")
+    stage_ids = {qid: [s.get("id") for s in q.get("stages", [])] for qid, (_, q) in quests.items()}
+    seen = set()
+    for lesson in lessons:
+        spell, quest, stage = lesson.get("spell"), lesson.get("quest"), lesson.get("stage")
+        where = f"{rel}: {spell}"
+        if spell not in spells:
+            report.error(where, "Zauber gibt es nicht")
+        if spell in seen:
+            report.error(where, "wird zweimal gelernt")
+        seen.add(spell)
+        if quest not in quests and quest not in planned:
+            report.error(where, f"Quest '{quest}' gibt es nicht")
+        if stage and quest in quests and stage not in stage_ids[quest]:
+            report.error(where, f"Etappe '{stage}' gibt es in {quest} nicht")
+        check_loc(report, f"{where}.who", lesson.get("who"))
+    for sid, s in spells.items():
+        if sid not in seen and s.get("unlock") != "hidden" and s.get("kind") != "gegner":
+            report.error(f"{rel}: {sid}", "spielbarer Zauber fehlt im Lehrplan")
+
+    def colours(quest: str, stage: str) -> set[str]:
+        order = stage_ids[quest]
+        known = [x for x in lessons if x.get("quest", "") < quest
+                 or (x.get("quest") == quest and x.get("stage") in order and order.index(x["stage"]) <= order.index(stage))]
+        return {spells.get(x.get("spell"), {}).get("category") for x in known}
+
+    for f in sorted((ROOT / "Content" / "Data" / "World" / "Missionen").glob("*.json")):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        quest = m.get("quest")
+        for e in m.get("enemies", []):
+            wards = wards_of(e.get("creature"), creatures) | ({e["ward"]} if e.get("ward") else set())
+            for stage in e.get("stages") or stage_ids.get(quest, []):
+                if stage in stage_ids.get(quest, []) and "alle" not in (known := colours(quest, stage)):
+                    for ward in sorted(wards - known):
+                        report.error(f"{f.relative_to(ROOT).as_posix()}: {stage}", f"{e.get('creature')} hat Schildfarbe '{ward}', dafür kennt man hier noch keinen Zauber")
+    return len(lessons)
+
+
+# ---------------------------------------------------------------------------
 # Kurze Sätze (Content/Data/World/Gerede.json, docs/QUEST_FORMAT.md §9)
 
 CHATTER_KINDS = {"tip", "talk", "bump", "shop"}
@@ -795,6 +864,7 @@ def main() -> int:
 
     items = check_items(report, quests)
     chatter = check_chatter(report, quests)
+    lessons = check_lessons(report, quests, planned)
 
     # Dialog, den keine Quest nutzt: nur Hinweis (kann auch von NPCs direkt kommen)
     used = {d for _, q in quests.values() for d in q.get("dialogues", []) or []}
@@ -810,7 +880,7 @@ def main() -> int:
         for w in report.warnings:
             print(f"WARNUNG  {w}")
         print()
-    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände, {chatter} kurze Sätze geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
+    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände, {chatter} kurze Sätze, {lessons} Zauberstunden geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
     print(playtime(quests))
 
     failed = bool(report.errors) or (args.strict and bool(report.warnings))

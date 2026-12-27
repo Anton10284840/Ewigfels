@@ -346,8 +346,8 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 	// Schild und Basis-Siegel: kleinere Steine unten links und rechts am Flügel
 	const float SR = S(37.f);
 	const FVector2D ShieldC = C + FVector2D(-1.72f, 1.14f) * D, BasicC = C + FVector2D(1.72f, 1.14f) * D;
-	SpellStone(Player, Caster->FindSpellDef(Caster->ShieldSpell), ShieldC, SR, false);
-	SpellStone(Player, Caster->FindSpellDef(Caster->BasicSpell), BasicC, SR, false);
+	SpellStone(Player, Caster->Knows(Caster->ShieldSpell) ? Caster->FindSpellDef(Caster->ShieldSpell) : nullptr, ShieldC, SR, false);
+	SpellStone(Player, Caster->Knows(Caster->BasicSpell) ? Caster->FindSpellDef(Caster->BasicSpell) : nullptr, BasicC, SR, false);
 	const float GH = S(20.f);
 	Glyph(EAction::Shield, bPad, ShieldC.X - GlyphWidth(EAction::Shield, bPad, GH) * 0.5f, ShieldC.Y + SR + S(4.f), GH);
 	Glyph(EAction::Cast, bPad, BasicC.X - GlyphWidth(EAction::Cast, bPad, GH) * 0.5f, BasicC.Y + SR + S(4.f), GH);

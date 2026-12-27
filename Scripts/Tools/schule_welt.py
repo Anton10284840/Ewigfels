@@ -322,7 +322,7 @@ def m102():
          says=[T("Die Teller heben ab! Moment. Warum haben die ZÄHNE?", "The platters take off! Hang on. Why do they have TEETH?")])
     for i in range(7):   # vier, dann drei
         a = math.radians(51 * i + 20)
-        gegner(h, "Tollteller", 390 * math.cos(a), 390 * math.sin(a), "s1_halle", i // 4, after="o_tischlied", **({"ward": "kraft"} if i == 3 else {"ward": "kontrolle"} if i == 6 else {}))
+        gegner(h, "Tollteller", 390 * math.cos(a), 390 * math.sin(a), "s1_halle", i // 4, after="o_tischlied", **({"ward": "kraft"} if i in (3, 6) else {}))
     # Freiwillig: Die Suppenschüssel rennt im Kreis, während gekämpft wird
     ding(h, "Terrine", "runner", "interact", "Suppenterrine", T("Suppenschüssel packen", "Grab the soup tureen"), [(435 * math.cos(math.radians(30 * i)), 435 * math.sin(math.radians(30 * i)), 0) for i in range(12)], ["s1_halle"], marker="M102_Terrine",
          after="o_tischlied", mesh=mesh("SM_Kessel_Topf", "/Game/Environment/Kesselbrunn/"), speed=430, home=h.ort(0, -120), flame_height=70, says=[T("Schwapp. Die Suppe gehört jetzt dir. Größtenteils.", "Slosh. The soup is yours now. Most of it.")])
@@ -354,7 +354,7 @@ def m102():
         h.teil("Glocke", x, y, 0, TURMWINKEL[turm] + 90)
         ding(h, "Glocke_" + turm, "lantern", "interact", "Turmglocke", T("Hand auf die Glocke legen", "Lay your hand on the bell"), [(x, y, 0)], ["s2b_glocke"], marker="M102_Glocke", flame_height=100,
              says=[T(f"Eine neue Rune glimmt auf. Willkommen in {turm}!", f"A new rune lights up. Welcome to {EN_TURM[turm]}!")], **{"if": "flag:Tower_" + turm})
-    etappe(w, "s1_halle", h, -820, 0, 0, T("Willkommensabend! Alle starren dich an. Geh in die Mitte und zeichne den Tischzauber mit.", "Welcome evening! Everyone is staring at you. Step into the middle and trace the Table Charm."), delay=4)
+    etappe(w, "s1_halle", h, -820, 0, 0, T("Lio: „Hand flach, dann drücken. Mein bester Trick!“ Geh in die Mitte und zeichne den Tischzauber mit.", "Lio: “Hand flat, then push. My best trick!” Step into the middle and trace the Table Charm."), delay=4)
     etappe(w, "s2_sprecher", say=T("Varga: „Hier lernt man sehen, bevor man zeichnet.“", "Varga: “Here one learns to see before one draws.”"), delay=1.5)
     etappe(w, "s2b_glocke", say=T("Such die Glocke unter dem Banner deines Turms", "Find the bell beneath your tower's banner"), delay=0.5)
 
@@ -389,7 +389,7 @@ def m102():
     ding(z, "Falter", "moth", "interact", "Falter_Willkommen", T("Glimmfalter lesen", "Read the glimmermoth"), [(230, 330, 130)], marker="M102_Falter",
          says=[T("Von Hanne: „Acht Jahre haben wir jeden Abend eine Kerze ins Fenster gestellt. Komm uns besuchen. Jost weint, sagt aber, es ist Zugluft.“", "From Hanne: “For eight years we put a candle in the window every evening. Come and visit. Jost is crying but says it's a draught.”")])
     etappe(w, "s5_turmzimmer", z, -400, 0, 0, T("Dein eigenes Zimmer. Mit Blick auf den See.", "Your very own room. With a view of the lake."), delay=0.5)
-    w.d["reward_lines"] = [T("Schuluniform und Turmschal", "School uniform and tower scarf"), T("Du hast den Geschirrgolem zerlegt", "You took the Crockery Golem apart"), T("Neue Siegel: Tischzauber, Turmlicht", "New sigils: Table Charm, Towerlight"), T("Dein eigenes Turmzimmer", "Your very own tower room")]
+    w.d["reward_lines"] = [T("Schuluniform und Turmschal", "School uniform and tower scarf"), T("Du hast den Geschirrgolem zerlegt", "You took the Crockery Golem apart"), T("Neue Zauber: Windstoß, Haltesiegel", "New spells: Gust, Holding Sigil"), T("Dein eigenes Turmzimmer", "Your very own tower room")]
     w.schreibe()
 
 
@@ -458,7 +458,7 @@ def m103():
     riss(d, "Riss_Duell", -60, -200, "s3c_puppen", after="o_puppen", says=[T("Es flackert! Vor allen Leuten!", "It flickers! In front of everyone!"), T("Grell: „… Das stand in keinem Lehrbuch.“", "Grell: “… That was not in any textbook.”")])
     etappe(w, "s3_duell", d, -820, 0, 0, T("Der Duellsaal riecht nach Holz und blauen Flecken", "The duelling hall smells of wood and bruises"), delay=2.5)
     etappe(w, "s3b_parade", d, -300, 0, 0, T("Heb den Schild erst, kurz bevor der Sandsack dich trifft. Dreimal!", "Raise your shield only just before the sandbag hits you. Three times!"), z=20, delay=0.5)
-    etappe(w, "s3c_puppen", say=T("Grell nickt. Einmal. „Jetzt alle. Und holt den Großen.“", "Grell nods. Once. “Now all of them. And fetch the big one.”"), delay=1.5)
+    etappe(w, "s3c_puppen", say=T("Violett: Windstoß. Gelb: Haltesiegel. Rot: Glutsiegel. Grell: „Und holt den Großen.“", "Violet: Gust. Yellow: Holding Sigil. Red: Ember Sigil. Grell: “And fetch the big one.”"), delay=1.5)
 
     g = gemeinschaftsraum(w, ["s4_abend"])
     person(g, "KesselKlaus", 200, 0, 180, z=74)
@@ -467,7 +467,7 @@ def m103():
          says=[T("Er lässt Asche fallen!", "It is shedding ash!"), T("Lio: „Der ist nicht von hier!“", "Lio: “That one's not from here!”"), T("Klaus: „NICHT in meinen Tee!“", "Klaus: “NOT in my tea!”"), T("Fast!", "Almost!"),
                T("Auf den Flügeln steht: „Wir wissen, wo du schläfst.“ Dann zerfällt er zu Staub.", "On its wings: “We know where you sleep.” Then it crumbles to dust.")])
     etappe(w, "s4_abend", g, -480, 0, 0, T("Lio winkt dich zum Kamin. Und kichert.", "Lio waves you over to the fire. And giggles."), delay=3)
-    w.d["reward_lines"] = [T("Neue Siegel: Runengriffel, Leichtschein", "New sigils: Rune Stylus, Feather Shine"), T("Deine erste eigene Mischung", "Your first mixture of your own"), T("Edda hat „gut“ gesagt", "Edda said “good”"), T("Grells Goliath liegt am Boden", "Grell's Goliath is on the floor")]
+    w.d["reward_lines"] = [T("Neue Zauber: Leichtschein, Glutsiegel", "New spells: Feather Shine, Ember Sigil"), T("Deine erste eigene Mischung", "Your first mixture of your own"), T("Edda hat „gut“ gesagt", "Edda said “good”"), T("Grells Goliath liegt am Boden", "Grell's Goliath is on the floor")]
     w.schreibe()
 
 
