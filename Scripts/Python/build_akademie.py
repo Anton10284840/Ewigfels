@@ -483,6 +483,36 @@ return lerp(float3(0.16, 0.27, 0.3), float3(0.82, 0.88, 0.9), smoothstep(0.38, 0
     return g.fertig()
 
 
+def mat_strahl():
+    """Brunnenstrahl: Strähnen laufen im Strahl nach unten, reißen unten zu Tropfen auf; G = Schaumteller mit Ringen.
+    Gerastert statt durchscheinend, weil das Teil Nanite ist."""
+    g = Graph("M_Akad_Strahl")
+    g.m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    g.m.set_editor_property("two_sided", True)
+    i = g.basis()
+    i.update(T=(g.node("Time"), ""), V=(g.node("CameraVectorWS"), ""))
+    c = g.custom(RAUSCH + """
+float k = VC.r, fall = sqrt(k + 0.04) * 9 - T * 7;   // gleichmäßig beschleunigt
+float a = R.f(float3(P.xy / 1.6, fall * 0.9 + VC.b * 40)), b = R.f(float3(P.xy / 4, fall * 2.4 + VC.b * 17));
+float rand = 1 - saturate(abs(dot(N, V)));
+float dicht = 0.28 + 0.5 * rand + 0.75 * smoothstep(0.45, 0.7, a) - 0.95 * smoothstep(0.35, 1.0, k) * smoothstep(0.62, 0.4, b);
+float hell = smoothstep(0.5, 0.72, a) * 0.6 + smoothstep(0.55, 1.0, k) * 0.35;
+if (VC.g > 0.5) {
+  float r = VC.r;
+  float s = R.f(float3(P.xy / 3.2, T * 2.2)), welle = 0.5 + 0.5 * sin(r * 22 - T * 11);
+  dicht = smoothstep(1.0, 0.1, r) * (smoothstep(0.42, 0.62, s) * 1.2 + welle * 0.25) + smoothstep(0.25, 0.0, r) * 0.6;
+  hell = 0.55 * smoothstep(0.4, 0.7, s);
+}
+float2 px = Parameters.SvPosition.xy + 5.588238 * (View.StateFrameIndexMod8);
+Mout = dicht - frac(52.9829189 * frac(dot(px, float2(0.06711056, 0.00583715)))) + 0.5;
+Rout = lerp(0.08, 0.5, hell);
+return lerp(float3(0.10, 0.17, 0.19), float3(0.72, 0.8, 0.84), saturate(hell));
+""", i, {"Mout": 1, "Rout": 1})
+    for pin, p in (("return", "MP_BASE_COLOR"), ("Mout", "MP_OPACITY_MASK"), ("Rout", "MP_ROUGHNESS")):
+        g.out(c, pin, p)
+    return g.fertig()
+
+
 def mat_dunst():
     """Wasserdunst: Kugel, die zum Rand und an Flächen weich ausläuft, mit aufsteigenden Schwaden."""
     g = Graph("M_Akad_Dunst")
@@ -633,6 +663,7 @@ def do_material():
     inst("Vogel", mat_vogel())
     inst("Wasserfall", mat_wasserfall())
     inst("Dunst", mat_dunst())
+    inst("Strahl", mat_strahl())
     mat_runenkreis()
     inst("Fels", s, {"Tile": 900, "Detail": 0.85, "NStr": 1.3, "Streuung": 0.12, "Moos": 0.35, "Schmutz": 0.5, "Fels": 1.0}, {"Tint": (0.215, 0.2, 0.178)})
     rg = mat_regen()

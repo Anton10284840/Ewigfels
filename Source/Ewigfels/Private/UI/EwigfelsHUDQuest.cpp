@@ -24,8 +24,8 @@
 
 namespace
 {
-	const FLinearColor QuestGold(1.f, 0.8f, 0.42f);
-	const FLinearColor QuestNight(0.07f, 0.035f, 0.16f, 0.82f);
+	const FLinearColor QuestGold(1.f, 0.72f, 0.36f);
+	const FLinearColor QuestNight(0.012f, 0.014f, 0.022f, 0.78f);
 	const FLinearColor QuestSoft(0.94f, 0.94f, 1.f);
 	const FLinearColor QuestAqua(0.3f, 0.85f, 1.f);
 	const FLinearColor QuestDone(0.55f, 1.f, 0.65f);
@@ -71,7 +71,7 @@ bool AEwigfelsHUD::DrawStoryDialogue(AEwigfelsCharacter* Player, float Band)
 		const bool bSelected = i == View.Selected;
 		const float H = ChoiceH - S(6.f);
 		const float X = CX - MaxW * 0.5f;
-		RoundRect(X, Y, MaxW, H, H * 0.5f, bSelected ? FLinearColor(0.3f, 0.16f, 0.52f, 0.95f) : QuestNight);
+		RoundRect(X, Y, MaxW, H, H * 0.5f, bSelected ? FLinearColor(0.09f, 0.075f, 0.05f, 0.95f) : QuestNight);
 		const FVector2D Dot(X + H * 0.5f, Y + H * 0.5f);
 		Disc(Dot, S(13.f), bSelected ? QuestGold : QuestAlpha(QuestSoft, 0.25f));
 		TextC(FString::FromInt(i + 1), Dot.X, Dot.Y, bSelected ? FLinearColor(0.1f, 0.05f, 0.2f) : QuestSoft, GEngine->GetSmallFont(), 1.f);

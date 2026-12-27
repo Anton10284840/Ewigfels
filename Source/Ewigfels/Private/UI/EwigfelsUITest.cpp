@@ -11,7 +11,10 @@
 #include "HAL/IConsoleManager.h"
 #include "Misc/Paths.h"
 #include "TimerManager.h"
+#include "Magic/EwigfelsSpellCasterComponent.h"
+#include "InputKeyEventArgs.h"
 #include "UI/EwigfelsCharacterCreator.h"
+#include "UI/EwigfelsSpellbookComponent.h"
 #include "UnrealClient.h"
 
 #if !UE_BUILD_SHIPPING
@@ -23,6 +26,17 @@ namespace EwigfelsUITest
 		const FString File = FPaths::ProjectSavedDir() / TEXT("Screenshots/UI") / (Name + TEXT(".png"));
 		FScreenshotRequest::RequestScreenshot(File, true, false);
 		UE_LOG(LogTemp, Display, TEXT("[UI-Test] Screenshot %s"), *Name);
+	}
+
+	/** Neues Spiel beginnt im Spiegel: Figur übernehmen. */
+	void CloseCreator(const APlayerController* PC)
+	{
+		const ULocalPlayer* LP = PC->GetLocalPlayer();
+		if (UEwigfelsCreatorSubsystem* Creator = LP ? LP->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
 	}
 
 	void RunUI(UWorld* World, bool bQuit, int32 Tries = 0)
@@ -49,14 +63,7 @@ namespace EwigfelsUITest
 			}
 			return;
 		}
-		if (ULocalPlayer* LP = PC->GetLocalPlayer())
-		{
-			if (UEwigfelsCreatorSubsystem* Creator = LP->GetSubsystem<UEwigfelsCreatorSubsystem>(); Creator && Creator->IsOpen())
-			{
-				Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
-				Creator->Confirm();
-			}
-		}
+		CloseCreator(PC);
 		TWeakObjectPtr<AEwigfelsCharacter> Weak(Char);
 		FTimerManager& Timers = World->GetTimerManager();
 		auto At = [&Timers](float Seconds, TFunction<void()> Fn)
@@ -92,6 +99,72 @@ namespace EwigfelsUITest
 			}
 		});
 	}
+
+	/** Filmt das Einsetzen im Zauberbuch mit simulierten Tasten nach Saved/Film/Zauberbuch (30 Bilder/s mit -UseFixedTimeStep -FPS=30). */
+	void RunBook(UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Char = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		FTimerManager& Timers = World->GetTimerManager();
+		auto At = [&Timers](float Seconds, TFunction<void()> Fn)
+		{
+			FTimerHandle Handle;
+			Timers.SetTimer(Handle, FTimerDelegate::CreateLambda(MoveTemp(Fn)), Seconds, false);
+		};
+		if (!Char || World->GetTimeSeconds() < 5.f)
+		{
+			At(1.f, [Weak = TWeakObjectPtr<UWorld>(World)]() { RunBook(Weak.Get()); });
+			return;
+		}
+		CloseCreator(PC);
+		const TWeakObjectPtr<AEwigfelsCharacter> Weak(Char);
+		const TWeakObjectPtr<APlayerController> WeakPC(PC);
+		constexpr float Wait = 6.f; // Begrüßung ausblenden lassen
+		const TArray<FName> Before = Char->GetCaster()->GetLoadout();
+		At(Wait, [Weak]() { if (Weak.IsValid()) { Weak->TestToggleSpellbook(false); } });
+		// Platz 1 wählen, zwei Siegel weiter, einsetzen; Platz 5 ebenso; dann ein Siegel mit Zifferntaste; zuletzt zwei Plätze tauschen
+		const TPair<float, FKey> Keys[] = {
+			{ 1.0f, EKeys::Enter }, { 1.3f, EKeys::Right }, { 1.5f, EKeys::Right }, { 1.8f, EKeys::Enter },
+			{ 3.2f, EKeys::Right }, { 3.5f, EKeys::Enter }, { 3.8f, EKeys::Right }, { 4.0f, EKeys::Right }, { 4.3f, EKeys::Enter },
+			{ 5.7f, EKeys::Left }, { 5.9f, EKeys::Left }, { 6.1f, EKeys::Left }, { 6.4f, EKeys::Three }, { 7.9f, EKeys::Four } };
+		for (const TPair<float, FKey>& Step : Keys)
+		{
+			for (const bool bDown : { true, false })
+			{
+				At(Wait + Step.Key + (bDown ? 0.f : 0.07f), [WeakPC, Weak, Key = Step.Value, bDown]()
+				{
+					if (WeakPC.IsValid() && Weak.IsValid())
+					{
+						WeakPC->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bDown ? IE_Pressed : IE_Released, bDown ? 1.f : 0.f));
+						const UEwigfelsSpellbookComponent* Book = Weak->GetSpellbook();
+						UE_LOG(LogTemp, Display, TEXT("[Buch-Test] %s Reihe=%d Platz=%d Karte=%d"), *Key.ToString(), Book->GetFocusRow(), Book->GetFocusedSlot(), Book->GetFocusedCard());
+					}
+				});
+			}
+		}
+		for (int32 i = 0; i < 285; ++i)
+		{
+			At(Wait + 0.3f + i / 30.f, [i]() { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Film/Zauberbuch/%04d.png"), i), true, false); });
+		}
+		At(Wait + 10.5f, [Weak, Before]()
+		{
+			if (Weak.IsValid())
+			{
+				for (int32 Slot = 1; Slot <= UEwigfelsSpellCasterComponent::SlotsPerSet; ++Slot) // Belegung wie vorher
+				{
+					Weak->GetCaster()->RequestSetSlot(0, Slot, Before[1 + Slot]);
+				}
+			}
+			FPlatformMisc::RequestExit(false);
+		});
+	}
+
+	FAutoConsoleCommandWithWorld GTestBook(TEXT("Ewigfels.Test.Zauberbuch"), TEXT("Siegel einsetzen, tauschen, Bilder nach Saved/Film/Zauberbuch, danach beenden"),
+		FConsoleCommandWithWorldDelegate::CreateStatic(&RunBook));
 
 	FAutoConsoleCommandWithWorldAndArgs GTestUI(
 		TEXT("Ewigfels.Test.UI"),

@@ -16,6 +16,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FEwigfelsHitFeedback, float, Amoun
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FEwigfelsDied, AActor*, Killer);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FEwigfelsStatusesChanged);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FEwigfelsStaggered, float, Seconds);
+DECLARE_MULTICAST_DELEGATE_OneParam(FEwigfelsImpulse, const FVector&);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FEwigfelsDefenseChanged);
 /** Schild getroffen: gebrochen oder abgeprallt, Turmschild oder Farbschild, Richtung des Treffers. */
@@ -196,6 +197,9 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Ewigfels|Combat")
 	FEwigfelsStaggered OnStaggered;
+
+	/** Nur Server: jemand stößt diese Figur. */
+	FEwigfelsImpulse OnImpulse;
 
 	UPROPERTY(BlueprintAssignable, Category = "Ewigfels|Combat")
 	FEwigfelsDefenseChanged OnDefenseChanged;

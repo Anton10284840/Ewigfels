@@ -1,6 +1,7 @@
 {
  "_hinweis": "Englisch für LOCTEXT-Texte aus Source/ (lokalisierung.py po-fill trägt sie in en/Game.po ein).",
  "texte": [
+  {"de": "Weitere", "en": "More"},
   {"de": "Kamera folgt im Kampf dem Gegner", "en": "Camera follows the enemy in combat"},
   {"de": "Finisher", "en": "Finisher"},
   {"de": "Reisen geht gerade nicht", "en": "You can't travel right now"},

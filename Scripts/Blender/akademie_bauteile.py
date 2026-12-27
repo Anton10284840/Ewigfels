@@ -23,7 +23,7 @@ OUT = ARGS[0] if ARGS else "."
 ONLY = ARGS[1].split(",") if len(ARGS) > 1 else []
 MATS = ["Stein", "Zier", "Dach", "Kupfer", "Glas", "GlasDunkel", "Holz", "Eisen", "Wasser", "Rune", "Pflaster",
         "Gras", "Efeu", "Laub", "Erde", "Moertel", "Regen", "Gischt", "DingHolz", "DingEisen", "DingStoff", "DingGold",
-        "Fels", "Wasserfall", "Nadel", "RuneFern", "Banner", "LichtWarm", "Vogel", "Fernberg"]
+        "Fels", "Wasserfall", "Nadel", "RuneFern", "Banner", "LichtWarm", "Vogel", "Fernberg", "Strahl"]
 MI = {n: i for i, n in enumerate(MATS)}
 rng = random.Random(11)
 
@@ -499,6 +499,28 @@ def _stab(t, a, b, r, mat):
     t.join(m)
 
 
+def wasserstrahl(t, bahn, r0, r1, spiegel):
+    """Glatter Strahl entlang bahn(k), k = 0..1, unten breiter; dazu ein Schaumteller auf der Wasserfläche.
+    Eckenfarbe: R = Weg entlang des Strahls, G = 1 im Schaum, B = Zufall je Strahl. Im Schaum ist R der Abstand von der Mitte."""
+    n, s, zufall = 24, 10, rng.random()
+    ringe = []
+    for i in range(n + 1):
+        k = i / n
+        p = bahn(k)
+        d = (bahn(k + 0.01) - bahn(k - 0.01)).normalized()
+        quer = d.cross(Vector((0, 0, 1))).normalized()
+        hoch = quer.cross(d)
+        r = r0 + (r1 - r0) * k * k
+        ringe.append([p + (quer * math.cos(2 * math.pi * j / s) * r * 1.35 + hoch * math.sin(2 * math.pi * j / s) * r) for j in range(s)])
+    for i in range(n):
+        for j in range(s):
+            q = [ringe[i][j], ringe[i][(j + 1) % s], ringe[i + 1][(j + 1) % s], ringe[i + 1][j]]
+            t.add(q, [[0, 1, 2, 3]], "Strahl", [(i / n, 0.0, zufall)] * 2 + [((i + 1) / n, 0.0, zufall)] * 2, True)
+    e = bahn(1.0)
+    rand = [(e.x + 0.3 * math.cos(2 * math.pi * j / 24), e.y + 0.3 * math.sin(2 * math.pi * j / 24), spiegel) for j in range(24)]
+    t.add([(e.x, e.y, spiegel)] + rand, [[0, j + 1, (j + 1) % 24 + 1] for j in range(24)], "Strahl", [(0.0, 1.0, zufall), (1.0, 1.0, zufall), (1.0, 1.0, zufall)])
+
+
 def _pfeiler(cx, w, z0, z1, d, y=0.0):
     """Strebepfeiler aus Quadern vor der Wandfläche y."""
     t = Teil()
@@ -755,8 +777,8 @@ def brunnen():
             m.sweep(bogen(0.8, 0.5, 0.75, 8, 0.4, x), [(0, 0.05), (0, -0.05), (0.09, -0.07), (0.09, 0.05)], "Zier")
         t.join(gedreht(m, a + math.pi / 2, (3.7 * math.cos(ph) * math.cos(a), 3.7 * math.cos(ph) * math.sin(a), 0)))
         b = ph + a
-        t.lathe([(0.2, 0.34), (0.2, 0.5), (0.13, 0.56), (0.13, 1.0), (0.2, 1.1), (0.24, 1.15), (0.24, 1.36), (0.17, 1.42), (0.2, 1.52), (0.12, 1.66), (0.02, 1.74)], 3.62 * math.cos(b), 3.62 * math.sin(b), 12, "Zier")
-    t.lathe([(0.8, 0.35), (0.8, 0.9), (0.55, 1.05), (0.42, 1.2), (0.34, 1.7), (0.4, 2.0), (0.55, 2.1), (0.36, 2.2), (0.4, 2.4), (0.95, 2.72), (1.42, 2.95), (1.5, 3.05), (1.5, 3.14), (1.36, 3.14), (1.25, 3.04), (0.3, 2.95)], 0, 0, 32, "Zier")
+        t.lathe([(0.2, 0.34), (0.2, 0.5), (0.13, 0.56), (0.13, 1.0), (0.2, 1.1), (0.24, 1.15), (0.24, 1.36), (0.21, 1.4), (0.21, 1.43), (0.15, 1.46), (0.12, 1.5), (0.13, 1.53), (0.17, 1.56), (0.19, 1.61), (0.193, 1.66), (0.18, 1.72), (0.145, 1.775), (0.1, 1.81), (0.07, 1.83), (0.075, 1.85), (0.05, 1.9), (0.012, 1.98)], 3.62 * math.cos(b), 3.62 * math.sin(b), 32, "Zier")
+    t.lathe([(0.8, 0.35), (0.8, 0.9), (0.55, 1.05), (0.42, 1.2), (0.34, 1.7), (0.4, 2.0), (0.55, 2.1), (0.36, 2.2), (0.4, 2.4), (0.7, 2.56), (0.95, 2.69), (1.2, 2.82), (1.38, 2.94), (1.46, 3.02), (1.46, 3.05), (1.51, 3.06), (1.51, 3.12), (1.49, 3.14), (1.36, 3.14), (1.25, 3.04), (0.3, 2.95)], 0, 0, 64, "Zier")
     t.lathe([(1.32, 3.09), (1.32, 3.1)], 0, 0, 32, "Wasser", (0.5, 0.5, 0.5))
     t.lathe([(0.34, 2.9), (0.3, 3.3), (0.2, 3.45), (0.17, 3.9), (0.26, 4.02), (0.34, 4.1), (0.3, 4.2), (0.12, 4.28)], 0, 0, 20, "Zier")
     # Schwebender Runenkristall in zwei Bronzeringen
@@ -773,14 +795,7 @@ def brunnen():
     # Wasserstrahlen aus der oberen Schale
     for e in range(8):
         a = e * math.pi / 4 + ph
-        prev = None
-        for i in range(9):
-            k = i / 8
-            r = 1.48 + 0.42 * k
-            p = Vector((r * math.cos(a), r * math.sin(a), 3.08 - 2.05 * k * k))
-            if prev:
-                _stab(t, prev, p, 0.024 - 0.012 * k, "Gischt")
-            prev = p
+        wasserstrahl(t, lambda k: Vector(((1.38 + 0.62 * k) * math.cos(a), (1.38 + 0.62 * k) * math.sin(a), 3.13 + 0.22 * k - 2.35 * k * k)), 0.026, 0.05, 1.03)
     return t
 
 
@@ -1265,6 +1280,8 @@ def main(teile=None):
             for li in p.loop_indices:
                 c = ob.data.vertices[ob.data.loops[li].vertex_index].co
                 uv.data[li].uv = ((c.y, c.z), (c.x, c.z), (c.x, c.y))[ax]
+        if "Brunnen" in name:   # gedrehte Profile: runde Flächen weich, Kanten scharf (sonst wirken sie geschmolzen)
+            ob.data.set_sharp_from_angle(angle=math.radians(28))
         for o in bpy.context.selected_objects:
             o.select_set(False)
         ob.select_set(True)

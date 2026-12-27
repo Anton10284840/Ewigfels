@@ -13,14 +13,15 @@ class AEwigfelsCharacter;
 class AEwigfelsMissionDirector;
 class UEwigfelsQuestSubsystem;
 class UFont;
+class UTexture2D;
 
 /**
  * Kampf-Anzeige, direkt auf den Canvas gezeichnet (keine UMG-Assets nötig). Einfach, bunt, rund, magisch:
- *   - unten links: Lebens-Amulett (Leben- und Atem-Ring, Status-Pillen)
- *   - unten rechts: Zauber-Raute (4 Weisen des aktiven Sets, Abklingzeit als Ring), Set-Perlen in der Mitte,
- *     daneben Basis-Weise und Schild. Controller: leuchtet, solange RB gehalten wird.
+ *   - unten rechts: sechs Runensteine des aktiven Sets als Flügel, jedes Siegel mit eigener gemeißelter Rune. Abklingzeit:
+ *     die Rune ist dunkel und füllt sich von unten mit Licht. Daneben kleiner Schild und Basis-Siegel.
+ *   - links davon: Leben als Kette aus zehn Runen, Atem als Lichtband, drei Finisher-Steine (EwigfelsHUDRunen.cpp)
  *   - über dem Spieler: Warnsymbol bei Angriffen (orange blockbar, rot ausweichen)
- *   - Zauberbuch (B / Menü): 4 Set-Reiter, 4 Plätze, alle gelernten Weisen als große Karten
+ *   - Zauberbuch (B / Menü): links alle gelernten Siegel nach Art, rechts der große Runenkreis mit sechs Fassungen
  * Tasten-Symbole wechseln automatisch zwischen Controller und Maus/Tastatur (zuletzt benutztes Gerät).
  * Das endgültige UI (CommonUI, GDD §9) kann diese Klasse später ersetzen; Aufbau und Farben bleiben die Vorlage.
  */
@@ -65,7 +66,7 @@ private:
 	void DrawEnemies(AEwigfelsCharacter* Player);
 	/** Warnsymbol über dem eigenen Kopf: orange = blockbar (Schild), rot = nicht blockbar (ausweichen). */
 	void DrawThreatWarning(AEwigfelsCharacter* Player);
-	/** Kombo-Zähler rechts (springt bei jedem Treffer), Finisher-Segmente als Bogen am Lebens-Amulett. */
+	/** Kombo-Zähler rechts (springt bei jedem Treffer), Finisher-Steine über den Lebensrunen. */
 	void DrawCombo(AEwigfelsCharacter* Player);
 	void DrawFinisherMeter(AEwigfelsCharacter* Player);
 	/** Kurze Zeitlupe, sobald mehrere Angriffe gleichzeitig kommen. Nur Einzelspiel. */
@@ -90,8 +91,37 @@ private:
 	void DrawTutorialKeys(AEwigfelsCharacter* Player, uint8 Mask);
 	void DrawMissionBanner(AEwigfelsMissionDirector& Director);
 
-	/** Runde Weisen-Kugel: Farbverlauf, Abklingzeit als Tortenstück, optional Leuchten und Funken. */
-	void SpellOrb(AEwigfelsCharacter* Player, const FEwigfelsSpellDef* Spell, const FVector2D& C, float R, bool bShine);
+	// Runensteine (EwigfelsHUDRunen.cpp)
+	void LoadRunes();
+	/** Zelle im Atlas; unbekannte Siegel bekommen eine Ersatzrune. */
+	int32 RuneCell(FName Id) const;
+	/** Atlas-Zelle mittig auf C mit halber Kantenlänge R. From = Anteil, der oben fehlt (Füllstand). */
+	void Cell(UTexture2D* Atlas, int32 Index, const FVector2D& C, float R, const FLinearColor& Color, bool bAdditive, float From = 0.f);
+	/** Stein, dessen Rune bis Fill (0–1, von unten) mit Licht gefüllt ist. bBody: auch der Stein selbst glimmt. */
+	void LitStone(int32 Index, const FVector2D& C, float R, const FLinearColor& Color, float Fill, float Light, float Alpha, bool bBody = true);
+	/** Runenstein eines Siegels mit Abklingzeit, Atem-Mangel und Aufblitzen. */
+	void SpellStone(AEwigfelsCharacter* Player, const FEwigfelsSpellDef* Spell, const FVector2D& C, float R, bool bShine, float Alpha = 1.f);
+	/** Weicher rautenförmiger Schein hinter einem gewählten Stein der Größe R. */
+	void Hof(const FVector2D& C, float R, const FLinearColor& Color, float Strength);
+	/** Stein, der im Zauberbuch gerade in eine Fassung des Runenkreises fliegt. Old = verdrängter Stein, fliegt zurück. */
+	struct FStoneFlight
+	{
+		int32 Slot = 0;
+		FName Spell, Old;
+		FVector2D From = FVector2D::ZeroVector, OldTo = FVector2D::ZeroVector;
+		float Start = 0.f;
+		bool bLanded = false;
+	};
+	FVector2D SocketPlace(int32 Slot, const FVector2D& C, float CR) const;
+	/** Vergleicht die Belegung mit dem letzten Bild und startet für jede Änderung einen Flug. */
+	void TrackSockets(const TArray<FName>& Sockets, int32 EditSet, const FVector2D& C, float CR);
+	void DrawFlights(AEwigfelsCharacter* Player, const FVector2D& C, float CR, float SR, float Alpha);
+	/** 0–1: wie hell der Lichtlauf nach dem Einrasten diese Fassung gerade trifft. */
+	float SocketWave(int32 Slot, FLinearColor& OutColor, const AEwigfelsCharacter* Player) const;
+	void KeyCap(const FString& Label, const FVector2D& C, float H, const FLinearColor& Color, bool bRound);
+	void Bar(float X, float Y, float W, float H, float Frac, const FLinearColor& Color);
+	/** Mitte des Zauber-Flügels unten rechts. */
+	FVector2D WingCenter() const;
 
 	// Grundformen
 	/** Ring(-stück) von R0 bis R1, From/To als Anteil 0–1 im Uhrzeigersinn ab oben. R0 = 0 ergibt eine Scheibe. */
@@ -110,8 +140,25 @@ private:
 	/** Text mittig auf (CX, CY). */
 	void TextC(const FString& Str, float CX, float CY, const FLinearColor& Color, UFont* Font, float Scale = 1.f);
 	float TextW(const FString& Str, UFont* Font, float Scale = 1.f);
+	FVector2D TextSize(const FString& Str, UFont* Font, float Scale) const;
 	float S(float V) const { return V * UIScale; }
 	float Now() const;
+
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> StoneAtlas;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> RuneAtlas;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> HaloAtlas;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> CircleStone;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> CircleLight;
+	TMap<FName, int32> RuneCells;
+	/** Zeit, zu der ein Siegel zuletzt abkühlte (für das Aufblitzen danach). */
+	TMap<FName, float> CooldownSeen;
+	TArray<FStoneFlight> Flights;
+	TArray<FName> LastSockets;
+	int32 SocketSet = INDEX_NONE;
+	/** Wo jedes Siegel in der Liste des Zauberbuchs liegt (letztes Bild). */
+	TMap<FName, FVector2D> CardPlaces;
+	/** Drehung der gerade gezeichneten Steine in Grad. */
+	float StoneTurn = 0.f;
 
 	TArray<FFloatingNumber> Numbers;
 	FDelegateHandle HitHandle;
@@ -124,8 +171,6 @@ private:
 	float GhostHealth = 1.f;
 	/** Zauber-Raute leuchtet weich auf, solange RB gehalten wird (0–1). */
 	float LayerBlend = 0.f;
-	/** Karussell im Zauberbuch gleitet weich zur gewählten Karte. */
-	float BookScroll = 0.f;
 	float BookBlend = 0.f;
 	/** Titel der verfolgten Quest (nur bei Wechsel nachgeschlagen). */
 	FName TrackerQuest;

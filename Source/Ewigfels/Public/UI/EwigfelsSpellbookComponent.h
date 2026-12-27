@@ -14,14 +14,13 @@ class UInputMappingContext;
 class UEwigfelsSpellCasterComponent;
 
 /**
- * Zauberbuch: aus allen gelernten Weisen 4 Zauber-Sets à 4 Plätze belegen (eigener Kampfstil).
+ * Zauberbuch: aus allen gelernten Siegeln 4 Zauber-Sets à 6 Plätze belegen (eigener Kampfstil).
  * Nur lokale Menü-Logik; die Belegung selbst ändert der Server (UEwigfelsSpellCasterComponent::RequestSetSlot).
  *
- * Bedienung, Controller und Maus/Tastatur gleichwertig:
- *   ganz oben 4 Set-Reiter, darunter die 4 Plätze des Sets, unten große Karten zum Blättern (wie ein Kleiderschrank).
+ * Bedienung, Controller und Maus/Tastatur gleichwertig: links alle Siegel nach Art, rechts der Runenkreis mit den 6 Plätzen.
  *   Set wechseln: LB/RB, Q/E, F1–F4 oder Reiter anklicken.
- *   Steuerkreuz/Stick/Pfeile/WASD bewegen, A/Enter/Leertaste wählt, B/Esc zurück, Mausrad blättert die Karten.
- *   Maus: Platz anklicken, dann Karte anklicken. Tastatur: über einer Karte 1–4 drücken = direkt auf den Platz.
+ *   Steuerkreuz/Stick/Pfeile/WASD springen zum nächsten Stein in dieser Richtung, A/Enter/Leertaste wählt, B/Esc zurück.
+ *   Maus: Platz anklicken, dann Siegel anklicken. Tastatur: über einem Siegel 1–6 drücken = direkt auf den Platz.
  * Solange das Buch offen ist, liegt ein eigener Eingabe-Kontext mit hoher Priorität oben und schluckt die Tasten,
  * damit die Figur nicht springt oder läuft (auch wenn ein Blueprint Bewegung steuert).
  */
@@ -59,8 +58,6 @@ public:
 	int32 GetEditSet() const { return EditSet; }
 
 	/** Kurzes Aufleuchten eines Platzes nach dem Belegen (Zeit in Echtzeit-Sekunden). */
-	int32 GetFlashSlot() const { return FlashSlot; }
-	float GetFlashTime() const { return FlashTime; }
 
 	/** Das HUD meldet jedes Bild, wo es Plätze und Karten gezeichnet hat (für die Maus). */
 	void SetHitRects(const TArray<FBox2D>& InSetRects, const TArray<FBox2D>& InSlotRects, const TArray<FBox2D>& InCardRects);
@@ -112,12 +109,12 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UInputAction>> ActSets;
 
 	bool bOpen = false;
+	/** Platz ist angeklickt und wartet auf ein Siegel. */
+	bool bSlotPicked = false;
 	int32 FocusRow = 0;
 	int32 FocusSlot = 1;
 	int32 FocusCard = 0;
 	int32 EditSet = 0;
-	int32 FlashSlot = 0;
-	float FlashTime = -10.f;
 	TArray<FBox2D> SetRects;
 	TArray<FBox2D> SlotRects;
 	TArray<FBox2D> CardRects;
