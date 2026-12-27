@@ -138,7 +138,7 @@ def main():
     stages = [
         {"id": "s0_falter", "spawn": s(-430, 0), "yaw": 0, "figure": "Kind", "magic": False, "rescue_z": -3300, "say": T("Deine Kerze hat Flügel bekommen. Schon wieder. Fang sie!", "Your candle has grown wings. Again. Catch it!")},
         {"id": "s0b_ueberfall", "spawn": s(-430, 0), "yaw": 0, "checkpoint": True, "figure": "Kind", "magic": False, "delay": 0.6, "rescue_z": -3300, "say": T("Die Tür kracht auf! In der Luft reißt etwas auf. Fass hinein!", "The door bursts open! Something tears open in the air. Reach in!")},
-        {"id": "s0c_wald", "spawn": im_wald(13), "yaw": round(wald.weg_yaw(13)), "hour": 20.3, "figure": "Kind", "magic": False, "delay": 0.4, "fog": 1.2, "rescue_z": FZ - 900, "say": T("LAUF! Folge den kleinen Lichtern!", "RUN! Follow the little lights!")},
+        {"id": "s0c_wald", "spawn": im_wald(13), "yaw": round(wald.weg_yaw(13)), "hour": 22, "figure": "Kind", "magic": False, "delay": 0.4, "fog": 0.5, "rescue_z": FZ - 900, "say": T("LAUF! Folge den kleinen Lichtern!", "RUN! Follow the little lights!")},
         {"id": LAGER, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "delay": 3, "fog": 1.5, "rescue_z": FZ - 900,
          "say": T("Acht Jahre später. Der Wald ist dein Zuhause. Und heute klappt das mit dem Feuer.", "Eight years later. The forest is your home. And today the fire thing will work.")},
         {"id": ENTDECKT, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "checkpoint": True, "delay": 1.5, "fog": 1.5, "rescue_z": FZ - 900,

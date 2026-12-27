@@ -30,6 +30,9 @@ namespace
 	constexpr float LeadWaitDistance = 800.f;
 	/** Tempo der Laufschleife: so schnell holt die Figur auf, wenn der Spieler schon weiter vorn ist. */
 	constexpr float CatchUpSpeed = 500.f;
+	/** Anrempeln: erst ab diesem Tempo der Spielfigur, ab BumpHardSpeed kräftig (Sprint). */
+	constexpr float BumpMinSpeed = 120.f, BumpHardSpeed = 520.f;
+	constexpr float BumpSeconds = 0.8f;
 	const TCHAR* StoryAnimFolder = TEXT("/Game/Characters/UEFN_Mannequin/Animations");
 }
 
@@ -123,6 +126,10 @@ void AEwigfelsStoryNPC::BuildBody(const FEwigfelsMissionNpc& Def)
 	Figure.AnimSet.RunSpeed = 500.f;
 	Figure.AnimSet.Bwd = Figure.AnimSet.Left = Figure.AnimSet.Right = Figure.AnimSet.Fwd;
 	Figure.AnimSet.ClipSpeed = 200.f;
+	for (const TCHAR* Clip : { TEXT("Zurueck"), TEXT("Stolpern"), TEXT("Seite_Rechts"), TEXT("Seite_Links") }) // Stoß von vorn, hinten, links, rechts
+	{
+		Figure.AnimSet.Hit.Add(FSoftObjectPath(FString::Printf(TEXT("/Game/Animations/Combat/Treffer/A_Treffer_%s.A_Treffer_%s"), Clip, Clip)));
+	}
 	Figure.AnimSet.bSpeedPerHeight = true;
 	if (BodyOption && EwigfelsSpellVisuals::LoadIfExists(BodyOption->Asset) && EwigfelsSpellVisuals::LoadIfExists(Figure.AnimSet.Idle))
 	{
@@ -212,6 +219,52 @@ const APawn* AEwigfelsStoryNPC::FindNearestPlayer(float& OutDistance) const
 	return Best;
 }
 
+void AEwigfelsStoryNPC::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation,
+	FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit)
+{
+	Super::NotifyHit(MyComp, Other, OtherComp, bSelfMoved, HitLocation, HitNormal, NormalImpulse, Hit);
+	AEwigfelsCharacter* Player = Cast<AEwigfelsCharacter>(Other);
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (!HasAuthority() || bSelfMoved || !Player || !Player->IsPlayerControlled() || Now < BumpedUntil || !GetCharacterMovement()->IsMovingOnGround())
+	{
+		return;
+	}
+	const FVector Run = Player->GetVelocity() * FVector(1.f, 1.f, 0.f);
+	const FVector Ahead = Run.GetSafeNormal();
+	const FVector Off = (GetActorLocation() - Player->GetActorLocation()) * FVector(1.f, 1.f, 0.f);
+	if (Run.Size() < BumpMinSpeed || (Off.GetSafeNormal() | Ahead) < 0.35f) // nur entlanggestreift
+	{
+		return;
+	}
+	// Aus dem Weg: nach hinten und zu der Seite, auf der die Figur ohnehin schon steht
+	FVector Side = Off - Ahead * (Off | Ahead);
+	Side = Side.Size() > 3.f ? Side.GetSafeNormal() : FVector::CrossProduct(FVector::UpVector, Ahead);
+	const FVector Push = (Ahead * 0.6f + Side * 0.8f).GetSafeNormal();
+	const bool bHard = Run.Size() >= BumpHardSpeed;
+	BumpedUntil = Now + BumpSeconds;
+
+	// Kein Schritt vom Steg oder in eine Stufe: dort bleibt es bei der Bewegung
+	const FVector To = GetActorLocation() + Push * 90.f;
+	const float Half = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	FHitResult Floor;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsBump), false, this);
+	Params.AddIgnoredActor(Player);
+	if (GetWorld()->LineTraceSingleByChannel(Floor, To, To - FVector(0.f, 0.f, Half + 45.f), ECC_Pawn, Params))
+	{
+		GetCharacterMovement()->Velocity = Push * (bHard ? 380.f : 260.f);
+	}
+	Multicast_Bump(Player, Push, bHard);
+}
+
+void AEwigfelsStoryNPC::Multicast_Bump_Implementation(AEwigfelsCharacter* Player, FVector_NetQuantizeNormal Push, bool bHard)
+{
+	Body->PlayHit(-FVector(Push), bHard ? 1.25f : 1.f);
+	if (Player)
+	{
+		Player->PlayBump(bHard);
+	}
+}
+
 void AEwigfelsStoryNPC::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -222,7 +275,7 @@ void AEwigfelsStoryNPC::Tick(float DeltaSeconds)
 	const FEwigfelsMissionNpc* Def = GetDef();
 	float Distance = 0.f;
 	const APawn* Player = FindNearestPlayer(Distance);
-	if (!Def || !Player)
+	if (!Def || !Player || GetWorld()->GetTimeSeconds() < BumpedUntil)
 	{
 		return;
 	}
