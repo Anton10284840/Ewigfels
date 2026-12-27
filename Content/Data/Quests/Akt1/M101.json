@@ -12,11 +12,12 @@
     "en": "The Boat Across Lake Ilsen"
   },
   "summary": {
-    "de": "Ein Glimmfalter bringt dir eine Einladung nach Nocturna. Ein Boot bringt dich im Nebel dorthin.",
-    "en": "A glimmermoth brings you an invitation to Nocturna. A boat carries you there through the fog."
+    "de": "Als Kind bricht eine Kraft aus dir heraus, die es nicht geben dürfte. Jäger mit weißen Masken wollen dich holen. Du fliehst in den Wald, wächst dort auf und wirst eines Abends gefunden. Zum Glück von der Richtigen.",
+    "en": "As a child, a power breaks out of you that should not exist. Hunters in white masks come to take you. You flee into the forest, grow up there, and one evening you are found. Luckily, by the right person."
   },
   "dialogues": [
     "D_M101_Hanne",
+    "D_M101_Wald",
     "D_M101_Lio",
     "D_M101_Edda"
   ],
@@ -24,42 +25,8 @@
     {
       "id": "s0_falter",
       "text": {
-        "de": "Ein Glimmfalter flackert durch den Schlafsaal des Waisenhauses.",
-        "en": "A glimmermoth flickers through the orphanage dormitory."
-      },
-      "objectives": [
-        {
-          "id": "o_falter",
-          "kind": "interact",
-          "target": "Notenfalter_Einladung",
-          "marker": "M101_Falter",
-          "text": {
-            "de": "Fang den Glimmfalter",
-            "en": "Catch the glimmermoth"
-          }
-        },
-        {
-          "id": "o_hanne",
-          "kind": "dialogue",
-          "target": "D_M101_Hanne",
-          "marker": "NPC_Hanne",
-          "text": {
-            "de": "Hör dir an, was Hanne vorliest",
-            "en": "Listen to what Hanne reads out"
-          }
-        }
-      ],
-      "next": [
-        {
-          "stage": "s1_boot"
-        }
-      ]
-    },
-    {
-      "id": "s1_boot",
-      "text": {
-        "de": "Lerne auf dem Steg, dich zu bewegen.",
-        "en": "Learn to move on the jetty."
+        "de": "Ein Abend zu Hause am stillen Ufer. Magie gibt es nur im Märchen. Nur deine Kerze weiß das nicht.",
+        "en": "An evening at home on the quiet shore. Magic only exists in fairy tales. Nobody told your candle."
       },
       "objectives": [
         {
@@ -72,13 +39,233 @@
           }
         },
         {
+          "id": "o_kerze",
+          "kind": "interact",
+          "target": "Kerzenfalter",
+          "marker": "M101_Falter",
+          "text": {
+            "de": "Fang deine Kerze ein",
+            "en": "Catch your candle"
+          }
+        },
+        {
+          "id": "o_hanne",
+          "kind": "dialogue",
+          "target": "D_M101_Hanne",
+          "marker": "NPC_Hanne",
+          "text": {
+            "de": "Erklär Mama, was mit der Kerze ist",
+            "en": "Explain the candle to Mum"
+          }
+        }
+      ],
+      "on_complete": [
+        "flag:Tutorial_Movement=1"
+      ],
+      "next": [
+        {
+          "stage": "s0b_ueberfall"
+        }
+      ]
+    },
+    {
+      "id": "s0b_ueberfall",
+      "text": {
+        "de": "Fremde mit weißen Masken brechen die Tür auf. Sie wollen dich.",
+        "en": "Strangers in white masks break down the door. They want you."
+      },
+      "objectives": [
+        {
+          "id": "o_riss",
+          "kind": "interact",
+          "target": "Riss_Ausbruch",
+          "marker": "M101_Riss",
+          "text": {
+            "de": "Greif in den Riss in der Luft",
+            "en": "Reach into the rift in the air"
+          }
+        },
+        {
+          "id": "o_versagt",
+          "kind": "interact",
+          "target": "Riss_Versagt",
+          "marker": "M101_Riss",
+          "text": {
+            "de": "Es kommen mehr! Versuch es noch mal",
+            "en": "More are coming! Try it again"
+          }
+        },
+        {
+          "id": "o_raus",
+          "kind": "reach",
+          "target": "M101_Haustuer",
+          "marker": "M101_Haustuer",
+          "text": {
+            "de": "Renn an ihnen vorbei zur Tür hinaus",
+            "en": "Run past them and out of the door"
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "s0c_wald"
+        }
+      ]
+    },
+    {
+      "id": "s0c_wald",
+      "text": {
+        "de": "Lauf! Weich den Häschern aus und folge den kleinen Lichtern.",
+        "en": "Run! Dodge the Seizers and follow the little lights."
+      },
+      "objectives": [
+        {
+          "id": "o_wald1",
+          "kind": "reach",
+          "target": "M101_Wald_1",
+          "marker": "M101_Wald_1",
+          "text": {
+            "de": "Flieh in den Wald",
+            "en": "Flee into the forest"
+          }
+        },
+        {
+          "id": "o_wald2",
+          "kind": "reach",
+          "target": "M101_Wald_2",
+          "marker": "M101_Wald_2",
+          "text": {
+            "de": "Folge den Lichtern tiefer hinein",
+            "en": "Follow the lights deeper in"
+          }
+        },
+        {
+          "id": "o_wald3",
+          "kind": "reach",
+          "target": "M101_Wald_3",
+          "marker": "M101_Wald_3",
+          "text": {
+            "de": "Schüttle sie ab",
+            "en": "Shake them off"
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "s0d_lager"
+        }
+      ]
+    },
+    {
+      "id": "s0d_lager",
+      "text": {
+        "de": "Acht Jahre später. Du lebst allein im Wald. Heute willst du endlich Feuer aus den Fingern schnippen.",
+        "en": "Eight years later. You live alone in the forest. Today you will finally snap fire from your fingers."
+      },
+      "objectives": [
+        {
+          "id": "o_feuer",
+          "kind": "cast",
+          "target": "A_Funkenschnipp",
+          "marker": "M101_Lagerfeuer",
+          "text": {
+            "de": "Bring dir das Schnippen bei: Zünde das Lagerfeuer an",
+            "en": "Teach yourself to snap: light the campfire"
+          }
+        },
+        {
+          "id": "o_kreis",
+          "kind": "interact",
+          "target": "Lagerkreis",
+          "marker": "M101_Lagerschale",
+          "text": {
+            "de": "Zünde alle vier Feuerschalen an, bevor eine ausgeht",
+            "en": "Light all four fire bowls before one goes out"
+          }
+        },
+        {
+          "id": "o_brut",
+          "kind": "defeat",
+          "target": "Pilzbrut",
+          "count": 6,
+          "text": {
+            "de": "Verteidige dein Lager gegen die Pilzbrut",
+            "en": "Defend your camp against the sporelings"
+          }
+        }
+      ],
+      "on_complete": [
+        "flag:Weise_A_Funkenschnipp=1"
+      ],
+      "next": [
+        {
+          "stage": "s0e_entdeckt"
+        }
+      ]
+    },
+    {
+      "id": "s0e_entdeckt",
+      "text": {
+        "de": "Die Stille Hand hat dich gefunden. Diesmal läufst du nicht weg.",
+        "en": "The Silent Hand has found you. This time you don't run."
+      },
+      "objectives": [
+        {
+          "id": "o_haescher",
+          "kind": "defeat",
+          "target": "Haescher",
+          "count": 7,
+          "text": {
+            "de": "Besiege die Häscher",
+            "en": "Defeat the Seizers"
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "s0f_edda"
+        }
+      ]
+    },
+    {
+      "id": "s0f_edda",
+      "text": {
+        "de": "Eine strenge Frau steht zwischen den Bäumen und hat alles gesehen.",
+        "en": "A stern woman stands between the trees and has seen everything."
+      },
+      "objectives": [
+        {
+          "id": "o_wald_edda",
+          "kind": "dialogue",
+          "target": "D_M101_Wald",
+          "marker": "NPC_Edda",
+          "text": {
+            "de": "Sprich mit der Frau",
+            "en": "Talk to the woman"
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "s1_boot"
+        }
+      ]
+    },
+    {
+      "id": "s1_boot",
+      "text": {
+        "de": "Edda hält die Verfolger auf. Erreich das Boot nach Nocturna.",
+        "en": "Edda holds off the pursuers. Reach the boat to Nocturna."
+      },
+      "objectives": [
+        {
           "id": "o_steg",
           "kind": "reach",
           "target": "M101_Steg",
           "marker": "M101_Steg",
           "text": {
-            "de": "Geh zum Ende des Stegs",
-            "en": "Walk to the end of the jetty"
+            "de": "Renn zum Ende des Stegs",
+            "en": "Run to the end of the jetty"
           }
         }
       ],
@@ -94,8 +281,8 @@
     {
       "id": "s2_lio",
       "text": {
-        "de": "Ein Junge mit zu großem Mantel winkt dir aus dem Boot zu.",
-        "en": "A boy in an oversized coat waves at you from the boat."
+        "de": "Ein Junge mit zu großem Mantel zieht dich ins Boot.",
+        "en": "A boy in an oversized coat pulls you into the boat."
       },
       "objectives": [
         {
@@ -121,8 +308,8 @@
     {
       "id": "s3_laterne",
       "text": {
-        "de": "Mitten auf dem See geht die Bootslaterne aus. Lio zeigt dir, wie man schnippt.",
-        "en": "In the middle of the lake the boat lantern goes out. Lio shows you how to snap."
+        "de": "Mitten auf dem See frisst der Nebel das Licht. Irrlichter kreisen ums Boot.",
+        "en": "In the middle of the lake the fog eats the light. Wisps circle the boat."
       },
       "objectives": [
         {
@@ -131,8 +318,18 @@
           "target": "A_Funkenschnipp",
           "marker": "M101_Bootslaterne",
           "text": {
-            "de": "Zünde die Laterne mit einem Schnippen an",
-            "en": "Light the lantern with a snap"
+            "de": "Zünde die Bootslaterne mit einem Schnippen an",
+            "en": "Light the boat lantern with a snap"
+          }
+        },
+        {
+          "id": "o_irrlichter",
+          "kind": "interact",
+          "target": "Irrlichter",
+          "marker": "M101_Irrlicht",
+          "text": {
+            "de": "Weck alle vier Irrlichter, bevor eins erlischt",
+            "en": "Wake all four wisps before one fades"
           }
         }
       ],
@@ -148,10 +345,20 @@
     {
       "id": "s4_tor",
       "text": {
-        "de": "Folge Lio die 312 Stufen hinauf zum großen Tor.",
-        "en": "Follow Lio up the 312 steps to the great gate."
+        "de": "Die Häscher waren schneller. Kämpf dich mit Lio den Waldweg hinauf.",
+        "en": "The Seizers were faster. Fight your way up the forest path with Lio."
       },
       "objectives": [
+        {
+          "id": "o_weg",
+          "kind": "defeat",
+          "target": "Haescher",
+          "count": 5,
+          "text": {
+            "de": "Schlag die Häscher auf dem Weg",
+            "en": "Beat the Seizers on the path"
+          }
+        },
         {
           "id": "o_tor",
           "kind": "reach",
@@ -161,27 +368,38 @@
             "de": "Erreiche das Tor von Nocturna",
             "en": "Reach the gate of Nocturna"
           }
-        },
+        }
+      ],
+      "next": [
         {
-          "id": "o_laternen",
+          "stage": "s4b_angriff"
+        }
+      ]
+    },
+    {
+      "id": "s4b_angriff",
+      "text": {
+        "de": "Das Tor öffnet sich nur, wenn alle drei Torlaternen brennen.",
+        "en": "The gate only opens when all three gate lanterns are lit."
+      },
+      "objectives": [
+        {
+          "id": "o_torlicht",
           "kind": "interact",
-          "target": "Laterne_Pfad",
-          "count": 3,
-          "optional": true,
+          "target": "Torlaternen",
+          "marker": "M101_Torlaterne",
           "text": {
-            "de": "Entzünde Laternen am Pfad (optional)",
-            "en": "Light lanterns along the path (optional)"
+            "de": "Zünde alle drei Torlaternen an, bevor eine ausgeht",
+            "en": "Light all three gate lanterns before one goes out"
           }
         },
         {
-          "id": "o_pilze",
+          "id": "o_kord",
           "kind": "defeat",
-          "target": "Pilzbrut",
-          "count": 2,
-          "optional": true,
+          "target": "Haescher_Kord",
           "text": {
-            "de": "Verscheuche die Pilzbrut am Weg (optional)",
-            "en": "Drive off the sporelings by the path (optional)"
+            "de": "Besiege Harm Kord, den Jäger der Stillen Hand",
+            "en": "Defeat Harm Kord, Hunter of the Silent Hand"
           }
         }
       ],
@@ -194,8 +412,8 @@
     {
       "id": "s5_edda",
       "text": {
-        "de": "Am Tor wartet eine strenge Frau. Sie schaut dich eine Sekunde zu lang an.",
-        "en": "A stern woman waits at the gate. She looks at you a second too long."
+        "de": "Magistra Vornholt wartet schon am Tor. Wie auch immer sie das gemacht hat.",
+        "en": "Magistra Vornholt is already waiting at the gate. However she managed that."
       },
       "objectives": [
         {
@@ -204,8 +422,8 @@
           "target": "D_M101_Edda",
           "marker": "NPC_Edda",
           "text": {
-            "de": "Sprich mit der Frau am Tor",
-            "en": "Talk to the woman at the gate"
+            "de": "Sprich mit Magistra Vornholt",
+            "en": "Talk to Magistra Vornholt"
           }
         }
       ],

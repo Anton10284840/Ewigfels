@@ -23,64 +23,49 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 
 ## M101 – Das Boot über den Ilsensee 🎬
 
-**Ziel:** Den Spieler verzaubern, bevor er irgendetwas tun muss. Charakter-Editor, Bewegung, erstes Schnippen.
+**Ziel:** Den Spieler packen. Er ist etwas Besonderes, er kann es nicht bändigen, und jemand will ihn haben.
 
-**Ablauf**
-1. **Kesselbrunn, Waisenhaus, Morgen.** Ein Glimmfalter summt durch den Schlafsaal, sechs Kinder jagen ihn über die Betten (Spieler läuft mit: Bewegungs-Tutorial ohne Texttafeln). Er landet auf dem Kissen des Spielers. Hanne Brook, die Heimleiterin, liest den Brief vor, den sie selbst kaum glaubt: eine Einladung nach Nocturna, für ein fünfzehnjähriges Kind, das nie gezaubert hat.
-2. **Spiegel im Flur:** Charakter-Editor (der Spiegel ist das Interface, Hanne kommentiert „Die Haare kriegst du da drüben eh nie gekämmt“).
-3. **Abschied:** Die Kinder schenken eine Papierkrone, Hanne einen zu großen Wollschal. Sie sagt: „Wer schnippen kann, kann zaubern. Du pfeifst schief, aber laut.“
-4. **Steg am Ilsensee, Abend, Nebel.** Der Fährmann (spricht nur in Wetterberichten) wartet. Auf dem Steg: Laufen, Springen, Ausweichen über nasse Planken.
-5. **Lio** sitzt schon im Boot, in einem zu großen Mantel, und hat gewettet, dass der Spieler umkippt (Dialog D_M101_Lio).
-6. **Überfahrt (Cutscene + Steuerung):** Der Nebel reißt auf, Nocturna erscheint auf der Klippe, alle Fenster leuchten. Der **Glockenwels** taucht neben dem Boot auf, die versunkene Glocke läutet einmal unter Wasser. Lio wird blass, der Fährmann sagt: „Morgen Ostwind.“
-7. **Erstes Schnippen:** Die Bootslaterne geht aus. Lio zeigt, wie man schnippt (*Funkenschnipp*). Beim dritten Versuch springt ein Funke über, die Laterne brennt, **in der Farbe des Spielers** (im Editor gewählt).
-8. **Laternenkrähen** begrüßen das Boot, eine klaut die Papierkrone.
-9. **Aufstieg zum Tor** (312 Stufen, Lio zählt). Optional Laternen am Pfad entzünden.
+**Ablauf** (Etappen in `M101.json`)
+1. **`s0_falter`, als Kind (7), Stube am stillen Ufer.** Hier gilt Magie als Märchen. Die Kerze hat Flügel bekommen: fangen, dabei laufen, springen, ausweichen lernen. Hanne und Jost nehmen es mit trockenem Humor. Dann stehen Leute ohne Gesicht vor der Tür.
+2. **`s0b_ueberfall`.** Häscher der Stillen Hand. Das Kind hat noch keine Zauber, nur den **Riss**: Der erste Griff fegt alle um. Der zweite flackert nur. Es muss an ihnen vorbei zur Tür hinaus.
+3. **`s0c_wald`.** Flucht durch den düsteren Wald, kleine Lichter (Nym) zeigen den Weg. Ein Riss versagt, einer gehorcht.
+4. **`s0d_lager`, acht Jahre später.** Der Teenager lebt allein im Wald und bringt sich *Funkenschnipp* bei. Das Feuer lockt Pilzbrut an: vier Feuerschalen auf Zeit, mitten im Angriff.
+5. **`s0e_entdeckt`, `s0f_edda`.** Häscher haben ihn gefunden, diesmal gewinnt er. **Edda** hat zugesehen, lädt ihn nach Nocturna ein, bringt Hannes Schal und die Nachricht, dass Hanne und Jost leben. Sie ahnt, wer er ist, und sagt es nicht. Entscheidung: ihr vom Riss erzählen oder ihn verschweigen (`flag:M101_Riss_Erzaehlt` / `M101_Riss_Verschwiegen`).
+6. **`s1_boot`, `s2_lio`, `s3_laterne`.** Edda hält die Verfolger auf, Sprint über den Steg, Lio zieht ihn ins Boot. Auf dem See Laterne und vier Irrlichter gegen den Nebel.
+7. **`s4_tor`, `s4b_angriff`.** Mit Lio den Waldweg hinauf durch drei Wellen, dann drei Torlaternen auf Zeit unter Beschuss und **Harm Kord**, Jäger der Stillen Hand.
+8. **`s5_edda`.** Edda steht schon am Tor.
 
-**Gegner:** nur freiwillig: 2 Pilzbrut am Waldweg zum Tor (22.12.2026 ergänzt, damit schon die erste Mission einen Kampf hat). **Rätsel:** keins, nur Staunen.
-**Dialoge:** D_M101_Lio (Boot), D_M101_Hanne (Abschied), D_M101_Edda (Tor).
-**Spielbare Fassung:** `Content/Data/World/Missionen/M101.json`. Noch nicht drin: Papierkrone, Laternenkrähen, Glockenwels, fahrendes Boot, echte Treppe (Waldweg statt 312 Stufen).
-**Cutscenes:** Nebel reißt auf (40 s), Glockenwels (15 s).
-**Belohnung:** 100 EP, Wollschal (Kosmetik, Hals), Siegel *Funkenschnipp*, `rel:Lio+5`.
-**Haken:** Am Tor wartet Edda. Sie schaut den Spieler eine Sekunde zu lang an und sagt nur: „Sie sind spät. Wie immer.“ („Wie immer?“ fragt Lio. Edda geht.)
+**Dialoge:** D_M101_Hanne (Stube), D_M101_Wald (Edda im Wald), D_M101_Lio (Boot), D_M101_Edda (Tor).
+**Belohnung:** 100 EP, Hannes Wollschal, Siegel *Funkenschnipp*, `rel:Lio+5`.
+**Fehlt noch:** Kindermodell `SK_Spieler_Kind` (bis dahin verkleinerte Spielfigur), fahrendes Boot, Glockenwels, Laternenkrähen.
+**Haken:** „Sie sind spät. Wie immer.“ („Wie immer?“ fragt Lio.)
 
 ## M102 – Die Turmwahl
 
-**Ziel:** Zugehörigkeit. Der Spieler wählt seinen Turm selbst und hat am Ende ein Zuhause.
+**Ziel:** Zugehörigkeit, erkämpft statt geschenkt. Der Spieler wählt seinen Turm selbst und hat am Ende ein Zuhause.
 
 **Ablauf**
-1. **Willkommensabend, Große Halle.** Speisefluss: Teller schweben in einem Band, Mutter Gundels Küchenkreis zeichnet. Alle zeichnen das **Tischzauber** (erste Siegel ohne Kampf, Rhythmus-Eingabe). Die Lichtkrone glimmt zufrieden.
-2. **Rektorin Varga** begrüßt die Neuen mit dem Satz über dem Tor: „Hier lernt man sehen, bevor man zeichnet.“ Die Glocke brummt bestätigend.
-3. **Vier Turmsprecher** (je ein kurzes Gespräch, Reihenfolge frei): Greta (Aschenhain) umarmt zu fest, Jonte (Silberquell) liest beim Reden, Fenja (Sturmkamm) will um alles wetten, Hannes (Moosgrund) verteilt Rosinenschnecken. Jeder stellt eine Frage, die Antwort färbt die Empfehlung, die Wahl bleibt frei.
-4. **Aurelia** steht schon fest bei Silberquell und sagt über den Spieler laut genug: „Spätberufene. Das Kollegium nennt das Notaufnahme.“ Lio flüstert: „Ich mag sie jetzt schon nicht.“
-5. **Die Wahl:** Der Spieler legt die Hand auf die Glocke seines Turms. Sie gibt einen neuen Ton dazu. `flag:Tower_<Name>`.
-6. **Führung über die Runentreppe:** Der Turmsprecher zeigt, wie man die Zeichenfolge läuft. Ein falsches Zeichen macht die Treppe zur Rutsche (gewollt beim ersten Mal, alle lachen).
-7. **Turmlicht** glimmen, die Tür öffnet sich. **Kessel Klaus** (bzw. sein Bruder im gewählten Turm) begrüßt mit Dialekt.
-8. **Turmzimmer:** Blick auf den See. Uniform liegt auf dem Bett (`flag:Look_Uniform`).
-9. **Nacht:** Wer aus dem Fenster schaut, sieht **Ottilie**, die Laterne auf Messingbeinen, die singend den Hof abläuft.
+1. **`s1_halle`.** Willkommensabend, alle zeichnen den *Tischzauber*. In der Nähe des Spielers gerät er außer Kontrolle: **tollwütige Teller** (zwei Wellen). Fünf Feuerschalen bilden den Bannkreis, jede schaltet ihre Nachbarn mit um, während neue Teller angreifen. Der Rest stapelt sich zum **Geschirrgolem** (Phasen, Riss versagt zuerst).
+2. **`s2_sprecher`, `s2b_glocke`.** Nach diesem Auftritt wollen ihn alle vier Türme: Greta (Aschenhain) umarmt zu fest, Jonte (Silberquell) hat mitgeschrieben, Fenja (Sturmkamm) wettet, Hannes (Moosgrund) verbindet die Hand. Aurelia stichelt. **Der Spieler wählt, nicht der Turm.** `flag:Tower_<Name>`.
+3. **`s3_treppe`.** Die Runentreppe lügt: Falsche Platten zucken rot. Oben warten die letzten Teller, dann das *Turmlicht*.
+4. **`s4_zimmer`, `s5_turmzimmer`.** Ruhe. Kessel Klaus, das eigene Zimmer, die Uniform, ein Brief von Hanne.
 
-**Gegner:** keine. **Rätsel:** Runentreppe (Zeichenfolge aus 4 Runen nachlaufen).
-**Dialoge:** D_M102_Turmsprecher (alle vier in einer Datei), D_M102_KesselKlaus.
-**Belohnung:** 150 EP, Uniform + Turmschal, Siegel *Tischzauber* und *Turmlicht*, Turmzimmer.
-**Spielbare Fassung:** Tischzauber und Turmlicht als Rune nachzeichnen, Gespräche und Wahl bei Lio, Hand auf die eigene Turmglocke, Runentreppe (fünf Stufen, falsche Platte = zurück nach unten), Gemeinschaftsraum und Zimmer in Turmfarben. Es fehlen: Ottilie im Hof, Gundels Küchenkreis.
-**Haken:** Auf dem Kissen liegt ein Glimmfalter ohne Absender: „Willkommen zu Hause.“ (Er ist von Edda. Das erfährt der Spieler in Akt 3.)
+**Dialoge:** D_M102_Turmsprecher, D_M102_KesselKlaus. **Belohnung:** 150 EP, Uniform + Turmschal, Siegel *Tischzauber* und *Turmlicht*, Turmzimmer.
+**Fehlt noch:** Ottilie im Hof, Gundels Küchenkreis.
 
 ## M103 – Die erste Rune
 
-**Ziel:** Das Magiesystem lernen, spielerisch. Erste Kernsiegel, erster Probier-Moment, erstes Kampf-Tutorial.
+**Ziel:** Das Magiesystem lernen, während alles schiefgeht.
 
 **Ablauf**
-1. **Runenkunde bei Edda.** Die drei Gesetze („Alles trägt ein Muster. Jedes Siegel braucht Atem, Hände und eine Grundrune. Kein Zeichen verlischt ganz.“). Minispiel: Runengriffel anschlagen, Runen den Grundrunen zuordnen.
-2. **Leichtschein:** Erst Federn schweben lassen, dann laufen **Ollendorfs Tische** aus der Wandelstube nebenan herein (er hat sich in der Tür geirrt). Mit *Leichtschein* die Tische einfangen und zurücktragen. Ollendorfs Hut wird vor Peinlichkeit zum Blumentopf.
-3. **Probier-Modus:** Edda lässt die Klasse „einfach irgendwas“ greifen. Der Spieler kombiniert frei eine Grundrune und eine Wirkart und entdeckt seine erste **Grundform** (welche, ist frei). Edda: „Das stand nicht im Lehrplan. Gut.“
-4. **Nachmittag, Duellsaal bei Grell.** Runenschild, Parieren im Takt (Reinschein), Ausweichen. Gegner: Übungspuppen, die mit Sandsäcken werfen. Grell knurrt bei jedem Treffer, lobt nie, nickt einmal.
-5. Ein Mitschüler fragt Grell, ob er schon mal „echt“ gekämpft hat. Grell: „An einer Sperrzone. Nächste Frage.“ (Faden Grell/Brandheim.)
-6. **Abend, Gemeinschaftsraum:** Lio zeigt seinen ersten Streich (*Kitzelschein* auf Kessel Klaus, der lacht pfeifend, bis er überkocht).
+1. **`s1`–`s1c`.** Runenkunde bei Edda: drei Gesetze, Runengriffel.
+2. **`s2_tische`.** Ollendorfs vier Tische rennen durch die Klasse. Alle fangen, bevor sich der erste wieder losreißt.
+3. **`s2b_probieren`.** Freies Zeichnen, die Kerze wird grau, dann alle: fünf Kerzen auf Zeit retten.
+4. **`s3_duell`–`s3c_puppen`.** Grell: drei perfekte Paraden, dann drei Wellen aus Werfern und **Rammpuppen**, zuletzt **Grells Goliath**. „An einer Sperrzone. Nächste Frage.“
+5. **`s4_abend`.** Lio und der *Kitzelschein*, dann ein grauer Falter: „Wir wissen, wo du schläfst.“
 
-**Gegner:** Übungspuppen (3 Wellen). **Rätsel:** Tische einfangen (Physik mit Leichtschein).
-**Dialoge:** D_M103_Edda (Unterricht), D_M103_Grell (Duellsaal), D_M103_Lio (Abend).
-**Belohnung:** 200 EP, Siegel *Runengriffel*, *Leichtschein*, *Runenschild*, 1 Grundform, Rune für den Turm bei Bestnote.
-**Spielbare Fassung:** Runengriffel als Rune nachzeichnen, vier Tische einfangen, Probieren als Gespräch (7 Grundrunen × 7 Wirkarten, D_M103_Probieren), eine perfekte Parade, dann 6 Sandsackpuppen in drei Wellen. Es fehlt: echter Probier-Modus.
-**Haken:** Beim Probieren flackert die Kerze des Spielers kurz grau. Niemand merkt es außer Edda.
+**Dialoge:** D_M103_Edda, D_M103_Edda_Griffel, D_M103_Probieren, D_M103_Grell, D_M103_Lio. **Belohnung:** 200 EP, Siegel *Runengriffel*, *Leichtschein*.
+**Fehlt noch:** echter Probier-Modus (jetzt ein Gespräch).
 
 ## M104 – Deine ersten Ringe
 

@@ -4,7 +4,7 @@
 [set SpeakerName.Egon "Egon Ruß"]
 ===
 [event emotion `happy`]
-Pfennig: Ah, das Kind aus dem Waisenhaus! Wie schön! Ein Bonbon? Die Zunft hat immer Bonbons.
+Pfennig: Ah, das Kind von Hanne aus dem Waisenhaus! Wie schön! Ein Bonbon? Die Zunft hat immer Bonbons.
 Pfennig: Was hast du denn da? Das ist ... das ist Zunfteigentum. Woher hast du das?
 [event emotion `scared`]
   * Aus Ihrem Keller. Die drei Briefe von Egon Ruß. Sie haben sie nie beantwortet.

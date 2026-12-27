@@ -10,4 +10,7 @@ Edda: Erstens: Alles trägt ein Muster. Zweitens: Jedes Siegel braucht Atem, Hä
 Lio: Und was passiert mit dem Zeichen, wenn es nicht verschwindet?
 [event emotion `thoughtful`]
 Edda: Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet.
+[if {flag.M101_Riss_Erzaehlt} > 0]
+    Edda: Und wer in die Luft greift, tut das hier drin bitte nicht. Niemand Bestimmtes ist gemeint.
+[endif]
 Edda: Sie da. Spätberufen, nicht wahr? Nehmen Sie die Runengriffel. Schlagen Sie sie an. Und sagen Sie mir, welcher Grundrune das ist.

@@ -74,7 +74,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Alter / Rolle / Fraktion | 64 · Lehrerin für Runenkunde und Kael · ehem. Kollegium, heute neutral |
 | Persönlichkeit | trocken, scharfsinnig, warmherzig nur mit Taten, nie mit Worten. Lacht selten, dann laut. |
 | Ziel | das Kind aus Brandheim finden und schützen, ihre Schuld abtragen |
-| Geheimnis | leitete 789 das Experiment, das Brandheim auslöschte. Hat den Spieler als Säugling aus den Trümmern getragen und ins Waisenhaus gegeben. |
+| Geheimnis | leitete 789 das Experiment, das Brandheim auslöschte. Hat den Spieler als Säugling aus den Trümmern getragen und zu Hanne und Jost Brook ans stille Ufer gebracht. Entdeckt ihn in M101 im Wald, ahnt die Wahrheit und sagt sie nicht. |
 | Bogen | A1 strenge Lehrerin, die zu viel weiß · A2 schützt den Spieler, lügt dafür · A3 Geständnis in Brandheim · A4 vom Kollegium verhaftet (bei Entscheidung „Verhandeln“) oder kämpft mit · A5 gibt ihren Ur-Rune ab, um den Spieler zu stärken; stirbt in Ende B/C, lebt in A/D |
 | Aussehen | schmales, kantiges Gesicht, hohe Wangenknochen, tiefe Lachfalten, eisgraue Augen, graues Haar zu einem strengen Knoten, eine weiße Strähne. Mittelgroß, aufrecht, hager. |
 | Kleidung / Palette | lange dunkelgrüne Wollrobe, Lederweste mit vielen Taschen, Runengriffel an einer Kette · Flaschengrün `#2F4A3A`, Asche `#8A8680`, Messing |
@@ -209,7 +209,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Alter / Rolle / Fraktion | 71 · Ringschmied, prägt Runenringe, handelt mit Quarzen · Freie Zünfte |
 | Persönlichkeit | gemütlich, schlitzohrig, redet in Musik-Metaphern, spielt Bandoneon in der Werkstatt (Akkordeon-Leitmotiv!) |
 | Ziel | in Ruhe arbeiten. Und das Versprechen halten, das er den Eltern des Spielers gab. |
-| Geheimnis | kannte die Eltern des Spielers (beide Instrumentenbauer in Brandheim) und hat Edda den Säugling abgenommen; das Waisenhaus war seine Idee |
+| Geheimnis | kannte die Eltern des Spielers (beide Instrumentenbauer in Brandheim) und hat Edda den Säugling abgenommen; das stille Ufer (keine Ader, keine Magie) war seine Idee |
 | Bogen | A1 prägt die ersten Ringe · A2 sein Laden brennt beim Angriff · A3 baut den Meisterring · A4 schmiedet den „Brandheim-Quarz“ aus dem Instrument der Eltern · A5 spielt im Epilog bei der Feier |
 | Aussehen | rundes, rotwangiges Gesicht, weißer, buschiger Schnurrbart, Brille auf der Nasenspitze, Glatze mit weißem Haarkranz. Helle, warme Haut. 165 cm, rundlich. |
 | Kleidung / Palette | Lederschürze, Hemdsärmel, Ärmelschoner, Lupen an einer Stirnbrille · Braun, Leder, Dunkelrot |
@@ -292,7 +292,7 @@ Legende Akt-Bogen: A1 … A5. Stimme: TTS-Platzhalter mit Piper (männlich: `de_
 | Stimme | krächzend, lachend, singt zwischendurch. TTS: weiblich, Tonhöhe −10 %, Tempo −10 % |
 | Körpersprache / Idle | stützt beide Hände auf den Wurzelstab, wippt zu unhörbarer Musik, zeigt mit der Pfeife |
 
-**Wichtige Nebenfiguren** (ohne volles Blatt, MetaHuman „Optimized“): Ausbilder Varn (Akt-1-Boss) · Hanne Brook (Waisenhausleiterin, stirbt in M206) · Ida Brack (Hafenmeisterin, Zunftrat) · die vier Turmsprecher Greta Kohlhammer (Aschenhain), Jonte Weißdorn (Silberquell), Fenja Brise (Sturmkamm), Hannes Wurzel (Moosgrund) · Großinquisitor Halmar Dräger (Regionsboss Aurenburg) · Bruder Stumm (Abt der Schweigemönche).
+**Wichtige Nebenfiguren** (ohne volles Blatt, MetaHuman „Optimized“): Ausbilder Varn (Akt-1-Boss) · Hanne Brook (Ziehmutter des Spielers, leitet seit 804 das Waisenhaus in Kesselbrunn, stirbt in M206) · Jost Brook (Ziehvater, still, hält Zauberei für Zugluft) · Ida Brack (Hafenmeisterin, Zunftrat) · die vier Turmsprecher Greta Kohlhammer (Aschenhain), Jonte Weißdorn (Silberquell), Fenja Brise (Sturmkamm), Hannes Wurzel (Moosgrund) · Großinquisitor Halmar Dräger (Regionsboss Aurenburg) · Bruder Stumm (Abt der Schweigemönche).
 
 **Neu aus dem Missionsdesign (docs/missions/, 27.11.2026):** Wim Hasel (11, Erstklässler ab Akt 2, Schützling des Spielers, Angst vor Wasser) · Jorin und Elise (Eltern des Spielers, Instrumentenbauer in Brandheim, nur als Echo in M504; Nachname = im Editor wählbar, Standard Harlander) · Magister Lorenz Feil (Kollegiumsgesandter, M205) · Seline (junge Hüterin, Wurzelläuferin, M105) · Schatten Benedikt Raue (Kapitän der *Schweigenden Möwe*, M303) · Olga (Fischhändlerin, Tiedmar) · Ansgar Lenz (Ältester von Windnest) · Hedda (Bäckerin) und Jupp (Akkordeonspieler) in Kesselbrunn · Großmutter Morchel (Pilzhausen) · der Fährmann (spricht nur in Wetterberichten).
 

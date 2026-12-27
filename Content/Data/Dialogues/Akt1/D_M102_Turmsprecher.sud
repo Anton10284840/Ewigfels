@@ -11,7 +11,8 @@
 ===
 :menue
 [event camera `wide`]
-Lio: Vier Tische, vier Türme. Ich bin schon Sturmkamm, aber du musst nicht, nur weil ich unwiderstehlich bin.
+Lio: Du hast einen GOLEM aus GESCHIRR verhauen. Am ersten Abend. Siehst du, wie die gucken?
+Lio: Vier Türme, und alle wollen dich. Ich bin schon Sturmkamm, aber du musst nicht, nur weil ich unwiderstehlich bin.
   * Zu Greta (Aschenhain, Glutorange)
     [goto greta]
   * Zu Jonte (Silberquell, Tiefblau)
@@ -25,7 +26,7 @@ Lio: Vier Tische, vier Türme. Ich bin schon Sturmkamm, aber du musst nicht, nur
 
 :greta
 [event emotion `happy`]
-Greta: Na endlich! Komm her!
+Greta: DU! Du hast das Ding einfach umgehauen! Komm her!
 Greta: ... Entschuldige. Ich umarm zu fest. Sagen alle. Ich bin Greta, Aschenhain, Ostturm.
 Greta: Unser Turm wurde von Köhlern und Schmieden gestiftet, nachdem ihr Wald abgebrannt war. Sie haben ihn wieder aufgeforstet. Mit bloßen Händen.
 Greta: Bei uns gibt man nicht auf. Wir haben einen offenen Kamin, Ambosse als Tische und einen Sessel, der beißt, wenn er dich nicht mag.
@@ -39,7 +40,7 @@ Greta: Frage an dich: Dein Haus brennt ab. Was machst du am nächsten Morgen?
 [goto menue]
 
 :jonte
-Jonte: Moment, ich bin gleich am Ende der Seite.
+Jonte: Moment, ich notiere noch. „Golem, Porzellan, vier Komma zwei Minuten.“ Beachtlich.
 Jonte: ... So. Jonte Weißdorn, Silberquell, Nordturm. Gestiftet von Gelehrten und Sternkundigen.
 Jonte: Unser Gemeinschaftsraum liegt unter der Kuppel des Observatoriums. Nachts sieht man beide Monde durch das Glas. Es ist der schönste Raum der Akademie. Das ist keine Meinung, ich habe es gemessen.
 [if {AureliaSpoke} == false]
@@ -73,6 +74,7 @@ Fenja: Meine Frage: Jemand sagt dir, du darfst etwas nicht. Kein Grund. Einfach 
 [goto menue]
 
 :hannes
+Hannes: Du blutest an der Hand. Halt mal still. So.
 Hannes: Hier, nimm eine. Die mit der Rosine obendrauf ist die beste. Hab ich heute Morgen gebacken.
 Hannes: Hannes Wurzel, Moosgrund, Südturm. Gestiftet von Hütern und Bauern. Unser Gemeinschaftsraum ist halb in der Erde. Da riecht's nach Kräutern und frischem Brot.
 Hannes: Bei uns muss keiner der Beste sein. Man muss nur da sein, wenn einer fällt.
@@ -88,7 +90,7 @@ Hannes: Meine Frage: Ein Freund hat Mist gebaut. Großen Mist. Was machst du?
 
 :wahl
 [event camera `closeup`]
-Lio: Und? Leg die Hand auf die Glocke. Sie gibt dann eine Rune dazu. Das ist die ganze Zeremonie. Kein Hut, keine Rede, nur eine Rune.
+Lio: Und? DU suchst aus, nicht der Turm. Hand auf die Glocke, sie gibt eine Rune dazu, fertig.
   * Aschenhain.
     [set flag.Tower_Aschenhain true]
     Greta: JA! Komm her, ich muss dich jetzt umarmen, das ist Pflicht.

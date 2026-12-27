@@ -16,38 +16,44 @@
   {
    "line": 8,
    "kind": "line",
-   "de": "Du bist das neue Gesicht fürs Nebelboot, oder? Ich hab mit dem Fährmann gewettet, dass du umkippst, sobald du die Klippe siehst.",
-   "en": "You're the new face for the mist boat, right? I bet the ferryman you'd keel over the moment you saw the cliff."
+   "de": "Hand! Gib mir die Hand! Und ... hopp!",
+   "en": "Hand! Give me your hand! And ... hup!"
   },
   {
    "line": 9,
+   "kind": "line",
+   "de": "Bei allen Monden. Wer WAR das?",
+   "en": "By all the moons. Who WAS that?"
+  },
+  {
+   "line": 10,
    "kind": "choice",
-   "de": "Fast. Das ist ja riesig.",
-   "en": "Almost. It's enormous."
+   "de": "Leute ohne Gesicht. Lange Geschichte.",
+   "en": "People without faces. Long story."
   },
   {
    "line": 11,
    "kind": "line",
-   "de": "Warte, bis du die Treppe hochmusst. Dreihundertzwölf Stufen. Ich hab sie gezählt. Zweimal.",
-   "en": "Wait till you have to climb the stairs. Three hundred and twelve steps. I counted. Twice."
+   "de": "Wir haben einen ganzen See lang Zeit. Und er ist sehr breit.",
+   "en": "We've got a whole lake's worth of time. And it's a very wide lake."
   },
   {
    "line": 12,
    "kind": "choice",
-   "de": "Ich kippe nicht so schnell um.",
-   "en": "I don't keel over that easily."
+   "de": "Ich wohne im Wald. Da ist immer was los.",
+   "en": "I live in the forest. There's always something going on."
   },
   {
    "line": 14,
    "kind": "line",
-   "de": "Hm. Mutig. Oder hallköpfig. Wir finden's raus.",
-   "en": "Hm. Brave. Or rune-addled. We'll find out."
+   "de": "Du WOHNST im ... okay. Ich wollte heute einen interessanten Menschen treffen. Erledigt.",
+   "en": "You LIVE in the ... okay. I wanted to meet one interesting person today. Done."
   },
   {
    "line": 15,
    "kind": "choice",
-   "de": "(Schweigen und nicken)",
-   "en": "(Stay silent and nod)"
+   "de": "(Nach Luft schnappen)",
+   "en": "(Gasp for air)"
   },
   {
    "line": 16,
@@ -62,10 +68,16 @@
    "en": "... said. Whatever."
   },
   {
-   "line": 19,
+   "line": 20,
    "kind": "line",
-   "de": "Ich bin Lio. Komm, bevor die Glocke schlägt, sonst steht die Rektorin wieder mit diesem Blick da.",
-   "en": "I'm Lio. Come on, before the bell strikes, or the headmistress will be standing there with that look again."
+   "de": "Ich bin Lio. Du fährst nach Nocturna, oder? Schule für Leute, bei denen was brennt, das nicht brennen sollte.",
+   "en": "I'm Lio. You're going to Nocturna, right? School for people around whom things burn that shouldn't."
+  },
+  {
+   "line": 21,
+   "kind": "line",
+   "de": "Halt dich fest. Der Nebel ist heute komisch.",
+   "en": "Hold on tight. The fog is strange today."
   }
  ]
 }
