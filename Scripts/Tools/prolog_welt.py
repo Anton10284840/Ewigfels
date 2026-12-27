@@ -2,9 +2,10 @@
 Stellt Steg, Ufer und Bootsfahrt im Prolog auf: schreibt ihren Teil von "scenery" und "lights" in Missionen/M101.json.
 Stube, Fluchtwald und alles andere der Mission: anfang_welt.py. Beide lassen die Teile des anderen stehen.
 
-  python Scripts/Tools/prolog_welt.py <Saved/Prolog/ufer_plaetze.json>
+  python Scripts/Tools/prolog_welt.py <Saved/Prolog/ufer_plaetze.json> <Saved/Akademie/waldhoehe.json>
 """
 import json
+import math
 import random
 import sys
 from pathlib import Path
@@ -66,9 +67,40 @@ def steg():
         teil("SM_Wald_" + name, x, -50500 + y, -3868, yaw, STEG, WALD, scale=[g, g, g], collision=name.startswith("Fels"))
 
 
+def waldanfang():
+    """Unterholz hinter dem Startpunkt im Wald; das der Karte endet bei X 11800."""
+    r = random.Random(11)
+    karte = json.loads(Path(sys.argv[2]).read_text())
+    h, ny, ursprung = karte["h"], karte["ny"], 4800
+
+    def boden(x, y):
+        a, b = (x - ursprung) / 100, y / 100 - karte["y0"]
+        i, j = int(a), int(b)
+        p, q = a - i, b - j
+        ecke = lambda i, j: h[i * ny + j]
+        return 100 * ((1 - p) * ((1 - q) * ecke(i, j) + q * ecke(i, j + 1)) + p * ((1 - q) * ecke(i + 1, j) + q * ecke(i + 1, j + 1)))
+
+    scan = "/Game/Fab/Megascans/Plants/Lady_Fern_wdvlditia/Raw/wdvlditia_tier_0/StaticMeshes/"
+    jung = "/Game/Megaplant_Library/Tree_European_Beech/Tree_European_Beech_Saplings_01/"
+    for ordner, namen, anzahl, frei, breit, bis, g0, g1, tief in (
+            (scan, ["SM_wdvlditia_Var" + b for b in "ABCDEFGHI"], 150, 240, 1700, 15200, 0.9, 1.7, 3),
+            (jung, ["Tree_European_Beech_Sapling_01_" + b for b in "ABCD"], 34, 330, 2000, 15800, 0.8, 1.4, 5),
+            (AKADEMIE, ["SM_Akad_Gras_Hoch", "SM_Akad_Gras_Farn"], 90, 230, 1400, 14600, 0.8, 1.3, 4),
+            (AKADEMIE, ["SM_Akad_Laub_A", "SM_Akad_Laub_B"], 70, 0, 900, 14800, 0.9, 1.5, 0),
+            (WALD, ["SM_Wald_Fels_A", "SM_Wald_Fels_B", "SM_Wald_Fels_C"], 14, 420, 1500, 15000, 0.7, 1.5, 12),
+            (WALD, ["SM_Wald_Busch_Weiss", "SM_Wald_Busch_Rosa"], 12, 380, 1300, 14800, 0.9, 1.4, 4)):
+        for _ in range(anzahl):
+            x = r.uniform(12150, bis)
+            seite = r.choice((-1, 1)) * (frei + (breit - frei) * r.random() ** 1.4) if frei else r.uniform(-breit, breit)
+            y = -600 * math.sin((x - ursprung) / 100 * 0.035) + seite   # Weg wie in akademie_bauteile.waldhoehe, Y gespiegelt
+            g = round(r.uniform(g0, g1), 2)
+            teil(r.choice(namen), x, y, boden(x, y) - tief * g, r.randrange(360), ["s4_tor", "s4b_angriff", "s5_edda"], ordner, scale=[g, g, g], collision="Fels" in namen[0])
+
+
 steg()
+waldanfang()
 boot(-38000, FAHRT)
-for x, y in ((11250, -260), (10350, -620), (9350, -420), (8300, -620), (7200, -260), (6100, -330)):   # Lichtbahnen durchs Blätterdach, hinter dem Spieler her
+for x, y in ((13300, 120), (11250, -260), (10350, -620), (9350, -420), (8300, -620), (7200, -260), (6100, -330)):   # Lichtbahnen durchs Blätterdach, hinter dem Spieler her
     licht(x + 1050, y - 430, 1150, "FFD9A0", 600, 2300, ["s4_tor", "s4b_angriff", "s5_edda"], rot=[-45, 158, 0], cone=11, shadow=False, haze=3.0)
 licht(0, -38290, -3730, "9FB8E8", 70, 900, FAHRT)
 welt = json.loads(M101.read_text(encoding="utf-8"))

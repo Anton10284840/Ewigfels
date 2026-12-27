@@ -1260,6 +1260,11 @@ void AEwigfelsCharacter::HandleHitFeedback(float Amount, FVector Location, EEwig
 	{
 		AddCameraPunch(-FMath::Clamp(Amount * 0.08f, 0.4f, 2.2f), FMath::FRandRange(-0.6f, 0.6f));
 	}
+	if (Result == EEwigfelsHitResult::Hit && Amount > 0.f && InstigatorActor && InstigatorActor != this)
+	{
+		HurtTime = GetWorld()->GetTimeSeconds();
+		HurtFrom = (InstigatorActor->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+	}
 	if (Result == EEwigfelsHitResult::Hit || Result == EEwigfelsHitResult::Blocked || Result == EEwigfelsHitResult::Killed)
 	{
 		PlaceholderBody->PlayHit();

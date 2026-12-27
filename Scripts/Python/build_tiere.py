@@ -26,7 +26,7 @@ Rout = lerp(Rau, 0.22, Wet * 0.6);
 float rand = pow(1 - saturate(dot(normalize(N), normalize(V))), 3) * (0.65 + 0.35 * sin(T * 5 + Hoehe * 0.09));
 float hoch = max(c.r, max(c.g, c.b)), satt = (hoch - min(c.r, min(c.g, c.b))) / max(hoch, 0.001);
 float ader = smoothstep(0.80, 0.93, satt) * smoothstep(0.22, 0.45, hoch) * (0.8 + 0.2 * sin(T * 1.7 + Hoehe * 0.02));
-Eout = c * (Glut + Ader * ader) + Geist * rand;
+Eout = c * (Glut + Ader * ader + Glow * (1 - B.y)) + Geist * rand;   // B.y: Leuchtmaske der festen Wesen (tier_fest.py), bei allen anderen 1
 return c * lerp(1, 0.6, Wet);
 """
 
@@ -40,7 +40,7 @@ def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0, geist=(0, 0,
     p, hoehe = g.node("TruncateLWC", -700), g.node("ComponentMask", -500, r=False, g=False, b=True, a=False)
     g.link(g.node("WorldPosition"), p, "")
     g.link(p, hoehe, "")
-    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut), "Ader": g.scalar("Ader", ader), "Boden": g.scalar("Boden", boden),
+    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut), "Ader": g.scalar("Ader", ader), "Boden": g.scalar("Boden", boden), "Glow": g.scalar("Glow", 0.0),
                         "Geist": g.farbe("Geist", geist), "N": (g.node("PixelNormalWS"), ""), "V": (g.node("CameraVectorWS"), ""), "T": (g.node("Time"), ""), "Hoehe": (hoehe, "")}, {"Rout": 1, "Eout": 3})
     for pin, p in (("return", "MP_BASE_COLOR"), ("Rout", "MP_ROUGHNESS"), ("Eout", "MP_EMISSIVE_COLOR")):
         g.out(c, pin, p)
@@ -102,8 +102,26 @@ def bewegungen(name):
         unreal.log("TIERE %s %.2f s" % (a.get_name(), a.get_play_length()))
 
 
+def fest(namen):
+    """Wesen ohne Skelett (tier_fest.py): ersetzt SM_Kreatur_<Name>; Glow setzt das Spiel beim Ausholen."""
+    ak.FBX_DIR, ak.DEST = os.path.join(QUELLE + "Fest"), "/Game/Environment/Kreaturen"
+    stoff = material("M_Tier_Pilz", 0.42, 0.45, hell=1.25)
+    for n in namen:                                              # frisch anlegen, sonst bleibt der alte Materialplatz vorn und die Farbe fehlt
+        if eal.does_asset_exist("%s/SM_Kreatur_%s" % (ak.DEST, n)):
+            eal.delete_asset("%s/SM_Kreatur_%s" % (ak.DEST, n))
+    ak.do_import()
+    for n in namen:
+        m = unreal.load_asset("%s/SM_Kreatur_%s" % (ak.DEST, n))
+        m.set_material(0, stoff)
+        eal.save_loaded_asset(m, only_if_is_dirty=False)
+        unreal.log("TIERE fest %s, Grenzen %s" % (n, m.get_bounds().box_extent))
+
+
 unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
 arg = sys.argv[1:]
+if "fest" in arg:
+    fest([a for a in arg if a != "fest"])
+    arg = ["nurbewegung"]
 if "nurbewegung" not in arg:
     STOFFE = {"TierHaut": material("M_Tier_Haut", 0.55, 0.35), "TierFell": material("M_Tier_Fell", 0.62, 0.25, zweiseitig=True), "TierAuge": material("M_Tier_Auge", 0.06, 0.6, glut=0.10)}
     TUERKIS = (0.05, 1.3, 0.9)

@@ -80,6 +80,7 @@ void AEwigfelsHUD::LoadRunes()
 	HaloAtlas = Load(TEXT("T_HUD_Schein"));
 	CircleStone = Load(TEXT("T_HUD_Kreis"));
 	CircleLight = Load(TEXT("T_HUD_KreisLicht"));
+	HitTear = Load(TEXT("T_HUD_Riss"));
 
 	FString Raw;
 	TSharedPtr<FJsonObject> Json;
@@ -93,6 +94,28 @@ void AEwigfelsHUD::LoadRunes()
 		}
 	}
 	UE_CLOG(!StoneAtlas || RuneCells.IsEmpty(), LogTemp, Warning, TEXT("[HUD] Runensteine fehlen: Scripts/Python/build_hud.py ausführen"));
+}
+
+void AEwigfelsHUD::DrawHitTear(const AEwigfelsCharacter* Player)
+{
+	const float Age = GetWorld()->GetTimeSeconds() - Player->GetHurtTime();
+	const float Alpha = FMath::Min(Age / 0.05f, 1.f) * FMath::Clamp((1.5f - Age) / 0.9f, 0.f, 1.f);
+	if (Alpha <= 0.f || !HitTear || !HitTear->GetResource() || !PlayerOwner)
+	{
+		return;
+	}
+	// Richtung zum Angreifer auf dem Bild: vor mir = oben, rechts = rechts
+	const float Turn = FMath::DegreesToRadians(Player->GetHurtFrom().Rotation().Yaw - PlayerOwner->GetControlRotation().Yaw);
+	const FVector2D Dir(FMath::Sin(Turn), -FMath::Cos(Turn));
+	const FVector2D Half(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
+	const float Reach = FMath::Min(Half.X / FMath::Max(FMath::Abs(Dir.X), 0.001f), Half.Y / FMath::Max(FMath::Abs(Dir.Y), 0.001f));
+	const FVector2D Size(S(860.f), S(400.f));
+	const FVector2D Mid = Half + Dir * (Reach - Size.Y * 0.42f);
+	FCanvasTileItem Item(Mid - Size * 0.5f, HitTear->GetResource(), Size, FLinearColor(1.f, 1.f, 1.f, 0.9f * Alpha));
+	Item.BlendMode = SE_BLEND_Translucent;
+	Item.Rotation = FRotator(0.f, FMath::RadiansToDegrees(Turn), 0.f);
+	Item.PivotPoint = FVector2D(0.5f, 0.5f);
+	Canvas->DrawItem(Item);
 }
 
 int32 AEwigfelsHUD::RuneCell(FName Id) const

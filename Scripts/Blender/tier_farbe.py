@@ -3,6 +3,7 @@ Tier, Schritt 2: Farbe. Zwei Aufrufe:
   tier_farbe.py -- ansichten <tier.blend> <ordner>   Tonbilder aus fünf Richtungen (Vorlage für die Bemalung)
   tier_farbe.py -- backen <tier.blend> <ordner> [hell] [fein]  <ordner>/farbe_<sicht>.png von allen Seiten auf die Ecken legen (Attribut "Col")
 kopf=<y>,<z>,<breite> (beide Aufrufe): lange Tiere nur von den Seiten malen, dazu drei Nahbilder vom Vorderteil.
+ohne=<sicht>,<sicht>: diese Ansichten nicht verwenden. gesicht=<y>,<z0>,<z1>: davor und dazwischen zählt fast nur die Ansicht von vorn.
 mensch (beide Aufrufe): Hochformat, von vorn, hinten und den Seiten, für Scripts/Blender/figur_kostuem.py.
 Beide Male dieselben Kameras, deshalb passt die Bemalung genau auf den Körper.
 """
@@ -79,7 +80,11 @@ else:
     baum = BVHTree.FromPolygons(p.tolist(), [tuple(f.vertices) for f in me.polygons])
     summe, gew = np.zeros((len(p), 3)), np.full(len(p), 1e-6)
     from mathutils import Vector
+    OHNE = next((a[5:].split(",") for a in sys.argv if a.startswith("ohne=")), [])
+    GESICHT = next((tuple(map(float, a[8:].split(","))) for a in sys.argv if a.startswith("gesicht=")), None)
     for name, (r, x, y, mitte, breit) in SICHT.items():
+        if name in OHNE:
+            continue
         r, x, y = (np.array(k, np.float32) for k in (r, x, y))
         b = bpy.data.images.load("%s/farbe_%s.png" % (ordner, name))
         bw, bh = b.size
@@ -98,6 +103,8 @@ else:
         g = np.clip(n @ r, 0, 1) ** (1.5 if NAH or MENSCH else 3) * (0.6 if name == "oben" else 4.0 if MENSCH and name in ("vorn", "hinten") else 1.0)
         if name.startswith("kopf"):                              # Nahbild gewinnt, zum Bildrand hin weicher Übergang
             g *= 30 * np.clip(np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) / 0.10, 0, 1) ** 2
+        if GESICHT and name != "vorn":
+            g *= np.where((p[:, 1] < GESICHT[0]) & (p[:, 2] > GESICHT[1]) & (p[:, 2] < GESICHT[2]), 0.02, 1)
         rand = a[np.clip((v * H).astype(int), 0, H - 1), np.clip((u * W).astype(int), 0, W - 1)]
         g *= np.where(rand > 0.5, 1, 0.01)
         if MENSCH:                                               # weiße Hemden sind erlaubt: Hintergrund ist nur Weiß nahe am Umriss

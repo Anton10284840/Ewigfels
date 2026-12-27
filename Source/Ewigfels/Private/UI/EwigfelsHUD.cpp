@@ -408,6 +408,7 @@ void AEwigfelsHUD::DrawHUD()
 		return;
 	}
 
+	DrawHitTear(Player);
 	DrawEnemies(Player);
 	DrawThreatWarning(Player);
 	DrawCrosshair(Player);
