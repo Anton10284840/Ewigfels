@@ -186,16 +186,4 @@ void UEwigfelsLockOnComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		}
 		return;
 	}
-
-	// Kamera weich auf das Ziel drehen (etwas über die Mitte, leicht nach unten blickend)
-	APawn* Pawn = Cast<APawn>(GetOwner());
-	APlayerController* PC = Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr;
-	if (PC && PC->IsLocalController())
-	{
-		const FVector From = Pawn->GetActorLocation() + FVector(0.f, 0.f, 70.f);
-		FRotator Desired = (Current->GetActorLocation() - From).Rotation();
-		Desired.Pitch = FMath::Clamp(Desired.Pitch - 12.f, -45.f, 20.f);
-		const FRotator NewRot = FMath::RInterpTo(PC->GetControlRotation(), Desired, DeltaTime, CameraInterpSpeed);
-		PC->SetControlRotation(FRotator(NewRot.Pitch, NewRot.Yaw, 0.f));
-	}
 }

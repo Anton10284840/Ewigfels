@@ -294,10 +294,7 @@ void UEwigfelsMusicSubsystem::LookForCombat(const APawn* Pawn, FEwigfelsMusicSit
 		{
 			continue;
 		}
-		// Die KI gibt es nur auf dem Server, Mitspieler erkennen den Kampf an Angriff und Treffern
-		const AEwigfelsEnemyController* AI = Cast<AEwigfelsEnemyController>(E->GetController());
-		const APawn* Goal = AI ? Cast<APawn>(AI->GetTarget()) : nullptr;
-		if ((Goal && Goal->IsPlayerControlled()) || E->GetThreatTarget() == Pawn || Time - E->GetLastHitTime() < CombatHold)
+		if (E->IsFighting(Pawn, CombatHold))
 		{
 			CombatUntil = Time + CombatHold;
 			if (Def->Phases.Num() > 0)

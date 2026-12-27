@@ -19,6 +19,10 @@ class EWIGFELS_API UEwigfelsLookProfile : public USaveGame
 public:
 	UPROPERTY(SaveGame)
 	FEwigfelsAppearance Look;
+
+	/** 1 = seit den ganzen Kostümen gespeichert. Standard 0, weil Unreal Standardwerte nicht in die Datei schreibt. */
+	UPROPERTY(SaveGame)
+	int32 Version = 0;
 };
 
 /**

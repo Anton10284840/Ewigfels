@@ -11,6 +11,7 @@
 #include "AI/EwigfelsCreatureBodyComponent.h"
 #include "AI/EwigfelsEnemy.h"
 #include "AI/EwigfelsEnemyController.h"
+#include "Character/EwigfelsAimAssistComponent.h"
 #include "Character/EwigfelsCharacter.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
@@ -114,6 +115,16 @@ namespace
 		}
 	};
 
+	/** Neues Spiel beginnt im Spiegel: Figur übernehmen, damit der Test spielen kann. */
+	void CloseCreator(const APlayerController* PC)
+	{
+		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
+	}
+
 	void RunKampf(UWorld* World, bool bQuit)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -131,11 +142,7 @@ namespace
 			}), 1.f, false);
 			return;
 		}
-		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
-		{
-			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
-			Creator->Confirm();
-		}
+		CloseCreator(PC);
 		for (TActorIterator<AEwigfelsTestArena> It(World); It; ++It)
 		{
 			World->GetTimerManager().ClearAllTimersForObject(*It); // keine Wellen dazwischen
@@ -390,11 +397,7 @@ namespace
 			}), 1.f, false);
 			return;
 		}
-		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
-		{
-			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
-			Creator->Confirm();
-		}
+		CloseCreator(PC);
 		World->GetTimerManager().ClearAllTimersForObject(*Arena);
 		if (!Boss.IsNone())
 		{
@@ -504,11 +507,7 @@ namespace
 			if (bQuit) { FPlatformMisc::RequestExit(false); }
 			return;
 		}
-		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
-		{
-			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
-			Creator->Confirm();
-		}
+		CloseCreator(PC);
 		constexpr float Dauer = 4.6f;
 		FKampfTest T;
 		T.World = World;
@@ -688,11 +687,7 @@ namespace
 			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, bQuit]() { RunGefuehl(World, bQuit); }), 1.f, false);
 			return;
 		}
-		if (UEwigfelsCreatorSubsystem* Creator = PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr; Creator && Creator->IsOpen())
-		{
-			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
-			Creator->Confirm();
-		}
+		CloseCreator(PC);
 		TSharedRef<FKampfTest> T = MakeShared<FKampfTest>();
 		T->World = World;
 		T->Hero = Hero;
@@ -751,6 +746,90 @@ namespace
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			RunGefuehl(World, Args.Contains(TEXT("quit")));
+		}));
+
+	/** Filmt die Kampfkamera mit zwei angreifenden Gegnern: hinsehen, umkreisen, selbst wegsehen, nächster Gegner nach einem Sieg. Bilder nach Saved/Film/Kampfblick. */
+	void RunKampfblick(UWorld* World, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!Hero || World->GetTimeSeconds() < 10.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, bQuit]() { RunKampfblick(World, bQuit); }), 1.f, false);
+			return;
+		}
+		CloseCreator(PC);
+		TSharedRef<FKampfTest> T = MakeShared<FKampfTest>();
+		T->World = World;
+		T->Hero = Hero;
+		T->Clear();
+		for (TActorIterator<AEwigfelsTestArena> It(World); It; ++It) { World->GetTimerManager().ClearAllTimersForObject(*It); }
+		PC->SetControlRotation(FRotator(-8.0, 180.0, 0.0));
+		auto Sende = [WeakPC = TWeakObjectPtr<APlayerController>(PC)](FKey K, EInputEvent E, float Wert)
+		{
+			if (WeakPC.IsValid()) { WeakPC->InputKey(FInputKeyEventArgs::CreateSimulated(K, E, Wert)); }
+		};
+		auto Taste = [T, Sende](float Zeit, FKey K, float Dauer)
+		{
+			T->At(Zeit, [=]() { Sende(K, IE_Pressed, 1.f); });
+			T->At(Zeit + Dauer, [=]() { Sende(K, IE_Released, 0.f); });
+		};
+		T->At(1.5f, [T]()
+		{
+			AEwigfelsEnemy* Erster = T->Put(TEXT("Schildtraeger"), 800.f, -750.f);
+			T->Foe = T->Put(TEXT("Wildererhund"), 100.f, 1300.f);
+			for (AEwigfelsEnemy* E : { Erster, T->Foe.Get() }) { E->SetHunting(true); E->GetController()->SetActorTickEnabled(true); }
+		});
+		for (int32 i = 0; i < 3; ++i) { Taste(3.5f + i * 0.9f, EKeys::LeftMouseButton, 0.1f); }
+		Taste(4.f, EKeys::D, 2.f);
+		T->At(7.5f, [T]()
+		{
+			FEwigfelsDamageInfo Info;
+			Info.Amount = 9999.f;
+			Info.Instigator = T->Hero.Get();
+			if (UEwigfelsCombatComponent* Ziel = UEwigfelsCombatComponent::Find(T->Hero->GetAimAssist()->GetTarget())) { Ziel->ApplyDamage(Info); }
+		});
+		const TSharedRef<int32> Bild = MakeShared<int32>(0);
+		const double Start = World->GetTimeSeconds();
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=, WeakPC = TWeakObjectPtr<APlayerController>(PC), WeakWorld = TWeakObjectPtr<UWorld>(World)](float)
+		{
+			const double Zeit = WeakWorld.IsValid() ? WeakWorld->GetTimeSeconds() - Start : 99.0;
+			if (Zeit > 13.0 || !WeakPC.IsValid() || !T->Hero.IsValid())
+			{
+				if (bQuit) { FPlatformMisc::RequestExit(false); }
+				return false;
+			}
+			if (Zeit > 10.0 && Zeit < 10.5) { Sende(EKeys::MouseX, IE_Axis, 40.f); } // selbst wegsehen
+			if (*Bild % 6 == 0)
+			{
+				const UEwigfelsAimAssistComponent* Aim = T->Hero->GetAimAssist();
+				const AActor* Ziel = Aim->GetTarget();
+				FVector Ort;
+				FRotator Blick;
+				WeakPC->GetPlayerViewPoint(Ort, Blick);
+				// Wohin der sichtbare Körper zeigt: quer zur Linie zwischen den Oberschenkeln
+				const auto Koerper = [T]()
+				{
+					const FVector Quer = T->Hero->GetMesh()->GetSocketLocation(TEXT("thigh_r")) - T->Hero->GetMesh()->GetSocketLocation(TEXT("thigh_l"));
+					return FRotator::NormalizeAxis(Quer.Rotation().Yaw - 90.0);
+				};
+				UE_LOG(LogTemp, Display, TEXT("[Kampfblick] %d t=%.1f Blick=%.0f/%.0f Kampf=%d Ziel=%s Figur=%.0f Becken=%.0f daneben=%.0f Abstand=%.0f"), *Bild, Zeit, Blick.Yaw, Blick.Pitch, Aim->IsFighting(), *GetNameSafe(Ziel), T->Hero->GetActorRotation().Yaw, Koerper(),
+					Ziel ? FRotator::NormalizeAxis((Ziel->GetActorLocation() - Ort).Rotation().Yaw - Blick.Yaw) : 0.0, Ziel ? FVector::Dist2D(Ziel->GetActorLocation(), T->Hero->GetActorLocation()) : 0.0);
+			}
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Film/Kampfblick") / FString::Printf(TEXT("%04d.png"), (*Bild)++), true, false);
+			return true;
+		}));
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GKampfblick(TEXT("Ewigfels.Test.Kampfblick"), TEXT("Kampfkamera mit zwei Gegnern als Bildfolge nach Saved/Film/Kampfblick [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			RunKampfblick(World, Args.Contains(TEXT("quit")));
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),

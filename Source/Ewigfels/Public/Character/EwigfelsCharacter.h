@@ -383,7 +383,7 @@ private:
 	void PlayDodgeFx(const FVector& Direction);
 	/** Nach vorn (Blickrichtung der Kamera) = Rolle, sonst Ausweichschritt. */
 	void UpdateRotationMode();
-	void SetBlueprintStrafe(bool bStrafe);
+	void SetBlueprintStrafe(bool bStrafe, bool bTurnInPlace);
 	void UpdateCamera(float DeltaSeconds);
 	void UpdateCameraFade();
 	/** Umsehen mit dem Stick: Kurve, Anlauf, Glättung, Folgekamera. */
@@ -457,9 +457,10 @@ private:
 	/** Laufendes Ausweichen ist eine Rolle (Figur dreht sich mit) statt ein Schritt (Blick bleibt). */
 	bool bStrafeSearched = false;
 	const FBoolProperty* StrafeProperty = nullptr;
+	const FBoolProperty* AimProperty = nullptr;
 	void* StrafeContainer = nullptr;
 	float LocalCastPoseUntil = 0.f;
-	float DefaultArmLength = 235.f;
+	float DefaultArmLength = 265.f;
 	float DefaultFov = 70.f;
 	FVector DefaultSocketOffset = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> FocusedInteractable;

@@ -142,23 +142,7 @@
       "beard": "bart_keiner",
       "hair_color": "A5683A",
       "skin_color": "E0B391",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_strickpulli",
-        "color": "C98B4A"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_rock",
-        "color": "6B4A33"
-       },
-       {
-        "slot": "kopf",
-        "item": "kopf_nichts",
-        "color": "FFFFFF"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_hedda"}]
      }
     },
     {
@@ -181,18 +165,7 @@
       "beard": "bart_voll_kurz",
       "hair_color": "5B4632",
       "skin_color": "C08A64",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_weste",
-        "color": "4F7A3A"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_reisehose",
-        "color": "5A4A38"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_bruno"}]
      }
     },
     {
@@ -215,18 +188,7 @@
       "beard": "bart_keiner",
       "hair_color": "3A2A22",
       "skin_color": "A8744F",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_samtjacke",
-        "color": "8E3B6E"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_rock",
-        "color": "3E3560"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_frieda"}]
      }
     },
     {
@@ -249,23 +211,7 @@
       "beard": "bart_voll_kurz",
       "hair_color": "8A8580",
       "skin_color": "D8A98A",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_weste",
-        "color": "3B4A66"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_reisehose",
-        "color": "3A3A40"
-       },
-       {
-        "slot": "handschuhe",
-        "item": "handschuhe_leder",
-        "color": "5A3A24"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_ambros"}]
      }
     },
     {
@@ -288,18 +234,7 @@
       "beard": "bart_schnurr",
       "hair_color": "1E1A18",
       "skin_color": "E3BFA3",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_uniform",
-        "color": "E8E2D6"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_samthose",
-        "color": "4A2E3A"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_konrad"}]
      }
     },
     {
@@ -322,18 +257,7 @@
       "beard": "bart_keiner",
       "hair_color": "C4552D",
       "skin_color": "F0C8A8",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_strickpulli",
-        "color": "D9577F"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_rock",
-        "color": "5B7FB0"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_pippa"}]
      }
     },
     {
@@ -356,23 +280,7 @@
       "beard": "bart_kinn",
       "hair_color": "D8D4CC",
       "skin_color": "C99A78",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_samtjacke",
-        "color": "5A3A8C"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_reisehose",
-        "color": "2E2A3A"
-       },
-       {
-        "slot": "kopf",
-        "item": "kopf_spitzhut",
-        "color": "4A2E78"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_orlo"}]
      }
     },
     {
@@ -395,18 +303,7 @@
       "beard": "bart_keiner",
       "hair_color": "7A4A2A",
       "skin_color": "B98060",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_weste",
-        "color": "2F7F7A"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_rock",
-        "color": "8A5A3A"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_theres"}]
      }
     },
     {
@@ -429,18 +326,7 @@
       "beard": "bart_schnurr",
       "hair_color": "9A6A3A",
       "skin_color": "E8BE9C",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_reisehemd",
-        "color": "E0B040"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_kniehose",
-        "color": "6A4A30"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_gundo"}]
      }
     },
     {
@@ -463,23 +349,7 @@
       "beard": "bart_flaum",
       "hair_color": "2A1E1A",
       "skin_color": "7A4E36",
-      "outfit": [
-       {
-        "slot": "oberkoerper",
-        "item": "ober_weste",
-        "color": "C8402E"
-       },
-       {
-        "slot": "beine",
-        "item": "beine_samthose",
-        "color": "2F5FA0"
-       },
-       {
-        "slot": "kopf",
-        "item": "kopf_federhut",
-        "color": "E0A030"
-       }
-      ]
+      "outfit": [{"slot": "oberkoerper", "item": "kost_jorin"}]
      }
     }
    ],

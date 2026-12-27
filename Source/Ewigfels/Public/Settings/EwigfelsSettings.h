@@ -57,6 +57,10 @@ public:
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1.5))
 	float FollowCameraSpeed = 1.f;
 
+	/** Wie schnell die Kamera im Kampf von selbst zum Gegner dreht. 0 = nie. */
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Zielen", meta = (ClampMin = 0, ClampMax = 1.5))
+	float CombatCamera = 1.f;
+
 	/** Lio kämpft im Übungshof mit. */
 	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "Ewigfels|Begleiter")
 	bool bCompanion = true;

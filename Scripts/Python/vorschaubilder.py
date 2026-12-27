@@ -42,7 +42,7 @@ def zuschneiden():
         slot = slots.get(kennung)
         bild = Image.open(hinten if slot == "umhang" and os.path.exists(hinten) else os.path.join(QUELLE, f)).convert("RGB")
         s = bild.height / 720.0
-        y, k = SLOTS.get(slot, (360, 600))
+        y, k = ((345, 640) if kennung.startswith("kost_") else SLOTS.get(slot, (360, 600)))   # Kostüme gehen bis zu den Schuhen
         bild.crop([int(v * s) for v in (MITTE - k / 2, y - k / 2, MITTE + k / 2, y + k / 2)]).resize((256, 256), Image.LANCZOS).save(os.path.join(ZIEL, "T_%s.png" % kennung))
         n += 1
     print("Vorschau: %d Bilder" % n)

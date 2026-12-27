@@ -1,6 +1,8 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Character/EwigfelsAimAssistComponent.h"
+#include "AI/EwigfelsEnemy.h"
+#include "Character/EwigfelsCharacterMovementComponent.h"
 #include "Character/EwigfelsCharacter.h"
 #include "Character/EwigfelsLockOnComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
@@ -20,6 +22,15 @@ namespace
 	constexpr float FollowShare = 0.65f;
 	constexpr float MaxFriction = 0.6f;
 	constexpr float SearchInterval = 0.05f;
+	/** Kampfkamera */
+	constexpr float FocusGain = 3.2f;       // 1/s
+	constexpr float FocusMaxSpeed = 210.f;  // Grad/s
+	constexpr float FocusSmooth = 10.f;     // An- und Auslauf
+	constexpr float FocusDeadZone = 3.f;    // Grad: kleine Schritte des Gegners lassen das Bild ruhig
+	constexpr float FocusRest = 0.45f;      // s ohne eigenes Umsehen, dann führt die Kamera wieder
+	constexpr float FocusLift = 4.f;        // Grad: Gegner steht etwas über der Bildmitte, die Figur darunter
+	constexpr float SwitchLead = 6.f;       // Grad: so viel näher an der Mitte muss ein anderer Gegner beim Umsehen sein
+	constexpr float SightMemory = 1.5f;     // s
 }
 
 UEwigfelsAimAssistComponent::UEwigfelsAimAssistComponent()
@@ -82,40 +93,101 @@ float UEwigfelsAimAssistComponent::FilterLook(float Value)
 	return Value * Speed * (Target.IsValid() ? Friction(AngleDeg, GetPullConeDeg(), GetStrength()) : 1.f);
 }
 
+FVector2D UEwigfelsAimAssistComponent::FocusSpeed(const FVector2D& Offset, float DeadZoneDeg)
+{
+	const double Angle = Offset.Size();
+	return Angle <= DeadZoneDeg ? FVector2D::ZeroVector : (Offset * (FocusGain * (1.0 - DeadZoneDeg / Angle))).GetClampedToMaxSize(FocusMaxSpeed);
+}
+
+void UEwigfelsAimAssistComponent::FindTarget(const FVector& ViewLoc, const FRotator& ViewRot, float Now)
+{
+	const APawn* Pawn = Cast<APawn>(GetOwner());
+	const UEwigfelsLockOnComponent* LockOn = Cast<AEwigfelsCharacter>(GetOwner())->GetLockOn();
+	auto Off = [&](const AActor* A) { return FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(ViewRot.Vector(), (A->GetActorLocation() - ViewLoc).GetSafeNormal()))); };
+	AActor* Found = LockOn->GetTarget();
+	bool bFight = Found != nullptr;
+	if (!Found && UEwigfelsSettings::Get()->CombatCamera > 0.f)
+	{
+		// Nächster zur Bildmitte, Entfernung zählt mit: so bleibt der Blick nach einem Sieg vorn, statt sich umzudrehen
+		double Best = MAX_dbl;
+		bool bKeep = false;
+		for (AActor* A : LockOn->GatherCandidates())
+		{
+			const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(A);
+			if (!Enemy || !Enemy->IsFighting(Pawn))
+			{
+				continue;
+			}
+			bKeep |= A == Target.Get();
+			const double Cost = Off(A) + FVector::Dist(A->GetActorLocation(), Pawn->GetActorLocation()) * 0.02;
+			if (Cost < Best)
+			{
+				Best = Cost;
+				Found = A;
+			}
+		}
+		AActor* Old = bFighting ? Target.Get() : nullptr;
+		const AEwigfelsEnemy* OldEnemy = Cast<AEwigfelsEnemy>(Old);
+		if (bKeep)
+		{
+			LastSeenTime = Now;
+		}
+		if (OldEnemy && Found != Old && OldEnemy->IsFighting(Pawn) && Now - LastSeenTime < SightMemory)
+		{
+			// Wechseln nur, wenn der Spieler selbst zu einem anderen schaut
+			const bool bLooking = Now - LastLookTime < 0.25f;
+			Found = Found && bLooking && Off(Found) + SwitchLead < Off(Old) ? Found : Old;
+		}
+		bFight = Found != nullptr;
+	}
+	if (!Found && GetStrength() > 0.f)
+	{
+		Found = LockOn->FindSoftTarget(GetConeDeg());
+	}
+	if (Found != Target.Get())
+	{
+		Target = Found;
+		LastDirection = FVector2D::ZeroVector;
+		LastSeenTime = Now;
+	}
+	bFighting = bFight;
+}
+
 void UEwigfelsAimAssistComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	AEwigfelsCharacter* Hero = Cast<AEwigfelsCharacter>(GetOwner());
 	APlayerController* PC = Hero ? Cast<APlayerController>(Hero->GetController()) : nullptr;
-	if (!PC || !PC->IsLocalController() || Hero->GetLockOn()->GetTarget() || Hero->IsGameplayInputBlocked() || GetStrength() <= 0.f)
+	if (!PC || !PC->IsLocalController() || Hero->IsGameplayInputBlocked() || DeltaTime <= 0.f)
 	{
 		Target.Reset();
+		bFighting = false;
+		FocusVelocity = FVector2D::ZeroVector;
 		return;
 	}
 	const float Now = GetWorld()->GetTimeSeconds();
-	if (Now >= NextSearch)
-	{
-		NextSearch = Now + SearchInterval;
-		AActor* Found = Hero->GetLockOn()->FindSoftTarget(GetConeDeg());
-		if (Found != Target.Get())
-		{
-			Target = Found;
-			LastDirection = FVector2D::ZeroVector;
-		}
-	}
-	AActor* Current = Target.Get();
-	const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Current);
-	if (!Current || !Combat || Combat->IsDead())
-	{
-		Target.Reset();
-		return;
-	}
 	FVector ViewLoc;
 	FRotator ViewRot;
 	PC->GetPlayerViewPoint(ViewLoc, ViewRot);
-	const FRotator To = (Current->GetActorLocation() + FVector(0.0, 0.0, 25.0) - ViewLoc).Rotation();
+	const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Target.Get());
+	if (Now >= NextSearch || !Combat || Combat->IsDead())
+	{
+		NextSearch = Now + SearchInterval;
+		FindTarget(ViewLoc, ViewRot, Now);
+		Combat = UEwigfelsCombatComponent::Find(Target.Get());
+	}
+	AActor* Current = Target.Get();
+	if (!Current || !Combat || Combat->IsDead())
+	{
+		Target.Reset();
+		bFighting = false;
+		FocusVelocity = FVector2D::ZeroVector;
+		return;
+	}
+	const AEwigfelsEnemy* Foe = Cast<AEwigfelsEnemy>(Current);
+	const FRotator To = ((Foe ? Foe->GetChest() : Current->GetActorLocation()) - ViewLoc).Rotation();
 	const FVector2D Direction(To.Yaw, To.Pitch);
-	const FVector2D Offset(FRotator::NormalizeAxis(To.Yaw - ViewRot.Yaw), FRotator::NormalizeAxis(To.Pitch - ViewRot.Pitch));
+	FVector2D Offset(FRotator::NormalizeAxis(To.Yaw - ViewRot.Yaw), FRotator::NormalizeAxis(To.Pitch - ViewRot.Pitch));
 	AngleDeg = Offset.Size();
 
 	FVector2D Motion = FVector2D::ZeroVector;
@@ -126,12 +198,26 @@ void UEwigfelsAimAssistComponent::TickComponent(float DeltaTime, ELevelTick Tick
 	}
 	LastDirection = Direction;
 
-	// Nur helfen, wenn der Spieler gerade etwas tut: umsehen, oder mit dem Controller laufen
-	const bool bLooking = Now - LastLookTime < 0.25f;
-	const bool bMoving = IsGamepad() && Hero->GetVelocity().SizeSquared2D() > FMath::Square(80.0);
-	if (bLooking || bMoving)
+	const bool bLocked = Hero->GetLockOn()->GetTarget() != nullptr;
+	const UEwigfelsCharacterMovementComponent* Move = Hero->GetEwigfelsMovement();
+	const bool bFleeing = Move && Move->IsSprinting() && FVector::DotProduct(Hero->GetVelocity().GetSafeNormal2D(), (Current->GetActorLocation() - Hero->GetActorLocation()).GetSafeNormal2D()) < -0.2;
+	const bool bGuided = bFighting && (bLocked || (Now - LastLookTime > FocusRest && !bFleeing));
+	FVector2D Wish = FVector2D::ZeroVector;
+	if (bGuided)
 	{
-		const FVector2D Turn = Pull(Offset, Motion, GetPullConeDeg(), GetStrength(), DeltaTime);
+		// Dicht vor uns nicht auf den Boden schauen: das Bild bleibt flach, der Gegner steht dann unter der Mitte
+		Offset.Y = FMath::Clamp(To.Pitch - FocusLift, -17.0, 14.0) - ViewRot.Pitch;
+		const float Strength = bLocked ? 1.5f : UEwigfelsSettings::Get()->CombatCamera;
+		// Dazu ein Teil der Bewegung des Gegners im Bild, sonst hängt der Blick beim Umkreisen hinterher
+		Wish = FocusSpeed(Offset, FocusDeadZone) * Strength + Motion / DeltaTime * (FollowShare * FMath::Clamp(1.0 - AngleDeg / 45.0, 0.0, 1.0));
+	}
+	FocusVelocity = FMath::Vector2DInterpTo(FocusVelocity, Wish, DeltaTime, FocusSmooth);
+
+	// Eigenes Umsehen, oder mit dem Controller laufen: nur leicht helfen
+	const bool bHelp = !bGuided && (Now - LastLookTime < 0.25f || (IsGamepad() && Hero->GetVelocity().SizeSquared2D() > FMath::Square(80.0)));
+	const FVector2D Turn = FocusVelocity * DeltaTime + (bHelp ? Pull(Offset, Motion, GetPullConeDeg(), GetStrength(), DeltaTime) : FVector2D::ZeroVector);
+	if (!Turn.IsNearlyZero(1e-4))
+	{
 		FRotator Control = PC->GetControlRotation();
 		Control.Yaw += Turn.X;
 		Control.Pitch = FMath::ClampAngle(Control.Pitch + Turn.Y, -80.0, 80.0);

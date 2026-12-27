@@ -123,6 +123,10 @@ bool UEwigfelsAppearanceSubsystem::LoadProfile(FEwigfelsAppearance& OutLook) con
 		return false;
 	}
 	OutLook = Profile->Look;
+	if (Profile->Version < 1)
+	{
+		OutLook.FindOrAddPiece(TEXT("oberkoerper")).Item = TEXT("kost_held");	// wie Spielstand v3
+	}
 	return true;
 }
 
@@ -132,6 +136,7 @@ void UEwigfelsAppearanceSubsystem::SaveProfile(const FEwigfelsAppearance& Look)
 	if (Profile)
 	{
 		Profile->Look = Look;
+		Profile->Version = 1;
 		UGameplayStatics::SaveGameToSlot(Profile, ProfileSlotName, 0);
 	}
 }

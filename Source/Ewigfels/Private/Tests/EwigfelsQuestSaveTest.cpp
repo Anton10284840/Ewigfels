@@ -187,6 +187,16 @@ bool FEwigfelsSaveRoundTripTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Zielfortschritt zurück (2/3)"), Pilze && Pilze->Current == 2);
 		TestTrue(TEXT("Zauber-Sets zurück"), Game.Save()->GetSpellLoadout() == Sets);
 		TestEqual(TEXT("Version"), Loaded->SaveVersion, EwigfelsSave::CurrentVersion);
+
+		// Alter Stand (v2): SaveVersion steht nicht in der Datei, nur Info.SaveVersion
+		Loaded->Info.SaveVersion = 2;
+		Loaded->bHasPlayerAppearance = true;
+		Loaded->PlayerAppearance.FindOrAddPiece(TEXT("oberkoerper")).Item = TEXT("ober_weste");
+		TestTrue(TEXT("v2 lädt"), UEwigfelsSaveSubsystem::Migrate(Loaded));
+		TestEqual(TEXT("v2 bekommt den Akademiemantel"), Loaded->PlayerAppearance.FindOrAddPiece(TEXT("oberkoerper")).Item, FName(TEXT("kost_held")));
+		Loaded->Info.SaveVersion = EwigfelsSave::CurrentVersion + 1;
+		AddExpectedError(TEXT("Spielstand ist neuer"));
+		TestFalse(TEXT("neuerer Stand wird abgelehnt"), UEwigfelsSaveSubsystem::Migrate(Loaded));
 	}
 	UGameplayStatics::DeleteGameInSlot(Slot, 0);
 	return true;

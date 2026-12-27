@@ -111,6 +111,12 @@ public:
 	/** Wann zuletzt Schaden genommen (HUD blendet Lebensbalken ein). Lokal. */
 	float GetLastHitTime() const { return LastHitTime; }
 
+	/** Brust, je nach Größe des Wesens: dort sitzt das Fadenkreuz. */
+	FVector GetChest() const;
+
+	/** Kämpft gerade gegen einen Spieler: verfolgt ihn, greift Pawn an oder wurde eben getroffen (Musik, Kampfkamera). */
+	bool IsFighting(const APawn* Pawn, float HitMemory = 5.f) const;
+
 protected:
 	UPROPERTY(EditAnywhere, ReplicatedUsing = OnRep_CreatureId, Category = "Ewigfels|AI")
 	FName CreatureId = TEXT("Novize");

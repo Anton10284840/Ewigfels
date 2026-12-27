@@ -39,6 +39,9 @@ public:
 	/** Bestes Ziel für weiche Zielhilfe ohne Lock-On (kleiner Kegel um die Bildmitte). */
 	AActor* FindSoftTarget(float MaxAngleDeg) const;
 
+	/** Sichtbare lebende Gegner in Reichweite. */
+	TArray<AActor*> GatherCandidates() const;
+
 	UPROPERTY(BlueprintAssignable, Category = "Ewigfels|LockOn")
 	FEwigfelsLockOnChanged OnTargetChanged;
 
@@ -49,12 +52,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|LockOn")
 	float BreakDistance = 3400.f;
 
-	/** Wie stark die Kamera zum Ziel dreht (höher = fester). */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|LockOn")
-	float CameraInterpSpeed = 8.f;
-
 private:
-	TArray<AActor*> GatherCandidates() const;
 	float Score(const AActor* Candidate, const FVector& ViewLoc, const FVector& ViewDir) const;
 	bool GetView(FVector& OutLoc, FRotator& OutRot) const;
 	void SetTarget(AActor* NewTarget);

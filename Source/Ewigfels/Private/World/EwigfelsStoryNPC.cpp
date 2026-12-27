@@ -93,6 +93,7 @@ void AEwigfelsStoryNPC::BeginPlay()
 		if (UStaticMesh* Shape = Cast<UStaticMesh>(EwigfelsSpellVisuals::LoadIfExists(Def->Mesh)))
 		{
 			PlaceholderBody->SetBodyMesh(Shape, Def->Motion);
+			Appearance->DestroyComponent(); // sonst zieht es dem Teekessel die Standardfigur an
 		}
 		else
 		{

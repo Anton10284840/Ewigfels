@@ -301,7 +301,7 @@ class Figur:
         teil.w /= teil.w.sum(1, keepdims=True)
         return teil
 
-    def schreiben(self, teil, name, ziel, dicke=0.0, mats=MATERIALIEN, max_gewichte=8, formen=None):
+    def schreiben(self, teil, name, ziel, dicke=0.0, mats=MATERIALIEN, max_gewichte=8, formen=None, uv2=None):
         """Teil als FBX mit UEFN-Skelett speichern."""
         me = bpy.data.meshes.new(name)
         me.from_pydata(teil.v.tolist(), [], teil.t.tolist())
@@ -313,6 +313,8 @@ class Figur:
         me.polygons.foreach_set("use_smooth", [True] * len(teil.t))
         uv = me.uv_layers.new(name="UV")
         uv.data.foreach_set("uv", teil.uv.reshape(-1))
+        if uv2 is not None:
+            me.uv_layers.new(name="UV2").data.foreach_set("uv", uv2.reshape(-1))
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
         w = teil.w.copy()
@@ -348,7 +350,10 @@ class Figur:
                 for f, punkte in formen.items():
                     ob.shape_key_add(name=f).data.foreach_set("co", (co + (punkte - teil.v)[innen]).reshape(-1))
             me.transform(inv, shape_keys=True)
+            for alt in [o for o in bpy.data.objects if o.name == "root" and o is not self.arm]:
+                alt.name = "alt"   # sonst heißt der Wurzelknochen in Unreal root_002 und die Figur dreht sich im Stand nicht mit
             self.arm.name = "root"
+            assert self.arm.name == "root"
             bpy.ops.export_scene.fbx(filepath=str(Path(ziel) / f"{name}.fbx"), use_selection=True,
                                      object_types={"ARMATURE", "MESH"}, add_leaf_bones=False, bake_anim=False,
                                      mesh_smooth_type="FACE", primary_bone_axis="Y", secondary_bone_axis="X",

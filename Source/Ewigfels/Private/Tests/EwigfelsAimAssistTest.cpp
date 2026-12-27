@@ -27,6 +27,21 @@ bool FEwigfelsAimAssistTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("bildratenfest"), FMath::Abs((Off.X - O.X) - A::Pull(Off, None, 11.f, 0.7f, 0.016f).X) < 0.02);
 	TestEqual(TEXT("Reibung am Rand = frei"), A::Friction(11.f, 11.f, 1.f), 1.f);
 	TestTrue(TEXT("Reibung in der Mitte"), A::Friction(0.f, 11.f, 1.f) < 0.5f && A::Friction(0.f, 11.f, 1.f) > 0.f);
+	// Kampfkamera: dreht hin, schwingt kaum über und kommt zur Ruhe, auch bei wenig Bildern
+	for (const float Dt : { 1.f / 120.f, 1.f / 25.f })
+	{
+		FVector2D Rest(120.0, -10.0), Speed = None;
+		double Over = 0.0;
+		for (float T = 0.f; T < 3.f; T += Dt)
+		{
+			Speed = FMath::Vector2DInterpTo(Speed, A::FocusSpeed(Rest, 3.f), Dt, 10.f);
+			Rest -= Speed * Dt;
+			Over = FMath::Min(Over, Rest.X);
+		}
+		TestTrue(TEXT("Kampfkamera erreicht den Gegner"), Rest.Size() < 4.0);
+		TestTrue(TEXT("Kampfkamera schwingt nicht ueber"), Over > -3.0);
+	}
+	TestTrue(TEXT("Kampfkamera ruhig in der Mitte"), A::FocusSpeed(FVector2D(2.0, 0.0), 3.f).IsZero());
 	return true;
 }
 

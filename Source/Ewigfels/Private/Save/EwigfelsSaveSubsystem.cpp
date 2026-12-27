@@ -308,6 +308,11 @@ void UEwigfelsSaveSubsystem::ApplyToLoadedWorld()
 
 bool UEwigfelsSaveSubsystem::Migrate(UEwigfelsSaveGame* SaveGame)
 {
+	// Unreal speichert Standardwerte nicht mit: SaveVersion fehlt in der Datei und lädt immer als aktuelle Version. Info.SaveVersion (Standard 0) steht immer drin.
+	if (SaveGame->Info.SaveVersion > 0)
+	{
+		SaveGame->SaveVersion = SaveGame->Info.SaveVersion;
+	}
 	if (SaveGame->SaveVersion > EwigfelsSave::CurrentVersion)
 	{
 		UE_LOG(LogEwigfels, Error, TEXT("Save: Spielstand ist neuer (v%d) als das Spiel (v%d)"), SaveGame->SaveVersion, EwigfelsSave::CurrentVersion);
@@ -319,7 +324,12 @@ bool UEwigfelsSaveSubsystem::Migrate(UEwigfelsSaveGame* SaveGame)
 		// (oder der Charakter-Editor öffnet sich, falls sie noch keins hat).
 		SaveGame->bHasPlayerAppearance = false;
 	}
-	// Hier künftig: if (SaveGame->SaveVersion < 3) { … } usw.
+	if (SaveGame->SaveVersion < 3 && SaveGame->bHasPlayerAppearance)
+	{
+		// v3: einmalig den Akademiemantel anziehen, die alten Kleider bleiben im Editor wählbar
+		SaveGame->PlayerAppearance.FindOrAddPiece(TEXT("oberkoerper")).Item = TEXT("kost_held");
+	}
+	// Hier künftig: if (SaveGame->SaveVersion < 4) { … } usw.
 	SaveGame->SaveVersion = EwigfelsSave::CurrentVersion;
 	return true;
 }
