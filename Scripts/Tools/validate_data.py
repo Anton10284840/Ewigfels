@@ -651,8 +651,8 @@ def check_routines(report: Report) -> int:
                 if partner and t.get("path"):   # treffen sie sich auch?
                     other = next((x for x in people if x.get("id") == partner), {})
                     spots = [x["path"][-1] for x in other.get("routine") or [] if x.get("path") and x.get("with") == p.get("id")] or ([other["loc"]] if other.get("loc") else [])
-                    if not any(((a[0] - t["path"][-1][0]) ** 2 + (a[1] - t["path"][-1][1]) ** 2) ** 0.5 < 270 for a in spots):
-                        report.error(where, f"trifft '{partner}' nicht: Plätze liegen weiter als 270 cm auseinander")
+                    if not any(((a[0] - t["path"][-1][0]) ** 2 + (a[1] - t["path"][-1][1]) ** 2) ** 0.5 < 350 for a in spots):
+                        report.error(where, f"trifft '{partner}' nicht: Plätze liegen weiter als 350 cm auseinander")
     for scene in sorted(set(scenes) - used):
         report.error("Gerede.json", f"Gespräch '{scene}' nutzt niemand")
     return count

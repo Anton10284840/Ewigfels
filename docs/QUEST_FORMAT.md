@@ -203,7 +203,7 @@ Liste von Aufgaben bei jeder Figur (Missionen und `Laeden.json`). Sie arbeitet s
 | `path` | Weg dorthin ab der vorigen Aufgabe, letzter Punkt = Platz. Fehlt = bleibt stehen, wo sie ist |
 | `yaw`, `seconds` | Blick dort, Dauer [von, bis] |
 | `time` | `day` oder `night`, sonst geht sie hier nur vorbei |
-| `with` | trifft sich hier mit dieser Person (höchstens 270 cm entfernt), wartet bis 45 s auf sie |
+| `with` | trifft sich hier mit dieser Person (höchstens 350 cm entfernt), wartet bis 45 s auf sie |
 | `scene` | kleines Gespräch mit `with`: Sätze aus `Gerede.json` mit `kind: "scene"` und derselben `scene`, je Satz eine Person in `who`. Läuft, wenn der Spieler in Hörweite ist, höchstens alle vier Minuten |
 
 - Schreiben: Dorf und Hof `bewohner_welt.py` (sucht die Wege selbst), Schule `schule_welt.py` (`arbeit=`), M101 `anfang_welt.py`.

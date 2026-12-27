@@ -40,7 +40,7 @@ namespace
 	constexpr float BumpMinSpeed = 120.f, BumpHardSpeed = 520.f;
 	constexpr float BumpSeconds = 0.8f;
 	/** Treffen zweier Leute: Abstand, so lange wartet der Erste, Hörweite des Spielers, Pause bis zum nächsten Gespräch. */
-	constexpr float MeetDistance = 320.f, MeetWait = 45.f, OverhearDistance = 900.f, SceneCooldown = 240.f;
+	constexpr float MeetDistance = 400.f, MeetWait = 45.f, OverhearDistance = 900.f, SceneCooldown = 240.f;
 	const TCHAR* StoryAnimFolder = TEXT("/Game/Characters/UEFN_Mannequin/Animations");
 }
 
