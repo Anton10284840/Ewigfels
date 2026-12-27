@@ -125,18 +125,38 @@ Ewigfels.Save Slot_1 / Ewigfels.Load Slot_1 / Ewigfels.Save.List / Ewigfels.Auto
 ## 7. Missions-Welten (`Content/Data/World/Missionen/<ID>.json`)
 
 Die Quest sagt WAS, diese Datei sagt WO. Der Server baut je Etappe auf, was in `stages` steht (fehlt `stages`: immer). Orte in cm, Drehung `rot` = [Pitch, Yaw, Roll]. `validate_data.py` prüft, ob jedes Ziel in seiner Etappe erfüllbar ist.
-M101 `scenery`/`lights` schreibt `prolog_welt.py`, **M102 und M103 ganz `schule_welt.py`: dort ändern, nicht in der JSON.** Vorschau ohne Unreal: `Scripts/Blender/mission_vorschau.py`.
+M101 schreibt `anfang_welt.py` (nur Steg und Bootsfahrt: `prolog_welt.py`), **M102 und M103 ganz `schule_welt.py`: dort ändern, nicht in der JSON.** Vorschau ohne Unreal: `Scripts/Blender/mission_vorschau.py`.
 
 | Liste | Felder |
 |---|---|
-| `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
+| `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `checkpoint` (spawn gilt nur nach Niederlage oder Laden), `hour` (Licht dieser Uhrzeit aus `Himmel.json`, fehlt = Licht der Karte), `figure` (`Kind` = Kinderfigur, `Wald` = Teenager in Waldkleidung, fehlt = eigene), `magic` (`false` = eigene Zauber gesperrt, nur Risse), `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
 | `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` |
-| `props` | `id`, `kind`, `report` + `target` (Quest-Ziel), `marker`, `prompt`, `spots`, `steps`, `says`, `mesh`, `yaw`, `flame_height`, `strokes` (vorher Rune mit so vielen Strichen nachzeichnen) |
-| `zones` | `target`, `loc`, `radius` für `reach`-Ziele |
-| `enemies` | `creature`, `loc`, `wave` (0, 1, 2 …: nächste Welle, wenn die vorige besiegt ist) |
+| `props` | `id`, `kind`, `report` + `target` (Quest-Ziel), `marker`, `prompt`, `spots`, `steps`, `says`, `mesh`, `yaw`, `flame_height`, `strokes` (vorher Rune mit so vielen Strichen nachzeichnen), `after`, `puzzle` + `links` + `lit` |
+| `puzzles` | `id`, `report` + `target`, `seconds` (Zeit ab dem ersten Licht), `fail`, `solved`, `hint` (nach zwei Fehlversuchen). Zählt als EIN Ziel, wenn alle Dinge mit diesem `puzzle` zugleich brennen |
+| `zones` | `target`, `loc`, `radius` für `reach`-Ziele, `after` |
+| `enemies` | `creature`, `loc`, `wave` (0, 1, 2 …: nächste Welle, wenn die vorige besiegt ist), `after`, `until` + `respawn` (kommt nach so vielen Sekunden wieder, bis das Ziel `until` geschafft ist) |
 | `scenery` | `mesh` oder `shape`, `loc`, `rot`, `scale`, `collision`, `shadow`; Bewegung: `circle` [Radius x, Radius y, Sekunden], `phase` 0–1, `bob` cm, `spin` Grad/s |
 | `lights` | `loc`, `color`, `lumens`, `radius`, `rot` + `cone` (Strahler), `shadow`, `haze` |
 
 - **`if`** in allen Listen außer `stages`: Bedingung wie in §1, z. B. `flag:Tower_Moosgrund`. Geprüft beim Betreten der Etappe.
 - **Arten von `props`:** `moth` (flattert von spot zu spot), `lantern` (anschnippen, brennt), `item` (mitnehmen, verschwindet), `runes` (Platten `spots` in Reihenfolge ablaufen, `wrong` = falsche, `plates` = Zeichen je Platte), `runner` (läuft mit `speed` durch die `spots`, fliegt gefangen nach `home`).
+- **`after`:** erscheint erst, wenn dieses Ziel derselben Etappe geschafft ist (bei `npcs`: erst dann ansprechbar).
+- **`links`:** Lichter, die beim Berühren mit umschalten; `lit`: brennt am Anfang. Ob es lösbar ist, rechnet `validate_data.py` nach.
+- **`runes`:** `beat` = Sekunden je gezeigtem Zeichen (kleiner = schwerer), `fakes` = falsche Platten zucken rot.
+- **`rift`:** Riss, den nur die Spielfigur sieht. Berühren wirkt `spell` (`ur_riss`), danach `recharge` Sekunden Pause. Die ersten `fizzles` Griffe versagen (der Riss flackert hart). `says[n]` gehört zum n-ten Griff.
 - Perfekte Parade des Spielers meldet `custom Reinklang_Erfolg`.
+
+## 8. Regeln für jede Mission (Entscheidung des Nutzers, 27.12.2026: „Es soll ein Actionspiel sein“)
+
+Gilt für alle Haupt- und Nebenmissionen, auch für schon geschriebene, sobald sie eine Missions-Welt bekommen.
+
+1. **Alle zwei bis drei Minuten passiert etwas:** Kampf, Flucht, Hinterhalt oder Zeitdruck. Ruhige Etappen sind Pausen dazwischen, nie zwei hintereinander.
+2. **Nie nur einsammeln.** Lichter, Kräuter, Briefe nur mit Zeitdruck, Gegnern oder einer Fähigkeit. „Geh hin, drück E, dreimal“ ist verboten.
+3. **Rätsel sind kurz (unter zwei Minuten) und laufen unter Druck.** Nach zwei Fehlversuchen kommt ein Tipp.
+4. **Kämpfe mischen:** mindestens zwei Gegnerarten mit verschiedenem Verhalten (Nahkampf, Werfer, Beschwörer) und mindestens zwei Wellen oder eine Bedingung (Schalen anzünden, jemanden schützen, entkommen).
+5. **Jede Hauptmission endet mit einem Höhepunkt:** Endgegner mit Phasen, Flucht oder Entscheidung. Nebenmissionen dürfen kleiner enden, aber nicht mit einem Gespräch allein.
+6. **Kraft und Kontrolle:** Der Riss kommt in jeder Hauptmission höchstens zwei- bis dreimal vor. Ob er versagt, steht fest und ist am Flackern zu sehen, nie Zufall.
+7. **Fair bleiben:** Vor jedem Endgegner ein `checkpoint`, Angriffe sind sichtbar angekündigt, Zeitlimits lassen beim zweiten Versuch Luft.
+8. **Gespräche höchstens zehn Zeilen am Stück** und immer mit einem Witz, einer Entscheidung oder einer neuen Gefahr.
+9. **Eigenständig:** nichts, was nach einer fremden Zauberschule klingt (kein Hut, der auswählt, kein Auserwählter mit Narbe, kein Stab). Hier wählt der Spieler, und Magie kommt aus den Fingern.
+10. **Alte Spielstände:** Etappen-Kennungen nie löschen oder umbenennen, nur neue dazwischensetzen. Ändert ein Ziel seine Bedeutung, bekommt es eine neue `id`.

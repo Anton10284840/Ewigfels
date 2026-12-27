@@ -14,8 +14,8 @@
     "en": "Choosing a Tower"
   },
   "summary": {
-    "de": "Willkommensabend in der Großen Halle. Vier Türme, vier Sprecher, eine Wahl, die nur du triffst.",
-    "en": "Welcome evening in the Great Hall. Four towers, four speakers, a choice only you can make."
+    "de": "Willkommensabend in Nocturna. Erst fliegen die Teller, dann beißen sie. Danach wollen dich plötzlich alle vier Türme haben.",
+    "en": "Welcome evening at Nocturna. First the plates fly, then they bite. After that, all four towers suddenly want you."
   },
   "dialogues": [
     "D_M102_Turmsprecher",
@@ -25,8 +25,8 @@
     {
       "id": "s1_halle",
       "text": {
-        "de": "Setz dich in der Großen Halle an den Tisch der Neuen.",
-        "en": "Take a seat at the newcomers' table in the Great Hall."
+        "de": "Willkommensabend in der Großen Halle. Der Tischzauber gerät außer Kontrolle.",
+        "en": "Welcome evening in the Great Hall. The Table Charm gets out of control."
       },
       "objectives": [
         {
@@ -48,6 +48,35 @@
             "en": "Trace along with the Table Charm"
           },
           "marker": "M102_Speisestein"
+        },
+        {
+          "id": "o_teller",
+          "kind": "defeat",
+          "target": "Tollteller",
+          "count": 7,
+          "text": {
+            "de": "Wehr die tollwütigen Teller ab",
+            "en": "Fend off the rabid plates"
+          }
+        },
+        {
+          "id": "o_schalen",
+          "kind": "interact",
+          "target": "Bannschalen",
+          "marker": "M102_Bannschale",
+          "text": {
+            "de": "Bring alle fünf Feuerschalen zugleich zum Brennen (jede schaltet ihre Nachbarn mit um)",
+            "en": "Get all five fire bowls burning at once (each one flips its neighbours)"
+          }
+        },
+        {
+          "id": "o_golem",
+          "kind": "defeat",
+          "target": "Geschirrgolem",
+          "text": {
+            "de": "Zerleg den Geschirrgolem",
+            "en": "Take the Crockery Golem apart"
+          }
         }
       ],
       "next": [
@@ -62,8 +91,8 @@
     {
       "id": "s2_sprecher",
       "text": {
-        "de": "Die vier Turmsprecher stellen ihre Türme vor. Wähle deinen Turm.",
-        "en": "The four tower speakers present their towers. Choose your tower."
+        "de": "Nach diesem Auftritt wollen dich alle vier Türme. Wähle deinen.",
+        "en": "After that performance, all four towers want you. Choose yours."
       },
       "objectives": [
         {
@@ -113,8 +142,8 @@
     {
       "id": "s3_treppe",
       "text": {
-        "de": "Dein Turmsprecher führt dich über die Runentreppe.",
-        "en": "Your tower speaker leads you across the Rune Stair."
+        "de": "Dein Turmsprecher führt dich über die Runentreppe. Sie lügt gern.",
+        "en": "Your tower speaker leads you across the Rune Stair. It likes to lie."
       },
       "objectives": [
         {
@@ -125,6 +154,16 @@
           "text": {
             "de": "Lauf die Zeichenfolge der Runentreppe",
             "en": "Walk the sigil sequence of the Rune Stair"
+          }
+        },
+        {
+          "id": "o_treppe_teller",
+          "kind": "defeat",
+          "target": "Tollteller",
+          "count": 3,
+          "text": {
+            "de": "Räum die letzten Teller vom Treppenabsatz",
+            "en": "Clear the last plates off the landing"
           }
         },
         {

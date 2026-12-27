@@ -7,6 +7,7 @@
 #include "World/EwigfelsInteractable.h"
 #include "EwigfelsStoryNPC.generated.h"
 
+class AEwigfelsCharacter;
 class UEwigfelsAppearanceComponent;
 class UEwigfelsCombatComponent;
 class UEwigfelsCreatureBodyComponent;
@@ -29,6 +30,8 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	virtual void NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation,
+		FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit) override;
 
 	virtual FText GetInteractPrompt_Implementation() const override;
 	virtual void Interact_Implementation(APawn* InstigatorPawn) override;
@@ -74,5 +77,10 @@ private:
 	void BuildBody(const FEwigfelsMissionNpc& Def);
 	const APawn* FindNearestPlayer(float& OutDistance) const;
 
+	/** Angerempelt: Schritt in Richtung Push, die Spielfigur schiebt die Schulter vor. */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_Bump(AEwigfelsCharacter* Player, FVector_NetQuantizeNormal Push, bool bHard);
+
 	int32 PathIndex = 0;
+	float BumpedUntil = 0.f;
 };

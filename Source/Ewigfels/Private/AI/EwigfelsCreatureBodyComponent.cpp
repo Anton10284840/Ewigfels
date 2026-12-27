@@ -167,7 +167,7 @@ void UEwigfelsCreatureBodyComponent::EndCast(bool bReleased)
 	CastMontage = nullptr;
 }
 
-void UEwigfelsCreatureBodyComponent::PlayHit(const FVector& FromDirection)
+void UEwigfelsCreatureBodyComponent::PlayHit(const FVector& FromDirection, float Rate)
 {
 	Wobble = 1.f;
 	if (IsRagdoll() || CastLeft > 0.f || Set.Hit.Num() < 4)
@@ -176,7 +176,7 @@ void UEwigfelsCreatureBodyComponent::PlayHit(const FVector& FromDirection)
 	}
 	const FVector Local = GetOwner()->GetActorTransform().InverseTransformVectorNoScale(FromDirection);
 	const int32 Side = FMath::Abs(Local.X) >= FMath::Abs(Local.Y) ? (Local.X >= 0.f ? 0 : 1) : (Local.Y < 0.f ? 2 : 3); // vorn, hinten, links, rechts
-	PlayClip(Set.Hit[Side], 1.5f, 0.05f, 0.25f);
+	PlayClip(Set.Hit[Side], Rate, 0.05f, 0.25f);
 }
 
 // ---------------------------------------------------------------------------

@@ -51,6 +51,7 @@ void UEwigfelsSpellCasterComponent::GetLifetimeReplicatedProps(TArray<FLifetimeP
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, Atem);
+	DOREPLIFETIME(UEwigfelsSpellCasterComponent, bWorldMagicOnly);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, MaxAtem);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, Loadout);
 	DOREPLIFETIME_CONDITION(UEwigfelsSpellCasterComponent, ActiveSet, COND_SkipOwner);
@@ -427,7 +428,7 @@ void UEwigfelsSpellCasterComponent::RequestShield(bool bUp)
 
 void UEwigfelsSpellCasterComponent::Server_SetShield_Implementation(bool bUp)
 {
-	SetShieldServer(bUp);
+	SetShieldServer(bUp && !bWorldMagicOnly);
 }
 
 // ---------------------------------------------------------------------------
@@ -438,10 +439,30 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpell(FName SpellId, 
 	return CastSpellInternal(SpellId, AimPoint, Target, false);
 }
 
+void UEwigfelsSpellCasterComponent::SetWorldMagicOnly(bool bOnly)
+{
+	bWorldMagicOnly = bOnly;
+	if (bOnly && bShieldUp)
+	{
+		SetShieldServer(false);
+	}
+}
+
+EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastFromWorld(FName SpellId)
+{
+	const AActor* Owner = GetOwner();
+	return Owner ? CastSpellInternal(SpellId, Owner->GetActorLocation() + Owner->GetActorForwardVector() * 100.f, nullptr, true)
+		: EEwigfelsCastFailReason::CannotAct;
+}
+
 EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName SpellId, FVector AimPoint, AActor* Target, bool bSkipLoadoutCheck)
 {
 	AActor* Owner = GetOwner();
 	if (!Owner || !Owner->HasAuthority())
+	{
+		return EEwigfelsCastFailReason::CannotAct;
+	}
+	if (bWorldMagicOnly && !bSkipLoadoutCheck)
 	{
 		return EEwigfelsCastFailReason::CannotAct;
 	}

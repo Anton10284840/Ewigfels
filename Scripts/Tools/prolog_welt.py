@@ -1,5 +1,6 @@
 """
-Stellt die Modelle aus Scripts/Blender/prolog_bauteile.py im Prolog auf: schreibt "scenery" und "lights" in Missionen/M101.json.
+Stellt Steg, Ufer und Bootsfahrt im Prolog auf: schreibt ihren Teil von "scenery" und "lights" in Missionen/M101.json.
+Stube, Fluchtwald und alles andere der Mission: anfang_welt.py. Beide lassen die Teile des anderen stehen.
 
   python Scripts/Tools/prolog_welt.py <Saved/Prolog/ufer_plaetze.json> <Saved/Akademie/waldhoehe.json>
 """
@@ -11,12 +12,12 @@ from pathlib import Path
 
 M101 = Path(__file__).resolve().parents[2] / "Content/Data/World/Missionen/M101.json"
 PROLOG, AKADEMIE, WALD = "/Game/Environment/Prolog/", "/Game/Environment/Academy/", "/Game/Environment/Waelder/"
-SAAL, STEG, FAHRT = ["s0_falter"], ["s1_boot", "s2_lio"], ["s3_laterne"]
+STEG, FAHRT = ["s1_boot", "s2_lio"], ["s3_laterne"]
 rng = random.Random(3)
 kulisse, lichter = [], []
 
 
-def teil(mesh, x, y, z, yaw=0, etappen=SAAL, ordner=PROLOG, **mehr):
+def teil(mesh, x, y, z, yaw=0, etappen=STEG, ordner=PROLOG, **mehr):
     e = {"mesh": f"{ordner}{mesh}.{mesh}", "loc": [round(x), round(y), round(z)]}
     if yaw:
         e["rot"] = [0, yaw, 0]
@@ -25,37 +26,6 @@ def teil(mesh, x, y, z, yaw=0, etappen=SAAL, ordner=PROLOG, **mehr):
 
 def licht(x, y, z, farbe, lumen, radius, etappen, **mehr):
     lichter.append({"loc": [round(x), round(y), round(z)], "color": farbe, "lumens": lumen, "radius": radius, **mehr, "stages": etappen})
-
-
-def schlafsaal(X=-20000, Y=-60000, Z=-3000):
-    def t(mesh, x, y, yaw=0, z=0, **mehr):
-        teil(mesh, X + x, Y + y, Z + z, yaw, **mehr)
-    t("SM_Saal_Boden", 0, 0)
-    t("SM_Saal_Dach", 0, 0)
-    for y, yaw in ((-450, 0), (450, 180)):
-        t("SM_Saal_Wand", 0, y, yaw)
-        t("SM_Saal_Scheiben", 0, y, yaw, collision=False, shadow=False)
-    t("SM_Saal_GiebelTuer", 650, 0, 90)
-    t("SM_Saal_Giebel", -650, 0, -90)
-    t("SM_Teppich", 0, 0, 90, collision=False)
-    for i, x in enumerate((-400, 0, 400)):
-        for s in (-1, 1):
-            yaw = 0 if s < 0 else 180
-            t("SM_Bett_" + "ABC"[(i + (s > 0) * 2) % 3], x, s * 336, yaw)
-            if x < 400 or s < 0:
-                t("SM_Nachttisch", x + 92, s * 412, yaw)
-            if (i + (s > 0)) % 2 == 0:
-                t("SM_Truhe", x, s * 196, yaw + rng.uniform(-4, 4))
-    t("SM_Kommode", -612, 215, -90)
-    t("SM_Ofen", 585, 235, 90)
-    t("SM_Saal_Kram", 0, 0, collision=False)
-    for x, y in ((-360, 150), (0, -150), (360, 150)):
-        t("SM_Haengelampe", x, y, z=285, collision=False)
-        licht(X + x, Y + y, Z + 222, "FFB066", 210, 750, SAAL, shadow=True, haze=0.4)
-    for x in (-400, 0, 400):   # Morgensonne durch die Fenster der einen Seite, kühler Himmel gegenüber
-        licht(X + x + 130, Y - 880, Z + 400, "FFDDB0", 17000, 1700, SAAL, rot=[-26, 106.5, 0], cone=11, shadow=True, haze=0.7)
-        licht(X + x, Y + 400, Z + 190, "BDD2F5", 200, 620, SAAL, haze=0.2)
-    licht(X + 545, Y + 235, Z + 45, "FF6A20", 60, 330, SAAL)
 
 
 def boot(y, etappen):
@@ -124,21 +94,21 @@ def waldanfang():
             seite = r.choice((-1, 1)) * (frei + (breit - frei) * r.random() ** 1.4) if frei else r.uniform(-breit, breit)
             y = -600 * math.sin((x - ursprung) / 100 * 0.035) + seite   # Weg wie in akademie_bauteile.waldhoehe, Y gespiegelt
             g = round(r.uniform(g0, g1), 2)
-            teil(r.choice(namen), x, y, boden(x, y) - tief * g, r.randrange(360), ["s4_tor", "s5_edda"], ordner, scale=[g, g, g], collision="Fels" in namen[0])
+            teil(r.choice(namen), x, y, boden(x, y) - tief * g, r.randrange(360), ["s4_tor", "s4b_angriff", "s5_edda"], ordner, scale=[g, g, g], collision="Fels" in namen[0])
 
 
-schlafsaal()
 steg()
 waldanfang()
 boot(-38000, FAHRT)
 for x, y in ((13300, 120), (11250, -260), (10350, -620), (9350, -420), (8300, -620), (7200, -260), (6100, -330)):   # Lichtbahnen durchs Blätterdach, hinter dem Spieler her
-    licht(x + 1050, y - 430, 1150, "FFD9A0", 600, 2300, ["s4_tor", "s5_edda"], rot=[-45, 158, 0], cone=11, shadow=False, haze=3.0)
+    licht(x + 1050, y - 430, 1150, "FFD9A0", 600, 2300, ["s4_tor", "s4b_angriff", "s5_edda"], rot=[-45, 158, 0], cone=11, shadow=False, haze=3.0)
 licht(0, -38290, -3730, "9FB8E8", 70, 900, FAHRT)
 welt = json.loads(M101.read_text(encoding="utf-8"))
 for e in welt["stages"]:
     if e["id"] in STEG:
         e["fog"] = 2.6
-welt["scenery"], welt["lights"] = kulisse, lichter
+zuhause = lambda liste: [e for e in liste if e["stages"][0].startswith("s0")]
+welt["scenery"], welt["lights"] = kulisse + zuhause(welt["scenery"]), lichter + zuhause(welt["lights"])
 zeile = lambda v: json.dumps(v, ensure_ascii=False)
 block = lambda v: "[\n    " + ",\n    ".join(map(zeile, v)) + "\n  ]" if isinstance(v, list) and v and isinstance(v[0], dict) and "de" not in v[0] else zeile(v)
 M101.write_text("{\n  " + ",\n  ".join(f'"{k}": {block(v)}' for k, v in welt.items()) + "\n}\n", encoding="utf-8", newline="\n")

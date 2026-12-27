@@ -219,6 +219,17 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 	{
 		Out.Npcs.Add(FEwigfelsMissionNpc::Parse(O, OutError));
 	});
+	bOk = bOk && Each(Root, TEXT("puzzles"), OutError, [&Out](const FObj& O)
+	{
+		FEwigfelsMissionPuzzle& P = Out.Puzzles.AddDefaulted_GetRef();
+		P.Id = Name(O, TEXT("id"));
+		P.Report = Name(O, TEXT("report"), TEXT("interact"));
+		P.Target = Str(O, TEXT("target"));
+		P.Seconds = Num(O, TEXT("seconds"), 0.f);
+		P.Fail = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("fail")));
+		P.Solved = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("solved")));
+		P.Hint = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("hint")));
+	});
 	bOk = bOk && Each(Root, TEXT("props"), OutError, [&Out](const FObj& O)
 	{
 		FEwigfelsMissionProp& P = Out.Props.AddDefaulted_GetRef();
@@ -245,6 +256,20 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		P.bGround = Flag(O, TEXT("ground"), false);
 		P.Mesh = Asset(O, TEXT("mesh"));
 		P.FlameHeight = Num(O, TEXT("flame_height"), 0.f);
+		P.After = Name(O, TEXT("after"));
+		P.Puzzle = Name(O, TEXT("puzzle"));
+		TArray<FString> Links;
+		O->TryGetStringArrayField(TEXT("links"), Links);
+		for (const FString& Link : Links)
+		{
+			P.Links.Add(FName(*Link));
+		}
+		P.bLit = Flag(O, TEXT("lit"), false);
+		P.Spell = Name(O, TEXT("spell"));
+		P.Recharge = FMath::Max(1.f, Num(O, TEXT("recharge"), P.Recharge));
+		P.Fizzles = FMath::RoundToInt(Num(O, TEXT("fizzles"), 0.f));
+		P.Beat = FMath::Max(0.2f, Num(O, TEXT("beat"), P.Beat));
+		P.bFakes = Flag(O, TEXT("fakes"), false);
 		P.Stages = EwigfelsMissionJson::Stages(O);
 		P.If = Str(O, TEXT("if"));
 	});
@@ -254,6 +279,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		Z.Target = Str(O, TEXT("target"));
 		Z.Location = Vec(O, TEXT("loc"));
 		Z.Radius = Num(O, TEXT("radius"), Z.Radius);
+		Z.After = Name(O, TEXT("after"));
 		Z.Stages = EwigfelsMissionJson::Stages(O);
 		Z.If = Str(O, TEXT("if"));
 	});
@@ -263,6 +289,9 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		E.Creature = Name(O, TEXT("creature"));
 		E.Location = Vec(O, TEXT("loc"));
 		E.Wave = FMath::RoundToInt(Num(O, TEXT("wave"), 0.f));
+		E.After = Name(O, TEXT("after"));
+		E.Until = Name(O, TEXT("until"));
+		E.Respawn = Num(O, TEXT("respawn"), E.Respawn);
 		E.Stages = EwigfelsMissionJson::Stages(O);
 		E.If = Str(O, TEXT("if"));
 	});
@@ -273,8 +302,12 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		S.Spawn = Vec(O, TEXT("spawn"));
 		S.SpawnYaw = Num(O, TEXT("yaw"), 0.f);
 		S.bGround = Flag(O, TEXT("ground"), false);
+		S.bCheckpoint = Flag(O, TEXT("checkpoint"), false);
+		S.Figure = Name(O, TEXT("figure"));
+		S.bMagic = Flag(O, TEXT("magic"), true);
 		S.Delay = Num(O, TEXT("delay"), 0.f);
 		S.Fog = Num(O, TEXT("fog"), 1.f);
+		S.Hour = Num(O, TEXT("hour"), -1.f);
 		S.RescueZ = Num(O, TEXT("rescue_z"), S.RescueZ);
 		S.Say = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("say")));
 		Out.Stages.Add(Name(O, TEXT("id")), S);
@@ -285,13 +318,25 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 	}
 	Out.RewardLines = Texts(Root, TEXT("reward_lines"));
 
-	for (const FEwigfelsMissionProp& P : Out.Props)
+	for (FEwigfelsMissionProp& P : Out.Props)
 	{
 		if (P.Id.IsNone() || P.Spots.Num() == 0)
 		{
 			OutError = FString::Printf(TEXT("props: '%s' braucht id und spots"), *P.Id.ToString());
 			return false;
 		}
+		if (P.Puzzle.IsNone())
+		{
+			continue;
+		}
+		const FEwigfelsMissionPuzzle* Puzzle = Out.FindPuzzle(P.Puzzle);
+		if (!Puzzle)
+		{
+			OutError = FString::Printf(TEXT("props: '%s' verweist auf unbekannten Verbund '%s'"), *P.Id.ToString(), *P.Puzzle.ToString());
+			return false;
+		}
+		P.Report = Puzzle->Report;
+		P.Target = Puzzle->Target;
 	}
 	for (const FEwigfelsMissionNpc& N : Out.Npcs)
 	{

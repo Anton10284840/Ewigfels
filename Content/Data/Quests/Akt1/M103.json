@@ -14,8 +14,8 @@
     "en": "The First Rune"
   },
   "summary": {
-    "de": "Dein erster Unterricht in Runenkunde. Und dein erster Nachmittag im Duellsaal.",
-    "en": "Your first lesson in Runelore. And your first afternoon in the duelling hall."
+    "de": "Dein erster Unterricht: ausgebüxte Tische, graue Kerzen und Meister Grells größte Puppe. Und am Abend eine Nachricht, die niemand schicken wollte.",
+    "en": "Your first lessons: runaway tables, grey candles and Master Grell's biggest dummy. And in the evening, a message nobody wanted."
   },
   "dialogues": [
     "D_M103_Edda",
@@ -111,14 +111,13 @@
       },
       "objectives": [
         {
-          "id": "o_tische",
-          "kind": "custom",
-          "target": "Tische_Eingefangen",
-          "count": 4,
+          "id": "o_tischherde",
+          "kind": "interact",
+          "target": "Tische_Herde",
           "marker": "M103_Tisch",
           "text": {
-            "de": "Bring die Tische zurück",
-            "en": "Bring the tables back"
+            "de": "Fang alle vier Tische, bevor sich einer wieder losreißt",
+            "en": "Catch all four tables before one breaks loose again"
           }
         }
       ],
@@ -131,8 +130,8 @@
     {
       "id": "s2b_probieren",
       "text": {
-        "de": "Edda lässt euch einfach irgendetwas zeichnen. Trau dich.",
-        "en": "Edda lets you draw simply anything. Go on, dare to."
+        "de": "Edda lässt euch irgendetwas zeichnen. Dann werden die Kerzen grau.",
+        "en": "Edda lets you draw anything. Then the candles turn grey."
       },
       "objectives": [
         {
@@ -143,6 +142,16 @@
           "text": {
             "de": "Entdecke im Probier-Modus dein erstes Siegel",
             "en": "Discover your first Sigil in Tinker Mode"
+          }
+        },
+        {
+          "id": "o_kerzen",
+          "kind": "interact",
+          "target": "Graue_Kerzen",
+          "marker": "M103_Kerze",
+          "text": {
+            "de": "Rette alle fünf Kerzen, bevor das Grau sie frisst",
+            "en": "Save all five candles before the grey eats them"
           }
         }
       ],
@@ -187,9 +196,10 @@
           "id": "o_reinklang",
           "kind": "custom",
           "target": "Reinklang_Erfolg",
+          "count": 3,
           "text": {
-            "de": "Pariere einmal perfekt (Reinschein)",
-            "en": "Parry perfectly once (Pure Shine)"
+            "de": "Pariere dreimal perfekt (Reinschein)",
+            "en": "Parry perfectly three times (Pure Shine)"
           }
         }
       ],
@@ -202,18 +212,37 @@
     {
       "id": "s3c_puppen",
       "text": {
-        "de": "Jetzt werfen sie alle. Drei Wellen. Ausweichen erlaubt.",
-        "en": "Now they all throw. Three waves. Dodging allowed."
+        "de": "Jetzt alle. Manche werfen, manche rammen. Und dann kommt der Große.",
+        "en": "Now all of them. Some throw, some ram. And then comes the big one."
       },
       "objectives": [
         {
           "id": "o_puppen",
           "kind": "defeat",
           "target": "Sandsackpuppe",
-          "count": 6,
+          "count": 5,
           "text": {
-            "de": "Besiege die Übungspuppen",
-            "en": "Defeat the training dummies"
+            "de": "Besiege die Werferpuppen",
+            "en": "Defeat the throwing dummies"
+          }
+        },
+        {
+          "id": "o_rammen",
+          "kind": "defeat",
+          "target": "Rammpuppe",
+          "count": 5,
+          "text": {
+            "de": "Besiege die Rammpuppen",
+            "en": "Defeat the ram dummies"
+          }
+        },
+        {
+          "id": "o_goliath",
+          "kind": "defeat",
+          "target": "Puppen_Goliath",
+          "text": {
+            "de": "Bring Grells Goliath zu Fall",
+            "en": "Bring down Grell's Goliath"
           }
         }
       ],
@@ -226,8 +255,8 @@
     {
       "id": "s4_abend",
       "text": {
-        "de": "Abend im Gemeinschaftsraum. Lio hat etwas vor.",
-        "en": "Evening in the common room. Lio is up to something."
+        "de": "Abend im Gemeinschaftsraum. Lio hat etwas vor. Und noch jemand.",
+        "en": "Evening in the common room. Lio is up to something. And so is someone else."
       },
       "objectives": [
         {
@@ -238,6 +267,16 @@
           "text": {
             "de": "Sprich mit Lio am Kamin",
             "en": "Talk to Lio by the fireplace"
+          }
+        },
+        {
+          "id": "o_falter",
+          "kind": "interact",
+          "target": "Grauer_Falter",
+          "marker": "M103_Falter",
+          "text": {
+            "de": "Jag den grauen Falter",
+            "en": "Chase the grey moth"
           }
         }
       ],

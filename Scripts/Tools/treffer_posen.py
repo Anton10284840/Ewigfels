@@ -80,7 +80,35 @@ POSEN = {
         k(0.74, neig=-10, z=81, beuge=22, kopf=0, sl=24, bl=20, el=48, sr=20, br=26, er=56, ikl=1, ikr=1, fry=20, frz=4, fly=8, ruhe=0.3),
         k(1.00, z=90, ruhe=1, ikl=1, ikr=1),
     ],
+    # Anrempeln: Leute weichen mit zwei Schritten zurück oder zur Seite, die Hände gehen kurz hoch; die Spielfigur schiebt die Schulter vor
+    "Zurueck": [
+        k(0.00, z=90, ruhe=1, ikl=1, ikr=1),
+        k(0.10, neig=7, z=88, beuge=-6, twist=10, kopf=14, kdreh=-8, sl=26, bl=22, el=62, sr=18, br=26, er=66, ikl=1, ikr=1, fry=-8, frz=8, ruhe=0.1),
+        k(0.24, neig=9, z=85, beuge=2, twist=14, kopf=8, kdreh=-10, sl=44, bl=22, el=88, sr=36, br=26, er=92, ikl=1, ikr=1, fry=-30, frx=-4, dreh=5),
+        k(0.42, neig=3, z=85, beuge=10, twist=8, kopf=4, kdreh=-6, sl=42, bl=18, el=84, sr=36, br=20, er=88, ikl=1, ikr=1, fry=-28, frx=-4, fly=-14, flz=8, dreh=4),
+        k(0.60, neig=-2, z=87, beuge=8, twist=3, kopf=2, sl=28, bl=14, el=60, sr=24, br=16, er=62, ikl=1, ikr=1, fry=-12, frz=5, fly=-10, ruhe=0.35),
+        k(0.90, z=90, ruhe=1, ikl=1, ikr=1),
+    ],
+    "Seite_Links": [
+        k(0.00, z=90, ruhe=1, ikl=1, ikr=1),
+        k(0.10, kipp=5, z=88, seite=-8, twist=12, kopf=6, kdreh=14, sl=14, bl=34, el=48, sr=22, br=16, er=64, ikl=1, ikr=1, flx=10, flz=8, ruhe=0.1),
+        k(0.24, kipp=7, z=84, seite=-4, twist=16, kopf=4, kdreh=16, sl=20, bl=40, el=58, sr=38, br=16, er=88, ikl=1, ikr=1, flx=32, frx=2),
+        k(0.42, kipp=2, z=85, seite=5, twist=10, kopf=4, kdreh=10, sl=22, bl=26, el=62, sr=34, br=14, er=80, ikl=1, ikr=1, flx=26, frx=14, frz=8),
+        k(0.60, z=88, seite=3, twist=4, kdreh=4, sl=14, bl=16, el=44, sr=20, br=12, er=54, ikl=1, ikr=1, flx=10, flz=4, frx=8, ruhe=0.4),
+        k(0.88, z=90, ruhe=1, ikl=1, ikr=1),
+    ],
+    "Schulter": [
+        k(0.00, z=90, ruhe=1, ikl=1, ikr=1),
+        k(0.08, z=90, neig=-6, beuge=10, twist=-22, seite=5, kopf=8, kdreh=14, sl=12, bl=14, el=74, sr=-14, br=20, er=44, ikl=1, ikr=1, ruhe=0.1),
+        k(0.20, z=90, neig=-4, beuge=12, twist=-30, seite=7, kopf=6, kdreh=20, sl=20, bl=12, el=88, sr=-22, br=24, er=40, ikl=1, ikr=1),
+        k(0.36, z=90, neig=2, beuge=2, twist=12, seite=-3, kopf=2, kdreh=6, sl=2, bl=18, el=52, sr=10, br=18, er=50, ikl=1, ikr=1, ruhe=0.3),
+        k(0.60, z=90, ruhe=1, ikl=1, ikr=1),
+    ],
 }
+# rechts = links gespiegelt: Seiten tauschen, Drehungen um die Hochachse und seitliche Werte umkehren
+_paar = {a + "l": a + "r" for a in ("h", "a", "k", "s", "b", "e", "ik")} | {"flx": "frx", "fly": "fry", "flz": "frz"}
+_paar |= {b: a for a, b in _paar.items()}
+POSEN["Seite_Rechts"] = [(t, {_paar.get(n, n): -v if n in ("dreh", "kipp", "twist", "seite", "kdreh", "flx", "frx") else v for n, v in w.items()}) for t, w in POSEN["Seite_Links"]]
 
 
 # ---------- Rechnen ----------

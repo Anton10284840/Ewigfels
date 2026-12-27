@@ -244,8 +244,14 @@
   {
    "line": 49,
    "kind": "line",
-   "de": "Sie hat „gut“ gesagt! Zu dir! Schreib dir das Datum auf!",
-   "en": "She said “good”! To you! Write down the date!"
+   "de": "Sie hat „gut“ gesagt! Zu dir! Schreib dir das ... äh. Magistra? Jetzt sind ALLE Kerzen grau.",
+   "en": "She said “good”! To you! Write down the ... er. Magistra? Now ALL the candles are grey."
+  },
+  {
+   "line": 51,
+   "kind": "line",
+   "de": "Schnippen. Alle fünf. SOFORT.",
+   "en": "Snap. All five. AT ONCE."
   }
  ]
 }

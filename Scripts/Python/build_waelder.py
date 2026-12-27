@@ -4,7 +4,7 @@ Baut die drei Wälder nach Content/Data/World/Waelder.json (Plan: wald_plan.py, 
   Froehlich  eigene Karte L_Wald_Froehlich,  Duester  eigene Karte L_Wald_Duester
 Alles Gesetzte trägt den Tag Wald_<Name> und wird beim nächsten Lauf ersetzt. Pflanzen stehen als Instanzen (ein Objekt je Teil).
 
-Im Editor (Cmd):  py "<Projekt>/Scripts/Python/build_waelder.py" [material] [import] [Magisch] [Froehlich] [Duester]   (ohne Angabe: alles)
+Im Editor (Cmd):  py "<Projekt>/Scripts/Python/build_waelder.py" [material] [import] [Magisch] [Froehlich] [Duester] [flucht]   (ohne Angabe: alles)
 FBX-Ordner: Saved/Waelder. Ablauf und Prüfliste: docs/WAELDER_BAU.md
 """
 import copy
@@ -12,6 +12,7 @@ import importlib
 import json
 import math
 import os
+import random
 import sys
 
 import unreal
@@ -291,7 +292,7 @@ class Pflanzer:
         a = self.quader((x0 + x1) / 2, 0, 0, (x1 - x0, b, 60), "Klangzone", "Klang")
         a.static_mesh_component.set_collision_profile_name("NoCollision")   # set_collision_enabled hält nicht: beim Laden gilt sonst wieder die Einstellung des Modells
         a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
-        a.set_editor_property("tags", list(a.tags) + [unreal.Name("Klang." + self.tag)])
+        a.set_editor_property("tags", list(a.tags) + [unreal.Name("Klang.Wald_" + self.name)])
 
     def quader(self, x, y, yaw, groesse, label, ordner):
         a = self.eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Cube"), unreal.Vector(x * 100, y * 100, 1000), unreal.Rotator(roll=0, pitch=0, yaw=yaw))
@@ -300,6 +301,15 @@ class Pflanzer:
         for k in ("visible", "cast_shadow"):
             a.static_mesh_component.set_editor_property(k, False)
         return self.marke(a, ordner, label)
+
+    def schwade(self, i, x, y, z, radius, dicht):
+        a = self.eas.spawn_actor_from_class(unreal.LocalFogVolume, unreal.Vector(x * 100, y * 100, z * 100))
+        a.set_actor_scale3d(unreal.Vector(radius / 5.0, radius / 5.0, 0.55))   # Grundkugel 5 m, flach am Boden
+        c = a.get_component_by_class(unreal.LocalFogVolumeComponent)
+        szene.setp(c, "radial_fog_extinction", dicht)
+        szene.setp(c, "height_fog_extinction", dicht)
+        szene.setp(c, "fog_albedo", szene.col((0.80, 0.90, 0.88)))
+        self.marke(a, "Nebel", "Schwade_%02d" % i)
 
     def eigene_karte(self):
         """Licht, Nebel, Spielstart, Wegfindung und Rand für Wälder mit eigener Karte."""
@@ -313,13 +323,7 @@ class Pflanzer:
                 a.set_editor_property("tags", list(a.tags) + [unreal.Name("Stimmung")])
         for i, (x, quer, radius, dicht) in enumerate(self.cfg.get("nebel", [])):
             y = self.plan.weg_y(x) + quer
-            a = self.eas.spawn_actor_from_class(unreal.LocalFogVolume, unreal.Vector(x * 100, y * 100, self.plan.hoehe(x, y) * 100))
-            a.set_actor_scale3d(unreal.Vector(radius / 5.0, radius / 5.0, 0.55))   # Grundkugel 5 m, flach am Boden
-            c = a.get_component_by_class(unreal.LocalFogVolumeComponent)
-            szene.setp(c, "radial_fog_extinction", dicht)
-            szene.setp(c, "height_fog_extinction", dicht)
-            szene.setp(c, "fog_albedo", szene.col((0.80, 0.90, 0.88)))
-            self.marke(a, "Nebel", "Schwade_%02d" % i)
+            self.schwade(i, x, y, self.plan.hoehe(x, y), radius, dicht)
         x, quer, yaw = self.cfg["start"]
         y = self.plan.weg_y(x) + quer
         a = self.eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(x * 100, y * 100, self.plan.hoehe(x, y) * 100 + 110), unreal.Rotator(roll=0, pitch=0, yaw=yaw + self.plan.weg_yaw(x)))
@@ -336,6 +340,52 @@ class Pflanzer:
         out = [{"name": k["name"], "loc": [k["x"] * 100, k["y"] * 100, k["z"] * 100], "rot": [k["neigung"], k["dreh"]], "fov": k["fov"]} for k in self.plan.kameras()]
         with open(os.path.join(SAVED, self.tag + "_Kameras.json"), "w", encoding="utf-8") as f:
             json.dump({"kameras": out}, f, indent=1)
+
+
+class Fluchtwald(Pflanzer):
+    """Der düstere Wald noch einmal auf der Hof-Karte, für die Flucht in M101 (gleicher Ort wie in anfang_welt.py)."""
+    ORT, LAGER, DICHTER = (-450, -900, -39), 40, ("Duerrgras", "Toter Farn", "Laubreste")
+
+    def __init__(self):
+        super().__init__("Duester")
+        self.tag = szene.TAG = "Wald_Flucht"
+        szene.MAP_PATH = "/Game/Maps/L_Benchmark_Hof"
+
+    def instanzen(self, teil, orte):
+        a, b, c = self.ORT
+        return super().instanzen(teil, [(x + a, y + b, z + c, yaw, s) for x, y, z, yaw, s in orte])
+
+    def quader(self, x, y, yaw, groesse, label, ordner):
+        q = super().quader(x + self.ORT[0], y + self.ORT[1], yaw, groesse, label, ordner)
+        q.add_actor_world_offset(unreal.Vector(0, 0, self.ORT[2] * 100), False, False)
+        return q
+
+    def los(self):
+        szene.clear(self.eas)
+        rng, je = random.Random(7), {"Boden_Duester": [(0, 0, 0, 0, 1)]}
+        lager = (self.LAGER, self.plan.weg_y(self.LAGER))
+        for teil, x, y, z, yaw, s, gruppe in self.plan.teile():
+            if teil == "Schild_Artig" or math.dist((x, y), lager) < (2.5 if gruppe == "Laubreste" else 8.5):
+                continue
+            je.setdefault(teil, []).append((x, y, z, yaw, s))
+            for _ in range(3 if gruppe in self.DICHTER else 0):
+                u, v = x + rng.gauss(0, 1.3), y + rng.gauss(0, 1.3)
+                if abs(v - self.plan.weg_y(u)) > 1.7 and math.dist((u, v), lager) > (2.5 if gruppe == "Laubreste" else 7):
+                    je[teil].append((u, v, z + self.plan.hoehe(u, v) - self.plan.hoehe(x, y), rng.uniform(0, 360), s * rng.uniform(0.7, 1.05)))
+        for ende, aus in ((0, -1), (self.plan.gelaende["lang"], 1)):   # die Wegenden liegen offen: Findlinge davor, dahinter Fichten
+            mitte = self.plan.weg_y(ende)
+            for quer, fels in ((-5, "Fels_C"), (-1.6, "Fels_A"), (2, "Fels_C"), (5.5, "Fels_B")):
+                je[fels].append((ende - aus * rng.uniform(0, 1.5), mitte + quer, -0.5, rng.uniform(0, 360), rng.uniform(1.7, 2.3)))
+            for i in range(70):
+                x, y, art = ende + aus * rng.uniform(1, 22), mitte + rng.uniform(-38, 38), rng.choice("ABC")
+                stamm = (x, y, rng.uniform(-3, -0.5), rng.uniform(0, 360), rng.uniform(0.9, 1.35))
+                je["Kahlfichte_" + art].append(stamm)
+                je["Laub_Kahlfichte_" + art].append(stamm)
+        n = sum(self.instanzen(t, o) for t, o in je.items())
+        for i, (x, quer, radius, dicht) in enumerate(self.cfg["nebel"]):
+            self.schwade(i, x + self.ORT[0], self.plan.weg_y(x) + quer + self.ORT[1], self.plan.hoehe(x, self.plan.weg_y(x) + quer) + self.ORT[2], radius, dicht)
+        self.klangzone()
+        log("Fluchtwald: %d Teile als %d Objekte" % (n, len(je)))
 
 
 def mische(basis, neu):
@@ -358,8 +408,7 @@ def main():
     if "import" in args:
         ak.do_import()
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-    for name in waelder:
-        p = Pflanzer(name)
+    for p in (Fluchtwald() if w == "flucht" else Pflanzer(w) for w in waelder + ["flucht"] * ("flucht" in args)):
         if szene.open_map(les):
             p.los()
             les.save_current_level()

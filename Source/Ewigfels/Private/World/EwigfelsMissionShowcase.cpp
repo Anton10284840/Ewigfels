@@ -4,6 +4,7 @@
 // Saved/Screenshots/Mission und Bilder pro Sekunde ins Log unter "[Mission-Test]". Nur Entwicklungs-Builds.
 
 #include "Character/EwigfelsCharacter.h"
+#include "Combat/EwigfelsCombatComponent.h"
 #include "UI/EwigfelsCharacterCreator.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionDirector.h"
@@ -12,6 +13,7 @@
 #include "Misc/Parse.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
+#include "Containers/Ticker.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -104,6 +106,103 @@ namespace
 			{
 				World->GetTimerManager().SetTimer(T->Timer, FTimerDelegate::CreateLambda([T]() { StepTour(T); }), 1.f, true);
 			}
+		}));
+
+	/** Eine Einstellung des Missionsfilms: Etappe, Dauer in s und die Punkte, die die Figur dabei abläuft. */
+	struct FFilmShot
+	{
+		FName Stage;
+		float Seconds = 6.f;
+		TArray<FVector2D> Way;
+	};
+
+	void RunMissionFilm(UWorld* World, FName Quest, TArray<FFilmShot> Shots, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(World);
+		if (!World)
+		{
+			return;
+		}
+		UEwigfelsCreatorSubsystem* Creator = PC && PC->GetLocalPlayer() ? PC->GetLocalPlayer()->GetSubsystem<UEwigfelsCreatorSubsystem>() : nullptr;
+		const bool bCreator = Creator && Creator->IsOpen();
+		if (bCreator && World->GetTimeSeconds() > 6.f)
+		{
+			Creator->Edit([](FEwigfelsAppearance& Look) { Look.Name = TEXT("Testfigur"); });
+			Creator->Confirm();
+		}
+		if (bCreator || !Hero || !Director || World->GetTimeSeconds() < 10.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, Quest, Shots, bQuit]() { RunMissionFilm(World, Quest, Shots, bQuit); }), 1.f, false);
+			return;
+		}
+		if (Shots.IsEmpty())
+		{
+			if (bQuit) { FPlatformMisc::RequestExit(false); }
+			return;
+		}
+		const FFilmShot Shot = Shots[0];
+		Shots.RemoveAt(0);
+		UE_LOG(LogTemp, Display, TEXT("[Mission-Film] %s: %d"), *Shot.Stage.ToString(), Director->StartMission(Quest, Shot.Stage));
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+			[WeakWorld = TWeakObjectPtr<UWorld>(World), WeakPC = TWeakObjectPtr<APlayerController>(PC), WeakHero = TWeakObjectPtr<AEwigfelsCharacter>(Hero), Quest, Shot, Shots, bQuit,
+				Start = World->GetTimeSeconds() + 2.0, Next = 0, Frame = 0](float DeltaSeconds) mutable
+			{
+				if (!WeakWorld.IsValid() || !WeakPC.IsValid() || !WeakHero.IsValid())
+				{
+					return false;
+				}
+				const double Time = WeakWorld->GetTimeSeconds() - Start; // erst wird umgeblendet
+				if (Time < 0.0)
+				{
+					return true;
+				}
+				if (Time > Shot.Seconds)
+				{
+					RunMissionFilm(WeakWorld.Get(), Quest, Shots, bQuit);
+					return false;
+				}
+				if (UEwigfelsCombatComponent* Combat = WeakHero->FindComponentByClass<UEwigfelsCombatComponent>())
+				{
+					Combat->SetInvulnerableFor(1.f);
+				}
+				if (Shot.Way.IsValidIndex(Next))
+				{
+					const FVector To = (FVector(Shot.Way[Next], 0.0) - WeakHero->GetActorLocation()) * FVector(1.0, 1.0, 0.0);
+					if (To.Size() < 120.0) { ++Next; }
+					FRotator Look = FMath::RInterpTo(WeakPC->GetControlRotation(), To.Rotation(), DeltaSeconds, 2.f);
+					Look.Pitch = -6.0;
+					WeakPC->SetControlRotation(Look);
+					WeakHero->AddMovementInput(To.GetSafeNormal());
+				}
+				FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Film/Mission/%s_%04d.png"), *Shot.Stage.ToString(), Frame++), true, false);
+				return true;
+			}));
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GMissionFilm(TEXT("Ewigfels.Test.Missionsfilm"), TEXT("Etappen als Bildfolge nach Saved/Film/Mission: <Quest> <Etappe>:<Sekunden>[:x/y/x/y …] … [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			TArray<FFilmShot> Shots;
+			for (int32 i = 1; i < Args.Num(); ++i)
+			{
+				TArray<FString> Parts, Points;
+				if (Args[i].ParseIntoArray(Parts, TEXT(":")) < 2)
+				{
+					continue;
+				}
+				FFilmShot& Shot = Shots.AddDefaulted_GetRef();
+				Shot.Stage = FName(*Parts[0]);
+				Shot.Seconds = FCString::Atof(*Parts[1]);
+				if (Parts.Num() > 2) { Parts[2].ParseIntoArray(Points, TEXT("/")); }
+				for (int32 k = 0; k + 1 < Points.Num(); k += 2)
+				{
+					Shot.Way.Emplace(FCString::Atod(*Points[k]), FCString::Atod(*Points[k + 1]));
+				}
+			}
+			if (Args.Num() > 0) { RunMissionFilm(World, FName(*Args[0]), Shots, Args.Contains(TEXT("quit"))); }
 		}));
 
 	// Läuft den Weg einer Begleitfigur ab (Lios Weg zum Tor) und meldet, ob jemand hängen bleibt

@@ -126,7 +126,7 @@ def farbe(hexa):
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 sc = bpy.context.scene
-for e in filter(da, W["scenery"]):
+for e in (e for e in W["scenery"] if da(e) and e.get("mesh")):
     loc = list(e["loc"])
     if e.get("circle"):
         a = e.get("phase", 0) * 2 * math.pi

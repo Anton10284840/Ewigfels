@@ -3,8 +3,21 @@
 [set SpeakerName.Edda "Magistra Vornholt"]
 [set SpeakerName.Lio "Lio"]
 ===
-Edda: ...
+Lio: Moment. Sie waren doch eben noch auf der ANDEREN Seite vom See!
+Edda: Ich kenne eine Abkürzung.
+[if {flag.M101_Riss_Erzaehlt} > 0]
+    Edda: Kord hat gesehen, was Sie können. Er wird es weitertragen. Ab heute sind Sie kein Gerücht mehr.
+[else]
+    Edda: Kord fiel um, ohne dass ihn etwas berührt hat. Zugluft, nehme ich an.
+[endif]
+  * Was wollen die von mir?
+    Edda: Dasselbe wie alle, die Angst haben. Dass es aufhört.
+  * Ich wollte nicht, dass jemand verletzt wird.
+    [event emotion `soft`]
+    Edda: Behalten Sie das. Es ist mehr wert als die Kraft.
+  * Kriege ich hier was zu essen?
+    Lio: Endlich stellt jemand die richtigen Fragen.
 [event camera `closeup`]
-Edda: Sie sind spät. Wie immer.
+Edda: Kommen Sie. Sie sind spät. Wie immer.
 [event emotion `surprised`]
 Lio: Wie immer?

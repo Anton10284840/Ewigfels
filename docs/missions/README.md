@@ -17,7 +17,7 @@ Jede Mission hat dieselben Felder wie im Master-Prompt verlangt: **Ziel, Ablauf,
 
 ## 1. Die Geschichte in fünf Sätzen
 
-1. **Akt 1:** Ein Waisenkind kommt an die schönste Schule der Welt, findet Freunde und entdeckt, dass in ihm eine verbotene Rune schläft, die die Welt farblos macht.
+1. **Akt 1:** Ein Kind mit einer Kraft, die sonst keiner hat, flieht in den Wald, wächst dort auf, kommt an die schönste Schule der Welt, findet Freunde und entdeckt, dass in ihm eine verbotene Rune schläft, die die Welt farblos macht.
 2. **Akt 2:** Eine Sekte, die alle Magie beenden will, jagt das Kind, und unter ihren Kämpfern ist die verschollene Schwester seines besten Freundes.
 3. **Akt 3:** Auf einer Reise durch Velmark erfährt es, dass seine Lehrerin seine Heimatstadt ausgelöscht hat und dass die verbotene Rune nicht nur löschen, sondern auch **neu prägen** kann.
 4. **Akt 4:** Der liebste Lehrer der Schule öffnet dem Feind die Tore, die Akademie brennt, und das Kollegium zeigt sein wahres Gesicht.

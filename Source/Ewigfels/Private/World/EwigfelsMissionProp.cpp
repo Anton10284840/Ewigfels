@@ -4,6 +4,7 @@
 #include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Character/EwigfelsCharacter.h"
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
+#include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "UI/EwigfelsRuneLock.h"
@@ -27,6 +28,12 @@ namespace
 {
 	const FLinearColor MothColor(1.f, 0.86f, 0.5f);
 	constexpr float RunnerHomeSeconds = 2.2f;
+	constexpr float RunnerReturnSeconds = 1.5f;
+	constexpr int32 PuzzleTimedTries = 2;  // so oft darf die Zeit ablaufen, dann kommt der Tipp
+	constexpr int32 PuzzleLinkedTries = 9; // so viele Griffe ohne Lösung
+	constexpr float RiftFizzleSeconds = 2.5f;
+	const FLinearColor RiftColor(0.72f, 0.42f, 1.f);
+	const FLinearColor EmberColor(0.35f, 0.4f, 0.55f);
 	constexpr float PropReach = 420.f; // Prüfung auf dem Server, etwas großzügiger als der Fokus der Figur (280)
 }
 
@@ -101,6 +108,12 @@ bool AEwigfelsMissionProp::IsRunner() const
 	return Def && Def->Kind == TEXT("runner");
 }
 
+bool AEwigfelsMissionProp::IsRift() const
+{
+	const FEwigfelsMissionProp* Def = GetDef();
+	return Def && Def->Kind == TEXT("rift");
+}
+
 FVector AEwigfelsMissionProp::GetSpot() const
 {
 	const FEwigfelsMissionProp* Def = GetDef();
@@ -168,7 +181,7 @@ void AEwigfelsMissionProp::BeginPlay()
 			Stand->SetStaticMesh(Mesh);
 			Stand->SetVisibility(true);
 		}
-		else if (Def->FlameHeight > 60.f && Def->Strokes == 0)
+		else if (Def->FlameHeight > 60.f && Def->Strokes == 0 && !IsRift())
 		{
 			// Ohne Modell: schlichter Pfahl
 			Stand->SetStaticMesh(EwigfelsSpellVisuals::GetShape(TEXT("cylinder")));
@@ -182,13 +195,184 @@ void AEwigfelsMissionProp::BeginPlay()
 		Light->SetRelativeLocation(FlameOffset);
 		// Stehlampe: die Umkreis-Suche soll den Fuß finden, nicht die Flamme in 3 m Höhe
 		Trigger->SetSphereRadius(80.f);
-		if (IsRunner())
+		if (IsRunner() || IsRift())
 		{
 			SetActorTickEnabled(true);
 		}
 	}
+	if (HasAuthority() && GetPuzzle() && Def->bLit)
+	{
+		SetLit(true);
+	}
 	ShownStep = Step;
 	RefreshLook();
+}
+
+const FEwigfelsMissionPuzzle* AEwigfelsMissionProp::GetPuzzle() const
+{
+	const FEwigfelsMissionDef* Mission = FEwigfelsMissionDef::Find(MissionId);
+	const FEwigfelsMissionProp* Def = Mission ? Mission->FindProp(PropId) : nullptr;
+	return Def && !Def->Puzzle.IsNone() ? Mission->FindPuzzle(Def->Puzzle) : nullptr;
+}
+
+TArray<AEwigfelsMissionProp*> AEwigfelsMissionProp::GetPeers() const
+{
+	TArray<AEwigfelsMissionProp*> Peers;
+	const FEwigfelsMissionPuzzle* Puzzle = GetPuzzle();
+	for (TActorIterator<AEwigfelsMissionProp> It(GetWorld()); Puzzle && It; ++It)
+	{
+		if (It->GetPuzzle() == Puzzle)
+		{
+			Peers.Add(*It);
+		}
+	}
+	return Peers;
+}
+
+void AEwigfelsMissionProp::SetLit(bool bLit)
+{
+	if (bDone != bLit)
+	{
+		bDone = bLit;
+		Step = bLit ? 1 : 0;
+		ForceNetUpdate();
+		OnRep_State();
+	}
+}
+
+void AEwigfelsMissionProp::UsePuzzle(const FEwigfelsMissionProp& Def, const FEwigfelsMissionPuzzle& Puzzle)
+{
+	const TArray<AEwigfelsMissionProp*> Peers = GetPeers();
+	const FLinearColor Color = LitColor;
+	const bool bLinked = Def.Links.Num() > 0;
+	SetLit(!bLinked || !bDone);
+	for (AEwigfelsMissionProp* Peer : Peers)
+	{
+		if (Def.Links.Contains(Peer->PropId))
+		{
+			Peer->LitColor = Color;
+			Peer->SetLit(!Peer->bDone);
+		}
+	}
+	AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld());
+	const bool bSolved = !Peers.ContainsByPredicate([](const AEwigfelsMissionProp* P) { return !P->bDone; });
+	if (!bSolved)
+	{
+		if (Puzzle.Seconds > 0.f && !Peers.ContainsByPredicate([this](const AEwigfelsMissionProp* P) { return P != this && P->bDone; }))
+		{
+			GetWorldTimerManager().SetTimer(PuzzleTimer, this, &AEwigfelsMissionProp::HandleTimeUp, Puzzle.Seconds, false);
+		}
+		if (bLinked)
+		{
+			for (AEwigfelsMissionProp* Peer : Peers) { ++Peer->Tries; }
+		}
+		const FText& Line = bLinked && Tries % PuzzleLinkedTries == 0 ? Puzzle.Hint : (Def.Says.Num() > 0 ? Def.Says[0] : FText::GetEmpty());
+		if (Director && !Line.IsEmpty())
+		{
+			Director->Say(Line, 3.f);
+		}
+		return;
+	}
+	for (AEwigfelsMissionProp* Peer : Peers)
+	{
+		GetWorldTimerManager().ClearTimer(Peer->PuzzleTimer);
+		Peer->Trigger->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
+	if (Director)
+	{
+		Director->Say(Puzzle.Solved, 3.5f);
+	}
+	if (UEwigfelsQuestSubsystem* Quests = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr)
+	{
+		Quests->ReportEvent(Puzzle.Report, Puzzle.Target);
+	}
+}
+
+void AEwigfelsMissionProp::UseRift(const FEwigfelsMissionProp& Def, APawn& User)
+{
+	const int32 Attempt = Step;
+	const bool bFizzle = Attempt < Def.Fizzles;
+	if (!bFizzle)
+	{
+		UEwigfelsSpellCasterComponent* Caster = User.FindComponentByClass<UEwigfelsSpellCasterComponent>();
+		if (!Caster || Caster->CastFromWorld(Def.Spell) != EEwigfelsCastFailReason::None)
+		{
+			return; // gerade beschäftigt: der Riss bleibt offen
+		}
+	}
+	Step = static_cast<uint8>(FMath::Min(Attempt + 1, 250));
+	bDone = true;
+	Trigger->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GetWorldTimerManager().SetTimer(RiftTimer, this, &AEwigfelsMissionProp::HandleRecharged, bFizzle ? RiftFizzleSeconds : Def.Recharge, false);
+	ForceNetUpdate();
+	OnRep_State();
+	AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld());
+	if (Director && Def.Says.IsValidIndex(Attempt))
+	{
+		Director->Say(Def.Says[Attempt], 3.5f);
+	}
+	UEwigfelsQuestSubsystem* Quests = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr;
+	if (Quests && !Def.Target.IsEmpty())
+	{
+		Quests->ReportEvent(Def.Report, Def.Target);
+	}
+}
+
+void AEwigfelsMissionProp::HandleRecharged()
+{
+	bDone = false;
+	Trigger->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	ForceNetUpdate();
+	OnRep_State();
+}
+
+void AEwigfelsMissionProp::TickRift(const FEwigfelsMissionProp& Def)
+{
+	if (bDone)
+	{
+		return;
+	}
+	// Ruhiges Atmen = die Kraft gehorcht. Hartes Flackern = sie wird versagen.
+	const float T = GetWorld()->GetTimeSeconds();
+	const float Pulse = Step < Def.Fizzles
+		? (FMath::Sin(T * 23.f) + FMath::Sin(T * 37.f) > 0.3f ? 1.f : 0.25f)
+		: 0.9f + 0.1f * FMath::Sin(T * 2.4f);
+	Flame->SetRelativeScale3D(FVector(0.03f, 0.16f, 1.1f) * Pulse);
+	Light->SetIntensity(280.f * Pulse);
+}
+
+void AEwigfelsMissionProp::HandleTimeUp()
+{
+	const FEwigfelsMissionPuzzle* Puzzle = GetPuzzle();
+	const TArray<AEwigfelsMissionProp*> Peers = GetPeers();
+	if (!Puzzle || !Peers.ContainsByPredicate([](const AEwigfelsMissionProp* P) { return !P->bDone; }))
+	{
+		return;
+	}
+	for (AEwigfelsMissionProp* Peer : Peers)
+	{
+		++Peer->Tries;
+		Peer->SetLit(false);
+	}
+	if (AEwigfelsMissionDirector* Director = AEwigfelsMissionDirector::Find(GetWorld()))
+	{
+		Director->Say(Tries >= PuzzleTimedTries && !Puzzle->Hint.IsEmpty() ? Puzzle->Hint : Puzzle->Fail, 3.5f);
+	}
+}
+
+void AEwigfelsMissionProp::TickBurnDown(const FEwigfelsMissionPuzzle& Puzzle)
+{
+	// Alle Flammen schrumpfen gemeinsam, gerechnet ab der ersten: daran sieht man die Restzeit
+	float First = GetWorld()->GetTimeSeconds();
+	bool bAll = true;
+	for (const AEwigfelsMissionProp* Peer : GetPeers())
+	{
+		bAll &= Peer->bDone;
+		First = Peer->bDone ? FMath::Min(First, Peer->LitAt) : First;
+	}
+	const float Left = bAll ? 1.f : FMath::Clamp(1.f - (GetWorld()->GetTimeSeconds() - First) / Puzzle.Seconds, 0.f, 1.f);
+	Flame->SetRelativeScale3D(FVector(0.1f, 0.1f, 0.15f) * (bDone ? 0.35f + 0.65f * Left : 0.5f));
+	Light->SetIntensity(bDone ? 450.f * (0.25f + 0.75f * Left) : 0.f);
 }
 
 void AEwigfelsMissionProp::Tick(float DeltaSeconds)
@@ -202,6 +386,19 @@ void AEwigfelsMissionProp::Tick(float DeltaSeconds)
 	if (IsRunner())
 	{
 		TickRunner(*GetDef());
+		return;
+	}
+	if (IsRift())
+	{
+		TickRift(*GetDef());
+		return;
+	}
+	if (!IsMoth())
+	{
+		if (const FEwigfelsMissionPuzzle* Puzzle = GetPuzzle())
+		{
+			TickBurnDown(*Puzzle);
+		}
 		return;
 	}
 	// Flatterflug um den aktuellen Platz (rein optisch, jede Maschine für sich)
@@ -220,14 +417,14 @@ void AEwigfelsMissionProp::Tick(float DeltaSeconds)
 FText AEwigfelsMissionProp::GetInteractPrompt_Implementation() const
 {
 	const FEwigfelsMissionProp* Def = GetDef();
-	return Def && !bDone && !IsRunes() ? Def->Prompt : FText::GetEmpty();
+	return Def && (!bDone || Def->Links.Num() > 0) && !IsRunes() ? Def->Prompt : FText::GetEmpty();
 }
 
 void AEwigfelsMissionProp::Interact_Implementation(APawn* InstigatorPawn)
 {
 	AEwigfelsCharacter* Player = Cast<AEwigfelsCharacter>(InstigatorPawn);
 	const FEwigfelsMissionProp* Def = GetDef();
-	if (bDone || !Player || !Def)
+	if (!Player || !Def || (bDone && Def->Links.Num() == 0))
 	{
 		return;
 	}
@@ -252,11 +449,12 @@ void AEwigfelsMissionProp::Interact_Implementation(APawn* InstigatorPawn)
 void AEwigfelsMissionProp::Perform(APawn* User)
 {
 	AEwigfelsCharacter* Player = Cast<AEwigfelsCharacter>(User);
-	if (bDone || !Player)
+	const FEwigfelsMissionProp* Def = GetDef();
+	if (!Player || !Def || (bDone && Def->Links.Num() == 0))
 	{
 		return;
 	}
-	if (!IsMoth())
+	if (!IsMoth() && !IsRift())
 	{
 		// Schnippen, sofort beim eigenen Spieler sichtbar
 		Player->PlayAnimMontage(Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(EwigfelsSpells::GestureMontagePath(TEXT("flick")))));
@@ -275,15 +473,25 @@ void AEwigfelsMissionProp::Use(APawn* User)
 {
 	const FEwigfelsMissionProp* Def = GetDef();
 	const float Now = GetWorld()->GetTimeSeconds();
-	if (!HasAuthority() || !Def || !User || bDone || IsRunes() || Now - LastUseTime < 0.6f
+	if (!HasAuthority() || !Def || !User || (bDone && Def->Links.Num() == 0) || IsRunes() || Now - LastUseTime < 0.6f
 		|| FVector::Dist(User->GetActorLocation(), GetActorLocation()) > PropReach)
 	{
 		return;
 	}
 	LastUseTime = Now;
+	if (IsRift())
+	{
+		UseRift(*Def, *User);
+		return;
+	}
 	if (const UEwigfelsAppearanceComponent* Look = User->FindComponentByClass<UEwigfelsAppearanceComponent>())
 	{
 		LitColor = Look->GetMagicColor();
+	}
+	if (const FEwigfelsMissionPuzzle* Puzzle = GetPuzzle())
+	{
+		UsePuzzle(*Def, *Puzzle);
+		return;
 	}
 	const int32 Attempt = Step;
 	++Step;
@@ -350,7 +558,8 @@ void AEwigfelsMissionProp::TickRunner(const FEwigfelsMissionProp& Def)
 		if (Along <= Leg && Leg > 0.f)
 		{
 			const FRotator Heading(0.f, (To - From).Rotation().Yaw, 0.f);
-			SetActorLocationAndRotation(FMath::Lerp(From, To, Along / Leg), FMath::RInterpTo(GetActorRotation(), Heading, GetWorld()->GetDeltaSeconds(), 7.f));
+			const FVector Goal = FMath::Lerp(From, To, Along / Leg);
+			SetActorLocationAndRotation(Now - ReleasedAt < RunnerReturnSeconds ? FMath::VInterpTo(GetActorLocation(), Goal, GetWorld()->GetDeltaSeconds(), 5.f) : Goal, FMath::RInterpTo(GetActorRotation(), Heading, GetWorld()->GetDeltaSeconds(), 7.f));
 			break;
 		}
 		Along -= Leg;
@@ -363,15 +572,22 @@ void AEwigfelsMissionProp::TickRunner(const FEwigfelsMissionProp& Def)
 void AEwigfelsMissionProp::TickRunes(const FEwigfelsMissionProp& Def)
 {
 	// Unten zeigt die Treppe die Folge vor, eine Rune nach der anderen; gelaufene bleiben hell
-	const float Beat = FMath::Fmod(GetWorld()->GetTimeSeconds() / 0.7f, Def.Spots.Num() + 2.f);
+	const float Beat = FMath::Fmod(GetWorld()->GetTimeSeconds() / Def.Beat, Def.Spots.Num() + 2.f);
 	for (int32 i = 0; i < PlateMats.Num(); ++i)
 	{
 		const bool bRight = Def.Spots.IsValidIndex(i);
 		const bool bWalked = bRight && (bDone || i < Step);
 		const float Show = bRight && Step == 0 && !bDone ? FMath::Clamp(1.f - FMath::Abs(Beat - i - 0.5f) * 1.6f, 0.f, 1.f) : 0.f;
+		// Lügner: Jede falsche Platte zuckt zu ihrer eigenen Zeit rot auf
+		const float Lie = Def.bFakes && !bRight && Step == 0 && !bDone
+			? FMath::Clamp(1.f - FMath::Abs(FMath::Fmod(Beat + i * 1.7f, 5.f) - 2.5f) * 2.f, 0.f, 1.f) : 0.f;
 		if (PlateMats[i])
 		{
-			PlateMats[i]->SetScalarParameterValue(TEXT("Glow"), bWalked ? 5.f : 0.15f + 6.f * Show);
+			PlateMats[i]->SetScalarParameterValue(TEXT("Glow"), bWalked ? 5.f : 0.15f + 6.f * Show + 3.f * Lie);
+			if (Def.bFakes && !bRight)
+			{
+				PlateMats[i]->SetVectorParameterValue(TEXT("Color"), Lie > 0.f ? FLinearColor(1.f, 0.06f, 0.03f) : LitColor);
+			}
 		}
 	}
 	const float Now = GetWorld()->GetTimeSeconds();
@@ -439,11 +655,48 @@ void AEwigfelsMissionProp::RefreshLook()
 		EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), Spark, FRotator::ZeroRotator, IsMoth() ? MothColor : LitColor,
 			FVector(0.05f), FVector(bDone ? 1.1f : 0.25f), bDone ? 0.5f : 0.2f, bDone ? 9000.f : 1500.f, bDone ? 1200.f : 400.f);
 	}
-	if (!bDone || bShownDone)
+	if (IsRift())
+	{
+		if (!bHalo)
+		{
+			bHalo = true;
+			EwigfelsSpellVisuals::ApplyGlow(Flame, RiftColor, 8.f);
+			EwigfelsSpellVisuals::AddHalo(Flame, RiftColor, 110.f, 0.6f);
+			Light->SetLightColor(RiftColor);
+		}
+		Flame->SetVisibility(!bDone, true);
+		if (bDone) { Light->SetIntensity(0.f); }
+		return;
+	}
+	const FEwigfelsMissionPuzzle* Puzzle = GetPuzzle();
+	if (!bDone)
+	{
+		if (Puzzle && IsRunner() && bShownDone)
+		{
+			// Losgerissen: zurück in die Runde
+			ReleasedAt = GetWorld()->GetTimeSeconds();
+			Light->SetIntensity(0.f);
+			SetActorTickEnabled(true);
+		}
+		else if (Puzzle && !IsRunner())
+		{
+			// Aus, aber zu finden: eine schwache Glut bleibt
+			Flame->SetVisibility(false, true); // samt Lichthof
+			Flame->SetVisibility(true);
+			Flame->SetRelativeScale3D(FVector(0.05f, 0.05f, 0.075f));
+			EwigfelsSpellVisuals::ApplyGlow(Flame, EmberColor, 1.2f);
+			Light->SetIntensity(0.f);
+			SetActorTickEnabled(false);
+		}
+		bShownDone = false;
+		return;
+	}
+	if (bShownDone)
 	{
 		return;
 	}
 	bShownDone = true;
+	LitAt = GetWorld()->GetTimeSeconds();
 	if (IsMoth())
 	{
 		// Gefangen: der Falter faltet sich zum Brief
@@ -465,9 +718,18 @@ void AEwigfelsMissionProp::RefreshLook()
 		Stand->SetVisibility(false); // mitgenommen
 		return;
 	}
-	Flame->SetVisibility(true);
+	Flame->SetVisibility(true, true);
+	Flame->SetRelativeScale3D(FVector(0.1f, 0.1f, 0.15f));
 	EwigfelsSpellVisuals::ApplyGlow(Flame, LitColor, 18.f);
-	EwigfelsSpellVisuals::AddHalo(Flame, LitColor, 110.f, 3.f);
+	if (!bHalo)
+	{
+		bHalo = true;
+		EwigfelsSpellVisuals::AddHalo(Flame, LitColor, 110.f, 3.f);
+	}
 	Light->SetLightColor(LitColor);
 	Light->SetIntensity(450.f);
+	if (Puzzle && Puzzle->Seconds > 0.f)
+	{
+		SetActorTickEnabled(true);
+	}
 }

@@ -125,6 +125,22 @@ void AEwigfelsCharacter::Multicast_HitReact_Implementation(FVector_NetQuantizeNo
 	}
 }
 
+void AEwigfelsCharacter::PlayBump(bool bHard)
+{
+	if (IsHitReacting() || IsDodging() || Caster->IsCasting() || Caster->IsShieldUp() || GetWorld()->GetTimeSeconds() < LocalCastPoseUntil)
+	{
+		return;
+	}
+	if (UAnimMontage* Shoulder = Cast<UAnimMontage>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(TEXT("/Game/Animations/Combat/Treffer/AM_Treffer_Schulter.AM_Treffer_Schulter")))))
+	{
+		PlayAnimMontage(Shoulder, bHard ? 1.f : 1.2f);
+	}
+	if (IsLocallyControlled())
+	{
+		AddCameraShake(bHard ? 0.45f : 0.2f, 0.18f);
+	}
+}
+
 void AEwigfelsCharacter::UpdateHitReact()
 {
 	UAnimInstance* Anim = HitMontage && GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;

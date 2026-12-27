@@ -61,6 +61,9 @@ public:
 	/** Nur Server: direkt setzen, ohne Laden-Regeln (Spielstand laden, Tests). Wird trotzdem bereinigt. */
 	void SetAppearanceAuthority(const FEwigfelsAppearance& Look);
 
+	/** Nur Server: andere Figur zeigen (Mission: "Kind" oder "Wald"), None = die eigene. Das gespeicherte Aussehen bleibt unberührt. */
+	void SetFigureAuthority(FName NewFigure);
+
 	/** Letzte Antwort des Servers (für Tests und UI ohne Delegate). false = abgelehnt oder noch keine. */
 	bool GetLastResult(int32& OutPrice, FText& OutReason) const
 	{
@@ -90,6 +93,20 @@ public:
 	/** Charakter-Editor öffnen, wenn die Figur noch nicht erstellt ist. false = Profil/Standard automatisch nehmen (Tests). */
 	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
 	bool bOpenCreatorOnStart = true;
+
+	/** Netz der Kinderfigur (gleiches Skelett wie die Spielfigur, der Kopf wird in ihrem Nachbearbeitungs-Animationsbaum größer). */
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
+	FSoftObjectPath ChildMesh = FSoftObjectPath(TEXT("/Game/Characters/Player/Kind/SK_Spieler_Kind.SK_Spieler_Kind"));
+
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
+	float ChildScale = 0.7f;
+
+	/** Als Teenager im Wald: geflickte Waldkleidung statt der eigenen. */
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
+	FSoftObjectPath ForestMesh = FSoftObjectPath(TEXT("/Game/Characters/Player/Body/SK_Body_K_Wald.SK_Body_K_Wald"));
+
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
+	float TeenScale = 0.94f;
 
 	/** Mesh eines Stimmrings (Metall + Quarz über Material-Parameter). */
 	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
@@ -125,7 +142,7 @@ private:
 	void ApplyBodyParams(UMeshComponent* Mesh, const FEwigfelsAppearance& Look);
 	USkeletalMeshComponent* UpdateAttachedPiece(FName Key, const FSoftObjectPath& Asset, USkeletalMeshComponent* Body);
 	/** Haare, Brauen, Wimpern und Bart eines MetaHuman-Blueprints an den Kopf hängen (leer = alle entfernen). */
-	void UpdateGrooms(const FSoftObjectPath& MetaHuman, USkeletalMeshComponent* Head, bool bHideHair);
+	void UpdateGrooms(const FSoftObjectPath& MetaHuman, USkeletalMeshComponent* Head, bool bHideHair, bool bHideBeard);
 	void UpdateRings(const FEwigfelsAppearance& Look, USkeletalMeshComponent* Body);
 	TArray<UMaterialInstanceDynamic*> GetMids(UMeshComponent* Mesh);
 	bool IsNearShopMirror(FName ShopId) const;
@@ -133,6 +150,10 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_Appearance)
 	FEwigfelsAppearance Appearance;
+
+	/** Figur der laufenden Etappe, None = die eigene. */
+	UPROPERTY(ReplicatedUsing = OnRep_Appearance)
+	FName Figure;
 
 	/** Kopf/Kleidung/Haare/Bart/Brauen: Schlüssel = Slot bzw. "head", "hair", "beard", "brows". */
 	UPROPERTY(Transient)

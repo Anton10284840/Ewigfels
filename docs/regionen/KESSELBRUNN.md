@@ -7,7 +7,7 @@ Grundlagen: [STORY_BIBLE §4](../STORY_BIBLE.md), [BESTIARIUM](../BESTIARIUM.md)
 
 ## 1. Überblick und Karte
 
-Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** zwischen bewaldeten Hängen. Heiße Quellen dampfen zwischen den Fachwerkhäusern, über dem Dorf liegt der Bergwerkshang mit der Mine. Hier ist der Spieler aufgewachsen: Die Leute kennen ihn, die Waisenkinder rennen hinterher, Hedda hat immer eine Zimtschnecke.
+Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** zwischen bewaldeten Hängen. Heiße Quellen dampfen zwischen den Fachwerkhäusern, über dem Dorf liegt der Bergwerkshang mit der Mine. Hier leben seit 804 seine Zieheltern Hanne und Jost: Das halbe Dorf hat acht Jahre mitgesucht und kennt ihn aus Hannes Geschichten, die Waisenkinder rennen hinterher, Hedda hat immer eine Zimtschnecke.
 
 ```
                      N
@@ -46,7 +46,7 @@ Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** z
 1. **Marktplatz mit Brunnen:** Stände, Jupps Ecke (spielt jeden Tag ab Mittag), Ausrufer mit Neuigkeiten.
 2. **Ambros' Werkstatt „Kettler & Klang“:** Ringschmied, Bandoneon an der Wand, hunderte Quarze in Schubladen.
 3. **Heddas Backstube:** Zimtschnecken, Brot, Pflaumenkuchen. Ein Fenster zur Gasse, aus dem sie Kindern Reste reicht.
-4. **Waisenhaus „Zum Warmen Ofen“:** Hanne Brook leitet es. Sechs Kinder, ein Schlafsaal, der Spiegel im Flur (Charakter-Editor aus M101).
+4. **Waisenhaus „Zum Warmen Ofen“:** Hanne Brook leitet es, seit Edda sie und Jost nach dem Überfall von 804 hierher brachte. Sechs Kinder, ein Schlafsaal, ein Spiegel im Flur. Jost flickt im Hof alles, was Räder hat (Figur im Dorf fehlt noch).
 5. **Quellbad:** dampfende Becken, Bademeisterin Frieda Dampf; Rast mit Bonus (Atem-Regeneration).
 6. **Handwerkergasse:** Barbier, Schneiderin, Möbeltischler (GDD §13 Personalisierung).
 7. **Zunfthaus:** Sitz des örtlichen Zunftmeisters, mit Archiv im Keller (N124).
@@ -70,7 +70,7 @@ Kesselbrunn liegt 15 Minuten südöstlich von Uferlicht in einem **Talkessel** z
 
 - **Läden:** Ringschmied, Barbier, Schneiderin, Möbeltischler, Bäckerei, Markt (Kräuter, Quarze, Stoffe).
 - **Minispiele:** Akkordeon mit Jupp (Rhythmus), Zimtschnecken backen (Hedda, Knet-Rhythmus), Steine flitschen am Quellbach (Kalle), Quellbad-Dampf-Bilder.
-- **Rast:** Quellbad (Atem-Bonus) oder das alte Bett im Waisenhaus (Hanne: „Dein Bett. Ich hab's nicht weggegeben. Hab's nur nicht geschafft.“).
+- **Rast:** Quellbad (Atem-Bonus) oder das freie Bett im Waisenhaus (Hanne: „Dein Bett. Stand acht Jahre leer. Ich hab's nicht weggegeben. Hab's nur nicht geschafft.“).
 - **Feste:** **Bergfest** (Sommer, die Kapelle spielt, die Mine ist geschmückt), **Wintersonnenwende** (Akt 2, M206: das Fest, an dem die Stille Hand angreift).
 - **Heimat-Gefühl:** Die Kinder schicken per Glimmfalter Briefe nach Nocturna (alle zwei bis drei Spieltage, kurze lustige Zeilen; ab M206 hört es auf).
 

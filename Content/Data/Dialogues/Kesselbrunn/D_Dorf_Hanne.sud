@@ -10,7 +10,7 @@ Hanne: Was ist?
     [goto themen]
   * Erzähl mal, wie ich als Kind war.
     [event emotion `soft`]
-    Hanne: Laut. Neugierig. Hast jeden Abend gefragt, warum die Sterne nicht runterfallen. Ich hab gesagt: Weil sie sich festhalten. Hast du mir geglaubt. Bis du neun warst.
+    Hanne: Laut. Neugierig. Hast jeden Abend gefragt, warum die Sterne nicht runterfallen. Ich hab gesagt: Weil sie sich festhalten. Hast du mir geglaubt. Acht Jahre lang hab ich dann selber hochgeguckt.
     [goto themen]
   [if {flag.Russgrube_Freed}]
   * Lene ist wieder bei ihrem Vater.
