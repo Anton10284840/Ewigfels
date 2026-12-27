@@ -89,6 +89,14 @@ TIERE = {
         hinter=[(0.75, 0.44), (0.23, 0.44), (0.42, 0.09), (0.08, 0.055), (-0.12, 0.02)],
         auge=(-0.630, 1.262), dunkel=None, augradius=0.080, lid=(0.13, 0.13, 0.06), iris=(0.80, 0.62, 0.20), quer=True, zahn=0.05, fell=None,
         gang=dict(schritt=("schritt", 0.18, 0.18, 0.09, 50), lauf=("huepfer", 0.20, 0.20, 0.22, 46)), wucht=1.0),
+    # Schlange: keine Beine, der liegende Leib ist die Rute. gang: (Art, Wellenlänge, Ausschlag, ungenutzt, Bilder)
+    "Glasnatter": dict(
+        groesse=0.6,
+        rumpf=[("pelvis", -0.4725, 0.16), ("spine_02", -0.487, 0.36), ("spine_03", -0.445, 0.545), ("neck_01", -0.387, 0.73), ("head", -0.473, 0.91)], nase=(-0.816, 0.92),
+        maul=((-0.53, 0.885), (-0.80, 0.885)), ohr=((-0.42, 0.945), (0.11, 1.10)), ohrx=0.21,
+        rute=[(-0.30 + 0.31 * i, 0.13 - 0.006 * i) for i in range(11)], vorder=None, hinter=None,
+        auge=(-0.62, 0.961), dunkel=None, augradius=0.028, lid=(0.03, 0.10, 0.08), iris=(0.62, 0.78, 0.80), schlitz=True, zahn=0.026, fell=None,
+        gang=dict(schritt=("natter", 1.5, 0.75, 0, 16), lauf=("natter", 2.4, 0.66, 0, 12)), wucht=1.0),
 }
 T = TIERE[NAME]
 
@@ -213,6 +221,8 @@ for s, seite in (("l", 1), ("r", -1)):
         ox = seite * T["ohrx"] if "ohrx" in T else float(q[:, 0].mean()) if len(q) else seite * 0.15   # ohrx: Hängeohren
         KNOCHEN["ear_" + s] = ((ox * 0.8, *T["ohr"][0]), (ox, *T["ohr"][1]), "head")
     for art, namen, eltern in (("vorder", ("clavicle", "upperarm", "lowerarm", "paw", "ball"), "spine_03"), ("hinter", ("thigh", "calf", "foot", "toe"), "pelvis")):
+        if not T[art]:
+            continue
         g = bein(T[art], seite)
         if art == "vorder":
             g[0] = (g[1][0] * 0.75, *g[0][1:])
@@ -290,6 +300,35 @@ def gewichte():
         out = out / out.sum(1, keepdims=True) * (1 - a)
         out[:, NAMEN.index("head")] += a[:, 0]
     return out / out.sum(1, keepdims=True)
+
+
+def gewichte_kette():
+    """Schlange: jede Ecke hängt am nächsten Punkt der Wirbelkette von Schwanz bis Nase, über jedem Gelenk weich verteilt; der Kragen an den Ohrknochen."""
+    kette = RUTE[::-1] + [q[0] for q in r]
+    ecken = np.array([KNOCHEN[RUTE[-1]][1]] + [KNOCHEN[k][0] for k in RUTE[::-1]] + [KNOCHEN[x[0]][0] for x in r] + [KNOCHEN["head"][1]], float)
+    a, d = ecken[:-1], np.diff(ecken, axis=0)
+    lang = np.linalg.norm(d, axis=1)
+    besitzer = RUTE[::-1] + [RUTE[0]] + kette[len(RUTE):]        # Stück zwischen Becken und erstem Glied gehört zum ersten Glied
+    t = np.clip(((V[:, None] - a) * d).sum(2) / lang ** 2, 0, 1)
+    ab = np.linalg.norm(V[:, None] - (a + t[..., None] * d), axis=2)
+    k = ab.argmin(1)
+    s0 = np.concatenate([[0], np.cumsum(lang)])
+    weg = s0[k] + t[np.arange(len(V)), k] * lang[k]
+    out = np.zeros((len(V), len(NAMEN)))
+    stufe = np.stack([np.ones(len(V))] + [(lambda q: q * q * (3 - 2 * q))(np.clip((weg - g) / 0.14 + 0.5, 0, 1)) for g in s0[1:-1]] + [np.zeros(len(V))], 1)
+    for i, n in enumerate(besitzer):
+        out[:, NAMEN.index(n)] += stufe[:, i] - stufe[:, i + 1]
+    flosse = np.clip((ab.min(1) - 0.125) / 0.06, 0, 1) * (V[:, 2] > 0.62) * (V[:, 1] > -0.46)
+    for n, seite in (("ear_l", 1), ("ear_r", -1)):
+        f = flosse * (V[:, 0] * seite > 0)
+        out *= 1 - f[:, None]
+        out[:, NAMEN.index(n)] += f
+    kante = np.array([x.vertices[:] for x in me.edges])
+    zahl = np.maximum(np.bincount(kante.ravel(), minlength=len(V)), 1)[:, None]
+    for _ in range(25):
+        out = np.stack([np.bincount(kante[:, 0], o[kante[:, 1]], len(V)) + np.bincount(kante[:, 1], o[kante[:, 0]], len(V)) for o in out.T], 1) / zahl
+    out[out <= -np.sort(-out, 1)[:, 4:5]] = 0
+    return (out / out.sum(1, keepdims=True)).astype(np.float32)
 
 
 def borke(v, n, c, w):
@@ -487,7 +526,7 @@ def maul(v, t, w):
 
 
 def netz():
-    w = gewichte()
+    w = gewichte() if T["vorder"] else gewichte_kette()
     n = feld(me.vertex_normals, "vector", 3)
     c = np.empty(len(V) * 4, np.float32)
     me.color_attributes["Col"].data.foreach_get("color", c)
@@ -777,6 +816,96 @@ def aufstehen(t):
                 rute=lambda i: (-0.05 * tief, 0.15 * sch), pfote=dict(vl=(0.10 * lieg, -0.18 * tief, 0.30 * lieg, 0.9 * tief), vr=(0.25 * lieg, -0.18 * tief, 0.05 * lieg, 0.9 * tief), hl=(0.10 * lieg, -0.12 * tief, 0.28 * lieg, -0.3 * tief), hr=(0.25 * lieg, -0.12 * tief, 0.05 * lieg, -0.3 * tief)))
 
 
+# ---------------------------------------------------------------- Schlange
+GLIED = 0.17 + 0.31 * (np.arange(len(RUTE)) + 0.5)                # Weg vom Becken bis zur Mitte jedes Glieds
+
+
+def natter(p, welle, ausschlag, rueck=False):
+    """Jeder Punkt des Leibs folgt genau der Spur des Kopfs, deshalb rutscht nichts zur Seite."""
+    p = 1 - p if rueck else p
+    q = 2 * math.pi / welle
+    kurs = lambda u: ausschlag * np.sin(q * u)
+    u = np.linspace(0, welle, 241)
+    schritt = welle / 240
+    x, y = (np.concatenate([[0], np.cumsum((f[1:] + f[:-1]) / 2) * schritt]) for f in (np.sin(kurs(u)), np.cos(kurs(u))))
+    w = p * welle
+    k0, k = float(kurs(w)), kurs(w - GLIED)
+    zug = np.diff(np.concatenate([[k0], k]))
+    return dict(off=(np.interp(w, u, x) - x.mean(), -(np.interp(w, u, y) - y[-1] * p), 0), gier=k0, sg=-0.30 * k0, sp=0.03, hals=(0.03, 0, -0.25 * k0),
+                kopf=(-0.09 + 0.02 * math.sin(4 * math.pi * p), 0, -0.15 * k0), ohr=(0.05 * math.sin(4 * math.pi * p),) * 2, rute=lambda i: (0, float(zug[i])))
+
+
+def ruhelage(i, phase=0.0, mass=1.0):
+    """Der Leib liegt in weichen Bögen, nie gerade wie ein Stock."""
+    kurs = lambda s: 0.62 * mass * math.sin(2 * math.pi * s / 1.9 + phase) - 0.62 * mass * math.sin(phase)
+    return kurs(GLIED[i]) - (kurs(GLIED[i - 1]) if i else 0)
+
+
+def schlange(b, mass=1.0, phase=0.0):
+    """Zustand auf die Schlange übertragen: Leib bleibt am Boden und in Bögen."""
+    b["off"] = (*b.get("off", (0, 0, 0))[:2], 0)
+    b.pop("nick", 0)
+    alt_ = b.get("rute", lambda i: (0, 0))
+    b["roll"] = b.get("roll", 0) * 0.4
+    b["rute"] = lambda i: (0, ruhelage(i, phase, mass) + 0.35 * alt_(i)[1])
+    b.pop("pfote", None)
+    return b
+
+
+def natter_stehen(p):
+    z = 2 * math.pi * p
+    blick = kurve(p, (0, 0), (0.18, 0), (0.28, 0.4), (0.44, 0.36), (0.54, -0.3), (0.70, -0.32), (0.84, 0), (1, 0))
+    zisch = kurve(p, (0.44, 0), (0.48, 1), (0.53, 0), (1, 0)) + kurve(p, (0.80, 0), (0.84, 1), (0.89, 0), (1, 0))
+    return schlange(dict(off=(0.03 * math.sin(z), 0, 0), sp=0.05 * math.sin(2 * z), sg=0.10 * math.sin(z), hals=(0.06 * math.sin(2 * z - 0.8), 0, 0.3 * blick), kopf=(-0.14 * math.sin(2 * z - 0.4) - 0.08 * zisch, 0.08 * blick, 0.5 * blick),
+                         maul=0.22 * zisch, ohr=(0.06 * math.sin(2 * z) + 0.3 * zisch,) * 2), phase=0.28 * math.sin(z))
+
+
+def natter_biss(t):
+    """Hals weit zurück, dann schnellt der Kopf vor, Treffer bei 0,45 s."""
+    a = kurve(t, (0, 0), (0.28, 1), (0.36, 1), (0.45, 0), (1, 0))
+    v = kurve(t, (0.36, 0), (0.45, 1), (0.56, 0.9), (1.0, 0))
+    return schlange(dict(off=(0, 0.14 * a - 0.38 * v, 0), sp=-0.22 * a + 0.42 * v, hals=(-0.30 * a + 0.30 * v, 0, 0), kopf=(0.62 * a - 1.05 * v, 0, 0), maul=kurve(t, (0.10, 0), (0.34, 0.75), (0.43, 0.95), (0.49, 0.05), (1, 0)),
+                         ohr=(0.45 * max(a, v),) * 2), mass=1 + 0.25 * a - 0.40 * v)
+
+
+def natter_hieb(t):
+    """Bäumt sich auf, spreizt den Kragen und schlägt den Hals quer durch, Treffer bei 0,50 s."""
+    a = kurve(t, (0, 0), (0.34, 1), (0.42, 1), (0.54, 0), (1.1, 0))
+    s = kurve(t, (0.40, 0), (0.52, 1), (0.66, 0.9), (1.1, 0))
+    return schlange(dict(off=(0.10 * a - 0.12 * s, -0.16 * s, 0), sp=-0.10 * a + 0.30 * s, sg=0.35 * a - 0.35 * s, sr=0.14 * a - 0.22 * s, hals=(-0.15 * a + 0.2 * s, 0, 0.2 * a - 0.3 * s), kopf=(0.3 * a - 0.65 * s, 0, -0.6 * a + 0.5 * s),
+                         maul=kurve(t, (0.1, 0), (0.34, 0.8), (0.60, 0.6), (1.0, 0)), ohr=(0.5 * max(a, s),) * 2), phase=0.5 * a - 0.5 * s)
+
+
+def natter_benommen(p):
+    z = 2 * math.pi * p
+    return schlange(dict(sp=0.22 + 0.05 * math.sin(z), sr=0.14 * math.sin(z), hals=(0.30, 0.12 * math.sin(z - 0.6), 0.2 * math.sin(z - 0.4)), kopf=(-0.25 + 0.08 * math.sin(2 * z), 0.25 * math.sin(z - 1), 0.2 * math.sin(z - 0.8)), maul=0.2, ohr=(-0.3, -0.3)),
+                    phase=0.1 * math.sin(z))
+
+
+def natter_luft(p):
+    z = 2 * math.pi * p
+    return schlange(dict(sp=-0.1, hals=(-0.1, 0, 0), kopf=(0.25, 0, 0), maul=0.3, ohr=(0.4, 0.4)), mass=1.2, phase=z)
+
+
+def natter_auf(t):
+    """Liegt flach mit dem Hals am Boden, windet sich und richtet sich auf."""
+    l = kurve(t, (0, 1), (0.25, 0.95), (0.95, 0), (2, 0))
+    s = math.sin(t * 9) * kurve(t, (0, 0), (0.3, 1), (1.3, 0))
+    return schlange(dict(off=(0.05 * s, 0, 0), sp=0.48 * l, sg=0.12 * s, hals=(0.40 * l, 0, 0.12 * s), kopf=(-1.22 * l, 0.5 * l, 0.15 * s), maul=0.1 * l, ohr=(-0.35 * l,) * 2), phase=0.6 * s)
+
+
+def natter_bewegungen():
+    (_, ws, aus, _, ts), (_, wl, al, _, tl) = T["gang"]["schritt"], T["gang"]["lauf"]
+    getroffen = lambda x, y: lambda t: schlange(treffer(t, x, y))
+    alle = {
+        "Stehen": (150, True, natter_stehen), "Gehen": (ts, True, lambda p: natter(p, ws, aus)), "Rennen": (tl, True, lambda p: natter(p, wl, al)),
+        "Rueckwaerts": (ts + 8, True, lambda p: natter(p, ws, aus, True)), "Links": (ts + 4, True, lambda p: natter(p, 1.2, 0.9)), "Rechts": (ts + 4, True, lambda p: natter(p, 1.2, -0.9)),
+        "Luft": (30, True, natter_luft), "Benommen": (60, True, natter_benommen), "Aufstehen": (45, False, natter_auf), "Biss": (32, False, natter_biss), "Hieb": (36, False, natter_hieb),
+        "TrefferVorn": (20, False, getroffen(0, 1)), "TrefferHinten": (20, False, getroffen(0, -1)), "TrefferLinks": (20, False, getroffen(-1, 0.2)), "TrefferRechts": (20, False, getroffen(1, 0.2)),
+    }
+    return {k: (n * RATE // 30, s, f) for k, (n, s, f) in alle.items()}
+
+
 def bewegungen():
     (gs, sv, sh, hub, ts), (gl, lv, lh, lhub, tl) = T["gang"]["schritt"], T["gang"]["lauf"]
     lauf = lambda *a, **k: (lambda p: laufen(p, *a, **k))
@@ -815,7 +944,8 @@ def spiele(name):
     return bilder
 
 
-BEW = bewegungen()
+NATTER = T["gang"]["lauf"][0] == "natter"
+BEW = natter_bewegungen() if NATTER else bewegungen()
 ZIEL.mkdir(exist_ok=True)
 sicht = None
 if "netz" in WAS or "bild" in WAS:
@@ -830,6 +960,9 @@ if "bewegung" in WAS:
     tempo = {}
     for k, n in (("schritt", "Gehen"), ("lauf", "Rennen")):
         art, a, b, _, bilder = T["gang"][k]
+        if NATTER:                                               # Weg je Welle = Wellenlänge x mittlerer Vortrieb
+            tempo[n] = round(a * np.cos(b * np.sin(np.linspace(0, 2 * math.pi, 240, endpoint=False))).mean() * 100 * T["groesse"] / (bilder / 30))
+            continue
         tempo[n] = round(2 * (a + b) / 2 * 100 * T["groesse"] / (GANG[art][1] * bilder / 30))
     (ZIEL / (NAME + ".json")).write_text(json.dumps(tempo))
     print("TIER Bewegungen", len(BEW), tempo)

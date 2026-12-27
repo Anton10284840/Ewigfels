@@ -2,6 +2,7 @@
 Tier, Schritt 2: Farbe. Zwei Aufrufe:
   tier_farbe.py -- ansichten <tier.blend> <ordner>   Tonbilder aus fünf Richtungen (Vorlage für die Bemalung)
   tier_farbe.py -- backen <tier.blend> <ordner> [hell] [fein]  <ordner>/farbe_<sicht>.png von allen Seiten auf die Ecken legen (Attribut "Col")
+kopf=<y>,<z>,<breite> (beide Aufrufe): lange Tiere nur von den Seiten malen, dazu drei Nahbilder vom Vorderteil.
 Beide Male dieselben Kameras, deshalb passt die Bemalung genau auf den Körper.
 """
 import math
@@ -32,6 +33,11 @@ breit = max(np.ptp(p[:, 1]), np.ptp(p[:, 2]) * W / H) * 1.08
 # Name: (Richtung zur Kamera, rechts, oben)
 SICHT = {"links": ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "rechts": ((-1, 0, 0), (0, -1, 0), (0, 0, 1)), "vorn": ((0, -1, 0), (1, 0, 0), (0, 0, 1)),
          "hinten": ((0, 1, 0), (-1, 0, 0), (0, 0, 1)), "oben": ((0, 0, 1), (0, 1, 0), (-1, 0, 0))}
+SICHT = {k: (*v, mitte, breit) for k, v in SICHT.items()}
+NAH = next((a[5:].split(",") for a in sys.argv if a.startswith("kopf=")), None)
+if NAH:
+    y_, z_, b_ = map(float, NAH)
+    SICHT = {k: SICHT[k] for k in ("links", "rechts")} | {"kopf_" + k: (*SICHT[k][:3], np.array((0, y_, z_), np.float32), b_) for k in ("links", "rechts", "vorn")}
 
 if was == "ansichten":
     from mathutils import Matrix, Vector
@@ -50,7 +56,7 @@ if was == "ansichten":
     s.render.film_transparent = True
     s.render.resolution_x, s.render.resolution_y = W, H
     s.render.image_settings.file_format = "PNG"
-    for name, (r, x, y) in SICHT.items():
+    for name, (r, x, y, mitte, breit) in SICHT.items():
         c = bpy.data.objects.new(name, bpy.data.cameras.new(name))
         s.collection.objects.link(c)
         c.data.type, c.data.ortho_scale = "ORTHO", breit
@@ -68,7 +74,7 @@ else:
     baum = BVHTree.FromPolygons(p.tolist(), [tuple(f.vertices) for f in me.polygons])
     summe, gew = np.zeros((len(p), 3)), np.full(len(p), 1e-6)
     from mathutils import Vector
-    for name, (r, x, y) in SICHT.items():
+    for name, (r, x, y, mitte, breit) in SICHT.items():
         r, x, y = (np.array(k, np.float32) for k in (r, x, y))
         b = bpy.data.images.load("%s/farbe_%s.png" % (ordner, name))
         bw, bh = b.size
@@ -84,13 +90,17 @@ else:
             a = np.minimum.reduce([a, np.roll(a, 1, 0), np.roll(a, -1, 0), np.roll(a, 1, 1), np.roll(a, -1, 1)])
         u, v = ((p - mitte) @ x) / breit + 0.5, ((p - mitte) @ y) / breit * W / H + 0.5
         ix, iy = np.clip((u * bw).astype(int), 0, bw - 1), np.clip((v * bh).astype(int), 0, bh - 1)
-        g = np.clip(n @ r, 0, 1) ** 3 * (0.6 if name == "oben" else 1.0)
+        g = np.clip(n @ r, 0, 1) ** (1.5 if NAH else 3) * (0.6 if name == "oben" else 1.0)
+        if name.startswith("kopf"):                              # Nahbild gewinnt, zum Bildrand hin weicher Übergang
+            g *= 30 * np.clip(np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) / 0.10, 0, 1) ** 2
         rand = a[np.clip((v * H).astype(int), 0, H - 1), np.clip((u * W).astype(int), 0, W - 1)]
         g *= np.where(rand > 0.5, 1, 0.01)
         g *= np.where(px[iy, ix].min(1) > (0.80 if "hell" in sys.argv else 0.34), 0.003, 1)   # fast weiße Stellen sind Hintergrund
+        if NAH:                                                  # Oberseiten am Bildumriss: helle Pixel sind dort Hintergrund oder Glanz
+            g *= np.where((n[:, 2] > 0.35) & (px[iy, ix].min(1) > 0.15), 0.003, 1)
         rv = Vector(r)
         for i in np.nonzero(g > 0.004)[0]:                       # verdeckt? dann zählt diese Ansicht hier nicht
-            if baum.ray_cast(Vector(p[i]) + rv * 0.012, rv, 5)[0]:
+            if baum.ray_cast(Vector(p[i]) + rv * 0.012, rv, 5)[0] or (name == "kopf_vorn" and baum.ray_cast(Vector(p[i]) + rv * 0.012 + Vector((0, 0, 0.16)), rv, 5)[0]):
                 g[i] *= 0.002
         summe += px[iy, ix] * g[:, None]
         gew += g
