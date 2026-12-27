@@ -1,6 +1,6 @@
 """Bilder der Anzeige (Runensteine, Licht, Runenkreis) nach /Game/UI/HUD holen.
 
-Vorher: python Scripts/Tools/hud_runen.py <Ordner>, dann Blender mit Scripts/Blender/hud_steine.py, Reihen zu T_HUD_Steine.png zusammensetzen.
+Vorher: python Scripts/Tools/hud_runen.py <Ordner>, python Scripts/Tools/hud_riss.py <Ordner>, dann Blender mit Scripts/Blender/hud_steine.py, Reihen zu T_HUD_Steine.png zusammensetzen.
 Ordner steht in der Umgebungsvariable HUD_BILDER.
 """
 import os
@@ -11,7 +11,7 @@ ORDNER = os.environ.get("HUD_BILDER") or os.path.abspath(os.path.join(unreal.Pat
 LICHT = ("T_HUD_Rune", "T_HUD_Schein", "T_HUD_KreisLicht")
 
 auftraege = []
-for name in ("T_HUD_Steine", "T_HUD_Kreis", *LICHT):
+for name in ("T_HUD_Steine", "T_HUD_Kreis", "T_HUD_Riss", *LICHT):
     t = unreal.AssetImportTask()
     t.filename, t.destination_path, t.destination_name = os.path.join(ORDNER, name + ".png"), "/Game/UI/HUD", name
     t.automated = t.replace_existing = t.save = True
