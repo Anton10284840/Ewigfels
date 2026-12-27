@@ -321,6 +321,26 @@ void UEwigfelsCreatureBodyComponent::ThrowGuardAway(const FVector& Velocity)
 	}
 }
 
+void UEwigfelsCreatureBodyComponent::UpdateBreaks(float DeltaTime)
+{
+	USkeletalMeshComponent* Mesh = Set.Breaks.IsEmpty() ? nullptr : GetSkel();
+	UAnimInstance* Anim = Mesh ? Mesh->GetAnimInstance() : nullptr;
+	if (!Anim)
+	{
+		return;
+	}
+	if (GetOwner()->GetVelocity().SizeSquared2D() > FMath::Square(15.f))
+	{
+		if (BreakMontage && Anim->Montage_IsPlaying(BreakMontage)) { Anim->Montage_Stop(0.25f, BreakMontage); }
+		NextBreak = FMath::FRandRange(1.5f, 6.f);
+	}
+	else if (!Anim->IsAnyMontagePlaying() && (NextBreak -= DeltaTime) <= 0.f)
+	{
+		NextBreak = FMath::FRandRange(2.f, 8.f); // zählt erst nach dem Ende der Bewegung weiter
+		BreakMontage = PlayClip(Set.Breaks[FMath::RandRange(0, Set.Breaks.Num() - 1)], FMath::FRandRange(0.9f, 1.1f), 0.4f, 0.45f);
+	}
+}
+
 void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
@@ -356,6 +376,7 @@ void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick T
 
 	if (Rag == ERag::None)
 	{
+		UpdateBreaks(DeltaTime);
 		return;
 	}
 	USkeletalMeshComponent* Mesh = GetSkel();

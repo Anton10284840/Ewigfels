@@ -59,6 +59,7 @@ private:
 
 	USkeletalMeshComponent* GetSkel() const;
 	void StopRagdoll();
+	void UpdateBreaks(float DeltaTime);
 	UAnimMontage* PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn = 0.12f, float BlendOut = 0.2f, float Start = 0.f);
 
 	UPROPERTY(Transient)
@@ -79,6 +80,9 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimMontage> CastMontage;
 
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimMontage> BreakMontage;
+
 	FEwigfelsAnimSet Set;
 	FEwigfelsCreatureLook Look;
 	bool bHasBody = false;
@@ -90,5 +94,6 @@ private:
 	float CastLeft = 0.f;
 	float CastTotal = 0.f;
 	float Wobble = 0.f;
+	float NextBreak = 0.f;
 	FName Pelvis = TEXT("pelvis");
 };

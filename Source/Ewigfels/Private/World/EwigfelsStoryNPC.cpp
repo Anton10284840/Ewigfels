@@ -122,12 +122,16 @@ void AEwigfelsStoryNPC::BuildBody(const FEwigfelsMissionNpc& Def)
 
 	FEwigfelsCreatureDef Figure;
 	Figure.Look.Height = Def.Height;
-	Figure.AnimSet.Idle = FSoftObjectPath(FString::Printf(TEXT("%s/Idle/M_Neutral_Stand_Idle_Loop.M_Neutral_Stand_Idle_Loop"), StoryAnimFolder));
+	Figure.AnimSet.Idle = FSoftObjectPath(FString::Printf(TEXT("%s/Idle/M_Relaxed_Stand_Idle_Loop.M_Relaxed_Stand_Idle_Loop"), StoryAnimFolder));
 	Figure.AnimSet.Fwd = FSoftObjectPath(FString::Printf(TEXT("%s/Walk/M_Neutral_Walk_Loop_F.M_Neutral_Walk_Loop_F"), StoryAnimFolder));
 	Figure.AnimSet.Run = FSoftObjectPath(FString::Printf(TEXT("%s/Run/M_Neutral_Run_Loop_F.M_Neutral_Run_Loop_F"), StoryAnimFolder));
 	Figure.AnimSet.RunSpeed = 500.f;
 	Figure.AnimSet.Bwd = Figure.AnimSet.Left = Figure.AnimSet.Right = Figure.AnimSet.Fwd;
 	Figure.AnimSet.ClipSpeed = 200.f;
+	for (int32 i = 1; i <= 8; ++i)
+	{
+		Figure.AnimSet.Breaks.Add(FSoftObjectPath(FString::Printf(TEXT("%s/Idle/M_Relaxed_Stand_Idle_Break_v%02d.M_Relaxed_Stand_Idle_Break_v%02d"), StoryAnimFolder, i, i)));
+	}
 	for (const TCHAR* Clip : { TEXT("Zurueck"), TEXT("Stolpern"), TEXT("Seite_Rechts"), TEXT("Seite_Links") }) // Stoß von vorn, hinten, links, rechts
 	{
 		Figure.AnimSet.Hit.Add(FSoftObjectPath(FString::Printf(TEXT("/Game/Animations/Combat/Treffer/A_Treffer_%s.A_Treffer_%s"), Clip, Clip)));
