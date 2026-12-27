@@ -1,6 +1,7 @@
 {
   "_doc": "Kampfwerte aller Gegner und Bosse aus Akt 1. id = Quest-Ziel. Bosse haben hier nur ihre Grundwerte, Phasen brauchen noch Code. Ohne mesh steht der Platzhalter-Körper. anim_sets gilt nur für die eigene Datei, darum die Kopie aus Phase3_Gegner.json.",
   "anim_sets": {
+    "erzkriecher": {"path": "/Game/Characters/Tiere/Erzkriecher", "physics": "/Game/Characters/Tiere/Erzkriecher/PA_Erzkriecher.PA_Erzkriecher", "clip_speed": 65, "run_speed": 209, "idle": "A_Erzkriecher_Stehen", "fwd": "A_Erzkriecher_Gehen", "run": "A_Erzkriecher_Rennen", "bwd": "A_Erzkriecher_Rueckwaerts", "left": "A_Erzkriecher_Links", "right": "A_Erzkriecher_Rechts", "air": "A_Erzkriecher_Luft", "stun": "A_Erzkriecher_Benommen", "get_up": "A_Erzkriecher_Aufstehen", "hit": ["A_Erzkriecher_TrefferVorn", "A_Erzkriecher_TrefferHinten", "A_Erzkriecher_TrefferLinks", "A_Erzkriecher_TrefferRechts"], "cast": [{"clip": "A_Erzkriecher_Biss", "release": 0.46}]},
     "firnfuchs": {
       "path": "/Game/Characters/Tiere/Firnfuchs",
       "physics": "/Game/Characters/Tiere/Firnfuchs/PA_Firnfuchs.PA_Firnfuchs",
@@ -364,7 +365,7 @@
       "spells": ["erz_biss", "erz_glutspucke"],
       "element_mult": {"Firn": 1.5, "Quell": 1.25, "Grund": 0.5, "Glut": 0.5},
       "stagger_threshold": 16,
-      "look": {"body": "#5A5048", "accent": "#FF7A30", "eyes": "#FFB060", "height": 0.5, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Erzkriecher.SM_Kreatur_Erzkriecher", "motion": "trot"}
+      "look": {"body": "#5A5048", "accent": "#FF7A30", "eyes": "#FFB060", "height": 0.5, "hood": false, "mesh": "/Game/Characters/Tiere/Erzkriecher/SK_Erzkriecher.SK_Erzkriecher", "anim_set": "erzkriecher"}
     },
     {
       "id": "Egon_Russ",

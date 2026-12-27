@@ -174,8 +174,10 @@ void UEwigfelsBossComponent::OnRep_Phase()
 		return;
 	}
 	const FEwigfelsCreatureDef* Def = GetEnemy()->GetCreatureDef();
-	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("sphere"), GetOwner()->GetActorLocation(), FRotator::ZeroRotator, Def->Look.Accent,
-		FVector(0.5f), FVector(5.f + 2.f * Def->Look.Height), 0.55f, 26000.f, 1400.f);
+	// Runenkreis am Boden statt Leuchtkugel: die verdeckte den ganzen Boss
+	const FVector Feet = GetOwner()->GetActorLocation() - FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight() - 6.f);
+	EwigfelsSpellVisuals::SpawnFlash(GetWorld(), TEXT("cylinder"), Feet, FRotator::ZeroRotator, Def->Look.Accent,
+		FVector(1.f, 1.f, 0.01f), FVector(5.f + 3.f * Def->Look.Height, 5.f + 3.f * Def->Look.Height, 0.01f), 1.2f, 26000.f, 1400.f);
 	Announce(Phase->Name, PhaseColor, 2.2f);
 }
 

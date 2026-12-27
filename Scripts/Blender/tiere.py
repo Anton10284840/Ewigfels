@@ -63,6 +63,32 @@ TIERE = {
         glatt=(0.31, 0.68, 0.14), auge=(-0.738, 1.227), dunkel=None, augradius=0.025, lid=(0.03, 0.035, 0.035), iris=(0.02, 0.75, 0.55), zahn=0.042,
         fell=dict(zahl=260000, breite=0.0022, laenge=dict(pelvis=.018, spine_02=.018, spine_03=.020, neck_01=.024, head=.010, maul=.007, ear=.007, tail=.020, clavicle=.016, upperarm=.013, lowerarm=.009, paw=.007, ball=.006, thigh=.015, calf=.011, foot=.008, toe=.006)),
         gang=dict(schritt=("trab", 0.36, 0.39, 0.11, 14), lauf=("galopp", 0.54, 0.58, 0.13, 13)), wucht=0.9),
+    # ohne Fell und Ohren; fest: Beingelenke genau wie angegeben (Hocke), starr: ab dieser Höhe gehört alles zum Kopf (Hörner)
+    "Erzkriecher": dict(
+        groesse=0.5,
+        rumpf=[("pelvis", 0.284, 0.93), ("spine_02", 0.0, 0.88), ("spine_03", -0.22, 0.86), ("neck_01", -0.46, 0.95), ("head", -0.66, 1.04)], nase=(-1.08, 1.00),
+        maul=((-0.70, 1.005), (-1.065, 0.985)), ohr=None,
+        rute=[(0.37, 0.90), (0.49, 0.82), (0.65, 0.755), (0.85, 0.735), (1.07, 0.71)],
+        vorder=[(-0.28, 0.90), (-0.44, 0.745), (-0.27, 0.52), (-0.315, 0.145), (-0.37, 0.05), (-0.50, 0.012)],
+        hinter=[(0.25, 0.85), (0.19, 0.50), (0.41, 0.27), (0.36, 0.07), (0.19, 0.03)],
+        auge=(-0.805, 1.115), dunkel=None, augradius=0.034, lid=(0.02, 0.016, 0.014), iris=(0.85, 0.30, 0.03), schlitz=True, zahn=0.035, fell=None,
+        gang=dict(schritt=("schritt", 0.24, 0.26, 0.08, 20), lauf=("trab", 0.30, 0.32, 0.10, 12)), wucht=1.2, schlaengel=2.6),
+    "Moorlicht_Unke": dict(
+        groesse=0.9, fest=True,
+        rumpf=[("pelvis", 0.65, 0.55), ("spine_02", 0.25, 0.68), ("spine_03", -0.10, 0.78), ("neck_01", -0.38, 0.85), ("head", -0.50, 0.95)], nase=(-1.04, 0.95),
+        maul=((-0.575, 0.906), (-1.04, 0.911)), ohr=None, rute=[(0.9, 0.5)],
+        vorder=[(-0.25, 0.75), (-0.32, 0.64), (-0.09, 0.48), (-0.35, 0.09), (-0.50, 0.05), (-0.66, 0.02)],
+        hinter=[(0.80, 0.42), (0.25, 0.40), (0.60, 0.08), (0.10, 0.04), (-0.05, 0.02)],
+        auge=(-0.683, 1.167), dunkel=None, augradius=0.088, lid=(0.17, 0.14, 0.05), iris=(0.70, 0.42, 0.06), quer=True, zahn=0, fell=None,
+        gang=dict(schritt=("huepfer", 0.18, 0.18, 0.14, 19), lauf=("huepfer", 0.30, 0.30, 0.28, 17)), wucht=1.0),
+    "Moorkoenigin": dict(
+        groesse=3.0, fest=True, starr=1.36, rund=0.26,
+        rumpf=[("pelvis", 0.65, 0.60), ("spine_02", 0.25, 0.80), ("spine_03", -0.05, 0.92), ("neck_01", -0.28, 1.08), ("head", -0.42, 1.17)], nase=(-1.06, 1.16),
+        maul=((-0.52, 1.087), (-1.045, 1.090)), ohr=None, rute=[(0.9, 0.5)],
+        vorder=[(-0.12, 0.95), (-0.20, 0.84), (0.06, 0.47), (-0.14, 0.095), (-0.33, 0.06), (-0.55, 0.02)],
+        hinter=[(0.75, 0.44), (0.23, 0.44), (0.42, 0.09), (0.08, 0.055), (-0.12, 0.02)],
+        auge=(-0.630, 1.262), dunkel=None, augradius=0.080, lid=(0.13, 0.13, 0.06), iris=(0.80, 0.62, 0.20), quer=True, zahn=0.05, fell=None,
+        gang=dict(schritt=("schritt", 0.18, 0.18, 0.09, 50), lauf=("huepfer", 0.20, 0.20, 0.22, 46)), wucht=1.0),
 }
 T = TIERE[NAME]
 
@@ -110,6 +136,17 @@ if "glatt" in T:                                                   # (y, z, Radi
     me.vertices.foreach_set("co", V.ravel())
     me.color_attributes["Col"].data.foreach_set("color", wert[:, 3:].astype(np.float32).ravel())
     me.update()
+if "rund" in T:                                                    # TripoSG schneidet das Hinterteil flach ab: zur Kuppel wölben
+    flach = np.nonzero(V[:, 1] > V[:, 1].max() - 0.035)[0]
+    q = V[flach][:, [0, 2]]
+    d = q - (q.min(0) + q.max(0)) / 2
+    wk = ((np.arctan2(d[:, 1], d[:, 0]) / (2 * math.pi) + 1) * 72).astype(int) % 72
+    weit = np.array([np.linalg.norm(d[wk == i], axis=1).max() if (wk == i).any() else 0.5 for i in range(72)])
+    weit = np.convolve(np.r_[weit[-4:], weit, weit[:4]], np.ones(9) / 9, "valid")
+    innen_ = np.clip(1 - (np.linalg.norm(d, axis=1) / weit[wk]) ** 2, 0, 1)
+    V[flach, 1] += T["rund"] * innen_ ** 0.75 + 0.05 * innen_ ** 0.5 * np.maximum(rausch(V[flach] * 7, 31), 0)
+    me.vertices.foreach_set("co", V.ravel())
+    me.update()
 BAUM = BVHTree.FromPolygons(V.tolist(), [tuple(f.vertices) for f in me.polygons])
 
 
@@ -132,7 +169,10 @@ def bein(punkte, seite):
     """Gelenke eines Beins; unter dem Bauch wird y an den wirklichen Querschnitt angepasst (Beine stehen links und rechts leicht versetzt)."""
     out, x = [], None
     for i, (y, z) in enumerate(punkte):
-        if 0.09 < z < 0.45:
+        if T.get("fest"):
+            m = mitte_x(y, max(z, 0.03), seite)
+            x = m if m is not None else x
+        elif 0.09 < z < 0.45:
             q = V[(np.abs(V[:, 2] - z) < 0.012) & (V[:, 0] * seite > 0.02) & (np.abs(V[:, 1] - y) < 0.17)]
             if len(q) > 20:
                 y = float(q[:, 1].min() + q[:, 1].max()) / 2
@@ -168,9 +208,10 @@ for i, n in enumerate(RUTE):
     KNOCHEN[n] = ((rx[i], *ru[i]), (rx[i + 1], *ru[i + 1]), RUTE[i - 1] if i else "pelvis")
 BEINE = {}
 for s, seite in (("l", 1), ("r", -1)):
-    q = V[(V[:, 0] * seite > 0) & (V[:, 1] < T["ohr"][0][0] + 0.12) & (V[:, 2] > T["ohr"][1][1] - 0.06)]
-    ox = seite * T["ohrx"] if "ohrx" in T else float(q[:, 0].mean()) if len(q) else seite * 0.15   # ohrx: Hängeohren
-    KNOCHEN["ear_" + s] = ((ox * 0.8, *T["ohr"][0]), (ox, *T["ohr"][1]), "head")
+    if T["ohr"]:
+        q = V[(V[:, 0] * seite > 0) & (V[:, 1] < T["ohr"][0][0] + 0.12) & (V[:, 2] > T["ohr"][1][1] - 0.06)]
+        ox = seite * T["ohrx"] if "ohrx" in T else float(q[:, 0].mean()) if len(q) else seite * 0.15   # ohrx: Hängeohren
+        KNOCHEN["ear_" + s] = ((ox * 0.8, *T["ohr"][0]), (ox, *T["ohr"][1]), "head")
     for art, namen, eltern in (("vorder", ("clavicle", "upperarm", "lowerarm", "paw", "ball"), "spine_03"), ("hinter", ("thigh", "calf", "foot", "toe"), "pelvis")):
         g = bein(T[art], seite)
         if art == "vorder":
@@ -232,6 +273,22 @@ def gewichte():
     out[out < out.max(1, keepdims=True) * 0.04] = 0
     grenze = -np.sort(-out, 1)[:, 4:5]
     out[out <= grenze] = 0
+    if T.get("fest"):                                             # Hocke: Füße und Bauch berühren sich, dürfen aber nicht aneinander hängen
+        for i, k in enumerate(NAMEN):
+            if k.split("_")[0] in ("paw", "ball", "foot", "toe"):
+                a, b = (np.array(x) for x in KNOCHEN[k][:2])
+                q = V - (a + np.clip((V - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)[:, None] * (b - a))
+                out[:, i] *= np.clip((0.26 - np.linalg.norm(q, axis=1)) / 0.06, 0, 1)
+        gruppe = lambda *n: [i for i, k in enumerate(NAMEN) if k.split("_")[0] in n]
+        vo, hi = gruppe("upperarm", "lowerarm", "paw", "ball"), gruppe("thigh", "calf", "foot", "toe")
+        vorn_ = (out[:, vo].sum(1) > out[:, hi].sum(1))[:, None]
+        out[:, hi] *= ~vorn_
+        out[:, vo] *= vorn_
+        out[out.sum(1) < 1e-6, NAMEN.index("spine_02")] = 1
+    if "starr" in T:
+        a = np.clip((V[:, 2] - T["starr"]) / 0.05, 0, 1)[:, None]
+        out = out / out.sum(1, keepdims=True) * (1 - a)
+        out[:, NAMEN.index("head")] += a[:, 0]
     return out / out.sum(1, keepdims=True)
 
 
@@ -308,7 +365,7 @@ def fell(v, n, c, t, w, nackt, moos):
 def augen():
     """Augäpfel mit Iris und Pupille, darüber Lider mit dunklem Rand (Ausschnitt einer etwas größeren Kugel)."""
     teile, rad = [], T["augradius"]
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=1)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=256, ring_count=160, radius=1)
     k = bpy.context.object
     kn = feld(k.data.vertices, "co", 3).astype(np.float64)
     k.data.calc_loop_triangles()
@@ -319,9 +376,13 @@ def augen():
     x, y = kn[:, 0], kn[:, 1]
     w = np.arccos(np.clip(kn[:, 2], -1, 1))
     wink = np.arctan2(y, x)
-    pup = np.hypot(x / 0.13, y / 0.36) if T.get("schlitz") else np.hypot(x, y) / 0.30
+    pup = np.hypot(x / 0.13, y / 0.36) if T.get("schlitz") else np.hypot(x / 0.48, y / 0.17) if T.get("quer") else np.hypot(x, y) / 0.30
     iris = np.array(T["iris"]) * (0.8 + 0.3 * np.sin(wink * 23 + np.sin(wink * 7) * 2))[:, None] * (0.55 + 0.6 * (w / 0.85))[:, None]
-    far = np.where((pup < 1)[:, None], 0.002, np.where((w < 0.92)[:, None], iris, np.where((w < 1.05)[:, None], 0.008, np.array((0.13, 0.10, 0.09)))))
+    stufe = lambda x, g, b: np.clip((g + b - x) / (2 * b), 0, 1)[:, None]                 # weiche Kante, 1 innen
+    ig = 1.15 if T.get("quer") else 0.92
+    far = np.array((0.13, 0.10, 0.09)) * (1 - stufe(w, ig + 0.13, 0.03)) + 0.008 * stufe(w, ig + 0.13, 0.03)
+    far = far * (1 - stufe(w, ig, 0.03)) + iris * stufe(w, ig, 0.03)
+    far = far * (1 - stufe(pup, 1, 0.10)) + 0.002 * stufe(pup, 1, 0.10)
     spalt = np.clip(1 - (x / 0.93) ** 2, 0, 1)
     zu = np.maximum(y - 0.40 * spalt, -y - 0.50 * spalt)          # > 0: Lid
     lid = kt[(zu[kt] > 0).any(1)]
@@ -356,6 +417,7 @@ def maul(v, t, w):
     drin = (v[:, 1] < ya) & (kopfteil > 0.3)
     u = unten[t]
     weg = drin[t].all(1) & u.any(1) & ~u.all(1)
+    offen, w0 = t[weg], w                                         # Dreiecke über der Mundlinie doppelt: einmal am Ober-, einmal am Unterkiefer, geschlossen ohne Spalt
     t = t[~weg]
     ys = np.linspace(ya - 0.01, yb + 0.012, 14)
     mitte, halb = [], []
@@ -365,6 +427,7 @@ def maul(v, t, w):
         mitte.append((x0 + x1) / 2)
         halb.append((x1 - x0) / 2)
     mitte, halb = np.array(mitte), np.array(halb)
+    tief = np.minimum(halb, 0.11) * np.clip((ys - yb) / (0.35 * (ya - yb)), 0.05, 1)      # vorn flach, sonst stößt der Mundboden durchs Kinn
     teile, rot = [], np.array((0.10, 0.018, 0.016))
 
     def gew(y, unterer):
@@ -376,7 +439,7 @@ def maul(v, t, w):
     q = np.linspace(-1, 1, 9)
     for unterer in (False, True):                                 # Gaumen und Mundboden
         x = mitte[:, None] + halb[:, None] * 0.93 * q
-        z = linie(ys)[:, None] + (1 - q ** 2) * halb[:, None] * (-0.45 if unterer else 0.40) + (-0.001 if unterer else 0.001)
+        z = linie(ys)[:, None] + (1 - q ** 2) * tief[:, None] * (-0.45 if unterer else 0.40) + (-0.001 if unterer else 0.001)
         pv = np.stack([x, np.repeat(ys[:, None], 9, 1), z], 2).reshape(-1, 3)
         i = np.arange(13)[:, None] * 9 + np.arange(8)
         i = i.ravel()
@@ -387,7 +450,7 @@ def maul(v, t, w):
         if (np.cross(pv[tt[0, 1]] - pv[tt[0, 0]], pv[tt[0, 2]] - pv[tt[0, 0]]) @ n[0]) < 0:
             tt = tt[:, ::-1]
         teile.append((pv, n, np.tile(rot, (len(pv), 1)), tt, gew(pv[:, 1], unterer), 2))
-        for s in (-1, 1):                                         # Zähne: vorn Fangzahn, dahinter Reihe
+        for s in (-1, 1) if T["zahn"] else ():                    # Zähne: vorn Fangzahn, dahinter Reihe
             for u in np.concatenate([[0.10], np.linspace(0.24, 0.80, 7), [0.03]]):
                 y = yb + 0.012 + (ya - yb) * u + (0.006 if unterer else 0)
                 hb, mx = np.interp(-y, -ys, halb), np.interp(-y, -ys, mitte)
@@ -413,7 +476,14 @@ def maul(v, t, w):
     b = np.interp(-y, -ys, halb) * 0.55
     zv = np.stack([np.interp(-y, -ys, mitte) + kn[:, 0] * b, y, linie(y) - 0.25 * b + kn[:, 2] * b * 0.28 - 0.10 * b * (np.abs(kn[:, 0]) < 0.12)], 1)
     teile.append((zv, kn, np.tile((0.30, 0.07, 0.065), (len(zv), 1)), kt.reshape(-1, 3), gew(y, True), 2))
-    return t, w, teile
+    lippen = []
+    for unterer in (False, True):
+        ecken = offen.ravel()
+        g = w0[ecken].copy()
+        g[:, j] = np.clip((ya - v[ecken, 1]) / (0.30 * (ya - yb)), 0, 1) * kopfteil[ecken] * unterer
+        g[:, h] = kopfteil[ecken] - g[:, j]
+        lippen.append((ecken, np.arange(len(ecken)).reshape(-1, 3), g))
+    return t, w, teile, lippen
 
 
 def netz():
@@ -433,6 +503,7 @@ def netz():
         c = c * (1 - 0.92 * a[:, None]) + np.array(f) * 0.92 * a[:, None]
     sp = np.array(T["nase"])
     nah = np.clip((V[:, 1].min() + 0.050 - V[:, 1] + 0.25 * (V[:, 2] - sp[1])) / 0.012, 0, 1) * np.clip((V[:, 2] - sp[1] + 0.035) / 0.01, 0, 1)
+    nah *= bool(T["fell"])
     c = c * (1 - nah[:, None]) + np.minimum(c * 0.30, 0.03) * nah[:, None]              # Nasenspiegel
     v, nackt, moos = V.astype(np.float64), np.zeros(len(V)), np.zeros(len(V))
     if T.get("borke"):
@@ -447,9 +518,17 @@ def netz():
     if "halsband" in T:                                            # (y, z), Richtung quer zum Band, halbe Breite: Leder bleibt ohne Fell
         hy, hz, ny, nz, hb = T["halsband"]
         nackt = np.maximum(nackt, (np.abs((V[:, 1] - hy) * ny + (V[:, 2] - hz) * nz) < hb) & (np.hypot(V[:, 1] - hy, V[:, 2] - hz) < 0.25))
-    t, w, innen = maul(v, t, w)
-    fv, fn, fc, ft, fw = fell(v, n, c, t, w, nackt, moos)
-    teile = [(v, n, c * 0.8, t, w, 0), (fv, fn, fc, ft, fw, 1)]
+    if T.get("fest"):
+        teil = np.array([{"paw": 1, "ball": 1, "lowerarm": 1, "foot": 2, "toe": 2}.get(k.split("_")[0], 3 if k.split("_")[0] in ("pelvis", "spine") else 0) for k in NAMEN])[w.argmax(1)][t]
+        naht = ((teil == 1).any(1) & (teil == 2).any(1)) | ((teil == 3).any(1) & ((teil == 1) | (teil == 2)).any(1))
+        zipfel, t = t[naht], t[~naht]
+    t, w, innen, lippen = maul(v, t, w)
+    if T.get("fest") and len(zipfel):                              # verschmolzene Stellen folgen nur einer Seite, so bleibt in Ruhe kein Riss
+        lippen.append((zipfel.ravel(), np.arange(zipfel.size).reshape(-1, 3), np.repeat(w[zipfel[:, 0]], 3, 0)))
+    teile = [(v, n, c * 0.8, t, w, 0)]
+    teile += [(v[i], n[i], c[i] * 0.8, d, g, 0) for i, d, g in lippen]
+    if T["fell"]:
+        teile.append((*fell(v, n, c, t, w, nackt, moos), 1))
     kopf = np.zeros(len(NAMEN))
     kopf[NAMEN.index("head")] = 1
     teile += [(a, b, f, d, np.tile(kopf, (len(a), 1)), mat) for a, b, f, d, mat in augen()] + innen
@@ -482,7 +561,7 @@ def netz():
             g.add(np.nonzero(stufen == s)[0].tolist(), s / 100, "REPLACE")
     ob.parent = arm
     ob.modifiers.new("Armature", "ARMATURE").object = arm
-    print("TIER Netz %d Dreiecke (Haut %d, Fell %d)" % (len(dr), len(t), len(ft)))
+    print("TIER Netz %d Dreiecke, davon Haut %d" % (len(dr), len(t)))
     return ob
 
 
@@ -551,7 +630,7 @@ def pose(b):
     setze("neck_01", "spine_03", dreh(*b.get("hals", (0, 0, 0))))
     setze("head", "neck_01", dreh(*b.get("kopf", (0, 0, 0))))
     setze("maul", "head", dreh(b.get("maul", 0)))
-    for s, o in zip("lr", b.get("ohr", (0, 0))):
+    for s, o in zip("lr" if T["ohr"] else "", b.get("ohr", (0, 0))):
         setze("ear_" + s, "head", dreh(o, o * 0.4 * (1 if s == "l" else -1)))
     for i, k in enumerate(RUTE):
         n, y = b["rute"](i) if "rute" in b else (0, 0)
@@ -582,6 +661,7 @@ GANG = {  # Versatz je Bein, Bodenanteil
     "schritt": (dict(hl=0.0, vl=0.25, hr=0.5, vr=0.75), 0.58),
     "trab": (dict(hl=0.0, vr=0.02, hr=0.5, vl=0.52), 0.37),
     "galopp": (dict(hl=0.0, hr=0.10, vl=0.48, vr=0.60), 0.25),
+    "huepfer": (dict(hl=0.0, hr=0.0, vl=0.28, vr=0.28), 0.28),    # hinten abstoßen, vorn landen
 }
 
 
@@ -608,6 +688,8 @@ def laufen(p, art, sv, sh, hub, richtung=(0, 1), rueck=False):
     for bk, o in vers.items():
         # über ein kurzes Stück der Phase mitteln: nimmt die Knicke beim Abheben und Aufsetzen
         weg, z, kipp, zeh[bk] = sum(g * pfote(p + o + d * 0.014, sv if bk[0] == "v" else sh, bk[0] == "v") for d, g in ((-2, 1 / 9), (-1, 2 / 9), (0, 3 / 9), (1, 2 / 9), (2, 1 / 9)))
+        if T.get("fest"):                                         # lange Füße in der Hocke: starkes Kippen würde den Schenkel hochdrücken
+            kipp, zeh[bk] = kipp * 0.25, zeh[bk] * 0.3
         pf[bk] = (weg * richtung[0], weg * richtung[1], z, kipp)
     w = T["wucht"]
     if art == "galopp":
@@ -615,14 +697,17 @@ def laufen(p, art, sv, sh, hub, richtung=(0, 1), rueck=False):
         b = dict(off=(0, 0.03 * math.sin(zwei * p), 0.045 * math.cos(zwei * (p - 0.86)) - 0.03), nick=0.13 * math.sin(zwei * (p + 0.12)), sp=sp, sg=0.0, sr=0.02 * math.sin(zwei * p),
                  hals=(0.22 - sp * 1.1, 0, 0), kopf=(-0.18 - sp * 0.9 - 0.10 * math.sin(zwei * (p + 0.12)), 0, 0), ohr=(-0.0 + 0.5, 0.5),
                  rute=lambda i: (-0.10 + 0.16 * math.sin(zwei * (p - 0.10 * i)), 0.05 * math.sin(zwei * (p - 0.12 * i))))
+    elif art == "huepfer":
+        h = (0.5 - 0.5 * math.cos(zwei * (p - 0.05))) ** 1.4
+        b = dict(off=(0, 0, hub * 0.95 * h - 0.05), nick=-0.26 * math.sin(zwei * (p - 0.05)), sp=0.05 * math.cos(zwei * p), hals=(0.10 * math.sin(zwei * (p - 0.05)), 0, 0), kopf=(0.10 * math.sin(zwei * (p - 0.05)), 0, 0), maul=0.02)
     else:
         k = 2 if art == "trab" else 1
         seit = math.sin(zwei * (p + 0.1))
         b = dict(off=(0.014 * w * seit, 0, (0.016 if art == "trab" else 0.010) * math.cos(2 * zwei * p + 0.6) - 0.018), nick=0.02 * math.sin(2 * zwei * p), roll=0.045 * w * seit, gier=0.06 * w * math.cos(zwei * p),
-                 sp=0.012 * math.sin(2 * zwei * p), sg=-0.055 * w * math.cos(zwei * p), sr=-0.03 * w * seit,
+                 sp=0.012 * math.sin(2 * zwei * p), sg=-0.055 * w * T.get("schlaengel", 1) * math.cos(zwei * p), sr=-0.03 * w * seit,
                  hals=(0.05 * w + 0.035 * math.sin(2 * zwei * p + 0.8), 0, 0.03 * math.sin(zwei * p)), kopf=(-0.04 - 0.03 * math.sin(2 * zwei * p + 0.4), 0.03 * seit, 0.02 * math.cos(zwei * p)),
                  ohr=(0.06 * math.sin(k * zwei * p), 0.06 * math.sin(k * zwei * p + 1)),
-                 rute=lambda i: (0.03 * math.sin(2 * zwei * p - 0.7 * i), 0.11 * math.sin(zwei * p - 0.8 * i)))
+                 rute=lambda i: (0.03 * math.sin(2 * zwei * p - 0.7 * i), 0.11 * T.get("schlaengel", 1) * math.sin(zwei * p - 0.8 * i)))
     b.update(pfote=pf, zehen=zeh)
     return b
 
@@ -796,7 +881,7 @@ if "bild" in WAS:
 
     y, z = T["rumpf"][-1][1:]
     knips("0_ganz.jpg", (3.4, -3.4, 1.5), (0, 0, 0.70), 58, (1440, 960))
-    knips("1_kopf.jpg", (1.25, y - 1.45, z + 0.10), (0, y - 0.18, z - 0.03), 85, (1440, 960))
+    knips("1_kopf.jpg", (1.25, y - 1.45, z + 0.10), (0, y - 0.18, z - 0.03), 50 if T.get("fest") else 85, (1440, 960))
     k = 2
     for n, zeiten in (("Gehen", (0, .25, .5, .75)), ("Rennen", (0, .25, .5, .75)), ("Biss", (.3, .47)), ("Hieb", (.38, .52)), ("Aufstehen", (0, .5)), ("Benommen", (.2,)), ("TrefferLinks", (.08,)), ("Luft", (0,)), ("Stehen", (.3,))):
         bilder = spiele(n)
