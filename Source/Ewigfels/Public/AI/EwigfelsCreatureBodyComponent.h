@@ -39,6 +39,10 @@ public:
 	void EndCast(bool bReleased);
 	void PlayHit(const FVector& FromDirection, float Rate = 1.5f);
 
+	/** Tätigkeit einer Person (fegen, kneten …), läuft bis StopActivity. false = Clip fehlt. */
+	bool PlayActivity(const FSoftObjectPath& Clip, bool bLoop);
+	void StopActivity();
+
 	void StartRagdoll(const FVector& Velocity, bool bDead);
 	/** Am Boden angekommen: liegen bleiben, dann aufstehen. */
 	void LandRagdoll();
@@ -59,7 +63,7 @@ private:
 
 	USkeletalMeshComponent* GetSkel() const;
 	void StopRagdoll();
-	UAnimMontage* PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn = 0.12f, float BlendOut = 0.2f, float Start = 0.f);
+	UAnimMontage* PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn = 0.12f, float BlendOut = 0.2f, float Start = 0.f, int32 Loops = 1);
 
 	UPROPERTY(Transient)
 	TObjectPtr<UStaticMeshComponent> Prop;
@@ -78,6 +82,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimMontage> CastMontage;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimMontage> ActivityMontage;
 
 	FEwigfelsAnimSet Set;
 	FEwigfelsCreatureLook Look;

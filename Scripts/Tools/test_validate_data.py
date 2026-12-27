@@ -150,6 +150,27 @@ class ValidatorTest(unittest.TestCase):
         for text in ("s1: Golem hat Schildfarbe 'kraft'", "wird zweimal gelernt", "Etappe 's9' gibt es in Q1 nicht", "neu: Zauber gibt es nicht", "glut: spielbarer Zauber fehlt im Lehrplan"):
             self.assertIn(text, out)
 
+    def test_tagesablauf(self):
+        text = {"de": "x", "en": "x"}
+        welt = self.tmp / "Content/Data/World"
+        daten = lambda name, inhalt: (welt / name).write_text(json.dumps(inhalt), encoding="utf-8")
+        satz = lambda i, wer: {"id": i, "kind": "scene", "scene": "sz", "who": [wer], "where": ["L_Dorf"], "text": text}
+        plauder = {"id": "p", "kind": "talk", "who": ["A", "B"], "text": text}
+        leute = lambda a, b: daten("Laeden.json", {"shops": [], "places": {"L_Dorf": {"people": [
+            {"id": "A", "name": text, "loc": [0, 0, 0], "routine": a}, {"id": "B", "name": text, "loc": [100, 0, 0], **({"routine": b} if b else {})}]}}})
+        daten("Taetigkeiten.json", {"activities": [{"id": "Fegen"}]})
+        daten("Gerede.json", {"lines": [plauder, satz("s1", "A"), satz("s2", "B")]})
+        treffen = {"do": "Fegen", "path": [[0, 0, 0]], "with": "B", "scene": "sz"}
+        leute([treffen], [{"do": "Fegen"}])
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        leute([{**treffen, "path": [[900, 0, 0]]}, {"do": "Tanzen", "time": "abends"}, {"do": "Zuhause"}], None)
+        daten("Gerede.json", {"lines": [plauder, satz("s1", "A")]})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        for text in ("trifft 'B' nicht", "Tätigkeit 'Tanzen' gibt es nicht", "time nur day oder night", "braucht Sätze von A und B", "B: steht nur herum"):
+            self.assertIn(text, out)
+
     def test_spielzeit(self):
         self.quest("Q1", type="main", duration_min=120)
         code, out = run(self.tmp)

@@ -8,6 +8,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from ablauf import tut  # noqa: E402
 
 WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / "Scripts/Python"))
@@ -158,17 +159,17 @@ def main():
         e["hour"] = 18.4
     lio_weg = next(n["path"] for n in alt["npcs"] if n.get("path"))
     npcs = [
-        wer("Hanne", s(330, 60), 180, ["s0_falter"], dialogue="D_M101_Hanne", after="o_kerze"),
-        wer("Jost", s(430, -170), 160, ["s0_falter"]),
-        wer("Hanne", s(-500, 200), -20, ["s0b_ueberfall"]),
-        wer("Jost", s(-540, 110), -10, ["s0b_ueberfall"]),
-        wer("Edda", im_wald(LAGER_X + 5.5, -1.2), round(wald.weg_yaw(LAGER_X) + 168) % 360, [EDDA], dialogue="D_M101_Wald"),
-        wer("Lio", [0, -47850, -3920], -90, ["s1_boot", "s2_lio"], dialogue="D_M101_Lio", after="o_steg"),
-        wer("Lio", [75, -37860, -3920], -120, ["s3_laterne"]),
-        wer("Lio", [11600, -334, 0], 180, WEG, ground=True, walk_speed=260, path=lio_weg),
-        wer("Faehrmann", [-60, -47420, -3920], -90, ["s1_boot", "s2_lio"]),
-        wer("Faehrmann", [-75, -38290, -3920], 90, ["s3_laterne"]),
-        wer("Edda", [4540, -60, 0], 0, WEG, dialogue="D_M101_Edda", ground=True),
+        wer("Hanne", s(330, 60), 180, ["s0_falter"], dialogue="D_M101_Hanne", after="o_kerze", routine=[tut("Ruehren", 10, 16, yaw=180), tut("Verschraenkt", 5, 8, yaw=170), tut("Lachen", 4, 6, yaw=180)]),
+        wer("Jost", s(430, -170), 160, ["s0_falter"], routine=[tut("Schnitzen", 10, 16, yaw=160), tut("Staunen", 4, 7, yaw=150), tut("Lachen", 4, 6, yaw=170)]),
+        wer("Hanne", s(-500, 200), -20, ["s0b_ueberfall"], routine=[tut("Ducken", 5, 8, yaw=340), tut("Winken", 3, 5, yaw=340)]),
+        wer("Jost", s(-540, 110), -10, ["s0b_ueberfall"], routine=[tut("Schuetzen", 8, 14, yaw=350)]),
+        wer("Edda", im_wald(LAGER_X + 5.5, -1.2), round(wald.weg_yaw(LAGER_X) + 168) % 360, [EDDA], dialogue="D_M101_Wald", routine=[tut("Verschraenkt", 8, 12), tut("Spaehen", 4, 7)]),
+        wer("Lio", [0, -47850, -3920], -90, ["s1_boot", "s2_lio"], dialogue="D_M101_Lio", after="o_steg", routine=[tut("Winken", 6, 10, yaw=270), tut("Spaehen", 4, 6, yaw=270)]),
+        wer("Lio", [75, -37860, -3920], -120, ["s3_laterne"], routine=[tut("Staunen", 6, 9, yaw=240), tut("Spaehen", 5, 8, yaw=200), tut("Ducken", 3, 5, yaw=240)]),
+        wer("Lio", [11600, -334, 0], 180, WEG, ground=True, walk_speed=260, path=lio_weg, routine=[tut("Ducken", 4, 6, yaw=180), tut("Anfeuern", 6, 9, yaw=0)]),
+        wer("Faehrmann", [-60, -47420, -3920], -90, ["s1_boot", "s2_lio"], routine=[tut("Spaehen", 7, 11, yaw=270), tut("Winken", 4, 6, yaw=270), tut("Dehnen", 4, 6, yaw=270)]),
+        wer("Faehrmann", [-75, -38290, -3920], 90, ["s3_laterne"], routine=[tut("Rudern", 20, 30, yaw=90), tut("Spaehen", 5, 8, yaw=90)]),
+        wer("Edda", [4540, -60, 0], 0, WEG, dialogue="D_M101_Edda", ground=True, routine=[tut("Abwehr", 10, 16, yaw=0), tut("Spaehen", 4, 7, yaw=0)]),
     ]
     # Der Schlüssel "after" gilt nur für Ziele derselben Etappe: in s2_lio ist o_steg unbekannt, darum zwei Einträge
     i = next(i for i, n in enumerate(npcs) if n["id"] == "Lio")

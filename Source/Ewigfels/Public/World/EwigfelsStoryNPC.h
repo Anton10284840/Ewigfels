@@ -12,13 +12,16 @@ class UEwigfelsAppearanceComponent;
 class UEwigfelsCombatComponent;
 class UEwigfelsCreatureBodyComponent;
 class UEwigfelsPlaceholderBody;
+class UStaticMeshComponent;
 struct FEwigfelsMissionNpc;
+struct FEwigfelsNpcTask;
 
 /**
  * Figur einer Mission mit SUDS-Dialog (Daten: Content/Data/World/Missionen/<Quest>.json).
  * Aussehen aus dem Katalog des Charakter-Editors; fehlen die Modelle, steht der Platzhalter da.
  * Ohne offenes Gespräch sagt sie einen kurzen Satz (Gerede.json), bleibt dabei stehen und dreht sich zum Spieler.
- * Mit "loop" spaziert sie, mit "path" führt sie den Spieler und wartet, wenn er zurückbleibt. Bewegung rechnet der Server.
+ * Mit "routine" hat sie einen Tagesablauf (Aufgabe für Aufgabe, Tätigkeiten aus Taetigkeiten.json, kleine Gespräche zu zweit),
+ * mit "loop" spaziert sie, mit "path" führt sie den Spieler und wartet, wenn er zurückbleibt. Bewegung rechnet der Server.
  */
 UCLASS(NotPlaceable)
 class EWIGFELS_API AEwigfelsStoryNPC : public ACharacter, public IEwigfelsInteractable
@@ -83,13 +86,58 @@ protected:
 
 	virtual const FEwigfelsMissionNpc* GetDef() const;
 
+	/** So nah muss der Spieler sein, damit sie die Arbeit ruhen lässt und ihn ansieht (cm). */
+	virtual float NoticeDistance() const { return CanTalk() ? 450.f : 0.f; }
+
 	/** Spielfigur grüßt (wahlweise), Figur antwortet, Spielfigur sagt noch etwas. Zeiten rechnet jede Maschine selbst. */
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_Chat(FName GreetId, FName LineId, APawn* Player);
 
 private:
 	void ShowChatLine(FName LineId, bool bHeroAnswer, TWeakObjectPtr<APawn> Player);
+	/** Satz aus einem Gespräch zweier Leute: Stimme für alle, Untertitel für Spieler in Hörweite. */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_Overheard(FName LineId);
+
+	/** Ein Schritt Richtung Target. true = da (oder kommt nicht weiter). */
+	bool StepTo(const FVector& Target, float Reach, float Speed, const APawn* Player, float Distance);
 	void Stroll(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance);
+
+	// Tagesablauf (nur Server)
+	void RunRoutine(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance, float DeltaSeconds);
+	void NextTask(int32 Num);
+	bool FitsTime(const FEwigfelsNpcTask& Task) const;
+	/** Die Person Id, wenn sie in der Nähe ist und nicht gerade etwas anderes macht. */
+	AEwigfelsStoryNPC* FindPartner(FName Id) const;
+	void RunScene(const FEwigfelsNpcTask& Task, AEwigfelsStoryNPC& Partner, float PlayerDistance);
+	void TurnTo(float Yaw, float DeltaSeconds, float Speed);
+
+	void SetActivity(FName NewActivity);
+	UFUNCTION()
+	void OnRep_Activity();
+
+	/** Was sie gerade tut, None = steht oder geht. */
+	UPROPERTY(ReplicatedUsing = OnRep_Activity)
+	FName Activity;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> Tool;
+
+	int32 TaskIndex = 0;
+	int32 WayIndex = 0;
+	bool bWorking = false;
+	bool bAtHome = false;
+	bool bMet = false;
+	float TaskUntil = 0.f;
+	int32 SceneLine = INDEX_NONE;
+	float SceneNext = 0.f;
+	/** Dasselbe Gespräch nicht gleich wieder. */
+	float SceneAgain = 0.f;
+	/** Partner spricht gerade: so lange die Geste von außen (Reden, Zuhoeren). */
+	FName PoseFromScene;
+	float PoseUntil = 0.f;
+	TWeakObjectPtr<AActor> PoseToward;
+
 	void BuildBody(const FEwigfelsMissionNpc& Def);
 	const APawn* FindNearestPlayer(float& OutDistance) const;
 

@@ -2,6 +2,7 @@
 
 Format: **Datum – Thema:** Entscheidung (Grund). Ausführlich steht es meist in GDD/PROGRESS.
 
+- **27.12.2026 – Niemand steht herum:** jede Person hat einen Tagesablauf mit Tätigkeiten, Treffen und Feierabend, als Daten (Nutzer; QUEST_FORMAT §11).
 - **27.12.2026 – Zauber nach und nach:** im Wald nur der Funkenstoß, alles Weitere im Unterricht und bei Meistern, Plan in `Zauber_Lernen.json`; kein Gegner verlangt eine Farbe, die man noch nicht kann (Nutzer; QUEST_FORMAT §10).
 - **27.12.2026 – Spielfigur redet:** eigene Zeilen in Gesprächen, spricht gewählte Antworten aus, kurze Rufe unterwegs und im Kampf. Jede Person ist ansprechbar (Nutzer; QUEST_FORMAT §9).
 - **27.12.2026 – Schwerer:** mehrere Schildfarben je Kampf, parallele Ziele, freiwillige schwere Ziele mit Kronen (QUEST_FORMAT §8, 10–12).

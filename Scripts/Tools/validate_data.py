@@ -604,9 +604,64 @@ def check_lessons(report: Report, quests: dict, planned: set[str]) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Tagesabläufe (routine in Laeden.json und Missionen, docs/QUEST_FORMAT.md §11)
+
+def check_routines(report: Report) -> int:
+    """Jeder Mensch hat etwas zu tun, Treffen klappen von beiden Seiten, Gespräche haben ihre Sätze."""
+    world = ROOT / "Content" / "Data" / "World"
+    path = world / "Taetigkeiten.json"
+    if not path.exists():
+        return 0
+    activities = {a.get("id") for a in json.loads(path.read_text(encoding="utf-8")).get("activities", [])} | {"Zuhause"}
+    chatter = json.loads((world / "Gerede.json").read_text(encoding="utf-8")).get("lines", []) if (world / "Gerede.json").exists() else []
+    scenes = {}
+    for line in chatter:
+        if line.get("scene"):
+            scenes.setdefault(line["scene"], set()).update(line.get("who") or [])
+    groups = [(f"Laeden.json {name}", place.get("people", [])) for name, place in (json.loads((world / "Laeden.json").read_text(encoding="utf-8")).get("places", {}) if (world / "Laeden.json").exists() else {}).items()]
+    groups += [(f.name, json.loads(f.read_text(encoding="utf-8")).get("npcs", [])) for f in sorted((world / "Missionen").glob("*.json"))]
+    count, used = 0, set()
+    for name, people in groups:
+        ids = {p.get("id") for p in people}
+        for p in people:
+            where = f"{name}: {p.get('id')}"
+            tasks = p.get("routine") or []
+            count += len(tasks)
+            if not tasks and not p.get("dialogue") and not p.get("mesh"):
+                report.warn(where, "steht nur herum (routine fehlt)")
+            if tasks and all(t.get("time") for t in tasks) and len({t["time"] for t in tasks}) < 2:
+                report.error(where, "hat nur am Tag oder nur in der Nacht etwas zu tun")
+            for t in tasks:
+                if t.get("do") not in activities:
+                    report.error(where, f"Tätigkeit '{t.get('do')}' gibt es nicht")
+                if any(not is_vec(v) for v in t.get("path") or []):
+                    report.error(where, "path braucht [x, y, z]")
+                if t.get("time") not in (None, "day", "night") or (t.get("do") == "Zuhause" and not t.get("time")):
+                    report.error(where, "time nur day oder night, Zuhause braucht es immer")
+                low, high = t.get("seconds") or (8, 14)
+                if not 0 <= low <= high:
+                    report.error(where, f"seconds {t.get('seconds')} passt nicht")
+                partner = t.get("with")
+                if partner and partner not in ids:
+                    report.error(where, f"with '{partner}' gibt es hier nicht")
+                if t.get("scene"):
+                    used.add(t["scene"])
+                    if scenes.get(t["scene"]) != {p.get("id"), partner}:
+                        report.error(where, f"Gespräch '{t['scene']}' braucht Sätze von {p.get('id')} und {partner}")
+                if partner and t.get("path"):   # treffen sie sich auch?
+                    other = next((x for x in people if x.get("id") == partner), {})
+                    spots = [x["path"][-1] for x in other.get("routine") or [] if x.get("path") and x.get("with") == p.get("id")] or ([other["loc"]] if other.get("loc") else [])
+                    if not any(((a[0] - t["path"][-1][0]) ** 2 + (a[1] - t["path"][-1][1]) ** 2) ** 0.5 < 270 for a in spots):
+                        report.error(where, f"trifft '{partner}' nicht: Plätze liegen weiter als 270 cm auseinander")
+    for scene in sorted(set(scenes) - used):
+        report.error("Gerede.json", f"Gespräch '{scene}' nutzt niemand")
+    return count
+
+
+# ---------------------------------------------------------------------------
 # Kurze Sätze (Content/Data/World/Gerede.json, docs/QUEST_FORMAT.md §9)
 
-CHATTER_KINDS = {"tip", "talk", "bump", "shop"}
+CHATTER_KINDS = {"tip", "talk", "bump", "shop", "scene"}
 HERO_KINDS = {"hero_greet", "hero_stage", "hero_done", "hero_fight", "hero_kill", "hero_won", "hero_low", "hero_rift", "hero_fizzle"}
 CHATTER_MAX = 80   # eine Zeile am unteren Bildrand
 
@@ -643,7 +698,10 @@ def check_chatter(report: Report, quests: dict) -> int:
             report.error(where, "who fehlt")
         if kind in HERO_KINDS and z.get("who"):
             report.error(where, "die Spielfigur braucht kein who")
-        said |= set(z.get("who") or [])
+        if (kind == "scene") != bool(z.get("scene")) or (kind == "scene" and len(z.get("who") or []) != 1):
+            report.error(where, "kind scene braucht scene und genau eine Person in who")
+        if kind != "scene":
+            said |= set(z.get("who") or [])
         for who in z.get("who") or []:
             if who not in known:
                 report.error(where, f"who '{who}' gibt es nicht")
@@ -864,6 +922,7 @@ def main() -> int:
 
     items = check_items(report, quests)
     chatter = check_chatter(report, quests)
+    tasks = check_routines(report)
     lessons = check_lessons(report, quests, planned)
 
     # Dialog, den keine Quest nutzt: nur Hinweis (kann auch von NPCs direkt kommen)
@@ -880,7 +939,7 @@ def main() -> int:
         for w in report.warnings:
             print(f"WARNUNG  {w}")
         print()
-    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände, {chatter} kurze Sätze, {lessons} Zauberstunden geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
+    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände, {chatter} kurze Sätze, {lessons} Zauberstunden, {tasks} Aufgaben im Tagesablauf geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
     print(playtime(quests))
 
     failed = bool(report.errors) or (args.strict and bool(report.warnings))

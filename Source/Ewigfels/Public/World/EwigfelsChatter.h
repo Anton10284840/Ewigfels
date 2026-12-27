@@ -14,7 +14,7 @@ struct EWIGFELS_API FEwigfelsChatterLine
 {
 	/** Feste Kennung, zugleich Name der Tonaufnahme. */
 	FName Id;
-	/** tip, talk, bump (Leute) oder hero_… (Spielfigur). */
+	/** tip, talk, bump, scene (Leute) oder hero_… (Spielfigur). */
 	FName Kind;
 	/** Personen-ID oder Rolle ("buerger", "schueler" …). Leer nur bei hero_…. */
 	TArray<FName> Who;
@@ -24,6 +24,8 @@ struct EWIGFELS_API FEwigfelsChatterLine
 	FName Objective;
 	/** "day", "night" oder leer. */
 	FName Time;
+	/** scene: gehört zu diesem kleinen Gespräch zweier Leute, Reihenfolge wie in der Datei. */
+	FName Scene;
 	FText Text;
 	/** Antwort der Spielfigur (Aufnahme: Id + "_A"). */
 	FText Hero;
@@ -69,6 +71,9 @@ public:
 	static TArray<const FEwigfelsChatterLine*> Match(const TArray<FEwigfelsChatterLine>& Lines, FName Kind, FName NpcId, FName Role, const FEwigfelsChatterPlace& Place, bool bNarrow);
 	/** Hat diese Person überhaupt etwas zu sagen? */
 	static bool HasLines(FName NpcId, FName Role);
+	/** Sätze eines kleinen Gesprächs in Reihenfolge. */
+	static TArray<const FEwigfelsChatterLine*> SceneLines(FName Scene);
+	bool IsNight() const { return Here().bNight; }
 
 	/** Nächster Satz einer Person: erst Tipps zur Aufgabe, dann Geplauder, nichts doppelt, bis alles dran war. Used merkt sich die Person. */
 	const FEwigfelsChatterLine* Pick(FName NpcId, FName Role, TArray<FName>& Used) const;
