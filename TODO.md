@@ -84,7 +84,11 @@ Die Nummern sind die Reihenfolge. Wir arbeiten von oben nach unten und haken ab.
 - [ ] 37. 👤 Anschauen: Ist das der Maßstab? Sonst sagen, was fehlt
 - [ ] 38. 🤝 60-Sekunden-Trailer-Shot rendern
 
-## G · Akt 1 spielbar machen (ca. 8–10 Std. Spielzeit)
+## G · Akt 1 spielbar machen (ca. 5–6 Std. Hauptgeschichte)
+
+Umfang des Spiels: 25 bis 30 Stunden, Auswahl und Zusammenlegungen in [docs/UMFANG.md](docs/UMFANG.md).
+
+- [ ] 38a. 🤖 M104 bis M110 zu vier Missionen zusammenlegen (M104, M106, M108, M110) und als Action-Missionen in die Welt setzen
 
 Systeme:
 - [ ] 39. 🟨 🤖 Questlog, HUD, Karte, Kompass, Inventar, Läden (22.12.: Reisebuch mit Aufträgen und Karte, Kompass, Geldbeutel, Tasche, fünf Läden in Kesselbrunn, Wegweiser zwischen Schloss und Dorf; 25.12.: Nebel auf der Karte und Schnellreise; fehlt Einkaufen für Koop-Mitspieler)
@@ -95,7 +99,7 @@ Systeme:
 Welt bauen:
 - [ ] 43. 🤝 Landschaft 4 × 4 km um die Akademie, Wald und Felsen automatisch (PCG)
 - [ ] 44. 🤝 Akademie: Große Halle, 4 Türme, Bibliothek, Klassenräume, Geheimgänge
-- [ ] 45. 🤝 Dörfer: Uferlicht, Stillwasser, Pilzhausen, Krähenhain, Kesselbrunn, Russgrube
+- [ ] 45. 🤝 Dörfer: Kesselbrunn, Pilzhausen, Krähenhain (Uferlicht, Stillwasser, Russgrube später)
 - [ ] 46. 🤝 Figuren als MetaHumans (Edda, Lio, Aurelia, Lehrkräfte …)
 - [ ] 47. 🤝 Gruselige Gegner mit echten Körpern und Animationen
 
@@ -111,20 +115,20 @@ Testen:
 
 ## H · Akte 2 bis 5
 
-Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Regionen und Zwischensequenzen bauen → 👤 durchspielen → 🤖 polieren.
+Pro Akt gleiche Reihenfolge: 🤖 Missionen nach [docs/UMFANG.md](docs/UMFANG.md) zusammenlegen → 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Regionen und Zwischensequenzen bauen → 👤 durchspielen → 🤖 polieren.
 
-- [ ] 54. Akt 2: Graumoor, Glastiefen · Boss Mara · Reittiere Gischtrobbe + Glutdachs
+- [ ] 54. Akt 2: Graumoor, Glastiefen · Boss Mara · 6 Missionen
   - [x] 🤖 Hauptmissionen M201–M210 als Quest-JSON + 29 Dialoge (PR #18)
   - [x] 🤖 Kampfwerte: 19 Gegner und Bosse (22.12.). Fehlen: Schattenweber und Kristallwal (brauchen eigenen Code)
   - [x] 🤖 Regionen Graumoor + Glastiefen: N201–N216 + 23 Dialoge, Glutdachs-Zähmquest N216 (PR #18)
-- [ ] 55. Akt 3: Tiedmar, Weiße Zinnen, Kaelschlucht · Boss Wächter von Kael · Sturmschwinge + Dünenschreiter
+- [ ] 55. Akt 3: Tiedmar, Weiße Zinnen, Kaelschlucht · Boss Wächter von Kael · Sturmschwinge + Dünenschreiter · 5 Missionen
   - [x] 🤖 Hauptmissionen M301–M310 als Quest-JSON + 26 Dialoge (PR #20)
   - [x] 🤖 Regionen Tiedmar, Weiße Zinnen, Kaelschlucht: N301–N326 + 37 Dialoge, Dünenschreiter-Zähmquest N321 (`docs/regionen/`)
-- [ ] 56. Akt 4: Treibende Inseln, Aurenburg · Boss Corvin · Perlsegler · Akademie zerstört
-- [ ] 57. Akt 5: Nachhall (Schattenreich) · Endboss Dirigent · 4 Enden
-- [ ] 58. 🤖 Questreihen, Fraktionen, 60 Nebenquests, 40+ Rätselschreine
+- [ ] 56. Akt 4: Aurenburg · Boss Corvin · Akademie zerstört · 5 Missionen
+- [ ] 57. Akt 5: Nachhall (Schattenreich) · Endboss Dirigent · 4 Enden · 6 Missionen
+- [ ] 58. 🤖 Die 10 ausgewählten Nebenmissionen in die Welt setzen, 12 Rätselschreine
 - [ ] 59. 🤖 Sammelobjekte, Kreaturen zähmen, Turmzimmer, Tränke und Basteln
-- [ ] 60. 🤖 Flugrennen mit Reittieren, Arena-Herausforderungen
+- [ ] 60. 🤖 Arena-Herausforderungen (Flugrennen später)
 
 ## I · Finale 🎉
 
@@ -133,9 +137,16 @@ Pro Akt gleiche Reihenfolge: 🤖 Quests, Dialoge, Gegner als Daten → 🤝 Reg
 - [ ] 63. 🤖 Englische Übersetzung (Texte fertig 22.12.; am PC noch po-fill, docs/LOCALIZATION.md §5)
 - [x] 64. 🤖 Optionen: Grafik, Ton, Steuerung, Untertitel, Barrierefreiheit (22.12.: vier Seiten im Menü; 25.12.: freie Tastenbelegung für Maus und Tastatur, Farbanpassung bei Farbschwäche)
 - [ ] 65. 🤝 Koop für 2–4 Spieler einschalten und testen
-- [ ] 66. 👤 Komplett durchspielen (ca. 100 Std.)
+- [ ] 66. 👤 Komplett durchspielen (25 bis 30 Std.)
 - [ ] 67. 🤖 Lizenzen in CREDITS.md final prüfen
 - [ ] 68. 🤝 Spiel als .exe packen
+
+## J · Später: Erweiterung
+
+Nichts davon wird gelöscht, es ist nicht Teil des ersten Spiels ([docs/UMFANG.md](docs/UMFANG.md)).
+
+- [ ] 69. 57 fertig geschriebene Nebenmissionen, dazu ihre Dörfer und Reittiere
+- [ ] 70. Treibende Inseln, Questreihen, Fraktions-Linien, weitere Schreine, Flugrennen
 
 ---
 

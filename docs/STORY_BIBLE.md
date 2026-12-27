@@ -184,9 +184,11 @@ Gegner-Typen: GDD §5.1. Optik: ART_BIBLE §2.1.
 
 **Twist-Struktur:** Akt 1 Wer bin ich? · Akt 2 Wer jagt mich? · Akt 3 Was ist die Ur-Rune wirklich? · Akt 4 Wem kann ich trauen? · Akt 5 Was mache ich mit der Macht?
 
-### 8.1 Missionen (50 = 10 pro Akt, je 45–60 Min.)
+### 8.1 Missionen (50 Entwürfe, im Spiel 29)
 
-Missionsdesign (Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entscheidungen, Belohnungen, Wendungen) für alle 50 Missionen: [missions/](missions/README.md) (`AKT1.md` … `AKT5.md`, Story-Bosse in `BOSSE.md`). Quest-JSON entsteht pro Akt (Akt 1 fertig). Hier die verbindliche Liste. 🎬 = Cutscene-Schwerpunkt, ⚖ = große Entscheidung.
+**Verbindlich ist seit dem 27.12.2026 [UMFANG.md](UMFANG.md):** Dort steht, welche Missionen zusammengelegt sind. Die Liste hier beschreibt weiter den Inhalt aller 50 Entwürfe.
+
+Missionsdesign (Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entscheidungen, Belohnungen, Wendungen) für alle 50 Missionen: [missions/](missions/README.md) (`AKT1.md` … `AKT5.md`, Story-Bosse in `BOSSE.md`). Quest-JSON entsteht pro Akt (Akt 1 fertig). Hier die Inhalte. 🎬 = Cutscene-Schwerpunkt, ⚖ = große Entscheidung.
 
 **Die Kraft des Spielers (gilt für alle Akte):** Er sieht als Einziger **Risse** im Licht und kann hineingreifen: die Ur-Rune bricht aus. Anfangs gehorcht sie nicht. Flackert ein Riss hart, versagt sie; atmet er ruhig, gelingt es. Das ist nie Zufall, sondern steht je Szene fest. Versagen: M101 oft, M102 und M103 einmal je Kampf, M108 der große Kontrollverlust, ab Akt 2 lernt er sie Stück für Stück zu bändigen.
 
@@ -291,6 +293,8 @@ Dazu laufende Werte: **Nachbild-Belastung** des Spielers (Summe über das Spiel)
 
 ## 10. Questreihen (6) – Grundriss
 
+Für die Erweiterung aufgehoben ([UMFANG.md](UMFANG.md)). Was die Hauptgeschichte davon braucht, steckt in den Hauptmissionen.
+
 | Questreihe | Quests | Kern | Twist |
 |---|---|---|---|
 | **Lied für Lio** (Begleiter-Freundschaft) | 8 | Lio sucht seine Schwester und seinen Platz. Lagerfeuer-Gespräche, gemeinsames Lied (Akkordeon-Motiv!) | Lio wird je nach Entscheidungen hart, mutig oder bitter; sein Ende variiert stark |
@@ -300,7 +304,7 @@ Dazu laufende Werte: **Nachbild-Belastung** des Spielers (Summe über das Spiel)
 | **Stimmen aus Stein** (Kael entschlüsseln) | 8 | Inschriften sammeln, Kael-Wörterbuch füllen, Runentürme stimmen | Die letzte Inschrift ist an den Spieler gerichtet, Nymrael hat ihn „vorhergehört“ |
 | **Graue Finken** (Widerstand Aurenburg) | 6 | Flugblätter, Befreiungen, Sabotage der Bannleuchten | Fink ist Ruprechts verstoßener Sohn (Aurelias Halbbruder) |
 
-**Sidequests:** 60 (6 pro Region). Regel: kein reines Holen und Bringen. Jede hat einen Twist, ein Rätsel oder eine Entscheidung. Liste mit ID, NPC, Region, Voraussetzungen, Ablauf, Dauer, Belohnung, Konsequenz entsteht pro Region in der Umsetzungsphase (Akt 1: Phase 5).
+**Sidequests:** 10 im Spiel, die übrigen in der Erweiterung (Entwurf: 60, 6 pro Region). Regel: kein reines Holen und Bringen. Jede hat einen Twist, ein Rätsel oder eine Entscheidung. Liste mit ID, NPC, Region, Voraussetzungen, Ablauf, Dauer, Belohnung, Konsequenz entsteht pro Region in der Umsetzungsphase (Akt 1: Phase 5).
 
 ## 11. Ton und Schreibstil
 
