@@ -60,8 +60,8 @@ TIERE = {
         rute=[(0.48, 0.955), (0.59, 0.845), (0.68, 0.72), (0.80, 0.615), (0.945, 0.665)],
         vorder=[(-0.26, 0.94), (-0.42, 0.75), (-0.30, 0.56), (-0.335, 0.20), (-0.405, 0.055), (-0.49, 0.02)],
         hinter=[(0.43, 0.84), (0.385, 0.58), (0.625, 0.32), (0.535, 0.05), (0.47, 0.02)],
-        glatt=(0.31, 0.68, 0.14), auge=(-0.738, 1.227), dunkel=None, augradius=0.025, lid=(0.03, 0.035, 0.035), iris=(0.02, 0.75, 0.55), zahn=0.042,
-        fell=dict(zahl=260000, breite=0.0022, laenge=dict(pelvis=.018, spine_02=.018, spine_03=.020, neck_01=.024, head=.010, maul=.007, ear=.007, tail=.020, clavicle=.016, upperarm=.013, lowerarm=.009, paw=.007, ball=.006, thigh=.015, calf=.011, foot=.008, toe=.006)),
+        umform=dict(kopf=(0.075, -0.115), hals=1.22, bauch=0.42, ohr=0.74, bein=1.36), glatt=(0.31, 0.68, 0.14), auge=(-0.738, 1.227), dunkel=None, augradius=0.025, lid=(0.03, 0.035, 0.035), iris=(0.02, 0.75, 0.55), zahn=0.042,
+        fell=dict(zahl=290000, breite=0.0025, laenge=dict(pelvis=.050, spine_02=.048, spine_03=.065, neck_01=.095, head=.020, maul=.009, ear=.012, tail=.095, clavicle=.050, upperarm=.032, lowerarm=.015, paw=.010, ball=.007, thigh=.042, calf=.018, foot=.011, toe=.007)),
         gang=dict(schritt=("trab", 0.36, 0.39, 0.11, 14), lauf=("galopp", 0.54, 0.58, 0.13, 13)), wucht=0.9),
     # ohne Fell und Ohren; fest: Beingelenke genau wie angegeben (Hocke), starr: ab dieser Höhe gehört alles zum Kopf (Hörner)
     "Erzkriecher": dict(
@@ -80,7 +80,7 @@ TIERE = {
         vorder=[(-0.25, 0.75), (-0.32, 0.64), (-0.09, 0.48), (-0.35, 0.09), (-0.50, 0.05), (-0.66, 0.02)],
         hinter=[(0.80, 0.42), (0.25, 0.40), (0.60, 0.08), (0.10, 0.04), (-0.05, 0.02)],
         auge=(-0.683, 1.167), dunkel=None, augradius=0.088, lid=(0.17, 0.14, 0.05), iris=(0.70, 0.42, 0.06), quer=True, zahn=0, fell=None,
-        gang=dict(schritt=("huepfer", 0.18, 0.18, 0.14, 19), lauf=("huepfer", 0.30, 0.30, 0.28, 17)), wucht=1.0),
+        gang=dict(schritt=("sprung", 1.25, 0.34, 0.42, 22), lauf=("sprung", 2.20, 0.55, 0.36, 16)), wucht=1.0),
     "Moorkoenigin": dict(
         groesse=3.0, fest=True, starr=1.36, rund=0.26,
         rumpf=[("pelvis", 0.65, 0.60), ("spine_02", 0.25, 0.80), ("spine_03", -0.05, 0.92), ("neck_01", -0.28, 1.08), ("head", -0.42, 1.17)], nase=(-1.06, 1.16),
@@ -88,7 +88,8 @@ TIERE = {
         vorder=[(-0.12, 0.95), (-0.20, 0.84), (0.06, 0.47), (-0.14, 0.095), (-0.33, 0.06), (-0.55, 0.02)],
         hinter=[(0.75, 0.44), (0.23, 0.44), (0.42, 0.09), (0.08, 0.055), (-0.12, 0.02)],
         auge=(-0.630, 1.262), dunkel=None, augradius=0.080, lid=(0.13, 0.13, 0.06), iris=(0.80, 0.62, 0.20), quer=True, zahn=0.05, fell=None,
-        gang=dict(schritt=("schritt", 0.18, 0.18, 0.09, 50), lauf=("huepfer", 0.20, 0.20, 0.22, 46)), wucht=1.0),
+        gang=dict(schritt=("sprung", 0.70, 0.24, 0.62, 62), lauf=("sprung", 0.95, 0.34, 0.52, 56)), wucht=1.0),
+    # sprung: (Art, Sprungweite, Höhe, Bodenanteil, Bilder)
     # Schlange: keine Beine, der liegende Leib ist die Rute. gang: (Art, Wellenlänge, Ausschlag, ungenutzt, Bilder)
     "Glasnatter": dict(
         groesse=0.6,
@@ -153,6 +154,47 @@ if "rund" in T:                                                    # TripoSG sch
     weit = np.convolve(np.r_[weit[-4:], weit, weit[:4]], np.ones(9) / 9, "valid")
     innen_ = np.clip(1 - (np.linalg.norm(d, axis=1) / weit[wk]) ** 2, 0, 1)
     V[flach, 1] += T["rund"] * innen_ ** 0.75 + 0.05 * innen_ ** 0.5 * np.maximum(rausch(V[flach] * 7, 31), 0)
+    me.vertices.foreach_set("co", V.ravel())
+    me.update()
+if "umform" in T:                                                  # Körperbau nachträglich ändern; Gelenke, Augen und Maul wandern mit
+    U = T["umform"]
+    weich = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
+    oa, ob = np.array(T["ohr"][0]), np.array(T["ohr"][1])
+    na, nb = np.array(T["rumpf"][3][1:]), np.array(T["rumpf"][4][1:])
+
+    def umform(y, z):
+        """Ohren kürzen, Kopf auf kürzerem Hals nach hinten unten, Bauch hochziehen."""
+        y, z = np.asarray(y, float), np.asarray(z, float)
+        t = ((y - oa[0]) * (ob - oa)[0] + (z - oa[1]) * (ob - oa)[1]) / ((ob - oa) @ (ob - oa))
+        k = np.maximum(t, 0) * (1 - U["ohr"]) * (z > oa[1] - 0.03)
+        y, z = y - k * (ob - oa)[0], z - k * (ob - oa)[1]
+        t = weich(((y - na[0]) * (nb - na)[0] + (z - na[1]) * (nb - na)[1]) / ((nb - na) @ (nb - na)), -0.15, 1.0)
+        b = weich(y, -0.14, 0.06) * (1 - weich(y, 0.20, 0.36)) * U["bauch"] * weich(z, 0.42, 0.56)
+        return y + U["kopf"][0] * t, z + U["kopf"][1] * t + b * np.maximum(0.86 - z, 0)
+
+    # Beine kräftiger: jeden Querschnitt um seine Mitte weiten
+    for seite in (1, -1):
+        for vorn in (True, False):
+            am = (V[:, 0] * seite > 0.01) & (V[:, 2] < 0.62) & ((V[:, 1] < 0.0) == vorn) & (V[:, 1] < 0.72)
+            hoehen = np.linspace(0.02, 0.62, 31)
+            mit = []
+            for h in hoehen:
+                q = V[am & (np.abs(V[:, 2] - h) < 0.014)]
+                mit.append((q.min(0) + q.max(0))[:2] / 2 if len(q) else mit[-1])
+            mit = np.array(mit)
+            for i in (0, 1):
+                mit[:, i] = np.convolve(np.r_[[mit[0, i]] * 2, mit[:, i], [mit[-1, i]] * 2], np.ones(5) / 5, "valid")
+            z = V[am, 2]
+            f = (U["bein"] - 1) * (0.5 + 0.5 * weich(z, 0.05, 0.16)) * (1 - weich(z, 0.40, 0.60))
+            for i in (0, 1):
+                V[am, i] += f * (V[am, i] - np.interp(z, hoehen, mit[:, i]))
+    # Hals und Brust breiter
+    hals_ = weich(V[:, 2], 0.78, 0.95) * (1 - weich(V[:, 2], 1.10, 1.24)) * weich(-V[:, 1], 0.22, 0.38) * (1 - weich(-V[:, 1], 0.60, 0.70))
+    V[:, 0] *= 1 + (U["hals"] - 1) * hals_
+    V[:, 1], V[:, 2] = umform(V[:, 1], V[:, 2])
+    paar = lambda q: tuple(float(x) for x in umform(*q))
+    T["rumpf"] = [(n, *paar((y, z))) for n, y, z in T["rumpf"]]
+    T.update(nase=paar(T["nase"]), auge=paar(T["auge"]), maul=tuple(map(paar, T["maul"])), ohr=tuple(map(paar, T["ohr"])))
     me.vertices.foreach_set("co", V.ravel())
     me.update()
 BAUM = BVHTree.FromPolygons(V.tolist(), [tuple(f.vertices) for f in me.polygons])
@@ -700,7 +742,6 @@ GANG = {  # Versatz je Bein, Bodenanteil
     "schritt": (dict(hl=0.0, vl=0.25, hr=0.5, vr=0.75), 0.58),
     "trab": (dict(hl=0.0, vr=0.02, hr=0.5, vl=0.52), 0.37),
     "galopp": (dict(hl=0.0, hr=0.10, vl=0.48, vr=0.60), 0.25),
-    "huepfer": (dict(hl=0.0, hr=0.0, vl=0.28, vr=0.28), 0.28),    # hinten abstoßen, vorn landen
 }
 
 
@@ -736,9 +777,6 @@ def laufen(p, art, sv, sh, hub, richtung=(0, 1), rueck=False):
         b = dict(off=(0, 0.03 * math.sin(zwei * p), 0.045 * math.cos(zwei * (p - 0.86)) - 0.03), nick=0.13 * math.sin(zwei * (p + 0.12)), sp=sp, sg=0.0, sr=0.02 * math.sin(zwei * p),
                  hals=(0.22 - sp * 1.1, 0, 0), kopf=(-0.18 - sp * 0.9 - 0.10 * math.sin(zwei * (p + 0.12)), 0, 0), ohr=(-0.0 + 0.5, 0.5),
                  rute=lambda i: (-0.10 + 0.16 * math.sin(zwei * (p - 0.10 * i)), 0.05 * math.sin(zwei * (p - 0.12 * i))))
-    elif art == "huepfer":
-        h = (0.5 - 0.5 * math.cos(zwei * (p - 0.05))) ** 1.4
-        b = dict(off=(0, 0, hub * 0.95 * h - 0.05), nick=-0.26 * math.sin(zwei * (p - 0.05)), sp=0.05 * math.cos(zwei * p), hals=(0.10 * math.sin(zwei * (p - 0.05)), 0, 0), kopf=(0.10 * math.sin(zwei * (p - 0.05)), 0, 0), maul=0.02)
     else:
         k = 2 if art == "trab" else 1
         seit = math.sin(zwei * (p + 0.1))
@@ -749,6 +787,52 @@ def laufen(p, art, sv, sh, hub, richtung=(0, 1), rueck=False):
                  rute=lambda i: (0.03 * math.sin(2 * zwei * p - 0.7 * i), 0.11 * T.get("schlaengel", 1) * math.sin(zwei * p - 0.8 * i)))
     b.update(pfote=pf, zehen=zeh)
     return b
+
+
+def sprung(p, weite, hoch, boden, richtung=(0, -1)):
+    """Echter Sprung bei Phase p (0-1): landen und stauchen, stillsitzen, abstoßen, gestreckt fliegen. Das Spiel schiebt den Körper
+    gleichmäßig, deshalb hängt er hier am Boden zurück und holt in der Luft auf. richtung: wohin es geht (x, y)."""
+    am_boden = 0.16                                                  # Anteil der Weite, den der Rumpf über den stehenden Füßen macht
+    flug = (1 - am_boden) / (1 - boden)
+
+    def rumpf(q):
+        """Weg des Rumpfs in der Welt; 0 = genau über den Füßen."""
+        k, q = math.floor(q), q % 1.0
+        if q < boden:
+            u, m = q / boden, flug * boden
+            return k + am_boden * (3 * u * u - 2 * u ** 3) + m * (u * (1 - u) ** 2 + u * u * (u - 1)) - am_boden / 2
+        return k + am_boden / 2 + flug * (q - boden)
+
+    def fuss(q, ab, auf, streck):
+        """Fuß relativ zum Rumpf und Höhe: steht von auf-1 bis ab, sonst in der Luft."""
+        q = q % 1.0
+        if q >= auf:
+            return 1 - rumpf(q), 0.0
+        if q <= ab:
+            return -rumpf(q), 0.0
+        u = (q - ab) / (auf - ab)
+        a, b = -rumpf(ab), 1 - rumpf(auf)
+        return a + (b - a) * u * u * (3 - 2 * u) - streck / weite * math.sin(math.pi * u ** 0.6) ** 2, u
+
+    luft = max(0.0, (p - boden) / (1 - boden))
+    bogen_z = 4 * luft * (1 - luft) * hoch
+    sitz = math.sin(math.pi * min(p / boden, 1.0)) if p < boden else 0.0
+    steigt = kurve(p, (0, 0.55), (boden * 0.35, 0.0), (boden * 0.8, -0.15), (boden + 0.12 * (1 - boden), -1.0), (boden + 0.5 * (1 - boden), -0.2), (0.97, 0.55), (1, 0.55))   # + = Nase nach unten
+    vor = sum(rumpf(i / 40) - i / 40 for i in range(40)) / 40
+    y = (rumpf(p) - p - vor) * weite
+    pf, zeh = {}, {}
+    for bk in BEINE:
+        vorn = bk[0] == "v"
+        rel, u = fuss(p, boden * (0.72 if vorn else 1.0), 0.95 if vorn else 0.999, 0.06 if vorn else 0.10)   # klein: das Modell ist in der Hocke geformt, weites Strecken reißt an der Flanke
+        z = bogen_z * (kurve(u, (0, 0.5), (0.4, 1.05), (1, 0.6)) if vorn else kurve(u, (0, 0.15), (0.35, 0.75), (0.8, 1.1), (1, 0.9)))
+        if vorn and 0 < u < 1:
+            z += 0.10 * math.sin(math.pi * u)
+        w = y + rel * weite
+        kipp = 0.0 if u in (0.0, 1.0) else (0.5 if vorn else 0.9) * math.sin(math.pi * u ** 0.6)
+        pf[bk], zeh[bk] = (w * richtung[0], w * richtung[1], z, kipp), kipp * 0.4
+    n = -richtung[1]                                                 # seitwärts ohne Nicken
+    return dict(off=(y * richtung[0], y * richtung[1], bogen_z - 0.13 * sitz), nick=0.26 * steigt * n, sp=0.05 * sitz - 0.05 * luft * (1 - luft) * 4,
+                hals=(-0.16 * steigt * n, 0, 0), kopf=(-0.14 * steigt * n, 0, 0), maul=0.02 + 0.05 * sitz, pfote=pf, zehen=zeh)
 
 
 def alle_beine(dx=0, dy=0, dz=0, kipp=0):
@@ -908,12 +992,17 @@ def natter_bewegungen():
 
 def bewegungen():
     (gs, sv, sh, hub, ts), (gl, lv, lh, lhub, tl) = T["gang"]["schritt"], T["gang"]["lauf"]
-    lauf = lambda *a, **k: (lambda p: laufen(p, *a, **k))
-    quer = 0.45 * sv
+    if gs == "sprung":
+        gehen, rennen = lambda p: sprung(p, sv, sh, hub), lambda p: sprung(p, lv, lh, lhub)
+        zurueck, links, rechts = (lambda p, r=r: sprung(p, sv * 0.6, sh * 0.7, hub, r) for r in ((0, 1), (1, 0), (-1, 0)))
+    else:
+        lauf = lambda *a, **k: (lambda p: laufen(p, *a, **k))
+        quer = 0.45 * sv
+        gehen, rennen, zurueck = lauf(gs, sv, sh, hub), lauf(gl, lv, lh, lhub), lauf(gs, sv * 0.7, sh * 0.7, hub * 0.8, rueck=True)
+        links, rechts = lauf(gs, quer, quer, hub * 0.8, richtung=(-1, 0)), lauf(gs, quer, quer, hub * 0.8, richtung=(1, 0))
     alle = {  # Name: (Bilder bei 30 je Sekunde, Schleife, Funktion; Schleifen bekommen die Phase, die anderen Sekunden)
-        "Stehen": (150, True, stehen), "Gehen": (ts, True, lauf(gs, sv, sh, hub)), "Rennen": (tl, True, lauf(gl, lv, lh, lhub)),
-        "Rueckwaerts": (ts + 6, True, lauf(gs, sv * 0.7, sh * 0.7, hub * 0.8, rueck=True)),
-        "Links": (ts + 4, True, lauf(gs, quer, quer, hub * 0.8, richtung=(-1, 0))), "Rechts": (ts + 4, True, lauf(gs, quer, quer, hub * 0.8, richtung=(1, 0))),
+        "Stehen": (150, True, stehen), "Gehen": (ts, True, gehen), "Rennen": (tl, True, rennen),
+        "Rueckwaerts": (ts + 6, True, zurueck), "Links": (ts + 4, True, links), "Rechts": (ts + 4, True, rechts),
         "Luft": (30, True, luft), "Benommen": (60, True, benommen), "Aufstehen": (45, False, aufstehen), "Biss": (32, False, biss), "Hieb": (36, False, prankenhieb),
         "TrefferVorn": (20, False, lambda t: treffer(t, 0, 1)), "TrefferHinten": (20, False, lambda t: treffer(t, 0, -1)),
         "TrefferLinks": (20, False, lambda t: treffer(t, -1, 0.2)), "TrefferRechts": (20, False, lambda t: treffer(t, 1, 0.2)),
@@ -960,6 +1049,9 @@ if "bewegung" in WAS:
     tempo = {}
     for k, n in (("schritt", "Gehen"), ("lauf", "Rennen")):
         art, a, b, _, bilder = T["gang"][k]
+        if art == "sprung":
+            tempo[n] = round(a * 100 * T["groesse"] / (bilder / 30))
+            continue
         if NATTER:                                               # Weg je Welle = Wellenlänge x mittlerer Vortrieb
             tempo[n] = round(a * np.cos(b * np.sin(np.linspace(0, 2 * math.pi, 240, endpoint=False))).mean() * 100 * T["groesse"] / (bilder / 30))
             continue

@@ -156,6 +156,18 @@ TArray<FName> UEwigfelsSpellbookComponent::GetCards() const
 				Cards.Add(Id);
 			}
 		}
+		// Nach Art geordnet wie im Buch: Kontrolle, Kraft, Schaden, Weitere
+		auto Rank = [Caster](FName Id)
+		{
+			switch (Caster->FindSpellDef(Id)->Category)
+			{
+			case EEwigfelsSpellCategory::Control: return 0;
+			case EEwigfelsSpellCategory::Force:   return 1;
+			case EEwigfelsSpellCategory::Damage:  return 2;
+			default:                              return 3;
+			}
+		};
+		Cards.StableSort([&Rank](FName A, FName B) { return Rank(A) < Rank(B); });
 	}
 	return Cards;
 }
@@ -173,6 +185,7 @@ void UEwigfelsSpellbookComponent::Open()
 		return; // nicht über Dialog oder Charakter-Editor
 	}
 	bOpen = true;
+	bSlotPicked = false;
 	FocusRow = 0;
 	FocusSlot = 1;
 	EditSet = Character->GetCaster() ? Character->GetCaster()->GetActiveSet() : 0;
@@ -285,8 +298,11 @@ void UEwigfelsSpellbookComponent::UpdateHoverFromMouse()
 	{
 		if (SlotRects[i].IsInside(Mouse))
 		{
-			FocusRow = 0;
-			FocusSlot = i + 1;
+			if (!bSlotPicked) // auf dem Weg zu den Siegeln bleibt der angeklickte Platz gewählt
+			{
+				FocusRow = 0;
+				FocusSlot = i + 1;
+			}
 			return;
 		}
 	}
@@ -308,19 +324,37 @@ void UEwigfelsSpellbookComponent::Move(int32 DX, int32 DY)
 	{
 		return;
 	}
-	if (DY != 0)
+	// Zum nächsten Stein in dieser Richtung, egal ob Siegel links oder Fassung im Runenkreis
+	const TArray<FBox2D>& Here = FocusRow == 0 ? SlotRects : CardRects;
+	const int32 Current = FocusRow == 0 ? FocusSlot - 1 : FocusCard;
+	if (!Here.IsValidIndex(Current) || !Here[Current].bIsValid)
 	{
-		FocusRow = FMath::Clamp(FocusRow + DY, 0, 1);
 		return;
 	}
-	if (FocusRow == 0)
+	const FVector2D From = Here[Current].GetCenter(), Dir(DX, DY);
+	double Best = TNumericLimits<double>::Max();
+	auto Try = [&](const TArray<FBox2D>& Rects, int32 Row)
 	{
-		const int32 N = UEwigfelsSpellCasterComponent::SlotsPerSet;
-		FocusSlot = ((FocusSlot - 1 + DX) % N + N) % N + 1;
+		for (int32 i = 0; i < Rects.Num(); ++i)
+		{
+			const FVector2D To = Rects[i].bIsValid ? Rects[i].GetCenter() - From : FVector2D::ZeroVector;
+			const double Along = To | Dir, Across = FMath::Abs(To ^ Dir);
+			if (Along > 8. && Along + 2.5 * Across < Best)
+			{
+				Best = Along + 2.5 * Across;
+				FocusRow = Row;
+				(Row == 0 ? FocusSlot : FocusCard) = Row == 0 ? i + 1 : i;
+			}
+		}
+	};
+	const int32 StartRow = FocusRow;
+	if (StartRow == 1 || !bSlotPicked)
+	{
+		Try(CardRects, 1);
 	}
-	else
+	if (!bSlotPicked)
 	{
-		MoveCard(DX);
+		Try(SlotRects, 0);
 	}
 }
 
@@ -343,6 +377,7 @@ void UEwigfelsSpellbookComponent::SelectEditSet(int32 SetIndex)
 	const int32 N = UEwigfelsSpellCasterComponent::SetCount;
 	EditSet = (SetIndex % N + N) % N;
 	FocusRow = 0;
+	bSlotPicked = false;
 }
 
 void UEwigfelsSpellbookComponent::InputConfirm()
@@ -355,6 +390,7 @@ void UEwigfelsSpellbookComponent::InputConfirm()
 	{
 		// Platz gewählt: zur Karte springen, die dort liegt
 		FocusRow = 1;
+		bSlotPicked = true;
 		if (const UEwigfelsSpellCasterComponent* Caster = GetCaster())
 		{
 			const int32 Index = GetCards().IndexOfByKey(Caster->GetSetSpell(EditSet, FocusSlot));
@@ -378,6 +414,7 @@ void UEwigfelsSpellbookComponent::InputBack()
 	if (FocusRow == 1)
 	{
 		FocusRow = 0;
+		bSlotPicked = false;
 		return;
 	}
 	Close();
@@ -405,7 +442,8 @@ void UEwigfelsSpellbookComponent::InputClick()
 		if (SlotRects[i].IsInside(Mouse))
 		{
 			FocusSlot = i + 1;
-			FocusRow = 1;
+			FocusRow = 0;
+			InputConfirm();
 			return;
 		}
 	}
@@ -447,8 +485,7 @@ void UEwigfelsSpellbookComponent::Assign(int32 Slot, int32 CardIndex)
 		return;
 	}
 	Caster->RequestSetSlot(EditSet, Slot, Cards[CardIndex]);
-	FlashSlot = Slot;
-	FlashTime = GetWorld() ? GetWorld()->GetRealTimeSeconds() : 0.f;
+	bSlotPicked = false;
 }
 
 #undef LOCTEXT_NAMESPACE

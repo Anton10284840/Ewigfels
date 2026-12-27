@@ -748,6 +748,79 @@ namespace
 			RunGefuehl(World, Args.Contains(TEXT("quit")));
 		}));
 
+	/** Filmt echte Gegnertreffer aus der Spielkamera: wuchtig von vorn und hinten, leicht von vorn, Ansturm eines Bären. Bilder nach Saved/Film/Treffer. */
+	void RunTreffer(UWorld* World, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!Hero || World->GetTimeSeconds() < 10.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, bQuit]() { RunTreffer(World, bQuit); }), 1.f, false);
+			return;
+		}
+		CloseCreator(PC);
+		TSharedRef<FKampfTest> T = MakeShared<FKampfTest>();
+		T->World = World;
+		T->Hero = Hero;
+		T->Clear();
+		for (TActorIterator<AEwigfelsTestArena> It(World); It; ++It) { World->GetTimerManager().ClearAllTimersForObject(*It); }
+		struct FFall { const TCHAR* Gegner; const TCHAR* Zauber; float Abstand; };
+		const FFall Faelle[] = { { TEXT("Novize"), TEXT("novize_ansturm"), 360.f }, { TEXT("Novize"), TEXT("novize_ansturm"), -360.f },
+			{ TEXT("Fluchsaenger"), TEXT("fluch_kugel"), 800.f }, { TEXT("Borkenbaer"), TEXT("baer_ansturm"), 420.f } };
+		const FVector Ort = Hero->GetActorLocation();
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Faelle); ++i)
+		{
+			const FFall Fall = Faelle[i];
+			T->At(1.f + i * 4.5f, [T, Fall, Ort, WeakPC = TWeakObjectPtr<APlayerController>(PC)]()
+			{
+				if (!WeakPC.IsValid() || !T->Hero.IsValid()) { return; }
+				T->Clear();
+				T->Hero->GetCombat()->Heal(500.f);
+				T->Hero->TeleportTo(Ort, FRotator(0.0, 180.0, 0.0));
+				WeakPC->SetControlRotation(FRotator(-10.0, 180.0, 0.0));
+				T->Foe = T->Put(Fall.Gegner, Fall.Abstand, 0.f);
+			});
+			T->At(2.f + i * 4.5f, [T, Fall]()
+			{
+				if (T->Foe.IsValid() && T->Hero.IsValid())
+				{
+					const EEwigfelsCastFailReason Reason = T->Foe->GetCaster()->CastSpell(Fall.Zauber, T->Hero->GetActorLocation(), T->Hero.Get());
+					UE_LOG(LogTemp, Display, TEXT("[Treffer] %s %s"), Fall.Zauber, *UEnum::GetValueAsString(Reason));
+				}
+			});
+		}
+		const TSharedRef<int32> Bild = MakeShared<int32>(0);
+		const double Start = World->GetTimeSeconds();
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=, WeakWorld = TWeakObjectPtr<UWorld>(World)](float)
+		{
+			const double Zeit = WeakWorld.IsValid() ? WeakWorld->GetTimeSeconds() - Start : 99.0;
+			if (Zeit > 19.0 || !T->Hero.IsValid())
+			{
+				if (bQuit) { FPlatformMisc::RequestExit(false); }
+				return false;
+			}
+			if (Zeit > 1.0)
+			{
+				const AEwigfelsCharacter* H = T->Hero.Get();
+				UE_LOG(LogTemp, Display, TEXT("[Treffer] %d t=%.2f Weg=%.0f Hoehe=%.0f frei=%d Leben=%.0f"), *Bild, Zeit, FVector::Dist2D(H->GetActorLocation(), Ort), H->GetActorLocation().Z - Ort.Z,
+					H->GetCombat()->CanAct(), H->GetCombat()->GetHealth());
+				FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Film/Treffer") / FString::Printf(TEXT("%04d.png"), (*Bild)++), false, false);
+			}
+			return true;
+		}));
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GTreffer(TEXT("Ewigfels.Test.Treffer"), TEXT("Spielfigur wird von echten Gegnerzaubern getroffen, Bildfolge nach Saved/Film/Treffer [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			RunTreffer(World, Args.Contains(TEXT("quit")));
+		}));
+
 	/** Filmt die Kampfkamera mit zwei angreifenden Gegnern: hinsehen, umkreisen, selbst wegsehen, nächster Gegner nach einem Sieg. Bilder nach Saved/Film/Kampfblick. */
 	void RunKampfblick(UWorld* World, TArray<FString> Ids, bool bQuit)
 	{

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 M101 = Path(__file__).resolve().parents[2] / "Content/Data/World/Missionen/M101.json"
-PROLOG, AKADEMIE = "/Game/Environment/Prolog/", "/Game/Environment/Academy/"
+PROLOG, AKADEMIE, WALD = "/Game/Environment/Prolog/", "/Game/Environment/Academy/", "/Game/Environment/Waelder/"
 SAAL, STEG, FAHRT = ["s0_falter"], ["s1_boot", "s2_lio"], ["s3_laterne"]
 rng = random.Random(3)
 kulisse, lichter = [], []
@@ -78,10 +78,22 @@ def steg():
     teil("SM_Akad_Laub_Pollen", 0, -49900, -3900, 0, STEG, AKADEMIE, collision=False, shadow=False)
     for x, y, yaw in ((-420, -49750, 0), (430, -50050, 80), (520, -49300, 200), (-560, -49050, 130), (330, -48500, 20)):
         teil("SM_Akad_Laub_Seerosen", x, y, -3999, yaw, STEG, AKADEMIE, collision=False)
-    mesh = {"gras": ("SM_Akad_Gras_A", "SM_Akad_Gras_B"), "hoch": ("SM_Akad_Gras_Hoch",), "tanne": ("SM_Akad_Tanne_A", "SM_Akad_Tanne_B"), "schilf": ("SM_Schilf",)}
+    mesh = {"gras": ("SM_Akad_Gras_A", "SM_Akad_Gras_B"), "hoch": ("SM_Akad_Gras_Hoch",), "schilf": ("SM_Schilf",),
+            "baum": ("Birke_A", "Birke_B", "Buche_A", "Birke_C", "Birke_D"), "wand": ("Buche_A", "Buche_B", "Birke_B"), "busch": ("Busch_Weiss", "Busch_Rosa"), "wiese": ("Gras_Wiese_D",),
+            "blume": ("Gras_Wiese_A", "Gras_Wiese_B", "Gras_Wiese_C"), "farn": ("Gras_Farn_Hell",), "pilz": ("Fliegenpilz_A",)}
     for art, x, y, z, yaw, g in json.loads(Path(sys.argv[1]).read_text()):   # Modell um 180 Grad gedreht, Y gespiegelt
         name = rng.choice(mesh[art])
-        teil(name, -100 * x, -50500 + 100 * y, -3880 + 100 * z, yaw, STEG, PROLOG if art == "schilf" else AKADEMIE, scale=[g, g, g], collision=art == "tanne")
+        wald, baum = not name.startswith("SM_"), art in ("baum", "wand")
+        g = round(g * 0.85, 2) if baum else g
+        for n in ([f"SM_Wald_{name}", f"SM_Wald_Laub_{name}"] if baum else [f"SM_Wald_{name}"] if wald else [name]):   # Bäume: Holz und Laub getrennt
+            teil(n, -100 * x, -50500 + 100 * y, -3880 + 100 * z - (12 if baum else 0), yaw, STEG, WALD if wald else PROLOG if art == "schilf" else AKADEMIE, scale=[g, g, g], collision=baum and "Laub" not in n)
+
+    # Wegende: Buchen, Büsche und Findlinge verdecken den Rand des Geländes; der Weg verschwindet dahinter
+    for name, x, y, yaw, g in (("Buche_B", 40, -1930, 40, 0.9), ("Buche_A", -330, -1880, 200, 0.95), ("Birke_B", 330, -1900, 90, 0.85), ("Buche_A", 180, -1720, 310, 0.6)):
+        for n in ("SM_Wald_" + name, "SM_Wald_Laub_" + name):
+            teil(n, x, -50500 + y, -3872, yaw, STEG, WALD, scale=[g, g, g], collision="Laub" not in n)
+    for name, x, y, yaw, g in (("Busch_Rosa", -150, -1780, 0, 1.3), ("Busch_Weiss", 60, -1810, 80, 1.5), ("Busch_Rosa", 240, -1800, 160, 1.3), ("Busch_Weiss", -330, -1740, 30, 1.2), ("Fels_C", -40, -1690, 70, 0.7), ("Fels_A", 120, -1660, 10, 0.8)):
+        teil("SM_Wald_" + name, x, -50500 + y, -3868, yaw, STEG, WALD, scale=[g, g, g], collision=name.startswith("Fels"))
 
 
 schlafsaal()

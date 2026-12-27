@@ -82,6 +82,7 @@ namespace
 		{
 			UE_LOG(LogTemp, Display, TEXT("[Mission-Test] %s: %.0f Bilder/s, Figur bei %s"), *Stage.ToString(), (GFrameCounter - T->Frame) / 5.0, *Hero->GetActorLocation().ToCompactString());
 		}
+		if (Beat == 9) { PC->SetControlRotation(PC->GetControlRotation() + FRotator(0.f, 180.f, 0.f)); } // zweites Bild: Blick zurück
 		if (Beat == 8 || Beat == 16)
 		{
 			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Screenshots/Mission/%s_%d.png"), *Stage.ToString(), Beat), true, false);

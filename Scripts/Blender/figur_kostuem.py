@@ -209,6 +209,7 @@ def binden():
     benutzt = np.unique(t)
     n[benutzt] = np.arange(len(benutzt))
     t, v, w, c = n[t], v[benutzt], w[benutzt], c[benutzt]
+    c = innen_bemalen(v, t, c)
     lin = np.clip(c * 0.9, 0, 1)
     s = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.maximum(lin, 1e-6) ** (1 / 2.4) - 0.055)[t]
     hv, ht, hw, huv = haende
@@ -220,6 +221,30 @@ def binden():
     print("KOSTUEM %s: %d Dreiecke, %s bis %s" % (NAME, len(t), v.min(0).round(2), v.max(0).round(2)))
     if "bild" in ARG:
         vorschau(f, ob, lin)
+
+
+def innen_bemalen(v, t, c):
+    """Zwischen den Beinen sieht keine Ansicht hin, dort landen helle und dunkle Flecken: Farbe von der nächsten gut gesehenen Stelle desselben Beins."""
+    from mathutils.kdtree import KDTree
+    q = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
+    n = np.stack([np.bincount(t.ravel(), np.repeat(q[:, i], 3), len(v)) for i in range(3)], 1)
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    c0, c, hier = c, c.copy(), (v[:, 2] > 0.13) & (v[:, 2] < 0.95) & (np.abs(v[:, 0]) < 0.25)
+    for s in (-1, 1):
+        seite = hier & (v[:, 0] * s >= 0)
+        anteil = np.clip((-n[:, 0] * s - 0.15) / 0.25, 0, 1) * seite
+        gut = np.nonzero(seite & (np.abs(n[:, 1]) > 0.75) & (anteil == 0))[0][::4]
+        if len(gut) < 200:
+            continue
+        b = KDTree(len(gut))
+        for j, i in enumerate(gut):
+            b.insert(v[i].tolist(), j)
+        b.balance()
+        for i in np.nonzero(anteil > 0)[0]:
+            soll = np.median(c0[gut[[x[1] for x in b.find_n(v[i].tolist(), 9)]]], 0)
+            fremd = np.clip((abs(np.log((c0[i].sum() + 0.05) / (soll.sum() + 0.05))) - 0.35) / 0.35, 0, 1)   # nur Ausreißer, das Gewebe bleibt scharf
+            c[i] += (soll - c[i]) * anteil[i] * fremd
+    return c
 
 
 def echte_haende(f, weg, stoff):

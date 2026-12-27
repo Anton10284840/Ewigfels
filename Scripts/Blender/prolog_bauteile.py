@@ -973,12 +973,16 @@ def ufer():
         t.gitter(pts, "Uferfels", zu=True)
     # Pflanzplätze für Scripts/Tools/prolog_welt.py: [Art, x, y, z, Drehung, Größe]
     plaetze = []
-    for art, n, y0, y1, zmin, zmax in (("gras", 130, -14, 1, -0.55, 9), ("hoch", 60, -12, 0.5, -0.45, 9), ("schilf", 46, -3, 4, -1.25, -0.72), ("tanne", 34, -19.5, -7, 0.1, 9)):
+    for art, n, y0, y1, zmin, zmax, frei, abstand in (("gras", 130, -14, 1, -0.55, 9, 1.9, 0), ("hoch", 60, -12, 0.5, -0.45, 9, 1.9, 0), ("schilf", 46, -3, 4, -1.25, -0.72, 1.9, 0),
+                                                      ("wand", 18, -19.7, -17.2, 0.1, 9, 0, 2.6), ("baum", 26, -19, -6, 0.1, 9, 4.8, 3.2), ("busch", 16, -16, -2.5, -0.3, 9, 3.4, 2.2),
+                                                      ("wiese", 170, -18, 0, -0.45, 9, 1.8, 0), ("blume", 80, -14, 0, -0.35, 9, 2.0, 0), ("farn", 34, -18, -4, 0, 9, 2.8, 0.9), ("pilz", 7, -14, -3, 0, 9, 2.4, 3)):
         k = 0
-        while k < n:
+        for _ in range(20000):
+            if k == n:
+                break
             x, y = rng.uniform(-27, 27) if art != "gras" else rng.gauss(0, 9), rng.uniform(y0, y1)
             z = uferhoehe(x, y)
-            if abs(x) > (4.5 if art == "tanne" else 1.9) and abs(x) < 28 and zmin < z < zmax:
+            if frei <= abs(x) < 28 and zmin < z < zmax and (not abstand or all(math.hypot(x - p[1], y - p[2]) > max(abstand, 3.0 if p[0] in ("wand", "baum") and art in ("wand", "baum") else 0) for p in plaetze if p[0] == art or (p[0] == "wand" and art == "baum"))):
                 plaetze.append([art, round(x, 2), round(y, 2), round(z, 2), round(rng.uniform(0, 360)), round(rng.uniform(0.75, 1.3), 2)])
                 k += 1
     with open(os.path.join(ARGS[0], "ufer_plaetze.json"), "w") as f:

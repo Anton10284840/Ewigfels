@@ -319,6 +319,16 @@ protected:
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_DodgeFx(FVector_NetQuantizeNormal Direction);
 
+	/** Getroffen (EwigfelsCharacterHit.cpp): bHeavy = weggeschleudert, sonst taumeln. */
+	UFUNCTION(NetMulticast, Reliable)
+	void Multicast_HitReact(FVector_NetQuantizeNormal Away, bool bHeavy);
+	void HandleImpulse(const FVector& Velocity);
+	void ReactToDamage(float Amount, const AActor* Attacker);
+	void ReactToHit(const FVector& Push, bool bHeavy);
+	void UpdateHitReact();
+	void LandHitReact();
+	bool IsHitReacting() const;
+
 	// Finisher (EwigfelsCharacterFinisher.cpp): verbraucht alle vollen Segmente, Wucht wächst mit der Zahl
 	void InputFinisher();
 
@@ -427,6 +437,14 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimMontage> StandingMontage;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimMontage> HitMontage;
+	float HitReactTime = -100.f;
+	float HitReactUntil = 0.f;
+	/** Nur Server: vorher keine neue Treffer-Bewegung, sonst käme man nie wieder hoch. */
+	float HitReactAgain = 0.f;
+	bool bHitHeavy = false;
 
 
 	UPROPERTY(Transient)

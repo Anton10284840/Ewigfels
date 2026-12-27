@@ -1172,13 +1172,7 @@ def brunnen():
         ab._scheibe(m, 0, -0.27, 1.75, [(0.17, 0.0), (0.17, 0.03), (0.13, 0.045), (0.1, 0.03), (0.0, 0.05)], 16, "Bronze", True)
         t.join(gedreht(m, a + math.pi / 2))
         _rohr(t, [R(0.28, 1.75), R(0.52, 1.8), R(0.66, 1.76), R(0.7, 1.7)], 0.034, "Bronze")
-        prev = None
-        for i in range(11):
-            u = i / 10
-            p = R(0.7 + 0.42 * u, 1.7 - 1.0 * u * u - 0.02 * u)
-            if prev:
-                _stab(t, prev, p, 0.022 - 0.006 * u, "Gischt")
-            prev = p
+        ab.wasserstrahl(t, lambda u: R(0.7 + 0.42 * u, 1.7 - 1.0 * u * u - 0.02 * u), 0.026, 0.04, 0.73)
     # Grubenlampe: Sockel, Gitterstäbe, Glut-Rune, Haube, Tragbügel
     z = 2.8
     t.lathe([(0.34, z), (0.36, z + 0.05), (0.36, z + 0.16), (0.3, z + 0.22), (0.01, z + 0.22)], 0, 0, 24, "Bronze")

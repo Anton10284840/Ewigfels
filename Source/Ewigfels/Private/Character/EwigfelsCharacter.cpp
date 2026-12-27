@@ -177,6 +177,7 @@ void AEwigfelsCharacter::BeginPlay()
 	Combat->OnHitFeedback.AddDynamic(this, &AEwigfelsCharacter::HandleHitFeedback);
 	Combat->OnDied.AddDynamic(this, &AEwigfelsCharacter::HandleDied);
 	Combat->OnStaggered.AddDynamic(this, &AEwigfelsCharacter::HandleStaggered);
+	Combat->OnImpulse.AddUObject(this, &AEwigfelsCharacter::HandleImpulse);
 	LockOn->OnTargetChanged.AddDynamic(this, &AEwigfelsCharacter::HandleLockOnChanged);
 
 	TWeakObjectPtr<AEwigfelsCharacter> WeakThis(this);
@@ -768,6 +769,7 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	UpdateRotationMode();
 	UpdateBodyMontage();
+	UpdateHitReact();
 	bMenuFree = !bInputBlocked && !Spellbook->IsOpen() && !DialogueCamera->IsDialogueActive();
 	if (IsLocallyControlled() && IsPlayerControlled())
 	{
@@ -818,7 +820,7 @@ void AEwigfelsCharacter::UpdateRotationMode()
 	}
 	const bool bLocked = bLockedOnReplicated;
 	const bool bCasting = Caster->IsCasting() || GetWorld()->GetTimeSeconds() < LocalCastPoseUntil;
-	const bool bDodging = IsDodging();
+	const bool bDodging = IsDodging() || IsHitReacting(); // Rolle und Wurf behalten ihre Richtung
 	const bool bFacing = !bDodging && (bLocked || bCasting || Caster->IsShieldUp());
 	bStrafing = bFacing || (bTurnWithCamera && !bDodging);
 	GetCharacterMovement()->bOrientRotationToMovement = !bStrafing;
@@ -967,6 +969,13 @@ void AEwigfelsCharacter::UpdateCamera(float DeltaSeconds)
 		TargetArm = DefaultArmLength + 95.f;
 		TargetOffset = DefaultSocketOffset + FVector(0.f, 14.f, 10.f);
 	}
+	// Wer am Boden liegt, bleibt im Bild: Kamera sinkt mit und geht etwas zurück
+	const bool bDown = bHitHeavy && IsHitReacting();
+	if (bDown)
+	{
+		TargetArm = FMath::Max(TargetArm, 330.f) + 60.f;
+	}
+	CameraBoom->TargetOffset.Z = FMath::FInterpTo(CameraBoom->TargetOffset.Z, bDown ? -45.f : 58.f, DeltaSeconds, bDown ? 6.f : 3.5f);
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, 3.f);
 	CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOffset, DeltaSeconds, 3.f);
 	FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, TargetFov, DeltaSeconds, 6.f));
@@ -1029,6 +1038,7 @@ void AEwigfelsCharacter::UpdateInteractFocus()
 void AEwigfelsCharacter::Landed(const FHitResult& Hit)
 {
 	Super::Landed(Hit);
+	LandHitReact();
 	if (const UEwigfelsCharacterMovementComponent* Move = GetEwigfelsMovement())
 	{
 		if (Move->IsFallCatching()) // wird erst nach Landed zurückgesetzt
@@ -1254,6 +1264,10 @@ void AEwigfelsCharacter::HandleHitFeedback(float Amount, FVector Location, EEwig
 	{
 		PlaceholderBody->PlayHit();
 	}
+	if (Result == EEwigfelsHitResult::Hit)
+	{
+		ReactToDamage(Amount, InstigatorActor);
+	}
 	if (Result == EEwigfelsHitResult::Blocked)
 	{
 		HandShield->Pulse(0.45f);
@@ -1407,7 +1421,10 @@ void AEwigfelsCharacter::HandleStaggered(float Seconds)
 {
 	// Schwerer Treffer unterbricht Ausholen und senkt den Schild
 	LocalCastPoseUntil = 0.f;
-	StopAnimMontage();
+	if (!IsHitReacting())
+	{
+		StopAnimMontage();
+	}
 	if (HasAuthority())
 	{
 		Caster->InterruptCast();

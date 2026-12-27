@@ -385,6 +385,7 @@ void UEwigfelsCombatComponent::ApplyImpulse(FVector Velocity)
 	{
 		// XY überschreiben, damit der Stoß sich klar anfühlt; Z nur, wenn nach oben gestoßen wird.
 		Character->LaunchCharacter(Velocity, true, Velocity.Z > 0.f);
+		OnImpulse.Broadcast(Velocity);
 	}
 }
 
