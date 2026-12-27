@@ -373,11 +373,29 @@ def check_quest_reachability(report: Report, quests: dict[str, tuple[Path, dict]
 # Missions-Welten (Content/Data/World/Missionen, docs/QUEST_FORMAT.md §7)
 
 SHAPES = {"cube", "sphere", "cylinder", "cone"}
-PROP_KINDS = {"moth", "lantern", "runes", "item", "runner"}
+PROP_KINDS = {"moth", "lantern", "runes", "item", "runner", "rift"}
 
 
 def is_vec(v) -> bool:
     return isinstance(v, list) and len(v) == 3 and all(isinstance(n, (int, float)) for n in v)
+
+
+def solvable(props: list[dict]) -> bool:
+    """Verbund mit links: Lässt sich der Startzustand auflösen, bis alles brennt? (Breitensuche über alle Zustände)"""
+    ids = [p.get("id") for p in props]
+    flips = [{i} | {ids.index(l) for l in p.get("links", []) if l in ids} for i, p in enumerate(props)]
+    start = frozenset(i for i, p in enumerate(props) if p.get("lit"))
+    seen, todo = {start}, [start]
+    while todo:
+        state = todo.pop()
+        if len(state) == len(props):
+            return True
+        for flip in flips:
+            new = state ^ flip
+            if new not in seen:
+                seen.add(new)
+                todo.append(new)
+    return False
 
 
 def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict]], registry: dict, planned: set[str]):
@@ -402,6 +420,29 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
     for s in m.get("stages", []):
         if s.get("say"):
             check_loc(report, f"{rel}: {s.get('id')}.say", s["say"])
+
+    puzzles = {p.get("id"): p for p in m.get("puzzles", [])}
+    for pid, puzzle in puzzles.items():
+        where, members = f"{rel}: puzzles[{pid}]", [p for p in m.get("props", []) if p.get("puzzle") == pid]
+        for text in ("fail", "solved", "hint"):
+            if puzzle.get(text):
+                check_loc(report, f"{where}.{text}", puzzle[text])
+        if len(members) < 2:
+            report.error(where, "braucht mindestens zwei Dinge mit diesem puzzle")
+        if puzzle.get("seconds") and not puzzle.get("fail"):
+            report.error(where, "mit seconds gehört ein Text fail dazu")
+        ids = [p.get("id") for p in members]
+        for p in members:
+            for link in p.get("links", []):
+                if link not in ids:
+                    report.error(where, f"{p.get('id')}: links '{link}' gehört nicht zum Verbund")
+        if any(p.get("links") for p in members) and not solvable(members):
+            report.error(where, "ist mit diesen links und lit nicht lösbar")
+        if members and all(p.get("lit") for p in members):
+            report.error(where, "brennt schon am Anfang komplett")
+    for p in m.get("props", []):
+        if p.get("puzzle") and p["puzzle"] not in puzzles:
+            report.error(f"{rel}: props[{p.get('id')}]", f"Verbund '{p['puzzle']}' gibt es nicht")
 
     creatures = set()
     for f in (ROOT / "Content" / "Data" / "Creatures").glob("*.json"):
@@ -440,6 +481,8 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
                 kind = item.get("kind", "lantern")
                 if kind not in PROP_KINDS:
                     report.error(where, f"Art '{kind}' unbekannt ({', '.join(sorted(PROP_KINDS))})")
+                if kind == "rift" and not item.get("spell"):
+                    report.error(where, "rift braucht spell")
                 if kind == "runner" and (len(item.get("spots") or []) < 2 or not is_vec(item.get("home"))):
                     report.error(where, "runner braucht mindestens zwei spots und home")
                 if kind in ("runner", "item") and not item.get("mesh"):
@@ -468,18 +511,23 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
             elif kind == "reach":
                 found = sum(z.get("target") == target for z in present("zones", sid))
             elif kind == "defeat":
-                found = sum(e.get("creature") == target for e in present("enemies", sid))
+                hits = [e for e in present("enemies", sid) if e.get("creature") == target]
+                found = count if any(e.get("until") == obj.get("id") for e in hits) else len(hits)   # Nachschub läuft bis zum Ziel
             elif kind == "condition" or (kind == "custom" and target in ("Tutorial_Movement", "Reinklang_Erfolg")):
                 continue
             else:
-                found = sum(p.get("report", "interact") == kind and p.get("target") == target for p in present("props", sid))
+                found = sum(p.get("report", "interact") == kind and p.get("target") == target for p in present("props", sid) if not p.get("puzzle"))
+                found += sum(p.get("report", "interact") == kind and p.get("target") == target for i, p in puzzles.items() if any(x.get("puzzle") == i for x in present("props", sid)))
             if found < count:
                 report.error(where, f"in dieser Etappe nicht erfüllbar: {kind} '{target}' braucht {count}, in der Welt {found}")
             if obj.get("marker") and obj["marker"] not in markers:
                 report.error(where, f"Wegpunkt '{obj['marker']}' gibt es in dieser Etappe nicht")
-        for n in present("npcs", sid):
-            if n.get("after") and n["after"] not in [o.get("id") for o in stage.get("objectives", [])]:
-                report.error(f"{rel}: npcs[{n.get('id')}]", f"after '{n['after']}' ist kein Ziel von {sid}")
+        goals = [o.get("id") for o in stage.get("objectives", [])]
+        for key in ("npcs", "props", "zones", "enemies"):
+            for n in present(key, sid):
+                for field in ("after", "until"):
+                    if n.get(field) and n[field] not in goals:
+                        report.error(f"{rel}: {key}[{n.get('id') or n.get('target') or n.get('creature')}]", f"{field} '{n[field]}' ist kein Ziel von {sid}")
 
 
 # ---------------------------------------------------------------------------

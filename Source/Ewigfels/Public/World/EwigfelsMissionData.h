@@ -93,12 +93,29 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	static FEwigfelsMissionNpc Parse(const TSharedPtr<FJsonObject>& O, FString& OutError);
 };
 
+/** Mehrere Lichter gehören zusammen: Erst wenn alle brennen, zählt das Quest-Ziel (einmal). Props verweisen mit "puzzle" darauf. */
+struct EWIGFELS_API FEwigfelsMissionPuzzle
+{
+	FName Id;
+	FName Report = TEXT("interact");
+	FString Target;
+	/** > 0: So viele Sekunden nach dem ersten müssen alle brennen, sonst gehen sie wieder aus. */
+	float Seconds = 0.f;
+	/** Zeit abgelaufen. */
+	FText Fail;
+	/** Geschafft. */
+	FText Solved;
+	/** Tipp nach mehreren Fehlversuchen. */
+	FText Hint;
+};
+
 struct EWIGFELS_API FEwigfelsMissionProp
 {
 	FName Id;
 	/**
 	 * moth (flattert, muss gefangen werden), lantern (wird angezündet), runes (Trittplatten in der richtigen Reihenfolge),
-	 * item (liegt da, wird mitgenommen) oder runner (läuft im Kreis durch spots, fliegt nach dem Fangen nach home).
+	 * item (liegt da, wird mitgenommen), runner (läuft im Kreis durch spots, fliegt nach dem Fangen nach home)
+	 * oder rift (Riss der Ur-Rune: berühren löst spell aus, lädt sich wieder auf).
 	 */
 	FName Kind = TEXT("lantern");
 	/** Meldung ans Questsystem, wenn fertig. */
@@ -127,6 +144,23 @@ struct EWIGFELS_API FEwigfelsMissionProp
 	FSoftObjectPath Mesh;
 	/** Höhe der Flamme über dem Ort. */
 	float FlameHeight = 0.f;
+	/** Erst da, wenn dieses Ziel derselben Etappe erledigt ist. */
+	FName After;
+	/** Gehört zu diesem Verbund (FEwigfelsMissionPuzzle). */
+	FName Puzzle;
+	/** Nur Verbund: Benutzen schaltet diese Nachbarn mit um (an/aus). Leer = einfach anzünden. */
+	TArray<FName> Links;
+	/** Nur Verbund: brennt schon zu Beginn. */
+	bool bLit = false;
+	/** Nur rift: dieser Zauber bricht beim Berühren aus, danach lädt der Riss Recharge Sekunden. */
+	FName Spell;
+	float Recharge = 20.f;
+	/** Nur rift: So oft versagt die Kraft zuerst (feste Stelle, kein Zufall). Der Riss flackert dann sichtbar. */
+	int32 Fizzles = 0;
+	/** Nur runes: Sekunden je vorgezeigtem Zeichen. */
+	float Beat = 0.7f;
+	/** Nur runes: Falsche Platten flackern rot dazwischen. */
+	bool bFakes = false;
 	TArray<FName> Stages;
 	FString If;
 };
@@ -136,6 +170,8 @@ struct EWIGFELS_API FEwigfelsMissionZone
 	FString Target;
 	FVector Location = FVector::ZeroVector;
 	float Radius = 300.f;
+	/** Zählt erst, wenn dieses Ziel derselben Etappe erledigt ist. */
+	FName After;
 	TArray<FName> Stages;
 	FString If;
 };
@@ -146,6 +182,11 @@ struct EWIGFELS_API FEwigfelsMissionEnemy
 	FVector Location = FVector::ZeroVector;
 	/** Erscheint erst, wenn alle Gegner mit kleinerer Welle besiegt sind. */
 	int32 Wave = 0;
+	/** Erscheint erst, wenn dieses Ziel derselben Etappe erledigt ist. */
+	FName After;
+	/** Nachschub: kommt nach Respawn Sekunden wieder, bis dieses Ziel erledigt ist. */
+	FName Until;
+	float Respawn = 6.f;
 	TArray<FName> Stages;
 	FString If;
 };
@@ -157,6 +198,12 @@ struct EWIGFELS_API FEwigfelsMissionStage
 	FVector Spawn = FVector::ZeroVector;
 	float SpawnYaw = 0.f;
 	bool bGround = false;
+	/** Startpunkt nur nach einer Niederlage oder beim Laden, nicht beim normalen Weiterspielen. */
+	bool bCheckpoint = false;
+	/** Andere Spielfigur in dieser Etappe ("Kind"), None = die eigene. */
+	FName Figure;
+	/** false = eigene Zauber gehen hier noch nicht, nur Risse. */
+	bool bMagic = true;
 	/** So lange wirkt die vorige Etappe nach (Laterne brennt, Nebel reißt auf). */
 	float Delay = 0.f;
 	/** Nebeldichte der Karte × diesem Wert. */
@@ -178,6 +225,7 @@ struct EWIGFELS_API FEwigfelsMissionDef
 	TArray<FEwigfelsMissionLight> Lights;
 	TArray<FEwigfelsMissionNpc> Npcs;
 	TArray<FEwigfelsMissionProp> Props;
+	TArray<FEwigfelsMissionPuzzle> Puzzles;
 	TArray<FEwigfelsMissionZone> Zones;
 	TArray<FEwigfelsMissionEnemy> Enemies;
 	TMap<FName, FEwigfelsMissionStage> Stages;
@@ -185,6 +233,7 @@ struct EWIGFELS_API FEwigfelsMissionDef
 	TArray<FText> RewardLines;
 
 	const FEwigfelsMissionProp* FindProp(FName Id) const { return Props.FindByPredicate([Id](const FEwigfelsMissionProp& P) { return P.Id == Id; }); }
+	const FEwigfelsMissionPuzzle* FindPuzzle(FName Id) const { return Puzzles.FindByPredicate([Id](const FEwigfelsMissionPuzzle& P) { return P.Id == Id; }); }
 
 	static bool IsInStage(const TArray<FName>& Stages, FName Stage) { return !Stage.IsNone() && (Stages.Num() == 0 || Stages.Contains(Stage)); }
 

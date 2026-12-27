@@ -74,6 +74,7 @@ void UEwigfelsAppearanceComponent::GetLifetimeReplicatedProps(TArray<FLifetimePr
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UEwigfelsAppearanceComponent, Appearance);
+	DOREPLIFETIME(UEwigfelsAppearanceComponent, Figure);
 }
 
 void UEwigfelsAppearanceComponent::BeginPlay()
@@ -323,6 +324,15 @@ void UEwigfelsAppearanceComponent::SetAppearanceAuthority(const FEwigfelsAppeara
 	}
 }
 
+void UEwigfelsAppearanceComponent::SetFigureAuthority(FName NewFigure)
+{
+	if (Figure != NewFigure)
+	{
+		Figure = NewFigure;
+		OnRep_Appearance();
+	}
+}
+
 void UEwigfelsAppearanceComponent::OnRep_Appearance()
 {
 	OnAppearanceReplaced.Broadcast(Appearance);
@@ -405,6 +415,12 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 				BodyAsset = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(Option->Asset));
 			}
 		}
+		const bool bChild = Figure == TEXT("Kind");
+		USkeletalMesh* ChildAsset = bChild ? Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(ChildMesh)) : nullptr;
+		if (ChildAsset)
+		{
+			BodyAsset = ChildAsset;
+		}
 		bCostume = BodyAsset != nullptr;
 		if (!BodyAsset)
 		{
@@ -423,7 +439,8 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		{
 			const FEwigfelsLookOption* BodyOption = Catalog.Find(EwigfelsLook::Cat::Body, Look.BodyType);
 			const float Width = BodyOption ? BodyOption->Width : 1.f;
-			Body->SetRelativeScale3D(BaseMeshScale * Look.Height * FVector(Width, Width, 1.f));
+			const float FigureScale = ChildAsset ? 1.f : Look.Height * (bChild ? ChildScale : 1.f);
+			Body->SetRelativeScale3D(BaseMeshScale * FigureScale * (ChildAsset ? FVector::OneVector : FVector(Width, Width, 1.f)));
 		}
 
 		ApplyMorphs(Body, Look);

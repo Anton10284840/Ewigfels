@@ -116,6 +116,12 @@ private:
 	void CheckConditions(const FEwigfelsMissionDef* Def);
 	/** Gegner der Etappe, Welle für Welle. */
 	void SpawnEnemies(const FEwigfelsMissionDef& Def);
+	/** Dinge der Etappe, auch solche, die erst nach einem Ziel erscheinen ("after"). */
+	/** Figur (Kind/eigene) und Zaubersperre der Etappe an alle Spieler geben, auch an später dazugekommene. */
+	void SyncPlayers(const FEwigfelsMissionStage* Stage);
+	void SpawnProps(const FEwigfelsMissionDef& Def);
+	/** Ist das Ziel aus "after" erledigt (oder keins gesetzt)? */
+	bool IsUnlocked(FName After) const { return After.IsNone() || IsObjectiveDone(After); }
 	void Update();
 	/** Spielstand laden oder neues Spiel. false = Figur ist noch nicht da. */
 	bool Boot();
@@ -168,6 +174,9 @@ private:
 
 	UPROPERTY(Transient)
 	TMap<int32, TObjectPtr<AActor>> Enemies;
+
+	/** Nachschub: Listenplatz → besiegt gesehen um. */
+	TMap<int32, float> FallenAt;
 
 	TWeakObjectPtr<AExponentialHeightFog> FogActor;
 	float FogBase = 0.f;
