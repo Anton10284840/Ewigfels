@@ -107,7 +107,8 @@ if "nurbewegung" not in arg:
     GEIST = {"TierHaut": material("M_Tier_Geist_Haut", 0.5, 0.35, hell=0.7, geist=TUERKIS), "TierFell": material("M_Tier_Geist_Fell", 0.55, 0.25, zweiseitig=True, hell=0.7, geist=TUERKIS), "TierAuge": material("M_Tier_Geist_Auge", 0.06, 0.6, glut=2.5)}
     GLUT = {**STOFFE, "TierHaut": material("M_Tier_Glut_Haut", 0.55, 0.35, hell=1.4, ader=3.5)}
     SUMPF = {**STOFFE, "TierHaut": material("M_Tier_Sumpf_Haut", 0.34, 0.45, hell=1.15, ader=1.3)}
-    EIGEN = {"Echohund": GEIST, "Erzkriecher": GLUT, "Moorlicht_Unke": SUMPF, "Moorkoenigin": SUMPF}
+    GLAS = {**STOFFE, "TierHaut": material("M_Tier_Glas_Haut", 0.24, 0.6, hell=1.1, ader=0.6)}
+    EIGEN = {"Echohund": GEIST, "Erzkriecher": GLUT, "Moorlicht_Unke": SUMPF, "Moorkoenigin": SUMPF, "Glasnatter": GLAS}
 for tier in [a for a in arg if a != "nurbewegung"]:
     if "nurbewegung" not in arg:
         netz(tier, EIGEN.get(tier, STOFFE))
