@@ -28,7 +28,7 @@ SAVED = os.path.abspath(unreal.Paths.project_saved_dir())
 HOEHEN = os.path.join(SAVED, "Akademie", "waldhoehe.json")
 DEST = "/Game/Environment/Waelder"
 ak.DEST, ak.PRAEFIX, ak.FBX_DIR = DEST, "MI_Wald_", os.path.join(SAVED, "Waelder")
-GLUT = 5.0   # Leuchtstärke aus der Vorschau auf die Belichtung im Spiel umgerechnet; hier drehen, wenn alles zu hell oder dunkel leuchtet
+GLUT = 3.2   # Leuchtstärke aus der Vorschau auf die Belichtung im Spiel umgerechnet; hier drehen, wenn alles zu hell oder dunkel leuchtet
 FEST = ("Raunbaum", "Wurzelbogen", "Birke", "Schaukelbaum", "Buche", "Dornbaum", "Kahlfichte", "Runenstein", "Leuchtpilz_Riese", "Fliegenpilz_B", "Totholz", "Fels", "Wichtelhaus", "Mondquell", "Bruecke", "Schild", "Boden")
 WEIT = {"Gras_Teppich": 4500, "Gras": 7000, "Schwebelaterne": 12000, "Leuchtpilz": 9000, "Bleichpilz": 4000, "Laub_Tot": 5000, "Laub_Falter": 5000, "Laub_Sonnenstaub": 4000, "Laub_Glimmlichter": 7000, "Fliegenpilz_A": 6000, "Dornranke": 9000}   # ab hier unsichtbar (cm)
 OHNE_SCHATTEN = ("Gras_Moos", "Gras_Teppich", "Laub_Tot", "Laub_Glimmlichter", "Laub_Falter", "Laub_Sonnenstaub", "Bach")
@@ -92,6 +92,10 @@ return weg + float3(0, 0, VC.b * 5.0 * sin(T * 22 * step(0.1, Flattern) + VC.g *
 
 
 class Material(ak.Graph):
+    def __init__(self, name):
+        super().__init__(name)
+        self.m.set_editor_property("used_with_instanced_static_meshes", True)   # Pflanzen stehen als Instanzen, sonst Karomuster im Spiel
+
     def eingaben(self):
         i = self.basis()
         i.update(WP=i["P"], P=(self.node("LocalPosition"), ""), Wet=self.wetter("Wetness"), T=(self.node("Time"), ""))
@@ -183,6 +187,11 @@ def do_material():
         "ding_schweb": mat_flaeche("DingSchweb", DING, {"Rau": 0.8}, {"A": (0.3, 0.2, 0.1)}, schweb=True),
         "glimm_schweb": mat_flaeche("GlimmSchweb", GLIMM, {"Glow": 10.0, "Puls": 0.25}, {"A": (1.0, 0.5, 0.1), "Haut": (0.5, 0.25, 0.05)}, False, " T", {"Eout": 3}, {"Eout": "EMISSIVE_COLOR"}, True),
         "blatt": mat_blatt(), "schwebend": mat_schwebend(), "boden": mat_boden(), "stein": hol("M_Akad_Stein"), "bach": hol("M_Akad_See")}
+    for m in (eltern["stein"], eltern["bach"]):   # fremde Materialien, hier ebenfalls als Instanzen gesetzt
+        if not m.get_editor_property("used_with_instanced_static_meshes"):
+            m.set_editor_property("used_with_instanced_static_meshes", True)
+            unreal.MaterialEditingLibrary.recompile_material(m)
+            unreal.EditorAssetLibrary.save_loaded_asset(m)
     fest = {"stein": {"Tile": 130, "Detail": 0.9, "NStr": 1.0, "Streuung": 0.15, "Schmutz": 0.6}, "bach": {"Klar": 1.0}}
     for name, s in wp.lade()["stoffe"].items():
         art = s["art"]
