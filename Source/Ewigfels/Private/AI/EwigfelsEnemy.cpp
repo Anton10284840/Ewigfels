@@ -36,6 +36,8 @@ AEwigfelsEnemy::AEwigfelsEnemy(const FObjectInitializer& ObjectInitializer)
 	Move->bOrientRotationToMovement = true;
 	Move->RotationRate = FRotator(0.f, 330.f, 0.f);
 	Move->MaxAcceleration = 900.f; // weich anlaufen statt sofort volles Tempo
+	Move->BrakingFrictionFactor = 0.f; // und auslaufen statt wie an der Wand zu stehen
+	Move->BrakingDecelerationWalking = 1100.f;
 	Move->bUseRVOAvoidance = true;
 	Move->AvoidanceConsiderationRadius = 300.f;
 	Move->MaxWalkSpeed = 260.f;

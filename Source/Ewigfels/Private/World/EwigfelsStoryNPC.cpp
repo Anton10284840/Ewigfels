@@ -123,6 +123,7 @@ void AEwigfelsStoryNPC::BuildBody(const FEwigfelsMissionNpc& Def)
 	Figure.AnimSet.RunSpeed = 500.f;
 	Figure.AnimSet.Bwd = Figure.AnimSet.Left = Figure.AnimSet.Right = Figure.AnimSet.Fwd;
 	Figure.AnimSet.ClipSpeed = 200.f;
+	Figure.AnimSet.bSpeedPerHeight = true;
 	if (BodyOption && EwigfelsSpellVisuals::LoadIfExists(BodyOption->Asset) && EwigfelsSpellVisuals::LoadIfExists(Figure.AnimSet.Idle))
 	{
 		Figure.Look.Mesh = BodyOption->Asset;

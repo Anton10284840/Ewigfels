@@ -48,6 +48,8 @@ namespace
 		FCreatureSlot Slot;
 		float Weights[UEwigfelsCreatureAnim::PoseCount] = { 1.f };
 		bool bLinked = false;
+		float LastYaw = 0.f;
+		float TurnRate = 0.f; // Grad je Sekunde, geglättet
 
 		static bool IsStep(int32 i)
 		{
@@ -114,7 +116,18 @@ namespace
 			float Target[UEwigfelsCreatureAnim::PoseCount] = { 0.f };
 			const UEwigfelsCombatComponent* Combat = UEwigfelsCombatComponent::Find(Character);
 			const AEwigfelsEnemy* Enemy = Cast<AEwigfelsEnemy>(Character);
-			const FVector Local = Character->GetActorTransform().InverseTransformVectorNoScale(Move->Velocity);
+			FVector Local = Character->GetActorTransform().InverseTransformVectorNoScale(Move->Velocity);
+			const float Yaw = Character->GetActorRotation().Yaw;
+			if (DeltaSeconds > UE_SMALL_NUMBER)
+			{
+				TurnRate = FMath::FInterpTo(TurnRate, FMath::FindDeltaAngleDegrees(LastYaw, Yaw) / DeltaSeconds, DeltaSeconds, 10.f);
+			}
+			LastYaw = Yaw;
+			if (Local.SizeSquared2D() < FMath::Square(60.0) && FMath::Abs(TurnRate) > 40.f)
+			{
+				// Drehen im Stand: kleine Seitschritte statt über den Boden zu rutschen
+				Local.Y += FMath::Clamp(TurnRate * 0.6f, -110.f, 110.f);
+			}
 			if (Move->IsFalling() || Move->IsFlying())
 			{
 				Target[UEwigfelsCreatureAnim::Air] = 1.f;

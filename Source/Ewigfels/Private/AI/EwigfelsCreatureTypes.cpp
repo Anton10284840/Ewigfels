@@ -68,6 +68,7 @@ namespace
 		if (Obj->TryGetStringField(TEXT("physics"), Physics)) { Set.Physics = FSoftObjectPath(Physics); }
 		Set.ClipSpeed = FMath::Max(50.f, CreatureNum(Obj, TEXT("clip_speed"), Set.ClipSpeed));
 		Set.RunSpeed = CreatureNum(Obj, TEXT("run_speed"), 0.f);
+		Obj->TryGetBoolField(TEXT("speed_per_height"), Set.bSpeedPerHeight);
 		TArray<FString> Hits;
 		Obj->TryGetStringArrayField(TEXT("hit"), Hits);
 		if (Hits.Num() != 0 && Hits.Num() != 4)
