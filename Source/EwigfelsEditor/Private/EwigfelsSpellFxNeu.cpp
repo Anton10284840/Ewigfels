@@ -526,7 +526,7 @@ namespace EwigfelsFxNeu
 		{ TEXT("lichtwand"), EKind::Ground, 3, 260.f },
 		{ TEXT("bannkreis"), EKind::Ground, 3, 420.f },
 		{ TEXT("fesselkanon"), EKind::Projectile, 2, 100.f },
-		{ TEXT("nebelsiegel"), EKind::Ground, 3, 800.f, EStoff::Wind },
+		{ TEXT("nebelsiegel"), EKind::Ground, 2, 260.f, EStoff::Wind },
 		{ TEXT("echokoeder"), EKind::Ground, 2, 120.f },
 		{ TEXT("spiegelbild"), EKind::Ground, 2, 120.f },
 		{ TEXT("belebung"), EKind::Ground, 1, 220.f },

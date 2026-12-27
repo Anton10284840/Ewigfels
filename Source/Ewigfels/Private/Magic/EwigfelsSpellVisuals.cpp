@@ -1226,6 +1226,7 @@ AEwigfelsSpellFlash::AEwigfelsSpellFlash()
 	Light->SetMobility(EComponentMobility::Movable);
 	Light->SetCastShadows(false);
 	Light->SetIntensityUnits(ELightUnits::Lumens);
+	Light->SetVolumetricScatteringIntensity(0.2f); // sonst färbt ein Treffer die ganze Luft
 }
 
 void AEwigfelsSpellFlash::Setup(UStaticMesh* Shape, const FLinearColor& Color, const FVector& StartScale, const FVector& EndScale,
@@ -1254,14 +1255,14 @@ void AEwigfelsSpellFlash::Setup(UStaticMesh* Shape, const FLinearColor& Color, c
 	}
 	// Halo: Endform x 1,6 (BasicShapes = 100 cm), nur bei kugeligen Blitzen, flache Ringe bleiben ohne.
 	// Vorher x 2,4 mit Glühen 8: überstrahlte die ganze Figur beim Mündungsblitz.
-	if (EndScale.Z > 0.1f)
+	if (!Circle && EndScale.Z > 0.1f) // Kreis mit Halo = meterbreiter Lichtnebel bei jedem Nahkampfhieb
 	{
 		HaloMaterial = EwigfelsSpellVisuals::AddHalo(Mesh, Color, EndScale.GetMax() * 160.f, 3.f / FMath::Max(1.f, EndScale.GetMax() / 1.5f));
 	}
 	From = StartScale;
 	To = EndScale;
 	Length = FMath::Max(0.05f, Duration);
-	PeakLight = FMath::Min(LightIntensity, 4000.f); // mehr brennt nahe Figuren weiß aus
+	PeakLight = FMath::Min(LightIntensity, 2500.f); // mehr brennt nahe Figuren weiß aus
 	Light->SetLightColor(Color);
 	Light->SetIntensity(PeakLight);
 	Light->SetAttenuationRadius(LightRadius);
