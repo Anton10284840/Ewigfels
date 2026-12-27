@@ -4,7 +4,9 @@
 #include "AI/EwigfelsCreatureTypes.h"
 #include "AI/EwigfelsEnemy.h"
 #include "Settings/EwigfelsDifficulty.h"
+#include "Character/EwigfelsCharacter.h"
 #include "Magic/EwigfelsSpellEffects.h"
+#include "Magic/EwigfelsSpellLessons.h"
 #include "Magic/EwigfelsSpellObject.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Save/EwigfelsSaveSubsystem.h"
@@ -28,6 +30,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
+
+#define LOCTEXT_NAMESPACE "EwigfelsSpellCaster"
 
 namespace
 {
@@ -72,31 +76,11 @@ void UEwigfelsSpellCasterComponent::BeginPlay()
 	{
 		MaxAtem = DefaultMaxAtem;
 		Atem = MaxAtem;
-		const UEwigfelsSpellSubsystem* Spells = GetSpells();
 		if (Loadout.Num() == 0)
 		{
 			RestoreLoadout();
 		}
-		// Testarena: alle spielbaren Weisen gelten als gelernt (später aus dem Spielstand / Unterricht)
-		const APawn* Pawn = Cast<APawn>(Owner);
-		if (KnownSpells.Num() == 0 && Spells && Pawn && Pawn->IsPlayerControlled())
-		{
-			for (const FName Id : Loadout)
-			{
-				if (!Id.IsNone())
-				{
-					KnownSpells.AddUnique(Id);
-				}
-			}
-			for (const FName Id : Spells->GetAllSpellIds())
-			{
-				const FEwigfelsSpellDef* Def = Spells->FindSpell(Id);
-				if (Def && Def->Unlock != FName(TEXT("hidden")) && Def->Kind != FName(TEXT("gegner")))
-				{
-					KnownSpells.AddUnique(Id);
-				}
-			}
-		}
+		RefreshKnown();
 	}
 	if (UEwigfelsCombatComponent* Combat = GetCombat())
 	{
@@ -330,7 +314,7 @@ FName UEwigfelsSpellCasterComponent::GetSetSpell(int32 SetIndex, int32 SlotIndex
 		return NAME_None;
 	}
 	const int32 Index = SetSlotToLoadoutIndex(SetIndex, SlotIndex);
-	return Loadout.IsValidIndex(Index) ? Loadout[Index] : NAME_None;
+	return Loadout.IsValidIndex(Index) && Knows(Loadout[Index]) ? Loadout[Index] : NAME_None;
 }
 
 TArray<FName> UEwigfelsSpellCasterComponent::NormalizeSetLoadout(const TArray<FName>& Raw, FName Basic, FName Shield)
@@ -368,6 +352,10 @@ void UEwigfelsSpellCasterComponent::RequestCastSlot(int32 SlotIndex)
 
 void UEwigfelsSpellCasterComponent::RequestCast(FName SpellId)
 {
+	if (!Knows(SpellId))
+	{
+		return;
+	}
 	const EEwigfelsCastFailReason Reason = CanCast(SpellId);
 	if (Reason != EEwigfelsCastFailReason::None)
 	{
@@ -415,7 +403,7 @@ void UEwigfelsSpellCasterComponent::Client_CastRejected_Implementation(FName Spe
 
 void UEwigfelsSpellCasterComponent::RequestShield(bool bUp)
 {
-	if (bUp == bShieldUp)
+	if (bUp == bShieldUp || (bUp && !Knows(ShieldSpell)))
 	{
 		return;
 	}
@@ -428,7 +416,7 @@ void UEwigfelsSpellCasterComponent::RequestShield(bool bUp)
 
 void UEwigfelsSpellCasterComponent::Server_SetShield_Implementation(bool bUp)
 {
-	SetShieldServer(bUp && !bWorldMagicOnly);
+	SetShieldServer(bUp && !bWorldMagicOnly && Knows(ShieldSpell));
 }
 
 // ---------------------------------------------------------------------------
@@ -473,7 +461,7 @@ EEwigfelsCastFailReason UEwigfelsSpellCasterComponent::CastSpellInternal(FName S
 	}
 	// Spieler dürfen nur Weisen aus ihrer Belegung wirken; KI und Konter rufen CastSpell direkt (ohne Server_Cast)
 	const APawn* Pawn = Cast<APawn>(Owner);
-	if (!bSkipLoadoutCheck && Pawn && Pawn->IsPlayerControlled() && !Loadout.Contains(SpellId) && SpellId != BasicSpell)
+	if (!bSkipLoadoutCheck && Pawn && Pawn->IsPlayerControlled() && ((!Loadout.Contains(SpellId) && SpellId != BasicSpell) || !Knows(SpellId)))
 	{
 		return EEwigfelsCastFailReason::NotInLoadout;
 	}
@@ -1160,7 +1148,129 @@ void UEwigfelsSpellCasterComponent::RestoreLoadout()
 	}
 	else if (const UEwigfelsSpellSubsystem* Spells = GetSpells())
 	{
-		Loadout = NormalizeSetLoadout(Spells->GetDefaultLoadout(), BasicSpell, ShieldSpell);
+		Loadout = NormalizeSetLoadout(bStoryMagic ? TArray<FName>() : Spells->GetDefaultLoadout(), BasicSpell, ShieldSpell);
+	}
+	bFreshLoadout = true;
+	NextKnownCheck = 0.f;
+}
+
+bool UEwigfelsSpellCasterComponent::Knows(FName SpellId) const
+{
+	const APawn* Pawn = Cast<APawn>(GetOwner());
+	return !Pawn || !Pawn->IsPlayerControlled() || KnownSpells.Contains(SpellId);
+}
+
+bool UEwigfelsSpellCasterComponent::KnowsCategory(EEwigfelsSpellCategory Category) const
+{
+	return KnownSpells.ContainsByPredicate([this, Category](FName Id)
+	{
+		const FEwigfelsSpellDef* Def = FindSpellDef(Id);
+		return Def && UEwigfelsCombatComponent::BreaksWard(Def->Category, Category);
+	});
+}
+
+void UEwigfelsSpellCasterComponent::RefreshKnown()
+{
+	NextKnownCheck = GetWorld() ? GetWorld()->GetTimeSeconds() + 0.25f : 0.f;
+	const APawn* Pawn = Cast<APawn>(GetOwner());
+	const UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	const UEwigfelsQuestSubsystem* Quests = GI ? GI->GetSubsystem<UEwigfelsQuestSubsystem>() : nullptr;
+	const UEwigfelsSpellSubsystem* Spells = GetSpells();
+	if (!Pawn || !Pawn->IsPlayerControlled() || !Spells)
+	{
+		return;
+	}
+	const bool bStory = Quests && EwigfelsSpellLessons::IsStory(*Quests);
+	if (bStory != bStoryMagic)
+	{
+		bStoryMagic = bStory;
+		RestoreLoadout();
+	}
+	if (!bStory)
+	{
+		// Übungshof und Werkzeug-Läufe: alle spielbaren Weisen
+		if (bFreshLoadout)
+		{
+			KnownSpells = { BasicSpell, ShieldSpell };
+			for (const FName Id : Loadout)
+			{
+				if (!Id.IsNone()) { KnownSpells.AddUnique(Id); }
+			}
+			for (const FName Id : Spells->GetAllSpellIds())
+			{
+				const FEwigfelsSpellDef* Def = Spells->FindSpell(Id);
+				if (Def && Def->Unlock != FName(TEXT("hidden")) && Def->Kind != FName(TEXT("gegner"))) { KnownSpells.AddUnique(Id); }
+			}
+			bFreshLoadout = false;
+		}
+		return;
+	}
+
+	const TArray<FName> Before = KnownSpells;
+	KnownSpells.Reset();
+	for (const FEwigfelsSpellLesson& Lesson : EwigfelsSpellLessons::All())
+	{
+		if (Spells->FindSpell(Lesson.Spell) && EwigfelsSpellLessons::IsLearned(Lesson, *Quests))
+		{
+			KnownSpells.AddUnique(Lesson.Spell);
+		}
+	}
+	UEwigfelsSaveSubsystem* Save = GetPlayerSave();
+	const bool bKeepSets = bFreshLoadout && Save && Save->GetSpellLoadout().Num() > 0; // der Spieler hat sie so gelegt
+	TArray<FName> New;
+	for (const FName Id : KnownSpells)
+	{
+		if (bFreshLoadout ? !bKeepSets : !Before.Contains(Id))
+		{
+			PlaceLearned(Id);
+			New.Add(Id);
+		}
+	}
+	if (New.Num() > 0)
+	{
+		if (Save) { Save->SetSpellLoadout(Loadout); }
+		if (!bFreshLoadout) { Client_SpellsLearned(New); }
+	}
+	bFreshLoadout = false;
+}
+
+void UEwigfelsSpellCasterComponent::PlaceLearned(FName SpellId)
+{
+	if (SpellId == BasicSpell || SpellId == ShieldSpell || Loadout.Contains(SpellId))
+	{
+		return;
+	}
+	for (int32 Index = 2; Index < Loadout.Num(); ++Index)
+	{
+		if (Loadout[Index].IsNone() || !KnownSpells.Contains(Loadout[Index]))
+		{
+			Loadout[Index] = SpellId;
+			return;
+		}
+	}
+}
+
+void UEwigfelsSpellCasterComponent::Client_SpellsLearned_Implementation(const TArray<FName>& SpellIds)
+{
+	AEwigfelsCharacter* Character = Cast<AEwigfelsCharacter>(GetOwner());
+	TArray<FText> Names;
+	FText Who;
+	FLinearColor Color = FLinearColor::White;
+	for (const FName Id : SpellIds)
+	{
+		const FEwigfelsSpellDef* Def = FindSpellDef(Id);
+		if (!Def)
+		{
+			continue;
+		}
+		Names.Add(Def->Category == EEwigfelsSpellCategory::None ? Def->Name : FText::Format(LOCTEXT("LearnedKind", "{0} ({1})"), Def->Name, EwigfelsSpells::CategoryName(Def->Category)));
+		if (Def->Category != EEwigfelsSpellCategory::None) { Color = EwigfelsSpells::CategoryColor(Def->Category); }
+		const FEwigfelsSpellLesson* Lesson = EwigfelsSpellLessons::All().FindByPredicate([Id](const FEwigfelsSpellLesson& L) { return L.Spell == Id; });
+		if (Who.IsEmpty() && Lesson) { Who = Lesson->Who; }
+	}
+	if (Character && Names.Num() > 0)
+	{
+		Character->ShowMessage(FText::Format(LOCTEXT("Learned", "Neuer Zauber: {0} · {1}"), FText::Join(FText::FromString(TEXT(", ")), Names), Who), Color, 6.f);
 	}
 }
 
@@ -1244,6 +1354,10 @@ void UEwigfelsSpellCasterComponent::TickComponent(float DeltaTime, ELevelTick Ti
 	if (!Owner || !Owner->HasAuthority())
 	{
 		return;
+	}
+	if (GetWorld()->GetTimeSeconds() >= NextKnownCheck)
+	{
+		RefreshKnown();
 	}
 	const UEwigfelsCombatComponent* Combat = GetCombat();
 	if (Combat && Combat->IsDead())
@@ -1396,3 +1510,5 @@ void UEwigfelsSpellCasterComponent::CancelForDefense()
 		PendingSpell = NAME_None;
 	}
 }
+
+#undef LOCTEXT_NAMESPACE

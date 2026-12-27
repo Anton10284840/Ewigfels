@@ -7,6 +7,7 @@
 [set SpeakerName.Hannes "Hannes Wurzel"]
 [set SpeakerName.Aurelia "Aurelia von Stauffen"]
 [set SpeakerName.Lio "Lio"]
+[set SpeakerName.Player "Du"]
 [set AureliaSpoke false]
 ===
 :menue
@@ -90,6 +91,7 @@ Hannes: Meine Frage: Ein Freund hat Mist gebaut. Großen Mist. Was machst du?
 
 :wahl
 [event camera `closeup`]
+Player: Ich hab noch nie irgendwo dazugehört. Also gut. Tief Luft holen.
 Lio: Und? DU suchst aus, nicht der Turm. Hand auf die Glocke, sie gibt eine Rune dazu, fertig.
   * Aschenhain.
     [set flag.Tower_Aschenhain true]

@@ -15,6 +15,9 @@
 #include "Character/EwigfelsCharacter.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
+#include "World/EwigfelsActivity.h"
+#include "World/EwigfelsMissionData.h"
+#include "World/EwigfelsStoryNPC.h"
 #include "UI/EwigfelsCharacterCreator.h"
 #include "World/EwigfelsTestArena.h"
 #include "World/EwigfelsThrowable.h"
@@ -22,6 +25,7 @@
 #include "Containers/Ticker.h"
 #include "Appearance/EwigfelsAppearanceTypes.h"
 #include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/OverlapResult.h"
@@ -485,6 +489,188 @@ namespace
 			TArray<FString> Ids = Args;
 			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
 			RunKreaturen(World, Ids, bQuit);
+		}));
+
+	/** Je acht Tätigkeiten nebeneinander, drei Bilder nach Saved/Screenshots/Leute. */
+	void RunLeute(UWorld* World, TArray<FString> Ids, bool bQuit, int32 Row)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!Hero || World->GetTimeSeconds() < 8.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [=]() { RunLeute(World, Ids, bQuit, Row); }), 1.f, false);
+			return;
+		}
+		if (Ids.IsEmpty())
+		{
+			if (bQuit) { FPlatformMisc::RequestExit(false); }
+			return;
+		}
+		FKampfTest T;
+		T.World = World;
+		T.Hero = Hero;
+		Hero->SetActorHiddenInGame(true);
+		static const TPair<const TCHAR*, int32> Cast[] = { { TEXT("M101"), 0 }, { TEXT("M101"), 1 }, { TEXT("M102"), 4 }, { TEXT("M102"), 7 }, { TEXT("M101"), 4 }, { TEXT("M101"), 5 }, { TEXT("M102"), 6 }, { TEXT("M101"), 9 } };
+		TArray<TWeakObjectPtr<AActor>> People;
+		const FVector Eye = T.Ahead(-150.f) + FVector(0.0, 0.0, 70.0);
+		for (int32 i = 0; i < 8 && Ids.Num() > 0; ++i)
+		{
+			const FVector Loc = T.Ahead(480.f, (i - 3.5f) * 135.f) + FVector(0.0, 0.0, 5.0);
+			const FTransform TM(FRotator(0.0, (Hero->GetActorLocation() - T.Ahead(480.f)).Rotation().Yaw + 25.0, 0.0), Loc);
+			AEwigfelsStoryNPC* Npc = World->SpawnActorDeferred<AEwigfelsStoryNPC>(AEwigfelsStoryNPC::StaticClass(), TM, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+			Npc->Setup(Cast[i].Key, Cast[i].Value);
+			UGameplayStatics::FinishSpawningActor(Npc, TM);
+			Npc->SetActorTickEnabled(false);
+			Npc->SetActivity(*Ids[0]);
+			UE_LOG(LogTemp, Display, TEXT("[Leute] Reihe %d Platz %d: %s"), Row, i, *Ids[0]);
+			Ids.RemoveAt(0);
+			People.Add(Npc);
+		}
+		ACameraActor* Cam = World->SpawnActor<ACameraActor>(Eye, (T.Ahead(480.f) - Eye).Rotation());
+		Cam->GetCameraComponent()->SetFieldOfView(80.f);
+		PC->SetViewTarget(Cam);
+		for (int32 Shot = 0; Shot < 3; ++Shot)
+		{
+			T.At(2.5f + 0.9f * Shot, [Row, Shot]()
+			{
+				FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Screenshots/Leute/%d_%d.png"), Row, Shot), false, false);
+			});
+		}
+		T.At(5.2f, [=]()
+		{
+			for (const TWeakObjectPtr<AActor>& P : People) { if (P.IsValid()) { P->Destroy(); } }
+			RunLeute(World, Ids, bQuit, Row + 1);
+		});
+	}
+
+	/** Geht jeden Weg der Tagesabläufe mit der Kapsel ab und stellt jede Person an jeden Arbeitsplatz: "[Ablauf]" im Log, Bilder nach Saved/Screenshots/Ablauf. */
+	void RunAblauf(UWorld* World, TArray<FString> Ids, bool bQuit)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		if (!World)
+		{
+			return;
+		}
+		if (!PC || !PC->GetPawn() || World->GetTimeSeconds() < 8.f)
+		{
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [=]() { RunAblauf(World, Ids, bQuit); }), 1.f, false);
+			return;
+		}
+		FKampfTest T;
+		T.World = World;
+		PC->GetPawn()->SetActorHiddenInGame(true);
+		ACameraActor* Cam = World->SpawnActor<ACameraActor>();
+		Cam->GetCameraComponent()->SetFieldOfView(70.f);
+		PC->SetViewTarget(Cam);
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(EwigfelsAblauf), false);
+		for (TActorIterator<APawn> It(World); It; ++It) { Params.AddIgnoredActor(*It); }
+		auto Floor = [World, Params](FVector P)
+		{
+			FHitResult Hit;
+			return World->LineTraceSingleByChannel(Hit, P + FVector(0.0, 0.0, 150.0), P - FVector(0.0, 0.0, 300.0), ECC_Pawn, Params) ? Hit.ImpactPoint : P;
+		};
+		float Time = 1.f;
+		for (TActorIterator<AEwigfelsStoryNPC> It(World); It; ++It)
+		{
+			AEwigfelsStoryNPC* Npc = *It;
+			const FEwigfelsMissionNpc* Def = Npc->GetDef();
+			if (!Def || Def->Routine.IsEmpty() || (Ids.Num() > 0 && !Ids.Contains(Npc->GetNpcId().ToString())))
+			{
+				continue;
+			}
+			Npc->SetActorTickEnabled(false);
+			Npc->GetCharacterMovement()->DisableMovement();
+			const float Half = Npc->GetCapsuleComponent()->GetScaledCapsuleHalfHeight(), Radius = Npc->GetCapsuleComponent()->GetScaledCapsuleRadius();
+			FVector At = Def->Routine.Last().Path.IsEmpty() ? Npc->GetActorLocation() - FVector(0.0, 0.0, Half) : Def->Routine.Last().Path.Last();
+			for (int32 i = 0; i < Def->Routine.Num(); ++i)
+			{
+				const FEwigfelsNpcTask Task = Def->Routine[i];
+				for (const FVector& Point : Task.Path)
+				{
+					TArray<FVector> Route = AEwigfelsStoryNPC::RouteTo(World, At, Point);
+					if (Route.IsEmpty() || (&Point == &Task.Path.Last() && FVector::Dist2D(Route.Last(), Point) > AEwigfelsStoryNPC::SettleDistance))
+					{
+						UE_LOG(LogTemp, Display, TEXT("[Ablauf] KEIN WEG %s Aufgabe %d (%s) nach %.0f/%.0f, Ende %s"), *Npc->GetNpcId().ToString(), i, *Task.Activity.ToString(), Point.X, Point.Y,
+							Route.IsEmpty() ? TEXT("-") : *Route.Last().ToCompactString());
+					}
+					FVector Last = Route.IsEmpty() ? Floor(At) : Floor(Route[0]);
+					for (const FVector& Corner : Route)
+					{
+						const FVector Begin = Last;
+						const int32 Steps = FMath::Max(1, FMath::CeilToInt32(FVector::Dist2D(Begin, Corner) / 25.0));
+						for (int32 s = 1; s <= Steps; ++s)
+						{
+							const FVector P = Floor(FVector(FMath::Lerp(Begin.X, Corner.X, double(s) / Steps), FMath::Lerp(Begin.Y, Corner.Y, double(s) / Steps), Last.Z));
+							FHitResult Hit;
+							const FVector Up(0.0, 0.0, Half + 25.0); // Bordsteine steigt die Bewegung hinauf
+							if (World->SweepSingleByChannel(Hit, Last + Up, P + Up, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(Radius - 5.f, Half - 20.f), Params) || FMath::Abs(P.Z - Last.Z) > 45.0)
+							{
+								const UStaticMeshComponent* Block = Cast<UStaticMeshComponent>(Hit.GetComponent());
+								UE_LOG(LogTemp, Display, TEXT("[Ablauf] SPERRT %s Aufgabe %d (%s) bei %.0f/%.0f/%.0f: %s Stufe %.0f"), *Npc->GetNpcId().ToString(), i, *Task.Activity.ToString(), P.X, P.Y, P.Z,
+									*GetNameSafe(Block ? Cast<UObject>(Block->GetStaticMesh()) : Cast<UObject>(Hit.GetComponent())), P.Z - Last.Z);
+								break;
+							}
+							Last = P;
+						}
+						Last = Floor(Corner);
+					}
+					At = Point;
+				}
+				if (Task.Activity == FEwigfelsActivity::Home)
+				{
+					continue;
+				}
+				const FVector Place = Floor(At);
+				const float Yaw = Task.bTurn ? Task.Yaw : 0.f;
+				T.At(Time, [Npc, Place, Yaw, Task, Half, Cam, World, Params]()
+				{
+					Npc->SetActorHiddenInGame(false);
+					Npc->SetActorLocationAndRotation(Place + FVector(0.0, 0.0, Half + 2.0), FRotator(0.f, Yaw, 0.f));
+					Npc->SetActivity(NAME_None);
+					Npc->SetActivity(Task.Activity);
+					// Freie Sicht suchen: schräg vorn, sonst weiter herum
+					const FVector Look = Place + FVector(0.0, 0.0, 95.0);
+					for (const float Side : { 40.f, -40.f, 85.f, -85.f, 130.f, -130.f, 180.f })
+					{
+						const FVector Eye = Look + FRotator(12.f, Yaw + Side, 0.f).Vector() * 330.0;
+						FHitResult Hit;
+						Cam->SetActorLocationAndRotation(Eye, (Look - Eye).Rotation());
+						if (!World->LineTraceSingleByChannel(Hit, Look + FRotator(0.f, Yaw + Side, 0.f).Vector() * 45.0, Eye, ECC_Visibility, Params)) { break; }
+					}
+				});
+				T.At(Time + 1.3f, [Npc, i, Task]()
+				{
+					FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Screenshots/Ablauf/%s_%02d_%s.png"), *Npc->GetNpcId().ToString(), i, *Task.Activity.ToString()), false, false);
+				});
+				T.At(Time + 1.45f, [Npc]() { Npc->SetActorHiddenInGame(true); });
+				Time += 1.5f;
+			}
+			Npc->SetActorHiddenInGame(true);
+		}
+		UE_LOG(LogTemp, Display, TEXT("[Ablauf] %.0f Arbeitsplätze"), (Time - 1.f) / 1.5f);
+		if (bQuit) { T.At(Time + 1.f, []() { FPlatformMisc::RequestExit(false); }); }
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GAblaufTest(TEXT("Ewigfels.Test.Ablauf"), TEXT("Wege und Arbeitsplätze der Leute prüfen: [Id …] [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			TArray<FString> Ids = Args;
+			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
+			RunAblauf(World, Ids, bQuit);
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs GLeuteTest(TEXT("Ewigfels.Test.Leute"), TEXT("Bewegungen der Leute nebeneinander <Taetigkeit> … [quit]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			TArray<FString> Ids = Args;
+			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
+			RunLeute(World, Ids, bQuit, 0);
 		}));
 
 	/** Filmt Zauber Bild für Bild (mit -UseFixedTimeStep -FPS=30 ruckelfrei), je Zauber einmal aus der Spielkamera und einmal von der Seite. */

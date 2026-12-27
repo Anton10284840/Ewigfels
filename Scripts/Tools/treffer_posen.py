@@ -18,6 +18,9 @@ beuge/twist/seite: Wirbelsäule (+ = einrollen), kopf: + = Kinn zur Brust, h/a/k
 s/b/e: Arm heben nach vorn, abspreizen, Ellbogen beugen (l, r), ik: Fuß steht am Platz (Versatz zur Grundstellung), ruhe: Anteil Grundstellung"""
 
 
+HAENDE = ZUSATZ = None      # Haken für leute_posen.py: Handziele, dauernde Kleinbewegung
+
+
 def k(t, **w):
     return t, w
 
@@ -198,6 +201,13 @@ def haltung(schluessel, t):
     liegt = kurve(ts, [0.0 if "z" in s[1] else 1.0 for s in schluessel], t)
     fest = [(s[0], s[1]["z"]) for s in schluessel if "z" in s[1]]
     z = kurve(*zip(*fest), t)
+    if ZUSATZ:
+        for n, v in ZUSATZ(t, w).items():
+            if n == "z":
+                z += v
+            else:
+                w[n] += v
+    huefte = np.array([w.get("px", 0), w.get("py", 0), 0.0])
     X, Y, Z = (lambda g: dreh("x", g)), (lambda g: dreh("y", g)), (lambda g: dreh("z", g))
     f = {"pelvis": Z(w["dreh"]) @ X(w["neig"]) @ Y(w["kipp"])}
     alt = "pelvis"
@@ -216,9 +226,9 @@ def haltung(schluessel, t):
         f["lowerarm" + s] = f["upperarm" + s] @ X(w["e" + c])
         f["hand" + s] = f["lowerarm" + s] @ X(0.15 * w["e" + c])
     rot = {b: m @ GERADE.get(b, np.eye(3)) @ REF[b] for b, m in f.items()}
-    p, r = vorwaerts(rot, np.array([0, 0, z]))
+    p, r = vorwaerts(rot, huefte + [0, 0, z])
     auf = z - min(p[b][2] - d for b, d in RUMPF.items())
-    p, r = vorwaerts(rot, np.array([0, 0, z + (auf - z) * liegt]))
+    p, r = vorwaerts(rot, huefte + [0, 0, z + (auf - z) * liegt])
     # Arme und Beine nicht durch den Boden: Knochen so weit anheben, dass sein Ende aufliegt
     for oben, unten, ende, do, du in [("upperarm" + s, "lowerarm" + s, "hand" + s, 5, 4) for s in ("_l", "_r")] + [("thigh" + s, "calf" + s, "foot" + s, 7, 7) for s in ("_l", "_r")]:
         for a, b, dick in ((oben, unten, do), (unten, ende, du)):
@@ -250,6 +260,8 @@ def haltung(schluessel, t):
         rot["calf" + s] = kuerzeste(p["foot" + s] - b, a + v * l - knie) @ rot["calf" + s]
         rot["foot" + s] = matrix(misch(quat(rot["foot" + s]), quat(RUHEW["foot" + s][1]), g))
         p, r = vorwaerts(rot, p["pelvis"])
+    if HAENDE:
+        rot, p, r = HAENDE(w, rot, p, r)
     # Lokale Werte, Übergang zur Grundstellung
     aus, g = {}, np.clip(w["ruhe"], 0, 1)
     for b in ECHT:
@@ -270,10 +282,11 @@ def haltung(schluessel, t):
     return aus, pw, rw
 
 
-def rechne(name):
+def rechne(name, schluessel=None, dauer=0, ordner="Saved/Treffer"):
+    schluessel = schluessel or POSEN[name]
     bilder = []
-    for i in range(int(round(POSEN[name][-1][0] * BILDRATE)) + 1):
-        aus, p, r = haltung(POSEN[name], i / BILDRATE)
+    for i in range(int(round((dauer or schluessel[-1][0]) * BILDRATE)) + 1):
+        aus, p, r = haltung(schluessel, i / BILDRATE)
         for s in ("_l", "_r"):
             aus["ik_foot" + s] = (p["foot" + s], quat(r["foot" + s]))
         g = r["hand_r"]
@@ -288,16 +301,16 @@ def rechne(name):
             if qs[i] @ qs[i - 1] < 0:
                 qs[i] = -qs[i]
         spuren[b] = [[round(float(v), 5) for v in (*x[0][b][0], *q)] for x, q in zip(bilder, qs)]
-    json.dump({"bildrate": BILDRATE, "spuren": spuren}, open("Saved/Treffer/%s.json" % name, "w"))
+    json.dump({"bildrate": BILDRATE, "spuren": spuren}, open("%s/%s.json" % (ordner, name), "w"))
     tief = min(min(x[1][b][2] for b in ("head", "hand_l", "hand_r", "calf_l", "calf_r", "foot_l", "foot_r", "pelvis")) for x in bilder)
     print("%s: %d Bilder, tiefster Punkt %.1f cm" % (name, len(bilder), tief))
     assert tief > -3, "Glied im Boden"
     return [x[1] for x in bilder]
 
 
-def vorschau(datei, alle):
+def vorschau(datei, alle, SCHRITT=3, winkel=25):
     from PIL import Image, ImageDraw
-    B, H, SCHRITT, SP = 190, 170, 3, 15
+    B, H, SP = 190, 170, 15
     zeilen = sum(-(-len(range(0, len(a), SCHRITT)) // SP) for a in alle.values())
     bild = Image.new("RGB", (B * SP, H * zeilen), (235, 235, 235))
     z = ImageDraw.Draw(bild)
@@ -310,7 +323,7 @@ def vorschau(datei, alle):
             x0, y0 = (n % SP) * B, (reihe + n // SP) * H
             p, t = a[i], i / BILDRATE
             hoch = max(0, 330 * t - 490 * t * t) if name in ("Wurf", "Sturz") else 0
-            w = np.radians(25)          # Seite, leicht von hinten: vorn = links
+            w = np.radians(winkel)          # Seite, leicht von hinten: vorn = links
             pr = lambda v: (x0 + B / 2 - 0.62 * (v[1] * np.cos(w) + v[0] * np.sin(w)), y0 + H - 22 - 0.62 * (v[2] + hoch) - 0.1 * (v[1] * np.sin(w) - v[0] * np.cos(w)))
             z.line((x0, y0 + H - 22, x0 + B, y0 + H - 22), "#9a9")
             for u, o, dicke, farbe in linien:

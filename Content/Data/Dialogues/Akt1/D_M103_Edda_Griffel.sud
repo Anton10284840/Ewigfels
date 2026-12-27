@@ -3,6 +3,7 @@
 [set SpeakerName.Edda "Magistra Vornholt"]
 [set SpeakerName.Lio "Lio"]
 [set SpeakerName.Ollendorf "Magister Ollendorf"]
+[set SpeakerName.Player "Du"]
 ===
 Edda: Nun? Welche Grundrune ist das?
   * Firn. Er leuchtet kalt und hell.
@@ -20,3 +21,5 @@ Edda: Ihre Tische stehen auf meinen Schülern, Pim.
 Ollendorf: Sie langweilen sich so schnell! Ich hab nur kurz über Grenzflächenwandlung gesprochen!
 Edda: Klasse. Leichtschein. Nicht auf die Feder. Auf die Tische. Bringen Sie sie Magister Ollendorf zurück.
 Lio: Das ist die beste erste Stunde aller Zeiten.
+Player: Fliehen die öfter?
+Ollendorf: Nur dienstags. Meistens dienstags. Heute ist Montag. Oje.

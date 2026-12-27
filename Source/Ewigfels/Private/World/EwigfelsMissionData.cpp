@@ -140,6 +140,26 @@ FEwigfelsMissionNpc FEwigfelsMissionNpc::Parse(const TSharedPtr<FJsonObject>& O,
 	N.Height = FMath::Clamp(Read::Num(O, TEXT("height"), 1.f), 0.4f, 1.3f);
 	N.WalkSpeed = Read::Num(O, TEXT("walk_speed"), N.WalkSpeed);
 	N.Path = Read::VecList(O, TEXT("path"));
+	N.bLoop = Read::Flag(O, TEXT("loop"), false);
+	Read::Each(O, TEXT("routine"), OutError, [&N](const Read::FObj& Entry)
+	{
+		FEwigfelsNpcTask& Task = N.Routine.AddDefaulted_GetRef();
+		Task.Activity = Read::Name(Entry, TEXT("do"));
+		Task.Path = Read::VecList(Entry, TEXT("path"));
+		Task.bTurn = Entry->HasField(TEXT("yaw"));
+		Task.Yaw = Read::Num(Entry, TEXT("yaw"), 0.f);
+		const TArray<TSharedPtr<FJsonValue>>* Seconds = nullptr;
+		if (Entry->TryGetArrayField(TEXT("seconds"), Seconds) && Seconds->Num() == 2)
+		{
+			Task.SecondsMin = static_cast<float>((*Seconds)[0]->AsNumber());
+			Task.SecondsMax = static_cast<float>((*Seconds)[1]->AsNumber());
+		}
+		Task.Time = Read::Name(Entry, TEXT("time"));
+		Task.With = Read::Name(Entry, TEXT("with"));
+		Task.Scene = Read::Name(Entry, TEXT("scene"));
+	});
+	N.Role = Read::Name(O, TEXT("role"));
+	N.Voice = Read::Name(O, TEXT("voice"));
 	N.Mesh = Read::Asset(O, TEXT("mesh"));
 	N.Motion = Read::Name(O, TEXT("motion"));
 	N.Stages = Read::Stages(O);
@@ -292,6 +312,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		E.After = Name(O, TEXT("after"));
 		E.Until = Name(O, TEXT("until"));
 		E.Respawn = Num(O, TEXT("respawn"), E.Respawn);
+		E.Ward = Str(O, TEXT("ward"));
 		E.Stages = EwigfelsMissionJson::Stages(O);
 		E.If = Str(O, TEXT("if"));
 	});

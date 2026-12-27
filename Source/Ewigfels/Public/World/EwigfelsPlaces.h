@@ -49,7 +49,7 @@ protected:
 	virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
 };
 
-/** Händler am Stand. E: Waren (Reisebuch im Laden-Modus) oder der Spiegel seines Ladens. */
+/** Händler am Stand. E: Waren (Reisebuch im Laden-Modus) oder der Spiegel seines Ladens. Ohne "shop": Bewohner, der spaziert und plaudert. */
 UCLASS(NotPlaceable)
 class EWIGFELS_API AEwigfelsShopkeeper : public AEwigfelsStoryNPC
 {
@@ -66,6 +66,8 @@ public:
 
 protected:
 	virtual const FEwigfelsMissionNpc* GetDef() const override;
+	/** Kundschaft: Arbeit ruhen lassen. */
+	virtual float NoticeDistance() const override { return GetShop().IsNone() ? Super::NoticeDistance() : 330.f; }
 
 private:
 	const FEwigfelsPlaceDef::FPerson* GetPerson() const;

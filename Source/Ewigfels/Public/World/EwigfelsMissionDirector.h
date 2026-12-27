@@ -98,6 +98,10 @@ protected:
 	UFUNCTION(NetMulticast, Reliable)
 	void Multicast_Say(const FText& Text, float Seconds);
 
+	/** Ziel eben geschafft: die eigene Spielfigur sagt etwas dazu (Gerede.json, hero_done). */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_ObjectiveDone(FName ObjectiveId);
+
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|Mission")
 	TObjectPtr<USceneComponent> Root;
 

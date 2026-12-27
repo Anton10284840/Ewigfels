@@ -14,46 +14,64 @@
    "en": "Lio"
   },
   {
-   "line": 7,
+   "line": 5,
+   "kind": "set",
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "line": 8,
    "kind": "line",
    "de": "Setzen. Hände auf den Tisch. Nicht auf den Nachbarn, Herr Vandermeer.",
    "en": "Sit. Hands on the desk. Not on your neighbour, Mr Vandermeer."
   },
   {
-   "line": 8,
+   "line": 9,
    "kind": "line",
    "de": "Drei Gesetze. Wer sie heute nicht lernt, lernt sie später schmerzhaft.",
    "en": "Three laws. Whoever doesn't learn them today will learn them painfully later."
   },
   {
-   "line": 9,
+   "line": 10,
    "kind": "line",
    "de": "Erstens: Alles trägt ein Muster. Zweitens: Jedes Siegel braucht Atem, Hände und eine Grundrune. Drittens: Kein Zeichen verlischt ganz.",
    "en": "First: everything bears a pattern. Second: every Sigil needs breath, hands and a Prime Rune. Third: no mark ever fades completely."
   },
   {
-   "line": 10,
+   "line": 11,
    "kind": "line",
    "de": "Und was passiert mit dem Zeichen, wenn es nicht verschwindet?",
    "en": "And what happens to the mark if it doesn't disappear?"
   },
   {
-   "line": 12,
+   "line": 13,
    "kind": "line",
    "de": "Es glimmt nach. Irgendwo. Darum denkt man nach, bevor man zeichnet.",
    "en": "It keeps glowing. Somewhere. That is why one thinks before one draws."
   },
   {
-   "line": 14,
+   "line": 15,
    "kind": "line",
    "de": "Und wer in die Luft greift, tut das hier drin bitte nicht. Niemand Bestimmtes ist gemeint.",
    "en": "And anyone who reaches into thin air will kindly not do so in here. No one in particular is meant."
   },
   {
-   "line": 16,
+   "line": 17,
    "kind": "line",
    "de": "Sie da. Spätberufen, nicht wahr? Nehmen Sie die Runengriffel. Schlagen Sie sie an. Und sagen Sie mir, welcher Grundrune das ist.",
    "en": "You there. A late bloomer, aren't you? Take the Rune Stylus. Strike it. And tell me which Prime Rune that is."
+  },
+  {
+   "line": 18,
+   "kind": "line",
+   "de": "Ich? Jetzt gleich?",
+   "en": "Me? Right now?"
+  },
+  {
+   "line": 19,
+   "kind": "line",
+   "de": "Nein. Gestern.",
+   "en": "No. Yesterday."
   }
  ]
 }

@@ -2,9 +2,12 @@
 ===
 [set SpeakerName.Edda "Magistra Vornholt"]
 [set SpeakerName.Lio "Lio"]
+[set SpeakerName.Player "Du"]
 ===
 Lio: Moment. Sie waren doch eben noch auf der ANDEREN Seite vom See!
 Edda: Ich kenne eine Abkürzung.
+Player: Durch den SEE?
+Edda: Darunter.
 [if {flag.M101_Riss_Erzaehlt} > 0]
     Edda: Kord hat gesehen, was Sie können. Er wird es weitertragen. Ab heute sind Sie kein Gerücht mehr.
 [else]
@@ -21,3 +24,4 @@ Edda: Ich kenne eine Abkürzung.
 Edda: Kommen Sie. Sie sind spät. Wie immer.
 [event emotion `surprised`]
 Lio: Wie immer?
+Player: Das wüsste ich auch gern.

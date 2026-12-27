@@ -99,12 +99,12 @@ bool UEwigfelsCreatureBodyComponent::Build(const FEwigfelsCreatureDef& Def)
 	return bHasBody;
 }
 
-UAnimMontage* UEwigfelsCreatureBodyComponent::PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn, float BlendOut, float Start)
+UAnimMontage* UEwigfelsCreatureBodyComponent::PlayClip(const FSoftObjectPath& Clip, float Rate, float BlendIn, float BlendOut, float Start, int32 Loops)
 {
 	USkeletalMeshComponent* Mesh = GetSkel();
 	UAnimInstance* Anim = Mesh ? Mesh->GetAnimInstance() : nullptr;
 	UAnimSequenceBase* Asset = Anim ? Cast<UAnimSequenceBase>(EwigfelsSpellVisuals::LoadIfExists(Clip)) : nullptr;
-	return Asset ? Anim->PlaySlotAnimationAsDynamicMontage(Asset, CreatureSlot, BlendIn, BlendOut, Rate, 1, -1.f, Start) : nullptr;
+	return Asset ? Anim->PlaySlotAnimationAsDynamicMontage(Asset, CreatureSlot, BlendIn, BlendOut, Rate, Loops, -1.f, Start) : nullptr;
 }
 
 void UEwigfelsCreatureBodyComponent::PlayCast(float CastTime, uint8 Chain, bool bTwoHanded, const FLinearColor& Color)
@@ -131,7 +131,7 @@ void UEwigfelsCreatureBodyComponent::PlayCast(float CastTime, uint8 Chain, bool 
 				USceneComponent* Point = NewObject<USceneComponent>(GetOwner());
 				Point->SetupAttachment(Mesh, Bone);
 				Point->RegisterComponent();
-				if (UMaterialInstanceDynamic* Halo = EwigfelsSpellVisuals::AddHalo(Point, Color, FCString::Strcmp(Bone, TEXT("maul")) == 0 ? 13.f * Look.Height : 26.f, 0.f))
+				if (UMaterialInstanceDynamic* Halo = EwigfelsSpellVisuals::AddHalo(Point, Color, FCString::Strcmp(Bone, TEXT("maul")) == 0 ? 13.f * Look.Height : 17.f, 0.f))
 				{
 					HandGlow.Add(Halo);
 				}
@@ -177,6 +177,31 @@ void UEwigfelsCreatureBodyComponent::PlayHit(const FVector& FromDirection, float
 	const FVector Local = GetOwner()->GetActorTransform().InverseTransformVectorNoScale(FromDirection);
 	const int32 Side = FMath::Abs(Local.X) >= FMath::Abs(Local.Y) ? (Local.X >= 0.f ? 0 : 1) : (Local.Y < 0.f ? 2 : 3); // vorn, hinten, links, rechts
 	PlayClip(Set.Hit[Side], Rate, 0.05f, 0.25f);
+}
+
+bool UEwigfelsCreatureBodyComponent::PlayActivity(const FSoftObjectPath& Clip, bool bLoop)
+{
+	StopActivity();
+	if (IsRagdoll())
+	{
+		return false;
+	}
+	// Schleifen versetzt beginnen, sonst fegen alle im Gleichschritt
+	const UAnimSequenceBase* Asset = bLoop ? Cast<UAnimSequenceBase>(EwigfelsSpellVisuals::LoadIfExists(Clip)) : nullptr;
+	const float Start = Asset ? FMath::FRandRange(0.f, Asset->GetPlayLength() * 0.9f) : 0.f;
+	ActivityMontage = PlayClip(Clip, FMath::FRandRange(0.94f, 1.06f), 0.35f, 0.35f, Start, bLoop ? 1000 : 1);
+	return ActivityMontage != nullptr;
+}
+
+void UEwigfelsCreatureBodyComponent::StopActivity()
+{
+	USkeletalMeshComponent* Mesh = GetSkel();
+	UAnimInstance* Anim = Mesh ? Mesh->GetAnimInstance() : nullptr;
+	if (Anim && ActivityMontage && Anim->Montage_IsPlaying(ActivityMontage))
+	{
+		Anim->Montage_Stop(0.3f, ActivityMontage);
+	}
+	ActivityMontage = nullptr;
 }
 
 // ---------------------------------------------------------------------------
@@ -321,6 +346,26 @@ void UEwigfelsCreatureBodyComponent::ThrowGuardAway(const FVector& Velocity)
 	}
 }
 
+void UEwigfelsCreatureBodyComponent::UpdateBreaks(float DeltaTime)
+{
+	USkeletalMeshComponent* Mesh = Set.Breaks.IsEmpty() ? nullptr : GetSkel();
+	UAnimInstance* Anim = Mesh ? Mesh->GetAnimInstance() : nullptr;
+	if (!Anim)
+	{
+		return;
+	}
+	if (GetOwner()->GetVelocity().SizeSquared2D() > FMath::Square(15.f))
+	{
+		if (BreakMontage && Anim->Montage_IsPlaying(BreakMontage)) { Anim->Montage_Stop(0.25f, BreakMontage); }
+		NextBreak = FMath::FRandRange(1.5f, 6.f);
+	}
+	else if (!Anim->IsAnyMontagePlaying() && (NextBreak -= DeltaTime) <= 0.f)
+	{
+		NextBreak = FMath::FRandRange(2.f, 8.f); // zählt erst nach dem Ende der Bewegung weiter
+		BreakMontage = PlayClip(Set.Breaks[FMath::RandRange(0, Set.Breaks.Num() - 1)], FMath::FRandRange(0.9f, 1.1f), 0.4f, 0.45f);
+	}
+}
+
 void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
@@ -332,7 +377,7 @@ void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick T
 		const float A = 1.f - CastLeft / CastTotal;
 		for (UMaterialInstanceDynamic* Halo : HandGlow)
 		{
-			Halo->SetScalarParameterValue(TEXT("Glow"), 0.6f + 2.6f * A * A);
+			Halo->SetScalarParameterValue(TEXT("Glow"), 0.25f + 1.5f * A * A);
 		}
 	}
 	if (ShellMat && Flash > 0.f)
@@ -356,6 +401,7 @@ void UEwigfelsCreatureBodyComponent::TickComponent(float DeltaTime, ELevelTick T
 
 	if (Rag == ERag::None)
 	{
+		UpdateBreaks(DeltaTime);
 		return;
 	}
 	USkeletalMeshComponent* Mesh = GetSkel();

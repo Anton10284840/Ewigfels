@@ -35,6 +35,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 7. **`s4_tor`, `s4b_angriff`.** Mit Lio den Waldweg hinauf durch drei Wellen, dann drei Torlaternen auf Zeit unter Beschuss und **Harm Kord**, Jäger der Stillen Hand.
 8. **`s5_edda`.** Edda steht schon am Tor.
 
+**Schwer und freiwillig:** Netzwerfer, zwei Schildträger zum Umlaufen, Kord ruft je Phase Verstärkung. Farbschilde erst ab M102, wenn man die Zauber dafür lernt. Freiwillig: drei Kerzen auf der Flucht, die Pilzmutter, drei Wegfeuer zugleich.
 **Dialoge:** D_M101_Hanne (Stube), D_M101_Wald (Edda im Wald), D_M101_Lio (Boot), D_M101_Edda (Tor).
 **Belohnung:** 100 EP, Hannes Wollschal, Siegel *Funkenschnipp*, `rel:Lio+5`.
 **Fehlt noch:** Kindermodell `SK_Spieler_Kind` (bis dahin verkleinerte Spielfigur), fahrendes Boot, Glockenwels, Laternenkrähen.
@@ -50,6 +51,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 3. **`s3_treppe`.** Die Runentreppe lügt: Falsche Platten zucken rot. Oben warten die letzten Teller, dann das *Turmlicht*.
 4. **`s4_zimmer`, `s5_turmzimmer`.** Ruhe. Kessel Klaus, das eigene Zimmer, die Uniform, ein Brief von Hanne.
 
+**Schwer und freiwillig:** Golem wechselt die Schildfarbe, Goldrand-Teller am Treppenabsatz (Kontrolle). Freiwillig: die ausgebüxte Suppenschüssel.
 **Dialoge:** D_M102_Turmsprecher, D_M102_KesselKlaus. **Belohnung:** 150 EP, Uniform + Turmschal, Siegel *Tischzauber* und *Turmlicht*, Turmzimmer.
 **Fehlt noch:** Ottilie im Hof, Gundels Küchenkreis.
 
@@ -64,6 +66,7 @@ Summe ca. 8,6 Std. (nur Hauptmissionen).
 4. **`s3_duell`–`s3c_puppen`.** Grell: drei perfekte Paraden, dann drei Wellen aus Werfern und **Rammpuppen**, zuletzt **Grells Goliath**. „An einer Sperrzone. Nächste Frage.“
 5. **`s4_abend`.** Lio und der *Kitzelschein*, dann ein grauer Falter: „Wir wissen, wo du schläfst.“
 
+**Schwer und freiwillig:** Puppen mit Schildfarben in jeder Welle. Freiwillig: Ollendorfs Hut, drei Meisterparaden im Getümmel.
 **Dialoge:** D_M103_Edda, D_M103_Edda_Griffel, D_M103_Probieren, D_M103_Grell, D_M103_Lio. **Belohnung:** 200 EP, Siegel *Runengriffel*, *Leichtschein*.
 **Fehlt noch:** echter Probier-Modus (jetzt ein Gespräch).
 

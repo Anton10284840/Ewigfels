@@ -77,6 +77,9 @@ namespace
 			Hits.Reset();
 		}
 		for (const FString& Hit : Hits) { Set.Hit.Add(ToPath(Hit)); }
+		TArray<FString> Breaks;
+		Obj->TryGetStringArrayField(TEXT("breaks"), Breaks);
+		for (const FString& Break : Breaks) { Set.Breaks.Add(ToPath(Break)); }
 		auto ReadCasts = [&](const TCHAR* Field, TArray<FEwigfelsCastClip>& Out)
 		{
 			const TArray<TSharedPtr<FJsonValue>>* List = nullptr;

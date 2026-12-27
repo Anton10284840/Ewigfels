@@ -21,6 +21,7 @@
 #include "UI/EwigfelsTitleMenu.h"
 #include "Settings/EwigfelsSettings.h"
 #include "World/EwigfelsInteractable.h"
+#include "World/EwigfelsStoryNPC.h"
 #include "Ewigfels.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
@@ -1025,7 +1026,13 @@ void AEwigfelsCharacter::UpdateInteractFocus()
 			continue;
 		}
 		const FVector To = (A->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
-		const float Score = FVector::DotProduct(GetActorForwardVector(), To) - FVector::Dist(A->GetActorLocation(), GetActorLocation()) / 280.f;
+		if (IEwigfelsInteractable::Execute_GetInteractPrompt(A).IsEmpty())
+		{
+			continue; // gerade nichts zu tun: soll anderes nicht verdecken
+		}
+		const AEwigfelsStoryNPC* Npc = Cast<AEwigfelsStoryNPC>(A);
+		const float Score = FVector::DotProduct(GetActorForwardVector(), To) - FVector::Dist(A->GetActorLocation(), GetActorLocation()) / 280.f
+			- (Npc && !Npc->CanTalk() ? 3.f : 0.f); // Plaudern kommt nach allem, was zur Aufgabe gehört
 		if (Score > BestScore)
 		{
 			BestScore = Score;

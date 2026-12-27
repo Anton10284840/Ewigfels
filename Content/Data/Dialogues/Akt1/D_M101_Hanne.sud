@@ -3,10 +3,12 @@
 ===
 [set SpeakerName.Hanne "Hanne Brook"]
 [set SpeakerName.Jost "Jost Brook"]
+[set SpeakerName.Player "Du"]
 ===
 Hanne: Gib her. Das ist die dritte Kerze diese Woche, die sich davonmacht.
 Jost: Bestimmt Zugluft.
 Hanne: Jost. Die Zugluft hatte Flügel.
+Player: Ich hab sie nur angeguckt. Da ist sie losgeflogen.
 [event camera `closeup`]
 Hanne: Sag mal ehrlich, Kind. Wie machst du das?
   * Ich weiß es nicht. Es kribbelt, und dann passiert was.
@@ -22,4 +24,5 @@ Hanne: Und wenn doch, dann ist es unsere Geschichte. Du bist unser Kind, mit Ker
 Jost: Hanne. Draußen stehen Leute.
 Hanne: Um diese Zeit? Wer denn?
 Jost: Sie haben keine Gesichter.
+Player: Mama? Die gucken alle zu mir.
 [event quest.objective `M101`, `o_hanne`]
