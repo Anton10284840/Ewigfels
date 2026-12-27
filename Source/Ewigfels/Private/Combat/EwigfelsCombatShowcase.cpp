@@ -776,7 +776,7 @@ namespace
 		for (int32 i = 0; i < UE_ARRAY_COUNT(Faelle); ++i)
 		{
 			const FFall Fall = Faelle[i];
-			T->At(1.f + i * 4.5f, [T, Fall, Ort, WeakPC = TWeakObjectPtr<APlayerController>(PC)]()
+			T->At(1.f + i * 6.5f, [T, Fall, Ort, WeakPC = TWeakObjectPtr<APlayerController>(PC)]()
 			{
 				if (!WeakPC.IsValid() || !T->Hero.IsValid()) { return; }
 				T->Clear();
@@ -785,7 +785,7 @@ namespace
 				WeakPC->SetControlRotation(FRotator(-10.0, 180.0, 0.0));
 				T->Foe = T->Put(Fall.Gegner, Fall.Abstand, 0.f);
 			});
-			T->At(2.f + i * 4.5f, [T, Fall]()
+			T->At(2.f + i * 6.5f, [T, Fall]()
 			{
 				if (T->Foe.IsValid() && T->Hero.IsValid())
 				{
@@ -799,7 +799,7 @@ namespace
 		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=, WeakWorld = TWeakObjectPtr<UWorld>(World)](float)
 		{
 			const double Zeit = WeakWorld.IsValid() ? WeakWorld->GetTimeSeconds() - Start : 99.0;
-			if (Zeit > 19.0 || !T->Hero.IsValid())
+			if (Zeit > 27.0 || !T->Hero.IsValid())
 			{
 				if (bQuit) { FPlatformMisc::RequestExit(false); }
 				return false;
@@ -807,8 +807,9 @@ namespace
 			if (Zeit > 1.0)
 			{
 				const AEwigfelsCharacter* H = T->Hero.Get();
-				UE_LOG(LogTemp, Display, TEXT("[Treffer] %d t=%.2f Weg=%.0f Hoehe=%.0f frei=%d Leben=%.0f"), *Bild, Zeit, FVector::Dist2D(H->GetActorLocation(), Ort), H->GetActorLocation().Z - Ort.Z,
-					H->GetCombat()->CanAct(), H->GetCombat()->GetHealth());
+				auto Hoch = [H](const TCHAR* Knochen) { return H->GetMesh()->GetSocketLocation(Knochen).Z - H->GetMesh()->GetComponentLocation().Z; };
+				UE_LOG(LogTemp, Display, TEXT("[Treffer] %d t=%.2f Weg=%.0f Hoehe=%.0f frei=%d Leben=%.0f Huefte=%.0f Kopf=%.0f Fuss=%.0f/%.0f Liegt=%.2f"), *Bild, Zeit, FVector::Dist2D(H->GetActorLocation(), Ort), H->GetActorLocation().Z - Ort.Z,
+					H->GetCombat()->CanAct(), H->GetCombat()->GetHealth(), Hoch(TEXT("pelvis")), Hoch(TEXT("head")), Hoch(TEXT("foot_l")), Hoch(TEXT("foot_r")), H->GetMesh()->GetAnimInstance()->GetCurveValue(TEXT("EwigfelsLiegt")));
 				FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Film/Treffer") / FString::Printf(TEXT("%04d.png"), (*Bild)++), false, false);
 			}
 			return true;

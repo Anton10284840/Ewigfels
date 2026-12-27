@@ -57,6 +57,8 @@ private:
 
 	// Bereiche
 	void DrawVitals(AEwigfelsCharacter* Player);
+	/** Roter Riss am Bildrand auf der Seite, von der der Treffer kam. */
+	void DrawHitTear(const AEwigfelsCharacter* Player);
 	void DrawStatuses(AEwigfelsCharacter* Player, float X, float Y);
 	void DrawSpellCluster(AEwigfelsCharacter* Player);
 	void DrawSpellbook(AEwigfelsCharacter* Player);
@@ -149,6 +151,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> HaloAtlas;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> CircleStone;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> CircleLight;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> HitTear;
 	TMap<FName, int32> RuneCells;
 	/** Zeit, zu der ein Siegel zuletzt abkühlte (für das Aufblitzen danach). */
 	TMap<FName, float> CooldownSeen;

@@ -63,6 +63,10 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
 	UEwigfelsCombatComponent* GetCombat() const { return Combat; }
+
+	/** Letzter Treffer am eigenen Leib: wann und aus welcher Richtung (für den Riss am Bildrand). */
+	float GetHurtTime() const { return HurtTime; }
+	const FVector& GetHurtFrom() const { return HurtFrom; }
 	UEwigfelsComboComponent* GetCombo() const { return Combo; }
 
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|Character")
@@ -445,6 +449,12 @@ private:
 	/** Nur Server: vorher keine neue Treffer-Bewegung, sonst käme man nie wieder hoch. */
 	float HitReactAgain = 0.f;
 	bool bHitHeavy = false;
+	/** Vor dem Treffer weg; am Boden rutscht und rollt die Figur darin weiter. */
+	FVector HitAway = FVector::ZeroVector;
+	bool bHitFront = true;
+	float HitLandTime = 0.f;
+	float HurtTime = -100.f;
+	FVector HurtFrom = FVector::ForwardVector;
 
 
 	UPROPERTY(Transient)
