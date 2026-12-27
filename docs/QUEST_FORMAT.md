@@ -129,7 +129,7 @@ M101 schreibt `anfang_welt.py` (nur Steg und Bootsfahrt: `prolog_welt.py`), **M1
 
 | Liste | Felder |
 |---|---|
-| `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `checkpoint` (spawn gilt nur nach Niederlage oder Laden), `figure` (`Kind` = Kinderfigur, fehlt = eigene), `magic` (`false` = eigene Zauber gesperrt, nur Risse), `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
+| `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `checkpoint` (spawn gilt nur nach Niederlage oder Laden), `hour` (Licht dieser Uhrzeit aus `Himmel.json`, fehlt = Licht der Karte), `figure` (`Kind` = Kinderfigur, `Wald` = Teenager in Waldkleidung, fehlt = eigene), `magic` (`false` = eigene Zauber gesperrt, nur Risse), `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
 | `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` |
 | `props` | `id`, `kind`, `report` + `target` (Quest-Ziel), `marker`, `prompt`, `spots`, `steps`, `says`, `mesh`, `yaw`, `flame_height`, `strokes` (vorher Rune mit so vielen Strichen nachzeichnen), `after`, `puzzle` + `links` + `lit` |
 | `puzzles` | `id`, `report` + `target`, `seconds` (Zeit ab dem ersten Licht), `fail`, `solved`, `hint` (nach zwei Fehlversuchen). Zählt als EIN Ziel, wenn alle Dinge mit diesem `puzzle` zugleich brennen |

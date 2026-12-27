@@ -129,6 +129,7 @@ public:
 
 	/** Nur Server: true = eigene Zauber und Schild sind gesperrt, nur Risse wirken (Mission: als Kind). */
 	void SetWorldMagicOnly(bool bOnly);
+	bool IsWorldMagicOnly() const { return bWorldMagicOnly; }
 
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void RestoreAtem(float Amount);
@@ -402,6 +403,7 @@ private:
 	UEwigfelsSaveSubsystem* GetPlayerSave() const;
 	FVector ComputeLocalAimPoint() const;
 
+	UPROPERTY(Replicated)
 	bool bWorldMagicOnly = false;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Atem)

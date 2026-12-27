@@ -113,8 +113,8 @@ public:
 	void SetHour(float NewHour);
 	void SetWeather(FName Id, bool bInstant = false);
 
-	/** Licht der Karte sofort herstellen und halten, solange eine Mission läuft. */
-	void ShowMapLight();
+	/** Licht der Karte (oder das dieser Uhrzeit) sofort herstellen und halten, solange eine Mission läuft. */
+	void ShowMapLight(float Hour = -1.f);
 
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|Himmel")
@@ -182,5 +182,6 @@ private:
 	float Flash = 0.f;
 	float ReleaseAt = 0.f;
 	bool bHeld = true;
+	float HeldHour = -1.f; // < 0 = Uhrzeit der Karte
 	FIntVector RainCell = FIntVector(MAX_int32);
 };

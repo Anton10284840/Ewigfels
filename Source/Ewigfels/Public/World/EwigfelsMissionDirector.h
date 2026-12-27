@@ -14,6 +14,7 @@ class UEwigfelsQuestSubsystem;
 class UPointLightComponent;
 class UStaticMeshComponent;
 struct FEwigfelsMissionDef;
+struct FEwigfelsMissionStage;
 
 /** Einblendung in der Bildmitte: Mission beginnt bzw. ist geschafft. */
 struct EWIGFELS_API FEwigfelsMissionBanner
@@ -116,9 +117,9 @@ private:
 	void CheckConditions(const FEwigfelsMissionDef* Def);
 	/** Gegner der Etappe, Welle für Welle. */
 	void SpawnEnemies(const FEwigfelsMissionDef& Def);
-	/** Dinge der Etappe, auch solche, die erst nach einem Ziel erscheinen ("after"). */
 	/** Figur (Kind/eigene) und Zaubersperre der Etappe an alle Spieler geben, auch an später dazugekommene. */
 	void SyncPlayers(const FEwigfelsMissionStage* Stage);
+	/** Dinge der Etappe, auch solche, die erst nach einem Ziel erscheinen ("after"). */
 	void SpawnProps(const FEwigfelsMissionDef& Def);
 	/** Ist das Ziel aus "after" erledigt (oder keins gesetzt)? */
 	bool IsUnlocked(FName After) const { return After.IsNone() || IsObjectiveDone(After); }
@@ -141,7 +142,7 @@ private:
 	FVector FindFloor(const FVector& Location) const;
 	void SetArenaPaused(bool bPaused);
 
-	void StartFog(float Scale);
+	void StartFog(float Scale, float Hour);
 	void UpdateFog();
 	void QueueMissionBanner(FName QuestId, bool bComplete, const FEwigfelsQuestRewards* Rewards);
 
@@ -180,6 +181,7 @@ private:
 
 	TWeakObjectPtr<AExponentialHeightFog> FogActor;
 	float FogBase = 0.f;
+	float LightHour = -1.f;
 	float FogFrom = 1.f;
 	float FogTo = 1.f;
 	float FogScale = 1.f;

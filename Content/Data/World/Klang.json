@@ -16,7 +16,7 @@
   ["lio_funke", "Strom"], ["lio_windstoss", "Hall"],
   ["fluch", "Dunkel"], ["schatten_", "Dunkel"], ["schweiger_griff", "Dunkel"], ["hexe_wurzel", "Wachs"], ["hexe", "Dunkel"], ["loescher", "Dunkel"],
   ["mara_hieb", "Hieb"], ["mara_kristall", "Firn"], ["mara", "Dunkel"], ["lidlos", "Dunkel"], ["blass", "Dunkel"], ["faden", "Dunkel"], ["echo_schnitt", "Hieb"], ["echo_", "Dunkel"],
-  ["novize", "Hieb"], ["schild_", "Hieb"], ["schweiger", "Hieb"], ["wilderer", "Hieb"], ["klinge_", "Hieb"], ["falle_oel", "Quell"], ["falle_", "Hieb"], ["hund_", "Hieb"], ["puppe_", "Hieb"],
+  ["novize", "Hieb"], ["schild_", "Hieb"], ["schweiger", "Hieb"], ["wilderer", "Hieb"], ["klinge_", "Hieb"], ["falle_oel", "Quell"], ["falle_", "Hieb"], ["hund_", "Hieb"], ["puppe_", "Hieb"], ["scherben_", "Hieb"],
   ["steinwache", "Grund"], ["unke", "Quell"], ["moorkoenigin_irrlichter", "Licht"], ["moorkoenigin_krallenlicht", "Licht"], ["moorkoenigin", "Quell"],
   ["natter_biss", "Hieb"], ["waechter_", "Grund"], ["golem", "Grund"], ["wurzel_", "Wachs"], ["varn", "Firn"], ["schmelzer", "Glut"]
  ],
@@ -24,7 +24,7 @@
  "voices": [
   ["Firnfuchs", "Fuchs"], ["Borkenbaer", "Baer"], ["Wildererhund", "Hund"], ["Echohund", "Geist"], ["Echo_", "Geist"], ["Stummling", "Geist"], ["Moor", "Kroete"], ["Glasnatter", "Natter"],
   ["Pilzbrut", "Pilz"], ["Scherbengolem", "Golem"], ["Steinwache", "Golem"], ["Klangwaechter", "Golem"], ["Schmelzer", "Golem"], ["Boss_Wurzelvater", "Holz"], ["Marionette", "Holz"],
-  ["Uebungspuppe", "Holz"], ["Erzkriecher", "Kaefer"]
+  ["Uebungspuppe", "Holz"], ["Rammpuppe", "Holz"], ["Puppen_Goliath", "Holz"], ["Tollteller", "Golem"], ["Geschirrgolem", "Golem"], ["Erzkriecher", "Kaefer"]
  ],
  "sounds": {
   "Regen": {"group": "umgebung", "volume": 0.55, "count": 0, "pitch": 0.06, "near": 4, "far": 30, "gap": 0.05},

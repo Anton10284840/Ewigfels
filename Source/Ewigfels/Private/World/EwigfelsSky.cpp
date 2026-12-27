@@ -413,12 +413,13 @@ bool AEwigfelsSky::ShouldHold() const
 
 float AEwigfelsSky::GetShownHour() const
 {
-	return bHeld ? FEwigfelsSkyData::Get().MapHour : GetHour();
+	return !bHeld ? GetHour() : HeldHour >= 0.f ? HeldHour : FEwigfelsSkyData::Get().MapHour;
 }
 
-void AEwigfelsSky::ShowMapLight()
+void AEwigfelsSky::ShowMapLight(float Hour)
 {
 	bHeld = true;
+	HeldHour = Hour;
 	Now = FEwigfelsWeather();
 	Now.Wind = MapWind;
 	Flash = 0.f;
@@ -434,7 +435,7 @@ void AEwigfelsSky::Tick(float DeltaSeconds)
 	{
 		if (!bHeld)
 		{
-			ShowMapLight();
+			ShowMapLight(HeldHour);
 		}
 		ReleaseAt = Time + ReleaseDelay;
 		return;
@@ -510,7 +511,7 @@ void AEwigfelsSky::Apply(float DeltaSeconds)
 	{
 		return;
 	}
-	const float Hour = bHeld ? Data.MapHour : GetHour();
+	const float Hour = GetShownHour();
 	const FEwigfelsSkyKey* A = nullptr;
 	const FEwigfelsSkyKey* B = nullptr;
 	float T = 0.f;

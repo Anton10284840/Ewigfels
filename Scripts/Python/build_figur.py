@@ -117,9 +117,10 @@ float q = saturate(r / Iris);
 float3 c = Farbe * lerp(0.55, 1.55, f1 * 0.6 + f2 * 0.4) * lerp(1.5, 0.75, q);
 c = lerp(c, c * 0.18, smoothstep(0.80, 1.0, q)); c = lerp(c, 0.004, pupille);
 float ader = smoothstep(0.5, 0.0, abs(sin(w * 7 + r * 18) + 0.6 * sin(w * 19 + r * 33))) * smoothstep(0.2, 0.45, r);
-float3 weiss = float3(0.23, 0.215, 0.205) * lerp(1, 0.55, smoothstep(0.17, 0.36, r));   // kein Lidschatten im Modell: dunkler als echtes Weiß, sonst leuchten die Augen
+float3 weiss = float3(0.15, 0.14, 0.133) * lerp(1, 0.55, smoothstep(0.17, 0.36, r));   // kein Lidschatten im Modell: dunkler als echtes Weiß, sonst leuchten die Augen
 weiss = lerp(weiss, float3(0.5, 0.2, 0.17), ader * 0.22);
-Eout = Farbe * iris * (1 - pupille) * 0.03;
+c *= 0.6;
+Eout = 0;
 return lerp(weiss, c, iris);
 """
 
@@ -243,7 +244,7 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
         g = Graph(name)
         c = g.custom(AUGE, {"UV": (g.node("TextureCoordinate"), ""), "Farbe": g.farbe(param, (.12, .05, .02)), "Iris": g.scalar("Iris", .155)}, {"Eout": 3})
         g.out(c, "return", "MP_BASE_COLOR"); g.out(c, "Eout", "MP_EMISSIVE_COLOR")
-        g.out(g.scalar("Rau", .06)[0], "", "MP_ROUGHNESS"); g.out(g.scalar("Spec", .4)[0], "", "MP_SPECULAR")
+        g.out(g.scalar("Rau", .12)[0], "", "MP_ROUGHNESS"); g.out(g.scalar("Spec", .25)[0], "", "MP_SPECULAR")
         return g.fertig()
     auge("M_Figur_AugeL", "EyeColorL"); auge("M_Figur_AugeR", "EyeColorR")
 
@@ -262,11 +263,11 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
             i.update(Dichte=g.scalar("Dichte", 1.0))
         c = g.custom(code, i, {"Aout": 1})
         g.out(c, "return", "MP_BASE_COLOR"); g.out(c, "Aout", "MP_OPACITY_MASK")
-        g.out(g.scalar("Rau", .42 if name.endswith("Haar") else .8)[0], "", "MP_ROUGHNESS"); g.out(g.scalar("Spec", .35)[0], "", "MP_SPECULAR")
+        g.out(g.scalar("Rau", .6 if name.endswith("Haar") else .8)[0], "", "MP_ROUGHNESS"); g.out(g.scalar("Spec", .12)[0], "", "MP_SPECULAR")
         if name.endswith("Haar"):   # Haarmodell: Strähnenrichtung in der Normalen
             v = g.node("Constant3Vector", constant=unreal.LinearColor(0, 1, 0, 0))
             g.out(v, "", "MP_NORMAL")
-            g.out(g.scalar("Durchlicht", .25)[0], "", "MP_METALLIC")
+            g.out(g.scalar("Durchlicht", .08)[0], "", "MP_METALLIC")
         g.fertig()
 
     g = Graph("M_Figur_Glas", mischung=BM.BLEND_TRANSLUCENT, zweiseitig=True)
