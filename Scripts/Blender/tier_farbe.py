@@ -80,8 +80,7 @@ else:
         g = np.clip(n @ r, 0, 1) ** 3 * (0.6 if name == "oben" else 1.0)
         rand = a[np.clip((v * H).astype(int), 0, H - 1), np.clip((u * W).astype(int), 0, W - 1)]
         g *= np.where(rand > 0.5, 1, 0.01)
-        if "hell" not in sys.argv:                               # dunkle Tiere: fast weiße Stellen sind Hintergrund
-            g *= np.where(px[iy, ix].min(1) > 0.34, 0.003, 1)
+        g *= np.where(px[iy, ix].min(1) > (0.80 if "hell" in sys.argv else 0.34), 0.003, 1)   # fast weiße Stellen sind Hintergrund
         rv = Vector(r)
         for i in np.nonzero(g > 0.004)[0]:                       # verdeckt? dann zählt diese Ansicht hier nicht
             if baum.ray_cast(Vector(p[i]) + rv * 0.012, rv, 5)[0]:
