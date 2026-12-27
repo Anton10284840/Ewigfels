@@ -63,6 +63,10 @@ private:
 	void SteerDirection(const FVector& Direction, float Scale = 1.f);
 	void SetEngagedRotation(bool bEngaged);
 
+	/** Im Schritt dem Ziel zugewandt, im Lauf in Laufrichtung (wie die Spielfigur). */
+	void UpdateFacing(const AEwigfelsEnemy* Self);
+	bool bRunFacing = false;
+
 	TWeakObjectPtr<AActor> Target;
 	EEwigfelsEnemyState State = EEwigfelsEnemyState::Idle;
 	float StateTime = 0.f;

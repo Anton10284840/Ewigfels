@@ -44,6 +44,11 @@ bool UEwigfelsCreatureBodyComponent::Build(const FEwigfelsCreatureDef& Def)
 	}
 	Look = Def.Look;
 	Set = Def.AnimSet;
+	if (Set.bSpeedPerHeight)
+	{
+		Set.ClipSpeed *= Look.Height;
+		Set.RunSpeed *= Look.Height;
+	}
 	const float HalfHeight = 90.f * Look.Height;
 	USkeletalMeshComponent* Mesh = Character->GetMesh();
 	Mesh->SetRelativeLocation(FVector(0.f, 0.f, -HalfHeight));

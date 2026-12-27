@@ -53,6 +53,8 @@ struct EWIGFELS_API FEwigfelsAnimSet
 	/** Tempo (cm/s), für das die Lauf-Clips gemacht sind. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float ClipSpeed = 480.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") float RunSpeed = 0.f;
+	/** Tempi gelten für Größe 1 und wachsen mit den Beinen mit (Menschen); Tiere geben sie schon in echter Größe an. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ewigfels|AI") bool bSpeedPerHeight = false;
 };
 
 USTRUCT(BlueprintType)

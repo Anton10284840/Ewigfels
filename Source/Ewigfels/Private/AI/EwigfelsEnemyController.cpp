@@ -190,6 +190,22 @@ void AEwigfelsEnemyController::SetEngagedRotation(bool bEngaged)
 	}
 }
 
+void AEwigfelsEnemyController::UpdateFacing(const AEwigfelsEnemy* Self)
+{
+	const FEwigfelsCreatureDef* Def = Self->GetCreatureDef();
+	const float Speed = Self->GetVelocity().Size2D();
+	const bool bWantsRun = !Self->GetCaster()->IsCasting() && Self->GetCharacterMovement()->MaxWalkSpeed > Def->WalkSpeed * 1.2f;
+	bool bAlong = bWantsRun && Speed > Def->WalkSpeed * (bRunFacing ? 0.7f : 0.95f);
+	if (!bAlong && Target.IsValid() && !Self->GetCaster()->IsCasting() && Speed > 60.f)
+	{
+		// Geht es ungefähr aufs Ziel zu, zeigt der Körper in Laufrichtung: gerade Schritte statt schräger Mischung
+		const float Off = FMath::Abs(FRotator::NormalizeAxis((Target->GetActorLocation() - Self->GetActorLocation()).Rotation().Yaw - Self->GetVelocity().Rotation().Yaw));
+		bAlong = Off < (bRunFacing ? 50.f : 38.f);
+	}
+	bRunFacing = bAlong;
+	SetEngagedRotation(!bRunFacing);
+}
+
 void AEwigfelsEnemyController::CheckStuck()
 {
 	// Will laufen, kommt aber keinen halben Meter weit: erst quer raus, dann ohne Wegnetz weiter, danach wieder normal
@@ -289,6 +305,10 @@ bool AEwigfelsEnemyController::TryCast(FName SpellId, AActor* Goal)
 	if (!Self || !Goal || Self->GetCaster()->CanCast(SpellId) != EEwigfelsCastFailReason::None)
 	{
 		return false;
+	}
+	if (FMath::Abs(FRotator::NormalizeAxis((Goal->GetActorLocation() - Self->GetActorLocation()).Rotation().Yaw - Self->GetActorRotation().Yaw)) > 75.f)
+	{
+		return false; // erst umdrehen, dann zaubern
 	}
 	StopMovement();
 	Self->SetThreatTarget(Goal); // Warnsymbol beim Angegriffenen
@@ -399,6 +419,10 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 		{
 			StopMovement();
 		}
+		else
+		{
+			SetEngagedRotation(true);
+		}
 		return;
 	}
 
@@ -433,7 +457,7 @@ void AEwigfelsEnemyController::Tick(float DeltaSeconds)
 	Self->SetLightShy(GoalCombat && !Def->Faction.IsNone() && FVector::Dist(Self->GetActorLocation(), Goal->GetActorLocation()) < ShyRadius
 		&& GoalCombat->FindStatusWhere([Def](const FEwigfelsStatusDef& Status) { return Status.ShyFaction == Def->Faction; }));
 
-	SetEngagedRotation(true);
+	UpdateFacing(Self);
 	if (Def->Behavior == EEwigfelsCreatureBehavior::Melee)
 	{
 		TickMelee(DeltaSeconds, Self, Goal);
@@ -525,7 +549,7 @@ void AEwigfelsEnemyController::TickRanged(float DeltaSeconds, AEwigfelsEnemy* Se
 		return;
 	}
 
-	Self->SetRunning(false);
+	Self->SetRunning(Dist > Def->PreferredRange + 700.f);
 	const float Now = GetWorld()->GetTimeSeconds();
 	if (Now > NextStrafeFlip)
 	{
@@ -539,7 +563,7 @@ void AEwigfelsEnemyController::TickRanged(float DeltaSeconds, AEwigfelsEnemy* Se
 	}
 	else if (Dist < Def->PreferredRange - 300.f)
 	{
-		SteerDirection(Away + Tangent * 0.6f, 0.8f);
+		SteerDirection(Away + Tangent * 0.25f, 0.8f);
 	}
 	else
 	{

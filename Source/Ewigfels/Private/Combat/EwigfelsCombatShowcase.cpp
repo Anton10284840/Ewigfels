@@ -749,7 +749,7 @@ namespace
 		}));
 
 	/** Filmt die Kampfkamera mit zwei angreifenden Gegnern: hinsehen, umkreisen, selbst wegsehen, nächster Gegner nach einem Sieg. Bilder nach Saved/Film/Kampfblick. */
-	void RunKampfblick(UWorld* World, bool bQuit)
+	void RunKampfblick(UWorld* World, TArray<FString> Ids, bool bQuit)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
 		AEwigfelsCharacter* Hero = PC ? Cast<AEwigfelsCharacter>(PC->GetPawn()) : nullptr;
@@ -760,7 +760,7 @@ namespace
 		if (!Hero || World->GetTimeSeconds() < 10.f)
 		{
 			FTimerHandle Handle;
-			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, bQuit]() { RunKampfblick(World, bQuit); }), 1.f, false);
+			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(World, [World, Ids, bQuit]() { RunKampfblick(World, Ids, bQuit); }), 1.f, false);
 			return;
 		}
 		CloseCreator(PC);
@@ -779,10 +779,10 @@ namespace
 			T->At(Zeit, [=]() { Sende(K, IE_Pressed, 1.f); });
 			T->At(Zeit + Dauer, [=]() { Sende(K, IE_Released, 0.f); });
 		};
-		T->At(1.5f, [T]()
+		T->At(1.5f, [T, Ids]()
 		{
-			AEwigfelsEnemy* Erster = T->Put(TEXT("Schildtraeger"), 800.f, -750.f);
-			T->Foe = T->Put(TEXT("Wildererhund"), 100.f, 1300.f);
+			AEwigfelsEnemy* Erster = T->Put(Ids.IsValidIndex(1) ? *Ids[1] : TEXT("Schildtraeger"), 800.f, -750.f);
+			T->Foe = T->Put(Ids.IsValidIndex(0) ? *Ids[0] : TEXT("Wildererhund"), 100.f, 1300.f);
 			for (AEwigfelsEnemy* E : { Erster, T->Foe.Get() }) { E->SetHunting(true); E->GetController()->SetActorTickEnabled(true); }
 		});
 		for (int32 i = 0; i < 3; ++i) { Taste(3.5f + i * 0.9f, EKeys::LeftMouseButton, 0.1f); }
@@ -795,6 +795,9 @@ namespace
 			if (UEwigfelsCombatComponent* Ziel = UEwigfelsCombatComponent::Find(T->Hero->GetAimAssist()->GetTarget())) { Ziel->ApplyDamage(Info); }
 		});
 		const TSharedRef<int32> Bild = MakeShared<int32>(0);
+		const TSharedRef<double> Rutsch = MakeShared<double>(0.0);
+		const TSharedRef<TArray<FVector>> Alt = MakeShared<TArray<FVector>>();
+		Alt->Init(FVector::ZeroVector, 2);
 		const double Start = World->GetTimeSeconds();
 		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=, WeakPC = TWeakObjectPtr<APlayerController>(PC), WeakWorld = TWeakObjectPtr<UWorld>(World)](float)
 		{
@@ -803,6 +806,15 @@ namespace
 			{
 				if (bQuit) { FPlatformMisc::RequestExit(false); }
 				return false;
+			}
+			// Rutscht der Fuß, der gerade am Boden ist? Mittel über sechs Bilder
+			if (const ACharacter* Laeufer = Cast<ACharacter>(T->Hero->GetAimAssist()->GetTarget()))
+			{
+				const FVector Fuss[2] = { Laeufer->GetMesh()->GetSocketLocation(TEXT("foot_l")), Laeufer->GetMesh()->GetSocketLocation(TEXT("foot_r")) };
+				const int32 Unten = Fuss[0].Z < Fuss[1].Z ? 0 : 1;
+				*Rutsch += FVector::Dist2D(Fuss[Unten], (*Alt)[Unten]) * 30.0 / 6.0;
+				(*Alt)[0] = Fuss[0];
+				(*Alt)[1] = Fuss[1];
 			}
 			if (Zeit > 10.0 && Zeit < 10.5) { Sende(EKeys::MouseX, IE_Axis, 40.f); } // selbst wegsehen
 			if (*Bild % 6 == 0)
@@ -818,18 +830,22 @@ namespace
 					const FVector Quer = T->Hero->GetMesh()->GetSocketLocation(TEXT("thigh_r")) - T->Hero->GetMesh()->GetSocketLocation(TEXT("thigh_l"));
 					return FRotator::NormalizeAxis(Quer.Rotation().Yaw - 90.0);
 				};
-				UE_LOG(LogTemp, Display, TEXT("[Kampfblick] %d t=%.1f Blick=%.0f/%.0f Kampf=%d Ziel=%s Figur=%.0f Becken=%.0f daneben=%.0f Abstand=%.0f"), *Bild, Zeit, Blick.Yaw, Blick.Pitch, Aim->IsFighting(), *GetNameSafe(Ziel), T->Hero->GetActorRotation().Yaw, Koerper(),
-					Ziel ? FRotator::NormalizeAxis((Ziel->GetActorLocation() - Ort).Rotation().Yaw - Blick.Yaw) : 0.0, Ziel ? FVector::Dist2D(Ziel->GetActorLocation(), T->Hero->GetActorLocation()) : 0.0);
+				UE_LOG(LogTemp, Display, TEXT("[Kampfblick] %d t=%.1f Blick=%.0f/%.0f Kampf=%d Ziel=%s Figur=%.0f Becken=%.0f daneben=%.0f Abstand=%.0f Zieltempo=%.0f Laufwinkel=%.0f Rutsch=%.0f"), *Bild, Zeit, Blick.Yaw, Blick.Pitch, Aim->IsFighting(), *GetNameSafe(Ziel), T->Hero->GetActorRotation().Yaw, Koerper(),
+					Ziel ? FRotator::NormalizeAxis((Ziel->GetActorLocation() - Ort).Rotation().Yaw - Blick.Yaw) : 0.0, Ziel ? FVector::Dist2D(Ziel->GetActorLocation(), T->Hero->GetActorLocation()) : 0.0,
+					Ziel ? Ziel->GetVelocity().Size2D() : 0.0, Ziel ? FRotator::NormalizeAxis(Ziel->GetVelocity().Rotation().Yaw - Ziel->GetActorRotation().Yaw) : 0.0, *Rutsch);
+				*Rutsch = 0.0;
 			}
 			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Film/Kampfblick") / FString::Printf(TEXT("%04d.png"), (*Bild)++), true, false);
 			return true;
 		}));
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs GKampfblick(TEXT("Ewigfels.Test.Kampfblick"), TEXT("Kampfkamera mit zwei Gegnern als Bildfolge nach Saved/Film/Kampfblick [quit]"),
+	FAutoConsoleCommandWithWorldAndArgs GKampfblick(TEXT("Ewigfels.Test.Kampfblick"), TEXT("Kampfkamera mit zwei Gegnern als Bildfolge nach Saved/Film/Kampfblick: [Id Id] [quit]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			RunKampfblick(World, Args.Contains(TEXT("quit")));
+			TArray<FString> Ids = Args;
+			const bool bQuit = Ids.Remove(TEXT("quit")) > 0;
+			RunKampfblick(World, Ids, bQuit);
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs GKampfTest(TEXT("Ewigfels.Test.Kampf"), TEXT("Farbschild, Turmschild, Jonglieren, Ragdoll, Wurf [quit]"),
