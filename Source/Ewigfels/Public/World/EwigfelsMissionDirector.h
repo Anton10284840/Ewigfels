@@ -14,6 +14,7 @@ class UEwigfelsQuestSubsystem;
 class UPointLightComponent;
 class UStaticMeshComponent;
 struct FEwigfelsMissionDef;
+struct FEwigfelsMissionStage;
 
 /** Einblendung in der Bildmitte: Mission beginnt bzw. ist geschafft. */
 struct EWIGFELS_API FEwigfelsMissionBanner
@@ -145,7 +146,7 @@ private:
 	FVector FindFloor(const FVector& Location) const;
 	void SetArenaPaused(bool bPaused);
 
-	void StartFog(float Scale);
+	void StartFog(float Scale, float Hour);
 	void UpdateFog();
 	void QueueMissionBanner(FName QuestId, bool bComplete, const FEwigfelsQuestRewards* Rewards);
 
@@ -184,6 +185,7 @@ private:
 
 	TWeakObjectPtr<AExponentialHeightFog> FogActor;
 	float FogBase = 0.f;
+	float LightHour = -1.f;
 	float FogFrom = 1.f;
 	float FogTo = 1.f;
 	float FogScale = 1.f;

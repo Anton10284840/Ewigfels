@@ -46,7 +46,7 @@ bool FEwigfelsMissionM101Test::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Startpunkt da"), First && First->bHasSpawn);
 	TestTrue(TEXT("Anfang als Kind, noch ohne eigene Zauber"), First && First->Figure == TEXT("Kind") && !First->bMagic);
 	const FEwigfelsMissionStage* Camp = World->Stages.Find(TEXT("s0d_lager"));
-	TestTrue(TEXT("im Lager die eigene Figur mit Zaubern"), Camp && Camp->Figure.IsNone() && Camp->bMagic);
+	TestTrue(TEXT("im Lager Teenager in Waldkleidung, mit Zaubern"), Camp && Camp->Figure == TEXT("Wald") && Camp->bMagic);
 
 	FEwigfelsMissionDef Broken;
 	FString Error;

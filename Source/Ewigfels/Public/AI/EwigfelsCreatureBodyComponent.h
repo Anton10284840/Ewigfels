@@ -37,7 +37,7 @@ public:
 	void PlayCast(float CastTime, uint8 Chain, bool bTwoHanded, const FLinearColor& Color);
 	/** Weise raus (oder abgebrochen): Rest der Bewegung in normalem Tempo, Leuchten aus. */
 	void EndCast(bool bReleased);
-	void PlayHit(const FVector& FromDirection);
+	void PlayHit(const FVector& FromDirection, float Rate = 1.5f);
 
 	void StartRagdoll(const FVector& Velocity, bool bDead);
 	/** Am Boden angekommen: liegen bleiben, dann aufstehen. */

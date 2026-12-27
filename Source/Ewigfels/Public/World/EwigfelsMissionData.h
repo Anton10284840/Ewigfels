@@ -215,6 +215,8 @@ struct EWIGFELS_API FEwigfelsMissionStage
 	float Delay = 0.f;
 	/** Nebeldichte der Karte × diesem Wert. */
 	float Fog = 1.f;
+	/** Licht dieser Uhrzeit (Himmel.json), < 0 = Licht der Karte. */
+	float Hour = -1.f;
 	/** Wer tiefer fällt, kommt zurück zum Startpunkt der Etappe. */
 	float RescueZ = -100000.f;
 	/** Hinweis kurz nach dem Betreten. */

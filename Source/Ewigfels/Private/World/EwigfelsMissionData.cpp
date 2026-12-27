@@ -311,6 +311,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		S.bMagic = Flag(O, TEXT("magic"), true);
 		S.Delay = Num(O, TEXT("delay"), 0.f);
 		S.Fog = Num(O, TEXT("fog"), 1.f);
+		S.Hour = Num(O, TEXT("hour"), -1.f);
 		S.RescueZ = Num(O, TEXT("rescue_z"), S.RescueZ);
 		S.Say = EwigfelsLanguage::TextFromJson(O->TryGetField(TEXT("say")));
 		Out.Stages.Add(Name(O, TEXT("id")), S);

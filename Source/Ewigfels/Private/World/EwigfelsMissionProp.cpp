@@ -339,7 +339,7 @@ void AEwigfelsMissionProp::TickRift(const FEwigfelsMissionProp& Def)
 		? (FMath::Sin(T * 23.f) + FMath::Sin(T * 37.f) > 0.3f ? 1.f : 0.25f)
 		: 0.9f + 0.1f * FMath::Sin(T * 2.4f);
 	Flame->SetRelativeScale3D(FVector(0.03f, 0.16f, 1.1f) * Pulse);
-	Light->SetIntensity(700.f * Pulse);
+	Light->SetIntensity(280.f * Pulse);
 }
 
 void AEwigfelsMissionProp::HandleTimeUp()
@@ -661,8 +661,8 @@ void AEwigfelsMissionProp::RefreshLook()
 		if (!bHalo)
 		{
 			bHalo = true;
-			EwigfelsSpellVisuals::ApplyGlow(Flame, RiftColor, 14.f);
-			EwigfelsSpellVisuals::AddHalo(Flame, RiftColor, 190.f, 2.f);
+			EwigfelsSpellVisuals::ApplyGlow(Flame, RiftColor, 8.f);
+			EwigfelsSpellVisuals::AddHalo(Flame, RiftColor, 110.f, 0.6f);
 			Light->SetLightColor(RiftColor);
 		}
 		Flame->SetVisibility(!bDone, true);

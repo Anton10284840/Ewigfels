@@ -929,7 +929,7 @@ void AEwigfelsMissionDirector::OnRep_Stage()
 	}
 	SetActorTickEnabled(bMoves);
 	const FEwigfelsMissionStage* Stage = Def ? Def->Stages.Find(StageId) : nullptr;
-	StartFog(Stage ? Stage->Fog : 1.f);
+	StartFog(Stage ? Stage->Fog : 1.f, Stage ? Stage->Hour : -1.f);
 }
 
 void AEwigfelsMissionDirector::Tick(float DeltaSeconds)
@@ -956,9 +956,9 @@ void AEwigfelsMissionDirector::Tick(float DeltaSeconds)
 	}
 }
 
-void AEwigfelsMissionDirector::StartFog(float Scale)
+void AEwigfelsMissionDirector::StartFog(float Scale, float Hour)
 {
-	if (!FogActor.IsValid())
+	if (!FogActor.IsValid() || !FMath::IsNearlyEqual(Hour, LightHour))
 	{
 		TActorIterator<AExponentialHeightFog> It(GetWorld());
 		if (!It)
@@ -967,10 +967,12 @@ void AEwigfelsMissionDirector::StartFog(float Scale)
 		}
 		if (AEwigfelsSky* Sky = AEwigfelsSky::Find(GetWorld()))
 		{
-			Sky->ShowMapLight(); // sonst wäre der Nebel von gerade eben der Grundwert
+			Sky->ShowMapLight(Hour); // sonst wäre der Nebel von gerade eben der Grundwert
 		}
+		LightHour = Hour;
 		FogActor = *It;
 		FogBase = FogActor->GetComponent()->FogDensity;
+		FogActor->GetComponent()->SetFogDensity(FogBase * FogScale);
 	}
 	if (FMath::IsNearlyEqual(FogTo, Scale))
 	{

@@ -51,6 +51,7 @@ void UEwigfelsSpellCasterComponent::GetLifetimeReplicatedProps(TArray<FLifetimeP
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, Atem);
+	DOREPLIFETIME(UEwigfelsSpellCasterComponent, bWorldMagicOnly);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, MaxAtem);
 	DOREPLIFETIME(UEwigfelsSpellCasterComponent, Loadout);
 	DOREPLIFETIME_CONDITION(UEwigfelsSpellCasterComponent, ActiveSet, COND_SkipOwner);

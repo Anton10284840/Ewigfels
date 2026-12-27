@@ -411,11 +411,12 @@ void AEwigfelsHUD::DrawHUD()
 	DrawHitTear(Player);
 	DrawEnemies(Player);
 	DrawThreatWarning(Player);
-	DrawCrosshair(Player);
+	const bool bMagic = !Player->GetCaster() || !Player->GetCaster()->IsWorldMagicOnly(); // als Kind gibt es noch nichts zu wirken
+	if (bMagic) { DrawCrosshair(Player); }
 	DrawVitals(Player);
 	DrawFinisherMeter(Player);
 	DrawCombo(Player);
-	DrawSpellCluster(Player);
+	if (bMagic) { DrawSpellCluster(Player); }
 	DrawCompass(Player);
 	DrawStory(Player);
 	DrawInteractPrompt(Player);

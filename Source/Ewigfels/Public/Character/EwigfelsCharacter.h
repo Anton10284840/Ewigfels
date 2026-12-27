@@ -216,6 +216,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ewigfels|Combat")
 	float RespawnDelay = 3.f;
 
+	/** Jemanden angerempelt: Schulter vor, die Beine laufen weiter. */
+	void PlayBump(bool bHard);
+
 protected:
 	// Komponenten
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ewigfels|Character")

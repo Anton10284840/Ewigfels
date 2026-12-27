@@ -75,7 +75,6 @@ def stube():
 # ---------- Fluchtwald: das Gelände des düsteren Waldes, dünner bepflanzt ----------
 FX, FY, FZ = -45000, -90000, -3900
 wald = wp.Wald("Duester")
-BREITE = {"Fichten": 20, "Dornbaeume": 17, "Dornbaeume am Weg": 10, "Abschluss": 30, "Eingang": 30, "Einzeln": 30, "Steine": 12, "Dornen": 7, "Duerrgras": 5, "Toter Farn": 6, "Laubreste": 3, "Bleichpilze": 6, "Puppen": 9}
 
 
 LAGER_X = 40   # Meter entlang des Wegs
@@ -87,25 +86,14 @@ def im_wald(x, quer=0.0, z=0.0):
 
 
 def fluchtwald():
-    teil("SM_Wald_Boden_Duester", FX, FY, FZ, 0, WALD_ALLE, WALD)
-    k = 0
-    for name, x, y, z, yaw, s, gruppe in wald.teile():
-        if abs(y - wald.weg_y(x)) > BREITE.get(gruppe, 0) or name == "Schild_Artig":
-            continue
-        if gruppe in ("Duerrgras", "Toter Farn", "Laubreste", "Bleichpilze"):   # nur jedes dritte Büschel
-            k += 1
-            if k % 3:
-                continue
-        fest = name.startswith(("Dornbaum", "Kahlfichte", "Fels", "Totholz", "Runenstein"))
-        teil("SM_Wald_" + name, FX + 100 * x, FY + 100 * y, FZ + 100 * z, round(yaw % 360),
-             FLUCHT if math.dist((x, y), (LAGER_X, wald.weg_y(LAGER_X))) < 8.5 else WALD_ALLE, WALD, round(s, 2), collision=fest)
+    # Boden, Bäume und Bewuchs stehen fest in der Karte: build_waelder.py flucht
     for x in range(20, 136, 9):   # die kleinen Lichter, die den Weg zeigen
         quer = 1.6 if (x // 9) % 2 else -1.6
         p = im_wald(x, quer, 1.5)
         kulisse.append({"shape": "sphere", "loc": p, "scale": [0.07, 0.07, 0.07], "color": "BFE0FF", "glow": 22, "collision": False, "shadow": False, "bob": 22, "phase": round(x / 140, 2), "stages": FLUCHT})
-        licht(*p, "9FC8FF", 1200, 900, FLUCHT, haze=1.2)
+        licht(*p, "9FC8FF", 450, 900, FLUCHT, haze=1.2)
     for x, quer in ((8, -3), (6, 3)):   # Fackeln der Verfolger
-        licht(*im_wald(x, quer, 2.2), "FF7A2A", 900, 1500, FLUCHT, shadow=True, haze=1.5)
+        licht(*im_wald(x, quer, 2.2), "FF7A2A", 500, 1500, FLUCHT, shadow=True, haze=1.5)
 
 
 def lager():
@@ -114,7 +102,7 @@ def lager():
                                        ("SM_Wald_Totholz_Kahl", WALD, 6.5, -7.2, 15)):
         teil(name, *im_wald(LAGER_X + x, quer), yaw, IM_LAGER, ordner)
     for x, quer in ((-6, -4), (-6, 4), (5.5, -5), (5.5, 5)):
-        licht(*im_wald(LAGER_X + x, quer, 4.5), "8FB4E8", 4500, 1900, IM_LAGER, haze=0.8)
+        licht(*im_wald(LAGER_X + x, quer, 4.5), "8FB4E8", 1100, 1900, IM_LAGER, haze=0.8)
     licht(*im_wald(LAGER_X, 0, 1.4), "FF9A4A", 2600, 1600, IM_LAGER, shadow=True, haze=0.8)
 
 
@@ -150,7 +138,7 @@ def main():
     stages = [
         {"id": "s0_falter", "spawn": s(-430, 0), "yaw": 0, "figure": "Kind", "magic": False, "rescue_z": -3300, "say": T("Deine Kerze hat Flügel bekommen. Schon wieder. Fang sie!", "Your candle has grown wings. Again. Catch it!")},
         {"id": "s0b_ueberfall", "spawn": s(-430, 0), "yaw": 0, "checkpoint": True, "figure": "Kind", "magic": False, "delay": 0.6, "rescue_z": -3300, "say": T("Die Tür kracht auf! In der Luft reißt etwas auf. Fass hinein!", "The door bursts open! Something tears open in the air. Reach in!")},
-        {"id": "s0c_wald", "spawn": im_wald(13), "yaw": round(wald.weg_yaw(13)), "figure": "Kind", "magic": False, "delay": 0.4, "fog": 2.2, "rescue_z": FZ - 900, "say": T("LAUF! Folge den kleinen Lichtern!", "RUN! Follow the little lights!")},
+        {"id": "s0c_wald", "spawn": im_wald(13), "yaw": round(wald.weg_yaw(13)), "hour": 22, "figure": "Kind", "magic": False, "delay": 0.4, "fog": 0.5, "rescue_z": FZ - 900, "say": T("LAUF! Folge den kleinen Lichtern!", "RUN! Follow the little lights!")},
         {"id": LAGER, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "delay": 3, "fog": 1.5, "rescue_z": FZ - 900,
          "say": T("Acht Jahre später. Der Wald ist dein Zuhause. Und heute klappt das mit dem Feuer.", "Eight years later. The forest is your home. And today the fire thing will work.")},
         {"id": ENTDECKT, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "checkpoint": True, "delay": 1.5, "fog": 1.5, "rescue_z": FZ - 900,
@@ -164,6 +152,10 @@ def main():
          "say": T("Das Tor ist zu! Zünde die drei Torlaternen an, schnell, sonst gehen sie wieder aus!", "The gate is shut! Light the three gate lanterns, fast, or they go out again!")},
         {"id": "s5_edda", "delay": 2, "fog": 1, "rescue_z": -900},
     ]
+    for e in stages[3:]:                                        # im Wald und bis zur Aufnahme: geflickte Waldkleidung
+        e["figure"] = "Wald"
+    for e in stages[3:6]:
+        e["hour"] = 18.4
     lio_weg = next(n["path"] for n in alt["npcs"] if n.get("path"))
     npcs = [
         wer("Hanne", s(330, 60), 180, ["s0_falter"], dialogue="D_M101_Hanne", after="o_kerze"),

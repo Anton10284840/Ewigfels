@@ -389,8 +389,21 @@ bool UEwigfelsAppearanceComponent::IsNearShopMirror(FName ShopId) const
 // ---------------------------------------------------------------------------
 // Optik
 
-void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
+void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Wanted)
 {
+	const bool bChild = Figure == TEXT("Kind");
+	const bool bTeen = Figure == TEXT("Wald");
+	FEwigfelsAppearance Look = Wanted;
+	if (bChild || bTeen)
+	{
+		Look.Beard = NAME_None;
+	}
+	if (bChild)
+	{
+		// Keine Stimmringe, keine Narben: das kommt alles erst später im Leben
+		Look.Rings.Reset();
+		Look.Marks.Reset();
+	}
 	const UEwigfelsAppearanceSubsystem* Sub = LookSubsystemOf(this);
 	ACharacter* Character = Cast<ACharacter>(GetOwner());
 	if (!Sub || !Character || IsRunningDedicatedServer())
@@ -424,11 +437,10 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 				BodyAsset = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(Option->Asset));
 			}
 		}
-		const bool bChild = Figure == TEXT("Kind");
-		USkeletalMesh* ChildAsset = bChild ? Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(ChildMesh)) : nullptr;
-		if (ChildAsset)
+		USkeletalMesh* FigureAsset = bChild || bTeen ? Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(bChild ? ChildMesh : ForestMesh)) : nullptr;
+		if (FigureAsset)
 		{
-			BodyAsset = ChildAsset;
+			BodyAsset = FigureAsset;
 		}
 		bCostume = BodyAsset != nullptr;
 		if (!BodyAsset)
@@ -448,8 +460,8 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		{
 			const FEwigfelsLookOption* BodyOption = Catalog.Find(EwigfelsLook::Cat::Body, Look.BodyType);
 			const float Width = BodyOption ? BodyOption->Width : 1.f;
-			const float FigureScale = ChildAsset ? 1.f : Look.Height * (bChild ? ChildScale : 1.f);
-			Body->SetRelativeScale3D(BaseMeshScale * FigureScale * (ChildAsset ? FVector::OneVector : FVector(Width, Width, 1.f)));
+			const float FigureScale = bChild ? ChildScale : Look.Height * (bTeen ? TeenScale : 1.f);
+			Body->SetRelativeScale3D(BaseMeshScale * FigureScale * (bChild ? FVector::OneVector : FVector(Width, Width, 1.f)));
 		}
 
 		ApplyMorphs(Body, Look);
@@ -467,10 +479,10 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 			USkeletalMeshComponent* FaceComp = nullptr;
 			for (USceneComponent* Child : Children)
 			{
-				USkeletalMeshComponent* ChildMesh = Cast<USkeletalMeshComponent>(Child);
-				if (ChildMesh && !Pieces.FindKey(ChildMesh) && ChildMesh->GetName().Contains(TEXT("Face")))
+				USkeletalMeshComponent* ChildComp = Cast<USkeletalMeshComponent>(Child);
+				if (ChildComp && !Pieces.FindKey(ChildComp) && ChildComp->GetName().Contains(TEXT("Face")))
 				{
-					FaceComp = ChildMesh;
+					FaceComp = ChildComp;
 					break;
 				}
 			}
@@ -493,11 +505,11 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		// Kinder des Körpers, die nicht von uns stammen (z. B. MetaHuman-Gesicht): Morphs + Haut/Augen
 		for (USceneComponent* Child : Children)
 		{
-			USkeletalMeshComponent* ChildMesh = Cast<USkeletalMeshComponent>(Child);
-			if (ChildMesh && !Pieces.FindKey(ChildMesh))
+			USkeletalMeshComponent* ChildComp = Cast<USkeletalMeshComponent>(Child);
+			if (ChildComp && !Pieces.FindKey(ChildComp))
 			{
-				ApplyMorphs(ChildMesh, Look);
-				ApplyBodyParams(ChildMesh, Look);
+				ApplyMorphs(ChildComp, Look);
+				ApplyBodyParams(ChildComp, Look);
 			}
 		}
 
@@ -508,7 +520,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		const FEwigfelsLookOption* HeadOption = Catalog.Find(EwigfelsLook::Cat::Face, Look.FaceA);
 		const FSoftObjectPath MetaHuman = HeadOption && HeadComp ? HeadOption->MetaHuman : FSoftObjectPath();
 		const bool bOwnHair = !MetaHuman.IsNull(); // MetaHuman-Kopf bringt sein eigenes Haar mit
-		UpdateGrooms(MetaHuman, HeadComp, HairCut < 1000.f);
+		UpdateGrooms(MetaHuman, HeadComp, HairCut < 1000.f, bChild || bTeen);
 		const TPair<FName, FSoftObjectPath> HairParts[] = {
 			{ LookPieceHair, bOwnHair ? FSoftObjectPath() : LookAssetOf(Catalog, EwigfelsLook::Cat::Hair, Look.HairStyle) },
 			{ LookPieceBeard, bOwnHair ? FSoftObjectPath() : LookAssetOf(Catalog, EwigfelsLook::Cat::Beard, Look.Beard) },
@@ -645,7 +657,7 @@ USkeletalMeshComponent* UEwigfelsAppearanceComponent::UpdateAttachedPiece(FName 
 	return Comp;
 }
 
-void UEwigfelsAppearanceComponent::UpdateGrooms(const FSoftObjectPath& MetaHuman, USkeletalMeshComponent* Head, bool bHideHair)
+void UEwigfelsAppearanceComponent::UpdateGrooms(const FSoftObjectPath& MetaHuman, USkeletalMeshComponent* Head, bool bHideHair, bool bHideBeard)
 {
 	if (GroomSource != MetaHuman)
 	{
@@ -687,7 +699,9 @@ void UEwigfelsAppearanceComponent::UpdateGrooms(const FSoftObjectPath& MetaHuman
 		if (Groom)
 		{
 			// Unter Hut und Kapuze: Haupthaar weg, Brauen, Wimpern und Bart bleiben
-			Groom->SetVisibility(!bHideHair || !Groom->GetName().Contains(TEXT("Groom_Hair")));
+			const FString Name = Groom->GetName();
+			const bool bBeard = Name.Contains(TEXT("Beard")) || Name.Contains(TEXT("Mustache"));
+			Groom->SetVisibility(!(bHideHair && Name.Contains(TEXT("Groom_Hair"))) && !(bHideBeard && bBeard));
 		}
 	}
 }

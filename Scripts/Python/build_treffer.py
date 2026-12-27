@@ -3,6 +3,7 @@ Treffer-Bewegungen der Spielfigur (UEFN-Skelett) -> /Game/Animations/Combat/Tref
   AM_Treffer_Wurf      von vorn weggeschleudert: Flug, Aufprall auf dem Rücken, liegen, über die Schulter auf die Füße
   AM_Treffer_Sturz     von hinten: bäuchlings weggeschleudert, liegen, hochstemmen
   AM_Treffer_Taumeln / AM_Treffer_Stolpern   leichter Treffer von vorn / hinten
+Anrempeln: A_Treffer_Zurueck / _Seite_Links / _Seite_Rechts für Leute (EwigfelsStoryNPC), AM_Treffer_Schulter für die Spielfigur (nur Oberkörper, sie läuft weiter)
 Die Posen rechnet Scripts/Tools/treffer_posen.py (vorher laufen lassen); fehlt dessen Skelettdatei, wird sie hier geschrieben.
 """
 import json
@@ -31,7 +32,8 @@ if not os.path.exists(QUELLE + "/skelett.json"):
                "idle_lokal": {b: werte(X.get_bone_pose(p, b, S.LOCAL)) for b in namen}, "ref": {b: werte(X.get_ref_bone_pose(p, b, S.WORLD)) for b in namen}}, open(QUELLE + "/skelett.json", "w"))
     unreal.log("TREFFER Skelett geschrieben, jetzt treffer_posen.py laufen lassen")
 
-for name in ("Wurf", "Sturz", "Taumeln", "Stolpern"):
+for name in ("Wurf", "Sturz", "Taumeln", "Stolpern", "Zurueck", "Seite_Links", "Seite_Rechts", "Schulter"):
+    ganz = name != "Schulter"
     daten = json.load(open("%s/%s.json" % (QUELLE, name)))
     BILDRATE = daten["bildrate"]   # 30: bei 60 stürzt die Kompression ab
     n = len(next(iter(daten["spuren"].values())))
@@ -55,8 +57,9 @@ for name in ("Wurf", "Sturz", "Taumeln", "Stolpern"):
     lib = unreal.AnimationLibrary      # Fuß-Automatik aus, siehe build_ganzkoerper.py
     if lib.does_curve_exist(seq, "EwigfelsLiegt", unreal.RawCurveTrackTypes.RCT_FLOAT):
         lib.remove_curve(seq, "EwigfelsLiegt")
-    lib.add_curve(seq, "EwigfelsLiegt")
-    lib.add_float_curve_keys(seq, "EwigfelsLiegt", [0.0, seq.get_play_length()], [1.0, 1.0])
+    if ganz:
+        lib.add_curve(seq, "EwigfelsLiegt")
+        lib.add_float_curve_keys(seq, "EwigfelsLiegt", [0.0, seq.get_play_length()], [1.0, 1.0])
     eal.save_loaded_asset(seq)
 
     ziel = "%s/AM_Treffer_%s" % (ZIEL, name)
@@ -67,7 +70,7 @@ for name in ("Wurf", "Sturz", "Taumeln", "Stolpern"):
     f.set_editor_property("target_skeleton", uefn.get_editor_property("skeleton"))
     m = tools.create_asset("AM_Treffer_" + name, ZIEL, unreal.AnimMontage, f)
     spur = m.get_editor_property("slot_anim_tracks")
-    spur[0].set_editor_property("slot_name", "DefaultSlot")
+    spur[0].set_editor_property("slot_name", "DefaultSlot" if ganz else "UpperBody")
     m.set_editor_property("slot_anim_tracks", spur)
     for k, v in (("blend_in", 0.05), ("blend_out", 0.28)):
         b = m.get_editor_property(k)
