@@ -1,0 +1,37 @@
+# M101 – Edda entdeckt den Teenager im Wald und lädt ihn nach Nocturna ein.
+# Sie ahnt, wer er ist (Brandheim), und sagt es ihm nicht. Sie siezt, kurze Sätze.
+===
+[set SpeakerName.Edda "Unbekannte Frau"]
+===
+[event camera `closeup`]
+Edda: Sieben. Mit einem Schnippen und schlechtem Schuhwerk.
+Edda: Stecken Sie die Hand weg. Wäre ich eine von denen, hätten Sie mich nicht gehört.
+  * Wer sind Sie?
+    Edda: Magistra Vornholt. Ich unterrichte Leute, die sonst Wälder anzünden.
+  * Wer sind DIE?
+    Edda: Die Stille Hand. Sie sammeln Begabte ein. Zurückgebracht haben sie noch keinen.
+  * (Die Hand oben lassen)
+    Edda: Gut. Misstrauen. Damit kann ich arbeiten.
+[event emotion `thoughtful`]
+Edda: Eine Frage. Eben haben Sie in die Luft gegriffen. Dort war nichts. Und dann lagen drei Mann am Boden.
+  * Da war ein Riss. Ich sehe sie, seit ich klein bin.
+    [set flag.M101_Riss_Erzaehlt true]
+    [event state `rel:Edda+5`]
+    Edda: ... Einen Riss.
+    Edda: Erzählen Sie das niemandem. Auch nicht denen, die nett fragen. Vor allem denen nicht.
+  * Keine Ahnung, was Sie meinen.
+    [set flag.M101_Riss_Verschwiegen true]
+    Edda: Sie lügen schlecht. Aber Sie lügen zum richtigen Thema. Bleiben Sie dabei.
+Edda: Acht Jahre haben wir nach Ihnen gesucht. Dieser Wald wollte Sie nicht hergeben. Er mag Sie offenbar.
+  * Meine Eltern ...
+    [event emotion `soft`]
+    Edda: Leben. Beide. Ich kam in jener Nacht zu spät für Sie, aber nicht zu spät für die zwei. Sie wohnen in Kesselbrunn, unter unserem Schutz.
+Edda: Das hier ist von Hanne. Acht Winter hat sie ihn mir mitgegeben. Für den Fall, dass ich Sie finde.
+Edda: Ich soll ausrichten: Wer schnippen kann, kann zaubern. Und Sie sollen laut pfeifen, egal wie schief.
+Edda: Kommen Sie nach Nocturna. Dort lernt man, dass das, was in Ihnen steckt, Ihnen gehorcht. Und nicht umgekehrt.
+  * Und wenn ich nicht will?
+    Edda: Dann haben Sie noch etwa zwei Minuten, um sich das zu überlegen. Hören Sie?
+  * Ich komme mit.
+    Edda: Vernünftig. Das wird sich legen.
+[event emotion `angry`]
+Edda: Es kommen noch mehr. Ich halte sie auf. Am Ufer liegt ein Boot. Steigen Sie ein. Laufen Sie!

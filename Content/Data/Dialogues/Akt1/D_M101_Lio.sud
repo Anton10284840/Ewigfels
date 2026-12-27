@@ -1,20 +1,22 @@
-# M101 – Erstes Treffen mit Lio am Bootshaus.
+# M101 – Lio zieht dich ins Nebelboot. Erstes Treffen, mitten in der Flucht.
 # Sprecher-IDs ohne Leerzeichen, Anzeigenamen im Kopf. Texte auf Deutsch, Englisch über die Lokalisierung (String Table).
 ===
 [set SpeakerName.Lio "Lio"]
 [set SpeakerName.Player "Du"]
 ===
-[event emotion `happy`]
-Lio: Du bist das neue Gesicht fürs Nebelboot, oder? Ich hab mit dem Fährmann gewettet, dass du umkippst, sobald du die Klippe siehst.
-  * Fast. Das ist ja riesig.
+[event emotion `surprised`]
+Lio: Hand! Gib mir die Hand! Und ... hopp!
+Lio: Bei allen Monden. Wer WAR das?
+  * Leute ohne Gesicht. Lange Geschichte.
+    Lio: Wir haben einen ganzen See lang Zeit. Und er ist sehr breit.
+  * Ich wohne im Wald. Da ist immer was los.
     [event state `rel:Lio+5`]
-    Lio: Warte, bis du die Treppe hochmusst. Dreihundertzwölf Stufen. Ich hab sie gezählt. Zweimal.
-  * Ich kippe nicht so schnell um.
-    [event emotion `smirk`]
-    Lio: Hm. Mutig. Oder hallköpfig. Wir finden's raus.
-  * (Schweigen und nicken)
+    Lio: Du WOHNST im ... okay. Ich wollte heute einen interessanten Menschen treffen. Erledigt.
+  * (Nach Luft schnappen)
     Lio: Auch gut. Ich red für zwei, das sagt jedenfalls meine Schwester.
     [event emotion `sad`]
     Lio: ... sagte sie. Egal.
-Lio: Ich bin Lio. Komm, bevor die Glocke schlägt, sonst steht die Rektorin wieder mit diesem Blick da.
+[event emotion `happy`]
+Lio: Ich bin Lio. Du fährst nach Nocturna, oder? Schule für Leute, bei denen was brennt, das nicht brennen sollte.
+Lio: Halt dich fest. Der Nebel ist heute komisch.
 [event camera `wide`]

@@ -38,7 +38,7 @@ class WaldTest(unittest.TestCase):
         """Laternen, Gegner und Lios Weg der ersten Mission stehen nicht in neuen Bäumen oder Steinen."""
         with open(os.path.join(wp.ORDNER, "Missionen", "M101.json"), encoding="utf-8") as f:
             m = json.load(f)
-        orte = [p["spots"][0] for p in m["props"] if p["id"].startswith("Pfad")] + [e["loc"] for e in m["enemies"]] + [q for n in m["npcs"] if "s4_tor" in n["stages"] for q in n.get("path", [])]
+        orte = [e["loc"] for e in m["enemies"] if "s4_tor" in e["stages"]] + [q for n in m["npcs"] if "s4_tor" in n["stages"] for q in n.get("path", [])]
         self.assertGreater(len(orte), 8)
         for teil, x, y, _, _, s, _ in wp.Wald("Magisch").teile():
             r = next((r for k, r in DICK.items() if teil.startswith(k)), None)

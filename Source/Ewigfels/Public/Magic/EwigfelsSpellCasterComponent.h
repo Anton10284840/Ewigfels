@@ -124,6 +124,12 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	EEwigfelsCastFailReason CastSpell(FName SpellId, FVector AimPoint, AActor* Target);
 
+	/** Zauber aus der Welt (Riss der Ur-Rune), auch wenn er nicht in der Belegung steht. */
+	EEwigfelsCastFailReason CastFromWorld(FName SpellId);
+
+	/** Nur Server: true = eigene Zauber und Schild sind gesperrt, nur Risse wirken (Mission: als Kind). */
+	void SetWorldMagicOnly(bool bOnly);
+
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Ewigfels|Magic")
 	void RestoreAtem(float Amount);
 
@@ -395,6 +401,8 @@ private:
 	/** Nur für die Figur des lokalen Spielers, sonst nullptr. */
 	UEwigfelsSaveSubsystem* GetPlayerSave() const;
 	FVector ComputeLocalAimPoint() const;
+
+	bool bWorldMagicOnly = false;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Atem)
 	float Atem = 100.f;

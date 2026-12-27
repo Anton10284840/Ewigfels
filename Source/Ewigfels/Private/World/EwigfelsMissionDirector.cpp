@@ -8,6 +8,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
 #include "Ewigfels.h"
+#include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Save/EwigfelsSaveSubsystem.h"
@@ -302,7 +303,7 @@ void AEwigfelsMissionDirector::Update()
 		{
 			return;
 		}
-		const bool bTeleport = !Def || MissionId != WantMission || StageId.IsNone() || (Stage && Stage->bHasSpawn);
+		const bool bTeleport = !Def || MissionId != WantMission || StageId.IsNone() || (Stage && Stage->bHasSpawn && !Stage->bCheckpoint);
 		if (bTeleport && !bFading)
 		{
 			bFading = true;
@@ -326,10 +327,27 @@ void AEwigfelsMissionDirector::Update()
 			SayAt = -1.f;
 			Say(PendingSay, 5.f);
 		}
+		SyncPlayers(Def->Stages.Find(StageId));
 		CheckRescue(*Def);
 		CheckTutorial();
+		SpawnProps(*Def);   // durch erledigte Ziele freigeschaltet
 		SpawnEnemies(*Def); // nächste Welle
 		CheckZones(*Def); // zuletzt: kann die Etappe weiterschalten
+	}
+}
+
+void AEwigfelsMissionDirector::SyncPlayers(const FEwigfelsMissionStage* Stage)
+{
+	for (AEwigfelsCharacter* Player : GetPlayers())
+	{
+		if (UEwigfelsAppearanceComponent* Look = Player->FindComponentByClass<UEwigfelsAppearanceComponent>())
+		{
+			Look->SetFigureAuthority(Stage ? Stage->Figure : NAME_None);
+		}
+		if (UEwigfelsSpellCasterComponent* Caster = Player->FindComponentByClass<UEwigfelsSpellCasterComponent>())
+		{
+			Caster->SetWorldMagicOnly(Stage && !Stage->bMagic);
+		}
 	}
 }
 
@@ -357,6 +375,7 @@ void AEwigfelsMissionDirector::ApplyStage(FName NewMission, FName NewStage)
 	TutorialMask = 0;
 	TutorialDistance = 0.f;
 	LastLocations.Reset();
+	FallenAt.Reset();
 	ForceNetUpdate();
 	Quest = FEwigfelsQuestDef();
 	if (UEwigfelsQuestSubsystem* Quests = GetQuests())
@@ -369,8 +388,9 @@ void AEwigfelsMissionDirector::ApplyStage(FName NewMission, FName NewStage)
 
 	const FEwigfelsMissionDef* Def = FEwigfelsMissionDef::Find(MissionId);
 	const FEwigfelsMissionStage* Stage = Def ? Def->Stages.Find(StageId) : nullptr;
+	SyncPlayers(Stage);
 	SpawnStageActors(Def);
-	if (Def && (bRebuild || (Stage && Stage->bHasSpawn)))
+	if (Def && (bRebuild || (Stage && Stage->bHasSpawn && !Stage->bCheckpoint)))
 	{
 		TeleportToStage(*Def, StageId);
 	}
@@ -439,10 +459,16 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 			Npcs.Add(i, Npc);
 		}
 	}
-	for (int32 i = 0; i < Def->Props.Num(); ++i)
+	SpawnProps(*Def);
+	SpawnEnemies(*Def);
+}
+
+void AEwigfelsMissionDirector::SpawnProps(const FEwigfelsMissionDef& Def)
+{
+	for (int32 i = 0; i < Def.Props.Num(); ++i)
 	{
-		const FEwigfelsMissionProp& P = Def->Props[i];
-		if (Props.Contains(i) || !IsHere(P.Stages, P.If))
+		const FEwigfelsMissionProp& P = Def.Props[i];
+		if (Props.Contains(i) || !IsHere(P.Stages, P.If) || !IsUnlocked(P.After))
 		{
 			continue;
 		}
@@ -455,14 +481,14 @@ void AEwigfelsMissionDirector::SpawnStageActors(const FEwigfelsMissionDef* Def)
 			continue;
 		}
 		const FTransform At(FRotator(0.f, P.Yaw, 0.f), P.bGround ? FindFloor(P.Spots[0]) : P.Spots[0]);
-		if (AEwigfelsMissionProp* Prop = World->SpawnActorDeferred<AEwigfelsMissionProp>(AEwigfelsMissionProp::StaticClass(), At, this, nullptr, Always))
+		if (AEwigfelsMissionProp* Prop = GetWorld()->SpawnActorDeferred<AEwigfelsMissionProp>(AEwigfelsMissionProp::StaticClass(), At, this, nullptr,
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn))
 		{
 			Prop->Setup(MissionId, P.Id);
 			UGameplayStatics::FinishSpawningActor(Prop, At);
 			Props.Add(i, Prop);
 		}
 	}
-	SpawnEnemies(*Def);
 }
 
 void AEwigfelsMissionDirector::SpawnEnemies(const FEwigfelsMissionDef& Def)
@@ -470,17 +496,34 @@ void AEwigfelsMissionDirector::SpawnEnemies(const FEwigfelsMissionDef& Def)
 	// Kleinste Welle, in der noch jemand steht oder noch nicht da ist
 	int32 OpenWave = MAX_int32;
 	bool bMissing = false;
+	const float Now = GetWorld()->GetTimeSeconds();
+	/** Darf dieser Gegner (noch) neu erscheinen? */
+	auto MayAppear = [this](const FEwigfelsMissionEnemy& E)
+	{
+		return IsHere(E.Stages, E.If) && IsUnlocked(E.After) && (E.Until.IsNone() || !IsObjectiveDone(E.Until));
+	};
 	for (int32 i = 0; i < Def.Enemies.Num(); ++i)
 	{
 		const FEwigfelsMissionEnemy& E = Def.Enemies[i];
-		if (!IsHere(E.Stages, E.If))
+		const TObjectPtr<AActor>* Known = Enemies.Find(i);
+		if (!Known && !MayAppear(E))
 		{
 			continue;
 		}
-		const TObjectPtr<AActor>* Known = Enemies.Find(i);
 		const AEwigfelsEnemy* Enemy = Known ? Cast<AEwigfelsEnemy>(Known->Get()) : nullptr;
+		const bool bStanding = IsValid(Enemy) && !Enemy->IsDefeated();
+		if (Known && !bStanding && !E.Until.IsNone() && MayAppear(E))
+		{
+			// Nachschub, bis das Ziel geschafft ist; die Pause zählt ab der Niederlage
+			if (Now - FallenAt.FindOrAdd(i, Now) >= E.Respawn)
+			{
+				FallenAt.Remove(i);
+				Enemies.Remove(i);
+				Known = nullptr;
+			}
+		}
 		bMissing |= !Known;
-		if (!Known || (IsValid(Enemy) && !Enemy->IsDefeated()))
+		if (!Known || bStanding)
 		{
 			OpenWave = FMath::Min(OpenWave, E.Wave);
 		}
@@ -492,7 +535,7 @@ void AEwigfelsMissionDirector::SpawnEnemies(const FEwigfelsMissionDef& Def)
 	for (int32 i = 0; i < Def.Enemies.Num(); ++i)
 	{
 		const FEwigfelsMissionEnemy& E = Def.Enemies[i];
-		if (Enemies.Contains(i) || E.Wave > OpenWave || !IsHere(E.Stages, E.If))
+		if (Enemies.Contains(i) || E.Wave > OpenWave || !MayAppear(E))
 		{
 			continue;
 		}
@@ -668,7 +711,7 @@ void AEwigfelsMissionDirector::CheckZones(const FEwigfelsMissionDef& Def)
 {
 	for (const FEwigfelsMissionZone& Zone : Def.Zones)
 	{
-		if (!IsHere(Zone.Stages, Zone.If) || !HasOpenObjective(TEXT("reach"), Zone.Target))
+		if (!IsHere(Zone.Stages, Zone.If) || !IsUnlocked(Zone.After) || !HasOpenObjective(TEXT("reach"), Zone.Target))
 		{
 			continue;
 		}

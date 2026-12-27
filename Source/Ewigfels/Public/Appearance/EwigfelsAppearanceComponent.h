@@ -61,6 +61,9 @@ public:
 	/** Nur Server: direkt setzen, ohne Laden-Regeln (Spielstand laden, Tests). Wird trotzdem bereinigt. */
 	void SetAppearanceAuthority(const FEwigfelsAppearance& Look);
 
+	/** Nur Server: andere Figur zeigen (Mission: "Kind"), None = die eigene. Das gespeicherte Aussehen bleibt unberührt. */
+	void SetFigureAuthority(FName NewFigure);
+
 	/** Letzte Antwort des Servers (für Tests und UI ohne Delegate). false = abgelehnt oder noch keine. */
 	bool GetLastResult(int32& OutPrice, FText& OutReason) const
 	{
@@ -90,6 +93,13 @@ public:
 	/** Charakter-Editor öffnen, wenn die Figur noch nicht erstellt ist. false = Profil/Standard automatisch nehmen (Tests). */
 	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
 	bool bOpenCreatorOnStart = true;
+
+	/** Netz der Kinderfigur (gleiches Skelett wie die Spielfigur). Fehlt es, wird die eigene Figur auf ChildScale verkleinert. */
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
+	FSoftObjectPath ChildMesh = FSoftObjectPath(TEXT("/Game/Characters/Player/Kind/SK_Spieler_Kind.SK_Spieler_Kind"));
+
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
+	float ChildScale = 0.72f;
 
 	/** Mesh eines Stimmrings (Metall + Quarz über Material-Parameter). */
 	UPROPERTY(Config, EditDefaultsOnly, Category = "Ewigfels|Look")
@@ -133,6 +143,10 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_Appearance)
 	FEwigfelsAppearance Appearance;
+
+	/** Figur der laufenden Etappe, None = die eigene. */
+	UPROPERTY(ReplicatedUsing = OnRep_Appearance)
+	FName Figure;
 
 	/** Kopf/Kleidung/Haare/Bart/Brauen: Schlüssel = Slot bzw. "head", "hair", "beard", "brows". */
 	UPROPERTY(Transient)

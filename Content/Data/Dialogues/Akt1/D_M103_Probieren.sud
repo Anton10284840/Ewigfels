@@ -46,4 +46,6 @@ Lio: Grau? Ich hab nichts gesehen.
 Edda: ... Nein. Das Licht. Es war das Licht.
 [event emotion `neutral`]
 Edda: Das stand nicht im Lehrplan. Gut.
-Lio: Sie hat „gut“ gesagt! Zu dir! Schreib dir das Datum auf!
+Lio: Sie hat „gut“ gesagt! Zu dir! Schreib dir das ... äh. Magistra? Jetzt sind ALLE Kerzen grau.
+[event emotion `angry`]
+Edda: Schnippen. Alle fünf. SOFORT.

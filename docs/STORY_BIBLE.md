@@ -37,7 +37,8 @@ Velmark ist ein Kontinent aus Hochland, Wäldern und rauer Küste, technisch ung
 | 789 n. E. | **Die Nacht von Brandheim.** Ein geheimes Kollegiums-Experiment unter Leitung von Magistra **Edda Vornholt** und Magister **Ruprecht von Stauffen** versucht, die Ur-Rune kontrolliert zu nutzen (als Energiequelle). In einer Doppelnacht bricht die Rune. Die Stadt Brandheim wird binnen Sekunden „ungeschehen“: Häuser stehen noch, aber farblos, und 3000 Menschen sind verschwunden. Überlebende: ein Säugling (der **Spieler**) und ein 19-jähriger Wirker-Student, **Theodric Vaal**, der seine Familie verliert. Das Kollegium vertuscht alles als „Aderbrand“. |
 | 790–805 n. E. | Theodric wird zum **Lichtlosen** und gründet im Verborgenen **die Stille Hand**. Er hält Magie selbst für die Ursache allen Unglücks. |
 | 800 n. E. | Edda verlässt das Kollegium und wird Lehrerin in Nocturna. Sie sucht seit Jahren das Kind aus Brandheim. |
-| 812 n. E. | **Spielbeginn.** Der Spieler (15) kommt als Spätberufener nach Nocturna. Er/sie wuchs in einem Waisenhaus in Kesselbrunn auf und weiß nichts von Brandheim. |
+| 812 n. E. | **Spielbeginn.** Der Spieler (15) kommt als Spätberufener nach Nocturna. Er/sie lebte bis sieben bei Hanne und Jost Brook am stillen Ufer, wo Magie als Märchen gilt, danach acht Jahre allein im Wald. Weiß nichts von Brandheim. |
+| 804 n. E. | Die Kraft bricht zum ersten Mal groß aus. Die Stille Hand überfällt das Haus am stillen Ufer, das Kind (7) flieht in den Wald. Edda kommt zu spät für das Kind und bringt Hanne und Jost nach Kesselbrunn. Der Wald (Nyms Lichter) versteckt das Kind acht Jahre lang. |
 | 812–817 n. E. | Die fünf Akte = fünf Akademiejahre. |
 
 ## 3. Magiesystem: Runenlicht
@@ -101,7 +102,7 @@ Spielregeln, Lernwege und Liste: [WEISEN.md](WEISEN.md), [WEISEN_KATALOG.md](WEI
 |---|---|---|---|
 | 1 | **Nocturna & Ilsensee** | Akademie auf einer Klippe über dem tiefen, dunklen Ilsensee. Bootssteg, Inseln, versunkene Glocke im See. | 1–5 |
 | 2 | **Raunwald** | Uralter Wald, in dem die Bäume flüstern („raunen“). Nebel, Pilzkreise, Hüter-Hain, verwunschene Lichtungen. | 1 |
-| 3 | **Kesselbrunn** | Bergdorf in einem Talkessel mit heißen Quellen, Markt, Mine, Waisenhaus des Spielers, Werkstatt von Ambros. | 1 |
+| 3 | **Kesselbrunn** | Bergdorf in einem Talkessel mit heißen Quellen, Markt, Mine, Waisenhaus von Hanne Brook, Werkstatt von Ambros. | 1 |
 | 4 | **Graumoor** | Moor mit den Ruinen der alten Festung **Altwacht** und einem dünnen Ort zum Nachbild. Hüter-Siedlung auf Stelzen. | 2 |
 | 5 | **Glastiefen** | Höhlensystem unter dem Gebirge mit unterirdischen Kristallseen, alte Kael-Minen, leuchtende Pilze. | 2 |
 | 6 | **Tiedmar** | Hafenstadt an der Steilküste, Zünfte, Schmuggler, Leuchtturm mit Windglocke, Ermittlungsfall. | 3 |
@@ -187,18 +188,20 @@ Gegner-Typen: GDD §5.1. Optik: ART_BIBLE §2.1.
 
 Missionsdesign (Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entscheidungen, Belohnungen, Wendungen) für alle 50 Missionen: [missions/](missions/README.md) (`AKT1.md` … `AKT5.md`, Story-Bosse in `BOSSE.md`). Quest-JSON entsteht pro Akt (Akt 1 fertig). Hier die verbindliche Liste. 🎬 = Cutscene-Schwerpunkt, ⚖ = große Entscheidung.
 
-**Akt 1 – Ankunft (Jahr 1, 812/813)** · Schwerpunkt: verspielter, zauberhafter Schul-Vibe, Dunkelheit erst ab M108 (AKT1_SCHULLEBEN §0). Dazu 18 Schulleben-Quests S101–S118 (AKT1_SCHULLEBEN §14).
+**Die Kraft des Spielers (gilt für alle Akte):** Er sieht als Einziger **Risse** im Licht und kann hineingreifen: die Ur-Rune bricht aus. Anfangs gehorcht sie nicht. Flackert ein Riss hart, versagt sie; atmet er ruhig, gelingt es. Das ist nie Zufall, sondern steht je Szene fest. Versagen: M101 oft, M102 und M103 einmal je Kampf, M108 der große Kontrollverlust, ab Akt 2 lernt er sie Stück für Stück zu bändigen.
+
+**Akt 1 – Ankunft (Jahr 1, 812/813)** · Schwerpunkt: verspielter, zauberhafter Schul-Vibe, ab 27.12.2026 mit viel Action in jeder Mission und einem bedrohlichen Prolog (M101); der große Musterbruch bleibt M108 (AKT1_SCHULLEBEN §0). Dazu 18 Schulleben-Quests S101–S118 (AKT1_SCHULLEBEN §14).
 
 | ID | Mission | Inhalt |
 |---|---|---|
-| M101 | Das Boot über den Ilsensee 🎬 | Charakter-Editor. Ein Glimmfalter mit der Einladung flattert ins Waisenhaus von Kesselbrunn (Kinder jagen ihn durch den Schlafsaal). Ankunft bei Nebel, Treffen mit Lio im Boot, der Glockenwels taucht neben dem Boot auf, erster Blick auf Nocturna, Laternenkrähen begrüßen das Boot. Erstes Schnippen: *Funkenschnipp* zündet die Bootslaterne. Tutorial Bewegung. |
+| M101 | Das Boot über den Ilsensee 🎬 | Als Kind (7) zu Hause am stillen Ufer: Die Kerze bekommt Flügel, dann brechen Häscher der Stillen Hand die Tür auf. Die Ur-Rune bricht riesig aus und versagt beim zweiten Mal: Flucht durch den düsteren Wald. Acht Jahre später allein im Wald, *Funkenschnipp* selbst beigebracht, Angriff. **Edda entdeckt den Spieler** und lädt ihn ein (ahnt, wer er ist, sagt es nicht). Flucht über den Steg, Lio zieht ihn ins Boot. Kampf am Tor gegen Harm Kord. |
 | M102 | Die Turmwahl | Willkommensabend in der Großen Halle: Speisefluss, Tischzauber, die Lichtkrone glimmt. Gespräche mit den vier Turmsprechern, Wahl des Turms. Führung über die Runentreppe (krumme Linie = Rutsche), erste Turmlicht, Kessel Klaus, eigenes Turmzimmer. Nachts der erste Blick auf Ottilie. |
 | M103 | Die erste Rune | Runenkunde bei Edda: die drei Gesetze, *Runengriffel*, erste Kernsiegel **Leichtschein** (Federn, dann Ollendorfs entlaufene Tische), danach **Probier-Modus**: die erste selbst entdeckte Grundform. Nachmittags Duellsaal-Tutorial bei Grell (Runenschild, Reinschein). Abends zeigt Lio seinen ersten Streich (*Kitzelschein*). |
 | M104 | Deine ersten Ringe | Bootsausflug nach Kesselbrunn: Markt, Bäckerin Hedda, Jupp mit dem Akkordeon (erster **Meister**: Bedingung erfüllen, Siegelbuch lernen). Ambros Kettler prägt die ersten Runenringe, die Ringfarbe färbt ab jetzt die Magie. Er erkennt etwas und schweigt. Markt-Tutorial, Barbier und Schneiderin (Personalisierung). |
 | M105 | Das Flüstern im Raunwald | Kreaturenkunde-Ausflug mit Saphira (*Schlummerlicht*, *Lockruf*), Glimmermotten-Wiese, Lio verirrt sich und folgt einem Nebelfuchs im Kreis, Pilzhausen und Großmutter Morchel, erste Kämpfe (Pilzbrut), Hüter-Begegnung. Am Waldrand der erste Blick auf Krähenhain (Gruselkontrast). |
 | M106 | Ilsenlicht 🎬 | Herbstfest: Laternen auf dem See, Laternenregatta, Kürbisgrinsen, Festsiegel, die Stillen Wächter tanzen. Aurelia fordert zum Duell (Sieg oder faires Verlieren öffnet später ihre Stilsiegel). In der Nacht der erste Traum von Nym. |
 | M107 | Die Dunkle Kammer | Nachts mit Lio unterwegs: an Ottilie vorbei, über den Flüsterkorridor, Hilfe von den Krummen Linien (Klinkenzauber), durch den Bücherschlund in die verbotene Bibliotheksabteilung. Ein Kael-Buch reagiert auf den Spieler. Ottilie erwischt beide auf dem Rückweg: Nachsitzen bei Edda, die zu lange auf das Buch schaut. |
-| M108 | Erwachen 🎬 | Winter. Wald-Training mit Ausbilder Varn, der manipuliert ist. Die Ur-Rune bricht aus dem Spieler heraus (Verstummen): Der Raunwald wird für einen Moment farblos und still. Story-Boss 1. Der Musterbruch des Akts. |
+| M108 | Erwachen 🎬 | Winter. Wald-Training mit Ausbilder Varn, der manipuliert ist. Die Ur-Rune bricht zum ersten Mal völlig unkontrolliert aus dem Spieler heraus (Verstummen, viel stärker als die Risse aus M101): Der Raunwald wird für einen Moment farblos und still. Story-Boss 1. Der Musterbruch des Akts. |
 | M109 | Was hast du getan? | Folgen: Edda deckt den Spieler. Die Lauscher tragen Gerüchte durch die Akademie, die Lichtkrone zeigt ein verzerrtes Muster, Mitschüler weichen aus. Die Freunde halten dagegen: Firnnacht, Schneeballschlacht, Eis-Funkenball, Kakao am Kamin. Erste Spur der Stillen Hand (schwarzer Handschuh bei Varn). |
 | M110 | Die Doppelnacht ⚖ | Jahresende nach der Siegelprobe: Funkenwettstreit, Jahresgefüge der Türme, Mondtau. Danach spricht Nym. **Entscheidung 1:** Edda die Wahrheit sagen oder die Kraft verbergen. |
 
@@ -211,7 +214,7 @@ Missionsdesign (Ziel, Ablauf, Orte, Gegner, Rätsel, Dialoge, Cutscenes, Entsche
 | M203 | Im Graumoor | Hüter-Siedlung, Mutter Quendel, kranke Ader. Moorlicht-Unken. |
 | M204 | Ruinen von Altwacht | Dungeon, Kael-Schlüssel (ein Runenstein) gefunden. Erste Nachbildschritt-Szene. |
 | M205 | Der Preis des Schlüssels ⚖ | **Entscheidung 2:** Kael-Schlüssel dem Kollegium (Aurelias Vater) oder den Hütern geben. Moor wird trockengelegt oder heilt. |
-| M206 | Wintersperre 🎬 | Die Stille Hand greift Kesselbrunn an. Waisenhaus brennt. Erster Verlust: Waisenhausleiterin Hanne (Nebenfigur) stirbt. |
+| M206 | Wintersperre 🎬 | Die Stille Hand greift Kesselbrunn an. Waisenhaus brennt. Erster Verlust: Hanne, die Ziehmutter des Spielers und Leiterin des Waisenhauses, stirbt. |
 | M207 | Lios Schwester | Unter den Angreifern: Mara Vandermeer, vermisst seit 3 Jahren. Lio bricht zusammen. |
 | M208 | Glastiefen | Verfolgung der Stillen Hand in die Höhlen, Kristallseen, Kael-Minen. Seelenecho freigeschaltet. |
 | M209 | Die Löscherin | Story-Boss 2: Mara. Sie flieht, nachdem sie den Spieler „Brandheim-Kind“ nennt. |
