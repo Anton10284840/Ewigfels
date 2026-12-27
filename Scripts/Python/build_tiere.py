@@ -22,17 +22,23 @@ ak.MAT = ZIEL + "/Materialien"
 TIER = """
 float3 c = pow(saturate(float3(RG, B.x)), 2.2) * Hell;
 Rout = lerp(Rau, 0.22, Wet * 0.6);
-Eout = c * Glut;
+float rand = pow(1 - saturate(dot(normalize(N), normalize(V))), 3) * (0.65 + 0.35 * sin(T * 5 + Hoehe * 0.09));
+Eout = c * Glut + Geist * rand;
 return c * lerp(1, 0.6, Wet);
 """
 
 
-def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0):
+def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0, geist=(0, 0, 0)):
+    """geist: Farbe des flimmernden Umrisses für Wesen aus dem Nachbild"""
     g = ak.Graph(name)
     g.m.set_editor_property("used_with_skeletal_mesh", True)
     g.m.set_editor_property("two_sided", zweiseitig)
     wet = (g.node("CollectionParameter", collection=unreal.load_asset("/Game/Environment/Materials/MPC_Weather"), parameter_name="Wetness"), "")
-    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut)}, {"Rout": 1, "Eout": 3})
+    p, hoehe = g.node("TruncateLWC", -700), g.node("ComponentMask", -500, r=False, g=False, b=True, a=False)
+    g.link(g.node("WorldPosition"), p, "")
+    g.link(p, hoehe, "")
+    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut),
+                        "Geist": g.farbe("Geist", geist), "N": (g.node("PixelNormalWS"), ""), "V": (g.node("CameraVectorWS"), ""), "T": (g.node("Time"), ""), "Hoehe": (hoehe, "")}, {"Rout": 1, "Eout": 3})
     for pin, p in (("return", "MP_BASE_COLOR"), ("Rout", "MP_ROUGHNESS"), ("Eout", "MP_EMISSIVE_COLOR")):
         g.out(c, pin, p)
     g.out(g.scalar("Spec", spec)[0], "", "MP_SPECULAR")
@@ -95,7 +101,9 @@ unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Imp
 arg = sys.argv[1:]
 if "nurbewegung" not in arg:
     STOFFE = {"TierHaut": material("M_Tier_Haut", 0.55, 0.35), "TierFell": material("M_Tier_Fell", 0.62, 0.25, zweiseitig=True), "TierAuge": material("M_Tier_Auge", 0.06, 0.6, glut=0.10)}
+    TUERKIS = (0.05, 1.3, 0.9)
+    GEIST = {"TierHaut": material("M_Tier_Geist_Haut", 0.5, 0.35, hell=0.7, geist=TUERKIS), "TierFell": material("M_Tier_Geist_Fell", 0.55, 0.25, zweiseitig=True, hell=0.7, geist=TUERKIS), "TierAuge": material("M_Tier_Geist_Auge", 0.06, 0.6, glut=2.5)}
 for tier in [a for a in arg if a != "nurbewegung"]:
     if "nurbewegung" not in arg:
-        netz(tier, STOFFE)
+        netz(tier, GEIST if tier == "Echohund" else STOFFE)     # Wesen aus dem Nachbild flimmern am Umriss
     bewegungen(tier)

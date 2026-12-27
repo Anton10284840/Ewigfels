@@ -43,6 +43,26 @@ TIERE = {
         auge=(-0.672, 1.096), dunkel=None, augradius=0.028, lid=(0.05, 0.03, 0.02), iris=(0.40, 0.17, 0.03), zahn=0.055,
         fell=dict(zahl=300000, breite=0.0034, laenge=dict(pelvis=.10, spine_02=.095, spine_03=.10, neck_01=.11, head=.035, maul=.012, ear=.03, tail=.06, clavicle=.10, upperarm=.085, lowerarm=.07, paw=.022, ball=.010, thigh=.09, calf=.06, foot=.022, toe=.010)),
         borke=True, gang=dict(schritt=("schritt", 0.30, 0.31, 0.10, 30), lauf=("galopp", 0.34, 0.36, 0.12, 20)), wucht=1.35),
+    "Wildererhund": dict(
+        groesse=0.65,
+        rumpf=[("pelvis", 0.40, 1.00), ("spine_02", 0.10, 0.99), ("spine_03", -0.18, 0.98), ("neck_01", -0.42, 1.05), ("head", -0.62, 1.29)], nase=(-1.00, 1.24),
+        maul=((-0.75, 1.185), (-0.965, 1.175)), ohr=((-0.67, 1.41), (-0.65, 1.245)), ohrx=0.165,
+        rute=[(0.49, 1.07), (0.59, 0.92), (0.67, 0.81), (0.80, 0.755), (1.00, 0.785)],
+        vorder=[(-0.30, 1.05), (-0.49, 0.84), (-0.37, 0.62), (-0.43, 0.19), (-0.49, 0.05), (-0.57, 0.02)],
+        hinter=[(0.42, 0.90), (0.40, 0.60), (0.645, 0.31), (0.56, 0.045), (0.51, 0.02)],
+        glatt=(0.28, 0.78, 0.11), auge=(-0.812, 1.341), dunkel=None, augradius=0.026, lid=(0.05, 0.03, 0.02), iris=(0.42, 0.20, 0.04), zahn=0.034, halsband=(-0.5425, 1.1275, 0.774, -0.634, 0.045),
+        fell=dict(zahl=300000, breite=0.0026, laenge=dict(pelvis=.035, spine_02=.032, spine_03=.036, neck_01=.040, head=.018, maul=.014, ear=.010, tail=.040, clavicle=.030, upperarm=.024, lowerarm=.014, paw=.010, ball=.007, thigh=.030, calf=.018, foot=.011, toe=.007)),
+        gang=dict(schritt=("trab", 0.35, 0.37, 0.10, 15), lauf=("galopp", 0.50, 0.54, 0.13, 14)), wucht=1.0),
+    "Echohund": dict(
+        groesse=0.7,
+        rumpf=[("pelvis", 0.42, 0.90), ("spine_02", 0.10, 0.91), ("spine_03", -0.18, 0.90), ("neck_01", -0.36, 0.97), ("head", -0.59, 1.21)], nase=(-0.965, 1.11),
+        maul=((-0.70, 1.10), (-0.945, 1.085)), ohr=((-0.596, 1.273), (-0.508, 1.437)),
+        rute=[(0.48, 0.955), (0.59, 0.845), (0.68, 0.72), (0.80, 0.615), (0.945, 0.665)],
+        vorder=[(-0.26, 0.94), (-0.42, 0.75), (-0.30, 0.56), (-0.335, 0.20), (-0.405, 0.055), (-0.49, 0.02)],
+        hinter=[(0.43, 0.84), (0.385, 0.58), (0.625, 0.32), (0.535, 0.05), (0.47, 0.02)],
+        glatt=(0.31, 0.68, 0.14), auge=(-0.738, 1.227), dunkel=None, augradius=0.025, lid=(0.03, 0.035, 0.035), iris=(0.02, 0.75, 0.55), zahn=0.042,
+        fell=dict(zahl=260000, breite=0.0022, laenge=dict(pelvis=.018, spine_02=.018, spine_03=.020, neck_01=.024, head=.010, maul=.007, ear=.007, tail=.020, clavicle=.016, upperarm=.013, lowerarm=.009, paw=.007, ball=.006, thigh=.015, calf=.011, foot=.008, toe=.006)),
+        gang=dict(schritt=("trab", 0.36, 0.39, 0.11, 14), lauf=("galopp", 0.54, 0.58, 0.13, 13)), wucht=0.9),
 }
 T = TIERE[NAME]
 
@@ -74,6 +94,22 @@ def feld(sammlung, name, k):
 
 
 V = feld(me.vertices, "co", 3)
+if "glatt" in T:                                                   # (y, z, Radius): Bauchstelle samt Farbe glattziehen
+    gy, gz, gr = T["glatt"]
+    innen_ = (np.hypot(V[:, 1] - gy, V[:, 2] - gz) < gr) & (np.abs(V[:, 0]) < 0.065)
+    kante = np.array([e.vertices[:] for e in me.edges])
+    kante = kante[innen_[kante].any(1)]
+    farbe_ = np.empty(len(V) * 4, np.float32)
+    me.color_attributes["Col"].data.foreach_get("color", farbe_)
+    wert = np.concatenate([V, farbe_.reshape(-1, 4)], 1).astype(np.float64)
+    anzahl = np.maximum(np.bincount(kante.ravel(), minlength=len(V)), 1)[:, None]
+    for _ in range(1500):
+        summe = np.stack([np.bincount(kante[:, 0], wert[kante[:, 1], i], len(V)) + np.bincount(kante[:, 1], wert[kante[:, 0], i], len(V)) for i in range(7)], 1)
+        wert[innen_] = (summe / anzahl)[innen_]
+    V = wert[:, :3].astype(np.float32)
+    me.vertices.foreach_set("co", V.ravel())
+    me.color_attributes["Col"].data.foreach_set("color", wert[:, 3:].astype(np.float32).ravel())
+    me.update()
 BAUM = BVHTree.FromPolygons(V.tolist(), [tuple(f.vertices) for f in me.polygons])
 
 
@@ -133,7 +169,7 @@ for i, n in enumerate(RUTE):
 BEINE = {}
 for s, seite in (("l", 1), ("r", -1)):
     q = V[(V[:, 0] * seite > 0) & (V[:, 1] < T["ohr"][0][0] + 0.12) & (V[:, 2] > T["ohr"][1][1] - 0.06)]
-    ox = float(q[:, 0].mean()) if len(q) else seite * 0.15
+    ox = seite * T["ohrx"] if "ohrx" in T else float(q[:, 0].mean()) if len(q) else seite * 0.15   # ohrx: Hängeohren
     KNOCHEN["ear_" + s] = ((ox * 0.8, *T["ohr"][0]), (ox, *T["ohr"][1]), "head")
     for art, namen, eltern in (("vorder", ("clavicle", "upperarm", "lowerarm", "paw", "ball"), "spine_03"), ("hinter", ("thigh", "calf", "foot", "toe"), "pelvis")):
         g = bein(T[art], seite)
@@ -408,6 +444,9 @@ def netz():
         h = np.array(BAUM.ray_cast(Vector((2 * s, *T["auge"])), Vector((-s, 0, 0)), 4)[0])
         nackt = np.maximum(nackt, np.clip(2.2 - np.linalg.norm(V - h, axis=1) / T["augradius"], 0, 1))
     nackt = np.maximum(nackt, np.clip((0.035 - V[:, 2]) / 0.02, 0, 1))
+    if "halsband" in T:                                            # (y, z), Richtung quer zum Band, halbe Breite: Leder bleibt ohne Fell
+        hy, hz, ny, nz, hb = T["halsband"]
+        nackt = np.maximum(nackt, (np.abs((V[:, 1] - hy) * ny + (V[:, 2] - hz) * nz) < hb) & (np.hypot(V[:, 1] - hy, V[:, 2] - hz) < 0.25))
     t, w, innen = maul(v, t, w)
     fv, fn, fc, ft, fw = fell(v, n, c, t, w, nackt, moos)
     teile = [(v, n, c * 0.8, t, w, 0), (fv, fn, fc, ft, fw, 1)]

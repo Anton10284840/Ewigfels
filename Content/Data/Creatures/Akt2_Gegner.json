@@ -1,6 +1,8 @@
 {
   "_doc": "Kampfwerte der Gegner und Bosse aus Akt 2, Aufbau wie Akt1_Gegner.json. Schattenweber (unsichtbar) und Kristallwal (Ketten statt Kampf) fehlen, sie brauchen erst eigenen Code.",
   "anim_sets": {
+    "wildererhund": {"path": "/Game/Characters/Tiere/Wildererhund", "physics": "/Game/Characters/Tiere/Wildererhund/PA_Wildererhund.PA_Wildererhund", "clip_speed": 253, "run_speed": 579, "idle": "A_Wildererhund_Stehen", "fwd": "A_Wildererhund_Gehen", "run": "A_Wildererhund_Rennen", "bwd": "A_Wildererhund_Rueckwaerts", "left": "A_Wildererhund_Links", "right": "A_Wildererhund_Rechts", "air": "A_Wildererhund_Luft", "stun": "A_Wildererhund_Benommen", "get_up": "A_Wildererhund_Aufstehen", "hit": ["A_Wildererhund_TrefferVorn", "A_Wildererhund_TrefferHinten", "A_Wildererhund_TrefferLinks", "A_Wildererhund_TrefferRechts"], "cast": [{"clip": "A_Wildererhund_Biss", "release": 0.46}]},
+    "echohund": {"path": "/Game/Characters/Tiere/Echohund", "physics": "/Game/Characters/Tiere/Echohund/PA_Echohund.PA_Echohund", "clip_speed": 304, "run_speed": 724, "idle": "A_Echohund_Stehen", "fwd": "A_Echohund_Gehen", "run": "A_Echohund_Rennen", "bwd": "A_Echohund_Rueckwaerts", "left": "A_Echohund_Links", "right": "A_Echohund_Rechts", "air": "A_Echohund_Luft", "stun": "A_Echohund_Benommen", "get_up": "A_Echohund_Aufstehen", "hit": ["A_Echohund_TrefferVorn", "A_Echohund_TrefferHinten", "A_Echohund_TrefferLinks", "A_Echohund_TrefferRechts"], "cast": [{"clip": "A_Echohund_Biss", "release": 0.46}]},
     "gideon": {
       "path": "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations",
       "physics": "/Game/Characters/Gegner/PA_Gideon.PA_Gideon",
@@ -224,7 +226,7 @@
       "spells": ["hund_biss", "hund_sprung"],
       "element_mult": {"Hall": 1.25},
       "stagger_threshold": 12,
-      "look": {"body": "#5A4030", "accent": "#C89A6A", "eyes": "#FFD080", "height": 0.65, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Hund.SM_Kreatur_Hund", "motion": "trot"}
+      "look": {"body": "#5A4030", "accent": "#C89A6A", "eyes": "#FFD080", "height": 0.65, "hood": false, "mesh": "/Game/Characters/Tiere/Wildererhund/SK_Wildererhund.SK_Wildererhund", "anim_set": "wildererhund"}
     },
     {
       "id": "Ediktwache",
@@ -373,7 +375,7 @@
       "spells": ["echo_biss", "echo_sprung"],
       "element_mult": {"Hall": 1.5, "Urton": 0.25},
       "stagger_threshold": 12,
-      "look": {"body": "#D8E8E4", "accent": "#40FFD0", "eyes": "#101014", "height": 0.7, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Echohund.SM_Kreatur_Echohund", "motion": "trot"}
+      "look": {"body": "#D8E8E4", "accent": "#40FFD0", "eyes": "#101014", "height": 0.7, "hood": false, "mesh": "/Game/Characters/Tiere/Echohund/SK_Echohund.SK_Echohund", "anim_set": "echohund"}
     },
     {
       "id": "Hexenmutter",
