@@ -321,49 +321,59 @@ bool AEwigfelsSpellObject::FindLure(const AActor* Listener, FVector& OutPoint)
 
 void AEwigfelsSpellObject::BuildLook(const FEwigfelsSpellDef& Spell)
 {
-	auto Add = [this](FName Shape, const FVector& Offset, const FVector& Scale, const FLinearColor& Color, float Glow, float Opacity)
+	// Stoff leer = Leuchtstoff der Zauber
+	auto Add = [this](FName Shape, const FVector& Offset, const FRotator& Turn, const FVector& Scale, const TCHAR* Stuff, const FLinearColor& Color, float Glow, float Opacity)
 	{
 		UStaticMeshComponent* Part = NewObject<UStaticMeshComponent>(this);
 		Part->SetStaticMesh(EwigfelsSpellVisuals::GetShape(Shape));
 		Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Part->SetCastShadow(false);
 		Part->SetupAttachment(RootComponent);
-		Part->SetRelativeLocation(Offset);
+		Part->SetRelativeLocationAndRotation(Offset, Turn);
 		Part->SetRelativeScale3D(Scale);
 		Part->RegisterComponent();
-		if (UMaterialInstanceDynamic* Mat = EwigfelsSpellVisuals::ApplyGlow(Part, Color, Glow))
+		UMaterialInstanceDynamic* Mat = EwigfelsSpellVisuals::ApplyGlow(Part, Color, Glow);
+		if (UMaterialInterface* Base = Stuff ? Cast<UMaterialInterface>(EwigfelsSpellVisuals::LoadIfExists(FSoftObjectPath(Stuff))) : nullptr)
+		{
+			Mat = UMaterialInstanceDynamic::Create(Base, Part);
+			Mat->SetVectorParameterValue(TEXT("Color"), Color);
+			Mat->SetScalarParameterValue(TEXT("Glow"), Glow);
+			Part->SetMaterial(0, Mat);
+		}
+		if (Mat)
 		{
 			Mat->SetScalarParameterValue(TEXT("Opacity"), Opacity);
 		}
+		return Part;
 	};
+	const TCHAR* WallStuff = TEXT("/Game/VFX/Materials/M_Zauber_Wand.M_Zauber_Wand");
+	const TCHAR* Haze = TEXT("/Game/VFX/Materials/M_Zauber_Nebel.M_Zauber_Nebel");
+	const TCHAR* Circle = TEXT("/Game/Environment/Materials/M_Akad_Runenkreis.M_Akad_Runenkreis");
 	const float R = Spell.Delivery.Radius;
 	const FEwigfelsSpellVisual& V = Spell.Visual;
 	switch (Spell.Delivery.Object)
 	{
 	case EEwigfelsSpellObject::Wall:
-		Add(TEXT("cube"), FVector(0.0, 0.0, WallHeight * 0.5), FVector(WallThickness * 0.4f, R * 2.f, WallHeight) / 100.f, V.GlowColor, 1.6f, 0.3f);
-		Add(TEXT("cube"), FVector(0.0, 0.0, WallHeight), FVector(WallThickness * 0.6f, R * 2.f, 5.f) / 100.f, V.Color, 12.f, 0.9f);
-		Add(TEXT("cube"), FVector(0.0, 0.0, 3.0), FVector(WallThickness, R * 2.f, 6.f) / 100.f, V.Color, 12.f, 0.9f);
+	{
+		// Platte aufrecht: U läuft über die Breite, V von oben nach unten
+		const FRotator Upright = FRotationMatrix::MakeFromXY(FVector::YAxisVector, -FVector::ZAxisVector).Rotator();
+		Add(TEXT("plane"), FVector(0.0, 0.0, WallHeight * 0.5), Upright, FVector(R * 2.f, WallHeight, 100.f) / 100.f, WallStuff, V.GlowColor, 5.f, 1.f);
 		break;
+	}
 	case EEwigfelsSpellObject::Ward:
-		Add(TEXT("cylinder"), FVector(0.0, 0.0, 2.0), FVector(R / 50.f, R / 50.f, 0.015f), V.GlowColor, 1.2f, 0.25f);
-		for (int32 i = 0; i < 24; ++i)
-		{
-			const float A = i * 2.f * PI / 24.f;
-			Add(TEXT("sphere"), FVector(FMath::Cos(A) * R, FMath::Sin(A) * R, i % 3 == 0 ? 45.f : 12.f), FVector(0.09f), V.Color, 14.f, 1.f);
-		}
+		Add(TEXT("plane"), FVector(0.0, 0.0, 3.0), FRotator::ZeroRotator, FVector(R / 50.f, R / 50.f, 1.f), Circle, V.GlowColor, 1.f, 1.f);
 		break;
 	case EEwigfelsSpellObject::Mist:
 		for (int32 i = 0; i < 9; ++i)
 		{
 			const float A = i * 2.4f;
 			const float Far = R * 0.62f * FMath::Sqrt(i / 9.f);
-			Add(TEXT("sphere"), FVector(FMath::Cos(A) * Far, FMath::Sin(A) * Far, 60.f + (i % 3) * 45.f), FVector(R / 85.f, R / 85.f, 2.6f), V.GlowColor * 0.5f, 0.35f, 0.16f);
+			Add(TEXT("sphere"), FVector(FMath::Cos(A) * Far, FMath::Sin(A) * Far, 60.f + (i % 3) * 45.f), FRotator::ZeroRotator, FVector(R / 85.f, R / 85.f, 3.6f), Haze, V.Color, 0.55f, 0.5f);
 		}
 		break;
 	case EEwigfelsSpellObject::Lure:
-		Add(TEXT("sphere"), FVector(0.0, 0.0, 60.0), FVector(0.18f), V.Color, 18.f, 1.f);
-		Add(TEXT("cylinder"), FVector(0.0, 0.0, 60.0), FVector(1.1f, 1.1f, 0.01f), V.GlowColor, 6.f, 0.5f);
+		EwigfelsSpellVisuals::AddHalo(Add(TEXT("sphere"), FVector(0.0, 0.0, 60.0), FRotator::ZeroRotator, FVector(0.10f), nullptr, V.Color, 18.f, 1.f), V.GlowColor, 90.f, 3.f);
+		Add(TEXT("plane"), FVector(0.0, 0.0, 3.0), FRotator::ZeroRotator, FVector(2.2f, 2.2f, 1.f), Circle, V.GlowColor, 1.f, 1.f);
 		break;
 	case EEwigfelsSpellObject::Double:
 		BuildDouble(Spell);
