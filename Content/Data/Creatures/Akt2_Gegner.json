@@ -1,6 +1,8 @@
 {
   "_doc": "Kampfwerte der Gegner und Bosse aus Akt 2, Aufbau wie Akt1_Gegner.json. Schattenweber (unsichtbar) und Kristallwal (Ketten statt Kampf) fehlen, sie brauchen erst eigenen Code.",
   "anim_sets": {
+    "moorlicht_unke": {"path": "/Game/Characters/Tiere/Moorlicht_Unke", "physics": "/Game/Characters/Tiere/Moorlicht_Unke/PA_Moorlicht_Unke.PA_Moorlicht_Unke", "clip_speed": 183, "run_speed": 340, "idle": "A_Moorlicht_Unke_Stehen", "fwd": "A_Moorlicht_Unke_Gehen", "run": "A_Moorlicht_Unke_Rennen", "bwd": "A_Moorlicht_Unke_Rueckwaerts", "left": "A_Moorlicht_Unke_Links", "right": "A_Moorlicht_Unke_Rechts", "air": "A_Moorlicht_Unke_Luft", "stun": "A_Moorlicht_Unke_Benommen", "get_up": "A_Moorlicht_Unke_Aufstehen", "hit": ["A_Moorlicht_Unke_TrefferVorn", "A_Moorlicht_Unke_TrefferHinten", "A_Moorlicht_Unke_TrefferLinks", "A_Moorlicht_Unke_TrefferRechts"], "cast": [{"clip": "A_Moorlicht_Unke_Biss", "release": 0.46}]},
+    "moorkoenigin": {"path": "/Game/Characters/Tiere/Moorkoenigin", "physics": "/Game/Characters/Tiere/Moorkoenigin/PA_Moorkoenigin.PA_Moorkoenigin", "clip_speed": 112, "run_speed": 280, "idle": "A_Moorkoenigin_Stehen", "fwd": "A_Moorkoenigin_Gehen", "run": "A_Moorkoenigin_Rennen", "bwd": "A_Moorkoenigin_Rueckwaerts", "left": "A_Moorkoenigin_Links", "right": "A_Moorkoenigin_Rechts", "air": "A_Moorkoenigin_Luft", "stun": "A_Moorkoenigin_Benommen", "get_up": "A_Moorkoenigin_Aufstehen", "hit": ["A_Moorkoenigin_TrefferVorn", "A_Moorkoenigin_TrefferHinten", "A_Moorkoenigin_TrefferLinks", "A_Moorkoenigin_TrefferRechts"], "cast": [{"clip": "A_Moorkoenigin_Biss", "release": 0.46}]},
     "wildererhund": {"path": "/Game/Characters/Tiere/Wildererhund", "physics": "/Game/Characters/Tiere/Wildererhund/PA_Wildererhund.PA_Wildererhund", "clip_speed": 253, "run_speed": 579, "idle": "A_Wildererhund_Stehen", "fwd": "A_Wildererhund_Gehen", "run": "A_Wildererhund_Rennen", "bwd": "A_Wildererhund_Rueckwaerts", "left": "A_Wildererhund_Links", "right": "A_Wildererhund_Rechts", "air": "A_Wildererhund_Luft", "stun": "A_Wildererhund_Benommen", "get_up": "A_Wildererhund_Aufstehen", "hit": ["A_Wildererhund_TrefferVorn", "A_Wildererhund_TrefferHinten", "A_Wildererhund_TrefferLinks", "A_Wildererhund_TrefferRechts"], "cast": [{"clip": "A_Wildererhund_Biss", "release": 0.46}]},
     "echohund": {"path": "/Game/Characters/Tiere/Echohund", "physics": "/Game/Characters/Tiere/Echohund/PA_Echohund.PA_Echohund", "clip_speed": 304, "run_speed": 724, "idle": "A_Echohund_Stehen", "fwd": "A_Echohund_Gehen", "run": "A_Echohund_Rennen", "bwd": "A_Echohund_Rueckwaerts", "left": "A_Echohund_Links", "right": "A_Echohund_Rechts", "air": "A_Echohund_Luft", "stun": "A_Echohund_Benommen", "get_up": "A_Echohund_Aufstehen", "hit": ["A_Echohund_TrefferVorn", "A_Echohund_TrefferHinten", "A_Echohund_TrefferLinks", "A_Echohund_TrefferRechts"], "cast": [{"clip": "A_Echohund_Biss", "release": 0.46}]},
     "gideon": {
@@ -271,7 +273,7 @@
       "spells": ["unke_zunge", "unke_giftblase"],
       "element_mult": {"Firn": 1.5, "Quell": 0.5},
       "stagger_threshold": 22,
-      "look": {"body": "#3A4A30", "accent": "#8FD860", "eyes": "#C8FFB0", "height": 0.9, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Kroete.SM_Kreatur_Kroete", "motion": "hop"}
+      "look": {"body": "#3A4A30", "accent": "#8FD860", "eyes": "#C8FFB0", "height": 0.9, "hood": false, "mesh": "/Game/Characters/Tiere/Moorlicht_Unke/SK_Moorlicht_Unke.SK_Moorlicht_Unke", "anim_set": "moorlicht_unke"}
     },
     {
       "id": "Moorkoenigin",
@@ -288,7 +290,7 @@
       "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge"],
       "element_mult": {"Firn": 1.5, "Strom": 1.25, "Quell": 0.25},
       "stagger_threshold": 65,
-      "look": {"body": "#46583A", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false, "body_mesh": "/Game/Environment/Kreaturen/SM_Kreatur_Moorkoenigin.SM_Kreatur_Moorkoenigin", "motion": "hop"},
+      "look": {"body": "#46583A", "accent": "#8FD860", "eyes": "#F0FFB0", "height": 3.0, "hood": false, "mesh": "/Game/Characters/Tiere/Moorkoenigin/SK_Moorkoenigin.SK_Moorkoenigin", "anim_set": "moorkoenigin"},
       "master_spell": "moorkoenigin_krallenlicht",
       "phases": [
         {"at": 0.66, "name": {"de": "Irrlichter erwachen", "en": "The wisps awaken"}, "spells": ["moorkoenigin_blasen", "moorkoenigin_zunge", "moorkoenigin_irrlichter"]},

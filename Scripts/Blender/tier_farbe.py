@@ -1,7 +1,7 @@
 """
 Tier, Schritt 2: Farbe. Zwei Aufrufe:
   tier_farbe.py -- ansichten <tier.blend> <ordner>   Tonbilder aus fünf Richtungen (Vorlage für die Bemalung)
-  tier_farbe.py -- backen <tier.blend> <ordner>      <ordner>/farbe_<sicht>.png von allen Seiten auf die Ecken legen (Attribut "Col")
+  tier_farbe.py -- backen <tier.blend> <ordner> [hell] [fein]  <ordner>/farbe_<sicht>.png von allen Seiten auf die Ecken legen (Attribut "Col")
 Beide Male dieselben Kameras, deshalb passt die Bemalung genau auf den Körper.
 """
 import math
@@ -16,6 +16,13 @@ W, H = 1344, 1024
 bpy.ops.wm.open_mainfile(filepath=datei)
 ob = bpy.data.objects["Koerper"]
 me = ob.data
+if "fein" in sys.argv and len(me.polygons) < 400000:             # Tiere ohne Fell: jedes Dreieck vierteln, damit die Haut scharf bleibt
+    import bmesh
+    b = bmesh.new()
+    b.from_mesh(me)
+    bmesh.ops.subdivide_edges(b, edges=b.edges[:], cuts=1, use_grid_fill=True, smooth=0.6)
+    b.to_mesh(me)
+    b.free()
 p, n = np.empty(len(me.vertices) * 3, np.float32), np.empty(len(me.vertices) * 3, np.float32)
 me.vertices.foreach_get("co", p)
 me.vertex_normals.foreach_get("vector", n)
