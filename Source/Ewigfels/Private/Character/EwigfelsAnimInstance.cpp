@@ -3,7 +3,7 @@
 #include "Character/EwigfelsAnimInstance.h"
 #include "Character/EwigfelsCharacter.h"
 #include "Character/EwigfelsCharacterMovementComponent.h"
-#include "Character/EwigfelsLockOnComponent.h"
+#include "Character/EwigfelsAimAssistComponent.h"
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "KismetAnimationLibrary.h"
@@ -50,7 +50,7 @@ void UEwigfelsAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		bIsDead = Combat->IsDead();
 		bIsStaggered = Combat->IsStaggered();
 		Exhaustion = Combat->GetMaxHealth() > 0.f ? 1.f - Combat->GetHealth() / Combat->GetMaxHealth() : 0.f;
-		bHandReadyTarget = bIsCasting || bShieldUp || (OwnerCharacter->GetLockOn() && OwnerCharacter->GetLockOn()->GetTarget());
+		bHandReadyTarget = bIsCasting || bShieldUp || (OwnerCharacter->GetAimAssist() && OwnerCharacter->GetAimAssist()->IsFighting());
 	}
 }
 

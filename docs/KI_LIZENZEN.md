@@ -11,6 +11,8 @@ Vor jedem Download die Lizenzdatei im Repo bzw. auf Hugging Face selbst gegenles
 | MetaHuman Creator/Animator | UE-EULA (seit 5.6) | Ja | ✅ nutzen |
 | ComfyUI | GPL-3.0 | Ja (nur das Tool ist GPL, deine Bilder nicht) | ✅ nutzen |
 | **FLUX.1-schnell** | Apache 2.0 | Ja | ✅ Hauptmodell |
+| FLUX.2 [klein] 4B | Apache 2.0 (laut Modellseiten, 27.12.2026) | Ja | ✅ Vorlagenbilder für 3D |
+| FLUX.2 [klein] 9B | nicht kommerziell | **Nein** | ❌ nicht verwenden |
 | FLUX.1-dev / FLUX.1 Kontext-dev | FLUX.1 [dev] Non-Commercial | **Nein** | ❌ nicht verwenden |
 | SDXL Base 1.0 | CreativeML Open RAIL++-M | Ja (mit Nutzungsbeschränkungen, z. B. keine Täuschung/Schaden) | ✅ nutzen |
 | SDXL-Finetunes (Civitai) | je Modell verschieden | oft ja, manchmal nein | ⚠️ einzeln prüfen, in CREDITS.md eintragen |

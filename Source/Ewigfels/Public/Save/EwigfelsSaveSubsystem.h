@@ -104,6 +104,8 @@ public:
 	UEwigfelsSaveGame* CreateSnapshot(const FString& SlotName, const FString& DisplayName, bool bAutosave);
 	/** Spielt einen Spielstand ein (ohne Levelwechsel). */
 	void ApplySnapshot(const UEwigfelsSaveGame* SaveGame);
+	/** Hebt einen geladenen Spielstand auf CurrentVersion. false = neuer als das Spiel. */
+	static bool Migrate(UEwigfelsSaveGame* SaveGame);
 
 	static constexpr int32 NumAutosaveSlots = 3;
 	static const TCHAR* SlotIndexName;
@@ -118,7 +120,6 @@ private:
 	void ApplySpellLoadout() const;
 	void UpdateSlotIndex(const FEwigfelsSlotInfo& Info, bool bRemove);
 	UEwigfelsSlotIndex* LoadOrCreateIndex() const;
-	static bool Migrate(UEwigfelsSaveGame* SaveGame);
 	static FString GetLevelPackageName(const UWorld* World);
 
 	UPROPERTY()

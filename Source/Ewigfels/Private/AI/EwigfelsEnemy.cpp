@@ -118,6 +118,20 @@ bool AEwigfelsEnemy::IsSurrendered() const
 	return Boss->HasSurrendered();
 }
 
+FVector AEwigfelsEnemy::GetChest() const
+{
+	const FEwigfelsCreatureDef* Def = GetCreatureDef();
+	return GetActorLocation() + FVector(0.0, 0.0, 115.0 * (Def ? Def->Look.Height : 1.f) - GetSimpleCollisionHalfHeight());
+}
+
+bool AEwigfelsEnemy::IsFighting(const APawn* Pawn, float HitMemory) const
+{
+	// Die KI gibt es nur auf dem Server, Mitspieler erkennen den Kampf an Angriff und Treffern
+	const AEwigfelsEnemyController* AI = Cast<AEwigfelsEnemyController>(GetController());
+	const APawn* Goal = AI ? Cast<APawn>(AI->GetTarget()) : nullptr;
+	return !IsDefeated() && ((Goal && Goal->IsPlayerControlled()) || (Pawn && ThreatTarget == Pawn) || GetWorld()->GetTimeSeconds() - LastHitTime < HitMemory);
+}
+
 bool AEwigfelsEnemy::IsDefeated() const
 {
 	return Combat->IsDead() || IsSurrendered();

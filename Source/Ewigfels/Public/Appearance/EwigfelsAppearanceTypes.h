@@ -243,6 +243,8 @@ struct EWIGFELS_API FEwigfelsLookOption
 	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") float Width = 1.f;
 	/** Nur Kopfbedeckung: Haar endet über dieser Höhe (cm in der Ruhepose, 0 = nie, -1 = Kapuze: nur Haar innerhalb der Kapuze). */
 	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") float HairCut = 0.f;
+	/** Nur Kleidung: ganzes Kostüm samt Händen. Das Netz ersetzt den Körper, alle anderen Kleidungsstücke fallen weg. */
+	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") bool bCostume = false;
 	/** Bild für die Kachel im Editor (leer = /Game/UI/Creator/Thumbs/T_<id>, falls vorhanden). */
 	UPROPERTY(BlueprintReadOnly, Category = "Ewigfels|Look") FSoftObjectPath Thumb;
 	/** Köpfe: passender Hautton ("skin"), sonst Kachelfarbe ("color"). */

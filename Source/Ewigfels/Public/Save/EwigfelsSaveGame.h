@@ -13,7 +13,7 @@
 namespace EwigfelsSave
 {
 	/** v2 (27.11.2026): Aussehen der Spielfigur. */
-	constexpr int32 CurrentVersion = 2;
+	constexpr int32 CurrentVersion = 3;
 }
 
 /** Gespeicherter Zustand eines Actors mit UEwigfelsSaveableComponent (Truhe, Tür, Sammelobjekt, NPC …). */

@@ -233,6 +233,7 @@ void SEwigfelsTitleWidget::BuildSettings()
 		AddSlider(LOCTEXT("LookPad", "Umsehen mit Controller"), S->LookSpeedGamepad, 0.5f, 2.f);
 		AddSlider(LOCTEXT("LookMouse", "Umsehen mit Maus"), S->LookSpeedMouse, 0.5f, 2.f);
 		AddSlider(LOCTEXT("Accel", "Kamera-Beschleunigung"), S->CameraAcceleration, 0.f, 1.5f);
+		AddSlider(LOCTEXT("CombatCam", "Kamera folgt im Kampf dem Gegner"), S->CombatCamera, 0.f, 1.5f);
 		AddSlider(LOCTEXT("Follow", "Folgekamera"), S->FollowCameraSpeed, 0.f, 1.5f);
 		AddToggle(LOCTEXT("InvertY", "Hoch und runter vertauschen"), S->bInvertLookY);
 		break;

@@ -67,6 +67,7 @@ Kopf, Haare und Zeichen zoomen automatisch aufs Gesicht.
 | `unlock` | `start` = Editor und Läden · `shop` = nur im Laden · `flag:<Flag>` = sobald der Weltstatus-Flag gesetzt ist (Flag muss in `Content/Data/World/WorldState.json` stehen) |
 | `price` | Kronen im Laden (zusätzlich zum Grundpreis des Ladens) |
 | `slot` | nur Kleidung: einer der 10 Slots |
+| `costume` | nur Kleidung: `true` = ganzes Kostüm samt Händen. Das Netz ersetzt den Körper, alle anderen Kleidungsstücke fallen weg. Gebaut mit `Scripts/Blender/figur_kostuem.py`, Farbe steckt in den UV-Sätzen (kein Umfärben), Regler für die Statur wirken nicht |
 | `kind` | nur Male: `freckles`, `scar`, `makeup`, `tattoo`, `paint`, `rune` |
 | `skin` | nur Köpfe: passender Hautton `#RRGGBB` (wird beim Wählen des Kopfs gesetzt) |
 | `width` | nur Staturen: Körperbreite (1 = normal) |

@@ -118,6 +118,7 @@ private:
 	float UIScale = 1.f;
 	/** Fadenkreuz gleitet zum Ziel der Zielhilfe. */
 	FVector2D CrosshairShift = FVector2D::ZeroVector;
+	float CrosshairFight = 0.f;
 	float CrosshairFocus = 0.f;
 	/** Nachlaufender Ring (zeigt kurz, wie viel gerade verloren ging). */
 	float GhostHealth = 1.f;

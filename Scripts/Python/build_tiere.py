@@ -21,6 +21,7 @@ ak.MAT = ZIEL + "/Materialien"
 # Farbe steckt fertig in den UV-Sätzen (sRGB), siehe tiere.py. Nässe dunkelt das Fell und macht es glänzend.
 TIER = """
 float3 c = pow(saturate(float3(RG, B.x)), 2.2) * Hell;
+c += Boden * exp(-c / max(Boden, 0.0001)) * (0.5 + 0.5 * c / max(max(c.r, max(c.g, c.b)), 0.002));   // echter Stoff ist nie ganz schwarz, sonst bleibt in Räumen nur ein Umriss
 Rout = lerp(Rau, 0.22, Wet * 0.6);
 float rand = pow(1 - saturate(dot(normalize(N), normalize(V))), 3) * (0.65 + 0.35 * sin(T * 5 + Hoehe * 0.09));
 float hoch = max(c.r, max(c.g, c.b)), satt = (hoch - min(c.r, min(c.g, c.b))) / max(hoch, 0.001);
@@ -30,7 +31,7 @@ return c * lerp(1, 0.6, Wet);
 """
 
 
-def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0, geist=(0, 0, 0), ader=0.0):
+def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0, geist=(0, 0, 0), ader=0.0, boden=0.0):
     """geist: Farbe des flimmernden Umrisses für Wesen aus dem Nachbild; ader: Leuchten der kräftig bunten Stellen (Glutadern, Leuchtblasen)"""
     g = ak.Graph(name)
     g.m.set_editor_property("used_with_skeletal_mesh", True)
@@ -39,7 +40,7 @@ def material(name, rau, spec, glut=0.0, zweiseitig=False, hell=1.0, geist=(0, 0,
     p, hoehe = g.node("TruncateLWC", -700), g.node("ComponentMask", -500, r=False, g=False, b=True, a=False)
     g.link(g.node("WorldPosition"), p, "")
     g.link(p, hoehe, "")
-    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut), "Ader": g.scalar("Ader", ader),
+    c = g.custom(TIER, {"RG": (g.node("TextureCoordinate", coordinate_index=0), ""), "B": (g.node("TextureCoordinate", coordinate_index=1), ""), "Hell": g.scalar("Hell", hell), "Rau": g.scalar("Rau", rau), "Wet": wet, "Glut": g.scalar("Glut", glut), "Ader": g.scalar("Ader", ader), "Boden": g.scalar("Boden", boden),
                         "Geist": g.farbe("Geist", geist), "N": (g.node("PixelNormalWS"), ""), "V": (g.node("CameraVectorWS"), ""), "T": (g.node("Time"), ""), "Hoehe": (hoehe, "")}, {"Rout": 1, "Eout": 3})
     for pin, p in (("return", "MP_BASE_COLOR"), ("Rout", "MP_ROUGHNESS"), ("Eout", "MP_EMISSIVE_COLOR")):
         g.out(c, pin, p)
@@ -71,6 +72,8 @@ def netz(name, stoffe):
     m.set_editor_property("materials", liste)
     n = m.get_editor_property("nanite_settings")
     n.set_editor_property("enabled", True)
+    n.set_editor_property("fallback_target", unreal.NaniteFallbackTarget.PERCENT_TRIANGLES)   # kleines Ersatznetz für Raytracing
+    n.set_editor_property("fallback_percent_triangles", 0.04)
     m.set_editor_property("nanite_settings", n)
     pa = "%s/PA_%s" % (ordner, name)
     if not eal.does_asset_exist(pa):                             # Ragdoll-Körper am Netz bauen und umbenennen

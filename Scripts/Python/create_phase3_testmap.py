@@ -55,6 +55,7 @@ def fresh_material(name):
 
 def make_glow():
     mat = fresh_material("M_EwigfelsGlow")
+    mat.set_editor_property("used_with_nanite", True)   # leuchtet auch auf Nanite-Netzen
     mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_ADDITIVE)
     mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     mat.set_editor_property("two_sided", True)

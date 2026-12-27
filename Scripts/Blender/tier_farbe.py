@@ -3,6 +3,7 @@ Tier, Schritt 2: Farbe. Zwei Aufrufe:
   tier_farbe.py -- ansichten <tier.blend> <ordner>   Tonbilder aus fünf Richtungen (Vorlage für die Bemalung)
   tier_farbe.py -- backen <tier.blend> <ordner> [hell] [fein]  <ordner>/farbe_<sicht>.png von allen Seiten auf die Ecken legen (Attribut "Col")
 kopf=<y>,<z>,<breite> (beide Aufrufe): lange Tiere nur von den Seiten malen, dazu drei Nahbilder vom Vorderteil.
+mensch (beide Aufrufe): Hochformat, von vorn, hinten und den Seiten, für Scripts/Blender/figur_kostuem.py.
 Beide Male dieselben Kameras, deshalb passt die Bemalung genau auf den Körper.
 """
 import math
@@ -13,7 +14,9 @@ import numpy as np
 from mathutils.bvhtree import BVHTree
 
 was, datei, ordner = sys.argv[sys.argv.index("--") + 1:][:3]
-W, H = 1344, 1024
+MENSCH = "mensch" in sys.argv
+
+W, H = (1024, 1344) if MENSCH else (1344, 1024)
 bpy.ops.wm.open_mainfile(filepath=datei)
 ob = bpy.data.objects["Koerper"]
 me = ob.data
@@ -29,12 +32,14 @@ me.vertices.foreach_get("co", p)
 me.vertex_normals.foreach_get("vector", n)
 p, n = p.reshape(-1, 3), n.reshape(-1, 3)
 mitte = (p.min(0) + p.max(0)) / 2
-breit = max(np.ptp(p[:, 1]), np.ptp(p[:, 2]) * W / H) * 1.08
+breit = max(np.ptp(p[:, 0]) if MENSCH else np.ptp(p[:, 1]), np.ptp(p[:, 2]) * W / H) * 1.08
 # Name: (Richtung zur Kamera, rechts, oben)
 SICHT = {"links": ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "rechts": ((-1, 0, 0), (0, -1, 0), (0, 0, 1)), "vorn": ((0, -1, 0), (1, 0, 0), (0, 0, 1)),
          "hinten": ((0, 1, 0), (-1, 0, 0), (0, 0, 1)), "oben": ((0, 0, 1), (0, 1, 0), (-1, 0, 0))}
 SICHT = {k: (*v, mitte, breit) for k, v in SICHT.items()}
 NAH = next((a[5:].split(",") for a in sys.argv if a.startswith("kopf=")), None)
+if MENSCH:
+    SICHT.pop("oben")
 if NAH:
     y_, z_, b_ = map(float, NAH)
     SICHT = {k: SICHT[k] for k in ("links", "rechts")} | {"kopf_" + k: (*SICHT[k][:3], np.array((0, y_, z_), np.float32), b_) for k in ("links", "rechts", "vorn")}
@@ -59,7 +64,7 @@ if was == "ansichten":
     for name, (r, x, y, mitte, breit) in SICHT.items():
         c = bpy.data.objects.new(name, bpy.data.cameras.new(name))
         s.collection.objects.link(c)
-        c.data.type, c.data.ortho_scale = "ORTHO", breit
+        c.data.type, c.data.ortho_scale = "ORTHO", breit * max(1, H / W)          # Blender misst die längere Bildseite
         c.matrix_world = Matrix.Translation(Vector(mitte) + Vector(r) * 6) @ Matrix((x, y, r)).transposed().to_4x4()
         s.camera = c
         l = bpy.data.objects.new("l", bpy.data.lights.new("l", "SUN"))
@@ -69,7 +74,7 @@ if was == "ansichten":
         s.render.filepath = "%s/ton_%s.png" % (ordner, name)
         bpy.ops.render.render(write_still=True)
         bpy.data.objects.remove(l)
-    print("FARBE Ansichten fertig")
+    print("FARBE Ansichten fertig", *mitte, breit)
 else:
     baum = BVHTree.FromPolygons(p.tolist(), [tuple(f.vertices) for f in me.polygons])
     summe, gew = np.zeros((len(p), 3)), np.full(len(p), 1e-6)
@@ -80,7 +85,7 @@ else:
         bw, bh = b.size
         px = np.empty(bw * bh * 4, np.float32)
         b.pixels.foreach_get(px)
-        px = px.reshape(bh, bw, 4)[..., :3]
+        px = roh = px.reshape(bh, bw, 4)[..., :3]
         px = np.where(px <= 0.04045, px / 12.92, ((px + 0.055) / 1.055) ** 2.4)
         maske = bpy.data.images.load("%s/ton_%s.png" % (ordner, name))
         a = np.empty(W * H * 4, np.float32)
@@ -90,18 +95,41 @@ else:
             a = np.minimum.reduce([a, np.roll(a, 1, 0), np.roll(a, -1, 0), np.roll(a, 1, 1), np.roll(a, -1, 1)])
         u, v = ((p - mitte) @ x) / breit + 0.5, ((p - mitte) @ y) / breit * W / H + 0.5
         ix, iy = np.clip((u * bw).astype(int), 0, bw - 1), np.clip((v * bh).astype(int), 0, bh - 1)
-        g = np.clip(n @ r, 0, 1) ** (1.5 if NAH else 3) * (0.6 if name == "oben" else 1.0)
+        g = np.clip(n @ r, 0, 1) ** (1.5 if NAH or MENSCH else 3) * (0.6 if name == "oben" else 4.0 if MENSCH and name in ("vorn", "hinten") else 1.0)
         if name.startswith("kopf"):                              # Nahbild gewinnt, zum Bildrand hin weicher Übergang
             g *= 30 * np.clip(np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) / 0.10, 0, 1) ** 2
         rand = a[np.clip((v * H).astype(int), 0, H - 1), np.clip((u * W).astype(int), 0, W - 1)]
         g *= np.where(rand > 0.5, 1, 0.01)
-        g *= np.where(px[iy, ix].min(1) > (0.80 if "hell" in sys.argv else 0.34), 0.003, 1)   # fast weiße Stellen sind Hintergrund
+        if MENSCH:                                               # weiße Hemden sind erlaubt: Hintergrund ist nur Weiß nahe am Umriss
+            weiss = (roh.min(2) > 0.80) & (np.ptp(roh, 2) < 0.035)   # cremefarbener Stoff hat einen Farbstich, der Hintergrund nicht
+            innen = a > 0.5                                      # tiefer als 2 cm im Umriss ist nie Hintergrund
+            for _ in range(10):
+                innen = innen & np.roll(innen, 1, 0) & np.roll(innen, -1, 0) & np.roll(innen, 1, 1) & np.roll(innen, -1, 1)
+            grund = weiss & ~innen[np.arange(bh) * H // bh][:, np.arange(bw) * W // bw]
+            for _ in range(7):                                   # 1 cm Abstand vom Umriss
+                grund[1:] |= grund[:-1].copy(); grund[:-1] |= grund[1:].copy(); grund[:, 1:] |= grund[:, :-1].copy(); grund[:, :-1] |= grund[:, 1:].copy()
+            g *= np.where(grund[iy, ix], 0.003, 1)
+            if name in ("links", "rechts"):                      # die gemalte Hand liegt nie genau auf der Hand der Form: Hautfarbe zählt hier nur am Arm
+                q = px / np.maximum(px.sum(2, keepdims=True), 1e-3)
+                bild = (q[..., 0] > 0.405) & (q[..., 0] < 0.75) & (q[..., 1] > q[..., 2]) & (px.sum(2) > 0.30)
+                for _ in range(8):
+                    bild[1:] |= bild[:-1].copy(); bild[:-1] |= bild[1:].copy(); bild[:, 1:] |= bild[:, :-1].copy(); bild[:, :-1] |= bild[:, 1:].copy()
+                haut = bild[iy, ix] & (np.abs(p[:, 0]) < 0.36) & (p[:, 2] > 0.6) & (p[:, 2] < 1.2)
+                g *= np.where(haut, 0.003, 1)
+        else:
+            g *= np.where(px[iy, ix].min(1) > (0.80 if "hell" in sys.argv else 0.34), 0.003, 1)   # fast weiße Stellen sind Hintergrund
         if NAH:                                                  # Oberseiten am Bildumriss: helle Pixel sind dort Hintergrund oder Glanz
             g *= np.where((n[:, 2] > 0.35) & (px[iy, ix].min(1) > 0.15), 0.003, 1)
         rv = Vector(r)
         for i in np.nonzero(g > 0.004)[0]:                       # verdeckt? dann zählt diese Ansicht hier nicht
             if baum.ray_cast(Vector(p[i]) + rv * 0.012, rv, 5)[0] or (name == "kopf_vorn" and baum.ray_cast(Vector(p[i]) + rv * 0.012 + Vector((0, 0, 0.16)), rv, 5)[0]):
                 g[i] *= 0.002
+            elif MENSCH:                                         # gleich daneben liegt etwas weit davor (Hand vor Mantel): gemalt ist es nie ganz deckungsgleich
+                for d in (x, -x, y, -y):
+                    h = baum.ray_cast(Vector(p[i] + d * 0.018) + rv * 0.012, rv, 5)
+                    if h[0] and h[3] > 0.05:
+                        g[i] *= 0.002
+                        break
         summe += px[iy, ix] * g[:, None]
         gew += g
     c = summe / gew[:, None]
@@ -110,8 +138,18 @@ else:
     me.edges.foreach_get("vertices", k)
     k = k.reshape(-1, 2)
     fest = gew > 0.02
-    c[~fest] = c[fest].mean(0)
-    for _ in range(400):
+    if MENSCH:                                                   # große Lücken: Farbe der nächsten bemalten Stelle
+        from mathutils.kdtree import KDTree
+        gut = np.nonzero(fest)[0]
+        kd = KDTree(len(gut))
+        for i in gut:
+            kd.insert(p[i], i)
+        kd.balance()
+        for i in np.nonzero(~fest)[0]:
+            c[i] = c[kd.find(p[i])[1]]
+    else:
+        c[~fest] = c[fest].mean(0)
+    for _ in range(60 if MENSCH else 400):
         z, m = np.zeros_like(c), np.zeros(len(c))
         for i in range(3):
             z[:, i] = np.bincount(k[:, 0], c[k[:, 1], i], len(c)) + np.bincount(k[:, 1], c[k[:, 0], i], len(c))

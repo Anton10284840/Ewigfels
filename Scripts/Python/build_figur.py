@@ -217,6 +217,7 @@ return float3(sin(t) + 0.5 * sin(t * 2.3 + P.x * 0.12), cos(t * 0.83 + P.y * 0.0
         except Exception as e:
             ak.warn("Hautprofil: %s" % e)
     g = Graph("M_Figur_Haut", SM.MSM_SUBSURFACE_PROFILE)
+    g.m.set_editor_property("used_with_nanite", True)            # Hände der Kostüme (SK_Body_K_*)
     if eal.does_asset_exist(prof):
         sp = unreal.load_asset(prof)
         st = sp.get_editor_property("settings")
@@ -293,6 +294,15 @@ FREMD = {"Zaehne": "teeth_shader", "Traenen": "saliva_shader", "Traenen2": "eyeE
 HAARIG = ("haar_", "bart_", "brauen_")
 
 
+def kostuem_material():
+    argv, mat = sys.argv, ak.MAT
+    sys.argv = ["x", "nurbewegung"]                              # nur die Funktionen holen, keine Tiere bauen
+    import build_tiere
+    m = build_tiere.material("M_Tier_Stoff", 0.82, 0.3, hell=1.15, boden=0.035)
+    sys.argv, ak.MAT = argv, mat
+    return m
+
+
 def bau_import():
     nur = [a[4:].split(",") for a in sys.argv if a.startswith("nur=")]
     if not eal.does_asset_exist(ZIEL + "/Hair/T_Haar"):   # Vorgabe im Grundmaterial
@@ -304,6 +314,7 @@ def bau_import():
     dateien = sorted(f[:-4] for f in os.listdir(QUELLE) if f.endswith(".fbx") and (not nur or f[:-4] in nur[0]))
     with open(os.path.join(QUELLE, "koepfe.json")) as f:
         vorlage = json.load(f)
+    kostuem = None
     eigen = {}   # Stück -> eigenes Material mit seinen Bildern
     for n in dateien:
         kopf = vorlage.get(n[3:].lower()) if n.startswith("SK_Kopf_") else None
@@ -342,6 +353,8 @@ def bau_import():
             mi = None
             if name in FREMD:
                 mi = next((v for k, v in kellan.items() if k.startswith(FREMD[name])), None)
+            elif name == "Kostuem":                              # Farbe steckt in den UV-Sätzen wie bei den Tieren
+                mi = kostuem = kostuem or kostuem_material()
             elif name == "Haut" and n.startswith("SK_Body"):
                 mi = ak.load(MAT + "/MI_Figur_Haut_Koerper")
             elif name.startswith("Stoff") and n.split("SK_")[-1].split("_")[0] in ("umhang",):
@@ -354,7 +367,13 @@ def bau_import():
             liste.append(s)
         m.set_editor_property("materials", liste)
         try:
-            if not n.startswith(HAARIG):   # Haarkarten zerfallen beim Ausdünnen
+            if n.startswith("SK_Body_K_"):
+                nan = m.get_editor_property("nanite_settings")
+                nan.set_editor_property("enabled", True)
+                nan.set_editor_property("fallback_target", unreal.NaniteFallbackTarget.PERCENT_TRIANGLES)   # Ersatznetz für Raytracing, sonst 60 MB je Person
+                nan.set_editor_property("fallback_percent_triangles", 0.015)
+                m.set_editor_property("nanite_settings", nan)
+            elif not n.startswith(HAARIG):   # Haarkarten zerfallen beim Ausdünnen
                 sms.regenerate_lod(m, 3, True, False)
         except Exception as e:
             ak.warn("LOD %s: %s" % (n, e))

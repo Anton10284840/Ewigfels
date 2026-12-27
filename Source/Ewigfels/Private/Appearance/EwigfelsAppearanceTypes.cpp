@@ -381,6 +381,7 @@ bool EwigfelsLook::ParseCatalogJson(const FString& JsonText, const FString& Sour
 			Option.Kind = LookReadFName(Obj, TEXT("kind"));
 			Option.Morph = LookReadFName(Obj, TEXT("morph"));
 			Obj->TryGetNumberField(TEXT("width"), Option.Width);
+			Obj->TryGetBoolField(TEXT("costume"), Option.bCostume);
 			FString MetaHuman;
 			if (Obj->TryGetStringField(TEXT("metahuman"), MetaHuman) && !MetaHuman.IsEmpty())
 			{

@@ -94,23 +94,23 @@ def look(koerper, kopf, haar, haarfarbe, haut, teile, bart="bart_keiner"):
 
 
 def schueler(koerper, kopf, haar, haarfarbe, haut, farbe):
-    return look(koerper, kopf, haar, haarfarbe, haut, [("oberkoerper", "ober_uniform", "2B2E3A"), ("umhang", "umhang_turm", farbe), ("hals", "hals_schal", farbe)])
+    return look(koerper, kopf, haar, haarfarbe, haut, [("oberkoerper", "kost_schueler" + farbe, None)])
 
 
-GLUT, BLAU, STURM, MOOS = "C2501E", "27407E", "6C7078", "4C6B34"
+GLUT, BLAU, STURM, MOOS = "rot", "blau", "grau", "gruen"
 FARBE = dict(zip(TUERME, (GLUT, BLAU, STURM, MOOS)))
 LEUTE = {
-    "Lio": (T("Lio", "Lio"), 0.96, look("schmal", 3, "locken_kurz", "3A2417", "B07A52", [("oberkoerper", "ober_reisehemd", "D8CDB4"), ("umhang", "umhang_mantel_lang", "4A5A3C"), ("hals", "hals_nichts", None)])),
-    "Edda": (T("Magistra Vornholt", "Magistra Vornholt"), 1.0, look("schmal", 8, "knoten", "8A8680", "DDC0AE", [("oberkoerper", "ober_weste", "4A3A2A"), ("umhang", "umhang_mantel_lang", "2F4A3A"), ("beine", "beine_rock", "2F4A3A")])),
-    "Varga": (T("Rektorin Varga", "Headmistress Varga"), 1.02, look("schmal", 6, "kurz", "E6E4E0", "B08A62", [("oberkoerper", "ober_weste", "1E1A24"), ("umhang", "umhang_mantel_lang", "4B2E5A"), ("beine", "beine_rock", "1E1A24")])),
+    "Lio": (T("Lio", "Lio"), 0.96, look("schmal", 3, "locken_kurz", "3A2417", "B07A52", [("oberkoerper", "kost_lio", None)])),
+    "Edda": (T("Magistra Vornholt", "Magistra Vornholt"), 1.0, look("schmal", 8, "knoten", "8A8680", "DDC0AE", [("oberkoerper", "kost_edda", None)])),
+    "Varga": (T("Rektorin Varga", "Headmistress Varga"), 1.02, look("schmal", 6, "kurz", "E6E4E0", "B08A62", [("oberkoerper", "kost_varga", None)])),
     "Greta": (T("Greta Kohlhammer", "Greta Kohlhammer"), 1.02, schueler("kraeftig", 1, "zwei_zoepfe", "8A3A1C", "E0B296", GLUT)),
     "Jonte": (T("Jonte Weißdorn", "Jonte Weißdorn"), 1.0, schueler("schmal", 5, "kurz", "2A1E16", "C89A74", BLAU)),
     "Fenja": (T("Fenja Brise", "Fenja Brise"), 0.97, schueler("schmal", 4, "locken_kurz", "1C1412", "8A5A3A", STURM)),
     "Hannes": (T("Hannes Wurzel", "Hannes Wurzel"), 1.04, schueler("kraeftig", 12, "kurz", "6A4A2C", "DDB092", MOOS)),
     "Aurelia": (T("Aurelia von Stauffen", "Aurelia von Stauffen"), 0.98, schueler("schmal", 2, "flechtkranz", "E8DDC0", "EBCDB8", BLAU)),
-    "Grell": (T("Meister Grell", "Master Grell"), 1.06, look("kraeftig", 11, "kahl", "8A8680", "5A3A28", [("oberkoerper", "ober_weste", "5A2420"), ("umhang", "umhang_reise", "3A2A20")], "bart_voll_kurz")),
+    "Grell": (T("Meister Grell", "Master Grell"), 1.06, look("kraeftig", 11, "kahl", "8A8680", "5A3A28", [("oberkoerper", "kost_grell", None)], "bart_voll_kurz")),
     "Bertil": (T("Bertil", "Bertil"), 0.95, schueler("schmal", 7, "kurz", "B08A50", "E2B89C", MOOS)),
-    "Ollendorf": (T("Magister Ollendorf", "Magister Ollendorf"), 0.84, look("kraeftig", 9, "kurz", "D8D2C6", "E0B8A0", [("oberkoerper", "ober_strickpulli", "8A5A7A"), ("umhang", "umhang_reise", "3A6A6A"), ("kopf", "kopf_reisemuetze", "C27A2A")])),
+    "Ollendorf": (T("Magister Ollendorf", "Magister Ollendorf"), 0.84, look("kraeftig", 9, "kurz", "D8D2C6", "E0B8A0", [("oberkoerper", "kost_ollendorf", None)])),
     "KesselKlaus": (T("Kessel Klaus", "Kettle Klaus"), 1.0, None),
 }
 

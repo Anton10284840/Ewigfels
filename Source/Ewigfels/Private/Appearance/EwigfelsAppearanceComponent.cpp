@@ -381,6 +381,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 	}
 	const FEwigfelsLookCatalog& Catalog = Sub->GetCatalog();
 	USkeletalMeshComponent* Body = Character->GetMesh();
+	bool bCostume = false;
 
 	if (!bBaseCaptured && Body)
 	{
@@ -394,8 +395,23 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 
 	if (Body)
 	{
-		// Körpertyp: nur tauschen, wenn das Asset da ist (sonst bleibt Mannequin/Platzhalter)
-		if (USkeletalMesh* BodyAsset = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(LookAssetOf(Catalog, EwigfelsLook::Cat::Body, Look.BodyType))))
+		// Ganzes Kostüm angezogen? Dann ist es der Körper, alle anderen Kleidungsstücke bleiben weg.
+		USkeletalMesh* BodyAsset = nullptr;
+		for (const FEwigfelsOutfitPiece& Piece : Look.Outfit)
+		{
+			const FEwigfelsLookOption* Option = Catalog.Find(EwigfelsLook::Cat::Outfit, Piece.Item);
+			if (Option && Option->bCostume)
+			{
+				BodyAsset = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(Option->Asset));
+			}
+		}
+		bCostume = BodyAsset != nullptr;
+		if (!BodyAsset)
+		{
+			BodyAsset = Cast<USkeletalMesh>(EwigfelsSpellVisuals::LoadIfExists(LookAssetOf(Catalog, EwigfelsLook::Cat::Body, Look.BodyType)));
+		}
+		// Nur tauschen, wenn das Asset da ist (sonst bleibt Mannequin/Platzhalter)
+		if (BodyAsset)
 		{
 			if (Body->GetSkeletalMeshAsset() != BodyAsset)
 			{
@@ -488,7 +504,7 @@ void UEwigfelsAppearanceComponent::ApplyVisuals(const FEwigfelsAppearance& Look)
 		// Kleidung
 		for (const FEwigfelsOutfitPiece& Piece : Look.Outfit)
 		{
-			if (USkeletalMeshComponent* Mesh = UpdateAttachedPiece(Piece.Slot, LookAssetOf(Catalog, EwigfelsLook::Cat::Outfit, Piece.Item), Body))
+			if (USkeletalMeshComponent* Mesh = UpdateAttachedPiece(Piece.Slot, bCostume ? FSoftObjectPath() : LookAssetOf(Catalog, EwigfelsLook::Cat::Outfit, Piece.Item), Body))
 			{
 				for (UMaterialInstanceDynamic* Mid : GetMids(Mesh))
 				{

@@ -670,42 +670,67 @@ void AEwigfelsHUD::DrawSpellCluster(AEwigfelsCharacter* Player)
 
 void AEwigfelsHUD::DrawCrosshair(AEwigfelsCharacter* Player)
 {
-	if (Player->GetLockOn()->GetTarget())
-	{
-		return;
-	}
+	// Frei: nur ein feiner Lichtpunkt. Gegner im Ziel: der Ring sitzt auf ihm. Im Kampf mit Kern in der Farbe des Basiszaubers.
 	FVector2D C(Canvas->ClipX * 0.5f, Canvas->ClipY * 0.5f);
-	const UEwigfelsSpellCasterComponent* Caster = Player->GetCaster();
-	const FEwigfelsSpellDef* Spell = Caster->FindSpellDef(Caster->BasicSpell);
-	FLinearColor Tint = Spell ? Spell->Visual.GlowColor : HudGold;
-	// Zielhilfe sichtbar machen: das Fadenkreuz gleitet auf den Gegner, den der Zauber treffen wird
 	const AActor* Aimed = Player->GetAimAssist()->GetTarget();
 	FVector2D Wish = FVector2D::ZeroVector;
 	if (Aimed)
 	{
-		const FVector Screen = Project(Aimed->GetActorLocation() + FVector(0.f, 0.f, 25.f));
-		Wish = Screen.Z > 0.f ? (FVector2D(Screen.X, Screen.Y) - C).GetClampedToMaxSize(S(560.f)) : Wish;
-		Tint = FLinearColor(1.f, 0.35f, 0.25f);
+		const AEwigfelsEnemy* Foe = Cast<AEwigfelsEnemy>(Aimed);
+		const FVector Screen = Project(Foe ? Foe->GetChest() : Aimed->GetActorLocation());
+		if (Screen.Z > 0.f)
+		{
+			Wish = FVector2D(Screen.X, Screen.Y) - C;
+		}
+		else
+		{
+			Aimed = nullptr; // noch hinter der Kamera
+		}
 	}
 	const float Dt = GetWorld()->GetDeltaSeconds();
-	CrosshairShift = FMath::Vector2DInterpTo(CrosshairShift, Wish, Dt, 14.f);
 	CrosshairFocus = FMath::FInterpTo(CrosshairFocus, Aimed ? 1.f : 0.f, Dt, 12.f);
+	CrosshairFight = FMath::FInterpTo(CrosshairFight, Aimed && Player->GetAimAssist()->IsFighting() ? 1.f : 0.f, Dt, 10.f);
+	// Erst hingleiten, dann fest am Gegner
+	CrosshairShift = Aimed && CrosshairFocus > 0.97f ? Wish : FMath::Vector2DInterpTo(CrosshairShift, Wish, Dt, 18.f);
 	C += CrosshairShift;
-	const float R = S(FMath::Lerp(11.f, 8.f, CrosshairFocus));
-	// Leuchtpunkt + vier feine Bögen
-	Glow(C, 0.f, S(8.f), Tint, 0.6f);
-	Disc(C, S(2.2f), FLinearColor(1.f, 1.f, 1.f, 0.95f));
+	Glow(C, 0.f, S(7.f), FLinearColor::White, 0.25f * (1.f - CrosshairFocus));
+	Disc(C, S(FMath::Lerp(2.f, 1.4f, CrosshairFocus)), FLinearColor(1.f, 1.f, 1.f, 0.85f));
+	if (CrosshairFocus < 0.02f)
+	{
+		return;
+	}
+	const FEwigfelsSpellDef* Spell = Player->GetCaster()->FindSpellDef(Player->GetCaster()->BasicSpell);
+	const FLinearColor Core = Spell ? Spell->Visual.GlowColor : HudGold;
+	const float R = S(FMath::Lerp(22.f, 11.f + 2.f * CrosshairFight, CrosshairFocus));
+	const FLinearColor Dark(0.02f, 0.01f, 0.05f, 0.55f * CrosshairFocus);
+	const FLinearColor Light(1.f, 1.f, 1.f, FMath::Lerp(0.6f, 0.95f, CrosshairFight) * CrosshairFocus);
+	Ring(C, R - S(1.2f), R + S(3.4f), 0.f, 1.f, Dark, Dark);
 	for (int32 i = 0; i < 4; ++i)
 	{
-		const float F = i * 0.25f;
-		const FLinearColor Arc = FMath::Lerp(FLinearColor(1.f, 1.f, 1.f, 0.6f), FLinearColor(1.f, 0.45f, 0.35f, 0.95f), CrosshairFocus);
-		Ring(C, R, R + S(1.6f), F + 0.04f, F + 0.21f, Arc, Arc);
+		const float F = 0.125f + i * 0.25f;
+		Ring(C, R, R + S(2.2f), F + 0.022f, F + 0.228f, Light, Light);
+	}
+	if (CrosshairFight > 0.02f)
+	{
+		Glow(C, 0.f, S(10.f), Core, 0.55f * CrosshairFight);
+		Disc(C, S(3.6f) * CrosshairFight, Core);
+		Disc(C, S(1.6f) * CrosshairFight, FLinearColor::White);
+	}
+	if (Player->GetLockOn()->GetTarget())
+	{
+		// Festgehalten: drehende goldene Bögen
+		const float Spin = FMath::Frac(Now() * 0.25f);
+		for (int32 i = 0; i < 3; ++i)
+		{
+			const float F = Spin + i / 3.f;
+			Ring(C, S(19.f), S(21.5f), F, F + 0.2f, WithAlpha(HudGold, 0.95f), WithAlpha(HudGold, 0.95f));
+		}
 	}
 }
 
 void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 {
-	const AActor* Locked = Player->GetLockOn()->GetTarget();
+	const AActor* Focus = Player->GetAimAssist()->IsFighting() ? Player->GetAimAssist()->GetTarget() : nullptr;
 	const float WorldNow = GetWorld()->GetTimeSeconds();
 	const UGameInstance* GI = GetGameInstance();
 	const UEwigfelsSpellSubsystem* Spells = GI ? GI->GetSubsystem<UEwigfelsSpellSubsystem>() : nullptr;
@@ -718,24 +743,25 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 			continue;
 		}
 		const float Dist = FVector::Dist(Enemy->GetActorLocation(), Player->GetActorLocation());
-		const bool bIsLocked = Enemy == Locked;
+		const bool bFocus = Enemy == Focus; // sein Balken steht groß oben in der Mitte, dort bleibt er ruhig
 		const bool bRecentlyHit = WorldNow - Enemy->GetLastHitTime() < 4.f;
 		const bool bFriend = Combat->GetTeam() == EEwigfelsTeam::Player; // Begleiter und Helfer: grüner Balken, nur wenn getroffen
 		if (bFriend && !bRecentlyHit)
 		{
 			continue;
 		}
-		if (Dist > 3000.f || (!bIsLocked && !bRecentlyHit && !Enemy->IsTelegraphing() && Dist > 1200.f))
+		if (Dist > 3000.f || (!bFocus && !bRecentlyHit && !Enemy->IsTelegraphing() && Dist > 1200.f))
 		{
 			continue;
 		}
-		const FVector Screen = Project(Enemy->GetActorLocation() + FVector(0.f, 0.f, 125.f));
-		if (Screen.Z <= 0.f)
+		const FVector Head = Project(Enemy->GetActorLocation() + FVector(0.f, 0.f, 125.f));
+		if (Head.Z <= 0.f && !bFocus)
 		{
 			continue; // hinter der Kamera
 		}
-		const float W = S(bIsLocked ? 120.f : 84.f);
-		const float H = S(bIsLocked ? 9.f : 7.f);
+		const FVector Screen = bFocus ? FVector(Canvas->ClipX * 0.5f, S(112.f), 1.f) : Head;
+		const float W = S(bFocus ? 340.f : 84.f);
+		const float H = S(bFocus ? 9.f : 7.f);
 		const float Frac = Combat->GetMaxHealth() > 0.f ? FMath::Clamp(Combat->GetHealth() / Combat->GetMaxHealth(), 0.f, 1.f) : 0.f;
 		const float X = Screen.X - W * 0.5f;
 		RoundRect(X - S(2.f), Screen.Y - S(2.f), W + S(4.f), H + S(4.f), H, FLinearColor(0.03f, 0.01f, 0.06f, 0.8f));
@@ -754,19 +780,9 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 			Disc(P, S(7.f), Col);
 			Disc(P, S(3.f), FLinearColor(1.f, 1.f, 1.f, 0.9f));
 		}
-		if (bIsLocked)
+		if (bFocus)
 		{
-			TextC(Enemy->GetDisplayName().ToString(), Screen.X, Screen.Y - S(14.f), HudSoft, Small(), 1.f);
-			// Drehende goldene Bögen um die Brust
-			const FVector Chest = Project(Enemy->GetActorLocation() + FVector(0.f, 0.f, 20.f));
-			const FVector2D CC(Chest.X, Chest.Y);
-			const float Spin = FMath::Frac(Now() * 0.25f);
-			Glow(CC, S(16.f), S(10.f), HudGold, 0.35f);
-			for (int32 i = 0; i < 3; ++i)
-			{
-				const float F = Spin + i / 3.f;
-				Ring(CC, S(16.f), S(19.f), F, F + 0.2f, WithAlpha(HudGold, 0.95f), WithAlpha(HudGold, 0.95f));
-			}
+			TextC(Enemy->GetDisplayName().ToString(), Screen.X, Screen.Y - S(15.f), HudSoft, Medium(), 1.f);
 		}
 		// Status-Perlen (Brennen, Gefroren …)
 		float DotX = X + S(5.f);
@@ -779,9 +795,9 @@ void AEwigfelsHUD::DrawEnemies(AEwigfelsCharacter* Player)
 			DotX += S(13.f);
 		}
 		// Vorwarnung: pulsierendes Ausrufezeichen
-		if (Enemy->IsTelegraphing() && !bFriend)
+		if (Enemy->IsTelegraphing() && !bFriend && Head.Z > 0.f)
 		{
-			const FVector2D P(Screen.X, Screen.Y - S(bIsLocked ? 44.f : 30.f));
+			const FVector2D P(Head.X, Head.Y - S(30.f));
 			const bool bRed = Enemy->IsThreatUnblockable();
 			Glow(P, 0.f, S(22.f), bRed ? FLinearColor(1.f, 0.15f, 0.12f) : FLinearColor(1.f, 0.6f, 0.2f), 0.6f + 0.4f * FMath::Sin(Now() * 14.f));
 			TextC(TEXT("!"), P.X, P.Y, bRed ? FLinearColor(1.f, 0.6f, 0.55f) : FLinearColor(1.f, 0.85f, 0.4f), Large(), 1.2f);

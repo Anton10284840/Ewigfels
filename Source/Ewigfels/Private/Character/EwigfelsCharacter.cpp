@@ -73,7 +73,8 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->TargetArmLength = DefaultArmLength;
-	CameraBoom->SocketOffset = FVector(0.f, 48.f, 58.f); // über die rechte Schulter
+	CameraBoom->TargetOffset = FVector(0.f, 0.f, 58.f); // ab Kopfhöhe, sonst schiebt jede niedrige Mauer die Kamera in die Figur
+	CameraBoom->SocketOffset = FVector(0.f, 48.f, 0.f); // über die rechte Schulter
 	CameraBoom->bUsePawnControlRotation = true;
 	CameraBoom->bEnableCameraLag = true;
 	CameraBoom->CameraLagSpeed = 11.f;
@@ -90,7 +91,7 @@ AEwigfelsCharacter::AEwigfelsCharacter(const FObjectInitializer& ObjectInitializ
 	FillLight->SetupAttachment(FollowCamera);
 	FillLight->SetRelativeLocation(FVector(-150.f, 30.f, 60.f));
 	FillLight->SetIntensityUnits(ELightUnits::Lumens);
-	FillLight->SetIntensity(260.f);
+	FillLight->SetIntensity(1000.f);
 	FillLight->SetLightColor(FLinearColor(1.f, 0.93f, 0.85f));
 	FillLight->SetAttenuationRadius(650.f);
 	FillLight->SetCastShadows(false);
@@ -724,11 +725,6 @@ void AEwigfelsCharacter::InputToggleHelp()
 void AEwigfelsCharacter::HandleLockOnChanged(AActor* NewTarget)
 {
 	Caster->SetAimTarget(NewTarget);
-	if (IsLocallyControlled())
-	{
-		bLockedOnReplicated = NewTarget != nullptr;
-		Server_SetLockedOn(NewTarget != nullptr);
-	}
 }
 
 void AEwigfelsCharacter::Server_SetLockedOn_Implementation(bool bLocked)
@@ -812,21 +808,29 @@ void AEwigfelsCharacter::Tick(float DeltaSeconds)
 
 void AEwigfelsCharacter::UpdateRotationMode()
 {
-	const bool bLocked = IsLocallyControlled() ? LockOn->GetTarget() != nullptr : bLockedOnReplicated;
+	const UCharacterMovementComponent* Walk = GetCharacterMovement();
+	// Im Kampf im Stand dem Gegner zugewandt, beim Laufen frei
+	const bool bFaceFoe = IsLocallyControlled() && (LockOn->GetTarget() || (AimAssist->IsFighting() && Walk->GetCurrentAcceleration().IsNearlyZero() && GetVelocity().SizeSquared2D() < FMath::Square(40.0)));
+	if (IsLocallyControlled() && bFaceFoe != bLockedOnReplicated)
+	{
+		bLockedOnReplicated = bFaceFoe;
+		Server_SetLockedOn(bFaceFoe);
+	}
+	const bool bLocked = bLockedOnReplicated;
 	const bool bCasting = Caster->IsCasting() || GetWorld()->GetTimeSeconds() < LocalCastPoseUntil;
 	const bool bDodging = IsDodging();
 	const bool bFacing = !bDodging && (bLocked || bCasting || Caster->IsShieldUp());
 	bStrafing = bFacing || (bTurnWithCamera && !bDodging);
 	GetCharacterMovement()->bOrientRotationToMovement = !bStrafing;
 	GetCharacterMovement()->bUseControllerDesiredRotation = bStrafing;
-	SetBlueprintStrafe(bStrafing);
+	SetBlueprintStrafe(bStrafing, bFacing && GetVelocity().SizeSquared2D() < FMath::Square(40.0));
 	if (UEwigfelsCharacterMovementComponent* Move = GetEwigfelsMovement())
 	{
 		Move->FacingYaw.Reset();
 		if (bFacing)
 		{
 			// Zum Ziel hin, sonst dorthin, wohin die Kamera schaut
-			const AActor* Target = Caster->GetAimTarget();
+			const AActor* Target = bFaceFoe && !bCasting ? AimAssist->GetTarget() : Caster->GetAimTarget();
 			const UEwigfelsCombatComponent* Other = UEwigfelsCombatComponent::Find(Target);
 			const bool bAtTarget = (bLocked || bCasting) && Other && !Other->IsDead();
 			Move->FacingYaw = bAtTarget ? (Target->GetActorLocation() - GetActorLocation()).Rotation().Yaw : GetControlRotation().Yaw;
@@ -834,7 +838,7 @@ void AEwigfelsCharacter::UpdateRotationMode()
 	}
 }
 
-void AEwigfelsCharacter::SetBlueprintStrafe(bool bStrafe)
+void AEwigfelsCharacter::SetBlueprintStrafe(bool bStrafe, bool bTurnInPlace)
 {
 	// Der Blueprint des Beispielprojekts setzt Drehung und Schrittart jedes Bild aus seinem Eingabe-Zustand; ohne das hier drehte er die Figur immer mit der Kamera
 	if (!bStrafeSearched)
@@ -849,12 +853,21 @@ void AEwigfelsCharacter::SetBlueprintStrafe(bool bStrafe)
 					StrafeProperty = *It;
 					StrafeContainer = State->ContainerPtrToValuePtr<void>(this);
 				}
+				else if (It->GetName().StartsWith(TEXT("WantsToAim")))
+				{
+					AimProperty = *It;
+				}
 			}
 		}
 	}
 	if (StrafeProperty)
 	{
 		StrafeProperty->SetPropertyValue_InContainer(StrafeContainer, bStrafe);
+	}
+	if (AimProperty && StrafeContainer)
+	{
+		// Nur beim "Zielen" setzt der Animations-Blueprint im Stand die Füße nach, sonst bleibt der Körper verdreht stehen
+		AimProperty->SetPropertyValue_InContainer(StrafeContainer, bTurnInPlace);
 	}
 }
 
@@ -945,18 +958,14 @@ void AEwigfelsCharacter::UpdateCamera(float DeltaSeconds)
 		TargetArm = DefaultArmLength + 25.f;
 	}
 	// Gegner in Sicht: ruhig etwas zurück, damit die Gruppe ins Bild passt
-	if (AimAssist->GetTarget() || LockOn->GetTarget())
+	if (AimAssist->IsFighting())
 	{
 		CombatViewUntil = GetWorld()->GetTimeSeconds() + 3.f;
 	}
 	if (GetWorld()->GetTimeSeconds() < CombatViewUntil)
 	{
-		TargetArm += 35.f;
-	}
-	if (LockOn->GetTarget())
-	{
-		TargetArm = DefaultArmLength + 60.f;
-		TargetOffset = DefaultSocketOffset + FVector(0.f, 12.f, 12.f);
+		TargetArm = DefaultArmLength + 95.f;
+		TargetOffset = DefaultSocketOffset + FVector(0.f, 14.f, 10.f);
 	}
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, 3.f);
 	CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOffset, DeltaSeconds, 3.f);
