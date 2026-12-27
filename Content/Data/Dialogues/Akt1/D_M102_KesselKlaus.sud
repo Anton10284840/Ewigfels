@@ -2,6 +2,7 @@
 # Vier Brüder, je ein Dialekt/Charakter (AKT1_SCHULLEBEN §3). Text passt sich dem Turm an.
 ===
 [set SpeakerName.KesselKlaus "Kessel Klaus"]
+[set SpeakerName.Player "Du"]
 ===
 [if {flag.Tower_Aschenhain} > 0]
     KesselKlaus: Hmpf. Noch einer. Füße vom Kaminsims, Hände weg vom Deckel, Tee gibt's um sieben. Ich bin Klaus. Der Älteste. Merk dir das.
@@ -23,3 +24,5 @@
     [event emotion `angry`]
     KesselKlaus: HEY! Privatsphäre! Ich guck dir doch auch nicht in die Ohren!
 KesselKlaus: Dein Zimmer ist die Treppe hoch, dritte Tür. Morgen um halb sieben pfeif ich. Laut. Gewöhn dich dran.
+Player: Im Wald gab es kein halb sieben.
+KesselKlaus: Siehst du. Und genau darum gibt es mich.

@@ -111,6 +111,25 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("Etappe 'fehlt' gibt es in der Quest nicht", out)
         self.assertIn("braucht einen spawn", out)
 
+    def test_kurze_saetze(self):
+        self.quest("Q1")
+        text = {"de": "Hallo", "en": "Hello"}
+        (self.tmp / "Content/Data/World/Laeden.json").write_text(json.dumps({"shops": [], "places": {"L_Dorf": {"people": [
+            {"id": "Marta", "name": text, "role": "buerger", "loc": [0, 0, 0]}, {"id": "Stumm", "name": text, "loc": [0, 0, 0]}]}}}), encoding="utf-8")
+        gut = [{"id": "a", "kind": "talk", "who": ["buerger"], "where": ["L_Dorf"], "text": text},
+               {"id": "b", "kind": "tip", "who": ["Marta"], "where": ["Q1/s1"], "objective": "o1", "text": text}, {"id": "c", "kind": "hero_fight", "text": text}]
+        datei = self.tmp / "Content/Data/World/Gerede.json"
+        datei.write_text(json.dumps({"lines": gut}), encoding="utf-8")
+        code, out = run(self.tmp)
+        self.assertEqual(code, 0, out)
+        self.assertIn("'Stumm' hat nichts zu sagen", out)
+        datei.write_text(json.dumps({"lines": gut + [{"id": "a", "kind": "talk", "who": ["Niemand"], "where": ["Q1/fehlt"], "text": {"de": "x" * 81, "en": "x"}},
+                                                     {"id": "d", "kind": "tip", "who": ["Marta"], "where": ["Q1"], "objective": "o9", "text": text}]}), encoding="utf-8")
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        for text in ("fehlt oder ist doppelt", "who 'Niemand' gibt es nicht", "where 'Q1/fehlt' gibt es nicht", "81 Zeichen", "objective 'o9' gibt es dort nicht"):
+            self.assertIn(text, out)
+
     def test_spielzeit(self):
         self.quest("Q1", type="main", duration_min=120)
         code, out = run(self.tmp)

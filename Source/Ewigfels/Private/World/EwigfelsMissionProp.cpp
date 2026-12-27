@@ -8,6 +8,7 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "UI/EwigfelsRuneLock.h"
+#include "World/EwigfelsChatter.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionDirector.h"
 #include "Animation/AnimMontage.h"
@@ -666,6 +667,14 @@ void AEwigfelsMissionProp::RefreshLook()
 		}
 		Flame->SetVisibility(!bDone, true);
 		if (bDone) { Light->SetIntensity(0.f); }
+		if (bDone && !bShownDone)
+		{
+			if (UEwigfelsChatterSubsystem* Chatter = GetWorld()->GetSubsystem<UEwigfelsChatterSubsystem>())
+			{
+				Chatter->HeroSays(Step <= GetDef()->Fizzles ? TEXT("hero_fizzle") : TEXT("hero_rift"), true);
+			}
+		}
+		bShownDone = bDone;
 		return;
 	}
 	const FEwigfelsMissionPuzzle* Puzzle = GetPuzzle();

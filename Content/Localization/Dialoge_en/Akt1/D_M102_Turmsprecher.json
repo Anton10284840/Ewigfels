@@ -38,391 +38,403 @@
    "en": "Lio"
   },
   {
-   "line": 14,
+   "line": 10,
+   "kind": "set",
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "line": 15,
    "kind": "line",
    "de": "Du hast einen GOLEM aus GESCHIRR verhauen. Am ersten Abend. Siehst du, wie die gucken?",
    "en": "You beat up a GOLEM made of CROCKERY. On your first evening. See how they're looking at you?"
   },
   {
-   "line": 15,
+   "line": 16,
    "kind": "line",
    "de": "Vier Türme, und alle wollen dich. Ich bin schon Sturmkamm, aber du musst nicht, nur weil ich unwiderstehlich bin.",
    "en": "Four towers, and they all want you. I'm already Stormcrest, but you don't have to be just because I'm irresistible."
   },
   {
-   "line": 16,
+   "line": 17,
    "kind": "choice",
    "de": "Zu Greta (Aschenhain, Glutorange)",
    "en": "To Greta (Ashgrove, ember orange)"
   },
   {
-   "line": 18,
+   "line": 19,
    "kind": "choice",
    "de": "Zu Jonte (Silberquell, Tiefblau)",
    "en": "To Jonte (Silverspring, deep blue)"
   },
   {
-   "line": 20,
+   "line": 21,
    "kind": "choice",
    "de": "Zu Fenja (Sturmkamm, Sturmgrau und Gelb)",
    "en": "To Fenja (Stormcrest, storm grey and yellow)"
   },
   {
-   "line": 22,
+   "line": 23,
    "kind": "choice",
    "de": "Zu Hannes (Moosgrund, Moosgrün)",
    "en": "To Hannes (Mossdeep, moss green)"
   },
   {
-   "line": 24,
+   "line": 25,
    "kind": "choice",
    "de": "Ich weiß, wo ich hingehöre.",
    "en": "I know where I belong."
   },
   {
-   "line": 29,
+   "line": 30,
    "kind": "line",
    "de": "DU! Du hast das Ding einfach umgehauen! Komm her!",
    "en": "YOU! You just knocked that thing over! Come here!"
   },
   {
-   "line": 30,
+   "line": 31,
    "kind": "line",
    "de": "... Entschuldige. Ich umarm zu fest. Sagen alle. Ich bin Greta, Aschenhain, Ostturm.",
    "en": "... Sorry. I hug too hard. Everyone says so. I'm Greta, Ashgrove, East Tower."
   },
   {
-   "line": 31,
+   "line": 32,
    "kind": "line",
    "de": "Unser Turm wurde von Köhlern und Schmieden gestiftet, nachdem ihr Wald abgebrannt war. Sie haben ihn wieder aufgeforstet. Mit bloßen Händen.",
    "en": "Our tower was founded by charcoal burners and smiths after their forest burned down. They replanted it. With their bare hands."
   },
   {
-   "line": 32,
+   "line": 33,
    "kind": "line",
    "de": "Bei uns gibt man nicht auf. Wir haben einen offenen Kamin, Ambosse als Tische und einen Sessel, der beißt, wenn er dich nicht mag.",
    "en": "We don't give up. We've got an open hearth, anvils for tables and an armchair that bites if it doesn't like you."
   },
   {
-   "line": 33,
+   "line": 34,
    "kind": "line",
    "de": "Frage an dich: Dein Haus brennt ab. Was machst du am nächsten Morgen?",
    "en": "Question for you: your house burns down. What do you do the next morning?"
   },
   {
-   "line": 34,
+   "line": 35,
    "kind": "choice",
    "de": "Ich bau es wieder auf. Besser.",
    "en": "I rebuild it. Better."
   },
   {
-   "line": 35,
+   "line": 36,
    "kind": "line",
    "de": "Ha! Siehst du, das ist Aschenhain-Gerede.",
    "en": "Ha! See, that's Ashgrove talk."
   },
   {
-   "line": 36,
+   "line": 37,
    "kind": "choice",
    "de": "Ich such mir ein neues.",
    "en": "I find a new one."
   },
   {
-   "line": 37,
+   "line": 38,
    "kind": "line",
    "de": "Auch ehrlich. Wir würden dir trotzdem beim Tragen helfen.",
    "en": "Honest, too. We'd still help you carry your things."
   },
   {
-   "line": 38,
+   "line": 39,
    "kind": "choice",
    "de": "Ich frag, wer es angezündet hat.",
    "en": "I ask who set it on fire."
   },
   {
-   "line": 39,
+   "line": 40,
    "kind": "line",
    "de": "Hm. Das klingt eher nach Silberquell. Oder nach Ärger.",
    "en": "Hm. That sounds more like Silverspring. Or like trouble."
   },
   {
-   "line": 43,
+   "line": 44,
    "kind": "line",
    "de": "Moment, ich notiere noch. „Golem, Porzellan, vier Komma zwei Minuten.“ Beachtlich.",
    "en": "One moment, I'm still taking notes. “Golem, porcelain, four point two minutes.” Remarkable."
   },
   {
-   "line": 44,
+   "line": 45,
    "kind": "line",
    "de": "... So. Jonte Weißdorn, Silberquell, Nordturm. Gestiftet von Gelehrten und Sternkundigen.",
    "en": "... There. Jonte Weißdorn, Silverspring, North Tower. Founded by scholars and stargazers."
   },
   {
-   "line": 45,
+   "line": 46,
    "kind": "line",
    "de": "Unser Gemeinschaftsraum liegt unter der Kuppel des Observatoriums. Nachts sieht man beide Monde durch das Glas. Es ist der schönste Raum der Akademie. Das ist keine Meinung, ich habe es gemessen.",
    "en": "Our common room sits beneath the observatory dome. At night you can see both moons through the glass. It's the most beautiful room in the Academy. That's not an opinion, I measured it."
   },
   {
-   "line": 48,
+   "line": 49,
    "kind": "line",
    "de": "Er braucht nicht weiterzureden, Jonte. Silberquell nimmt die Besten. Spätberufene sind selten die Besten.",
    "en": "He needn't go on, Jonte. Silverspring takes the best. Late bloomers are rarely the best."
   },
   {
-   "line": 49,
+   "line": 50,
    "kind": "line",
    "de": "Aurelia, bitte. Das war unhöflich und statistisch falsch.",
    "en": "Aurelia, please. That was rude and statistically wrong."
   },
   {
-   "line": 51,
+   "line": 52,
    "kind": "line",
    "de": "Meine Frage: Wenn du etwas nicht verstehst, was tust du?",
    "en": "My question: when you don't understand something, what do you do?"
   },
   {
-   "line": 52,
+   "line": 53,
    "kind": "choice",
    "de": "Ich lese, bis ich es verstehe.",
    "en": "I read until I understand it."
   },
   {
-   "line": 53,
+   "line": 54,
    "kind": "line",
    "de": "Wunderbar. Du kannst mein Lesezeichen haben. Ich habe vierzehn.",
    "en": "Wonderful. You can have one of my bookmarks. I have fourteen."
   },
   {
-   "line": 54,
+   "line": 55,
    "kind": "choice",
    "de": "Ich probier es aus, bis es klappt.",
    "en": "I keep trying until it works."
   },
   {
-   "line": 55,
+   "line": 56,
    "kind": "line",
    "de": "Das nennt man auch Experiment. Wir mögen Experimente. Nur nicht in der Bibliothek.",
    "en": "That's also called an experiment. We like experiments. Just not in the library."
   },
   {
-   "line": 56,
+   "line": 57,
    "kind": "choice",
    "de": "Ich frag jemanden, der es weiß.",
    "en": "I ask someone who knows."
   },
   {
-   "line": 57,
+   "line": 58,
    "kind": "line",
    "de": "Kluge Wahl. Am besten mich.",
    "en": "Wise choice. Ideally me."
   },
   {
-   "line": 62,
+   "line": 63,
    "kind": "line",
    "de": "Ich wette zwei Rosinenschnecken, dass du am Ende zu uns kommst.",
    "en": "Two raisin buns says you end up with us."
   },
   {
-   "line": 63,
+   "line": 64,
    "kind": "line",
    "de": "Fenja Brise. Sturmkamm, Westturm. Gestiftet von Seeleuten und Bergführern aus Tiedmar.",
    "en": "Fenja Brise. Stormcrest, West Tower. Founded by sailors and mountain guides from Tiedmar."
   },
   {
-   "line": 64,
+   "line": 65,
    "kind": "line",
    "de": "Wir haben Hängematten statt Betten, Fenster, die nie zugehen, und ein Windglockenspiel, das man bis Uferlicht hört.",
    "en": "We've got hammocks instead of beds, windows that never close and wind chimes you can hear all the way to Shorelight."
   },
   {
-   "line": 65,
+   "line": 66,
    "kind": "line",
    "de": "Und mich. Ihr habt mich.",
    "en": "And me. You've got me."
   },
   {
-   "line": 66,
+   "line": 67,
    "kind": "line",
    "de": "Ja. Das steht auch im Kleingedruckten.",
    "en": "Yes. That's in the small print too."
   },
   {
-   "line": 67,
+   "line": 68,
    "kind": "line",
    "de": "Meine Frage: Jemand sagt dir, du darfst etwas nicht. Kein Grund. Einfach nicht.",
    "en": "My question: someone tells you you're not allowed to do something. No reason. Just not."
   },
   {
-   "line": 68,
+   "line": 69,
    "kind": "choice",
    "de": "Dann mach ich's erst recht.",
    "en": "Then I definitely do it."
   },
   {
-   "line": 69,
+   "line": 70,
    "kind": "line",
    "de": "Eine von uns! Ich hab's gewusst. Gib mir die Schnecken, Lio.",
    "en": "One of us! I knew it. Hand over the buns, Lio."
   },
   {
-   "line": 70,
+   "line": 71,
    "kind": "choice",
    "de": "Ich frag nach dem Grund.",
    "en": "I ask for the reason."
   },
   {
-   "line": 71,
+   "line": 72,
    "kind": "line",
    "de": "Auch gut. Laut fragen ist bei uns schon halber Widerstand.",
    "en": "Good too. Asking out loud is half a rebellion with us."
   },
   {
-   "line": 72,
+   "line": 73,
    "kind": "choice",
    "de": "Dann lass ich's.",
    "en": "Then I leave it."
   },
   {
-   "line": 73,
+   "line": 74,
    "kind": "line",
    "de": "Ehrlich? Na gut. Du bist trotzdem eingeladen. Unsere Hängematten sind nicht nachtragend.",
    "en": "Really? Fair enough. You're still invited. Our hammocks don't hold grudges."
   },
   {
-   "line": 77,
+   "line": 78,
    "kind": "line",
    "de": "Du blutest an der Hand. Halt mal still. So.",
    "en": "Your hand is bleeding. Hold still. There."
   },
   {
-   "line": 78,
+   "line": 79,
    "kind": "line",
    "de": "Hier, nimm eine. Die mit der Rosine obendrauf ist die beste. Hab ich heute Morgen gebacken.",
    "en": "Here, take one. The one with the raisin on top is the best. Baked them this morning."
   },
   {
-   "line": 79,
+   "line": 80,
    "kind": "line",
    "de": "Hannes Wurzel, Moosgrund, Südturm. Gestiftet von Hütern und Bauern. Unser Gemeinschaftsraum ist halb in der Erde. Da riecht's nach Kräutern und frischem Brot.",
    "en": "Hannes Wurzel, Mossdeep, South Tower. Founded by keepers and farmers. Our common room is half underground. It smells of herbs and fresh bread."
   },
   {
-   "line": 80,
+   "line": 81,
    "kind": "line",
    "de": "Bei uns muss keiner der Beste sein. Man muss nur da sein, wenn einer fällt.",
    "en": "With us, nobody has to be the best. You just have to be there when someone falls."
   },
   {
-   "line": 81,
+   "line": 82,
    "kind": "line",
    "de": "Meine Frage: Ein Freund hat Mist gebaut. Großen Mist. Was machst du?",
    "en": "My question: a friend has messed up. Badly. What do you do?"
   },
   {
-   "line": 82,
+   "line": 83,
    "kind": "choice",
    "de": "Ich halte zu ihm.",
    "en": "I stand by them."
   },
   {
-   "line": 84,
+   "line": 85,
    "kind": "line",
    "de": "Das ist Moosgrund. So einfach ist das.",
    "en": "That's Mossdeep. Simple as that."
   },
   {
-   "line": 85,
+   "line": 86,
    "kind": "choice",
    "de": "Ich sag ihm die Wahrheit, auch wenn's wehtut.",
    "en": "I tell them the truth, even if it hurts."
   },
   {
-   "line": 86,
+   "line": 87,
    "kind": "line",
    "de": "Das auch. Danach backt man was zusammen.",
    "en": "That too. Then you bake something together."
   },
   {
-   "line": 87,
+   "line": 88,
    "kind": "choice",
    "de": "Kommt drauf an, wie groß der Mist ist.",
    "en": "Depends how badly they messed up."
   },
   {
-   "line": 88,
+   "line": 89,
    "kind": "line",
    "de": "Hm. Fair. Ein bisschen Moos bleibt trotzdem an dir hängen.",
    "en": "Hm. Fair. A bit of moss will still stick to you."
   },
   {
-   "line": 93,
+   "line": 94,
+   "kind": "line",
+   "de": "Ich hab noch nie irgendwo dazugehört. Also gut. Tief Luft holen.",
+   "en": "I have never belonged anywhere. All right then. Deep breath."
+  },
+  {
+   "line": 95,
    "kind": "line",
    "de": "Und? DU suchst aus, nicht der Turm. Hand auf die Glocke, sie gibt eine Rune dazu, fertig.",
    "en": "So? YOU choose, not the tower. Hand on the bell, it adds a rune, done."
   },
   {
-   "line": 94,
+   "line": 96,
    "kind": "choice",
    "de": "Aschenhain.",
    "en": "Ashgrove."
   },
   {
-   "line": 96,
+   "line": 98,
    "kind": "line",
    "de": "JA! Komm her, ich muss dich jetzt umarmen, das ist Pflicht.",
    "en": "YES! Come here, I have to hug you now, it's mandatory."
   },
   {
-   "line": 97,
+   "line": 99,
    "kind": "choice",
    "de": "Silberquell.",
    "en": "Silverspring."
   },
   {
-   "line": 99,
+   "line": 101,
    "kind": "line",
    "de": "Herzlich willkommen. Ich hab dir schon ein Lesezeichen reserviert.",
    "en": "A warm welcome. I've already reserved a bookmark for you."
   },
   {
-   "line": 100,
+   "line": 102,
    "kind": "line",
    "de": "... Na schön. Dann sitzen wir eben am selben Tisch.",
    "en": "... Very well. Then we'll just have to sit at the same table."
   },
   {
-   "line": 101,
+   "line": 103,
    "kind": "choice",
    "de": "Sturmkamm.",
    "en": "Stormcrest."
   },
   {
-   "line": 104,
+   "line": 106,
    "kind": "line",
    "de": "Schnecken, Lio. Her damit.",
    "en": "Buns, Lio. Hand them over."
   },
   {
-   "line": 105,
+   "line": 107,
    "kind": "line",
    "de": "Ich hab nie gegen dich gewettet! Ich hab auf dich gewettet!",
    "en": "I never bet against you! I bet on you!"
   },
   {
-   "line": 106,
+   "line": 108,
    "kind": "choice",
    "de": "Moosgrund.",
    "en": "Mossdeep."
   },
   {
-   "line": 108,
+   "line": 110,
    "kind": "line",
    "de": "Schön! Ich mach dir heute Abend ein Bett direkt am Ofen klar.",
    "en": "Lovely! I'll make you up a bed right by the oven tonight."
   },
   {
-   "line": 111,
+   "line": 113,
    "kind": "line",
    "de": "Na los, deine Glocke wartet. Hand drauf!",
    "en": "Go on, your bell is waiting. Hand on it!"

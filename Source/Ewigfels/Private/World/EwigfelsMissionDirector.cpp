@@ -8,10 +8,12 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
 #include "Ewigfels.h"
+#include "Inventory/EwigfelsInventorySubsystem.h"
 #include "Magic/EwigfelsSpellCasterComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Save/EwigfelsSaveSubsystem.h"
+#include "World/EwigfelsChatter.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionProp.h"
 #include "World/EwigfelsStoryNPC.h"
@@ -544,6 +546,8 @@ void AEwigfelsMissionDirector::SpawnEnemies(const FEwigfelsMissionDef& Def)
 			ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn))
 		{
 			Enemy->SetCreatureId(E.Creature);
+			EEwigfelsSpellCategory Ward = EEwigfelsSpellCategory::None;
+			if (!E.Ward.IsEmpty() && EwigfelsSpells::ParseCategory(E.Ward, Ward)) { Enemy->SetStartWard(Ward); }
 			UGameplayStatics::FinishSpawningActor(Enemy, At);
 			Enemies.Add(i, Enemy);
 		}
@@ -1068,6 +1072,30 @@ void AEwigfelsMissionDirector::HandleQuestEvent(FName QuestId, EEwigfelsQuestEve
 		&& Def.Type == EEwigfelsQuestType::Main)
 	{
 		QueueMissionBanner(QuestId, false, nullptr); // Folgemission ohne fertige Welt: ehrlich ansagen
+	}
+	// Kommt vor dem Etappenwechsel, darum stimmen Etappe und Zähler hier noch
+	const FEwigfelsQuestProgress* Progress = Event == EEwigfelsQuestEvent::ObjectiveUpdated && QuestId == MissionId ? GetProgress() : nullptr;
+	const FEwigfelsStageDef* Stage = Progress && Progress->StageId == StageId ? Quest.FindStage(StageId) : nullptr;
+	const FEwigfelsObjectiveDef* Objective = Stage
+		? Stage->Objectives.FindByPredicate([StageOrObjective](const FEwigfelsObjectiveDef& O) { return O.Id == StageOrObjective; }) : nullptr;
+	if (!Objective || Progress->ObjectiveCounts.FindRef(Objective->Id) < Objective->Count)
+	{
+		return;
+	}
+	Multicast_ObjectiveDone(Objective->Id);
+	UEwigfelsInventorySubsystem* Bag = Objective->Gold > 0 ? GetGameInstance()->GetSubsystem<UEwigfelsInventorySubsystem>() : nullptr;
+	if (Bag)
+	{
+		Bag->AddGold(Objective->Gold);
+		Multicast_Say(FText::Format(LOCTEXT("BonusDone", "Freiwilliges Ziel geschafft: +{0} Kronen"), Objective->Gold), 4.f);
+	}
+}
+
+void AEwigfelsMissionDirector::Multicast_ObjectiveDone_Implementation(FName ObjectiveId)
+{
+	if (UEwigfelsChatterSubsystem* Chatter = GetWorld()->GetSubsystem<UEwigfelsChatterSubsystem>())
+	{
+		Chatter->ObjectiveDone(ObjectiveId);
 	}
 }
 

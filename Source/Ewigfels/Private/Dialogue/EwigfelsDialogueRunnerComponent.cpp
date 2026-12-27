@@ -1,6 +1,7 @@
 // Copyright Ewigfels. Alle Rechte vorbehalten.
 
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
+#include "Appearance/EwigfelsAppearanceComponent.h"
 #include "Camera/EwigfelsDialogueCameraComponent.h"
 #include "Character/EwigfelsCharacter.h"
 #include "Dialogue/EwigfelsDialogueBridge.h"
@@ -8,14 +9,18 @@
 #include "Magic/EwigfelsSpellVisuals.h"
 #include "Quest/EwigfelsQuestSubsystem.h"
 #include "Save/EwigfelsSaveSubsystem.h"
+#include "World/EwigfelsChatter.h"
 #include "World/EwigfelsMissionProp.h"
 #include "World/EwigfelsStoryNPC.h"
+#include "Components/AudioComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "SUDSDialogue.h"
 #include "SUDSScript.h"
+#include "Sound/SoundBase.h"
+#include "TimerManager.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsDialogueRunner"
 
@@ -162,12 +167,28 @@ void UEwigfelsDialogueRunnerComponent::Refresh()
 	bFirstLine = false;
 	NextCamera = NAME_None;
 	NextIntensity = 0.3f;
+	PlayVoice(View.bPlayerSpeaks ? GetOwner() : FindSpeaker(SpeakerId), SpeakerId, View.Text);
+}
+
+void UEwigfelsDialogueRunnerComponent::PlayVoice(const AActor* Speaker, const FString& SpeakerId, const FText& Text)
+{
+	if (Voice.IsValid())
+	{
+		Voice->Stop();
+	}
+	const UEwigfelsAppearanceComponent* Look = SpeakerId == DialoguePlayerId ? GetOwner()->FindComponentByClass<UEwigfelsAppearanceComponent>() : nullptr;
+	Voice = EwigfelsVoice::Play(Speaker, EwigfelsVoice::DialogueId(SpeakerId, Text), Look ? Look->GetVoice() : NAME_None);
 }
 
 void UEwigfelsDialogueRunnerComponent::Advance()
 {
 	if (!Dialogue)
 	{
+		return;
+	}
+	if (PendingChoice != INDEX_NONE)
+	{
+		if (GetWorld()->GetRealTimeSeconds() - LineShownAt >= DialogueLineGuard) { TakePendingChoice(); }
 		return;
 	}
 	if (View.Choices.Num() > 0)
@@ -184,6 +205,37 @@ void UEwigfelsDialogueRunnerComponent::Advance()
 void UEwigfelsDialogueRunnerComponent::Choose(int32 Index)
 {
 	if (Dialogue && View.Choices.IsValidIndex(Index) && GetWorld()->GetRealTimeSeconds() - LineShownAt >= DialogueChoiceGuard)
+	{
+		const FText Said = View.Choices[Index];
+		PendingChoice = Index;
+		if (Said.ToString().StartsWith(TEXT("(")))
+		{
+			TakePendingChoice(); // stumme Handlung: "(Nicken)"
+			return;
+		}
+		// Die Spielfigur sagt ihre Antwort selbst
+		View.Speaker = LOCTEXT("You", "Du");
+		View.Text = Said;
+		View.bPlayerSpeaks = true;
+		View.Choices.Reset();
+		View.Selected = 0;
+		LineShownAt = GetWorld()->GetRealTimeSeconds();
+		if (UEwigfelsDialogueCameraComponent* Camera = GetCamera())
+		{
+			Camera->SetShot(UEwigfelsDialogueCameraComponent::ChooseShot(FEwigfelsDialogueLine(), false), false);
+		}
+		PlayVoice(GetOwner(), DialoguePlayerId, Said);
+		const float Seconds = FMath::Max(EwigfelsVoice::ReadSeconds(Said), Voice.IsValid() && Voice->Sound ? FMath::Min(Voice->Sound->GetDuration() + 0.2f, 12.f) : 0.f);
+		GetWorld()->GetTimerManager().SetTimer(ChoiceTimer, this, &UEwigfelsDialogueRunnerComponent::TakePendingChoice, Seconds, false);
+	}
+}
+
+void UEwigfelsDialogueRunnerComponent::TakePendingChoice()
+{
+	GetWorld()->GetTimerManager().ClearTimer(ChoiceTimer);
+	const int32 Index = PendingChoice;
+	PendingChoice = INDEX_NONE;
+	if (Dialogue && Index != INDEX_NONE)
 	{
 		Dialogue->Choose(Index);
 		Refresh();
@@ -204,6 +256,9 @@ void UEwigfelsDialogueRunnerComponent::Finish()
 	Dialogue = nullptr;
 	View = FEwigfelsDialogueView();
 	MainPartner.Reset();
+	PendingChoice = INDEX_NONE;
+	if (const UWorld* World = GetWorld()) { World->GetTimerManager().ClearTimer(ChoiceTimer); }
+	if (Voice.IsValid()) { Voice->Stop(); }
 	if (UEwigfelsDialogueCameraComponent* Camera = GetCamera())
 	{
 		Camera->EndDialogue();
@@ -234,6 +289,14 @@ void UEwigfelsDialogueRunnerComponent::Server_UseProp_Implementation(AEwigfelsMi
 	if (Prop)
 	{
 		Prop->Use(Cast<APawn>(GetOwner())); // prüft Reichweite und Zustand selbst
+	}
+}
+
+void UEwigfelsDialogueRunnerComponent::Server_Chat_Implementation(AEwigfelsStoryNPC* Npc)
+{
+	if (Npc && FVector::DistSquared(Npc->GetActorLocation(), GetOwner()->GetActorLocation()) < FMath::Square(600.f))
+	{
+		Npc->Chat(Cast<APawn>(GetOwner()));
 	}
 }
 

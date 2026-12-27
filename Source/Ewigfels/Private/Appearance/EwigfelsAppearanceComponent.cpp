@@ -324,6 +324,15 @@ void UEwigfelsAppearanceComponent::SetAppearanceAuthority(const FEwigfelsAppeara
 	}
 }
 
+FName UEwigfelsAppearanceComponent::GetVoice() const
+{
+	if (Figure == TEXT("Kind"))
+	{
+		return TEXT("kind");
+	}
+	return Appearance.Pronouns == EEwigfelsPronouns::Sie ? FName(TEXT("f")) : Appearance.Pronouns == EEwigfelsPronouns::Er ? FName(TEXT("m")) : NAME_None;
+}
+
 void UEwigfelsAppearanceComponent::SetFigureAuthority(FName NewFigure)
 {
 	if (Figure != NewFigure)

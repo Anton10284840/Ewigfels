@@ -97,6 +97,10 @@ protected:
 	UFUNCTION(NetMulticast, Reliable)
 	void Multicast_Say(const FText& Text, float Seconds);
 
+	/** Ziel eben geschafft: die eigene Spielfigur sagt etwas dazu (Gerede.json, hero_done). */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_ObjectiveDone(FName ObjectiveId);
+
 	UPROPERTY(VisibleAnywhere, Category = "Ewigfels|Mission")
 	TObjectPtr<USceneComponent> Root;
 
@@ -116,9 +120,9 @@ private:
 	void CheckConditions(const FEwigfelsMissionDef* Def);
 	/** Gegner der Etappe, Welle für Welle. */
 	void SpawnEnemies(const FEwigfelsMissionDef& Def);
-	/** Dinge der Etappe, auch solche, die erst nach einem Ziel erscheinen ("after"). */
 	/** Figur (Kind/eigene) und Zaubersperre der Etappe an alle Spieler geben, auch an später dazugekommene. */
 	void SyncPlayers(const FEwigfelsMissionStage* Stage);
+	/** Dinge der Etappe, auch solche, die erst nach einem Ziel erscheinen ("after"). */
 	void SpawnProps(const FEwigfelsMissionDef& Def);
 	/** Ist das Ziel aus "after" erledigt (oder keins gesetzt)? */
 	bool IsUnlocked(FName After) const { return After.IsNone() || IsObjectiveDone(After); }

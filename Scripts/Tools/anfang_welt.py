@@ -154,7 +154,7 @@ def main():
         {"id": LAGER, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "delay": 3, "fog": 1.5, "rescue_z": FZ - 900,
          "say": T("Acht Jahre später. Der Wald ist dein Zuhause. Und heute klappt das mit dem Feuer.", "Eight years later. The forest is your home. And today the fire thing will work.")},
         {"id": ENTDECKT, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "checkpoint": True, "delay": 1.5, "fog": 1.5, "rescue_z": FZ - 900,
-         "say": T("Dein Feuer hat sie angelockt. Weiße Masken zwischen den Bäumen!", "Your fire has drawn them in. White masks between the trees!")},
+         "say": T("Weiße Masken! Leuchtet ihr Schild violett: Kraftzauber. Gelb: Kontrolle. Rot: Schaden.", "White masks! If their shield glows violet: force spell. Yellow: control. Red: damage.")},
         {"id": EDDA, "spawn": im_wald(LAGER_X - 5), "yaw": round(wald.weg_yaw(LAGER_X - 5)), "checkpoint": True, "delay": 1, "fog": 1.5, "rescue_z": FZ - 900, "say": T("Jemand klatscht. Langsam. Einmal.", "Someone claps. Slowly. Once.")},
         {"id": "s1_boot", "spawn": [0, -50400, -3880], "yaw": 90, "fog": 2.6, "rescue_z": -3960, "delay": 0.4, "say": T("Da ist das Boot! Edda hält sie auf, aber nicht alle. RENN!", "There is the boat! Edda is holding them off, but not all of them. RUN!")},
         {"id": "s2_lio", "fog": 2.6, "rescue_z": -3960},
@@ -188,6 +188,8 @@ def main():
          "solved": T("Ein Ring aus Feuer. Sie weichen zurück.", "A ring of fire. They shrink back."), "hint": T("Tipp: Erst die Pilzbrut wegschubsen, dann in einem Zug im Kreis laufen.", "Tip: Push the sporelings away first, then run the circle in one go.")},
         {"id": "Irrlichter", "report": "interact", "target": "Irrlichter", "seconds": 9, "fail": T("Der Nebel schluckt sie wieder. Schneller!", "The fog swallows them again. Faster!"),
          "solved": T("Der Nebel reißt auf. Eine Stimme, ganz leise: „Hier entlang.“", "The fog tears open. A voice, very quiet: “This way.”"), "hint": T("Tipp: Stell dich in die Mitte des Boots und dreh dich reihum.", "Tip: Stand in the middle of the boat and turn in a circle.")},
+        {"id": "Wegfeuer", "report": "interact", "target": "Wegfeuer", "seconds": 40, "fail": T("Die Wegfeuer sind wieder aus. Schneller zum nächsten!", "The way fires are out again. Get to the next one faster!"),
+         "solved": T("Der ganze Weg leuchtet. Lio jubelt.", "The whole path is glowing. Lio cheers."), "hint": T("Tipp: Räum erst den Weg frei, dann lauf alle drei am Stück ab.", "Tip: Clear the path first, then run all three in one go.")},
         {"id": "Torlicht", "report": "interact", "target": "Torlaternen", "seconds": 14, "fail": T("Aus! Alle drei müssen gleichzeitig brennen.", "Out! All three must burn at the same time."),
          "solved": T("Das Tor erwacht. Und jemand tritt aus dem Schatten.", "The gate awakens. And someone steps out of the shadows."), "hint": T("Tipp: Räum erst die Häscher weg, dann bleibt dir ein Moment für die Laternen.", "Tip: Clear the Seizers first, then you have a moment for the lanterns.")},
     ]
@@ -207,6 +209,11 @@ def main():
         {"id": "Bootslaterne", "kind": "lantern", "report": "cast", "target": "A_Funkenschnipp", "marker": "M101_Bootslaterne", "prompt": T("Schnippen", "Snap your fingers"), "spots": [[0, -37740, -3920]], "steps": 3,
          "says": [T("Lio: „Hey! Wer hat dir DAS beigebracht?“", "Lio: “Hey! Who taught you THAT?”"), T("Lio: „Ein Baum? Du nimmst mich auf den Arm.“", "Lio: “A tree? You're pulling my leg.”"), T("Sie brennt! In deiner Farbe.", "It's lit! In your colour.")], "flame_height": 130, "stages": ["s3_laterne"]},
     ]
+    for i, (x, quer) in enumerate(((34, 3.4), (74, -3.6), (116, 3.4))):   # freiwillig: die Kerzen sind dem Kind nachgeflogen
+        props.append({"id": f"Waldkerze_{i + 1}", "kind": "moth", "report": "interact", "target": "Kerzen_Wald", "marker": "M101_Waldkerze", "prompt": T("Kerze fangen", "Catch the candle"), "spots": [im_wald(x, quer, 1.5), im_wald(x + 6, -quer, 1.6)], "steps": 2,
+                      "says": [T("Sie hat Angst. Du auch.", "It is scared. So are you."), T("Ab in die Jacke!", "Into your jacket!")], "stages": FLUCHT})
+    for i, (x, y) in enumerate(((9750, -330), (8050, -690), (6950, -130))):   # freiwillig: Wegfeuer, während gekämpft wird
+        props.append({"id": f"Wegfeuer_{i + 1}", "kind": "lantern", "puzzle": "Wegfeuer", "marker": "M101_Wegfeuer", "prompt": T("Wegfeuer anschnippen", "Light the way fire"), "spots": [[x, y, 0]], "ground": True, "mesh": SCHALE, "flame_height": 72, "stages": WEG[:1]})
     for i, (x, quer) in enumerate(((-4.2, -4), (-4.2, 4), (4.2, 4), (4.2, -4))):
         props.append({"id": f"Lagerschale_{i + 1}", "kind": "lantern", "puzzle": "Lagerkreis", "after": "o_feuer", "marker": "M101_Lagerschale", "prompt": T("Feuerschale anschnippen", "Light the fire bowl"), "spots": [im_wald(LAGER_X + x, quer)], "mesh": SCHALE, "flame_height": 72, "stages": [LAGER]})
     for i, (x, y) in enumerate(((-190, -38130), (190, -38130), (-190, -37880), (190, -37880))):
@@ -227,12 +234,18 @@ def main():
     enemies += [gegner("Haescher", im_wald(x, q), flucht, after="o_wald1") for x, q in ((63, -3.2), (66, 3.0))]
     enemies += [gegner("Haescher", im_wald(x, q), flucht, after="o_wald2") for x, q in ((107, -2.5), (108, 0), (107, 2.5))]
     enemies += [gegner("Pilzbrut", im_wald(LAGER_X + x, q), LAGER, after="o_feuer", until="o_brut", respawn=5) for x, q in ((9, -2), (9.5, 1.5), (-9, 2), (-9.5, -1.5))]
-    enemies += [gegner("Haescher", im_wald(LAGER_X + x, q), ENTDECKT, w) for x, q, w in ((10, -1.5, 0), (10.5, 1.5, 0), (-10, 0, 0), (10, 0, 1), (11, -2, 1), (-10, 1.5, 1), (-10.5, -1.5, 1))]
+    enemies += [gegner("Pilzbrut_Mutter", im_wald(LAGER_X + 13, 0), LAGER, after="o_feuer")]   # freiwillig
+    # Drei Wellen, jede mit einer Siegelmaske in einer anderen Farbe
+    enemies += [gegner("Haescher", im_wald(LAGER_X + x, q), ENTDECKT, w) for x, q, w in ((10, -1.5, 0), (-10, 0, 0), (10, 0, 1), (11, -2, 1), (-10, 1.5, 1), (10, 1, 2), (-10, -1.5, 2))]
+    enemies += [gegner("Haescher_Siegel", im_wald(LAGER_X + x, q), ENTDECKT, w, ward=farbe) for x, q, w, farbe in ((10.5, 1.5, 0, "kraft"), (-10.5, -1.5, 1, "kontrolle"), (11, -1, 2, "schaden"))]
+    enemies += [gegner("Haescher_Netz", im_wald(LAGER_X + x, q), ENTDECKT, w) for x, q, w in ((12, 2, 1), (-12, 1, 2))]
     enemies += [gegner("Haescher", (x, -50700, -3872), steg, until="o_steg", respawn=5) for x in (-120, 120)] + [gegner("Haescher", (0, -49050, -3880), steg)]
     enemies += [gegner("Pilzbrut", o, tor) for o in ((9500, -658, 0), (9250, -510, 0), (9380, -380, 0))]
     enemies += [gegner("Haescher", o, tor, 1) for o in ((8000, -600, 0), (7900, -380, 0))] + [gegner("Pilzbrut", (8100, -480, 0), tor, 1)]
     enemies += [gegner("Haescher", o, tor, 2) for o in ((6900, -480, 0), (6850, -260, 0), (6750, -380, 0))]
+    enemies += [gegner("Haescher_Netz", (7700, -470, 0), tor, 1), gegner("Schildtraeger", (6950, -370, 0), tor, 2), gegner("Haescher_Siegel", (6700, -300, 0), tor, 2, ward="kontrolle")]
     enemies += [gegner("Haescher", o, WEG[1], until="o_torlicht", respawn=7) for o in ((5100, -350, 0), (5150, 220, 0))]
+    enemies += [gegner("Haescher_Siegel", (5050, -60, 0), WEG[1], until="o_torlicht", respawn=12, ward="kraft")]
     enemies += [gegner("Haescher_Kord", (5250, -80, 0), WEG[1], 1, after="o_torlicht")]
 
     welt = {k: v for k, v in alt.items() if k not in ("stages", "npcs", "props", "puzzles", "zones", "enemies", "reward_lines", "scenery", "lights")}

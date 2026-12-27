@@ -73,6 +73,11 @@ struct EWIGFELS_API FEwigfelsMissionNpc
 	float WalkSpeed = 220.f;
 	/** Führt den Spieler: läuft die Punkte ab und wartet, wenn er zurückbleibt. */
 	TArray<FVector> Path;
+	/** Spaziert die Punkte im Kreis ab, statt zu führen. */
+	bool bLoop = false;
+	/** Rolle für kurze Sätze ("buerger", "schueler" …, Gerede.json) und Stimme der Aufnahme ("f"/"m"). */
+	FName Role;
+	FName Voice;
 	TArray<FName> Stages;
 	FString If;
 
@@ -187,6 +192,8 @@ struct EWIGFELS_API FEwigfelsMissionEnemy
 	/** Nachschub: kommt nach Respawn Sekunden wieder, bis dieses Ziel erledigt ist. */
 	FName Until;
 	float Respawn = 6.f;
+	/** Farbiger Schild ("kraft", "kontrolle", "schaden"). Leer = wie bei der Kreatur. */
+	FString Ward;
 	TArray<FName> Stages;
 	FString If;
 };

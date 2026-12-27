@@ -16,7 +16,8 @@ struct FEwigfelsMissionNpc;
 /**
  * Figur einer Mission mit SUDS-Dialog (Daten: Content/Data/World/Missionen/<Quest>.json).
  * Aussehen aus dem Katalog des Charakter-Editors; fehlen die Modelle, steht der Platzhalter da.
- * Mit "path" führt sie den Spieler und wartet, wenn er zurückbleibt. Bewegung rechnet der Server.
+ * Ohne offenes Gespräch sagt sie einen kurzen Satz (Gerede.json), bleibt dabei stehen und dreht sich zum Spieler.
+ * Mit "loop" spaziert sie, mit "path" führt sie den Spieler und wartet, wenn er zurückbleibt. Bewegung rechnet der Server.
  */
 UCLASS(NotPlaceable)
 class EWIGFELS_API AEwigfelsStoryNPC : public ACharacter, public IEwigfelsInteractable
@@ -41,6 +42,15 @@ public:
 
 	/** Hat dieses Gespräch gerade ein offenes Ziel (und ist die Vorbedingung erledigt)? */
 	bool CanTalk() const;
+
+	/** Hat die Figur kurze Sätze? */
+	bool CanChat() const;
+
+	/** Nur Server: stehen bleiben, zum Spieler drehen, kurzer Wortwechsel. */
+	void Chat(APawn* Player);
+
+	/** Nur Server: einzelner Zuruf ohne Gruß der Spielfigur, die Figur hält kurz an ("bump" = angerempelt, "shop" = am Stand). */
+	void Say(FName Kind, APawn* Player);
 
 	/** Vom Boden bis zur Kapselmitte (Spawn-Höhe). */
 	static float HalfHeightOf(const FEwigfelsMissionNpc& Def);
@@ -70,9 +80,24 @@ protected:
 
 	virtual const FEwigfelsMissionNpc* GetDef() const;
 
+	/** Spielfigur grüßt (wahlweise), Figur antwortet, Spielfigur sagt noch etwas. Zeiten rechnet jede Maschine selbst. */
+	UFUNCTION(NetMulticast, Unreliable)
+	void Multicast_Chat(FName GreetId, FName LineId, APawn* Player);
+
 private:
+	void ShowChatLine(FName LineId, bool bHeroAnswer, TWeakObjectPtr<APawn> Player);
+	void Stroll(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance);
 	void BuildBody(const FEwigfelsMissionNpc& Def);
 	const APawn* FindNearestPlayer(float& OutDistance) const;
 
 	int32 PathIndex = 0;
+	/** Steht im Gespräch bis dahin, mit dieser Person. */
+	float HoldUntil = 0.f;
+	TWeakObjectPtr<APawn> HoldWith;
+	TArray<FName> UsedLines;
+	/** Spazieren: Pause am Punkt, seit wann es nicht weitergeht. */
+	float RestUntil = 0.f;
+	float StuckSince = -1.f;
+	FTimerHandle ChatTimer;
+	FTimerHandle AnswerTimer;
 };

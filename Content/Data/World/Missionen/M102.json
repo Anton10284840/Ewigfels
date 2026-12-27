@@ -34,6 +34,7 @@
   ],
   "props": [
     {"id": "Speisestein", "kind": "lantern", "report": "cast", "target": "A_Tischlied", "prompt": {"de": "Tischzauber mitzeichnen", "en": "Trace the Table Charm"}, "spots": [[-30000, -60000, -3000]], "marker": "M102_Speisestein", "strokes": 3, "flame_height": 118, "says": [{"de": "Die Teller heben ab! Moment. Warum haben die ZÄHNE?", "en": "The platters take off! Hang on. Why do they have TEETH?"}], "stages": ["s1_halle"]},
+    {"id": "Terrine", "kind": "runner", "report": "interact", "target": "Suppenterrine", "prompt": {"de": "Suppenschüssel packen", "en": "Grab the soup tureen"}, "spots": [[-29565, -60000, -3000], [-29623, -59782, -3000], [-29782, -59623, -3000], [-30000, -59565, -3000], [-30218, -59623, -3000], [-30377, -59782, -3000], [-30435, -60000, -3000], [-30377, -60218, -3000], [-30218, -60377, -3000], [-30000, -60435, -3000], [-29782, -60377, -3000], [-29623, -60218, -3000]], "marker": "M102_Terrine", "after": "o_tischlied", "mesh": "/Game/Environment/Kesselbrunn/SM_Kessel_Topf.SM_Kessel_Topf", "speed": 430, "home": [-30000, -60120, -3000], "flame_height": 70, "says": [{"de": "Schwapp. Die Suppe gehört jetzt dir. Größtenteils.", "en": "Slosh. The soup is yours now. Most of it."}], "stages": ["s1_halle"]},
     {"id": "Bannschale_1", "kind": "lantern", "puzzle": "Bannschalen", "links": ["Bannschale_2", "Bannschale_5"], "lit": true, "after": "o_teller", "marker": "M102_Bannschale", "prompt": {"de": "Feuerschale umschalten", "en": "Switch the fire bowl"}, "spots": [[-29700, -60000, -3000]], "mesh": "/Game/Environment/Academy/SM_Akad_Schale.SM_Akad_Schale", "flame_height": 72, "stages": ["s1_halle"]},
     {"id": "Bannschale_2", "kind": "lantern", "puzzle": "Bannschalen", "links": ["Bannschale_3", "Bannschale_1"], "lit": true, "after": "o_teller", "marker": "M102_Bannschale", "prompt": {"de": "Feuerschale umschalten", "en": "Switch the fire bowl"}, "spots": [[-29907, -59715, -3000]], "mesh": "/Game/Environment/Academy/SM_Akad_Schale.SM_Akad_Schale", "flame_height": 72, "stages": ["s1_halle"]},
     {"id": "Bannschale_3", "kind": "lantern", "puzzle": "Bannschalen", "links": ["Bannschale_4", "Bannschale_2"], "lit": true, "after": "o_teller", "marker": "M102_Bannschale", "prompt": {"de": "Feuerschale umschalten", "en": "Switch the fire bowl"}, "spots": [[-30243, -59824, -3000]], "mesh": "/Game/Environment/Academy/SM_Akad_Schale.SM_Akad_Schale", "flame_height": 72, "stages": ["s1_halle"]},
@@ -57,17 +58,18 @@
     {"creature": "Tollteller", "loc": [-29634, -59867, -2988], "wave": 0, "after": "o_tischlied", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29873, -59631, -2988], "wave": 0, "after": "o_tischlied", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-30207, -59669, -2988], "wave": 0, "after": "o_tischlied", "stages": ["s1_halle"]},
-    {"creature": "Tollteller", "loc": [-30387, -59952, -2988], "wave": 0, "after": "o_tischlied", "stages": ["s1_halle"]},
+    {"creature": "Tollteller", "loc": [-30387, -59952, -2988], "wave": 0, "after": "o_tischlied", "ward": "kraft", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-30281, -60271, -2988], "wave": 1, "after": "o_tischlied", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29966, -60389, -2988], "wave": 1, "after": "o_tischlied", "stages": ["s1_halle"]},
-    {"creature": "Tollteller", "loc": [-29677, -60218, -2988], "wave": 1, "after": "o_tischlied", "stages": ["s1_halle"]},
+    {"creature": "Tollteller", "loc": [-29677, -60218, -2988], "wave": 1, "after": "o_tischlied", "ward": "kontrolle", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29800, -59654, -2988], "wave": 0, "after": "o_teller", "until": "o_schalen", "respawn": 6, "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-30400, -60000, -2988], "wave": 0, "after": "o_teller", "until": "o_schalen", "respawn": 6, "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29800, -60346, -2988], "wave": 0, "after": "o_teller", "until": "o_schalen", "respawn": 6, "stages": ["s1_halle"]},
     {"creature": "Geschirrgolem", "loc": [-29670, -59940, -2988], "wave": 0, "after": "o_schalen", "stages": ["s1_halle"]},
     {"creature": "Tollteller", "loc": [-29360, -56170, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]},
     {"creature": "Tollteller", "loc": [-29360, -56000, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]},
-    {"creature": "Tollteller", "loc": [-29360, -55830, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]}
+    {"creature": "Tollteller", "loc": [-29360, -55830, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]},
+    {"creature": "Siegelteller", "loc": [-29310, -55940, -2838], "wave": 0, "after": "o_treppe", "stages": ["s3_treppe"]}
   ],
   "reward_lines": [{"de": "Schuluniform und Turmschal", "en": "School uniform and tower scarf"}, {"de": "Du hast den Geschirrgolem zerlegt", "en": "You took the Crockery Golem apart"}, {"de": "Neue Siegel: Tischzauber, Turmlicht", "en": "New sigils: Table Charm, Towerlight"}, {"de": "Dein eigenes Turmzimmer", "en": "Your very own tower room"}],
   "lights": [

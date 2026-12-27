@@ -174,6 +174,7 @@ bool EwigfelsQuest::ParseQuestJson(const FString& JsonText, const FString& Sourc
 			Objective.Count = FMath::Max(1, Objective.Count);
 			Objective.Marker = ReadName(*ObjPtr, TEXT("marker"));
 			(*ObjPtr)->TryGetBoolField(TEXT("optional"), Objective.bOptional);
+			(*ObjPtr)->TryGetNumberField(TEXT("gold"), Objective.Gold);
 			if (Objective.Id.IsNone())
 			{
 				Ctx.Error(OWhere, TEXT("id fehlt"));

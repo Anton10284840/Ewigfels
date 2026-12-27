@@ -2,6 +2,8 @@
 
 Format: **Datum – Thema:** Entscheidung (Grund). Ausführlich steht es meist in GDD/PROGRESS.
 
+- **27.12.2026 – Spielfigur redet:** eigene Zeilen in Gesprächen, spricht gewählte Antworten aus, kurze Rufe unterwegs und im Kampf. Jede Person ist ansprechbar (Nutzer; QUEST_FORMAT §9).
+- **27.12.2026 – Schwerer:** mehrere Schildfarben je Kampf, parallele Ziele, freiwillige schwere Ziele mit Kronen (QUEST_FORMAT §8, 10–12).
 - **27.12.2026 – Neuer Anfang:** Als Kind zu Hause überfallen, Kraft bricht aus und versagt, Flucht in den Wald, acht Jahre später entdeckt Edda den Teenager und lädt ihn ein. Ersetzt Waisenhaus und Einladungsbrief (Nutzer: eigenständig, kein Abklatsch).
 - **27.12.2026 – Actionspiel:** Jede Mission mit Kämpfen, Zeitdruck und Höhepunkt, Rätsel nur kurz und unter Druck (Regeln: QUEST_FORMAT §8).
 - **27.12.2026 – Besondere Kraft:** Risse, die nur die Spielfigur sieht; Versagen an festen Stellen mit sichtbarem Flackern, nie zufällig.

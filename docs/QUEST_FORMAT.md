@@ -130,11 +130,11 @@ M101 schreibt `anfang_welt.py` (nur Steg und Bootsfahrt: `prolog_welt.py`), **M1
 | Liste | Felder |
 |---|---|
 | `stages` | `id`, `spawn` + `yaw` (setzt die Spieler hierhin), `say`, `checkpoint` (spawn gilt nur nach Niederlage oder Laden), `figure` (`Kind` = Kinderfigur, fehlt = eigene), `magic` (`false` = eigene Zauber gesperrt, nur Risse), `delay` (s Nachwirken der Etappe davor), `fog`, `rescue_z`, `ground` |
-| `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` |
+| `npcs` | `id` (Wegpunkt `NPC_<id>`), `name`, `dialogue`, `after`, `loc`, `yaw`, `height`, `look` oder `mesh` + `motion` (Figur aus einem Modell), `path` + `walk_speed` (führt den Spieler, mit `loop: true` spaziert sie im Kreis), `role` + `voice` (§9) |
 | `props` | `id`, `kind`, `report` + `target` (Quest-Ziel), `marker`, `prompt`, `spots`, `steps`, `says`, `mesh`, `yaw`, `flame_height`, `strokes` (vorher Rune mit so vielen Strichen nachzeichnen), `after`, `puzzle` + `links` + `lit` |
 | `puzzles` | `id`, `report` + `target`, `seconds` (Zeit ab dem ersten Licht), `fail`, `solved`, `hint` (nach zwei Fehlversuchen). Zählt als EIN Ziel, wenn alle Dinge mit diesem `puzzle` zugleich brennen |
 | `zones` | `target`, `loc`, `radius` für `reach`-Ziele, `after` |
-| `enemies` | `creature`, `loc`, `wave` (0, 1, 2 …: nächste Welle, wenn die vorige besiegt ist), `after`, `until` + `respawn` (kommt nach so vielen Sekunden wieder, bis das Ziel `until` geschafft ist) |
+| `enemies` | `creature`, `loc`, `wave` (0, 1, 2 …: nächste Welle, wenn die vorige besiegt ist), `after`, `until` + `respawn` (kommt nach so vielen Sekunden wieder, bis das Ziel `until` geschafft ist), `ward` (farbiger Schild: `kraft` violett, `kontrolle` gelb, `schaden` rot; nur ein Zauber dieser Farbe bricht ihn) |
 | `scenery` | `mesh` oder `shape`, `loc`, `rot`, `scale`, `collision`, `shadow`; Bewegung: `circle` [Radius x, Radius y, Sekunden], `phase` 0–1, `bob` cm, `spin` Grad/s |
 | `lights` | `loc`, `color`, `lumens`, `radius`, `rot` + `cone` (Strahler), `shadow`, `haze` |
 
@@ -159,4 +159,26 @@ Gilt für alle Haupt- und Nebenmissionen, auch für schon geschriebene, sobald s
 7. **Fair bleiben:** Vor jedem Endgegner ein `checkpoint`, Angriffe sind sichtbar angekündigt, Zeitlimits lassen beim zweiten Versuch Luft.
 8. **Gespräche höchstens zehn Zeilen am Stück** und immer mit einem Witz, einer Entscheidung oder einer neuen Gefahr.
 9. **Eigenständig:** nichts, was nach einer fremden Zauberschule klingt (kein Hut, der auswählt, kein Auserwählter mit Narbe, kein Stab). Hier wählt der Spieler, und Magie kommt aus den Fingern.
-10. **Alte Spielstände:** Etappen-Kennungen nie löschen oder umbenennen, nur neue dazwischensetzen. Ändert ein Ziel seine Bedeutung, bekommt es eine neue `id`.
+10. **Ein Zauber reicht nie:** Jeder größere Kampf hat Gegner mit mindestens zwei Schildfarben (`ward`) oder einen Schildträger. Endgegner wechseln die Farbe je Phase.
+11. **Mehrere Ziele zugleich:** Mindestens eine Etappe je Hauptmission verlangt zwei Dinge gleichzeitig (kämpfen und Lichter halten).
+12. **Freiwillig und schwer:** Jede Hauptmission hat ein bis drei Ziele mit `"optional": true` und `gold` (Kronen, sofort beim Schaffen). Sie laufen parallel und verfallen am Ende der Etappe. Freiwillige Gegner in die letzte Welle legen, sonst halten sie die nächste auf.
+13. **Alte Spielstände:** Etappen-Kennungen nie löschen oder umbenennen, nur neue dazwischensetzen. Ändert ein Ziel seine Bedeutung, bekommt es eine neue `id`.
+
+## 9. Kurze Sätze und Stimmen (`Content/Data/World/Gerede.json`)
+
+Jede Figur ist ansprechbar. Hat sie kein offenes Gespräch (`dialogue`), grüßt die Spielfigur, die Person bleibt stehen, dreht sich um und sagt einen kurzen Satz: erst Tipps zur Aufgabe, dann Geplauder, nichts doppelt, bis alles dran war. Neue Figur ohne Satz: `validate_data.py` warnt.
+
+| Feld | Bedeutung |
+|---|---|
+| `id` | feste Kennung, **nie ändern**: so heißt die Tonaufnahme |
+| `kind` | Leute: `tip`, `talk`, `bump` (angerempelt), `shop` (am Stand). Spielfigur: `hero_greet`, `hero_stage` (Etappe beginnt), `hero_done` (Ziel `objective` geschafft), `hero_fight`, `hero_kill`, `hero_won`, `hero_low` (wenig Leben), `hero_rift`, `hero_fizzle` |
+| `who` | Figuren-ID oder Rolle (`buerger`, `kind`, `wache`, `schueler`, `hausmeister`; Feld `role` der Figur) |
+| `where` | Karte (`L_Kesselbrunn`), Mission (`M101`) oder Etappe (`M101/s4_tor`). Fehlt = überall. Bei Rufen der Spielfigur schlägt der genauere Ort den allgemeinen |
+| `objective` | `tip`: nur solange dieses Ziel offen ist |
+| `time` | `day` oder `night` |
+| `text`, `hero` | Satz und wahlweise Antwort der Spielfigur, DE + EN, höchstens 80 Zeichen |
+
+- Bewohner von Kesselbrunn und Hof: `Scripts/Tools/bewohner_welt.py` (schreibt `Laeden.json`, dort ändern).
+- **Stimmen:** Eine Aufnahme `/Game/Audio/Stimmen/<de|en>/<Kennung>` wird von selbst abgespielt, fehlt sie, bleibt der Untertitel. Zusatz `_f`, `_m`, `_kind` für verschiedene Stimmen desselben Satzes. Antwort der Spielfigur: `<id>_A`. Dialogzeilen: `<Sprecher>_<8 Stellen MD5 des deutschen Satzes>`; wird ein Satz geändert, braucht er eine neue Aufnahme. Liste aller Sätze: `python Scripts/Tools/stimmen_liste.py [--nur M101 M102 M103]`.
+- In Gesprächen spricht die Spielfigur gewählte Antworten aus (Antworten in Klammern bleiben stumm) und hat eigene Zeilen (`Player: …`, Kopf `[set SpeakerName.Player "Du"]`).
+- Anrempeln: `AEwigfelsStoryNPC::Say("bump", Spieler)` auf dem Server aufrufen, die Figur hält kurz an und beschwert sich.

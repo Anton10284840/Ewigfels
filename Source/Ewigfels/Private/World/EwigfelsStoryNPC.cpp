@@ -10,6 +10,7 @@
 #include "Combat/EwigfelsCombatComponent.h"
 #include "Dialogue/EwigfelsDialogueRunnerComponent.h"
 #include "Magic/EwigfelsSpellVisuals.h"
+#include "World/EwigfelsChatter.h"
 #include "World/EwigfelsMissionData.h"
 #include "World/EwigfelsMissionDirector.h"
 #include "Components/CapsuleComponent.h"
@@ -21,6 +22,7 @@
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Net/UnrealNetwork.h"
+#include "TimerManager.h"
 
 #define LOCTEXT_NAMESPACE "EwigfelsStoryNPC"
 
@@ -182,17 +184,157 @@ bool AEwigfelsStoryNPC::CanTalk() const
 FText AEwigfelsStoryNPC::GetInteractPrompt_Implementation() const
 {
 	const FEwigfelsMissionNpc* Def = GetDef();
-	return Def && CanTalk() ? FText::Format(LOCTEXT("Talk", "Mit {0} sprechen"), Def->Name) : FText::GetEmpty();
+	if (!Def || (!CanTalk() && !CanChat()))
+	{
+		return FText::GetEmpty();
+	}
+	return FText::Format(CanTalk() ? LOCTEXT("Talk", "Mit {0} sprechen") : LOCTEXT("Chat", "{0} ansprechen"), Def->Name);
 }
 
 void AEwigfelsStoryNPC::Interact_Implementation(APawn* InstigatorPawn)
 {
 	const AEwigfelsCharacter* Player = Cast<AEwigfelsCharacter>(InstigatorPawn);
 	const FEwigfelsMissionNpc* Def = GetDef();
-	const FEwigfelsMissionDef* Mission = FEwigfelsMissionDef::Find(MissionId);
+	const FEwigfelsMissionDef* Mission = MissionId.IsNone() ? nullptr : FEwigfelsMissionDef::Find(MissionId);
 	if (Player && Player->GetDialogueRunner() && Def && Mission && CanTalk())
 	{
 		Player->GetDialogueRunner()->StartDialogue(Def->Dialogue, Mission->DialoguePath, this);
+	}
+	else if (Player && !CanTalk())
+	{
+		if (HasAuthority()) { Chat(InstigatorPawn); }
+		else if (Player->GetDialogueRunner()) { Player->GetDialogueRunner()->Server_Chat(this); }
+	}
+}
+
+bool AEwigfelsStoryNPC::CanChat() const
+{
+	const FEwigfelsMissionNpc* Def = GetDef();
+	return Def && UEwigfelsChatterSubsystem::HasLines(Def->Id, Def->Role);
+}
+
+void AEwigfelsStoryNPC::Chat(APawn* Player)
+{
+	const FEwigfelsMissionNpc* Def = GetDef();
+	const UEwigfelsChatterSubsystem* Chatter = GetWorld()->GetSubsystem<UEwigfelsChatterSubsystem>();
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (!HasAuthority() || !Def || !Chatter || !Player || Now < HoldUntil)
+	{
+		return;
+	}
+	const FEwigfelsChatterLine* Line = Chatter->Pick(Def->Id, Def->Role, UsedLines);
+	if (!Line)
+	{
+		return;
+	}
+	const FEwigfelsChatterLine* Greet = Chatter->PickAny(TEXT("hero_greet"));
+	HoldWith = Player;
+	HoldUntil = Now + (Greet ? EwigfelsVoice::ReadSeconds(Greet->Text) : 0.f) + EwigfelsVoice::ReadSeconds(Line->Text) + 0.5f;
+	Multicast_Chat(Greet ? Greet->Id : NAME_None, Line->Id, Player);
+}
+
+void AEwigfelsStoryNPC::Say(FName Kind, APawn* Player)
+{
+	const FEwigfelsMissionNpc* Def = GetDef();
+	const UEwigfelsChatterSubsystem* Chatter = GetWorld()->GetSubsystem<UEwigfelsChatterSubsystem>();
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (!HasAuthority() || !Def || !Chatter || Now < HoldUntil)
+	{
+		return;
+	}
+	if (const FEwigfelsChatterLine* Line = Chatter->PickAny(Kind, Def->Id, Def->Role))
+	{
+		HoldWith = Player;
+		HoldUntil = Now + 2.f;
+		Multicast_Chat(NAME_None, Line->Id, Player);
+	}
+}
+
+void AEwigfelsStoryNPC::Multicast_Chat_Implementation(FName GreetId, FName LineId, APawn* Player)
+{
+	if (GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	FTimerManager& Timers = GetWorldTimerManager();
+	Timers.ClearTimer(AnswerTimer);
+	const FEwigfelsChatterLine* Greet = UEwigfelsChatterSubsystem::Find(GreetId);
+	const TWeakObjectPtr<APawn> With = Player;
+	if (!Greet)
+	{
+		ShowChatLine(LineId, false, With);
+		return;
+	}
+	if (AEwigfelsCharacter* Hero = Cast<AEwigfelsCharacter>(Player); Hero && Hero->IsLocallyControlled())
+	{
+		UEwigfelsChatterSubsystem::HeroLine(*Hero, Greet->Id, Greet->Text);
+	}
+	Timers.SetTimer(ChatTimer, FTimerDelegate::CreateUObject(this, &AEwigfelsStoryNPC::ShowChatLine, LineId, false, With), EwigfelsVoice::ReadSeconds(Greet->Text), false);
+}
+
+void AEwigfelsStoryNPC::ShowChatLine(FName LineId, bool bHeroAnswer, TWeakObjectPtr<APawn> Player)
+{
+	const FEwigfelsMissionNpc* Def = GetDef();
+	const FEwigfelsChatterLine* Line = UEwigfelsChatterSubsystem::Find(LineId);
+	AEwigfelsCharacter* Hero = Cast<AEwigfelsCharacter>(Player.Get());
+	if (!Def || !Line || !Hero)
+	{
+		return;
+	}
+	if (bHeroAnswer)
+	{
+		if (Hero->IsLocallyControlled())
+		{
+			UEwigfelsChatterSubsystem::HeroLine(*Hero, FName(*(LineId.ToString() + TEXT("_A"))), Line->Hero);
+		}
+		return;
+	}
+	const float Seconds = EwigfelsVoice::ReadSeconds(Line->Text);
+	EwigfelsVoice::Play(this, LineId, Def->Voice);
+	if (Hero->IsLocallyControlled())
+	{
+		Hero->ShowBark(Def->Name, Line->Text, Seconds);
+		if (!Line->Hero.IsEmpty())
+		{
+			GetWorldTimerManager().SetTimer(AnswerTimer, FTimerDelegate::CreateUObject(this, &AEwigfelsStoryNPC::ShowChatLine, LineId, true, Player), Seconds, false);
+		}
+	}
+}
+
+void AEwigfelsStoryNPC::Stroll(const FEwigfelsMissionNpc& Def, const APawn* Player, float Distance)
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+	PathIndex %= Def.Path.Num();
+	const FVector To = (Def.Path[PathIndex] - GetActorLocation()) * FVector(1.f, 1.f, 0.f);
+	if (To.Size() < 70.f)
+	{
+		PathIndex = (PathIndex + 1) % Def.Path.Num();
+		RestUntil = Now + (FMath::FRand() < 0.35f ? FMath::FRandRange(2.f, 6.f) : 0.f);
+		StuckSince = -1.f;
+		return;
+	}
+	// Nicht in den Spieler hineinlaufen
+	const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
+	const bool bInWay = Distance < 130.f && FVector::DotProduct(ToPlayer.GetSafeNormal2D(), To.GetSafeNormal()) > 0.5f;
+	if (Now < RestUntil || bInWay)
+	{
+		StuckSince = -1.f;
+		return;
+	}
+	GetCharacterMovement()->MaxWalkSpeed = Def.WalkSpeed;
+	AddMovementInput(To.GetSafeNormal());
+	if (GetVelocity().Size2D() > 25.f)
+	{
+		StuckSince = -1.f;
+	}
+	else if (StuckSince < 0.f)
+	{
+		StuckSince = Now;
+	}
+	else if (Now - StuckSince > 2.f)
+	{
+		PathIndex = (PathIndex + 1) % Def.Path.Num(); // hängt an etwas: anderes Ziel
+		StuckSince = -1.f;
 	}
 }
 
@@ -227,6 +369,17 @@ void AEwigfelsStoryNPC::Tick(float DeltaSeconds)
 		return;
 	}
 
+	if (GetWorld()->GetTimeSeconds() < HoldUntil && HoldWith.IsValid())
+	{
+		const FRotator Want(0.f, (HoldWith->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.f);
+		SetActorRotation(FMath::RInterpTo(GetActorRotation(), Want, DeltaSeconds, 6.f));
+		return;
+	}
+	if (Def->bLoop && Def->Path.Num() > 1)
+	{
+		Stroll(*Def, Player, Distance);
+		return;
+	}
 	if (Def->Path.IsValidIndex(PathIndex))
 	{
 		const FVector To = (Def->Path[PathIndex] - GetActorLocation()) * FVector(1.f, 1.f, 0.f);

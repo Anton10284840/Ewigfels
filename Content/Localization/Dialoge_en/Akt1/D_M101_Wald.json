@@ -8,154 +8,178 @@
    "en": "Unknown Woman"
   },
   {
-   "line": 7,
+   "line": 5,
+   "kind": "set",
+   "de": "Du",
+   "en": "You"
+  },
+  {
+   "line": 8,
    "kind": "line",
    "de": "Sieben. Mit einem Schnippen und schlechtem Schuhwerk.",
    "en": "Seven. With a snap and poor footwear."
   },
   {
-   "line": 8,
+   "line": 9,
    "kind": "line",
    "de": "Stecken Sie die Hand weg. Wäre ich eine von denen, hätten Sie mich nicht gehört.",
    "en": "Put that hand down. If I were one of them, you would not have heard me."
   },
   {
-   "line": 9,
+   "line": 10,
    "kind": "choice",
    "de": "Wer sind Sie?",
    "en": "Who are you?"
   },
   {
-   "line": 10,
+   "line": 11,
    "kind": "line",
    "de": "Magistra Vornholt. Ich unterrichte Leute, die sonst Wälder anzünden.",
    "en": "Magistra Vornholt. I teach people who would otherwise set forests on fire."
   },
   {
-   "line": 11,
+   "line": 12,
    "kind": "choice",
    "de": "Wer sind DIE?",
    "en": "Who are THEY?"
   },
   {
-   "line": 12,
+   "line": 13,
    "kind": "line",
    "de": "Die Stille Hand. Sie sammeln Begabte ein. Zurückgebracht haben sie noch keinen.",
    "en": "The Silent Hand. They collect the gifted. They have never brought one back."
   },
   {
-   "line": 13,
+   "line": 14,
    "kind": "choice",
    "de": "(Die Hand oben lassen)",
    "en": "(Keep your hand up)"
   },
   {
-   "line": 14,
+   "line": 15,
    "kind": "line",
    "de": "Gut. Misstrauen. Damit kann ich arbeiten.",
    "en": "Good. Distrust. I can work with that."
   },
   {
-   "line": 16,
+   "line": 17,
    "kind": "line",
    "de": "Eine Frage. Eben haben Sie in die Luft gegriffen. Dort war nichts. Und dann lagen drei Mann am Boden.",
    "en": "One question. Just now you reached into the air. There was nothing there. And then three men were on the ground."
   },
   {
-   "line": 17,
+   "line": 18,
    "kind": "choice",
    "de": "Da war ein Riss. Ich sehe sie, seit ich klein bin.",
    "en": "There was a rift. I've seen them since I was little."
   },
   {
-   "line": 20,
+   "line": 21,
    "kind": "line",
    "de": "... Einen Riss.",
    "en": "... A rift."
   },
   {
-   "line": 21,
+   "line": 22,
    "kind": "line",
    "de": "Erzählen Sie das niemandem. Auch nicht denen, die nett fragen. Vor allem denen nicht.",
    "en": "Tell nobody. Not even those who ask nicely. Especially not those."
   },
   {
-   "line": 22,
+   "line": 23,
    "kind": "choice",
    "de": "Keine Ahnung, was Sie meinen.",
    "en": "No idea what you mean."
   },
   {
-   "line": 24,
+   "line": 25,
    "kind": "line",
    "de": "Sie lügen schlecht. Aber Sie lügen zum richtigen Thema. Bleiben Sie dabei.",
    "en": "You lie badly. But you lie about the right thing. Keep it up."
   },
   {
-   "line": 25,
+   "line": 26,
    "kind": "line",
    "de": "Acht Jahre haben wir nach Ihnen gesucht. Dieser Wald wollte Sie nicht hergeben. Er mag Sie offenbar.",
    "en": "We have been looking for you for eight years. This forest would not give you up. It seems to like you."
   },
   {
-   "line": 26,
+   "line": 27,
    "kind": "choice",
    "de": "Meine Eltern ...",
    "en": "My parents ..."
   },
   {
-   "line": 28,
+   "line": 29,
    "kind": "line",
    "de": "Leben. Beide. Ich kam in jener Nacht zu spät für Sie, aber nicht zu spät für die zwei. Sie wohnen in Kesselbrunn, unter unserem Schutz.",
    "en": "Are alive. Both of them. That night I came too late for you, but not too late for them. They live in Kesselbrunn, under our protection."
   },
   {
-   "line": 29,
+   "line": 30,
    "kind": "line",
    "de": "Das hier ist von Hanne. Acht Winter hat sie ihn mir mitgegeben. Für den Fall, dass ich Sie finde.",
    "en": "This is from Hanne. Eight winters she has sent it along with me. In case I found you."
   },
   {
-   "line": 30,
+   "line": 31,
+   "kind": "line",
+   "de": "Acht Winter. Und ich dachte, keiner sucht nach mir.",
+   "en": "Eight winters. And I thought nobody was looking for me."
+  },
+  {
+   "line": 32,
    "kind": "line",
    "de": "Ich soll ausrichten: Wer schnippen kann, kann zaubern. Und Sie sollen laut pfeifen, egal wie schief.",
    "en": "I am to tell you: if you can snap, you can do magic. And you are to whistle loudly, however crooked."
   },
   {
-   "line": 31,
+   "line": 33,
    "kind": "line",
    "de": "Kommen Sie nach Nocturna. Dort lernt man, dass das, was in Ihnen steckt, Ihnen gehorcht. Und nicht umgekehrt.",
    "en": "Come to Nocturna. There you learn to make what is inside you obey you. And not the other way round."
   },
   {
-   "line": 32,
+   "line": 34,
    "kind": "choice",
    "de": "Und wenn ich nicht will?",
    "en": "And if I don't want to?"
   },
   {
-   "line": 33,
+   "line": 35,
    "kind": "line",
    "de": "Dann haben Sie noch etwa zwei Minuten, um sich das zu überlegen. Hören Sie?",
    "en": "Then you have about two minutes to think it over. Do you hear that?"
   },
   {
-   "line": 34,
+   "line": 36,
    "kind": "choice",
    "de": "Ich komme mit.",
    "en": "I'm coming."
   },
   {
-   "line": 35,
+   "line": 37,
    "kind": "line",
    "de": "Vernünftig. Das wird sich legen.",
    "en": "Sensible. That will pass."
   },
   {
-   "line": 37,
+   "line": 39,
    "kind": "line",
    "de": "Es kommen noch mehr. Ich halte sie auf. Am Ufer liegt ein Boot. Steigen Sie ein. Laufen Sie!",
    "en": "More of them are coming. I will hold them off. There is a boat at the shore. Get in. Run!"
+  },
+  {
+   "line": 40,
+   "kind": "line",
+   "de": "Und Sie?",
+   "en": "And you?"
+  },
+  {
+   "line": 41,
+   "kind": "line",
+   "de": "Ich komme nach. Ich komme immer nach.",
+   "en": "I will catch up. I always catch up."
   }
  ]
 }

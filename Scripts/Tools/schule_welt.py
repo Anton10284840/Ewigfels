@@ -322,7 +322,10 @@ def m102():
          says=[T("Die Teller heben ab! Moment. Warum haben die ZÄHNE?", "The platters take off! Hang on. Why do they have TEETH?")])
     for i in range(7):   # vier, dann drei
         a = math.radians(51 * i + 20)
-        gegner(h, "Tollteller", 390 * math.cos(a), 390 * math.sin(a), "s1_halle", i // 4, after="o_tischlied")
+        gegner(h, "Tollteller", 390 * math.cos(a), 390 * math.sin(a), "s1_halle", i // 4, after="o_tischlied", **({"ward": "kraft"} if i == 3 else {"ward": "kontrolle"} if i == 6 else {}))
+    # Freiwillig: Die Suppenschüssel rennt im Kreis, während gekämpft wird
+    ding(h, "Terrine", "runner", "interact", "Suppenterrine", T("Suppenschüssel packen", "Grab the soup tureen"), [(435 * math.cos(math.radians(30 * i)), 435 * math.sin(math.radians(30 * i)), 0) for i in range(12)], ["s1_halle"], marker="M102_Terrine",
+         after="o_tischlied", mesh=mesh("SM_Kessel_Topf", "/Game/Environment/Kesselbrunn/"), speed=430, home=h.ort(0, -120), flame_height=70, says=[T("Schwapp. Die Suppe gehört jetzt dir. Größtenteils.", "Slosh. The soup is yours now. Most of it.")])
     for a in (60, 180, 300):
         a = math.radians(a)
         gegner(h, "Tollteller", 400 * math.cos(a), 400 * math.sin(a), "s1_halle", after="o_teller", until="o_schalen", respawn=6)
@@ -371,6 +374,7 @@ def m102():
     person(t, "Lio", -420, -270, 30)
     for y in (-170, 0, 170):   # Reste vom Abendessen lauern oben
         gegner(t, "Tollteller", 640, y, "s3_treppe", after="o_treppe", z=162)
+    gegner(t, "Siegelteller", 690, 60, "s3_treppe", after="o_treppe", z=162)
     etappe(w, "s3_treppe", t, -640, 0, 0, T("Nur die weißen Zeichen zählen, die roten lügen. Dann lauf sie in derselben Folge!", "Only the white sigils count, the red ones lie. Then run them in the same order!"), delay=3)
 
     g = gemeinschaftsraum(w, ["s4_zimmer"])
@@ -419,6 +423,9 @@ def m103():
              speed=(300, 380, 270, 340)[i], home=k.ort(*HEIM[i]), flame_height=85,
              says=[(T("Ollendorf: „Braves Tischlein! Hier herüber!“", "Ollendorf: “Good little table! Over here!”"), T("Ollendorf: „Vorsicht, der da beißt!“", "Ollendorf: “Careful, that one bites!”"),
                     T("Lio: „Er schwebt! Er SCHWEBT!“", "Lio: “It floats! It FLOATS!”"), T("Edda: „Nicht gegen die Tafel, bitte.“", "Edda: “Not into the blackboard, please.”"))[i]])
+    # Freiwillig: Ollendorfs Hut flitzt durch den Gang zwischen den Runden
+    ding(k, "Hut", "runner", "interact", "Ollendorfs_Hut", T("Hut schnappen", "Snatch the hat"), [(-375, -360, 0), (-375, 360, 0), (-375, 0, 0), (-160, 0, 0), (-375, 0, 0)], ["s2_tische"], marker="M103_Hut", mesh=mesh("SM_Kessel_Ware_hut", "/Game/Environment/Kesselbrunn/"),
+         speed=430, home=k.ort(-700, 0), flame_height=60, says=[T("Ollendorf: „Mein Hut! Sein Name ist Gustav.“", "Ollendorf: “My hat! His name is Gustav.”")])
     verbund(w, "Tische_Herde", 24, T("Einer reißt aus, und alle hinterher!", "One breaks loose and the rest follow!"), T("Alle vier stehen. Ollendorf verbeugt sich vor ihnen.", "All four stand still. Ollendorf bows to them."),
             T("Tipp: Fang den schnellsten zuerst, die langsamen holst du am Ende ein.", "Tip: Catch the fastest first, the slow ones are easy at the end."))
     verbund(w, "Graue_Kerzen", 11, T("Das Grau frisst sie wieder. Schneller!", "The grey eats them again. Faster!"), T("Farbe! Das Grau zischt durchs Fenster davon.", "Colour! The grey hisses away through the window."),
@@ -442,11 +449,12 @@ def m103():
         q = math.radians(a)
         person(d, wer, 690 * math.cos(q), 690 * math.sin(q), a + 180)
     gegner(d, "Sandsackpuppe_Meister", 400, 0, "s3b_parade")
-    for art, x, y, welle in (("Sandsackpuppe", 380, 0, 0), ("Sandsackpuppe", 330, -260, 0), ("Sandsackpuppe", 330, 260, 0),
-                             ("Rammpuppe", 350, -120, 1), ("Rammpuppe", 350, 120, 1), ("Sandsackpuppe", 480, 0, 1),
-                             ("Rammpuppe", 400, 0, 2), ("Rammpuppe", 0, -420, 2), ("Rammpuppe", 0, 420, 2), ("Sandsackpuppe", 480, 0, 2),
-                             ("Puppen_Goliath", 420, 0, 3)):
-        gegner(d, art, x, y, "s3c_puppen", welle)
+    # Jede Welle bringt mehr Schildfarben: Wer nur einen Zauber benutzt, kommt nicht durch
+    for art, x, y, welle, farbe in (("Sandsackpuppe", 380, 0, 0, None), ("Sandsackpuppe", 330, -260, 0, "kontrolle"), ("Sandsackpuppe", 330, 260, 0, None),
+                                    ("Rammpuppe", 350, -120, 1, "kraft"), ("Rammpuppe", 350, 120, 1, None), ("Sandsackpuppe", 480, 0, 1, "schaden"),
+                                    ("Rammpuppe", 400, 0, 2, "schaden"), ("Rammpuppe", 0, -420, 2, "kraft"), ("Rammpuppe", 0, 420, 2, "kontrolle"), ("Sandsackpuppe", 480, 0, 2, None),
+                                    ("Puppen_Goliath", 420, 0, 3, None)):
+        gegner(d, art, x, y, "s3c_puppen", welle, **({"ward": farbe} if farbe else {}))
     riss(d, "Riss_Duell", -60, -200, "s3c_puppen", after="o_puppen", says=[T("Es flackert! Vor allen Leuten!", "It flickers! In front of everyone!"), T("Grell: „… Das stand in keinem Lehrbuch.“", "Grell: “… That was not in any textbook.”")])
     etappe(w, "s3_duell", d, -820, 0, 0, T("Der Duellsaal riecht nach Holz und blauen Flecken", "The duelling hall smells of wood and bruises"), delay=2.5)
     etappe(w, "s3b_parade", d, -300, 0, 0, T("Heb den Schild erst, kurz bevor der Sandsack dich trifft. Dreimal!", "Raise your shield only just before the sandbag hits you. Three times!"), z=20, delay=0.5)

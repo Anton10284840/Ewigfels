@@ -280,6 +280,8 @@ def check_quest(report: Report, qid: str, path: Path, q: dict, registry: dict, q
                 report.error(ow, f"Dialog '{obj['target']}' (.sud) gibt es nicht")
             if "count" in obj and (not isinstance(obj["count"], int) or obj["count"] < 1):
                 report.error(ow, "count muss eine Zahl ≥ 1 sein")
+            if obj.get("gold") and not obj.get("optional"):
+                report.error(ow, "gold gibt es nur für freiwillige Ziele (sonst rewards der Quest)")
         for oid in {o for o in obj_ids if o and obj_ids.count(o) > 1}:
             report.error(where, f"Ziel-ID '{oid}' doppelt")
         if stage.get("objectives") and all(o.get("optional") for o in stage["objectives"]):
@@ -487,6 +489,8 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
                     report.error(where, "runner braucht mindestens zwei spots und home")
                 if kind in ("runner", "item") and not item.get("mesh"):
                     report.error(where, f"{kind} braucht ein mesh")
+            if key == "enemies" and item.get("ward") not in (None, "kraft", "kontrolle", "schaden"):
+                report.error(where, f"ward '{item['ward']}' unbekannt (kraft, kontrolle, schaden)")
             if key == "enemies" and creatures and item.get("creature") not in creatures:
                 report.error(where, f"Gegner '{item.get('creature')}' gibt es nicht")
     for text in m.get("reward_lines", []):
@@ -528,6 +532,78 @@ def check_mission(report: Report, path: Path, quests: dict[str, tuple[Path, dict
                 for field in ("after", "until"):
                     if n.get(field) and n[field] not in goals:
                         report.error(f"{rel}: {key}[{n.get('id') or n.get('target') or n.get('creature')}]", f"{field} '{n[field]}' ist kein Ziel von {sid}")
+
+
+# ---------------------------------------------------------------------------
+# Kurze Sätze (Content/Data/World/Gerede.json, docs/QUEST_FORMAT.md §9)
+
+CHATTER_KINDS = {"tip", "talk", "bump", "shop"}
+HERO_KINDS = {"hero_greet", "hero_stage", "hero_done", "hero_fight", "hero_kill", "hero_won", "hero_low", "hero_rift", "hero_fizzle"}
+CHATTER_MAX = 80   # eine Zeile am unteren Bildrand
+
+
+def check_chatter(report: Report, quests: dict) -> int:
+    path = ROOT / "Content" / "Data" / "World" / "Gerede.json"
+    if not path.exists():
+        return 0
+    rel = path.relative_to(ROOT).as_posix()
+    try:
+        lines = json.loads(path.read_text(encoding="utf-8")).get("lines") or []
+    except json.JSONDecodeError as e:
+        report.error(rel, f"kein gültiges JSON: {e}")
+        return 0
+    people, maps, seen = set(), set(), set()   # people: (id, Rolle)
+    places = ROOT / "Content" / "Data" / "World" / "Laeden.json"
+    if places.exists():
+        for name, place in json.loads(places.read_text(encoding="utf-8")).get("places", {}).items():
+            maps.add(name)
+            people |= {(p.get("id"), p.get("role") or "") for p in place.get("people", [])}
+    for f in (ROOT / "Content" / "Data" / "World" / "Missionen").glob("*.json"):
+        people |= {(n.get("id"), n.get("role") or "") for n in json.loads(f.read_text(encoding="utf-8")).get("npcs", [])}
+    known = {name for person in people for name in person if name}
+    said = set()
+    for i, z in enumerate(lines):
+        where = f"{rel}: {z.get('id') or i}"
+        kind = z.get("kind")
+        if not z.get("id") or z["id"] in seen:
+            report.error(where, "id fehlt oder ist doppelt")
+        seen.add(z.get("id"))
+        if kind not in CHATTER_KINDS | HERO_KINDS:
+            report.error(where, f"kind '{kind}' unbekannt")
+        if kind in CHATTER_KINDS and not z.get("who"):
+            report.error(where, "who fehlt")
+        if kind in HERO_KINDS and z.get("who"):
+            report.error(where, "die Spielfigur braucht kein who")
+        said |= set(z.get("who") or [])
+        for who in z.get("who") or []:
+            if who not in known:
+                report.error(where, f"who '{who}' gibt es nicht")
+        for field in ("text", "hero"):
+            if field == "text" or z.get(field):
+                check_loc(report, f"{where}.{field}", z.get(field))
+                for lang, text in (z.get(field) or {}).items():
+                    if len(text) > CHATTER_MAX:
+                        report.error(where, f"{field}.{lang} hat {len(text)} Zeichen, höchstens {CHATTER_MAX}")
+        if z.get("time") not in (None, "day", "night"):
+            report.error(where, "time nur day oder night")
+        goals = set()
+        for place in z.get("where") or []:
+            quest, _, stage = place.partition("/")
+            if place in maps:
+                continue
+            stages = {s.get("id"): s for s in quests[quest][1].get("stages", [])} if quest in quests else None
+            if stages is None or (stage and stage not in stages):
+                report.error(where, f"where '{place}' gibt es nicht (Karte, Mission oder Mission/Etappe)")
+                continue
+            goals |= {o.get("id") for s in ([stages[stage]] if stage else stages.values()) for o in s.get("objectives", [])}
+        if z.get("objective") and z["objective"] not in goals:
+            report.error(where, f"objective '{z['objective']}' gibt es dort nicht")
+        if kind == "hero_done" and not z.get("objective"):
+            report.error(where, "hero_done braucht objective")
+    for who, role in sorted(people):
+        if lines and who not in said and role not in said:
+            report.warn(rel, f"'{who}' hat nichts zu sagen")
+    return len(lines)
 
 
 # ---------------------------------------------------------------------------
@@ -664,7 +740,7 @@ def check_items(report: Report, quests: dict) -> int:
             if sign["to"] not in shops["places"]:
                 report.error(f"Laeden.json: {name}", f"Wegweiser zu unbekannter Karte '{sign['to']}'")
         for entry in place.get("people", []) + place.get("mirrors", []):
-            if entry.get("shop") not in known:
+            if entry.get("shop") not in known and not (entry.get("name") and "shop" not in entry):   # Bewohner ohne Laden
                 report.error(f"Laeden.json: {name}", f"unbekannter Laden '{entry.get('shop')}'")
     return len(items)
 
@@ -718,6 +794,7 @@ def main() -> int:
         check_mission(report, path, quests, registry, planned)
 
     items = check_items(report, quests)
+    chatter = check_chatter(report, quests)
 
     # Dialog, den keine Quest nutzt: nur Hinweis (kann auch von NPCs direkt kommen)
     used = {d for _, q in quests.values() for d in q.get("dialogues", []) or []}
@@ -733,7 +810,7 @@ def main() -> int:
         for w in report.warnings:
             print(f"WARNUNG  {w}")
         print()
-    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
+    print(f"{len(quests)} Quests, {len(dialogues)} Dialoge, {len(missions)} Missions-Welten, {items} Gegenstände, {chatter} kurze Sätze geprüft: {len(report.errors)} Fehler, {len(report.warnings)} Warnungen")
     print(playtime(quests))
 
     failed = bool(report.errors) or (args.strict and bool(report.warnings))

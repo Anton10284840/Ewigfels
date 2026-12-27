@@ -64,6 +64,9 @@ public:
 	/** Nur Server: andere Figur zeigen (Mission: "Kind"), None = die eigene. Das gespeicherte Aussehen bleibt unberührt. */
 	void SetFigureAuthority(FName NewFigure);
 
+	/** Stimme der Tonaufnahmen: "kind", sonst "f" oder "m" nach Fürwort (offen = nach Kennung ohne Zusatz). */
+	FName GetVoice() const;
+
 	/** Letzte Antwort des Servers (für Tests und UI ohne Delegate). false = abgelehnt oder noch keine. */
 	bool GetLastResult(int32& OutPrice, FText& OutReason) const
 	{

@@ -66,6 +66,8 @@
   {"de": "Andenken", "en": "Keepsake"},
   {"de": "Reisen", "en": "Travel"},
   {"de": "Bei {0} einkaufen", "en": "Shop with {0}"},
+  {"de": "{0} ansprechen", "en": "Greet {0}"},
+  {"de": "Freiwilliges Ziel geschafft: +{0} Kronen", "en": "Optional goal achieved: +{0} crowns"},
   {
    "de": "Schwierigkeit",
    "en": "Difficulty"

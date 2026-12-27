@@ -148,6 +148,19 @@
             "de": "Schüttle sie ab",
             "en": "Shake them off"
           }
+        },
+        {
+          "id": "o_kerzen_retten",
+          "kind": "interact",
+          "target": "Kerzen_Wald",
+          "count": 3,
+          "marker": "M101_Waldkerze",
+          "gold": 15,
+          "optional": true,
+          "text": {
+            "de": "Fang deine drei Kerzen ein, sie fliegen dir nach",
+            "en": "Catch your three candles, they are flying after you"
+          }
         }
       ],
       "next": [
@@ -187,10 +200,21 @@
           "id": "o_brut",
           "kind": "defeat",
           "target": "Pilzbrut",
-          "count": 6,
+          "count": 8,
           "text": {
             "de": "Verteidige dein Lager gegen die Pilzbrut",
             "en": "Defend your camp against the sporelings"
+          }
+        },
+        {
+          "id": "o_mutter",
+          "kind": "defeat",
+          "target": "Pilzbrut_Mutter",
+          "gold": 40,
+          "optional": true,
+          "text": {
+            "de": "Vertreib die Pilzmutter, bevor dein Lager sicher ist",
+            "en": "Drive off the Sporeling Mother before your camp is safe"
           }
         }
       ],
@@ -218,6 +242,16 @@
           "text": {
             "de": "Besiege die Häscher",
             "en": "Defeat the Seizers"
+          }
+        },
+        {
+          "id": "o_siegel",
+          "kind": "defeat",
+          "target": "Haescher_Siegel",
+          "count": 3,
+          "text": {
+            "de": "Brich die Siegelmasken: violett mit Kraft, gelb mit Kontrolle, rot mit Schaden",
+            "en": "Break the Sigil Masks: violet with force, yellow with control, red with damage"
           }
         }
       ],
@@ -360,6 +394,15 @@
           }
         },
         {
+          "id": "o_schildwall",
+          "kind": "defeat",
+          "target": "Schildtraeger",
+          "text": {
+            "de": "Umlauf den Schildträger und triff ihn von der Seite",
+            "en": "Get around the Shieldbearer and hit him from the side"
+          }
+        },
+        {
           "id": "o_tor",
           "kind": "reach",
           "target": "M101_Tor",
@@ -367,6 +410,18 @@
           "text": {
             "de": "Erreiche das Tor von Nocturna",
             "en": "Reach the gate of Nocturna"
+          }
+        },
+        {
+          "id": "o_wegfeuer",
+          "kind": "interact",
+          "target": "Wegfeuer",
+          "marker": "M101_Wegfeuer",
+          "gold": 30,
+          "optional": true,
+          "text": {
+            "de": "Lass alle drei Wegfeuer zugleich brennen",
+            "en": "Get all three way fires burning at once"
           }
         }
       ],
@@ -398,8 +453,8 @@
           "kind": "defeat",
           "target": "Haescher_Kord",
           "text": {
-            "de": "Besiege Harm Kord, den Jäger der Stillen Hand",
-            "en": "Defeat Harm Kord, Hunter of the Silent Hand"
+            "de": "Besiege Harm Kord. Er wechselt die Farbe seines Schilds, wechsle deinen Zauber",
+            "en": "Defeat Harm Kord. He changes the colour of his shield, so change your spell"
           }
         }
       ],

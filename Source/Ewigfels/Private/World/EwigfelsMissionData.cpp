@@ -140,6 +140,9 @@ FEwigfelsMissionNpc FEwigfelsMissionNpc::Parse(const TSharedPtr<FJsonObject>& O,
 	N.Height = FMath::Clamp(Read::Num(O, TEXT("height"), 1.f), 0.4f, 1.3f);
 	N.WalkSpeed = Read::Num(O, TEXT("walk_speed"), N.WalkSpeed);
 	N.Path = Read::VecList(O, TEXT("path"));
+	N.bLoop = Read::Flag(O, TEXT("loop"), false);
+	N.Role = Read::Name(O, TEXT("role"));
+	N.Voice = Read::Name(O, TEXT("voice"));
 	N.Mesh = Read::Asset(O, TEXT("mesh"));
 	N.Motion = Read::Name(O, TEXT("motion"));
 	N.Stages = Read::Stages(O);
@@ -292,6 +295,7 @@ bool FEwigfelsMissionDef::Parse(const FString& JsonText, FEwigfelsMissionDef& Ou
 		E.After = Name(O, TEXT("after"));
 		E.Until = Name(O, TEXT("until"));
 		E.Respawn = Num(O, TEXT("respawn"), E.Respawn);
+		E.Ward = Str(O, TEXT("ward"));
 		E.Stages = EwigfelsMissionJson::Stages(O);
 		E.If = Str(O, TEXT("if"));
 	});
