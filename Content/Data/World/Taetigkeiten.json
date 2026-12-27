@@ -1,5 +1,5 @@
 {
- "_kommentar": "Erzeugt von Scripts/Tools/ablauf.py. Clip = /Game/Animations/Leute/A_Leute_<id>, Werkzeug mit Ursprung am Griff.",
+ "_kommentar": "Erzeugt von Scripts/Tools/ablauf.py. Clip = /Game/Animations/Leute/A_Leute_<id>, Werkzeug mit Ursprung am Handgelenk.",
  "activities": [
   {"id": "Reden", "_info": "Spricht mit beiden Händen, Gewicht wechselt von Bein zu Bein, kleine Kopfbewegungen"},
   {"id": "Zuhoeren", "_info": "Hört zu: nickt, legt den Kopf schief, eine Hand am Ellbogen"},
@@ -28,7 +28,7 @@
   {"id": "Schoepfen", "tool": "/Game/Environment/Leute/SM_Hand_Eimer.SM_Hand_Eimer", "_info": "Beugt sich über den Brunnenrand, zieht den Eimer hoch, setzt ihn ab"},
   {"id": "Giessen", "tool": "/Game/Environment/Leute/SM_Hand_Giesskanne.SM_Hand_Giesskanne", "_info": "Gießt Blumen auf Kniehöhe, wandert mit der Kanne hin und her"},
   {"id": "Anheften", "tool": "/Game/Environment/Leute/SM_Hand_Zettel.SM_Hand_Zettel", "_info": "Heftet einen Zettel auf Kopfhöhe an ein Brett, streicht ihn glatt, liest nach"},
-  {"id": "Schreiben", "tool": "/Game/Environment/Leute/SM_Hand_Notizbuch.SM_Hand_Notizbuch", "_info": "Schreibt im Stehen in ein Notizbuch, schaut hoch, denkt nach, schreibt weiter"},
+  {"id": "Schreiben", "tool": "/Game/Environment/Leute/SM_Hand_Notizbuch.SM_Hand_Notizbuch", "socket": "hand_l", "_info": "Schreibt im Stehen in ein Notizbuch, schaut hoch, denkt nach, schreibt weiter"},
   {"id": "Lesen", "tool": "/Game/Environment/Leute/SM_Hand_Buch.SM_Hand_Buch", "_info": "Liest im Stehen, blättert um, murmelt mit"},
   {"id": "Laterne", "tool": "/Game/Environment/Leute/SM_Hand_Handlaterne.SM_Hand_Handlaterne", "_info": "Nachtwache: hebt die Laterne, leuchtet nach links und rechts"},
   {"id": "Rudern", "tool": "/Game/Environment/Leute/SM_Hand_Ruder.SM_Hand_Ruder", "_info": "Stakt im Stehen ein Boot: Ruder eintauchen, durchziehen, zurückholen"},

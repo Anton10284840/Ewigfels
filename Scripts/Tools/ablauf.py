@@ -73,8 +73,8 @@ def asset(name):
 
 
 def main():
-    eintraege = [{"id": k, **({} if s else {"loop": False}), **({"tool": asset(HAND + w)} if w else {}), "_info": info} for k, (s, w, info) in TAETIGKEITEN.items()]
-    text = '{\n "_kommentar": "Erzeugt von Scripts/Tools/ablauf.py. Clip = /Game/Animations/Leute/A_Leute_<id>, Werkzeug mit Ursprung am Griff.",\n "activities": [\n'
+    eintraege = [{"id": k, **({} if s else {"loop": False}), **({"tool": asset(HAND + w)} if w else {}), **({"socket": "hand_l"} if w == "Notizbuch" else {}), "_info": info} for k, (s, w, info) in TAETIGKEITEN.items()]
+    text = '{\n "_kommentar": "Erzeugt von Scripts/Tools/ablauf.py. Clip = /Game/Animations/Leute/A_Leute_<id>, Werkzeug mit Ursprung am Handgelenk.",\n "activities": [\n'
     text += ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in eintraege) + "\n ]\n}\n"
     (WURZEL / "Content/Data/World/Taetigkeiten.json").write_text(text, encoding="utf-8", newline="\n")
 
@@ -93,7 +93,7 @@ def main():
     md = ["# Bewegungen der Leute (Liste für den PC)", "",
           "Erzeugt von `Scripts/Tools/ablauf.py`, dort ändern. Solange ein Clip fehlt, steht die Figur an der Stelle ruhig da, das Spiel läuft trotzdem.", "",
           "- **Clips:** `/Game/Animations/Leute/A_Leute_<Name>`, Skelett der Spielfigur (UEFN Mannequin), ganzer Körper, Füße bleiben am Ursprung, keine Root-Bewegung. Schleifen beginnen und enden in derselben Pose.",
-          "- **Werkzeuge:** `" + HAND + "<Name>`, Ursprung am Griff, Achsen wie der Knochen `hand_r`. Größe echt (cm).",
+          "- **Werkzeuge:** `" + HAND + "<Name>`, Ursprung am Handgelenk, Achsen wie der Knochen `hand_r` (Notizbuch: `hand_l`), aus `Scripts/Blender/leute_werkzeuge.py`.",
           "- Reihenfolge nach Wirkung: erst Reden, Zuhoeren, Begruessen, Fegen, Auslegen, Sitzen, Unterrichten, Klatschen, dann der Rest.", "",
           "| Name | Dauer | Werkzeug | Zu sehen | Wer |", "|---|---|---|---|---|"]
     md += [f"| `{k}` | {f'{s} s Schleife' if s else 'einmal'} | {w or '–'} | {info} | {', '.join(sorted(wer.get(k, []))) or 'noch niemand'} |" for k, (s, w, info) in TAETIGKEITEN.items()]

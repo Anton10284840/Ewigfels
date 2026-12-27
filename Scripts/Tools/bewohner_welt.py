@@ -137,7 +137,7 @@ def main():
     dorf = [
         # Seit dem Überfall wohnen sie hier (D_M101_Wald)
         person("Hanne", T("Hanne Brook", "Hanne Brook"), "", "", w.ablauf(
-            ("Schoepfen", (1.5, 1.5, 0, 0), 10, 14), ("Giessen", (8, 11, 9, 12.6), 12, 18), ("Reden", (6, 9.5), 14, 20, mit("Jost", "sz_zugluft")),
+            ("Schoepfen", (2.1, 2.1, 0, 0), 10, 14), ("Giessen", (8, 11, 9, 12.6), 12, 18), ("Reden", (6, 9.5), 14, 20, mit("Jost", "sz_zugluft")),
             ("Auslegen", (9.5, 6.5, 10.6, 7.6), 8, 12), ("Zuhause", "Gasse Nord 1", 0, 0, NACHTS)), eltern["Hanne"], walk_speed=125),
         person("Jost", T("Jost Brook", "Jost Brook"), "", "", w.ablauf(
             ("Haemmern", (16.6, -9.5, 16.6, -11), 14, 20), ("Dehnen", (17, -7, 18.4, -8), 5, 8), ("Zuhoeren", (5, 9), 14, 20, mit("Hanne")),
@@ -152,7 +152,7 @@ def main():
             ("Reden", (-1.5, -8.6, -0.3, -9.6), 14, 20, mit("Schneiderin", "sz_saum")), ("Anheften", (4.6, 10.4, 4.6, 11.6), 8, 12), ("Gruebeln", (45.5, 16, 43.5, 17.7), 7, 11),
             ("Giessen", (46.5, 42, 48.5, 44), 12, 18, TAGS), ("Zuhause", "Glimmgasse 9", 0, 0, NACHTS)), look("schmal", "16", "lang_glatt", "2A1E16", "9A6A48", "frieda"), walk_speed=150),
         person("Ture", T("Ture", "Ture"), "buerger", "m", w.ablauf(
-            ("Reden", (10.8, -5.6, 12.4, -7.5), 14, 20, mit("Ambros", "sz_hammer")), ("Dehnen", (3, -8.5, 5.6, -9.6), 5, 8), ("Haemmern", (-10, -22, -10, -20), 14, 22, TAGS),
+            ("Reden", (10.4, -4.9, 12.4, -7.5), 14, 20, mit("Ambros", "sz_hammer")), ("Dehnen", (3, -8.5, 5.6, -9.6), 5, 8), ("Haemmern", (-10, -22, -10, -20), 14, 22, TAGS),
             ("Schnitzen", (-8, -36, -6, -38), 12, 18), ("Zuhause", "Gasse Sued 3", 0, 0, NACHTS)), look("mittel", "15", "rasiert_seite", "B0623A", "E2BEA6", "jorin", "bart_dreitage"), walk_speed=150),
         # Die beiden Kinder laufen dieselbe Runde und warten aufeinander
         person("Toni", T("Toni", "Toni"), "kind", "kind", w.ablauf(
@@ -183,7 +183,7 @@ def main():
             ("Zuhoeren", [(300, 1300), (330, 520)], None, 14, 20, mit("Tilda")), ("Gruebeln", [(300, 1300)], 90, 7, 11), ("Zuhoeren", [(300, 2330)], None, 14, 20, mit("Kolb", "sz_laub")),
             ("Zauber_Ueben", [(-300, 2330), (-300, 1300)], 270, 12, 18), ("Zuhause", [(-300, 2400)], None, 0, 0, NACHTS)), look("kraeftig", "15", "kurz_wirr", "D8B070", "E8C6AE", "schuelergrau"), walk_speed=150),
         person("Ferun", T("Ferun", "Ferun"), "schueler", "f", hof_ablauf(
-            ("Lesen", [(-1600, -170)], 180, 10, 16), ("Reden", [(-700, -200), (-470, -350)], None, 14, 20, mit("Janko", "sz_wette")), ("Staunen", [(-700, 170), (-1600, 170)], 45, 7, 10),
+            ("Lesen", [(-1550, -130)], 180, 10, 16), ("Reden", [(-700, -200), (-470, -350)], None, 14, 20, mit("Janko", "sz_wette")), ("Staunen", [(-700, 170), (-1600, 170)], 45, 7, 10),
             ("Zuhause", [(-3300, 170), (-3300, -170)], None, 0, 0, NACHTS)), look("schmal", "16", "afro", "1C1412", "7A4E34", "schuelerblau"), walk_speed=175),
         person("Janko", T("Janko", "Janko"), "schueler", "m", hof_ablauf(
             ("Zuhoeren", [(-300, -1300), (-330, -520)], None, 14, 20, mit("Ferun")), ("Zauber_Ueben", [(-300, -1300)], 270, 12, 18), ("Schreiben", [(-300, -2330), (300, -2330)], 90, 10, 15),

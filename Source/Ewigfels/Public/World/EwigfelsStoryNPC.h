@@ -43,8 +43,13 @@ public:
 	/** Vor dem Spawnen setzen (SpawnActorDeferred). */
 	void Setup(FName InMissionId, int32 InNpcIndex) { MissionId = InMissionId; NpcIndex = InNpcIndex; }
 
+	/** Nur Server: Tätigkeit aus Taetigkeiten.json, None = nur stehen. */
+	void SetActivity(FName NewActivity);
+
 	UFUNCTION(BlueprintPure, Category = "Ewigfels|NPC")
 	FName GetNpcId() const;
+
+	virtual const FEwigfelsMissionNpc* GetDef() const;
 
 	/** Hat dieses Gespräch gerade ein offenes Ziel (und ist die Vorbedingung erledigt)? */
 	bool CanTalk() const;
@@ -57,6 +62,12 @@ public:
 
 	/** Nur Server: einzelner Zuruf ohne Gruß der Spielfigur, die Figur hält kurz an ("bump" = angerempelt, "shop" = am Stand). */
 	void Say(FName Kind, APawn* Player);
+
+	/** Weg um Hindernisse herum (Navmesh), ohne den Startpunkt. Leer = kein Navmesh oder kein Weg: geradeaus. */
+	static TArray<FVector> RouteTo(UWorld* World, const FVector& From, const FVector& To);
+
+	/** So weit rutscht sie am Arbeitsplatz noch auf den genauen Punkt (cm). */
+	static constexpr float SettleDistance = 60.f;
 
 	/** Vom Boden bis zur Kapselmitte (Spawn-Höhe). */
 	static float HalfHeightOf(const FEwigfelsMissionNpc& Def);
@@ -84,8 +95,6 @@ protected:
 	UPROPERTY(Replicated)
 	int32 NpcIndex = INDEX_NONE;
 
-	virtual const FEwigfelsMissionNpc* GetDef() const;
-
 	/** So nah muss der Spieler sein, damit sie die Arbeit ruhen lässt und ihn ansieht (cm). */
 	virtual float NoticeDistance() const { return CanTalk() ? 450.f : 0.f; }
 
@@ -112,7 +121,6 @@ private:
 	void RunScene(const FEwigfelsNpcTask& Task, AEwigfelsStoryNPC& Partner, float PlayerDistance);
 	void TurnTo(float Yaw, float DeltaSeconds, float Speed);
 
-	void SetActivity(FName NewActivity);
 	UFUNCTION()
 	void OnRep_Activity();
 
@@ -122,6 +130,10 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UStaticMeshComponent> Tool;
+
+	/** Restlicher Weg zu RouteGoal. */
+	TArray<FVector> Route;
+	FVector RouteGoal = FVector(TNumericLimits<float>::Max());
 
 	int32 TaskIndex = 0;
 	int32 WayIndex = 0;

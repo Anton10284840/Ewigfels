@@ -3,7 +3,7 @@
 Erzeugt von `Scripts/Tools/ablauf.py`, dort ändern. Solange ein Clip fehlt, steht die Figur an der Stelle ruhig da, das Spiel läuft trotzdem.
 
 - **Clips:** `/Game/Animations/Leute/A_Leute_<Name>`, Skelett der Spielfigur (UEFN Mannequin), ganzer Körper, Füße bleiben am Ursprung, keine Root-Bewegung. Schleifen beginnen und enden in derselben Pose.
-- **Werkzeuge:** `/Game/Environment/Leute/SM_Hand_<Name>`, Ursprung am Griff, Achsen wie der Knochen `hand_r`. Größe echt (cm).
+- **Werkzeuge:** `/Game/Environment/Leute/SM_Hand_<Name>`, Ursprung am Handgelenk, Achsen wie der Knochen `hand_r` (Notizbuch: `hand_l`), aus `Scripts/Blender/leute_werkzeuge.py`.
 - Reihenfolge nach Wirkung: erst Reden, Zuhoeren, Begruessen, Fegen, Auslegen, Sitzen, Unterrichten, Klatschen, dann der Rest.
 
 | Name | Dauer | Werkzeug | Zu sehen | Wer |

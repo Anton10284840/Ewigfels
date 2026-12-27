@@ -23,6 +23,8 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "NavigationPath.h"
+#include "NavigationSystem.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
 
@@ -318,15 +320,40 @@ void AEwigfelsStoryNPC::ShowChatLine(FName LineId, bool bHeroAnswer, TWeakObject
 	}
 }
 
+TArray<FVector> AEwigfelsStoryNPC::RouteTo(UWorld* World, const FVector& From, const FVector& To)
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(World);
+	const FVector Around(150.0, 150.0, 75.0); // nicht auf Theken und Brunnenrand
+	FNavLocation Start, End;
+	if (!Nav || !Nav->ProjectPointToNavigation(From, Start, Around) || !Nav->ProjectPointToNavigation(To, End, Around))
+	{
+		return {};
+	}
+	const UNavigationPath* Path = UNavigationSystemV1::FindPathToLocationSynchronously(World, Start.Location, End.Location);
+	return Path && Path->IsValid() && !Path->IsPartial() ? Path->PathPoints : TArray<FVector>();
+}
+
 bool AEwigfelsStoryNPC::StepTo(const FVector& Target, float Reach, float Speed, const APawn* Player, float Distance)
 {
 	const float Now = GetWorld()->GetTimeSeconds();
-	const FVector To = (Target - GetActorLocation()) * FVector(1.f, 1.f, 0.f);
-	if (To.Size() < Reach)
+	if (RouteGoal != Target)
+	{
+		RouteGoal = Target;
+		Route = RouteTo(GetWorld(), GetNavAgentLocation(), Target);
+	}
+	bool bArrived = FVector::Dist2D(Target, GetActorLocation()) < Reach;
+	while (!bArrived && Route.Num() > 0 && FVector::Dist2D(Route[0], GetActorLocation()) < 30.0)
+	{
+		Route.RemoveAt(0);
+		bArrived = Route.IsEmpty(); // Ziel liegt in einem Hindernis: näher geht es nicht
+	}
+	if (bArrived)
 	{
 		StuckSince = -1.f;
+		RouteGoal = FVector(TNumericLimits<float>::Max());
 		return true;
 	}
+	const FVector To = ((Route.IsEmpty() ? Target : Route[0]) - GetActorLocation()) * FVector(1.f, 1.f, 0.f);
 	// Nicht in den Spieler hineinlaufen
 	const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
 	if (Distance < 130.f && FVector::DotProduct(ToPlayer.GetSafeNormal2D(), To.GetSafeNormal()) > 0.5f)
@@ -347,6 +374,7 @@ bool AEwigfelsStoryNPC::StepTo(const FVector& Target, float Reach, float Speed, 
 	else if (Now - StuckSince > 2.f)
 	{
 		StuckSince = -1.f;
+		RouteGoal = FVector(TNumericLimits<float>::Max());
 		return true; // hängt an etwas: weiter mit dem nächsten Ziel
 	}
 	return false;
@@ -438,6 +466,12 @@ void AEwigfelsStoryNPC::RunRoutine(const FEwigfelsMissionNpc& Def, const APawn* 
 	{
 		NextTask(Num);
 		return;
+	}
+	// Die letzten Zentimeter: auf der Bank sitzen, nicht daneben
+	const FVector Place = Task.Path.IsEmpty() ? GetActorLocation() : FVector(Task.Path.Last().X, Task.Path.Last().Y, GetActorLocation().Z);
+	if (const float Off = FVector::Dist2D(Place, GetActorLocation()); Off > 1.f && Off < SettleDistance)
+	{
+		SetActorLocation(FMath::VInterpConstantTo(GetActorLocation(), Place, DeltaSeconds, 60.f));
 	}
 	AEwigfelsStoryNPC* Partner = FindPartner(Task.With);
 	if (Partner && !bMet)

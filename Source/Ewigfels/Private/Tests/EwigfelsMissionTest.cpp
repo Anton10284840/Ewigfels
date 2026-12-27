@@ -76,7 +76,7 @@ bool FEwigfelsMissionM101Test::RunTest(const FString& Parameters)
 		{ TEXT("interact"), TEXT("Riss_Ausbruch") }, { TEXT("interact"), TEXT("Riss_Versagt") }, { TEXT("reach"), TEXT("M101_Haustuer") },
 		{ TEXT("reach"), TEXT("M101_Wald_1") }, { TEXT("reach"), TEXT("M101_Wald_2") }, { TEXT("reach"), TEXT("M101_Wald_3") },
 		{ TEXT("cast"), TEXT("A_Funkenschnipp") }, { TEXT("interact"), TEXT("Lagerkreis") }, { TEXT("defeat"), TEXT("Pilzbrut"), 8 },
-		{ TEXT("defeat"), TEXT("Haescher"), 7 }, { TEXT("defeat"), TEXT("Haescher_Siegel"), 3 }, { TEXT("dialogue"), TEXT("D_M101_Wald") }, { TEXT("reach"), TEXT("M101_Steg") },
+		{ TEXT("defeat"), TEXT("Haescher"), 7 }, { TEXT("defeat"), TEXT("Schildtraeger"), 2 }, { TEXT("dialogue"), TEXT("D_M101_Wald") }, { TEXT("reach"), TEXT("M101_Steg") },
 		{ TEXT("dialogue"), TEXT("D_M101_Lio") }, { TEXT("cast"), TEXT("A_Funkenschnipp") }, { TEXT("interact"), TEXT("Irrlichter") },
 		{ TEXT("defeat"), TEXT("Haescher"), 5 }, { TEXT("defeat"), TEXT("Schildtraeger") }, { TEXT("reach"), TEXT("M101_Tor") }, { TEXT("interact"), TEXT("Torlaternen") },
 		{ TEXT("defeat"), TEXT("Haescher_Kord") }, { TEXT("dialogue"), TEXT("D_M101_Edda") } });
