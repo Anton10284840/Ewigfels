@@ -289,7 +289,7 @@ class Pflanzer:
         g = self.plan.gelaende
         x0, x1, b = (0, g["lang"], g["breit"]) if g else (52, 119, 60)
         a = self.quader((x0 + x1) / 2, 0, 0, (x1 - x0, b, 60), "Klangzone", "Klang")
-        a.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        a.static_mesh_component.set_collision_profile_name("NoCollision")   # set_collision_enabled hält nicht: beim Laden gilt sonst wieder die Einstellung des Modells
         a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
         a.set_editor_property("tags", list(a.tags) + [unreal.Name("Klang." + self.tag)])
 
